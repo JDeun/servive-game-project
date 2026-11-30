@@ -6,6 +6,7 @@
 - 추가 검토: U11 — 화면·아이템·미술 설계의 읽기 쉬움과 색상 정보 표현을 위한 공식 UI 자료 추가
 - 추가 검토: U12 — 격자 배치에 따른 적재 차이를 확인하는 Diablo II 공식 매뉴얼 추가
 - 추가 검토: U13, 2026-11-30 — S01·S10·S11의 공식 소개를 다시 확인해 전체 흐름을 비교. 60초! 중심의 현재 장소·사건 UI와 첫 시나리오 적용은 검토자의 설계 판단이며 참고작의 공식 권고가 아님
+- 추가 검토: U14·U15, 2026-11-30 — H3 공간 인덱스, 위치 권한, OSM 타일 정책 공식 자료 확인. 실제 지도 공급자 채택 및 법적 적합성은 미검증.
 - 관련 문서: [콘셉트 기준선](01-concept-baseline.md), [시스템 설계](02-systems-design.md), [결정과 미결정 사항](03-decisions-and-open-questions.md), [프로토타입 검증](04-prototype-validation.md)
 
 ## 1. 자료를 사용하는 원칙
@@ -214,6 +215,23 @@
 - 확인 범위: `Using Items`의 배낭 설명. 직사각형 격자, 물품별 다른 점유 크기, 배치와 재정리를 통한 적재량 조절.
 - 기획에서의 사용: U12가 선택한 배치형 가방의 참고 근거. 동일 내용물의 재배치가 새로운 물품의 적재 가능 여부를 바꾸는 구조를 검토한다.
 - 한계: 시리즈 전체의 동일 동작, 이 프로젝트의 중량·구매 경제·현장 정리 시간·회전·자동정리·실물 부피 모델이나 재미를 입증하는 자료는 아니다.
+
+<a id="s15"></a>
+### S15. H3 — Tables of Cell Statistics Across Resolutions
+- 원문: [공식 통계](https://h3geo.org/docs/core-library/restable/). 해상도 9·10의 평균 육각형 변 길이 약 201 m·76 m. 실제 셀의 형태·면적은 위치별로 달라지며 변 길이는 직경이 아니다.
+- 적용: 방문 기록을 셀 ID로 표현하는 후보. GPS 오차·시설 밀도·개인정보와 비교 후 해상도 결정. 셀은 보행/접근 가능성을 증명하지 않는다.
+
+<a id="s16"></a>
+### S16. Apple·Android 위치 권한
+- 원문: [Apple](https://developer.apple.com/documentation/CoreLocation/requesting-authorization-to-use-location-services), [Android](https://developer.android.com/develop/sensors-and-location/location/permissions), [Android background](https://developer.android.com/develop/sensors-and-location/location/background).
+- 적용: 위치 접근은 권한에 의존하며 상시 기록은 추가 제약을 받는다. 최소 권한·수동 시작 권고. 백그라운드 기록과 앱 심사·배터리는 별도 확인.
+
+<a id="s17"></a>
+### S17. OpenStreetMap Foundation Tile Usage Policy
+- 원문: [공용 타일 정책](https://operations.osmfoundation.org/policies/tiles/).
+- 적용: 공용 표준 래스터 타일은 대량 사전 다운로드/오프라인 지도 패키징에 사용할 수 없다. 지도 데이터와 서비스의 이용 조건을 구분하고 실제 공급자·비용·권리를 검토한다.
+
+S15~S17 확인일은 2026-11-30. 위 자료는 세부 사양의 채택이나 API 실연동 성공을 뜻하지 않는다.
 
 ## 5. 다음 갱신 시 남길 기록
 
