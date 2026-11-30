@@ -11,6 +11,7 @@ const suites = [
   ['termination-policy', './termination.mjs'],
   ['optional-ending-demo', '../experiments/termination-demo.mjs'],
   ['sensitivity-method', './sensitivity.mjs'],
+  ['prototype', './prototype.mjs'],
 ];
 const results = [];
 for (const [name, path] of suites) {
@@ -35,12 +36,12 @@ for (const [name, path] of suites) {
 }
 
 const report = {
-  version: 'core-v0.3', runtime: process.version,
+  version: 'prototype-v0.1', runtime: process.version,
   totalChecks: results.reduce((count, suite) => count + suite.checkCount, 0),
   suites: results,
 };
 if (process.argv.includes('--write-report')) {
-  writeFileSync(new URL('../experiments/core-v0.3-results.json', import.meta.url),
+  writeFileSync(new URL('../experiments/prototype-v0.1-tests.json', import.meta.url),
     JSON.stringify(report, null, 2) + '\n');
 }
 console.log(JSON.stringify({ version: report.version, runtime: report.runtime,
