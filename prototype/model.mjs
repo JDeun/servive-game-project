@@ -71,7 +71,7 @@ export function actionOptions(spec,view,minutes=60){
   }
   for(const edge of view.edges.filter(e=>e.a===view.location||e.b===view.location)){
     const to=edge.a===view.location?edge.b:edge.a,name=spec.places[to]?.name??to;
-    if(!edge.observation?.blocked)add(name+'으로 이동',{type:'move',edge:edge.id},moveEstimate(view,edge));
+    if(!edge.observation?.blocked)add(name+' 방향으로 이동',{type:'move',edge:edge.id},moveEstimate(view,edge));
     add(name+' 방향 경로 확인',{type:'inspectEdge',edge:edge.id},5);
   }
   const t=view.termination;
