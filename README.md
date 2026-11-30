@@ -4,7 +4,9 @@
 
 ## 프리프로덕션 연구 — 현재 작업 기준
 
-**최신 연구 U39(2026-12-01):** [EX01 필요 물품 원정 규칙서 42](docs/42-first-expedition-paper-protocol.md)와 [관찰 패킷 43](docs/43-first-expedition-observation-packet.md). 준비·이동·현장 선택부터 전달·빈손·피해·관찰 마감까지 정의된 행동 범위의 종이 사례를 연결했다. [입력](docs/research-data/ex01-paper-case-2026-12-01.json)·[연구용 판정 참조](docs/research-data/ex01-paper-referee.mjs)·[문서 검증 기록](docs/research-data/ex01-paper-verification-2026-12-01.json)은 사람 데이터나 제품 엔진 검증이 아니다. 실제 참가자 0명이며 R12 전체 완료·개발 재개를 뜻하지 않는다.
+**최신 연구 U40(2026-12-01):** [라디오·통신·소문과 정보 획득 연구 44](docs/44-communications-radio-and-rumor-study.md). 매체별 특징·장단점과 획득 조건, 원출처·지연·부분 수신·응답·공유 후속을 연구했다. COM01~04는 독립 작성 카드이며 전체 원정·제품·사람 관찰·새 자동화 시험이 아니다. EX01과 기존 검증 기록을 보존하고 제품 기능 개발 동결을 유지한다.
+
+**선행 연구 U39(2026-12-01):** [EX01 필요 물품 원정 규칙서 42](docs/42-first-expedition-paper-protocol.md)와 [관찰 패킷 43](docs/43-first-expedition-observation-packet.md). 준비·이동·현장 선택부터 전달·빈손·피해·관찰 마감까지 정의된 행동 범위의 종이 사례를 연결했다. [입력](docs/research-data/ex01-paper-case-2026-12-01.json)·[연구용 판정 참조](docs/research-data/ex01-paper-referee.mjs)·[문서 검증 기록](docs/research-data/ex01-paper-verification-2026-12-01.json)은 사람 데이터나 제품 엔진 검증이 아니다. 실제 참가자 0명이며 R12 전체 완료·개발 재개를 뜻하지 않는다.
 
 **선행 연구 U37:** [U37 약탈·협박·배신과 생존이 남기는 대가](docs/41-coercion-betrayal-and-cost-of-survival-study.md). 주인공과 NPC 모두 가해·피해의 주체가 될 수 있고, 이동·현장·귀환에서 사고·공격·부상·사망이 발생하는 방향을 구체화했다. 생존 결과와 가한 피해·깬 약속·관계·인간성의 변화를 구분한다. [시설·경제·원정 연구 40](docs/40-facility-economy-and-need-driven-expeditions-study.md)과 기존 사회·헌장·서사 연구를 연결하며, 구체 전투·도덕 수치·사건 확률·사람 관찰은 미실행이다.
 
@@ -71,6 +73,7 @@ v0.7은 U14의 GPS·생활권 전장의 안개와 U15의 기획자 관점 공백
 | [감도 실험 v0.1](docs/17-sensitivity-experiments.md) | 가방 4종·경로·기간·배급·난방 96조합 결과, 방법 검증 및 해석 한계 |
 | [첫 필요 물품 원정 규칙서](docs/42-first-expedition-paper-protocol.md) | EX01의 한정된 행동·상태·관측·전달/마감 판정과 문서 논리 검토 |
 | [첫 원정 관찰 패킷](docs/43-first-expedition-observation-packet.md) | 기존 카드 구간을 대체하는 진행·분리 공개·빈 기록 양식 및 R12 환류. 사람 관찰 미실행 |
+| [라디오·통신·소문과 정보 획득 연구](docs/44-communications-radio-and-rumor-study.md) | 매체 조건·전언·정정·부분 수신·응답·공유 후속과 독립 작성 정보 카드 COM01~04 |
 
 U16의 상세 규칙 설계 요청을 반영했다. 기존 콘셉트 기준선은 유지하며 [규칙 v0.1](docs/10-game-mechanics.md)을 최초 실행 가능한 모델의 검토 계약으로 둔다. 1분 단위 정수 상태 변화·연속 중량 기반 이동·소비·환경·재고·엔딩의 계산을 검증했다. [참조 스크립트](experiments/mechanics-v0.1.mjs) 및 [결과 JSON](experiments/mechanics-v0.1-results.json)을 별도 보존한다. 제품 엔진, 실제 지도, 전체 행동/정보 계약 및 밸런스까지 검증된 것은 아니다.
 
@@ -168,5 +171,6 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 [U36 시설의 변화·조건부 경제·필요에서 시작되는 원정 연구 v0.1](docs/40-facility-economy-and-need-driven-expeditions-study.md) — 물리적 피해·운영·품목별 재고·공급·소유/관리·접근·거래·현장 필요를 분리하고 관측 시각/범위를 연결했다. D16을 최신 입력에 맞게 갱신하고 준비 P·작중 화폐·물물교환을 구분한다. 가상 FE01은 오래된 재고 보고와 필요 발생 전 소실 사건, 35분 이동+10분 수색의 빈손 결과를 설명하는 인과 예시다. 완전한 참가자 카드·임상·시장 확률·새 엔진 검증이 아니다. S167~S171, R06/R08/R09/R00로 연결하며 기존 코드·계수·실험 기록과 제품 기능 개발 동결을 유지한다.
 
 [U37 약탈·협박·배신과 생존이 남기는 대가 연구 v0.1](docs/41-coercion-betrayal-and-cost-of-survival-study.md) — 2026-12-01. Frostpunk 원작의 공식 공지·개발자 인터뷰와 The Little Ones 개발자 글 S172~S174를 확인했다. 주인공/NPC의 가해·피해, 강압 인계와 자발적 동의의 차이, 배신과 불가피한 미이행, 이동 중 사건·치명적 실패·동일 시간/재고/관측, 생존과 피해/인간성의 분리를 4개 작성 사례로 연결했다. 25에 남아 있던 U36 이전 D16 문구도 바로잡았다. 사례는 전체 분기·실행 결과가 아니며 전투·관계·도덕 수치의 구현·사람 관찰은 남아 있다. 제품 기능 개발 동결 유지.
+
 
 
