@@ -155,3 +155,7 @@ function compareContainers(cfg){
 }
 // console.log(JSON.stringify(compareContainers(cfg), null, 2));
 ```
+
+## U31 상태 의존 휴대 부담
+
+[연구 32](32-condition-dependent-load-study.md): 가방 자체/구획·구조상 한도와 인물의 현재 부담을 구분, 컨디션 저하/회복에 따른 같은 무게의 이동·작업 비용 후보를 비교한다. 개인 정체성과 능력/필요 분리, 기존 물품 및 소유/위치/실제 질량 보존. 기존 가방 가격/중량 미변경.

@@ -264,3 +264,7 @@ U12·D19에 따라 격자 배치는 실제 공간 제약으로 채택한다. 이
 ## R10 및 U30 후속 연구
 
 [연구 30](30-character-background-and-container-study.md)은 인물 배경과 가방/소지품의 차이를, [연구 31](31-ux-onboarding-and-playtest-study.md)은 화면/조작/온보딩 및 실제 사람 관찰 과제·기록 양식을 다룬다. 장소 중심/지도 중심·가변 격자·보고 비교 및 주관 연출/객관 정보는 비교안. 현재 제품 화면/미술/플랫폼·가방 수치는 변경하지 않는다.
+
+## R11 후속 연구
+
+[연구 33](33-art-audio-and-narrative-direction-study.md)의 ART01~05와 A/B/C 스타일·카메라/공통 자산 레이어·음향/서사 제작 브리프, 실제 관찰 기준을 참조한다. [연구 32](32-condition-dependent-load-study.md)의 가방 한도와 캐릭터 부담을 다른 상태로 표시한다. 실제 시안/음원 제작·스타일/플랫폼 승인 아님.

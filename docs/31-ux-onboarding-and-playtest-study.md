@@ -144,3 +144,7 @@ R10의 소스 기반 감사, 화면 후보와 과제/기록/성공 기준은 작
 - S21d [Papers, Please 모바일 이식 개발기](https://dukope.com/devlogs/papers-please/mobile/) (2022, 기존 출처 재사용).
 
 기존 기록을 보존하고 사용자 검토와 실제 사람의 관찰 결과에 따라 수정한다.
+
+## U31 / R11 후속 UX 입력
+
+[32](32-condition-dependent-load-study.md)의 가방 구조적 한도·현재 질량·동적 부담 및 재평가된 행동 비용, [33](33-art-audio-and-narrative-direction-study.md)의 ART01~05/A~C와 무음/효과 감소·객관/주관 정보·자산 비교를 기존 UX 관찰 과제에 연결한다. 실제 사용자/실기기/시안 평가 미실행.
