@@ -159,3 +159,7 @@ MVP 후보 비교: (A) 단일 주인공+작성된 관계 인물/요청·합의/�
 - S63 WHO (2018-01-10 공개), [Communicating risk in public health emergencies](https://www.who.int/publications/i/item/9789241550208), [Recommendations: Trust](https://www.ncbi.nlm.nih.gov/books/NBK540733/). 공식 안내와 공개 HTML 권고 절. 위험소통 원리 참고이며 실제 재난별 안내 또는 게임 교육 효과 검증이 아님.
 
 기존 D/G/A 및 연구 게이트 유지. 사용자와 실제 사람의 선택 관찰 없이 NPC의 사회적/정서적 효과를 검증했다고 주장하지 않는다.
+
+## U27 동행자 자율성 및 갈등·상실
+
+[연구 26](26-companion-conflict-and-loss.md)의 SOC06~10 추가 카드(의견 불일치, 합의량 초과 소비, 배신/이탈, 다툼 중 사망, 관계 회복)를 R06에서 관리한다. 실제 자원 보존·의도/관측의 구별·인물별 목적/동의·주관적 죄책감과 객관적 인과를 검토하며 기능 개발하지 않는다.
