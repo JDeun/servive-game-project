@@ -1,5 +1,7 @@
 # 게임 기획자 관점의 설계 공백 감사
 
+**U21 / 현재 운영 기준:** [프리프로덕션 종합 감사](19-preproduction-audit.md), [연구 이슈 #2](https://github.com/JDeun/servive-game-project/issues/2). 신규 제품 기능 개발 동결, 기존 시제품은 검증 도구로 보존. 기존 G/A/V 및 사용자 결정의 상태는 유지한다. [참고작 분석](20-reference-game-study.md)은 공개자료 1차 연구이며 직접 플레이/최종 기획/시장 검증은 아니다.
+
 - 기준일: 2026-11-30 / Asia/Seoul
 - 기준: v0.7, [첫 시나리오](07-first-run-scenario.md), [생활권 탐색](08-life-space-exploration.md), [결정 기록](03-decisions-and-open-questions.md).
 - 상태: 문서 기반 정성 평가. 플레이테스트·구현·교육 효과·시장성·일정 검증 결과가 아니다. 우선순위·제안은 검토자 판단이다.

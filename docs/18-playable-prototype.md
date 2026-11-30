@@ -31,7 +31,7 @@ UI 세션은 engine.prepare/dispatch/view/save/restore만 호출하고 원시 st
 
 ## 검증 계획과 현재 상태
 
-[UI 모델](../prototype/model.mjs), [UI](../prototype/app.mjs), [테스트](../tests/prototype.mjs). 모델의 순수 함수/어댑터 19개 검사(별도 JS 실행 환경), 실제 Core와 연결하는 준비·대피·잔류·차단·후퇴·재관측·격자 수납·저장·포기 검사 추가. 로컬 GitHub DNS 실패로 이번 작업 환경에서 저장소 전체 Node 실행 및 실제 브라우저 검증을 하지 못했다. 작성된 통합 테스트를 CI 또는 로컬 복제에서 실행해야 하며, 아직 통과했다고 기록하지 않는다. 이전 216개 검증은 기존 커밋의 기록이다. 첫 PR의 CI에서 Node 전체 249개(기존 216+신규 33) 통과를 확인했다. [첫 CI](https://github.com/JDeun/servive-game-project/actions/runs/46367282538). 이후 시간 입력·개념 지도·브라우저 회귀 테스트를 추가했으며 최신 커밋의 결과는 별도로 확인한다.
+[UI 모델](../prototype/model.mjs), [UI](../prototype/app.mjs), [테스트](../tests/prototype.mjs). 모델의 순수 함수/어댑터 19개 검사(별도 JS 실행 환경), 실제 Core와 연결하는 준비·대피·잔류·차단·후퇴·재관측·격자 수납·저장·포기 검사 추가. 로컬 GitHub DNS 실패로 이번 작업 환경에서 저장소 전체 Node 실행 및 실제 브라우저 검증을 하지 못했다. 당시에는 작성된 통합 테스트의 CI 실행이 필요했다. 이전 216개 검증은 기존 커밋의 기록이다. 첫 PR의 CI에서 Node 전체 249개(기존 216+신규 33) 통과를 확인했다. [첫 CI](https://github.com/JDeun/servive-game-project/actions/runs/46367282538). 이후 시간 입력·개념 지도·브라우저 회귀 테스트를 추가했다. [최종 PR CI](https://github.com/JDeun/servive-game-project/actions/runs/46367786673)에서 Node 249개 및 Chromium 12개가 통과했고 PR #1은 main `6e12a90`에 병합되었다. 실제 사람의 플레이 관찰·실기기·게임성 검증은 미완료. U21에 따라 [프리프로덕션 검증 도구](19-preproduction-audit.md)로 보존하며 신규 기능 개발은 동결한다.
 
 ## 플레이테스트 과제
 
