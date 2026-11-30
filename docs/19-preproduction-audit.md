@@ -64,7 +64,7 @@ GitHub [R00 #2](https://github.com/JDeun/servive-game-project/issues/2)의 체�
 
 | ID | 우선 | 이슈 | 내용 | 상태 |
 | --- | --- | --- | --- | --- |
-| R01 | P0 | [#3](https://github.com/JDeun/servive-game-project/issues/3) | 디자인 헌장·대상 이용자·성공 기준 | 열림 |
+| R01 | P0 | [#3](https://github.com/JDeun/servive-game-project/issues/3) | 디자인 헌장·대상 이용자·성공 기준 | [헌장·역할·기둥](35-design-charter-and-success-criteria.md) 및 [관찰 패킷](36-charter-playtest-protocol.md) 작성, 사람 관찰·최종 선택 미완 |
 | R02 | P0 | [#4](https://github.com/JDeun/servive-game-project/issues/4) | 참고작 심층 비교 | 1차 문헌 분석, 직접 관찰 미실행 |
 | R03 | P0 | [#5](https://github.com/JDeun/servive-game-project/issues/5) | 인접 경쟁작·시장·제품 포지셔닝 | [6종 문헌·한국 가격·30개 리뷰 목적 표본](34-competition-market-and-positioning-study.md), 수요/사람 관찰 미완 |
 | R04 | P0 | [#6](https://github.com/JDeun/servive-game-project/issues/6) | 현실 재난·기반시설·지역사회 사례 | 열림 |
@@ -136,3 +136,9 @@ P0는 제품의 주요 결정에 필요한 조사, P1은 그 결론에 의존한
 ## U32 / R03 연구 진행
 
 [34 — 경쟁작·시장·제품 포지셔닝](34-competition-market-and-positioning-study.md): 인접 6작품의 공식 비교, 한국 Steam 본편 가격 6건 동일 조건 관측, 3작품×2언어×찬반×정렬×최대2건의 공개 리뷰 표본(24요청, 36반환, 30고유), T1/T2/T3 및 제품 설명/반례·V-R03-1~5. 데이터 집계/기간/필터를 별도 대조하고 7사례 의역을 원문과 검토했다. 실플레이·참가자 관찰·수요/매출·가격 수용성 검증은 미실행. R01 헌장→R12 첫 제품 범위/제작량→연구 통합 감사로 연결하며 #5 및 R00를 열어 둔다. 이 연구 관측을 제품 자동 테스트 수에 합산하지 않고 기존 기능 개발 동결을 유지한다.
+
+## U33 / R01 디자인 헌장·관찰 패킷
+
+[35 — 디자인 헌장](35-design-charter-and-success-criteria.md), [36 — 관찰 패킷](36-charter-playtest-protocol.md)을 작성했다. 기존 방향/지정 규칙과 H-R01-01~06을 구분하고, 대상 T1/T2/T3·역할 A/B/C·다섯 기둥·세 가지 시간·정서·생존/동행자/계획 결과·R01-E01~07을 연결했다. S124~S126의 1차 근거와 적용 범위를 기록한다.
+
+현재 UI와 RC01~04 종이 가설을 구분한 5~8명 형성평가·노출/힌트/중단/기록 절차는 미실행 계획이다. 자동 검증·문헌·카드 정합성을 사람 관찰로 계산하지 않는다. R01의 초안 공백을 구체화했으나 역할/판정/시간 등의 최종 선택, 실제 관찰, R12 범위·플랫폼·제작량과 사용자 검토는 남아 있다. #3/#12/#14 및 R00를 열어 두고 기능 개발 동결을 유지한다.

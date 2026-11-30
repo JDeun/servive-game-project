@@ -4,6 +4,8 @@
 
 ## 프리프로덕션 연구 — 현재 작업 기준
 
+**최신 연구:** [R01 디자인 헌장·대상·성공 기준](docs/35-design-charter-and-success-criteria.md)과 [관찰 패킷](docs/36-charter-playtest-protocol.md). 역할·핵심 경험·결과 판정의 권고안을 구체화했으며, 사람 관찰과 최종 선택은 남아 있다. 다음 연구는 R12의 첫 제품 범위·플랫폼·콘텐츠 제작량이다.
+
 [R00 #2](https://github.com/JDeun/servive-game-project/issues/2) 및 12개 조사 이슈 · [종합 감사·재개 게이트](docs/19-preproduction-audit.md) · [핵심 7작품 1차 참고 연구](docs/20-reference-game-study.md) · [인접 6작품·시장·포지셔닝 연구](docs/34-competition-market-and-positioning-study.md). 기존 문서와 코드 보존. 신규 제품 기능 개발은 R00 검토 전 재개하지 않는다. 아래의 이전 개발 계획은 역사적 기록으로 읽는다.
 
 ## 현재 상태
@@ -152,3 +154,5 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 [U31 캐릭터 상태·동적 휴대 부담](docs/32-condition-dependent-load-study.md), [R11 아트·사운드·서사·적응형 표현](docs/33-art-audio-and-narrative-direction-study.md) — 가방의 물리 한도와 개인의 부담 분리, 9개 가상 계산 및 13개 축약 논리 검사, 스타일/한국 생활공간·자산 레이어·음향·서사 비교 브리프. 제품 계수/코드/개발 동결 유지. 실제 시안·음원/사용자 관찰 미실행.
 
 [R03 인접 경쟁작·시장·제품 포지셔닝 연구 v0.1](docs/34-competition-market-and-positioning-study.md) — U32, 인접 6작품의 공식 자료·판본/플랫폼, 한국 Steam 가격 6건 동일 조건 조회, 공개 리뷰 24요청/36반환/30고유 사례의 목적 표본 분석. [가격 기록](docs/research-data/r03-store-prices-2026-11-30.json) · [리뷰 사례](docs/research-data/r03-review-cases-2026-11-30.md) · [표본 메타데이터](docs/research-data/r03-reviews-2026-11-30.json). 타깃/한 문장 설명과 R01/R10/R12 전달 과제, 7사례 의역 대조·별도 수치/필터 감사 포함. 수요·판매량·실제 사람 플레이 검증은 미완료. #5 열린 상태, 제품 기능 개발 동결 유지.
+
+[R01 디자인 헌장·대상 이용자·성공 기준 v0.1](docs/35-design-charter-and-success-criteria.md) · [관찰 과제·결정 카드·기록 양식 v0.1](docs/36-charter-playtest-protocol.md) — U33, 기존 R02~R11을 중심 경험·역할 A/B/C·다섯 기둥·생존/관계/계획의 결과·시간/정서·7개 관찰 기준으로 연결했다. 주인공 한 명과 자율 동행을 우선 비교하되 사용자 확정으로 기록하지 않는다. 기존 UI 과제와 RC01~04 종이 카드를 분리한 5~8명 형성평가 계획이며 실제 참가자 결과는 없다. S124~S126의 설계·동기·학습 근거와 적용 한계 포함. 다음 연구는 R12 첫 제품 범위·플랫폼·콘텐츠 제작량·검증 순서. #3/#12/#14 및 R00 열린 상태, 제품 코드·기존 수치·개발 동결 유지.

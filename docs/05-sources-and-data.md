@@ -220,16 +220,19 @@ U21의 보완 출처 S20~S29와 확인일·판본·근거 유형·한계는 [참
 
 <a id="s15"></a>
 ### S15. H3 — Tables of Cell Statistics Across Resolutions
+
 - 원문: [공식 통계](https://h3geo.org/docs/core-library/restable/). 해상도 9·10의 평균 육각형 변 길이 약 201 m·76 m. 실제 셀의 형태·면적은 위치별로 달라지며 변 길이는 직경이 아니다.
 - 적용: 방문 기록을 셀 ID로 표현하는 후보. GPS 오차·시설 밀도·개인정보와 비교 후 해상도 결정. 셀은 보행/접근 가능성을 증명하지 않는다.
 
 <a id="s16"></a>
 ### S16. Apple·Android 위치 권한
+
 - 원문: [Apple](https://developer.apple.com/documentation/CoreLocation/requesting-authorization-to-use-location-services), [Android](https://developer.android.com/develop/sensors-and-location/location/permissions), [Android background](https://developer.android.com/develop/sensors-and-location/location/background).
 - 적용: 위치 접근은 권한에 의존하며 상시 기록은 추가 제약을 받는다. 최소 권한·수동 시작 권고. 백그라운드 기록과 앱 심사·배터리는 별도 확인.
 
 <a id="s17"></a>
 ### S17. OpenStreetMap Foundation Tile Usage Policy
+
 - 원문: [공용 타일 정책](https://operations.osmfoundation.org/policies/tiles/).
 - 적용: 공용 표준 래스터 타일은 대량 사전 다운로드/오프라인 지도 패키징에 사용할 수 없다. 지도 데이터와 서비스의 이용 조건을 구분하고 실제 공급자·비용·권리를 검토한다.
 
@@ -300,3 +303,9 @@ S100~103 하중 운반·보행/피로의 공개 연구 근거는 [32](32-conditi
 ## U32 / R03 보완 출처·관측
 
 S111~S116 인접 6작품의 공식 소개/매뉴얼·개발 기록, S117 한국 Steam 가격 공개 조회, S118~S122 Valve 리뷰/언어/API·위시리스트/가격 문서, S123 공개 리뷰 목적 표본은 [34 — 경쟁작·시장·제품 포지셔닝](34-competition-market-and-positioning-study.md#9-출처관측-기록)에 기록한다. [가격 JSON](research-data/r03-store-prices-2026-11-30.json), [리뷰 메타데이터](research-data/r03-reviews-2026-11-30.json), [30개 사례의 짧은 의역](research-data/r03-review-cases-2026-11-30.md)을 보존한다. 지역·판본·작성기간·API 언어·구매/찬반·정렬·중복과 빈 층, 일부 모드/다른 플랫폼 맥락을 구분했다. 리뷰는 이용자 보고이며 원작 재현/시장 대표 표본·판매량·게임 수요 또는 교육 효과의 입증이 아니다.
+
+## U33 / R01 디자인 헌장 보완 출처
+
+S124 Hunicke·LeBlanc·Zubek(2004) MDA, S125 Ryan·Rigby·Przybylski(2006) 게임 동기 연구, S126 Wouters 외(2013) 교육용 게임의 학습·동기 메타분석을 [35의 출처와 확인 범위](35-design-charter-and-success-criteria.md#12-출처와-확인-범위)에 기록한다. S124/S125 공개 전문, S126 대학 포털 초록·서지를 확인했으며 S126 전문 PDF는 403으로 미확인이다. 확인일 2026-11-30. S125는 기존 R09의 S87과 동일한 논문의 전문 재확인 기록이며 독립된 연구로 중복 계산하지 않는다.
+
+규칙·상호작용·경험의 연결, 자율성/유능감의 관찰 관점, 게임 이해·즐거움·현실 교육 효과의 구분에 사용한다. 표준 재미 척도·출시 임계값·싱글 NPC의 효과·한국 재난 행동 전이를 입증한 자료로 확대하지 않는다. [36 관찰 패킷](36-charter-playtest-protocol.md)의 카드와 코드는 검토자 제안이며 실제 참가자 데이터나 검증된 척도가 아니다.
