@@ -111,3 +111,9 @@ candidateTime = ceil(b * (1 + 0.25*r + 0.5*max(0,r-1)))
 - S102 [Influence of fatigue and load carriage on mechanical loading during walking](https://pubmed.ncbi.nlm.nih.gov/22360059/), 2012, 공개 초록.
 - S103 [The Physiology and Biomechanics of Load Carriage Performance](https://pubmed.ncbi.nlm.nih.gov/30252089/), 공개 초록. 군 대상 연구의 구체 하중/속도 최적화 값은 전용하지 않음.
 - 추가 [Physiological impact of load carriage exercise](https://pmc.ncbi.nlm.nih.gov/articles/PMC9630762/)는 직접 열람 시 reCAPTCHA가 표시되어 본문 근거로 사용하지 않았다.
+
+## U32 / R03 게임 선례와 제품 설명 보완
+
+[R03 연구 34](34-competition-market-and-positioning-study.md)의 S111b는 NEO Scavenger 개발자의 2013-09-11 beta 0.977b/demo 0.977d 기록에서 굶주림·허약·탈수·출혈의 휴대 부담 벌점 조정을 확인한다. 상태별 부담의 선례이며 최신 게임 수식이나 현실 안전 중량의 근거는 아니다. S115b의 Sheltered 안내는 가방의 운반량 증가와 피로에 따른 재출정 제한을 각각 설명한다.
+
+U31의 검증 질문은 같은 짐을 가진 가상 인물이 현재 상태에 따라 왜 계획을 바꾸는지 이해하고 대응할 수 있는가로 구체화한다. 구조적 수용 한도·실제 질량·현재 부담의 분리를 유지하고, 새로운 게이지나 계수를 추가했다는 사실만으로 차별성·재미를 입증하지 않는다. 기존 규칙/코드는 보존한다.

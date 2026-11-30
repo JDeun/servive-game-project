@@ -97,7 +97,7 @@
 | Cataclysm: DDA (S28) | 공식 프로젝트 문서는 턴제 생존과 절차적으로 생성되는 지속 세계를 소개 | 상태/아이템/세계의 추상화 수준, 공개 데이터 정의와 라이선스 |
 | Infection Free Zone (S29a,b) | 공식 상품 설명은 실제 지역 선택·건물 활용·집단 생존, 개발 공지는 OSM 사용 경험을 설명 | 실제 지도 자체는 독점적 차별점이 아님. 개인 생활권 지식·준비·민간인 판단의 차이, 지역별 데이터 품질/권리 |
 
-Project Zomboid, Sheltered, Disaster Report 4 등은 R03에서 더 조사한다. 시장 규모, 판매, 가격, 리뷰 표본과 실제 데이터 공급 권리는 미검증이다.
+이 표는 최초 예비 조사다. 후속 [R03 연구 34](34-competition-market-and-positioning-study.md)는 Project Zomboid·Sheltered·Disaster Report 4를 포함한 6작품, 한국 가격과 공개 리뷰 목적 표본을 보완했다. 시장 규모·판매·본 게임의 수요 및 실제 데이터 공급 권리 확정은 여전히 별도 검증 대상이다.
 
 ## 4. 교차 분석에서 나온 검토 과제
 
@@ -126,4 +126,8 @@ Project Zomboid, Sheltered, Disaster Report 4 등은 R03에서 더 조사한다.
 - S28 [Cataclysm: DDA 공식 프로젝트 문서](https://docs.cataclysmdda.org/).
 - S29a Jutsu Games/Games Operators [Infection Free Zone 상품 소개](https://store.steampowered.com/app/1465460/Infection_Free_Zone/); S29b [공식 개발 공지](https://steamcommunity.com/app/1465460/announcements), 2026-08-31 Real Maps 관련 글.
 
-결론: 1차 문헌 분석과 우리 게임의 검토 가설을 작성했다. 직접 플레이·시장 조사·실제 재난 연구·최종 기획 승인 및 게임 규칙 변경은 수행하지 않았다.
+이 1차 분석 당시에는 문헌 분석과 검토 가설을 작성했고 직접 플레이·시장 조사·실제 재난 연구·최종 기획 승인 및 게임 규칙 변경은 수행하지 않았다. 후속 근거는 아래와 개별 연구 문서에 연결한다.
+
+## U32 / R03 후속 비교
+
+[34](34-competition-market-and-positioning-study.md)의 S111~S116이 인접 6작품을 보완한다. 특히 NEO Scavenger의 턴제·격자/부담 및 과거 상태별 벌점, Sheltered의 가방과 원정/회복, Disaster Report 4의 비상배낭/용량/지도 정보는 가방·컨디션 연구에 연결한다. IFZ의 실제 지역 선택은 GPS 실시간 연동과 구별한다. PZ의 NPC 계획 기능, CDDA 무료 공개 프로젝트와 유료 Steam판, 원작/모드/콘솔·모바일 판본 차이를 보존한다. 비교 문헌과 30개 리뷰 분석이 직접 플레이 관찰을 대체하지 않는다.
