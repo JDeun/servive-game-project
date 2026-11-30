@@ -1,49 +1,408 @@
-/** Deterministic design prototype, not a production engine. */
-export function createEngine(input){
- const copy=x=>JSON.parse(JSON.stringify(x)),cfg=copy(input),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k),int=(n,min=0)=>Number.isSafeInteger(n)&&n>=min,ok=(c,m)=>{if(!c)throw Error(m)},clamp=n=>Math.max(0,Math.min(6000,n)),keys=["H","W","N","S","T"];
- const edges=Object.fromEntries(cfg.edges.map(e=>[e.id,e])),events=[...cfg.events].sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));
- ok(typeof cfg.id==="string"&&typeof cfg.version==="string"&&cfg.rulesVersion==="mechanics-v0.1"&&int(cfg.horizon,1)&&int(cfg.budget)&&int(cfg.bag.g)&&int(cfg.bag.maxG,cfg.bag.g)&&int(cfg.bag.w,1)&&int(cfg.bag.h,1),"invalid config");
- ok(own(cfg.places,cfg.start)&&cfg.known.every(n=>own(cfg.places,n))&&keys.every(k=>int(cfg.initial[k])&&cfg.initial[k]<=6000)&&cfg.initial.H>0&&int(cfg.initial.I)&&cfg.initial.I<=3,"initial state");
- for(const [k,d] of Object.entries(cfg.items)){ok(int(d.g)&&int(d.p)&&int(d.w,1)&&int(d.h,1)&&int(d.charges??0),"item "+k);if(d.effect)ok(Object.entries(d.effect).every(([v,n])=>keys.includes(v)&&int(n)),"invalid effect")}
- for(const [k,p] of Object.entries(cfg.places)){ok(Number.isSafeInteger(p.thermal)&&Object.entries(p.stock||{}).every(([id,n])=>own(cfg.items,id)&&int(n)),"place "+k);p.stock??={}}
- ok(Object.keys(edges).length===cfg.edges.length&&cfg.edges.every(e=>own(cfg.places,e.a)&&own(cfg.places,e.b)&&e.a!==e.b&&int(e.minutes,1)),"edges");
- ok(new Set(events.map(e=>e.id)).size===events.length&&events.every(e=>int(e.at,1)&&Array.isArray(e.effects)),"events");
- for(const e of events)for(const x of e.effects){ok(x.type==="stock"?own(cfg.places,x.place)&&own(cfg.items,x.item)&&Number.isSafeInteger(x.delta):x.type==="place"?own(cfg.places,x.place)&&["open","heat","access"].includes(x.field)&&typeof x.value==="boolean":x.type==="report"?(x.channel==="radio"||own(cfg.places,x.channel))&&typeof x.report?.id==="string":x.type==="edge"?own(edges,x.edge)&&typeof x.blocked==="boolean":x.type==="injury"?int(x.level)&&x.level<=3:false,"event effect")}
- const def=x=>cfg.items[x.kind],mass=b=>cfg.bag.g+b.reduce((n,x)=>n+def(x).g,0),area=b=>b.reduce((n,x)=>n+def(x).w*def(x).h,0);
- function validBag(b){if(!Array.isArray(b))return false;let ids=new Set(),cells=new Set(),g=cfg.bag.g;for(const x of b){if(!x||!own(cfg.items,x.kind)||typeof x.id!=="string"||!x.id||ids.has(x.id))return false;let d=def(x);if(!int(x.x)||!int(x.y)||x.x+d.w>cfg.bag.w||x.y+d.h>cfg.bag.h||!int(x.charges)||x.charges>(d.charges||0))return false;ids.add(x.id);g+=d.g;for(let i=x.x;i<x.x+d.w;i++)for(let j=x.y;j<x.y+d.h;j++){let k=i+","+j;if(cells.has(k))return false;cells.add(k)}}return g<=cfg.bag.maxG}
- const make=(id,kind,x,y)=>({id,kind,x,y,charges:cfg.items[kind].charges||0});
- function fit(b,id,kind){for(let y=0;y<cfg.bag.h;y++)for(let x=0;x<cfg.bag.w;x++){let a=[...b,make(id,kind,x,y)];if(validBag(a))return a}return null}
- function layout(b,p){ok(Array.isArray(p)&&p.length===b.length&&new Set(p.map(x=>x.id)).size===b.length,"layout");return b.map(x=>{let y=p.find(z=>z.id===x.id);ok(y,"missing item");return {...x,x:y.x,y:y.y}})}
- function prepare(rows=[]){ok(Array.isArray(rows)&&rows.every(x=>Array.isArray(x)&&own(cfg.items,x[1])),"purchase");let bag=rows.map(([id,k,x,y])=>make(id,k,x,y)),spent=bag.reduce((n,x)=>n+def(x).p,0);ok(validBag(bag)&&spent<=cfg.budget,"budget/packing");return {version:cfg.rulesVersion,scenario:cfg.id,scenarioVersion:cfg.version,phase:"ACTIVE",t:0,loc:cfg.start,body:copy(cfg.initial),minimum:copy(cfg.initial),bag,spent,setup:false,world:{places:copy(cfg.places),blocked:{},channels:{}},geo:[...new Set([cfg.start,...cfg.known])],reports:copy(cfg.initialReports||[]),observed:{},knownBlocked:{},eventIndex:0,seq:0,transit:null,outcome:null,history:[]}}
- function validate(s){ok(s&&s.version===cfg.rulesVersion&&s.scenario===cfg.id&&s.scenarioVersion===cfg.version&&["ACTIVE","TERMINAL"].includes(s.phase),"state version");ok(int(s.t)&&s.t<=cfg.horizon&&int(s.spent)&&s.spent<=cfg.budget&&validBag(s.bag)&&int(s.seq)&&s.eventIndex===events.filter(e=>e.at<=s.t).length,"state invariant");ok(keys.every(k=>int(s.body[k])&&s.body[k]<=6000&&int(s.minimum[k])&&s.minimum[k]<=s.body[k])&&int(s.body.I)&&s.body.I<=3,"body");ok(s.geo.every(n=>own(cfg.places,n))&&(s.loc==="TRANSIT")===Boolean(s.transit),"location");if(s.transit)ok(own(edges,s.transit.edge)&&int(s.transit.elapsed)&&int(s.transit.duration,1)&&s.transit.elapsed<=s.transit.duration&&s.transit.interrupted===true,"transit");else ok(own(cfg.places,s.loc),"unknown node");ok(Object.keys(s.world.places).length===Object.keys(cfg.places).length&&Object.keys(cfg.places).every(k=>own(s.world.places,k)&&Object.entries(s.world.places[k].stock).every(([id,n])=>own(cfg.items,id)&&int(n))),"stock");ok((s.phase==="TERMINAL")===Boolean(s.outcome)&&(!s.outcome?s.body.H>0&&s.t<cfg.horizon:s.outcome==="DEAD"?s.body.H===0:s.outcome==="ABANDONED"||(["SURVIVED","SURVIVED_IN_TRANSIT"].includes(s.outcome)&&s.t===cfg.horizon&&s.body.H>0)),"terminal")}
- function observe(s,channel){for(const r of Object.values(s.world.channels[channel]||{}))if(!s.reports.some(x=>x.id===r.id&&x.at===r.at))s.reports.push({...copy(r),receivedAt:s.t,channel})}
- function observePlace(s,stock=false){let p=s.world.places[s.loc];if(!p)return;let n={at:s.t,open:p.open??true,heat:p.heat??null,access:p.access??true};let prev=s.observed[s.loc];if(stock){n.stock=copy(p.stock);n.stockAt=s.t}else if(prev?.stock){n.stock=copy(prev.stock);n.stockAt=prev.stockAt}s.observed[s.loc]=n;observe(s,s.loc)}
- function event(s,e){for(const x of e.effects){if(x.type==="stock"){let p=s.world.places[x.place];p.stock[x.item]=Math.max(0,(p.stock[x.item]||0)+x.delta)}else if(x.type==="place"){s.world.places[x.place][x.field]=x.value;if(s.loc===x.place)observePlace(s)}else if(x.type==="report"){s.world.channels[x.channel]??={};s.world.channels[x.channel][x.report.id]={...copy(x.report),at:e.at}}else if(x.type==="edge"){s.world.blocked[x.edge]=x.blocked;if(x.blocked&&s.transit?.edge===x.edge&&!s.transit.returning){s.transit.interrupted=true;s.knownBlocked[x.edge]={blocked:true,at:s.t}}}else if(x.type==="injury")s.body.I=Math.max(s.body.I,x.level)}}
- function stop(s,reason){s.phase="TERMINAL";s.outcome=reason}
- function tick(s,act){let b=s.body,m=mass(s.bag)/1000,p=s.world.places[s.loc],r={wait:[3,2,5],rest:[2,2,12],work:[4,3,-6],move:[5,4,-(12+Math.ceil(2*m))]}[act];let th=s.loc==="TRANSIT"||act==="move"?-18:(p.heat&&p.heatedThermal!==undefined?p.heatedThermal:p.thermal)+(s.setup?s.bag.reduce((n,x)=>n+(def(x).thermal||0),0):0);let damage=(b.W===0?12:0)+(b.N===0?5:0)+(b.T===0?12:b.T<1200?8:0)+(act==="move"&&b.S===0?6:0)+3*b.I;Object.assign(b,{H:clamp(b.H-damage),W:clamp(b.W-r[0]),N:clamp(b.N-r[1]),S:clamp(b.S+r[2]),T:clamp(b.T+th)});for(let k of keys)s.minimum[k]=Math.min(s.minimum[k],b[k]);s.t++;if(s.transit&&act==="move")s.transit.elapsed++;while(s.eventIndex<events.length&&events[s.eventIndex].at===s.t)event(s,events[s.eventIndex++]);if(b.H===0)stop(s,"DEAD")}
- function advance(s,n,act){let start=s.t;for(let i=0;i<n&&s.t<cfg.horizon&&!s.outcome;i++){tick(s,act);if(s.transit?.interrupted)break}return s.t-start===n&&!s.outcome&&!s.transit?.interrupted}
- function duration(s,e){return Math.max(1,Math.ceil(e.minutes*(100000+12*mass(s.bag))*(s.body.S<1500?125:100)*(100+15*s.body.I)/(142000*10000)))}
- function tool(s,id,k){let x=s.bag.find(x=>x.id===id);ok(x&&def(x).tool===k&&x.charges>0,"tool unavailable");return x}
- function dispatch(state,cmd){validate(state);ok(state.phase==="ACTIVE"&&cmd&&typeof cmd.type==="string","invalid command/run");let s=copy(state),start=s.t,result="COMPLETED";
- const task=(n,act,done)=>{ok(int(n,1),"duration");if(advance(s,n,act)){if(done&&done()===false)result="FAILED"}else result="INCOMPLETE"};
- if(cmd.type==="abandon")stop(s,"ABANDONED");
- else if(s.transit&&cmd.type!=="retreat")throw Error("resolve interrupted movement");
- else if(cmd.type==="move"){let e=edges[cmd.edge];ok(e&&(e.a===s.loc||e.b===s.loc),"unknown connection");let to=e.a===s.loc?e.b:e.a;ok(s.geo.includes(to),"unknown destination; exploration deferred");ok(!s.knownBlocked[e.id]?.blocked,"known blocked");if(s.world.blocked[e.id])task(1,"work",()=>{s.knownBlocked[e.id]={blocked:true,at:s.t};return false});else{let n=duration(s,e);s.transit={edge:e.id,from:s.loc,to,duration:n,elapsed:0,interrupted:false,returning:false};s.loc="TRANSIT";s.setup=false;if(advance(s,n,"move")){s.loc=to;s.transit=null;observePlace(s)}else result=s.transit.interrupted?"INTERRUPTED":"INCOMPLETE"}}
- else if(cmd.type==="retreat"){ok(s.transit?.interrupted,"not interrupted");let tr=s.transit,n=tr.elapsed;ok(n>0,"no traversal");tr.returning=true;tr.interrupted=false;tr.elapsed=0;tr.duration=n;if(advance(s,n,"move")){s.loc=tr.from;s.transit=null;observePlace(s)}else result="INCOMPLETE"}
- else if(cmd.type==="wait"||cmd.type==="rest"){let p=cfg.places[s.loc];if(cmd.type==="rest")ok(p.rest||p.restWhenOpen&&s.observed[s.loc]?.open===true,"rest unavailable");task(cmd.minutes,cmd.type)}
- else if(cmd.type==="inspect")task(10,"work",()=>observePlace(s));
- else if(cmd.type==="radio"){tool(s,cmd.id,"radio").charges--;task(10,"work",()=>observe(s,"radio"))}
- else if(cmd.type==="search"){let p=s.world.places[s.loc];ok(s.observed[s.loc]?.access!==false,"known inaccessible");if(cfg.places[s.loc].dark)tool(s,cmd.id,"light").charges--;task(10,"work",()=>{observePlace(s,p.access!==false);return p.access!==false})}
- else if(cmd.type==="consume"){ok(Array.isArray(cmd.ids)&&cmd.ids.length>0&&new Set(cmd.ids).size===cmd.ids.length,"consume ids");let use=cmd.ids.map(id=>s.bag.find(x=>x.id===id));ok(use.every(x=>x&&def(x).effect),"missing consumable");task(5*use.length,"work",()=>{for(const x of use)for(const [k,n] of Object.entries(def(x).effect))s.body[k]=clamp(s.body[k]+n);s.bag=s.bag.filter(x=>!cmd.ids.includes(x.id))})}
- else if(cmd.type==="setup"){ok(cfg.places[s.loc].setup&&s.bag.some(x=>def(x).thermal),"no setup gear");task(30,"work",()=>{s.setup=true})}
- else if(cmd.type==="aid"){let x=s.bag.find(x=>x.id===cmd.id);ok(x&&def(x).treat===1&&s.body.I===1,"aid unavailable");task(10,"work",()=>{if(s.body.I!==1)return false;s.body.I=0;s.bag=s.bag.filter(y=>y.id!==x.id)})}
- else if(cmd.type==="acquire"){let p=s.world.places[s.loc];ok(cfg.places[s.loc].distribution||s.observed[s.loc]?.stock,"no known acquisition");ok(s.observed[s.loc]?.access!==false,"known inaccessible");ok(Array.isArray(cmd.kinds)&&cmd.kinds.length>0&&cmd.kinds.every(k=>own(cfg.items,k)),"invalid request");let want={};for(let k of cmd.kinds)want[k]=(want[k]||0)+1;let next=copy(s.bag);if(cmd.positions){for(let [i,k] of cmd.kinds.entries())next.push(make("acq:"+s.seq+":"+i,k,0,0));next=layout(next,cmd.positions)}else for(let [i,k] of cmd.kinds.entries()){next=fit(next,"acq:"+s.seq+":"+i,k);ok(next,"no space/weight")}ok(validBag(next),"invalid packing");task(5,"work",()=>{if(p.access===false||p.open===false||Object.entries(want).some(([k,n])=>(p.stock[k]||0)<n)){observePlace(s,p.access!==false);return false}for(const [k,n] of Object.entries(want))p.stock[k]-=n;s.bag=next;observePlace(s,true)})}
- else if(cmd.type==="repack"){let next=layout(s.bag,cmd.positions);ok(validBag(next),"invalid packing");task(5,"work",()=>{s.bag=next})}
- else throw Error("unsupported command");
- if(!s.outcome&&s.t===cfg.horizon)stop(s,s.transit?"SURVIVED_IN_TRANSIT":"SURVIVED");if(s.transit&&s.phase==="TERMINAL")s.transit.interrupted=true;s.history.push({seq:s.seq++,type:cmd.type,start,end:s.t,result});validate(s);return {state:s,result}
- }
- function view(s){validate(s);return copy({phase:s.phase,t:s.t,location:s.loc,transit:s.transit,body:s.body,bag:s.bag,weightG:mass(s.bag),occupied:area(s.bag),spent:s.spent,geo:s.geo.map(id=>({id,observation:s.observed[id]??null})),edges:cfg.edges.filter(e=>s.geo.includes(e.a)&&s.geo.includes(e.b)).map(e=>({...e,observation:s.knownBlocked[e.id]??null})),reports:s.reports,outcome:s.outcome,history:s.history})}
- function save(s){validate(s);return JSON.stringify(s)}
- function restore(raw){let s=JSON.parse(raw);validate(s);return s}
- return {prepare,dispatch,view,save,restore}
+import { createContract, SAVE_VERSION } from './contracts.mjs';
+
+/** Deterministic design prototype. State is private; render only view(state). */
+export function createEngine(input) {
+  // Validate before cloning: JSON.stringify silently discards invalid values.
+  const contract = createContract(input);
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const cfg = copy(input);
+  const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
+  const int = (value, min = 0) => Number.isSafeInteger(value) && value >= min;
+  const check = (condition, message) => { if (!condition) throw Error(message); };
+  const clamp = value => Math.max(0, Math.min(6000, value));
+  const bodyKeys = ['H', 'W', 'N', 'S', 'T'];
+  const edges = Object.fromEntries(cfg.edges.map(edge => [edge.id, edge]));
+  const events = [...cfg.events].sort((a, b) =>
+    a.at - b.at || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  for (const place of Object.values(cfg.places)) place.stock ??= {};
+
+  const definition = item => cfg.items[item.kind];
+  const mass = bag => cfg.bag.g + bag.reduce((sum, item) => sum + definition(item).g, 0);
+  const area = bag => bag.reduce((sum, item) => sum + definition(item).w * definition(item).h, 0);
+
+  function validBag(bag) {
+    if (!Array.isArray(bag)) return false;
+    const ids = new Set(), cells = new Set();
+    let grams = cfg.bag.g;
+    for (const item of bag) {
+      if (!item || !own(cfg.items, item.kind) || typeof item.id !== 'string' ||
+          !item.id || ids.has(item.id)) return false;
+      const def = definition(item);
+      if (!int(item.x) || !int(item.y) || item.x + def.w > cfg.bag.w ||
+          item.y + def.h > cfg.bag.h || !int(item.charges) ||
+          item.charges > (def.charges ?? 0)) return false;
+      ids.add(item.id);
+      grams += def.g;
+      for (let x = item.x; x < item.x + def.w; x++) {
+        for (let y = item.y; y < item.y + def.h; y++) {
+          const cell = x + ',' + y;
+          if (cells.has(cell)) return false;
+          cells.add(cell);
+        }
+      }
+    }
+    return Number.isSafeInteger(grams) && grams <= cfg.bag.maxG;
+  }
+
+  const makeItem = (id, kind, x, y) => ({ id, kind, x, y, charges: cfg.items[kind].charges ?? 0 });
+
+  function fit(bag, id, kind) {
+    for (let y = 0; y < cfg.bag.h; y++) {
+      for (let x = 0; x < cfg.bag.w; x++) {
+        const next = [...bag, makeItem(id, kind, x, y)];
+        if (validBag(next)) return next;
+      }
+    }
+    return null;
+  }
+
+  function layout(bag, positions) {
+    check(Array.isArray(positions) && positions.length === bag.length &&
+      positions.every(value => value && typeof value.id === 'string') &&
+      new Set(positions.map(value => value.id)).size === bag.length, 'layout');
+    return bag.map(item => {
+      const position = positions.find(value => value.id === item.id);
+      check(position, 'missing item');
+      return { ...item, x: position.x, y: position.y };
+    });
+  }
+
+  function validate(state) { contract.validateState(state, validBag); }
+
+  function prepare(rows = []) {
+    check(Array.isArray(rows) && rows.every(row => Array.isArray(row) &&
+      row.length === 4 && own(cfg.items, row[1])), 'purchase');
+    const bag = rows.map(([id, kind, x, y]) => makeItem(id, kind, x, y));
+    const spent = bag.reduce((sum, item) => sum + definition(item).p, 0);
+    check(validBag(bag) && int(spent) && spent <= cfg.budget, 'budget/packing');
+    const state = {
+      saveVersion: SAVE_VERSION, configBinding: contract.binding,
+      version: cfg.rulesVersion, scenario: cfg.id, scenarioVersion: cfg.version,
+      phase: 'ACTIVE', t: 0, loc: cfg.start,
+      body: copy(cfg.initial), minimum: copy(cfg.initial), bag, spent, setup: false,
+      world: { places: copy(cfg.places), blocked: {}, channels: {} },
+      geo: [...new Set([cfg.start, ...cfg.known])],
+      reports: copy(cfg.initialReports ?? []), observed: {}, knownBlocked: {},
+      eventIndex: 0, seq: 0, transit: null, outcome: null, history: [],
+    };
+    validate(state);
+    return state;
+  }
+
+  function observeReports(state, channel) {
+    const reports = own(state.world.channels, channel) ? state.world.channels[channel] : {};
+    for (const report of Object.values(reports)) {
+      if (!state.reports.some(value => value.id === report.id && value.at === report.at)) {
+        state.reports.push({ ...copy(report), receivedAt: state.t, channel });
+      }
+    }
+  }
+
+  function available(state) {
+    const place = state.world.places[state.loc];
+    return place && place.access !== false && place.open !== false;
+  }
+
+  // Status alone never refreshes an old stock snapshot or reads notices.
+  function observePlace(state, { stock = false, reports = false } = {}) {
+    if (!own(state.world.places, state.loc)) return;
+    const place = state.world.places[state.loc];
+    const previous = own(state.observed, state.loc) ? state.observed[state.loc] : null;
+    const observation = {
+      at: state.t, open: place.open ?? true, heat: place.heat ?? null,
+      access: place.access ?? true,
+    };
+    if (stock && available(state)) {
+      observation.stock = copy(place.stock);
+      observation.stockAt = state.t;
+    } else if (previous?.stock) {
+      observation.stock = copy(previous.stock);
+      observation.stockAt = previous.stockAt;
+    }
+    state.observed[state.loc] = observation;
+    if (reports && available(state)) observeReports(state, state.loc);
+  }
+
+  function applyEvent(state, event) {
+    let localStatusChanged = false;
+    for (const effect of event.effects) {
+      if (effect.type === 'stock') {
+        const stock = state.world.places[effect.place].stock;
+        const previous = own(stock, effect.item) ? stock[effect.item] : 0;
+        stock[effect.item] = Math.max(0, previous + effect.delta);
+      } else if (effect.type === 'place') {
+        state.world.places[effect.place][effect.field] = effect.value;
+        localStatusChanged ||= state.loc === effect.place;
+      } else if (effect.type === 'report') {
+        if (!own(state.world.channels, effect.channel)) state.world.channels[effect.channel] = {};
+        state.world.channels[effect.channel][effect.report.id] = { ...copy(effect.report), at: event.at };
+      } else if (effect.type === 'edge') {
+        state.world.blocked[effect.edge] = effect.blocked;
+      } else if (effect.type === 'injury') {
+        state.body.I = Math.max(state.body.I, effect.level);
+      }
+    }
+    return localStatusChanged;
+  }
+
+  function stop(state, reason) { state.phase = 'TERMINAL'; state.outcome = reason; }
+
+  function tick(state, activity) {
+    const body = state.body, kilograms = mass(state.bag) / 1000;
+    const place = state.world.places[state.loc];
+    const rates = {
+      wait: [3, 2, 5], rest: [2, 2, 12], work: [4, 3, -6],
+      move: [5, 4, -(12 + Math.ceil(2 * kilograms))],
+    }[activity];
+    const thermal = state.loc === 'TRANSIT' || activity === 'move' ? -18 :
+      (place.heat && place.heatedThermal !== undefined ? place.heatedThermal : place.thermal) +
+      (state.setup ? state.bag.reduce((sum, item) => sum + (definition(item).thermal ?? 0), 0) : 0);
+    const damage = (body.W === 0 ? 12 : 0) + (body.N === 0 ? 5 : 0) +
+      (body.T === 0 ? 12 : body.T < 1200 ? 8 : 0) +
+      (activity === 'move' && body.S === 0 ? 6 : 0) + 3 * body.I;
+    Object.assign(body, {
+      H: clamp(body.H - damage), W: clamp(body.W - rates[0]), N: clamp(body.N - rates[1]),
+      S: clamp(body.S + rates[2]), T: clamp(body.T + thermal),
+    });
+    for (const key of bodyKeys) state.minimum[key] = Math.min(state.minimum[key], body[key]);
+    state.t++;
+    if (state.transit && activity === 'move') state.transit.elapsed++;
+    let localStatusChanged = false;
+    while (state.eventIndex < events.length && events[state.eventIndex].at === state.t) {
+      localStatusChanged = applyEvent(state, events[state.eventIndex++]) || localStatusChanged;
+    }
+    // Process the complete timestamp before deciding whether an action can finish.
+    if (state.transit && !state.transit.returning &&
+        own(state.world.blocked, state.transit.edge) && state.world.blocked[state.transit.edge]) {
+      state.transit.interrupted = true;
+      state.knownBlocked[state.transit.edge] = { blocked: true, at: state.t };
+    }
+    if (localStatusChanged && !available(state)) state.setup = false;
+    if (localStatusChanged && activity !== 'rest') observePlace(state);
+    if (body.H === 0) stop(state, 'DEAD');
+  }
+
+  function advance(state, minutes, activity, interrupt = null) {
+    for (let elapsed = 0; elapsed < minutes && state.t < cfg.horizon; elapsed++) {
+      tick(state, activity);
+      if (state.outcome) return { result: 'INCOMPLETE', reason: 'DEAD' };
+      if (state.transit?.interrupted) return { result: 'INTERRUPTED', reason: 'ROUTE_BLOCKED' };
+      const reason = interrupt?.();
+      if (reason) return { result: 'INTERRUPTED', reason };
+      if (elapsed + 1 === minutes) return { result: 'COMPLETED' };
+    }
+    return { result: 'INCOMPLETE', reason: 'HORIZON' };
+  }
+
+  function movementDuration(state, edge) {
+    return Math.max(1, Math.ceil(edge.minutes * (100000 + 12 * mass(state.bag)) *
+      (state.body.S < 1500 ? 125 : 100) * (100 + 15 * state.body.I) / (142000 * 10000)));
+  }
+
+  function getTool(state, id, kind) {
+    const item = state.bag.find(value => value.id === id);
+    check(item && definition(item).tool === kind && item.charges > 0, 'tool unavailable');
+    return item;
+  }
+
+  function knownFacilityAvailable(state) {
+    const observation = own(state.observed, state.loc) ? state.observed[state.loc] : null;
+    check(observation?.access !== false && observation?.open !== false, 'known unavailable facility');
+  }
+
+  function knownIncidentEdge(state, id) {
+    check(typeof id === 'string' && own(edges, id), 'unknown connection');
+    const edge = edges[id];
+    check(edge.a === state.loc || edge.b === state.loc, 'unknown connection');
+    const to = edge.a === state.loc ? edge.b : edge.a;
+    check(state.geo.includes(to), 'unknown destination; exploration deferred');
+    return { edge, to };
+  }
+
+  function dispatch(state, command) {
+    validate(state);
+    check(state.phase === 'ACTIVE' && command && typeof command.type === 'string', 'invalid command/run');
+    const next = copy(state), start = next.t;
+    let outcome = { result: 'COMPLETED' };
+
+    function task(minutes, activity, complete, interrupt = null) {
+      check(int(minutes, 1), 'duration');
+      outcome = advance(next, minutes, activity, interrupt);
+      if (outcome.result === 'COMPLETED' && complete?.() === false) outcome = { result: 'FAILED' };
+    }
+
+    function facilityTask(minutes, activity, complete) {
+      check(int(minutes, 1), 'duration');
+      if (!available(next)) {
+        // Hidden truth is discovered through an attempt, never a free error.
+        task(1, 'work', () => { observePlace(next); return false; });
+        return;
+      }
+      task(minutes, activity, complete, () => {
+        if (available(next)) return null;
+        observePlace(next);
+        return 'FACILITY_UNAVAILABLE';
+      });
+    }
+
+    if (command.type === 'abandon') {
+      stop(next, 'ABANDONED');
+    } else if (next.transit && command.type !== 'retreat') {
+      throw Error('resolve interrupted movement');
+    } else if (command.type === 'move') {
+      const { edge, to } = knownIncidentEdge(next, command.edge);
+      check(!(own(next.knownBlocked, edge.id) && next.knownBlocked[edge.id].blocked), 'known blocked');
+      if (own(next.world.blocked, edge.id) && next.world.blocked[edge.id]) {
+        task(1, 'work', () => {
+          next.knownBlocked[edge.id] = {
+            blocked: own(next.world.blocked, edge.id) && next.world.blocked[edge.id], at: next.t,
+          };
+          return false;
+        });
+      } else {
+        const minutes = movementDuration(next, edge);
+        next.transit = { edge: edge.id, from: next.loc, to, duration: minutes, elapsed: 0, interrupted: false, returning: false };
+        next.loc = 'TRANSIT';
+        next.setup = false;
+        outcome = advance(next, minutes, 'move');
+        if (outcome.result === 'COMPLETED') {
+          // Nodes include the vicinity/entrance. Opening is a service condition.
+          next.loc = to;
+          next.transit = null;
+          observePlace(next, { reports: true });
+        }
+      }
+    } else if (command.type === 'retreat') {
+      check(next.transit?.interrupted && !next.transit.returning, 'not interrupted');
+      const transit = next.transit, minutes = transit.elapsed;
+      check(minutes > 0, 'no traversal');
+      transit.returning = true;
+      transit.interrupted = false;
+      transit.elapsed = 0;
+      transit.duration = minutes;
+      outcome = advance(next, minutes, 'move');
+      if (outcome.result === 'COMPLETED') {
+        next.loc = transit.from;
+        next.transit = null;
+        observePlace(next, { reports: true });
+      }
+    } else if (command.type === 'inspectEdge') {
+      const { edge } = knownIncidentEdge(next, command.edge);
+      task(5, 'work', () => {
+        next.knownBlocked[edge.id] = {
+          blocked: own(next.world.blocked, edge.id) && next.world.blocked[edge.id], at: next.t,
+        };
+      });
+    } else if (command.type === 'wait') {
+      task(command.minutes, 'wait');
+    } else if (command.type === 'rest') {
+      knownFacilityAvailable(next);
+      const place = cfg.places[next.loc];
+      check(place.rest || place.restWhenOpen && next.observed[next.loc]?.open === true, 'rest unavailable');
+      facilityTask(command.minutes, 'rest');
+    } else if (command.type === 'inspect') {
+      task(10, 'work', () => observePlace(next, { reports: true }));
+    } else if (command.type === 'radio') {
+      getTool(next, command.id, 'radio').charges--;
+      task(10, 'work', () => observeReports(next, 'radio'));
+    } else if (command.type === 'search') {
+      knownFacilityAvailable(next);
+      if (cfg.places[next.loc].dark) getTool(next, command.id, 'light').charges--;
+      facilityTask(10, 'work', () => observePlace(next, { stock: true, reports: true }));
+    } else if (command.type === 'consume') {
+      check(Array.isArray(command.ids) && command.ids.length > 0 &&
+        new Set(command.ids).size === command.ids.length, 'consume ids');
+      const used = command.ids.map(id => next.bag.find(item => item.id === id));
+      check(used.every(item => item && definition(item).effect), 'missing consumable');
+      task(5 * used.length, 'work', () => {
+        for (const item of used) {
+          for (const [key, amount] of Object.entries(definition(item).effect)) {
+            next.body[key] = clamp(next.body[key] + amount);
+          }
+        }
+        next.bag = next.bag.filter(item => !command.ids.includes(item.id));
+      });
+    } else if (command.type === 'setup') {
+      knownFacilityAvailable(next);
+      check(cfg.places[next.loc].setup && next.bag.some(item => definition(item).thermal), 'no setup gear');
+      facilityTask(30, 'work', () => { next.setup = true; });
+    } else if (command.type === 'aid') {
+      const item = next.bag.find(value => value.id === command.id);
+      check(item && definition(item).treat === 1 && next.body.I === 1, 'aid unavailable');
+      task(10, 'work', () => {
+        if (next.body.I !== 1) return false;
+        next.body.I = 0;
+        next.bag = next.bag.filter(value => value.id !== item.id);
+      });
+    } else if (command.type === 'acquire') {
+      knownFacilityAvailable(next);
+      check(cfg.places[next.loc].distribution || next.observed[next.loc]?.stock, 'no known acquisition');
+      check(Array.isArray(command.kinds) && command.kinds.length > 0 &&
+        command.kinds.every(kind => own(cfg.items, kind)), 'invalid request');
+      const wanted = new Map();
+      for (const kind of command.kinds) wanted.set(kind, (wanted.get(kind) ?? 0) + 1);
+      let bag = copy(next.bag);
+      const ids = new Set(bag.map(item => item.id));
+      const additions = command.kinds.map((kind, index) => {
+        let candidate = index;
+        let id = 'acq:' + next.seq + ':' + candidate;
+        while (ids.has(id)) id = 'acq:' + next.seq + ':' + ++candidate;
+        ids.add(id);
+        return { id, kind };
+      });
+      if (command.positions) {
+        for (const item of additions) bag.push(makeItem(item.id, item.kind, 0, 0));
+        bag = layout(bag, command.positions);
+      } else {
+        for (const item of additions) {
+          bag = fit(bag, item.id, item.kind);
+          check(bag, 'no space/weight');
+        }
+      }
+      check(validBag(bag), 'invalid packing');
+      facilityTask(5, 'work', () => {
+        const stock = next.world.places[next.loc].stock;
+        if ([...wanted].some(([kind, amount]) => (own(stock, kind) ? stock[kind] : 0) < amount)) {
+          observePlace(next, { stock: true, reports: true });
+          return false;
+        }
+        for (const [kind, amount] of wanted) stock[kind] -= amount;
+        next.bag = bag;
+        observePlace(next, { stock: true, reports: true });
+      });
+    } else if (command.type === 'repack') {
+      const bag = layout(next.bag, command.positions);
+      check(validBag(bag), 'invalid packing');
+      task(5, 'work', () => { next.bag = bag; });
+    } else {
+      throw Error('unsupported command');
+    }
+
+    if (!next.outcome && next.t === cfg.horizon) stop(next, next.transit ? 'SURVIVED_IN_TRANSIT' : 'SURVIVED');
+    if (next.transit && next.phase === 'TERMINAL') next.transit.interrupted = true;
+    const entry = { seq: next.seq++, type: command.type, start, end: next.t, result: outcome.result };
+    if (outcome.reason) entry.reason = outcome.reason;
+    next.history.push(entry);
+    validate(next);
+    return { state: next, ...outcome };
+  }
+
+  function view(state) {
+    validate(state);
+    return copy({
+      phase: state.phase, t: state.t, location: state.loc, transit: state.transit,
+      body: state.body, bag: state.bag, weightG: mass(state.bag), occupied: area(state.bag), spent: state.spent,
+      geo: state.geo.map(id => ({ id, observation: own(state.observed, id) ? state.observed[id] : null })),
+      edges: cfg.edges.filter(edge => state.geo.includes(edge.a) && state.geo.includes(edge.b))
+        .map(edge => ({ id: edge.id, a: edge.a, b: edge.b, minutes: edge.minutes,
+          observation: own(state.knownBlocked, edge.id) ? state.knownBlocked[edge.id] : null })),
+      reports: state.reports, outcome: state.outcome, history: state.history,
+    });
+  }
+
+  return {
+    prepare, dispatch, view,
+    save: state => contract.save(state, validBag),
+    restore: raw => contract.restore(raw, validBag),
+  };
 }
