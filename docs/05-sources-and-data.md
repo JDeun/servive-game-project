@@ -288,3 +288,7 @@ S78~S82와 S31의 공개 HTML 보완은 [연구 28](28-scenarios-events-and-long
 ## R09 v0.1 보완 출처
 
 S83~S87의 공식 개발 기록/소개 및 공개 학술 초록은 [연구 29](29-progression-economy-and-replay-study.md#7-출처-및-한계)에 정리했다. 역사적 Against the Storm 개발 기록, Into the Breach, The Long Dark, Hades 및 게임 동기 연구. 실제 원작 플레이/내부 알고리즘·이용자 동기 검증은 하지 않았다.
+
+## U30 / R10 보완 출처
+
+S88~96 인물·직업/개인 필요 및 가방 사양 자료는 [연구 30](30-character-background-and-container-study.md#6-출처-2026-11-30-확인), S97~99와 기존 S21d/S56 접근성/사용성은 [연구 31](31-ux-onboarding-and-playtest-study.md#6-출처-확인일-2026-11-30)에 기록한다. 제조사/판매자 공개 사양은 실제 내구 시험 또는 외형별 약탈 위험 증거 아님. 사람 관찰·임상/법적/접근성 인증 미실행.

@@ -238,3 +238,7 @@ function auditPolicies(catalogue){
 // const catalogue = auditCatalogue(cfg);
 // console.log(JSON.stringify({catalogue, policy: auditPolicies(catalogue)}, null, 2));
 ```
+
+## U30 가방 선택과 준비 예산 비교
+
+[연구 30](30-character-background-and-container-study.md)의 가상 A/B/C 가방 가격을 기존 100P에 포함하는 9개 정적 비교를 추가했다. 가방을 기본 제공하거나 미리 소유하는 방식과 별도 구매 방식은 비교 후보, 기존 R09의 6×4/8kg 카탈로그 전수 결과와 혼합하지 않는다. 실제 제품 가격/물성·사회적 사건 확률·게임 밸런스 확정 아님.
