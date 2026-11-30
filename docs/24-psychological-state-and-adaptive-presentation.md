@@ -111,3 +111,7 @@ Frostpunk의 누적 변화에 따른 연출이라는 원리를 차용한다. 원
 - S56 W3C, [WCAG 2.2](https://www.w3.org/TR/wcag/#timing-adjustable), [Understanding Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html). 웹 접근성 기준의 원리 참고, 예외의 적용/게임의 준수 여부는 미판정.
 
 기존 시제품과 계수는 보존하고 개발 동결을 유지한다. R05/R06/R08/R10/R11은 열어 둔다.
+
+## R06 사회·정보 연구 연결
+
+[연구 25](25-social-agents-and-information-study.md)에서 관계·필요·지원/약속의 실제 이행과 인물별 관측/전달을 정신적 부담의 원인 후보로 구분한다. 관계/정서와 실제 가능 행동, 객관적 보고와 주관 표현은 분리. 실제 심리 계수와 오디오/타이머를 변경하지 않는다.
