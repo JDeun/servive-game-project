@@ -176,3 +176,7 @@ Core는 `state.setup`이 참일 때 가방에 있는 모든 `thermal` 값을 더
 - S50 CDC, [Personal Needs](https://www.cdc.gov/prepare-your-health/take-action/personal-needs.html) (2024-04-18). 개인별 필요의 다양성.
 
 R05에는 실제 품목 표본 조사, 부상/질환·회복 및 위생/장기 모델의 근거 보완, 인물 역할과 상태/장비 후보의 사용자 검토, V-R05-1~6 비교와 실제 플레이 관찰이 남아 있다. 이슈 #7을 닫지 않는다. 연구 결과를 승인된 제품 수치나 개발 동결 해제로 처리하지 않는다.
+
+## U25 정신 상태 후속 연구
+
+[연구 24](24-psychological-state-and-adaptive-presentation.md)에서 R05 수면/즉시 피로/건강·자원/환경과 급성 긴장·누적 인지 부담·정서 부담·지원/회복 후보의 연결을 검토한다. 동일 원인에 대한 벌점 중복을 피하며 실제 정신질환/폭력성을 예측하지 않는다. 기존 생존 수치와 코어는 보존한다.
