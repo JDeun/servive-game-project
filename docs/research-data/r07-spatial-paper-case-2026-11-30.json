@@ -1,0 +1,173 @@
+{
+  "study_id": "R07-PG-SPATIAL-PAPER-v0.1",
+  "date": "2026-11-30",
+  "timezone": "Asia/Seoul",
+  "kind": "author_defined_fictional_paper_case",
+  "execution_status": "arithmetic_review_only",
+  "product_engine_executed": false,
+  "human_participants": 0,
+  "actual_geodata_used": false,
+  "mass_kg": 6,
+  "start_minute": 540,
+  "service_arrival_cutoff_minute": 580,
+  "conditions": [
+    "fresh",
+    "tired"
+  ],
+  "nodes": {
+    "H": "집",
+    "A": "계단부",
+    "B": "다리 입구",
+    "Q": "임시거처",
+    "S": "지원소"
+  },
+  "edges": [
+    {
+      "id": "HA",
+      "from": "H",
+      "to": "A",
+      "bidirectional": true,
+      "minutes": {
+        "fresh": 12,
+        "tired": 24
+      }
+    },
+    {
+      "id": "AS",
+      "from": "A",
+      "to": "S",
+      "bidirectional": true,
+      "minutes": {
+        "fresh": 10,
+        "tired": 22
+      }
+    },
+    {
+      "id": "HB",
+      "from": "H",
+      "to": "B",
+      "bidirectional": true,
+      "minutes": {
+        "fresh": 14,
+        "tired": 18
+      }
+    },
+    {
+      "id": "BS",
+      "from": "B",
+      "to": "S",
+      "bidirectional": true,
+      "minutes": {
+        "fresh": 16,
+        "tired": 20
+      }
+    },
+    {
+      "id": "HQ",
+      "from": "H",
+      "to": "Q",
+      "bidirectional": true,
+      "minutes": {
+        "fresh": 8,
+        "tired": 10
+      }
+    },
+    {
+      "id": "QB",
+      "from": "Q",
+      "to": "B",
+      "bidirectional": true,
+      "minutes": {
+        "fresh": 12,
+        "tired": 14
+      }
+    }
+  ],
+  "fixed_assumptions": [
+    "All edges, costs and facility status are public in basic A/B and closure C.",
+    "Condition stays fixed throughout each card; these times already include its assumed effect.",
+    "Service eligibility requires arrival at or before 09:40; receiving resources is outside the card.",
+    "Q remains available as a destination during the card, without guaranteed long-term survival.",
+    "Route estimates are author-defined game minutes, not real travel/physiological predictions.",
+    "No participant data, product implementation, GPS execution or balancing validation.",
+    "The 6kg carried load satisfies the bag's structural and packing constraints; no damage or rearrangement occurs.",
+    "H may be used for staying; Q is an alternative, not the unique survival plan.",
+    "Arrival at or before the service cutoff qualifies immediately with 0 extra processing minutes; later resource receipt is out of scope."
+  ],
+  "fog_case": {
+    "condition": "tired",
+    "chosen_first_edge": "HB",
+    "closure_edge": "BS",
+    "closure_minute": 550,
+    "closure_known_at_start": false,
+    "observe_on_arrival_at": "B",
+    "fallback_edge": "QB",
+    "report_observed_minute": 520,
+    "report_received_minute": 530,
+    "report_content": "BS passable at 08:40; received at 08:50",
+    "additional_observation_minutes": 0
+  },
+  "calculated": {
+    "fresh_routes": [
+      {
+        "path": "H-A-S",
+        "minutes": 22,
+        "arrival_minute": 562,
+        "meets_cutoff": true
+      },
+      {
+        "path": "H-B-S",
+        "minutes": 30,
+        "arrival_minute": 570,
+        "meets_cutoff": true
+      },
+      {
+        "path": "H-Q-B-S",
+        "minutes": 36,
+        "arrival_minute": 576,
+        "meets_cutoff": true
+      }
+    ],
+    "tired_routes": [
+      {
+        "path": "H-B-S",
+        "minutes": 38,
+        "arrival_minute": 578,
+        "meets_cutoff": true
+      },
+      {
+        "path": "H-Q-B-S",
+        "minutes": 44,
+        "arrival_minute": 584,
+        "meets_cutoff": false
+      },
+      {
+        "path": "H-A-S",
+        "minutes": 46,
+        "arrival_minute": 586,
+        "meets_cutoff": false
+      }
+    ],
+    "tired_closed_BS_routes": [
+      {
+        "path": "H-A-S",
+        "minutes": 46,
+        "arrival_minute": 586,
+        "meets_cutoff": false
+      }
+    ],
+    "tired_shelter_arrival_minute": 550,
+    "fog": {
+      "arrival_B_minute": 558,
+      "arrival_Q_minute": 572,
+      "spent_before_observation_minutes": 18,
+      "arrival_H_after_return_minute": 576
+    }
+  },
+  "known_closure_case": {
+    "condition": "tired",
+    "closed_edge": "BS",
+    "closure_before_start": true,
+    "closure_known_at_start": true
+  }
+}
