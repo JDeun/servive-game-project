@@ -233,6 +233,20 @@
 
 S15~S17 확인일은 2026-11-30. 위 자료는 세부 사양의 채택이나 API 실연동 성공을 뜻하지 않는다.
 
+<a id="s18"></a>
+### S18. This War of Mine — 11 bit studios
+
+- 원문: [개발사 공식 소개](https://11bitstudios.com/games/this-war-of-mine/), [개발사/배급사 Steam 소개](https://store.steampowered.com/app/282070/This_War_of_Mine/), [개발사 IR 공식 설명](https://ir.11bitstudios.com/en/news/twom-will-debut-on-the-next-hardware-platform/).
+- 확인일: 2026-11-30. 포위된 도시의 민간인 집단, 물자 부족, 위험, 생존 과정의 어려운 선택을 다룬다.
+- 적용: U17의 정서 및 민간인 생존 관점. [정서·서사·연출 방향](12-narrative-tone.md)의 설계 제안은 원작 전체 규칙의 채택이나 교육/의학적 근거가 아니다.
+
+<a id="s19"></a>
+### S19. Frostpunk (2018) — 11 bit studios
+
+- 원문: [개발사 공식 소개](https://11bitstudios.com/games/frostpunk/), [개발사/배급사 Steam 소개](https://store.steampowered.com/app/323190/Frostpunk/), [2018-04-22 추가 시나리오 및 출시 개발 기록](https://store.steampowered.com/news/posts/?appids=323190&enddate=1537362073&feed=steam_community_announcements), [2018-11-19 무한 모드 출시 기록](https://store.steampowered.com/news/posts/?appids=323190&enddate=1549461995&feed=steam_community_announcements).
+- 확인일: 2026-11-30. 도시의 인구와 인프라를 관리하는 사회 생존 게임. 추가 시나리오 The Arks 및 Refugees는 서로 다른 제약과 목표를 제시하며, 무한 모드가 무료 업데이트로 도입되었다. 현재 공식 Steam 소개는 Endurance, Builders, Serenity의 서로 다른 무한 모드 방식을 설명한다. 초기 출시 기록의 두 방식과 현재 세 방식을 구분한다.
+- 적용: 생존 선택의 누적 비용과 공동체의 상태, 유한 시나리오와 장기 생존 모드의 역할을 비교한다. [시나리오·무한 생존 모드](14-game-modes.md). 도시 건설·법률·희망/불만 수치·실시간 조작·건설 중심 플레이의 채택이 아니다. Frostpunk 2나 Frostpunk: 1886과 구분한다.
+
 ## 5. 다음 갱신 시 남길 기록
 
 - 실제 채택한 데이터의 공급자·버전·수집 시각·공간 범위·이용 조건.

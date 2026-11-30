@@ -1,0 +1,332 @@
+{
+  "id": "winter-demo",
+  "version": "1",
+  "rulesVersion": "mechanics-v0.1",
+  "horizon": 1440,
+  "budget": 100,
+  "bag": {
+    "g": 650,
+    "maxG": 8000,
+    "w": 6,
+    "h": 4
+  },
+  "initial": {
+    "H": 6000,
+    "W": 3900,
+    "N": 3600,
+    "S": 5400,
+    "T": 4800,
+    "I": 0
+  },
+  "start": "H",
+  "items": {
+    "water": {
+      "p": 10,
+      "g": 550,
+      "w": 1,
+      "h": 2,
+      "effect": {
+        "W": 1800
+      }
+    },
+    "food": {
+      "p": 10,
+      "g": 300,
+      "w": 1,
+      "h": 1,
+      "effect": {
+        "N": 1680
+      }
+    },
+    "blanket": {
+      "p": 20,
+      "g": 600,
+      "w": 2,
+      "h": 2,
+      "thermal": 6
+    },
+    "radio": {
+      "p": 15,
+      "g": 250,
+      "w": 2,
+      "h": 1,
+      "charges": 2,
+      "tool": "radio"
+    },
+    "light": {
+      "p": 15,
+      "g": 200,
+      "w": 1,
+      "h": 2,
+      "charges": 2,
+      "tool": "light"
+    },
+    "gloves": {
+      "p": 10,
+      "g": 100,
+      "w": 1,
+      "h": 1
+    },
+    "mat": {
+      "p": 20,
+      "g": 800,
+      "w": 2,
+      "h": 3,
+      "thermal": 4
+    },
+    "aid": {
+      "p": 15,
+      "g": 300,
+      "w": 1,
+      "h": 2,
+      "treat": 1
+    }
+  },
+  "places": {
+    "H": {
+      "thermal": -9,
+      "setup": true,
+      "rest": true,
+      "stock": {}
+    },
+    "C": {
+      "thermal": -6,
+      "dark": true,
+      "stock": {
+        "water": 1,
+        "food": 1
+      }
+    },
+    "M": {
+      "thermal": -3,
+      "rest": true,
+      "distribution": true,
+      "stock": {
+        "mat": 0,
+        "water": 0,
+        "food": 0
+      }
+    },
+    "G": {
+      "thermal": -6,
+      "heatedThermal": 8,
+      "heat": false,
+      "open": false,
+      "restWhenOpen": true,
+      "distribution": true,
+      "stock": {
+        "water": 0,
+        "food": 0
+      }
+    },
+    "R": {
+      "thermal": -18,
+      "stock": {}
+    }
+  },
+  "edges": [
+    {
+      "id": "CH",
+      "a": "C",
+      "b": "H",
+      "minutes": 30
+    },
+    {
+      "id": "CM",
+      "a": "C",
+      "b": "M",
+      "minutes": 15
+    },
+    {
+      "id": "HM",
+      "a": "H",
+      "b": "M",
+      "minutes": 15
+    },
+    {
+      "id": "GM",
+      "a": "G",
+      "b": "M",
+      "minutes": 75
+    },
+    {
+      "id": "HR",
+      "a": "H",
+      "b": "R",
+      "minutes": 60
+    },
+    {
+      "id": "GR",
+      "a": "G",
+      "b": "R",
+      "minutes": 60
+    }
+  ],
+  "known": [
+    "H",
+    "C",
+    "M",
+    "G",
+    "R"
+  ],
+  "initialReports": [
+    {
+      "id": "planR",
+      "text": "역 앞 집결 예정",
+      "at": 0,
+      "source": "notice"
+    }
+  ],
+  "events": [
+    {
+      "at": 20,
+      "id": "broadcast",
+      "effects": [
+        {
+          "type": "report",
+          "channel": "radio",
+          "report": {
+            "id": "unconfirmedR",
+            "text": "운행 미확인",
+            "source": "broadcast"
+          }
+        }
+      ]
+    },
+    {
+      "at": 45,
+      "id": "consumeC",
+      "effects": [
+        {
+          "type": "stock",
+          "place": "C",
+          "item": "water",
+          "delta": -1
+        },
+        {
+          "type": "stock",
+          "place": "C",
+          "item": "food",
+          "delta": -1
+        }
+      ]
+    },
+    {
+      "at": 70,
+      "id": "cancelR",
+      "effects": [
+        {
+          "type": "report",
+          "channel": "radio",
+          "report": {
+            "id": "cancelR",
+            "text": "운행 취소",
+            "source": "operator"
+          }
+        },
+        {
+          "type": "report",
+          "channel": "M",
+          "report": {
+            "id": "cancelR",
+            "text": "운행 취소",
+            "source": "operator"
+          }
+        },
+        {
+          "type": "report",
+          "channel": "R",
+          "report": {
+            "id": "cancelR",
+            "text": "운행 취소",
+            "source": "operator"
+          }
+        }
+      ]
+    },
+    {
+      "at": 75,
+      "id": "matM",
+      "effects": [
+        {
+          "type": "stock",
+          "place": "M",
+          "item": "mat",
+          "delta": 1
+        },
+        {
+          "type": "report",
+          "channel": "M",
+          "report": {
+            "id": "planG",
+            "text": "지원 거점 개방 예정",
+            "source": "local"
+          }
+        }
+      ]
+    },
+    {
+      "at": 180,
+      "id": "openG",
+      "effects": [
+        {
+          "type": "place",
+          "place": "G",
+          "field": "open",
+          "value": true
+        },
+        {
+          "type": "place",
+          "place": "G",
+          "field": "heat",
+          "value": true
+        },
+        {
+          "type": "report",
+          "channel": "G",
+          "report": {
+            "id": "openG",
+            "text": "지원 거점 개방",
+            "source": "local"
+          }
+        }
+      ]
+    },
+    {
+      "at": 840,
+      "id": "rationM",
+      "effects": [
+        {
+          "type": "stock",
+          "place": "M",
+          "item": "water",
+          "delta": 1
+        },
+        {
+          "type": "stock",
+          "place": "M",
+          "item": "food",
+          "delta": 1
+        }
+      ]
+    },
+    {
+      "at": 840,
+      "id": "rationG",
+      "effects": [
+        {
+          "type": "stock",
+          "place": "G",
+          "item": "water",
+          "delta": 1
+        },
+        {
+          "type": "stock",
+          "place": "G",
+          "item": "food",
+          "delta": 1
+        }
+      ]
+    }
+  ]
+}
