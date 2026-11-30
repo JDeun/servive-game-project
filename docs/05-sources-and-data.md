@@ -280,3 +280,7 @@ S57~S63의 사회행동·사회적 자본·공동체 회복·인도주의·주�
 ## U27 / R07 보완 출처
 
 S64~S65 상실·죄책감의 공개 설명은 [26](26-companion-conflict-and-loss.md#4-출처-및-한계), S66~S77 지도/라이선스/공공데이터/날씨·위치권한·법령/H3는 [27](27-location-data-and-exploration-study.md#7-자료-출처와-제한)에 기록. V-World 공식 원문 직접 열기 실패, 개별 권리·실제 호출·원자료/현행 법적 적용 미확인. 법률·임상 적합성 확인 또는 현실 재난 안전 예측 아님.
+
+## R08 v0.1 보완 출처
+
+S78~S82와 S31의 공개 HTML 보완은 [연구 28](28-scenarios-events-and-long-term-world-study.md#8-출처-및-한계)에 기록한다. Frostpunk 개발 공지/공식 소개, RimWorld의 사건 공급 방식, The Long Dark/60 Seconds!의 모드/작성 이야기, UNDRR의 회복 개념과 ICRC 공개 소개. 원작 플레이/내부 구현·실제 재난 피해/기간 검증 아님.
