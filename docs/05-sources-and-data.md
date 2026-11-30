@@ -284,3 +284,7 @@ S64~S65 상실·죄책감의 공개 설명은 [26](26-companion-conflict-and-los
 ## R08 v0.1 보완 출처
 
 S78~S82와 S31의 공개 HTML 보완은 [연구 28](28-scenarios-events-and-long-term-world-study.md#8-출처-및-한계)에 기록한다. Frostpunk 개발 공지/공식 소개, RimWorld의 사건 공급 방식, The Long Dark/60 Seconds!의 모드/작성 이야기, UNDRR의 회복 개념과 ICRC 공개 소개. 원작 플레이/내부 구현·실제 재난 피해/기간 검증 아님.
+
+## R09 v0.1 보완 출처
+
+S83~S87의 공식 개발 기록/소개 및 공개 학술 초록은 [연구 29](29-progression-economy-and-replay-study.md#7-출처-및-한계)에 정리했다. 역사적 Against the Storm 개발 기록, Into the Breach, The Long Dark, Hades 및 게임 동기 연구. 실제 원작 플레이/내부 알고리즘·이용자 동기 검증은 하지 않았다.

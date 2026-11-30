@@ -1,0 +1,240 @@
+# R09 회차 경제·해금·난이도·재플레이 밸런스 연구 v0.1
+
+- 기준일: 2026-11-30 / Asia/Seoul. [R09 #11](https://github.com/JDeun/servive-game-project/issues/11), [상위 R00 #2](https://github.com/JDeun/servive-game-project/issues/2).
+- 기준 커밋: `4a935268b7a2d08c3aa60fcefc9dea1a67c71c34`. [시스템 구상 §8](02-systems-design.md), [결정 기록](03-decisions-and-open-questions.md), [감도 실험](17-sensitivity-experiments.md), [물품/상태 연구](23-survival-character-and-items-study.md), [사회/정보](25-social-agents-and-information-study.md), [지도/생활권](27-location-data-and-exploration-study.md), [장기 세계](28-scenarios-events-and-long-term-world-study.md).
+- 사용자 방향 D05(다회차 보상→시작 물품), D14(가격/중량/구매 한도), D16(구매는 시작 준비에서만), D19(공간 배치)를 유지한다. D06의 상한/무작위 후보/재추첨과 P03/P04의 누적 해금·준비예산 분리/기본 대응 후보 보장은 검토안이다. 100P·후보 6개·5P 재추첨·최대 2회는 과거의 예시이며, 이번 연구의 비교값도 최종 확정이 아니다.
+- F=자료 확인, I=해석, H=설계 가설, V=후속 검증. 공개 개발 자료/학술 초록 및 실제 기존 JSON에서의 정적 조합 열거, 축약 경제 장부 계산만 수행했다. 제품 코드 변경, 새 Core 실행, 실제 사람의 플레이, 실제 현금 결제/확률형 상품 및 시장 검증 없음. 기능 개발 동결 유지.
+
+## 1. 참고작과 동기 연구
+
+| 근거 | F: 확인한 사실 | I/H: 적용 범위 |
+| --- | --- | --- |
+| S83 Against the Storm | 개발사의 2023-06-22 Cycles Reforged(0.53.1) 기록은 기본 출발 예산과 주기 단위의 예비 출발 예산을 구분하고, 짧은 승리/패배의 진행 우회 문제를 보완한 변경을 명시한다. 2022 초기 접근 Progression/Prestige 기록은 해금·영구 강화·난이도 진행의 구분을 다룬다. | 경제의 수명·진행 조건·우회를 분리한다. 건설 게임의 영구 강화/희생·보상 배수, 구체적인 주기 페널티를 우리 게임에 그대로 옮기지 않는다. 역사적 패치의 의도를 확인한 것이며 현재 버전의 실제 전수 비교 아님. |
+| S84 Into the Breach | Subset Games 공식 Advanced Edition은 다른 부대·무기·목표·난이도 관련 추가 콘텐츠를 소개한다. 2022 공식 패치 기록은 코인으로 부대를 해금하는 비용 조정을 설명한다. | 강화 대신 선택 가능한 시작 전략을 확장하는 사례. 모든 부대가 동등하거나 최적 균형이라는 근거 아님. 전투 역할/보상 시스템을 복제하지 않는다. |
+| S85 The Long Dark | 공식 Survival Mode 소개는 목표형 Challenge, 장기 이득을 주는 Feats, 경험 난이도 및 Custom Mode를 소개한다. | 연습/별도 목표와 자유 생존의 차이, 난이도 선택을 비교한다. 정확한 최신 Feat 해금 조건/난이도별 제한은 직접 확인하지 않았다. 생존 시간/노출·고통을 반복 달성 과제로 이식하지 않는다. |
+| S86 Hades | 공식 FAQ 및 2019-12 업데이트 공지는 영구 진행, 선택형 난이도 보조 God Mode 및 사망 이후 보조 강화와 다른 도전 방식이 있음을 설명한다. | 좌절 완화와 자율적인 도전의 원리 참고. 이 작품의 죽음/부활 서사와 달리 우리 게임에서 사망 자체에 경제적 보상을 지급하는 방식은 배제 후보. 보조 설정은 명시적 옵션으로 비교. |
+| S87 Ryan·Rigby·Przybylski(2006) | 4개 연구의 초록은 게임 내 지각된 자율성·유능감·관계성이 즐거움/선호/향후 플레이와 연관될 수 있음을 설명한다. | 포인트의 양만으로 재플레이 동기를 평가하지 않는다. 전략 발견·선택 이유·관계 경험과 재도전 의사를 별도 관찰한다. 우리 제품에서의 인과/효과 크기를 입증하지 않음. |
+
+## 2. 경제의 세 층을 분리하는 비교안 (H)
+
+| 층 | 목적 | 수명 |
+| --- | --- | --- |
+| ProfileProgress (누적 성장) | 첫 완료/새로운 상황 경험에 대한 기록, 조건 충족 시 해금 포인트·콘텐츠/장비 후보 확장 | 회차 밖. 가상 화폐이며 현실 돈과 연결하지 않음 |
+| PreparationBudget (준비 예산) | 처음 준비할 때 품목 가격과 선택적 재추첨에 지출하는 한도 | 해당 준비/회차만, 게임 시작과 동시에 구매 종료 |
+| RunAssets (회차 물자) | 휴대·착용·설치·거점 보관 및 실제 자원 흐름 | 회차 내부. 재난 진행 중 수집/배급/동의 제공 등으로 변화 |
+
+비교 정책 A: 누적 포인트로 준비 예산을 늘리는 수직 성장. 이전 성과의 가치를 명확히 주지만 초반 실패의 악순환, 비축·중량이 늘어나는 지배 전략과 난이도 비교 왜곡 위험.
+B: 같은 시나리오/난이도의 고정 준비 예산 + 누적 포인트로 대체 장비/구성/시나리오를 해금하는 수평 성장. 같은 예산/부피/중량에서 새로운 선택지를 제공. 새 장비가 실제로 대안인지 검증 필요. 사용자 D05를 보존하면서 P03에 가장 가까운 **우선 검토 후보**.
+C: 전체 기본 기능과 비교 콘텐츠를 제공하고 달성/회고 기록만 해금. 파밍 유인이 작고 실험 통제에 유리하지만 성장 체감이 약할 수 있음. 비교 대조군. 장비 해금을 유료 상품으로 전환하지 않는다.
+
+B의 준비 흐름 후보:
+
+1. 새 회차의 시나리오/난이도/공개 브리핑/초기 지리와 seed, rules/catalogue/progression version을 기록.
+2. 프로필의 해금 목록에서 준비할 수 있는 품목 후보를 결정. 기초 대응 기능과 적어도 하나의 합리적인 저비용 준비 경로는 해금 여부와 무관하게 제공하는 후보. 모든 상황에 무조건 성공하는 가방을 제공하는 의미는 아님.
+3. 준비 예산 = 구매 확정액 + 재추첨 지출 + 잔여 예산. 편집 중 물품을 제거하는 것은 구매 확정 취소 정책과 구분한다. 중량·실제 배치·사용 조건을 별도 확인.
+4. 준비 확정 후 구매/리롤 차단. 남은 예산은 해당 회차에서 소멸하는 후보; 현장 물자/누적 포인트로 자동 교환하지 않음. 사용하지 않은 포인트 처리·최종 상한은 미결정.
+5. 회차 종료 결과와 복기 기록을 만든다. 첫 완료/새로운 검증 과제 등 사전에 정의된 조건을 충족한 보상 후보를 프로필 장부에 한 번만 반영. 사망·타인의 피해·고의적 결핍의 발생 그 자체는 지급 조건이 아니다.
+6. 이어하기는 확정된 동일 판/준비를 복원. 같은 조건 재도전과 독립 새 회차/새 변주는 구분. 플레이어가 연습과 재시작을 선택할 수 있게 한다.
+
+### 2.1 실패·포기·재도전
+
+| 결과 | 가상 회차 | 누적 성장 후보 |
+| --- | --- | --- |
+| 사망 | 해당 진행 종료/복기 | 사망 자체 0P 후보. 이미 정당하게 충족한 독립 과제의 처리 정책은 별도. 기본 예산·해금/이전 기록 차감 금지 |
+| 기간 생존 | 평가 결과와 선택·비용 기록 | 사전에 정한 첫 완료 등 해당 조건 달성 시 일회성 지급 후보 |
+| 선택 대피/기록 마감 | 해당 모드의 종료 사유 | 별도 달성 조건. 놓친 선택적 목표는 전체 생존 실패와 다름 |
+| 포기 | 사용자 명시 확인, 기록/새 판 | 포기 자체에 보상 없음; 기본 준비 박탈·실시간 대기 페널티 없음 |
+| 연습/동일 조건 재도전 | 결과 비교·학습 | 기존 획득을 복제하지 않으며 기본 기능·접근성 옵션 이용 가능 |
+
+달성 기록은 claimId=(profileId, 안정적인 challengeId, rewardPolicyVersion의 호환 계보 등)의 후보로 관리한다. 단순 runId/재접속/재시작만으로 같은 첫 완료 보상을 새로 생성하지 않는다. 정책 변경·버전 이전시 같은 의미의 달성을 중복 발급하지 않는 매핑 검토. 실제 저장/원자성·오프라인 충돌·기기 간 복구는 아직 검증하지 않았다. 실제 플레이의 정당한 반복을 제재하거나 싱글플레이를 서버 인증에 종속시키는 것을 목표로 삼지 않는다. 실시간 스트릭/로그인 강제, 실패 벌금, 실제 위치 이동/방문 보상, 사망·타인 피해의 업적은 배제한다. 접근성 설정으로 보상을 삭감하지 않는다. 어려운 난이도 전용 경제 배수/장비 독점은 비교 전 채택하지 않는다.
+
+## 3. 후보 물품·재추첨 설계
+
+기본 카탈로그 전체 선택(A)을 우선 대조군으로 둔다. 기본 기능 보장 + 선택적 추가 후보(B), 기능 카테고리별 선택(C)과 비교한다. 추가 후보를 반드시 사용해야 하는 구조로 만들지 않는다. 어떤 기능이 특정 시나리오에서 꼭 필요하다면 기본 접근 또는 충분히 알려진 현장 대안이 존재해야 한다. 대체 기능을 모르는 신규 플레이어의 이해도도 검증한다.
+
+균등 비복원 표본에서 N종 중 k=3종을 뽑을 때 특정 물품 하나가 포함될 확률은 k/N이다. 이는 한 개의 **추가 후보**에 대한 단순 가정이며 실제 게임의 후보 가중치/플레이 확률이 아니다.
+
+| 추가 후보 전체 N | 3종 추첨의 특정 품목 등장 | 기본 슬롯으로 보장하는 기능 |
+| ---: | ---: | ---: |
+| 4 | 75.0% | 100% (등장 조건만) |
+| 8 | 37.5% | 100% (등장 조건만) |
+| 12 | 25.0% | 100% (등장 조건만) |
+| 24 | 12.5% | 100% (등장 조건만) |
+
+해금할수록 후보군이 늘어 원하는 장비가 보기 어려워질 수 있다. 기본 대응 기능의 별도 가용성은 이 문제를 완화하지만 특정 장비의 최적성·가격·적재 가능성을 증명하지 않는다. 기본 슬롯의 '100%'는 목록에 제공된다는 뜻이며 구매/생존의 성공 확률이 아니다. 추첨 없는 준비와 제한적 추가 후보를 먼저 비교한다. 희귀 필수템/구매권 판매/무제한 리롤을 도입하지 않는다.
+
+재추첨을 채택한다면 다음 후보 계약을 사용한다.
+- 초기 후보 및 재추첨의 순서/비용/횟수/구매 목록을 준비 세션에 저장. 동일 초안 이어하기는 같은 후보와 지출을 유지. 실제 무작위 순서 생성은 미구현.
+- 같은 조건 재도전은 동일한 초기 후보/재추첨 열을 재현하는 후보. 새 변주(다른 시드/지역/조건)도 명시적으로 선택 가능. 같은 판을 계속 재개해 후보를 바꾸거나 동일 보상을 복제하지 않게 비교한다. 연습과 새로운 판 선택을 숨기거나 실제 대기시간을 강제하지 않음.
+- 재추첨은 준비 예산에서만 차감하며 기존 구매한 물품은 유지. 새 후보를 구입할 수 있는 잔여 예산이 없으면 재추첨 유용성이 낮음. 부적격 요청은 원자적으로 거절. 기본 기능은 리롤 후에도 유지.
+- 난수는 외생 세계/후보/행동의 목적별로 분리. 화면 열람/저장/위치 권한/접근성으로 난수 소비 변경 금지. 준비 확정 후 리롤·구매 없음.
+
+## 4. 실제 기존 카탈로그 전수 조합 계산
+
+기준 JSON: [winter-evacuation-demo](../scenarios/winter-evacuation-demo.json), 8종, 100P, 6×4, 가방 자체 650g 및 최대 8000g. 구매 후보 전부 제공, 물품별 판매 수량 제한 없음, 0개부터 예산이 허용하는 수량까지의 벡터를 열거. 같은 품목의 개별 인스턴스나 서로 다른 좌표 배치는 별도 조합으로 세지 않는다. 빈 가방도 포함한다.
+
+배치 알고리즘: 실제 고정 방향 직사각형을 큰 모양부터 가능한 모든 위치의 비트 마스크로 탐색하고 동일 부분 상태를 캐시한다. 1×1 품목은 남은 칸이면 언제든 채울 수 있어 전체 면적 검사로 처리. 회전/스택/착용/설치/외부 보관을 적용하지 않는다. 현재 Core의 prepare를 전수 실행한 것이 아니라 독립적인 정적 계산이다.
+
+| 항목 | 결과 |
+| --- | ---: |
+| 예산 이내 수량 벡터 | 6675 |
+| 전체 면적 24칸 이하 | 6654 |
+| 실제 배치 가능 | 6556 |
+| 면적 이내이나 배치 실패 | 98 |
+| 현재 모든 제약 만족 | 6556 |
+| 최대 준비 질량 | 6150g |
+
+독립 제약 예시:
+- 물 11개: 110P, 6700g, 22칸, 실제 배치 가능. 예산 때문에 거절.
+- 매트 4개: 80P, 3850g, 총 24칸이지만 2×3 직사각형 네 개를 실제 배치할 수 없음. 공간 제약만으로 거절.
+- 물 10개: 100P, 6150g, 20칸, 실제 배치 가능. 가정으로 최대 중량을 5500g으로 바꾸면 무게만으로 거절. 기존 8000g에서는 유효.
+- 담요 5개: 100P, 3650g, 20칸, 배치 가능. R05의 보온 효과 단순 합산 문제와 연결. 이 가방이 실제 생존 최적이라는 근거 아님.
+
+임시 중량 한도를 변화시킨 정적 비교(기존 품목/가격/형상/예산 동일):
+
+| 최대 중량 후보 | 유효 조합 | 기존보다 제외된 조합 |
+| --- | ---: | ---: |
+| 3.5kg | 5250 | 1306 |
+| 4.5kg | 6403 | 153 |
+| 5.5kg | 6548 | 8 |
+| 8.0kg | 6556 | 0 |
+
+중량 상한을 낮추면 적재 선택은 달라지지만 수량 벡터를 균등하게 고른다는 가정으로 실제 플레이 비율을 추정할 수 없다. 특정 제한이 기계적으로 더 많은 조합을 배제한다는 것이 더 좋은 밸런스라는 뜻도 아니다. 착용·설치·용기/부분 사용·보관·실제 품목 표본 연구와 함께 검토. 기존 계수 및 8kg 상한을 그대로 유지한다.
+
+## 5. 보상 파밍과 축약 장부 확인
+
+가상의 잘못된 보상 정책 비교: 빠른 실패 2분당 5P, 완료 60분당 25P이면 같은 현실 플레이 한 시간에 각각 150P, 25P가 가능하다(준비/로딩 등 비용 생략, 가정값). 실패 1회 보상이 더 적어도 빠른 실패의 효율이 높아진다. 보유 상한은 최대 누적만 제한하고 상한에 도달하기까지의 유인을 제거하지 않는다. 실제 제품 보상률은 아님.
+
+대안은 실패 자체가 아니라 중복 없는 정의된 성취/새 상황 이해의 기록으로 해금할 수 있게 하는 후보와, 보상 없이 비교/복기하는 대조안이다. 특정 고통·희생·현실 장소 방문이나 강제 수면 박탈/고의 위험 노출을 반복할 이유를 만들지 않는다. 완료 조건이 의도치 않은 안전한 대안 회피나 의미 없는 반복을 유도하지 않는지도 검토한다. 성취가 도덕성 점수나 생존 실력의 절대 평가가 아니다.
+
+독립 JS에서 확인한 19개 이름 붙인 축약 단언(부록 재현 코드). 일부는 위의 실제 카탈로그 정적 결과, 나머지는 **가정한 준비/보상 장부**를 확인한다. 실제 보안/프로필 저장/경제 엔진 또는 완전한 부정행위 검증이 아니다.
+
+- 1. enumerated quantity vectors and area bound
+- 2. exact fixed-orientation packing result
+- 3. current mass ceiling is redundant in preparation
+- 4. price-only counterexample
+- 5. geometry-only counterexample
+- 6. mass-only under illustrative alternative ceiling
+- 7. duplicate thermal gear remains possible under original catalogue
+- 8. optional-pool dilution for a specified item
+- 9. reroll uses preparation budget and retains purchases
+- 10. reroll limit and remaining-budget conservation
+- 11. purchase rejected after budget exhausted
+- 12. no runtime shop or reroll
+- 13. committed draft restore preserves offer and reroll ledger
+- 14. same illustrative offer sequence and stable basics
+- 15. failure itself grants no award and does not reduce baseline
+- 16. achievement credit separate from preparation budget
+- 17. idempotent qualified milestone across replay/restore
+- 18. different qualified milestone can unlock further options
+- 19. flat terminal reward can favor quick failures despite lower payout
+
+비교 장부의 100P/5P/2회, 고정 후보열, 성취 10P는 사례를 설명하는 임시 계약이다. 실제 후보 생성 RNG/구매 배치/판매 한도/성취 충족 판정/저장 원자성/동시 세션·버전 이전을 구현하지 않았다. 테스트의 qualified 값은 외부에서 주어진 가정이지 성취의 진실성을 검증한 것이 아니다. 실제 제품 261개 검사와 합산하지 않는다.
+
+## 6. 난이도: 수치가 아닌 제약의 구성 (H)
+
+기존 96개 고정 정책에서 24/72/168h 생존 조합이 32/21/6이었으나 실제 난이도 등급이나 플레이 확률이 아니다. 난방 상실 후 재계획 부재, 수면/보온 모델, 장비의 정보 가치 미검증 때문에 난이도를 먼저 조정할 수 없다.
+
+| 축 | 비교할 가상 조건 | 확인 질문 |
+| --- | --- | --- |
+| 초기 준비 | 동일 기능 접근, 예산/공간/중량·초기 비축 또는 대안 차이 | 신규·반복 이용자에게 합리적 경로 존재 여부 |
+| 정보 | 공개 안내·출처/신선도·확인 비용/도구 및 대안 | 정보 부족과 불공정한 정보 은폐 구분 |
+| 환경/서비스 | 시설 기능, 실제 공급량/접근/보관, 회복·재중단 | 잔류·이동·공유·재확보가 각각 의미 있는지 |
+| 개인/사회 | 필요/동행·수면/회복, 협력/관계·합의 | 사회적 선택과 단독/동행 비용, 타인 피해에 보상 없음 |
+| 시간/사건 | 조건부 사건의 압력과 회복 여지, 목표 기간 | 불가능 시작, 강제 정답, 반복 피로 및 회복/새 목표 |
+| 조작 보조 | 정보 읽기·대체 표시, 배치 보조, 시간압박 끄기 | 게임 상태/경제 보상과 독립; 읽기 속도로 보상 불이익 금지 |
+
+후보: 안내가 충분한 학습형, 표준 선택/정보 조건, 별도의 제약 도전 및 사용자 조정형. 명칭/단계/조건/보상은 미정. 같은 지리·외생 사건·해금 상태에서 한 난이도 축만 바꾸어 원인을 확인한다. 지역별 실제 시설 밀도와 생활권 지식은 조건이지 플레이어의 건강/능력이나 위험도를 나타내지 않는다. 권한 거부/신규 이용자도 게임 안에서 탐색과 학습으로 충분히 회복할 수 있는 경로를 검증한다. 실제 방문·이동·GPS·결제 강요로 경제 이득을 만들지 않는다.
+
+### 6.1 밸런스 지표 및 실험 설계 (V)
+
+| ID | 비교 | 관찰/판정 |
+| --- | --- | --- |
+| V-R09-1 | 수직 성장 vs 고정 예산+수평 해금 vs 성장 없음, 동일 시나리오/시드 및 정책 | 시작 자원/가능 준비, 신규·반복 이용자의 대안 및 해금/보상 유인. 실패 악순환·정답 장비 방지 |
+| V-R09-2 | 전체 카탈로그 vs 기본 보장+추가 후보 vs 카테고리 선택 | 기본 기능 실제 구매/배치, 물품별 등장률과 해금 이후 희석, 예산 소모 및 재추첨 이유 |
+| V-R09-3 | 성공/실패/포기/재시작/재개 및 반복 보상, 다른 보상 정책 | 실제 분당 보상/시도, 멈춤/연습의 자유, 중복 지급·피해/고의 실패의 이득·진행 중 구매 우회 없음 |
+| V-R09-4 | 현재 8종 및 후속 표본, 가격·질량·공간 독립 반례, 착용/설치 및 보온 중첩 | 제약이 이유 있는 절충을 만들고 불용/필수/무조건 우월 물품이 없도록 비교 |
+| V-R09-5 | SC01~04의 같은 외생 조건, 가방/정보 도구, 공개 정보 기반 고정·적응형 정책 | 생존/실패 사유, 상태 최저, 남은 물자·시간, 도구를 쓸 기회·관계/회복, 계획 변경과 선택 이유. 단일 종합점수/실제 생존 확률 금지 |
+| V-R09-6 | 동일 가방·세계에서 지식과 서비스·자원·정보 등 한 축씩 변화 | 난이도의 원인이 드러나고 시작 조건의 유효 대안, 정보 접근/재계획·회복 기회. 장기 공급/사회와 R08 연결 |
+| V-R09-7 | 실제 사람에게 다른 해금/보상/복기 및 난이도를 종이 과제/시제품으로 비교 | 자발적 재도전, 다른 준비를 택한 이유, 규칙 이해·불필요한 반복·상실의 표현·접근성. 사용자 관찰 없이 동기 효과 주장 금지 |
+
+지배 전략은 하나의 가방/경로가 **검토한 조건 및 지표**에서 모두 더 좋거나 같고 일부에서 더 낫다는 제한된 의미로 본다. 개인의 가치/관계·윤리적 선택을 생존·보상 수치 하나에 환산하지 않는다. 특정 실험 환경의 우위를 모든 시나리오의 최적해로 단정하지 않는다. 평가 시 보상 자원·게임 시간·현실 조작 시간·선택과 결과의 이유를 따로 기록. 96조합의 이전 기록을 보존하고 새 정책은 동일 외생 조건에서 별도 검증한다. 현재 8kg 한도, 장비 효과/수면/관계, 무한 모드와 인벤토리 개선은 사용자 검토 후 기획 결정한다. 기능 개발 동결 유지.
+
+## 7. 출처 및 한계
+
+확인일 2026-11-30, 공개 공식 HTML/개발 기록 및 학술 공개 초록 기준.
+- S83 Eremite Games [Cycles Reforged Update](https://eremitegames.com/cycles-reforged-update/) (2023-06-22, v0.53.1), [Early Access Roadmap](https://eremitegames.com/ats-roadmap/)의 Progression/Prestige 항목(2022-03). [Progression Update](https://eremitegames.com/progression-update/)는 검색 색인의 공개 발췌를 확인했으나 직접 재열람이 시간 초과. 세부 역사적 수치와 현재 버전을 혼합하지 않음.
+- S84 Subset Games [Advanced Edition 공식 소개](https://subsetgames.com/itb_ae.html) (2022 업데이트), [개발사 FAQ](https://subsetgames.com/faq.html), [공식 Steam 뉴스](https://steamcommunity.com/app/590380/allnews/)의 2022 Advanced Edition 변경 기록(부대 해금 코인 조정). 실제 플레이/모든 부대의 밸런스 미확인.
+- S85 Hinterland [The Long Dark Survival Mode](https://www.thelongdark.com/survival-mode/), 기존 S22/S80 보완. 공식 소개의 Challenge/Feats/Custom 설명, 개별 갱신일 미확인. 최신 버전 상세 수치/개수는 일반화하지 않음.
+- S86 Supergiant Games [Hades FAQ](https://www.supergiantgames.com/blog/hades-faq/), [Welcome to Hell Update Patch Notes](https://www.supergiantgames.com/blog/hades-welcome-to-hell-update-patch-notes/) (2019-12-03). God/Hell Mode의 목적과 영구 진행 소개. 실제 난이도 효과/최종 버전 수치 미검증.
+- S87 Ryan, R. M., Rigby, C. S., Przybylski, A. (2006). The motivational pull of video games: A self-determination theory approach. [DOI 10.1007/s11031-006-9051-8](https://doi.org/10.1007/s11031-006-9051-8), [OpenAIRE 공개 서지/초록](https://explore.openaire.eu/search/publication?pid=10.1007%2Fs11031-006-9051-8), [이화여대 연구정보](https://pure.ewha.ac.kr/en/publications/the-motivational-pull-of-video-games-a-self-determination-theory-/). 초록만 사용. 논문 PDF 전문 및 원자료 재분석 없음.
+
+R09에는 실제 카탈로그 표본/상태 모델, 사용자 성장 정책 검토, V-R09-1~7, 난이도 및 실제 플레이/재도전 동기 확인이 남아 있으므로 #11을 닫지 않는다. 가상의 포인트는 현금/확률형 결제/상품의 최종 정책이 아니다. 원작 플레이·기능 내부 구현의 확인은 미실행.
+
+## 부록 A. 재현 가능한 독립 JS 계산
+
+아래 함수는 기준 커밋의 winter-evacuation-demo JSON 객체를 입력으로 사용한다. 독립 JS 환경에서 JSON을 cfg에 넣고 실행하면 위의 정적 계산과 예시 장부 확인을 재현한다. 제품 파일/기존 테스트를 변경하지 않는다.
+
+```js
+function auditCatalogue(cfg){
+ const kinds=Object.keys(cfg.items),W=cfg.bag.w,H=cfg.bag.h,all=[],cache=new Map(),shapeMasks=new Map(),shapes=["2x3","2x2","1x2","2x1","1x1"];
+ if(W*H>30)throw Error("this illustrative bitmask supports at most 30 cells");
+ function masks(w,h){const key=w+"x"+h;if(!shapeMasks.has(key)){const a=[];for(let y=0;y<=H-h;y++)for(let x=0;x<=W-w;x++){let m=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)m|=1<<(W*(y+j)+x+i);a.push(m)}shapeMasks.set(key,a)}return shapeMasks.get(key)}
+ function fits(counts){const key=counts.join(",");if(cache.has(key))return cache.get(key);const area=counts.reduce((s,n,i)=>s+n*shapes[i].split("x").map(Number).reduce((a,b)=>a*b),0);if(area>W*H){cache.set(key,false);return false}
+ const pieces=[];for(let i=0;i<4;i++){const [w,h]=shapes[i].split("x").map(Number);for(let n=0;n<counts[i];n++)pieces.push(masks(w,h))}
+ const seen=new Set();function search(i,occ){if(i===pieces.length)return true;const k=i+":"+occ;if(seen.has(k))return false;seen.add(k);for(const m of pieces[i])if((occ&m)===0&&search(i+1,occ|m))return true;return false}
+ const ok=search(0,0);cache.set(key,ok);return ok;
+ }
+ function describe(counts){let price=0,g=cfg.bag.g,area=0;const sc=[0,0,0,0,0];for(const [i,k] of kinds.entries()){const d=cfg.items[k],n=counts[i];price+=n*d.p;g+=n*d.g;area+=n*d.w*d.h;const ix=shapes.indexOf(d.w+"x"+d.h);if(ix<0)throw Error("unhandled shape");sc[ix]+=n}return {counts,price,g,area,fit:fits(sc)}}
+ function enumerate(i,left,counts){if(i===kinds.length){all.push(describe(counts));return}const p=cfg.items[kinds[i]].p;for(let n=0;n*p<=left;n++)enumerate(i+1,left-n*p,[...counts,n])}enumerate(0,cfg.budget,[]);
+ const feasible=all.filter(x=>x.fit&&x.g<=cfg.bag.maxG),caps=[3500,4500,5500,8000].map(g=>({g,feasible:all.filter(x=>x.fit&&x.g<=g).length}));
+ const example=counts=>describe(kinds.map(k=>counts[k]??0));
+ const examples={costOnly:example({water:11}),geometryOnly:example({mat:4}),weightHypothetical:example({water:10}),blankets:example({blanket:5})};
+ return {kinds,total:all.length,areaWithin:all.filter(x=>x.area<=W*H).length,geometryFits:all.filter(x=>x.fit).length,geometryFailsWithinArea:all.filter(x=>x.area<=W*H&&!x.fit).length,feasible:feasible.length,emptyIncluded:true,maxG:Math.max(...feasible.map(x=>x.g)),caps,examples,packingPatterns:cache.size};
+}
+
+function auditPolicies(catalogue){
+ const checks=[],assert=(x,label)=>{if(!x)throw Error(label);checks.push(label)},clone=x=>JSON.parse(JSON.stringify(x)),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ assert(catalogue.total===6675&&catalogue.areaWithin===6654,"enumerated quantity vectors and area bound");
+ assert(catalogue.geometryFits===6556&&catalogue.geometryFailsWithinArea===98,"exact fixed-orientation packing result");
+ assert(catalogue.maxG===6150&&catalogue.feasible===catalogue.geometryFits,"current mass ceiling is redundant in preparation");
+ const {costOnly,geometryOnly,weightHypothetical,blankets}=catalogue.examples;
+ assert(costOnly.price>100&&costOnly.g<=8000&&costOnly.fit,"price-only counterexample");
+ assert(geometryOnly.price<=100&&geometryOnly.g<=8000&&geometryOnly.area===24&&!geometryOnly.fit,"geometry-only counterexample");
+ assert(weightHypothetical.price<=100&&weightHypothetical.fit&&weightHypothetical.g>5500,"mass-only under illustrative alternative ceiling");
+ assert(blankets.fit&&blankets.price===100,"duplicate thermal gear remains possible under original catalogue");
+ const counts=[4,8,12,24].map(N=>({N,k:3,hit:3/N,guaranteedBasic:1}));
+ assert(counts.every((x,i)=>!i||counts[i-1].hit>x.hit),"optional-pool dilution for a specified item");
+ const init=()=>({budget:100,bought:0,reroll:0,attempt:0,phase:"PREPARE",sequence:["opt-a","opt-b","opt-c"],awards:[],meta:0});
+ function reroll(s){if(s.phase!=="PREPARE"||s.attempt>=2||s.budget-s.bought-s.reroll<5)return clone(s);return {...clone(s),attempt:s.attempt+1,reroll:s.reroll+5}}
+ function offer(s){return {base:["basic-water","basic-food"],optional:s.sequence[s.attempt]}}
+ function buy(s,p){if(s.phase!=="PREPARE"||!Number.isInteger(p)||p<1||s.bought+s.reroll+p>s.budget)return clone(s);return {...clone(s),bought:s.bought+p}}
+ const p=buy(init(),90),r=reroll(p),r2=reroll(r);
+ assert(r.bought===90&&r.reroll===5&&r.budget-r.bought-r.reroll===5,"reroll uses preparation budget and retains purchases");
+ assert(r2.bought+r2.reroll===100&&same(reroll(r2),r2),"reroll limit and remaining-budget conservation");
+ assert(same(buy(r2,1),r2),"purchase rejected after budget exhausted");
+ const active={...r,phase:"ACTIVE"};
+ assert(same(buy(active,1),active)&&same(reroll(active),active),"no runtime shop or reroll");
+ assert(same(offer(r),offer(clone(r)))&&same(reroll(r),reroll(clone(r))),"committed draft restore preserves offer and reroll ledger");
+ assert(offer(init()).optional===offer(init()).optional&&same(offer(r).base,offer(r2).base),"same illustrative offer sequence and stable basics");
+ const achievement=(s,id,qualified)=>{
+  if(!qualified||s.awards.includes(id))return clone(s);
+  return {...clone(s),awards:[...s.awards,id],meta:s.meta+10};
+ };
+ const failed=achievement(init(),"chapter-a:first-completion",false);
+ const achieved=achievement(failed,"chapter-a:first-completion",true);
+ assert(failed.meta===0&&failed.budget===100,"failure itself grants no award and does not reduce baseline");
+ assert(achieved.meta===10&&achieved.budget===100,"achievement credit separate from preparation budget");
+ assert(same(achievement(clone(achieved),"chapter-a:first-completion",true),achieved),"idempotent qualified milestone across replay/restore");
+ assert(achievement(achieved,"chapter-b:first-completion",true).meta===20,"different qualified milestone can unlock further options");
+ // This is a hypothetical fixed per-end payout, not the game's policy.
+ const naive={fast:{durationMin:2,reward:5},complete:{durationMin:60,reward:25}};
+ const rates={fast:60/naive.fast.durationMin*naive.fast.reward,complete:60/naive.complete.durationMin*naive.complete.reward};
+ assert(rates.fast===150&&rates.complete===25&&rates.fast>rates.complete,"flat terminal reward can favor quick failures despite lower payout");
+ return {checks,counts,rates,naive};
+}
+
+// const cfg = ...; // 기준 커밋의 scenarios/winter-evacuation-demo.json
+// const catalogue = auditCatalogue(cfg);
+// console.log(JSON.stringify({catalogue, policy: auditPolicies(catalogue)}, null, 2));
+```
