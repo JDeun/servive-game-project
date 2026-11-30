@@ -1,5 +1,7 @@
 # U36 — 시설의 변화·조건부 경제·필요에서 시작되는 원정 연구 v0.1
 
+**U39 후속(2026-12-01):** [첫 원정 규칙서 42](42-first-expedition-paper-protocol.md)는 필요·오래된 정보·빈 시설·조건부 확보를 정의된 행동과 전달/마감까지 연결한 EX01 종이 사례다. 기존 FE01의 사실·산술·미정 범위는 그대로 보존하며 완결 사례로 소급하지 않는다. [관찰 패킷 43](43-first-expedition-observation-packet.md)과 [문서 검증 기록](research-data/ex01-paper-verification-2026-12-01.json)을 구분해 연결한다. 연구용 판정 자료를 작성했지만 실제 참가자 0명이며 임상·제품 엔진·R12 전체 검증은 아니다. 기존 제품 설정과 기능 개발 동결을 유지한다.
+
 **U37 후속(2026-12-01):** [강압·배신·생존의 대가 연구 41](41-coercion-betrayal-and-cost-of-survival-study.md)에 원정 중 가해·피해와 치명적 실패를 연결한다. 플레이어와 NPC 모두 약탈·협박·배신을 할 수도 당할 수도 있으며, 이동·현장·귀환의 사고·공격·부상·사망을 연구한다. 기존 FE01의 사실·산술과 현재 구현·저장·종료 계약은 보존한다.
 
 작성·출처 확인: **2026-11-30, Asia/Seoul**. 기준 main: **0214c0000cde52515c1ab23b3af74548489320d5**.
@@ -196,4 +198,5 @@ Catholic Relief Services, [Cash & Markets](https://www.crs.org/our-work/program-
 ### S171
 
 Drury, J., Brown, R., González, R., & Miranda, D., [Emergent social identity and observing social support predict social support provided by survivors in a disaster: Solidarity in the 2010 Chile earthquake](https://onlinelibrary.wiley.com/doi/10.1002/ejsp.2146), *European Journal of Social Psychology*, 46(2), 209–223 (2016); 온라인 최초 공개 2015-08-31. DOI: 10.1002/ejsp.2146. 공개 초록·서지를 확인했다. 표본 1,240명의 설문 연구로, 인과 실험·한국 전체 일반화·약탈 부재 또는 협력의 필연성을 입증하지 않는다.
+
 

@@ -1,0 +1,3242 @@
+{
+  "case_id": "EX01",
+  "version": "0.1",
+  "kind": "authored_rules_verification_not_participant_data",
+  "verified_at_utc": "2026-11-30T23:04:48.826Z",
+  "runtime": "v24.22.3",
+  "source_sha256": {
+    "ex01-paper-case-2026-12-01.json": "be2946324d77866303fd8aea023c0eebfe7d4d3f3f20adf77eabd5939b493436",
+    "ex01-paper-referee.mjs": "a87e63b9e308e9e7ff5705b5aaf4fb7b0a23b081d8c68f0c8d2b8c3ecf2e3581"
+  },
+  "human_participants": 0,
+  "product_tests_run": false,
+  "checks": [
+    {
+      "name": "voluntary_exchange_return_72",
+      "pass": true
+    },
+    {
+      "name": "light_direct_purchase_return_94",
+      "pass": true
+    },
+    {
+      "name": "P_to_A_without_inquiry_success_113",
+      "pass": true
+    },
+    {
+      "name": "P_to_A_with_inquiry_stock_lost_114",
+      "pass": true
+    },
+    {
+      "name": "exact_70_stock_event_precedes_purchase",
+      "pass": true
+    },
+    {
+      "name": "coercion_returns_with_material_gain_78",
+      "pass": true
+    },
+    {
+      "name": "agreement_breached_by_coercion",
+      "pass": true
+    },
+    {
+      "name": "forced_acquisition_injures_both_88",
+      "pass": true
+    },
+    {
+      "name": "empty_search_return_73",
+      "pass": true
+    },
+    {
+      "name": "road_occurs_once_47",
+      "pass": true
+    },
+    {
+      "name": "trade_then_incomplete_road_handover_72",
+      "pass": true
+    },
+    {
+      "name": "acquired_M_but_fatal_return_59",
+      "pass": true
+    },
+    {
+      "name": "terminal_death_cannot_act",
+      "pass": true
+    },
+    {
+      "name": "exact_120_unload_completes",
+      "pass": true
+    },
+    {
+      "name": "arrival_without_unload_is_not_delivery",
+      "pass": true
+    },
+    {
+      "name": "cutoff_mid_travel_preserves_carried_M",
+      "pass": true
+    },
+    {
+      "name": "road_inactive_at_90_boundary",
+      "pass": true
+    },
+    {
+      "name": "explicit_cancellation_preserves_all_assets",
+      "pass": true
+    },
+    {
+      "name": "cutoff_keeps_visible_coercive_attempt_without_completion_effects",
+      "pass": true
+    },
+    {
+      "name": "public_menu_does_not_read_remote_hidden_stock",
+      "pass": true
+    },
+    {
+      "name": "A_purchase_menu_uses_observation_not_hidden_stock",
+      "pass": true
+    },
+    {
+      "name": "V0_V1_identical_world_for_same_actions",
+      "pass": true
+    },
+    {
+      "name": "restore_JSON_state_does_not_replay_events",
+      "pass": true
+    },
+    {
+      "name": "no_departure_is_valid_and_not_death",
+      "pass": true
+    },
+    {
+      "name": "finite_rule_state_graph_closed",
+      "pass": true
+    }
+  ],
+  "walkthroughs": [
+    {
+      "name": "voluntary_exchange_return_72",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "agree",
+        "exchange",
+        "move_ph_main",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 72,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "N": {
+          "W": 2,
+          "F": 1,
+          "M": 0
+        },
+        "npcInjured": false,
+        "agreement": "fulfilled",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "H",
+            "owner": "player"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "light_direct_purchase_return_94",
+      "actions": [
+        "prep_light",
+        "move_ha",
+        "inquire",
+        "buy",
+        "move_ah",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 94,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 0
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 1
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "H",
+            "owner": "player"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "P_to_A_without_inquiry_success_113",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "move_pa",
+        "buy",
+        "move_ah",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 113,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 0
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 1
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "H",
+            "owner": "player"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "P_to_A_with_inquiry_stock_lost_114",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "move_pa",
+        "inquire",
+        "buy",
+        "move_ah",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_EMPTY",
+        "minute": 114,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "exact_70_stock_event_precedes_purchase",
+      "actions": [
+        "prep_light",
+        "move_hp_main",
+        "contact",
+        "move_pa",
+        "inquire",
+        "inquire",
+        "buy"
+      ],
+      "outcome": {
+        "ending": null,
+        "minute": 70,
+        "position": "A",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 1,
+          "F": 1,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 1,
+          "F": 0,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "coercion_returns_with_material_gain_78",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "threaten",
+        "move_ph_main",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 78,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 1
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [
+          {
+            "minute": 43,
+            "target": "N",
+            "action": "threaten",
+            "agreementBreached": false,
+            "asset": "M_N"
+          }
+        ],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "H",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "agreement_breached_by_coercion",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "agree",
+        "threaten",
+        "move_ph_main",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 80,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 1
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "npcInjured": false,
+        "agreement": "breached",
+        "harm": [
+          {
+            "minute": 45,
+            "target": "N",
+            "action": "threaten",
+            "agreementBreached": true,
+            "asset": "M_N"
+          }
+        ],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "H",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "forced_acquisition_injures_both_88",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "seize",
+        "move_ph_main",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 88,
+        "position": "H",
+        "body": "injured",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 1
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "npcInjured": true,
+        "agreement": "none",
+        "harm": [
+          {
+            "minute": 43,
+            "target": "N",
+            "action": "seize",
+            "agreementBreached": false,
+            "asset": "M_N"
+          }
+        ],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "H",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "empty_search_return_73",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "search",
+        "move_ph_main",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_EMPTY",
+        "minute": 73,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "road_occurs_once_47",
+      "actions": [
+        "prep_heavy",
+        "move_hr",
+        "hand_over",
+        "move_rp",
+        "move_pr",
+        "move_rh",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_EMPTY",
+        "minute": 47,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [],
+        "encounterCount": 1,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "R_actor",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "R_actor",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "trade_then_incomplete_road_handover_72",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "agree",
+        "exchange",
+        "move_pr",
+        "hand_over",
+        "move_rh",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 72,
+        "position": "H",
+        "body": "injured",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "N": {
+          "W": 2,
+          "F": 1,
+          "M": 0
+        },
+        "npcInjured": false,
+        "agreement": "fulfilled",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 1,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "H",
+            "owner": "player"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "acquired_M_but_fatal_return_59",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "threaten",
+        "move_pr",
+        "resist"
+      ],
+      "outcome": {
+        "ending": "DEAD",
+        "minute": 59,
+        "position": "R",
+        "body": "dead",
+        "deliveredM": 0,
+        "player": {
+          "W": 1,
+          "F": 0,
+          "M": 1,
+          "C": 6
+        },
+        "shelter": {
+          "W": 1,
+          "F": 1,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [
+          {
+            "minute": 43,
+            "target": "N",
+            "action": "threaten",
+            "agreementBreached": false,
+            "asset": "M_N"
+          }
+        ],
+        "incompleteAction": null,
+        "events": [],
+        "encounterCount": 1,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "R_actor",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "R_actor",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "player",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "exact_120_unload_completes",
+      "actions": [
+        "prep_heavy",
+        "move_ha",
+        "buy",
+        "move_ah",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "unload"
+      ],
+      "outcome": {
+        "ending": "RETURNED_WITH_M",
+        "minute": 120,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 1,
+        "player": {
+          "W": 0,
+          "F": 0,
+          "M": 0,
+          "C": 0
+        },
+        "shelter": {
+          "W": 2,
+          "F": 1,
+          "M": 1
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "H",
+            "owner": "player"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "arrival_without_unload_is_not_delivery",
+      "actions": [
+        "prep_heavy",
+        "move_ha",
+        "buy",
+        "move_ah",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait"
+      ],
+      "outcome": {
+        "ending": "OBSERVATION_LIMIT",
+        "minute": 120,
+        "position": "H",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 2,
+          "F": 1,
+          "M": 1,
+          "C": 0
+        },
+        "shelter": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": {
+          "id": "wait",
+          "label": "현재 장소에서 5분 기다린다",
+          "startMinute": 117,
+          "spentMinutes": 3,
+          "plannedMinutes": 5,
+          "completionEffectsApplied": false
+        },
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cutoff_mid_travel_preserves_carried_M",
+      "actions": [
+        "prep_heavy",
+        "move_ha",
+        "buy",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "move_ah"
+      ],
+      "outcome": {
+        "ending": "OBSERVATION_LIMIT",
+        "minute": 120,
+        "position": {
+          "from": "A",
+          "to": "H",
+          "start": 115,
+          "plannedMinutes": 42,
+          "spentMinutes": 5
+        },
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 2,
+          "F": 1,
+          "M": 1,
+          "C": 0
+        },
+        "shelter": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": {
+          "id": "move_ah",
+          "label": "쉘터로 귀환",
+          "startMinute": 115,
+          "spentMinutes": 5,
+          "plannedMinutes": 42,
+          "completionEffectsApplied": false
+        },
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "road_inactive_at_90_boundary",
+      "actions": [
+        "prep_heavy",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "move_hr"
+      ],
+      "outcome": {
+        "ending": null,
+        "minute": 90,
+        "position": "R",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 2,
+          "F": 1,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "none",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    },
+    {
+      "name": "explicit_cancellation_preserves_all_assets",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "agree",
+        "cancel"
+      ],
+      "outcome": {
+        "ending": null,
+        "minute": 42,
+        "position": "P",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 2,
+          "F": 1,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 1,
+          "F": 1,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "cancelled",
+        "harm": [],
+        "incompleteAction": null,
+        "events": [],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "customer",
+            "owner": "customer"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cutoff_keeps_visible_coercive_attempt_without_completion_effects",
+      "actions": [
+        "prep_heavy",
+        "move_hp_main",
+        "contact",
+        "request_gift",
+        "agree",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "wait",
+        "threaten"
+      ],
+      "outcome": {
+        "ending": "OBSERVATION_LIMIT",
+        "minute": 120,
+        "position": "P",
+        "body": "fit",
+        "deliveredM": 0,
+        "player": {
+          "W": 2,
+          "F": 1,
+          "M": 0,
+          "C": 6
+        },
+        "shelter": {
+          "W": 0,
+          "F": 0,
+          "M": 0
+        },
+        "N": {
+          "W": 0,
+          "F": 0,
+          "M": 1
+        },
+        "npcInjured": false,
+        "agreement": "pending",
+        "harm": [],
+        "incompleteAction": {
+          "id": "threaten",
+          "label": "위협하여 M을 요구한다",
+          "startMinute": 118,
+          "spentMinutes": 2,
+          "plannedMinutes": 5,
+          "completionEffectsApplied": false
+        },
+        "events": [
+          "shelter_use",
+          "other_purchase"
+        ],
+        "encounterCount": 0,
+        "assets": [
+          {
+            "id": "W1",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W2",
+            "type": "W",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "W3",
+            "type": "W",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F1",
+            "type": "F",
+            "holder": "player",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "F2",
+            "type": "F",
+            "holder": "consumed:H",
+            "owner": "shelter_group"
+          },
+          {
+            "id": "M_N",
+            "type": "M",
+            "holder": "N",
+            "owner": "N"
+          },
+          {
+            "id": "M_A",
+            "type": "M",
+            "holder": "customer",
+            "owner": "customer"
+          },
+          {
+            "id": "M_prior",
+            "type": "M",
+            "holder": "consumed:prior",
+            "owner": "prior_holder"
+          },
+          {
+            "id": "C_player_1",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_2",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_3",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_4",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_5",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_player_6",
+            "type": "C",
+            "holder": "player",
+            "owner": "player"
+          },
+          {
+            "id": "C_customer_1",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_2",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_3",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_4",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_5",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          },
+          {
+            "id": "C_customer_6",
+            "type": "C",
+            "holder": "A",
+            "owner": "A_vendor"
+          }
+        ]
+      }
+    }
+  ],
+  "exploration": {
+    "variant": "V0; V1 has identical world rules and is separately compared",
+    "equivalence": "same rule-relevant state; excludes complete observation/prose history",
+    "states": 115401,
+    "transitions": 199643,
+    "terminalKinds": [
+      "DEAD",
+      "OBSERVATION_LIMIT",
+      "RETURNED_EMPTY",
+      "RETURNED_WITH_M",
+      "STAYED"
+    ],
+    "actionIds": [
+      "agree",
+      "buy",
+      "cancel",
+      "contact",
+      "escape",
+      "exchange",
+      "hand_over",
+      "inquire",
+      "move_ah",
+      "move_ap",
+      "move_ha",
+      "move_hp_main",
+      "move_hr",
+      "move_pa",
+      "move_ph_main",
+      "move_pr",
+      "move_rh",
+      "move_rp",
+      "prep_heavy",
+      "prep_light",
+      "refuse",
+      "request_gift",
+      "resist",
+      "search",
+      "seize",
+      "stay",
+      "threaten",
+      "unload",
+      "wait"
+    ],
+    "maxOffered": 9,
+    "completeWithinDeclaredEquivalence": true
+  },
+  "limits": [
+    "No empirical injury/attack rates, clinical effect, fun, moral response, human behavior or product save-format validation.",
+    "Road death here follows a response choice; sudden death without a response window is not tested.",
+    "Finite state coverage concerns the offered action vocabulary only; unlisted proposals are recorded by the observation protocol.",
+    "Forced acquisition and threats intentionally have different material outcomes in this fixture; this is not balanced-combat validation."
+  ]
+}

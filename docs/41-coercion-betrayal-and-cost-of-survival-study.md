@@ -1,5 +1,7 @@
 # U37 — 약탈·협박·배신과 생존이 남기는 대가 연구 v0.1
 
+**U39 후속(2026-12-01):** [첫 원정 규칙서 42](42-first-expedition-paper-protocol.md)에서 정의된 행동 범위의 EX01을 완결하고 [관찰 패킷 43](43-first-expedition-observation-packet.md)에 진행·공개·빈 기록 양식을 연결했다. CB01~04는 기존 작성 사례로 보존한다. EX01의 사망은 대응 창에서 저항한 가지에 한정되며 예고·대응 없는 즉사를 검증하지 않는다. 선행 손실로 자원·시간·가능한 대안이 달라지므로 가해 선택을 곧바로 윤리적 선호로 해석하지 않는다. [문서 검증 기록](research-data/ex01-paper-verification-2026-12-01.json)은 연구용 판정 자료이며 실제 참가자 0명, R12 전체 미완료다. 제품 코드·기존 설정·계약과 기능 개발 동결을 유지한다.
+
 작성·출처 확인: **2026-12-01, Asia/Seoul**. 기준 main: **6cbfde2fdb57abd29eb883d63886479d82375dd4**.
 
 사용자 입력 U37: 약탈·협박·배신을 당할 수도 있고 주인공이 할 수도 있다. Frostpunk처럼 생존했지만 인간성을 잃는 결과도 가능하다. 무리해서 도착한 이미 약탈당한 상점에서 다시 약탈당하거나 다투다 부상·사망할 수 있고, 이동 중 사고나 공격도 가능하다.
@@ -187,4 +189,5 @@ Christopher Livingston, [The making of Frostpunk — 개발자 문답](https://w
 ### S174
 
 Paweł Miechowski / 11 bit studios, [Acclaimed survival sim This War of Mine: The Little Ones announced for PS4](https://blog.playstation.com/archive/2015/08/27/acclaimed-survival-sim-this-war-of-mine-the-little-ones-announced-for-ps4/), PlayStation Blog, 2015-08-27. 민간인·물품 부족·타인의 식량과 자신의 생존 사이의 선택·외부 수색을 설명한 개발자 본문을 확인했다. The Little Ones 소개이며 2014 원작 전체의 기능·규칙을 검증한 자료가 아니다. 공개되지 않은 댓글·정확한 절도/사망·정신 상태 판정은 사용하지 않는다. 기존 S18 계열의 보완 자료다.
+
 

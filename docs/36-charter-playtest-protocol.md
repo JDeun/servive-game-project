@@ -1,5 +1,7 @@
 # R01 헌장 관찰 패킷 v0.1
 
+**U39 후속(2026-12-01):** [EX01 규칙서 42](42-first-expedition-paper-protocol.md)와 [첫 원정 관찰 패킷 43](43-first-expedition-observation-packet.md)을 연결한다. 새 진행안에서는 아래 기본 세션의 RC01/RC04 두 카드 구간을 EX01 한 버전으로 대체하고, 기존 45~60분 안에서 원정 20~25분·복기 약 10분을 배치한다. 기존 카드·시간표·코드·빈 양식은 당시 계획으로 보존하며 과제를 전부 덧붙이지 않는다. 실제 참가자 0명이며 [문서 검증 기록](research-data/ex01-paper-verification-2026-12-01.json)은 사람 관찰이 아니다. R12 전체 완료나 제품 개발 재개를 뜻하지 않는다.
+
 - 기준일: 2026-11-30 / Asia/Seoul. U33 연구 지속 입력. [R01 #3](https://github.com/JDeun/servive-game-project/issues/3), [R10 #12](https://github.com/JDeun/servive-game-project/issues/12), [R00 #2](https://github.com/JDeun/servive-game-project/issues/2).
 - 저장소 기준: `3fd55ce4469a95757e46bbe5a5b0d64bbe2697aa`. [디자인 헌장](35-design-charter-and-success-criteria.md)의 R01-E01~E07을 관찰 가능한 과제로 옮긴 연구자 제안이다. 사용자 확정 사양이나 개발 재개 승인이 아니다.
 - **상태: 미실행 관찰 패킷. 실제 참여자 0명, 실제 관찰 결과 0건.** 이번 작성에서 새 브라우저 실행, 사람 모집·인터뷰·플레이·교육 평가를 수행하지 않았다. 기존 자동 검사·계산·공개 리뷰는 사람 관찰 결과에 합산하지 않는다.
@@ -361,3 +363,4 @@ remaining_unknown / follow_up_question:
 [S126 Wouters 외](35-design-charter-and-success-criteria.md#s126)는 초록 확인 범위에서 학습·유지·동기를 구분하는 근거다. 게임 규칙을 설명하거나 UI에서 생존했다고 현실 재난 교육 효과가 입증되지 않는다. 처음 보는 가상 자료에 적용하는 과제, 사전 지식·비교 조건·나중의 유지, 실제 자료의 내용 검토는 별도 후속 연구다. 가상 상황의 적용 성과도 실제 재난 현장 행동 전이와 구분한다. 임의의 교육 성취 점수·임상 해석·현실 행동 권고를 넣지 않는다.
 
 원문·확인일·열람 제한은 [35](35-design-charter-and-success-criteria.md), 기존 방법·접근성·참여 절차는 [31](31-ux-onboarding-and-playtest-study.md)을 참조한다. 이 문서는 미실행 관찰용 카드와 기록 계약을 제공한다. R01/R10의 사람 증거, R12 제품 범위, R00 개발 재개 판단은 계속 미완료다.
+
