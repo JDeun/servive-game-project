@@ -4,6 +4,7 @@ import { createContract, SAVE_VERSION } from './contracts.mjs';
 export function createEngine(input) {
   // Validate before cloning: JSON.stringify silently discards invalid values.
   const contract = createContract(input);
+  const termination = contract.termination;
   const copy = value => JSON.parse(JSON.stringify(value));
   const cfg = copy(input);
   const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
@@ -183,7 +184,7 @@ export function createEngine(input) {
   }
 
   function advance(state, minutes, activity, interrupt = null) {
-    for (let elapsed = 0; elapsed < minutes && state.t < cfg.horizon; elapsed++) {
+    for (let elapsed = 0; elapsed < minutes && state.t < termination.deadline; elapsed++) {
       tick(state, activity);
       if (state.outcome) return { result: 'INCOMPLETE', reason: 'DEAD' };
       if (state.transit?.interrupted) return { result: 'INTERRUPTED', reason: 'ROUTE_BLOCKED' };
@@ -326,6 +327,13 @@ export function createEngine(input) {
       knownFacilityAvailable(next);
       check(cfg.places[next.loc].setup && next.bag.some(item => definition(item).thermal), 'no setup gear');
       facilityTask(30, 'work', () => { next.setup = true; });
+    } else if (command.type === 'evacuate') {
+      const minutes = termination.evacuationDuration(next);
+      knownFacilityAvailable(next);
+      facilityTask(minutes, 'work', () => {
+        if (!termination.canCompleteEvacuation(next)) return false;
+        stop(next, 'EVACUATED');
+      });
     } else if (command.type === 'aid') {
       const item = next.bag.find(value => value.id === command.id);
       check(item && definition(item).treat === 1 && next.body.I === 1, 'aid unavailable');
@@ -378,7 +386,10 @@ export function createEngine(input) {
       throw Error('unsupported command');
     }
 
-    if (!next.outcome && next.t === cfg.horizon) stop(next, next.transit ? 'SURVIVED_IN_TRANSIT' : 'SURVIVED');
+    if (!next.outcome) {
+      const ending = termination.deadlineOutcome(next);
+      if (ending) stop(next, ending);
+    }
     if (next.transit && next.phase === 'TERMINAL') next.transit.interrupted = true;
     const entry = { seq: next.seq++, type: command.type, start, end: next.t, result: outcome.result };
     if (outcome.reason) entry.reason = outcome.reason;
@@ -397,6 +408,7 @@ export function createEngine(input) {
         .map(edge => ({ id: edge.id, a: edge.a, b: edge.b, minutes: edge.minutes,
           observation: own(state.knownBlocked, edge.id) ? state.knownBlocked[edge.id] : null })),
       reports: state.reports, outcome: state.outcome, history: state.history,
+      termination: termination.definition,
     });
   }
 

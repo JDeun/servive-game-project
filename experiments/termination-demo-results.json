@@ -1,0 +1,194 @@
+{
+  "version": "termination-demo-v0.1",
+  "runtime": "v24.22.3",
+  "scenario": "winter-evacuation-demo",
+  "checkCount": 4,
+  "checks": [
+    "take_optional_evacuation: expected ending and save round trip",
+    "stay_home: expected ending and save round trip",
+    "missed optional window rejects without time/state change",
+    "miss_window_keep_surviving: expected ending and save round trip"
+  ],
+  "results": [
+    {
+      "name": "take_optional_evacuation",
+      "outcome": "EVACUATED",
+      "t": 190,
+      "location": "G",
+      "body": {
+        "H": 6000,
+        "W": 3140,
+        "N": 3030,
+        "S": 4080,
+        "T": 2720,
+        "I": 0
+      },
+      "weightG": 3500,
+      "spent": 100,
+      "actions": [
+        {
+          "seq": 0,
+          "type": "move",
+          "start": 0,
+          "end": 15,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 1,
+          "type": "move",
+          "start": 15,
+          "end": 90,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 2,
+          "type": "wait",
+          "start": 90,
+          "end": 180,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 3,
+          "type": "evacuate",
+          "start": 180,
+          "end": 190,
+          "result": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "name": "stay_home",
+      "outcome": "SURVIVED",
+      "t": 1440,
+      "location": "H",
+      "body": {
+        "H": 3448,
+        "W": 4500,
+        "N": 4020,
+        "S": 6000,
+        "T": 240,
+        "I": 0
+      },
+      "weightG": 1800,
+      "spent": 100,
+      "actions": [
+        {
+          "seq": 0,
+          "type": "inspect",
+          "start": 0,
+          "end": 10,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 1,
+          "type": "setup",
+          "start": 10,
+          "end": 40,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 2,
+          "type": "rest",
+          "start": 40,
+          "end": 180,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 3,
+          "type": "consume",
+          "start": 180,
+          "end": 190,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 4,
+          "type": "rest",
+          "start": 190,
+          "end": 900,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 5,
+          "type": "consume",
+          "start": 900,
+          "end": 910,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 6,
+          "type": "rest",
+          "start": 910,
+          "end": 1440,
+          "result": "COMPLETED"
+        }
+      ]
+    },
+    {
+      "name": "miss_window_keep_surviving",
+      "outcome": "SURVIVED",
+      "t": 1440,
+      "location": "G",
+      "body": {
+        "H": 6000,
+        "W": 4039,
+        "N": 3880,
+        "S": 6000,
+        "T": 6000,
+        "I": 0
+      },
+      "weightG": 1800,
+      "spent": 100,
+      "actions": [
+        {
+          "seq": 0,
+          "type": "move",
+          "start": 0,
+          "end": 15,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 1,
+          "type": "move",
+          "start": 15,
+          "end": 90,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 2,
+          "type": "wait",
+          "start": 90,
+          "end": 361,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 3,
+          "type": "consume",
+          "start": 361,
+          "end": 371,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 4,
+          "type": "rest",
+          "start": 371,
+          "end": 900,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 5,
+          "type": "consume",
+          "start": 900,
+          "end": 910,
+          "result": "COMPLETED"
+        },
+        {
+          "seq": 6,
+          "type": "rest",
+          "start": 910,
+          "end": 1440,
+          "result": "COMPLETED"
+        }
+      ]
+    }
+  ]
+}

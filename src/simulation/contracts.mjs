@@ -2,13 +2,15 @@
  * These checks detect corruption and incompatible settings; they are not an
  * anti-cheat system, a replay proof, or an authenticated storage format.
  */
+import { createTerminationPolicy } from './termination.mjs';
+
 export const SAVE_VERSION = 'core-save-v0.2';
 
 const forbidden = new Set(['__proto__', 'constructor', 'prototype']);
 const stats = ['H', 'W', 'N', 'S', 'T'];
 const commands = new Set([
   'abandon', 'move', 'retreat', 'wait', 'rest', 'inspect', 'inspectEdge',
-  'radio', 'search', 'consume', 'setup', 'aid', 'acquire', 'repack',
+  'radio', 'search', 'consume', 'setup', 'aid', 'acquire', 'repack', 'evacuate',
 ]);
 const results = new Set(['COMPLETED', 'FAILED', 'INCOMPLETE', 'INTERRUPTED']);
 const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
@@ -95,7 +97,7 @@ export function createContract(input) {
   const cfg = clone(input);
   assert(identifier(cfg.id) && identifier(cfg.version) &&
     cfg.rulesVersion === 'mechanics-v0.1', 'config identity/rules');
-  assert(integer(cfg.horizon, 1, 5_256_000) && integer(cfg.budget, 0, 1_000_000), 'config horizon/budget');
+  assert(integer(cfg.budget, 0, 1_000_000), 'config budget');
   record(cfg.bag, 'bag');
   assert(integer(cfg.bag.g, 0, 1_000_000) && integer(cfg.bag.maxG, cfg.bag.g, 1_000_000) &&
     integer(cfg.bag.w, 1, 100) && integer(cfg.bag.h, 1, 100), 'bag bounds');
@@ -138,6 +140,7 @@ export function createContract(input) {
   }
   assert(validPlace(cfg.start) && Array.isArray(cfg.known) &&
     cfg.known.every(validPlace) && new Set(cfg.known).size === cfg.known.length, 'initial geography');
+  const termination = createTerminationPolicy(cfg);
 
   assert(Array.isArray(cfg.edges), 'edges array');
   const edges = new Map();
@@ -199,7 +202,7 @@ export function createContract(input) {
     assert(s.saveVersion === SAVE_VERSION, 'unsupported save version; start a new run');
     assert(s.configBinding === binding, 'scenario configuration mismatch');
     assert(s.version === cfg.rulesVersion && s.scenario === cfg.id && s.scenarioVersion === cfg.version, 'state identity');
-    assert(['ACTIVE', 'TERMINAL'].includes(s.phase) && integer(s.t, 0, cfg.horizon) &&
+    assert(['ACTIVE', 'TERMINAL'].includes(s.phase) && integer(s.t, 0, termination.deadline) &&
       integer(s.spent, 0, cfg.budget) && integer(s.seq), 'state bounds');
     body(s.body, 'body');
     body(s.minimum, 'minimum body');
@@ -226,17 +229,6 @@ export function createContract(input) {
       assert(validPlace(s.loc) && s.geo.includes(s.loc), 'current place');
       if (s.setup) assert(cfg.places[s.loc].setup === true, 'setup location');
     }
-    if (s.phase === 'ACTIVE') {
-      assert(s.outcome === null && s.body.H > 0 && s.t < cfg.horizon, 'active outcome');
-    } else if (s.outcome === 'DEAD') {
-      assert(s.body.H === 0, 'death outcome');
-    } else if (s.outcome === 'ABANDONED') {
-      assert(s.body.H > 0 && s.t < cfg.horizon, 'abandon outcome');
-    } else if (s.outcome === 'SURVIVED' || s.outcome === 'SURVIVED_IN_TRANSIT') {
-      assert(s.body.H > 0 && s.t === cfg.horizon &&
-        (s.outcome === 'SURVIVED_IN_TRANSIT') === (s.transit !== null), 'survival outcome/location');
-    } else throw new Error('Contract: terminal outcome');
-
     assert(integer(s.eventIndex) && s.eventIndex === cfg.events.filter(event => event.at <= s.t).length, 'event cursor');
     record(s.world, 'world');
     record(s.world.places, 'world places');
@@ -299,6 +291,7 @@ export function createContract(input) {
       end = row.end;
     }
     assert(end === s.t, 'history final time');
+    termination.validateState(s);
     return true;
   }
 
@@ -314,5 +307,5 @@ export function createContract(input) {
     return state;
   }
 
-  return Object.freeze({ binding, validateState, save, restore });
+  return Object.freeze({ binding, validateState, save, restore, termination });
 }

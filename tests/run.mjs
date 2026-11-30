@@ -8,6 +8,9 @@ const suites = [
   ['core-regression', './core-v0.1.mjs'],
   ['action-and-knowledge', './core-boundaries.mjs'],
   ['save-and-config', './save-contract.mjs'],
+  ['termination-policy', './termination.mjs'],
+  ['optional-ending-demo', '../experiments/termination-demo.mjs'],
+  ['sensitivity-method', './sensitivity.mjs'],
 ];
 const results = [];
 for (const [name, path] of suites) {
@@ -32,12 +35,12 @@ for (const [name, path] of suites) {
 }
 
 const report = {
-  version: 'core-v0.2', runtime: process.version,
+  version: 'core-v0.3', runtime: process.version,
   totalChecks: results.reduce((count, suite) => count + suite.checkCount, 0),
   suites: results,
 };
 if (process.argv.includes('--write-report')) {
-  writeFileSync(new URL('../experiments/core-v0.2-results.json', import.meta.url),
+  writeFileSync(new URL('../experiments/core-v0.3-results.json', import.meta.url),
     JSON.stringify(report, null, 2) + '\n');
 }
 console.log(JSON.stringify({ version: report.version, runtime: report.runtime,

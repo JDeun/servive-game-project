@@ -1,0 +1,9136 @@
+{
+  "version": "sensitivity-v0.1",
+  "rulesVersion": "mechanics-v0.1",
+  "controller": "fixed-route-public-schedule-v1",
+  "runtime": "v24.22.3",
+  "scenarioSource": "scenarios/winter-demo.json",
+  "scenarioSha256": "c9d7645592dd421bec583ef38ec1402e0068b25dac37f55efcab138aa1a0dbee",
+  "design": {
+    "matrix": "4 preparations x 2 fixed routes x 3 horizons x 2 ration schedules x 2 heat states",
+    "horizonsMinutes": [
+      1440,
+      4320,
+      10080
+    ],
+    "announcedSchedule": {
+      "id": "sensitivity-briefing",
+      "at": 0,
+      "source": "experiment-public-assumption",
+      "text": "실험 공개 가정: M 매트 제공은 75분, G 개방은 180분, M/G 물·식량 각 1개 배급은 840분부터 매 1440분 예정. 실제 이행 여부는 현장에서 확인한다.",
+      "schedule": {
+        "matAt": 75,
+        "supportOpenAt": 180,
+        "firstDeliveryAt": 840,
+        "deliveryEvery": 1440
+      }
+    },
+    "actualRations": {
+      "once": "water1+food1 at840 only",
+      "daily": "water1+food1 at840+n*1440, n=0..6, atM andG"
+    },
+    "actualHeat": {
+      "kept": "G heating from180 onward",
+      "lost": "G heating from180 until960; home unaffected directly"
+    },
+    "consumeThreshold": {
+      "W": 1800,
+      "N": 1800,
+      "scaleMaximum": 6000
+    },
+    "restCheckpointMinutes": 60,
+    "preparations": [
+      {
+        "id": "minimal40",
+        "label": "최소 준비 40P",
+        "rows": [
+          [
+            "w1",
+            "water",
+            0,
+            0
+          ],
+          [
+            "f1",
+            "food",
+            1,
+            0
+          ],
+          [
+            "b",
+            "blanket",
+            2,
+            0
+          ]
+        ]
+      },
+      {
+        "id": "standard100",
+        "label": "기존 표준 100P",
+        "rows": [
+          [
+            "w1",
+            "water",
+            0,
+            0
+          ],
+          [
+            "w2",
+            "water",
+            1,
+            2
+          ],
+          [
+            "f1",
+            "food",
+            1,
+            0
+          ],
+          [
+            "f2",
+            "food",
+            4,
+            3
+          ],
+          [
+            "b",
+            "blanket",
+            2,
+            1
+          ],
+          [
+            "r",
+            "radio",
+            4,
+            0
+          ],
+          [
+            "l",
+            "light",
+            5,
+            1
+          ],
+          [
+            "g",
+            "gloves",
+            3,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "thermal100",
+        "label": "보온·비축 100P",
+        "rows": [
+          [
+            "prep-1",
+            "mat",
+            0,
+            0
+          ],
+          [
+            "prep-0",
+            "blanket",
+            2,
+            0
+          ],
+          [
+            "prep-2",
+            "water",
+            4,
+            0
+          ],
+          [
+            "prep-3",
+            "water",
+            5,
+            0
+          ],
+          [
+            "prep-4",
+            "water",
+            2,
+            2
+          ],
+          [
+            "prep-5",
+            "food",
+            3,
+            2
+          ],
+          [
+            "prep-6",
+            "food",
+            4,
+            2
+          ],
+          [
+            "prep-7",
+            "food",
+            5,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "provisions100",
+        "label": "소모품 비축 100P",
+        "rows": [
+          [
+            "prep-0",
+            "blanket",
+            0,
+            0
+          ],
+          [
+            "prep-1",
+            "water",
+            2,
+            0
+          ],
+          [
+            "prep-2",
+            "water",
+            3,
+            0
+          ],
+          [
+            "prep-3",
+            "water",
+            4,
+            0
+          ],
+          [
+            "prep-4",
+            "water",
+            5,
+            0
+          ],
+          [
+            "prep-5",
+            "food",
+            0,
+            2
+          ],
+          [
+            "prep-6",
+            "food",
+            1,
+            2
+          ],
+          [
+            "prep-7",
+            "food",
+            2,
+            2
+          ],
+          [
+            "prep-8",
+            "food",
+            3,
+            2
+          ]
+        ]
+      }
+    ],
+    "limits": [
+      "Deterministic fixed-route controllers, not optimal play or survival probabilities.",
+      "Every profile has the same announced daily supply schedule; once means unannounced non-delivery after the first.",
+      "Home obtains the announced M mat if needed, then visits M daily; support remains at G without heat-loss replanning.",
+      "Repeated missed deliveries do not cancel later scheduled visits; the results include this fixed-controller response cost.",
+      "G does not permit setup in the unchanged scenario; carried thermal gear cannot substitute for its heating in this controller.",
+      "One water/food per day restores30/28 display points versus48/48 consumed by24h of pure rest; supply is under replacement.",
+      "Controllers rest at hourly boundaries without a sleep quota, use no radios/lights, and do not value spare tools.",
+      "Original passive E_minimal path is preserved separately; this minimal40 controller actively collects supplies and a mat.",
+      "Core parameters and original scenario are unchanged; longer supply schedules are experimental assumptions.",
+      "Reaching an evaluation horizon means the run was still alive there, not indefinite sustainability."
+    ]
+  },
+  "runCount": 96,
+  "prefixComparisonCount": 64,
+  "prefixChecks": [
+    {
+      "short": "minimal40/home/once/kept/1440",
+      "long": "minimal40/home/once/kept/10080",
+      "completedBoundaries": 35,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/once/kept/4320",
+      "long": "minimal40/home/once/kept/10080",
+      "completedBoundaries": 81,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/once/lost/1440",
+      "long": "minimal40/home/once/lost/10080",
+      "completedBoundaries": 35,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/once/lost/4320",
+      "long": "minimal40/home/once/lost/10080",
+      "completedBoundaries": 81,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/daily/kept/1440",
+      "long": "minimal40/home/daily/kept/10080",
+      "completedBoundaries": 35,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/daily/kept/4320",
+      "long": "minimal40/home/daily/kept/10080",
+      "completedBoundaries": 96,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/daily/lost/1440",
+      "long": "minimal40/home/daily/lost/10080",
+      "completedBoundaries": 35,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/home/daily/lost/4320",
+      "long": "minimal40/home/daily/lost/10080",
+      "completedBoundaries": 96,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/once/kept/1440",
+      "long": "minimal40/support/once/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/once/kept/4320",
+      "long": "minimal40/support/once/kept/10080",
+      "completedBoundaries": 73,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/once/lost/1440",
+      "long": "minimal40/support/once/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/once/lost/4320",
+      "long": "minimal40/support/once/lost/10080",
+      "completedBoundaries": 47,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/daily/kept/1440",
+      "long": "minimal40/support/daily/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/daily/kept/4320",
+      "long": "minimal40/support/daily/kept/10080",
+      "completedBoundaries": 86,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/daily/lost/1440",
+      "long": "minimal40/support/daily/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "minimal40/support/daily/lost/4320",
+      "long": "minimal40/support/daily/lost/10080",
+      "completedBoundaries": 48,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/once/kept/1440",
+      "long": "standard100/home/once/kept/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/once/kept/4320",
+      "long": "standard100/home/once/kept/10080",
+      "completedBoundaries": 94,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/once/lost/1440",
+      "long": "standard100/home/once/lost/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/once/lost/4320",
+      "long": "standard100/home/once/lost/10080",
+      "completedBoundaries": 94,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/daily/kept/1440",
+      "long": "standard100/home/daily/kept/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/daily/kept/4320",
+      "long": "standard100/home/daily/kept/10080",
+      "completedBoundaries": 100,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/daily/lost/1440",
+      "long": "standard100/home/daily/lost/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/home/daily/lost/4320",
+      "long": "standard100/home/daily/lost/10080",
+      "completedBoundaries": 100,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/once/kept/1440",
+      "long": "standard100/support/once/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/once/kept/4320",
+      "long": "standard100/support/once/kept/10080",
+      "completedBoundaries": 83,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/once/lost/1440",
+      "long": "standard100/support/once/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/once/lost/4320",
+      "long": "standard100/support/once/lost/10080",
+      "completedBoundaries": 47,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/daily/kept/1440",
+      "long": "standard100/support/daily/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/daily/kept/4320",
+      "long": "standard100/support/daily/kept/10080",
+      "completedBoundaries": 88,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/daily/lost/1440",
+      "long": "standard100/support/daily/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "standard100/support/daily/lost/4320",
+      "long": "standard100/support/daily/lost/10080",
+      "completedBoundaries": 48,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/once/kept/1440",
+      "long": "thermal100/home/once/kept/10080",
+      "completedBoundaries": 32,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/once/kept/4320",
+      "long": "thermal100/home/once/kept/10080",
+      "completedBoundaries": 92,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/once/lost/1440",
+      "long": "thermal100/home/once/lost/10080",
+      "completedBoundaries": 32,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/once/lost/4320",
+      "long": "thermal100/home/once/lost/10080",
+      "completedBoundaries": 92,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/daily/kept/1440",
+      "long": "thermal100/home/daily/kept/10080",
+      "completedBoundaries": 32,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/daily/kept/4320",
+      "long": "thermal100/home/daily/kept/10080",
+      "completedBoundaries": 95,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/daily/lost/1440",
+      "long": "thermal100/home/daily/lost/10080",
+      "completedBoundaries": 32,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/home/daily/lost/4320",
+      "long": "thermal100/home/daily/lost/10080",
+      "completedBoundaries": 95,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/once/kept/1440",
+      "long": "thermal100/support/once/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/once/kept/4320",
+      "long": "thermal100/support/once/kept/10080",
+      "completedBoundaries": 85,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/once/lost/1440",
+      "long": "thermal100/support/once/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/once/lost/4320",
+      "long": "thermal100/support/once/lost/10080",
+      "completedBoundaries": 47,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/daily/kept/1440",
+      "long": "thermal100/support/daily/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/daily/kept/4320",
+      "long": "thermal100/support/daily/kept/10080",
+      "completedBoundaries": 88,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/daily/lost/1440",
+      "long": "thermal100/support/daily/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "thermal100/support/daily/lost/4320",
+      "long": "thermal100/support/daily/lost/10080",
+      "completedBoundaries": 48,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/once/kept/1440",
+      "long": "provisions100/home/once/kept/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/once/kept/4320",
+      "long": "provisions100/home/once/kept/10080",
+      "completedBoundaries": 98,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/once/lost/1440",
+      "long": "provisions100/home/once/lost/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/once/lost/4320",
+      "long": "provisions100/home/once/lost/10080",
+      "completedBoundaries": 98,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/daily/kept/1440",
+      "long": "provisions100/home/daily/kept/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/daily/kept/4320",
+      "long": "provisions100/home/daily/kept/10080",
+      "completedBoundaries": 100,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/daily/lost/1440",
+      "long": "provisions100/home/daily/lost/10080",
+      "completedBoundaries": 36,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/home/daily/lost/4320",
+      "long": "provisions100/home/daily/lost/10080",
+      "completedBoundaries": 100,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/once/kept/1440",
+      "long": "provisions100/support/once/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/once/kept/4320",
+      "long": "provisions100/support/once/kept/10080",
+      "completedBoundaries": 86,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/once/lost/1440",
+      "long": "provisions100/support/once/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/once/lost/4320",
+      "long": "provisions100/support/once/lost/10080",
+      "completedBoundaries": 47,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/daily/kept/1440",
+      "long": "provisions100/support/daily/kept/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/daily/kept/4320",
+      "long": "provisions100/support/daily/kept/10080",
+      "completedBoundaries": 88,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/daily/lost/1440",
+      "long": "provisions100/support/daily/lost/10080",
+      "completedBoundaries": 29,
+      "clippedLastAction": false,
+      "passed": true
+    },
+    {
+      "short": "provisions100/support/daily/lost/4320",
+      "long": "provisions100/support/daily/lost/10080",
+      "completedBoundaries": 48,
+      "clippedLastAction": false,
+      "passed": true
+    }
+  ],
+  "runs": [
+    {
+      "id": "minimal40/home/once/kept/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2372,
+          "N": 2172,
+          "S": 6000,
+          "T": 4025,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1722,
+          "N": 1732,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2900,
+        "cells": 13,
+        "items": {
+          "blanket": 1,
+          "mat": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 59,
+        "work": 110,
+        "wait": 51,
+        "rest": 1220
+      },
+      "decisions": 35,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "328b8d348d36a264c3f6f345fdeb9c10e4d556bf4cd24035ff21b8ec05e9f754",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/once/kept/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 3752,
+        "outcome": "DEAD",
+        "location": "TRANSIT",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 5566,
+          "T": 5007,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 109,
+        "work": 170,
+        "wait": 51,
+        "rest": 3422
+      },
+      "decisions": 81,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "050a300bb928ab8b27ff2e6ea21aed2e10c302359e547fb6df03d9f2d04da15c",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/once/kept/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 3752,
+        "outcome": "DEAD",
+        "location": "TRANSIT",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 5566,
+          "T": 5007,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 109,
+        "work": 170,
+        "wait": 51,
+        "rest": 3422
+      },
+      "decisions": 81,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "050a300bb928ab8b27ff2e6ea21aed2e10c302359e547fb6df03d9f2d04da15c",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/once/lost/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2372,
+          "N": 2172,
+          "S": 6000,
+          "T": 4025,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1722,
+          "N": 1732,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2900,
+        "cells": 13,
+        "items": {
+          "blanket": 1,
+          "mat": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 59,
+        "work": 110,
+        "wait": 51,
+        "rest": 1220
+      },
+      "decisions": 35,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "328b8d348d36a264c3f6f345fdeb9c10e4d556bf4cd24035ff21b8ec05e9f754",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/once/lost/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 3752,
+        "outcome": "DEAD",
+        "location": "TRANSIT",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 5566,
+          "T": 5007,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 109,
+        "work": 170,
+        "wait": 51,
+        "rest": 3422
+      },
+      "decisions": 81,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "050a300bb928ab8b27ff2e6ea21aed2e10c302359e547fb6df03d9f2d04da15c",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/once/lost/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 3752,
+        "outcome": "DEAD",
+        "location": "TRANSIT",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 5566,
+          "T": 5007,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 109,
+        "work": 170,
+        "wait": 51,
+        "rest": 3422
+      },
+      "decisions": 81,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "050a300bb928ab8b27ff2e6ea21aed2e10c302359e547fb6df03d9f2d04da15c",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/daily/kept/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2372,
+          "N": 2172,
+          "S": 6000,
+          "T": 4025,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1722,
+          "N": 1732,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2900,
+        "cells": 13,
+        "items": {
+          "blanket": 1,
+          "mat": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 59,
+        "work": 110,
+        "wait": 51,
+        "rest": 1220
+      },
+      "decisions": 35,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "328b8d348d36a264c3f6f345fdeb9c10e4d556bf4cd24035ff21b8ec05e9f754",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/daily/kept/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1601,
+          "N": 1218,
+          "S": 6000,
+          "T": 5062,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1025,
+          "N": 718,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 116,
+        "work": 230,
+        "wait": 51,
+        "rest": 3923
+      },
+      "decisions": 96,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "0caeaae12b72b51f374649a3d8875a9bd12a3223509e99f5f3481087b919b02f",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/daily/kept/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 6256,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 4,
+        "food": 4
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 144,
+        "work": 285,
+        "wait": 51,
+        "rest": 5776
+      },
+      "decisions": 134,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b82347aa998c9da3ccc07a3d99560ebc57a6717242c642db27e8f7311bb88a47",
+      "audit": {
+        "eventIndex": 13,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 4,
+            "food": 4
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/daily/lost/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2372,
+          "N": 2172,
+          "S": 6000,
+          "T": 4025,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1722,
+          "N": 1732,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2900,
+        "cells": 13,
+        "items": {
+          "blanket": 1,
+          "mat": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 59,
+        "work": 110,
+        "wait": 51,
+        "rest": 1220
+      },
+      "decisions": 35,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "328b8d348d36a264c3f6f345fdeb9c10e4d556bf4cd24035ff21b8ec05e9f754",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/daily/lost/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1601,
+          "N": 1218,
+          "S": 6000,
+          "T": 5062,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1025,
+          "N": 718,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 116,
+        "work": 230,
+        "wait": 51,
+        "rest": 3923
+      },
+      "decisions": 96,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "0caeaae12b72b51f374649a3d8875a9bd12a3223509e99f5f3481087b919b02f",
+      "audit": {
+        "eventIndex": 12,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/home/daily/lost/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 6256,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4817,
+          "T": 3510,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 4,
+        "food": 4
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 144,
+        "work": 285,
+        "wait": 51,
+        "rest": 5776
+      },
+      "decisions": 134,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b82347aa998c9da3ccc07a3d99560ebc57a6717242c642db27e8f7311bb88a47",
+      "audit": {
+        "eventIndex": 14,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 4,
+            "food": 4
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/once/kept/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2418,
+          "N": 2203,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1768,
+          "N": 1733,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "blanket": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 35,
+        "wait": 89,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "308f22aad1ec3dbec3fb31a37a35d68f03835aaf3290d8e1c0e13711bc1f348c",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/once/kept/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 3836,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 65,
+        "wait": 89,
+        "rest": 3601
+      },
+      "decisions": 73,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "dd4c68c3b8f6dcc64b4824916cf8f810614d40cf8d823c692ceffd7ee765f895",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/once/kept/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 3836,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 65,
+        "wait": 89,
+        "rest": 3601
+      },
+      "decisions": 73,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "dd4c68c3b8f6dcc64b4824916cf8f810614d40cf8d823c692ceffd7ee765f895",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/once/lost/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2418,
+          "N": 2203,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1768,
+          "N": 1733,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "blanket": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 35,
+        "wait": 89,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "ac185ae0eeceb75f613bb3ac0b7c00dec734e160c276244809cc6b6d8c5dd15d",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/once/lost/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2402,
+          "N": 2087,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1668,
+          "N": 1708,
+          "S": 3963,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 55,
+        "wait": 89,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "01736fcc32b260cd8cb9f0ce77f00ee04cd9e4faa9ebc3f798a52b2a60b3335a",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/once/lost/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2402,
+          "N": 2087,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1668,
+          "N": 1708,
+          "S": 3963,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 55,
+        "wait": 89,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "01736fcc32b260cd8cb9f0ce77f00ee04cd9e4faa9ebc3f798a52b2a60b3335a",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/daily/kept/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2418,
+          "N": 2203,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1768,
+          "N": 1733,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "blanket": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 35,
+        "wait": 89,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "308f22aad1ec3dbec3fb31a37a35d68f03835aaf3290d8e1c0e13711bc1f348c",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/daily/kept/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 1938,
+          "N": 1423,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1288,
+          "N": 893,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 95,
+        "wait": 89,
+        "rest": 4055
+      },
+      "decisions": 86,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "7086f30b47fe3ae0ea39741b2900cdd1ffd3b03175649513c0ee7f663018714d",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 3,
+            "food": 3
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/daily/kept/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 6432,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 4,
+        "food": 4
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 120,
+        "wait": 89,
+        "rest": 6142
+      },
+      "decisions": 125,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "6818f78494e65c1b8afb96573e6708e5c3ad63bef9c593076e9bb8d1a6318050",
+      "audit": {
+        "eventIndex": 13,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 4,
+            "food": 4
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/daily/lost/1440",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2418,
+          "N": 2203,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1768,
+          "N": 1733,
+          "S": 3963,
+          "T": 2718,
+          "I": 0
+        },
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "blanket": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 35,
+        "wait": 89,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "ac185ae0eeceb75f613bb3ac0b7c00dec734e160c276244809cc6b6d8c5dd15d",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/daily/lost/4320",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2392,
+          "N": 2082,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1668,
+          "N": 1708,
+          "S": 3963,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "blanket": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 60,
+        "wait": 89,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "ab580a1ef5919e194c9b640a5fa63d827bb1c3cd13f78db0d9236b45ab5f2bf6",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "minimal40/support/daily/lost/10080",
+      "factors": {
+        "preparation": "minimal40",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 40,
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "water": 1,
+          "food": 1,
+          "blanket": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2392,
+          "N": 2082,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1668,
+          "N": 1708,
+          "S": 3963,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 2100,
+        "cells": 7,
+        "items": {
+          "blanket": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 81,
+        "work": 60,
+        "wait": 89,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "ab580a1ef5919e194c9b640a5fa63d827bb1c3cd13f78db0d9236b45ab5f2bf6",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/once/kept/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2345,
+          "N": 2155,
+          "S": 6000,
+          "T": 3945,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1774,
+          "N": 1781,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 4300,
+        "cells": 21,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 65,
+        "work": 115,
+        "wait": 50,
+        "rest": 1210
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "4e00b5d0b1de399c5fdd9162604b491885a8c53279c1bbf66181174a9793eefa",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/once/kept/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 3722,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5043,
+          "I": 0
+        },
+        "minimum": {
+          "H": 3722,
+          "W": 0,
+          "N": 0,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 3,
+        "water": 3
+      },
+      "activityMinutes": {
+        "move": 123,
+        "work": 215,
+        "wait": 50,
+        "rest": 3932
+      },
+      "decisions": 94,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "3ebe63e44a7d44321065a0af9dfc7f9cb0c84c820b0a5a93e28c533b1c933be3",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/once/kept/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4539,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5262,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 3,
+        "water": 3
+      },
+      "activityMinutes": {
+        "move": 123,
+        "work": 215,
+        "wait": 50,
+        "rest": 4151
+      },
+      "decisions": 98,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "522ef30056e6bddd930ae2e61877660c0f4bec178f3d7954a04e54aaf8d8c330",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/once/lost/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2345,
+          "N": 2155,
+          "S": 6000,
+          "T": 3945,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1774,
+          "N": 1781,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 4300,
+        "cells": 21,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 65,
+        "work": 115,
+        "wait": 50,
+        "rest": 1210
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "4e00b5d0b1de399c5fdd9162604b491885a8c53279c1bbf66181174a9793eefa",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/once/lost/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 3722,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5043,
+          "I": 0
+        },
+        "minimum": {
+          "H": 3722,
+          "W": 0,
+          "N": 0,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 3,
+        "water": 3
+      },
+      "activityMinutes": {
+        "move": 123,
+        "work": 215,
+        "wait": 50,
+        "rest": 3932
+      },
+      "decisions": 94,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "3ebe63e44a7d44321065a0af9dfc7f9cb0c84c820b0a5a93e28c533b1c933be3",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/once/lost/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4539,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5262,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 3,
+        "water": 3
+      },
+      "activityMinutes": {
+        "move": 123,
+        "work": 215,
+        "wait": 50,
+        "rest": 4151
+      },
+      "decisions": 98,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "522ef30056e6bddd930ae2e61877660c0f4bec178f3d7954a04e54aaf8d8c330",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/daily/kept/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2345,
+          "N": 2155,
+          "S": 6000,
+          "T": 3945,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1774,
+          "N": 1781,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 4300,
+        "cells": 21,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 65,
+        "work": 115,
+        "wait": 50,
+        "rest": 1210
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "4e00b5d0b1de399c5fdd9162604b491885a8c53279c1bbf66181174a9793eefa",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/daily/kept/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 3342,
+          "N": 2863,
+          "S": 6000,
+          "T": 4946,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1715,
+          "N": 1771,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 126,
+        "work": 245,
+        "wait": 50,
+        "rest": 3899
+      },
+      "decisions": 100,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "9d91b000c5ebe76fd68549a92b6e3068fbd0764f3d2ac8e625a5fc7434cdd524",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/daily/kept/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 7877,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 5,
+        "food": 5
+      },
+      "consumed": {
+        "food": 7,
+        "water": 7
+      },
+      "activityMinutes": {
+        "move": 182,
+        "work": 355,
+        "wait": 50,
+        "rest": 7290
+      },
+      "decisions": 170,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "54437ebc0fce7c8384a4e4ef06b7553c9a688138c8252453c794eaba5d9f8b03",
+      "audit": {
+        "eventIndex": 15,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 5,
+            "food": 5
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/daily/lost/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2345,
+          "N": 2155,
+          "S": 6000,
+          "T": 3945,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1774,
+          "N": 1781,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 4300,
+        "cells": 21,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 65,
+        "work": 115,
+        "wait": 50,
+        "rest": 1210
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "4e00b5d0b1de399c5fdd9162604b491885a8c53279c1bbf66181174a9793eefa",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/daily/lost/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 3342,
+          "N": 2863,
+          "S": 6000,
+          "T": 4946,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1715,
+          "N": 1771,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 126,
+        "work": 245,
+        "wait": 50,
+        "rest": 3899
+      },
+      "decisions": 100,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "9d91b000c5ebe76fd68549a92b6e3068fbd0764f3d2ac8e625a5fc7434cdd524",
+      "audit": {
+        "eventIndex": 12,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/home/daily/lost/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 7877,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4648,
+          "T": 3433,
+          "I": 0
+        },
+        "weightG": 2600,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 5,
+        "food": 5
+      },
+      "consumed": {
+        "food": 7,
+        "water": 7
+      },
+      "activityMinutes": {
+        "move": 182,
+        "work": 355,
+        "wait": 50,
+        "rest": 7290
+      },
+      "decisions": 170,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "54437ebc0fce7c8384a4e4ef06b7553c9a688138c8252453c794eaba5d9f8b03",
+      "audit": {
+        "eventIndex": 16,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 5,
+            "food": 5
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/once/kept/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2400,
+          "N": 2185,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1770,
+          "N": 1715,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 35,
+        "wait": 80,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a5900b0bb92185fc213fa7945b2a8fda460d7c54e366299e639ee0fa6b22f9c9",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/once/kept/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 5365,
+          "W": 160,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 5365,
+          "W": 160,
+          "N": 0,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 1800,
+        "cells": 9,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 3,
+        "water": 3
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 75,
+        "wait": 80,
+        "rest": 4075
+      },
+      "decisions": 83,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b996d9e26cde762d9148b7bead7ade8e15ac13b0d66a26e5d423b24ae951d755",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/once/kept/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4693,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 1800,
+        "cells": 9,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 3,
+        "water": 3
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 75,
+        "wait": 80,
+        "rest": 4448
+      },
+      "decisions": 90,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "eeee2b5607458ec0c56ea57877b6eb28f0f8ce108444b728923017e031fe7b7d",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/once/lost/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2400,
+          "N": 2185,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1770,
+          "N": 1715,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 35,
+        "wait": 80,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "c070cd09c9d099f6a61f11dd2f871af2ba7ee632932f0fd085a3c93742af44f7",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/once/lost/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2384,
+          "N": 2069,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1770,
+          "N": 1690,
+          "S": 3630,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 2650,
+        "cells": 12,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 55,
+        "wait": 80,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a7975f6128a73c5b17e9b32a399d8138538556aca1f512eacc1ea148d044aba7",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/once/lost/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2384,
+          "N": 2069,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1770,
+          "N": 1690,
+          "S": 3630,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 2650,
+        "cells": 12,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "water": 1,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 55,
+        "wait": 80,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a7975f6128a73c5b17e9b32a399d8138538556aca1f512eacc1ea148d044aba7",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/daily/kept/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2400,
+          "N": 2185,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1770,
+          "N": 1715,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 35,
+        "wait": 80,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a5900b0bb92185fc213fa7945b2a8fda460d7c54e366299e639ee0fa6b22f9c9",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/daily/kept/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 1910,
+          "N": 3080,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1700,
+          "N": 1690,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 2350,
+        "cells": 11,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "water": 1
+        }
+      },
+      "acquired": {
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 100,
+        "wait": 80,
+        "rest": 4050
+      },
+      "decisions": 88,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "ac6b410e6bc9f049176dcfb7d647eaa7979b5f1211ad8ae3acfed2bc2cfd27d3",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 3,
+            "food": 3
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/daily/kept/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 9036,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 1800,
+        "cells": 9,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 6,
+        "food": 6
+      },
+      "consumed": {
+        "food": 8,
+        "water": 8
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 180,
+        "wait": 80,
+        "rest": 8686
+      },
+      "decisions": 178,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "861f866835159b2142323627fb0e9b7184b62fc3be7e3b50a2bd7324c3c18485",
+      "audit": {
+        "eventIndex": 17,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 6,
+            "food": 6
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/daily/lost/1440",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2400,
+          "N": 2185,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1770,
+          "N": 1715,
+          "S": 3630,
+          "T": 2610,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 35,
+        "wait": 80,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "c070cd09c9d099f6a61f11dd2f871af2ba7ee632932f0fd085a3c93742af44f7",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/daily/lost/4320",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2374,
+          "N": 2064,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1770,
+          "N": 1690,
+          "S": 3630,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "water": 2,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 60,
+        "wait": 80,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "84323c27bc7cda23753a2375162c980fde5b7c3cf2bd1d0745f68cefc4108d9a",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "standard100/support/daily/lost/10080",
+      "factors": {
+        "preparation": "standard100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "water": 2,
+          "food": 2,
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2374,
+          "N": 2064,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1770,
+          "N": 1690,
+          "S": 3630,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 15,
+        "items": {
+          "blanket": 1,
+          "radio": 1,
+          "light": 1,
+          "gloves": 1,
+          "water": 2,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 90,
+        "work": 60,
+        "wait": 80,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "84323c27bc7cda23753a2375162c980fde5b7c3cf2bd1d0745f68cefc4108d9a",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/once/kept/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2525,
+          "N": 2235,
+          "S": 6000,
+          "T": 4795,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1745,
+          "N": 1767,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 35,
+        "work": 95,
+        "wait": 0,
+        "rest": 1310
+      },
+      "decisions": 32,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "adadfaeab5ab42b44b423826e7481f8e8759001bd59cfd052b12631f8c0cee75",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/once/kept/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1765,
+          "N": 1285,
+          "S": 6000,
+          "T": 5728,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1679,
+          "N": 1285,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 95,
+        "work": 205,
+        "wait": 0,
+        "rest": 4020
+      },
+      "decisions": 92,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b0a6bb0d7d885a785b827147ace80ac084ad63a515ba10d2d5a5928a7cf713a6",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/once/kept/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 5468,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5436,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 123,
+        "work": 245,
+        "wait": 0,
+        "rest": 5100
+      },
+      "decisions": 115,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "2c3b8ef23a18ca4d253cb272674ebefa96373ac9e7130e8fe36c95abb46f43b5",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/once/lost/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2525,
+          "N": 2235,
+          "S": 6000,
+          "T": 4795,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1745,
+          "N": 1767,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 35,
+        "work": 95,
+        "wait": 0,
+        "rest": 1310
+      },
+      "decisions": 32,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "adadfaeab5ab42b44b423826e7481f8e8759001bd59cfd052b12631f8c0cee75",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/once/lost/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1765,
+          "N": 1285,
+          "S": 6000,
+          "T": 5728,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1679,
+          "N": 1285,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 95,
+        "work": 205,
+        "wait": 0,
+        "rest": 4020
+      },
+      "decisions": 92,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b0a6bb0d7d885a785b827147ace80ac084ad63a515ba10d2d5a5928a7cf713a6",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/once/lost/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 5468,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5436,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 123,
+        "work": 245,
+        "wait": 0,
+        "rest": 5100
+      },
+      "decisions": 115,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "2c3b8ef23a18ca4d253cb272674ebefa96373ac9e7130e8fe36c95abb46f43b5",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/daily/kept/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2525,
+          "N": 2235,
+          "S": 6000,
+          "T": 4795,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1745,
+          "N": 1767,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 35,
+        "work": 95,
+        "wait": 0,
+        "rest": 1310
+      },
+      "decisions": 32,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "adadfaeab5ab42b44b423826e7481f8e8759001bd59cfd052b12631f8c0cee75",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/daily/kept/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1723,
+          "N": 2942,
+          "S": 6000,
+          "T": 5651,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1666,
+          "N": 1729,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 3450,
+        "cells": 15,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 2,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 220,
+        "wait": 0,
+        "rest": 4001
+      },
+      "decisions": 95,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "999ae9263f1362eb2787b81f8ecfe052f4dea90943c80b09d309e63a34cfc920",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/daily/kept/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 10080,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 1545,
+          "W": 576,
+          "N": 500,
+          "S": 6000,
+          "T": 5668,
+          "I": 0
+        },
+        "minimum": {
+          "H": 1545,
+          "W": 0,
+          "N": 0,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 7,
+        "food": 7
+      },
+      "consumed": {
+        "food": 10,
+        "water": 10
+      },
+      "activityMinutes": {
+        "move": 212,
+        "work": 455,
+        "wait": 0,
+        "rest": 9413
+      },
+      "decisions": 216,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "77144c6c2ace866c9c8eabdf456923efd3244f98136d736aeed2da52bc1814dc",
+      "audit": {
+        "eventIndex": 19,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 7,
+            "food": 7
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/daily/lost/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2525,
+          "N": 2235,
+          "S": 6000,
+          "T": 4795,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1745,
+          "N": 1767,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 35,
+        "work": 95,
+        "wait": 0,
+        "rest": 1310
+      },
+      "decisions": 32,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "adadfaeab5ab42b44b423826e7481f8e8759001bd59cfd052b12631f8c0cee75",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/daily/lost/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1723,
+          "N": 2942,
+          "S": 6000,
+          "T": 5651,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1666,
+          "N": 1729,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 3450,
+        "cells": 15,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 2,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 220,
+        "wait": 0,
+        "rest": 4001
+      },
+      "decisions": 95,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "999ae9263f1362eb2787b81f8ecfe052f4dea90943c80b09d309e63a34cfc920",
+      "audit": {
+        "eventIndex": 12,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/home/daily/lost/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 10080,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 1545,
+          "W": 576,
+          "N": 500,
+          "S": 6000,
+          "T": 5668,
+          "I": 0
+        },
+        "minimum": {
+          "H": 1545,
+          "W": 0,
+          "N": 0,
+          "S": 4882,
+          "T": 4280,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 7,
+        "food": 7
+      },
+      "consumed": {
+        "food": 10,
+        "water": 10
+      },
+      "activityMinutes": {
+        "move": 212,
+        "work": 455,
+        "wait": 0,
+        "rest": 9413
+      },
+      "decisions": 216,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "77144c6c2ace866c9c8eabdf456923efd3244f98136d736aeed2da52bc1814dc",
+      "audit": {
+        "eventIndex": 20,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 7,
+            "food": 7
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/once/kept/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2382,
+          "N": 2167,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1752,
+          "N": 1697,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 35,
+        "wait": 71,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "690bae3540811a7dd891fcd3d42bd5967f26fadbb5b725773777d976f1021f1b",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/once/kept/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 1922,
+          "N": 1397,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1692,
+          "N": 1397,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 85,
+        "wait": 71,
+        "rest": 4065
+      },
+      "decisions": 85,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "255136ee37712d623e2a7ecded1eccca6428353f12d759fd7eb2abaad5bfe614",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/once/kept/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 5550,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 4,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 95,
+        "wait": 71,
+        "rest": 5285
+      },
+      "decisions": 107,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "30a72bc823d634367b23aae09521c3c38ba8537ee6a8189e06251af972453623",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/once/lost/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2382,
+          "N": 2167,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1752,
+          "N": 1697,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 35,
+        "wait": 71,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "8e91658b67adbcda7311def6654d28611bdcdc91f72f406b11c96afe4c974817",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/once/lost/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2366,
+          "N": 2051,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1752,
+          "N": 1672,
+          "S": 3162,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 3750,
+        "cells": 16,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 2,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 55,
+        "wait": 71,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "637bae829a343921f994f3d735f5fde2fbb1077d88b44e072ddca0e82bc9239a",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/once/lost/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2366,
+          "N": 2051,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1752,
+          "N": 1672,
+          "S": 3162,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 3750,
+        "cells": 16,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 2,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 55,
+        "wait": 71,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "637bae829a343921f994f3d735f5fde2fbb1077d88b44e072ddca0e82bc9239a",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/daily/kept/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2382,
+          "N": 2167,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1752,
+          "N": 1697,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 35,
+        "wait": 71,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "690bae3540811a7dd891fcd3d42bd5967f26fadbb5b725773777d976f1021f1b",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/daily/kept/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 1892,
+          "N": 3062,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1682,
+          "N": 1672,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 3450,
+        "cells": 15,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 2,
+          "food": 1
+        }
+      },
+      "acquired": {
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 100,
+        "wait": 71,
+        "rest": 4050
+      },
+      "decisions": 88,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "f8bed194098a920a7ed972d6ab9288a91f5d9c268ac12bb61b54bd4b2b1287df",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 3,
+            "food": 3
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/daily/kept/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 10080,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 4305,
+          "W": 942,
+          "N": 530,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 4305,
+          "W": 292,
+          "N": 0,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "mat": 1,
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 7,
+        "food": 7
+      },
+      "consumed": {
+        "food": 10,
+        "water": 10
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 215,
+        "wait": 71,
+        "rest": 9695
+      },
+      "decisions": 201,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a046da4301a12040431c0a8cfa266d0f33faf3b31672bc1d8eb0874387cf6e59",
+      "audit": {
+        "eventIndex": 19,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 7,
+            "food": 7
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/daily/lost/1440",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2382,
+          "N": 2167,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1752,
+          "N": 1697,
+          "S": 3162,
+          "T": 2502,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 35,
+        "wait": 71,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "8e91658b67adbcda7311def6654d28611bdcdc91f72f406b11c96afe4c974817",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/daily/lost/4320",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2356,
+          "N": 2046,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1752,
+          "N": 1672,
+          "S": 3162,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 60,
+        "wait": 71,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "cd68196ae971c806085957ae93ffa7e6b8f96b1d44a2af7ddeae9022a7007c97",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "thermal100/support/daily/lost/10080",
+      "factors": {
+        "preparation": "thermal100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2356,
+          "N": 2046,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1752,
+          "N": 1672,
+          "S": 3162,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 4600,
+        "cells": 19,
+        "items": {
+          "mat": 1,
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 99,
+        "work": 60,
+        "wait": 71,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "cd68196ae971c806085957ae93ffa7e6b8f96b1d44a2af7ddeae9022a7007c97",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/once/kept/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2329,
+          "N": 2143,
+          "S": 6000,
+          "T": 3839,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1777,
+          "N": 1775,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 5450,
+        "cells": 22,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 71,
+        "work": 115,
+        "wait": 48,
+        "rest": 1206
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "02856eb98f813deae8f7a2e0b5f8e6f3423d60aa0bd101987c266a2b80cada34",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/once/kept/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 3337,
+          "N": 2855,
+          "S": 6000,
+          "T": 4823,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1699,
+          "N": 1760,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 135,
+        "work": 235,
+        "wait": 48,
+        "rest": 3902
+      },
+      "decisions": 98,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "31dd80c48ede59cf29f61135c8496eebe849ec78aa0bd67495c18443c605e944",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/once/kept/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 6200,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5831,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 163,
+        "work": 275,
+        "wait": 48,
+        "rest": 5714
+      },
+      "decisions": 133,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "9c29018207672f1d1ab689f9c5e6ac2eb134653ccb570514c0d86d7484cbf928",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/once/lost/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2329,
+          "N": 2143,
+          "S": 6000,
+          "T": 3839,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1777,
+          "N": 1775,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 5450,
+        "cells": 22,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 71,
+        "work": 115,
+        "wait": 48,
+        "rest": 1206
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "02856eb98f813deae8f7a2e0b5f8e6f3423d60aa0bd101987c266a2b80cada34",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/once/lost/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 3337,
+          "N": 2855,
+          "S": 6000,
+          "T": 4823,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1699,
+          "N": 1760,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 135,
+        "work": 235,
+        "wait": 48,
+        "rest": 3902
+      },
+      "decisions": 98,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "31dd80c48ede59cf29f61135c8496eebe849ec78aa0bd67495c18443c605e944",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/once/lost/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 6200,
+        "outcome": "DEAD",
+        "location": "H",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 5831,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 163,
+        "work": 275,
+        "wait": 48,
+        "rest": 5714
+      },
+      "decisions": 133,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "9c29018207672f1d1ab689f9c5e6ac2eb134653ccb570514c0d86d7484cbf928",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/daily/kept/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2329,
+          "N": 2143,
+          "S": 6000,
+          "T": 3839,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1777,
+          "N": 1775,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 5450,
+        "cells": 22,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 71,
+        "work": 115,
+        "wait": 48,
+        "rest": 1206
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "02856eb98f813deae8f7a2e0b5f8e6f3423d60aa0bd101987c266a2b80cada34",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/daily/kept/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 3305,
+          "N": 2837,
+          "S": 6000,
+          "T": 4707,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1699,
+          "N": 1752,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 3750,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "mat": 1,
+          "water": 2,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 139,
+        "work": 245,
+        "wait": 48,
+        "rest": 3888
+      },
+      "decisions": 100,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "e9fa4e58fd0d29696c968052b7393cca8ef86306b683ce6737b46b0a87dc98e1",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/daily/kept/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 10080,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1757,
+          "N": 925,
+          "S": 6000,
+          "T": 5668,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1181,
+          "N": 425,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 7,
+        "food": 7
+      },
+      "consumed": {
+        "food": 11,
+        "water": 11
+      },
+      "activityMinutes": {
+        "move": 255,
+        "work": 485,
+        "wait": 48,
+        "rest": 9292
+      },
+      "decisions": 223,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "2e27ddd908a30a24cd82c12d03ee44d9c63f6ada05a07e1bdc04b1e7c9f688b1",
+      "audit": {
+        "eventIndex": 19,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 7,
+            "food": 7
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/daily/lost/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 2329,
+          "N": 2143,
+          "S": 6000,
+          "T": 3839,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1777,
+          "N": 1775,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 5450,
+        "cells": 22,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 71,
+        "work": 115,
+        "wait": 48,
+        "rest": 1206
+      },
+      "decisions": 36,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "02856eb98f813deae8f7a2e0b5f8e6f3423d60aa0bd101987c266a2b80cada34",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 1,
+            "food": 1
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/daily/lost/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 3305,
+          "N": 2837,
+          "S": 6000,
+          "T": 4707,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1699,
+          "N": 1752,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 3750,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "mat": 1,
+          "water": 2,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 139,
+        "work": 245,
+        "wait": 48,
+        "rest": 3888
+      },
+      "decisions": 100,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "e9fa4e58fd0d29696c968052b7393cca8ef86306b683ce6737b46b0a87dc98e1",
+      "audit": {
+        "eventIndex": 12,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 3,
+            "food": 3
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/home/daily/lost/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "home",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 10080,
+        "outcome": "SURVIVED",
+        "location": "H",
+        "body": {
+          "H": 6000,
+          "W": 1757,
+          "N": 925,
+          "S": 6000,
+          "T": 5668,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1181,
+          "N": 425,
+          "S": 4492,
+          "T": 3330,
+          "I": 0
+        },
+        "weightG": 2050,
+        "cells": 10,
+        "items": {
+          "blanket": 1,
+          "mat": 1
+        }
+      },
+      "acquired": {
+        "mat": 1,
+        "water": 7,
+        "food": 7
+      },
+      "consumed": {
+        "food": 11,
+        "water": 11
+      },
+      "activityMinutes": {
+        "move": 255,
+        "work": 485,
+        "wait": 48,
+        "rest": 9292
+      },
+      "decisions": 223,
+      "failedActions": 0,
+      "repacks": 1,
+      "traceSha256": "2e27ddd908a30a24cd82c12d03ee44d9c63f6ada05a07e1bdc04b1e7c9f688b1",
+      "audit": {
+        "eventIndex": 20,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 0,
+            "water": 0,
+            "food": 0
+          },
+          "G": {
+            "water": 7,
+            "food": 7
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/once/kept/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2380,
+          "N": 2165,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1750,
+          "N": 1695,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 35,
+        "wait": 70,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a25fa17b9f7caf3d0e9cf6255f2c4b3c2278632b8c06580a7d0c79f52e2b8d19",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/once/kept/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 1910,
+          "N": 3070,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1690,
+          "N": 1670,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 1800,
+        "cells": 6,
+        "items": {
+          "blanket": 1,
+          "water": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 5,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 90,
+        "wait": 70,
+        "rest": 4060
+      },
+      "decisions": 86,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "495d625cd31536cb0d6b02ec1ed048486f7ad8e91f1af090db5048eba3838276",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/once/kept/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "once",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 6422,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 0,
+          "N": 0,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 5,
+        "water": 5
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 105,
+        "wait": 70,
+        "rest": 6147
+      },
+      "decisions": 124,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "fcc316968f539e7fcee2511c075cc3613e5298776a82d0062206690eb93de12f",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/once/lost/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2380,
+          "N": 2165,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1750,
+          "N": 1695,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 35,
+        "wait": 70,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "f9f105be4e7328843f7842517b46686bdc1be6d80f31bf950216e90706d25e22",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/once/lost/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2364,
+          "N": 2049,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1750,
+          "N": 1670,
+          "S": 3140,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 3800,
+        "cells": 13,
+        "items": {
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 55,
+        "wait": 70,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "86d2826e7aaf1098b13596d98284d6eab62efa7f35308a79d9b76dfd64cc0dae",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/once/lost/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "once",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2364,
+          "N": 2049,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1750,
+          "N": 1670,
+          "S": 3140,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 3800,
+        "cells": 13,
+        "items": {
+          "blanket": 1,
+          "water": 3,
+          "food": 3
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 55,
+        "wait": 70,
+        "rest": 2103
+      },
+      "decisions": 47,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "86d2826e7aaf1098b13596d98284d6eab62efa7f35308a79d9b76dfd64cc0dae",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/daily/kept/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2380,
+          "N": 2165,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1750,
+          "N": 1695,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 35,
+        "wait": 70,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "a25fa17b9f7caf3d0e9cf6255f2c4b3c2278632b8c06580a7d0c79f52e2b8d19",
+      "audit": {
+        "eventIndex": 7,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/daily/kept/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 4320,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 1890,
+          "N": 3060,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1680,
+          "N": 1670,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 3500,
+        "cells": 12,
+        "items": {
+          "blanket": 1,
+          "water": 3,
+          "food": 2
+        }
+      },
+      "acquired": {
+        "water": 3,
+        "food": 3
+      },
+      "consumed": {
+        "food": 5,
+        "water": 4
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 100,
+        "wait": 70,
+        "rest": 4050
+      },
+      "decisions": 88,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "8934d31c45c33cc29b5075b6ba0e3700db92d92160a7ad617bb9719a7f59ad24",
+      "audit": {
+        "eventIndex": 11,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 3,
+            "food": 3
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/daily/kept/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "kept",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 10080,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2720,
+          "N": 1495,
+          "S": 6000,
+          "T": 6000,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1680,
+          "N": 980,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 1250,
+        "cells": 4,
+        "items": {
+          "blanket": 1
+        }
+      },
+      "acquired": {
+        "water": 7,
+        "food": 7
+      },
+      "consumed": {
+        "food": 11,
+        "water": 11
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 225,
+        "wait": 70,
+        "rest": 9685
+      },
+      "decisions": 205,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "1c147ca33b053981837dee8f2294b534313dbb58fc3c9edc53c69b2c558d6fe0",
+      "audit": {
+        "eventIndex": 19,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 7,
+            "food": 7
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/daily/lost/1440",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 1440
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 1440,
+        "outcome": "SURVIVED",
+        "location": "G",
+        "body": {
+          "H": 6000,
+          "W": 2380,
+          "N": 2165,
+          "S": 6000,
+          "T": 3120,
+          "I": 0
+        },
+        "minimum": {
+          "H": 6000,
+          "W": 1750,
+          "N": 1695,
+          "S": 3140,
+          "T": 2490,
+          "I": 0
+        },
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "acquired": {
+        "water": 1,
+        "food": 1
+      },
+      "consumed": {
+        "food": 1,
+        "water": 1
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 35,
+        "wait": 70,
+        "rest": 1235
+      },
+      "decisions": 29,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "f9f105be4e7328843f7842517b46686bdc1be6d80f31bf950216e90706d25e22",
+      "audit": {
+        "eventIndex": 8,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 1,
+            "food": 1
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/daily/lost/4320",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 4320
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2354,
+          "N": 2044,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1750,
+          "N": 1670,
+          "S": 3140,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 60,
+        "wait": 70,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b510ea74dda57c1ba28f4c567c895e406e6f812acfa9b0afbeb1e78625427501",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    },
+    {
+      "id": "provisions100/support/daily/lost/10080",
+      "factors": {
+        "preparation": "provisions100",
+        "route": "support",
+        "rations": "daily",
+        "heat": "lost",
+        "horizon": 10080
+      },
+      "initial": {
+        "price": 100,
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "final": {
+        "t": 2328,
+        "outcome": "DEAD",
+        "location": "G",
+        "body": {
+          "H": 0,
+          "W": 2354,
+          "N": 2044,
+          "S": 6000,
+          "T": 0,
+          "I": 0
+        },
+        "minimum": {
+          "H": 0,
+          "W": 1750,
+          "N": 1670,
+          "S": 3140,
+          "T": 0,
+          "I": 0
+        },
+        "weightG": 4650,
+        "cells": 16,
+        "items": {
+          "blanket": 1,
+          "water": 4,
+          "food": 4
+        }
+      },
+      "acquired": {
+        "water": 2,
+        "food": 2
+      },
+      "consumed": {
+        "food": 2,
+        "water": 2
+      },
+      "activityMinutes": {
+        "move": 100,
+        "work": 60,
+        "wait": 70,
+        "rest": 2098
+      },
+      "decisions": 48,
+      "failedActions": 0,
+      "repacks": 0,
+      "traceSha256": "b510ea74dda57c1ba28f4c567c895e406e6f812acfa9b0afbeb1e78625427501",
+      "audit": {
+        "eventIndex": 10,
+        "worldStocks": {
+          "H": {},
+          "C": {
+            "water": 0,
+            "food": 0
+          },
+          "M": {
+            "mat": 1,
+            "water": 2,
+            "food": 2
+          },
+          "G": {
+            "water": 0,
+            "food": 0
+          },
+          "R": {}
+        }
+      }
+    }
+  ]
+}
