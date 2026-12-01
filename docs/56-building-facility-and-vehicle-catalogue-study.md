@@ -87,3 +87,7 @@ V-CAT-SCOPE: 필요한 작은 비교에서 이해/재계획/관리 부담·실�
 - **S295** — [U.S. DOE AFDC, Electric Vehicles](https://afdc.energy.gov/vehicles/electric). 공식 HTML 본문에서 BEV/HEV/PHEV의 외부 충전과 연료/전동 구분 및 관련 연료전지 차량 자료 링크를 확인. 개별 차종의 주행거리·배터리·충전/전력 공급 기능 및 한국 시장 모델 목록 미검증.
 - 기존 **S158/S160** 재사용: [OSM building](https://wiki.openstreetmap.org/wiki/Key:building), [building:use](https://wiki.openstreetmap.org/wiki/Key:building:use), [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging). 용도 분리와 별도 층/실내 공간 모델의 필요 확인. 실제 OSM 추출·실내 데이터/권리 및 경로 검증 없음.
 - 기존 **S251/S256~259**의 거점/차량·공급·게임 이력은 연구51에서 재사용, 독립 신규 자료나 시험으로 집계하지 않는다.
+
+## U54 후속 — 도로·지형과 공간 객체의 연결
+
+[연구 57](57-road-terrain-and-environment-catalogue-study.md). 기존 건물/시설/구역·38개 차량/7개 서비스는 보존하며 모드의 명시 참조 및 연결·물리/운영·권리/관측을 별도로 작성한다. 실제 도로·지형/실물 호환·지도 검증 없음.

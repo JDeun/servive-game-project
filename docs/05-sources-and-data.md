@@ -521,3 +521,16 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S295** — [U.S. DOE AFDC, Electric Vehicles](https://afdc.energy.gov/vehicles/electric). 공식 HTML 본문에서 BEV/HEV/PHEV의 외부 충전과 연료/전동 구분 및 관련 연료전지 차량 자료 링크를 확인. 개별 차종의 주행거리·배터리·충전/전력 공급 기능 및 한국 시장 모델 목록 미검증.
 - 기존 **S158/S160** 재사용: [OSM building](https://wiki.openstreetmap.org/wiki/Key:building), [building:use](https://wiki.openstreetmap.org/wiki/Key:building:use), [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging). 용도 분리와 별도 층/실내 공간 모델의 필요 확인. 실제 OSM 추출·실내 데이터/권리 및 경로 검증 없음.
 - 기존 **S251/S256~259**의 거점/차량·공급·게임 이력은 연구51에서 재사용, 독립 신규 자료나 시험으로 집계하지 않는다.
+
+## U54 추가 자료 — 도로·지형·자연환경 (2026-12-01)
+
+[연구 57](57-road-terrain-and-environment-catalogue-study.md) 확인 범위. 기존 지도/공간 근거를 재사용한다.
+
+- **S296** — [국가법령정보센터, 도로법 제10조](https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1027071013). 2026-09-18 시행판 검색 발췌와 직접 열람의 2026-06-03 시행 표기가 다르나 해당 조문 분류는 일치. 법적 도로 종류만 참고; 최신 전체 개정/개별 통행 적법성 판단 아님.
+- **S297** — [국가법령정보센터, 도로의 구조·시설 기준에 관한 규칙 제3조](https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1018672225). 2026-06-03 시행 표기. 기능별 주간선/보조간선/집산/국지 및 지역 구분, 법적 분류와 상응하나 동일하지 않음. 실제 설계속도/폭/안전 기준은 사용하지 않음.
+- **S298** — [OpenStreetMap Wiki, highway / surface / access](https://wiki.openstreetmap.org/wiki/Key:highway). OSM 커뮤니티 데이터 문서: 기능/중요도와 법적 분류·물리 특성 구분. [surface](https://wiki.openstreetmap.org/wiki/Key:surface) 재질/형상, [access](https://wiki.openstreetmap.org/wiki/Key:access) 통행 허용 및 실제 태깅의 복잡성/불일치. 한국 지역별 태그 정확성 또는 실제 통행 판정 아님.
+- **S299** — [OpenStreetMap Wiki, incline / oneway / layer / Node](https://wiki.openstreetmap.org/wiki/Key:incline). 방향성 있는 경사 및 [oneway](https://wiki.openstreetmap.org/wiki/Key:oneway), [layer](https://wiki.openstreetmap.org/wiki/Key:layer), [Node](https://wiki.openstreetmap.org/wiki/Node) 및 기존 S157/S159 재사용. 상대 층/공간 관계와 고도, 연결 구분. 실제 라우팅/교차로/구조물 안전 검증 없음.
+- **S300** — [환경공간정보서비스, 토지피복지도](https://aid.mcee.go.kr/intro/land.do). 공식 HTML의 대분류 7/중분류 22/세분류 41 및 해상도별 분류, 수변식생의 습지 분류와 법적 습지 정의의 차이. 실제 다운로드·정확도/시점·라이선스/재배·물 안전 평가 미실행. 게임의 19개 피복 후보는 독자 축약.
+- **S301** — [OpenStreetMap Wiki, natural / landuse](https://wiki.openstreetmap.org/wiki/Key:natural). 물리적 자연 지형/피복 및 [landuse](https://wiki.openstreetmap.org/wiki/Key:landuse)의 이용 관련 태그. 원본 태그를 실제 물품·통행/권리/위험에 직접 치환하지 않음.
+- **S302** — [국토지리정보원, 수치표고모형의 구축 및 관리 등에 관한 규정 제2조 및 공개 DEM 메타데이터](https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000272806&chrClsCd=010201). 2026-01-13 시행 표기: 지표모형/지면자료 정의. [공공데이터포털 DEM 메타데이터](https://www.data.go.kr/catalog/15059920/fileData.json)에서 데이터 제공 항목 확인. 실제 파일·기준면·해상도·지역 품질 및 배포 권리 검증 없음.
+- **S303** — [USGS, What is a digital elevation model (DEM)? / glossary](https://www.usgs.gov/faqs/what-a-digital-elevation-model-dem?qt-news_science_products=0). 지면 고도와 나무/건물 등의 표면 객체 차이, [glossary](https://www.usgs.gov/ngp-standards-and-specifications/lidar-base-specification-glossary)의 해상도·DEM/DSM 정의 참고. 미국 자료의 수치나 국내 DEM의 실제 품질로 전용하지 않음.

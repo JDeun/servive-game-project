@@ -1,0 +1,389 @@
+{
+  "version": "U54-spatial-catalogue-audit-v0.1",
+  "limits": "Static catalogue/reference and directed synthetic graph tests only. No map coordinates, real access, actual weather/terrain/physical or safety values, real routing, hazard prediction, product or human test.",
+  "checks": [
+    "unique catalogue IDs per axis",
+    "seven broad cover groups and explicit child references",
+    "movement mode references match prior mobility catalogue",
+    "prior mobility reference scope preserved",
+    "first comparison references resolve",
+    "all toy graph references valid",
+    "toy walking route uses explicitly allowed pedestrian connection",
+    "car uses separate authored allowed connections",
+    "authored weather cost changes remaining candidate ranking",
+    "specified capability limitation changes action feasibility",
+    "directed reverse trip not synthesized",
+    "unresolved connector and schematic overlap do not create graph link",
+    "unobserved closure not passed into route planning",
+    "execution reveals closure at authored entry and preserves elapsed first segment",
+    "new observation is actor-specific and timestamped; no global knowledge rewrite",
+    "updated observation can change prospective plan from original start; not teleport actual actor",
+    "unobserved reopening does not automatically update prior belief",
+    "water feature has no automatically generated potable stock or traversable edge",
+    "farm cover does not create access or harvested food",
+    "ground elevation/relative layer and route grade not substituted"
+  ],
+  "counts": {
+    "roadRoles": 18,
+    "structures": 11,
+    "surfaces": 10,
+    "movementModes": 7,
+    "coverGroups": 7,
+    "coverVariants": 19,
+    "naturalFeatures": 12,
+    "gradeProfiles": 6
+  },
+  "graph": {
+    "nodes": [
+      "S",
+      "A",
+      "B",
+      "T",
+      "X1",
+      "X2"
+    ],
+    "edges": [
+      {
+        "id": "SA",
+        "from": "S",
+        "to": "A",
+        "role": "route.pedestrian",
+        "structure": "structure.ordinary",
+        "surface": "surface.concrete",
+        "grade": "grade.flat",
+        "allowed": [
+          "mode.walk"
+        ],
+        "cost": {
+          "walk": 2
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "AT",
+        "from": "A",
+        "to": "T",
+        "role": "route.steps",
+        "structure": "structure.ordinary",
+        "surface": "surface.concrete",
+        "grade": "grade.ascending",
+        "allowed": [
+          "mode.walk"
+        ],
+        "cost": {
+          "walk": 3
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "SB",
+        "from": "S",
+        "to": "B",
+        "role": "route.local",
+        "structure": "structure.ordinary",
+        "surface": "surface.asphalt",
+        "grade": "grade.flat",
+        "allowed": [
+          "mode.walk",
+          "mode.car"
+        ],
+        "cost": {
+          "walk": 5,
+          "car": 2
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "BT",
+        "from": "B",
+        "to": "T",
+        "role": "route.local",
+        "structure": "structure.ordinary",
+        "surface": "surface.asphalt",
+        "grade": "grade.flat",
+        "allowed": [
+          "mode.walk",
+          "mode.car"
+        ],
+        "cost": {
+          "walk": 5,
+          "car": 3
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "TB",
+        "from": "T",
+        "to": "B",
+        "role": "route.local",
+        "structure": "structure.ordinary",
+        "surface": "surface.asphalt",
+        "grade": "grade.flat",
+        "allowed": [
+          "mode.walk"
+        ],
+        "cost": {
+          "walk": 5
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "BS",
+        "from": "B",
+        "to": "S",
+        "role": "route.local",
+        "structure": "structure.ordinary",
+        "surface": "surface.asphalt",
+        "grade": "grade.flat",
+        "allowed": [
+          "mode.walk",
+          "mode.car"
+        ],
+        "cost": {
+          "walk": 5,
+          "car": 2
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "X1S",
+        "from": "X1",
+        "to": "S",
+        "role": "route.local",
+        "structure": "structure.ordinary",
+        "surface": "surface.asphalt",
+        "grade": "grade.flat",
+        "allowed": [
+          "mode.walk",
+          "mode.car"
+        ],
+        "cost": {
+          "walk": 3,
+          "car": 2
+        },
+        "connection": "explicit",
+        "permission": "allowed"
+      },
+      {
+        "id": "X2T",
+        "from": "X2",
+        "to": "T",
+        "role": "route.pedestrian",
+        "structure": "structure.ordinary",
+        "surface": "surface.concrete",
+        "grade": "grade.unknown",
+        "allowed": [
+          "mode.walk"
+        ],
+        "cost": {
+          "walk": 3
+        },
+        "connection": "unresolved",
+        "permission": "unknown"
+      }
+    ],
+    "initial": {
+      "SA": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "AT": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "SB": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "BT": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "TB": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "BS": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "X1S": {
+        "physical": "available",
+        "observedAt": 0
+      },
+      "X2T": {
+        "physical": "unknown",
+        "observedAt": null
+      }
+    },
+    "cases": {
+      "walk": {
+        "edges": [
+          "SA",
+          "AT"
+        ],
+        "minutes": 5
+      },
+      "car": {
+        "edges": [
+          "SB",
+          "BT"
+        ],
+        "minutes": 5
+      },
+      "rainWalk": {
+        "edges": [
+          "SB",
+          "BT"
+        ],
+        "minutes": 10
+      },
+      "limitedWalk": {
+        "edges": [
+          "SB",
+          "BT"
+        ],
+        "minutes": 10
+      },
+      "reverseCar": null,
+      "unresolved": null,
+      "crossing": null
+    },
+    "hiddenClosure": {
+      "position": "A",
+      "minutes": 2,
+      "arrived": false,
+      "known": {
+        "SA": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "AT": {
+          "physical": "unavailable",
+          "observedAt": 2
+        },
+        "SB": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "BT": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "TB": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "BS": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "X1S": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "X2T": {
+          "physical": "unknown",
+          "observedAt": null
+        }
+      },
+      "attempts": [
+        {
+          "id": "SA",
+          "outcome": "completed",
+          "time": 2
+        },
+        {
+          "id": "AT",
+          "outcome": "observed unavailable at entry",
+          "time": 2
+        }
+      ]
+    },
+    "normal": {
+      "position": "T",
+      "minutes": 5,
+      "arrived": true,
+      "known": {
+        "SA": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "AT": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "SB": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "BT": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "TB": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "BS": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "X1S": {
+          "physical": "available",
+          "observedAt": 0
+        },
+        "X2T": {
+          "physical": "unknown",
+          "observedAt": null
+        }
+      },
+      "attempts": [
+        {
+          "id": "SA",
+          "outcome": "completed",
+          "time": 2
+        },
+        {
+          "id": "AT",
+          "outcome": "completed",
+          "time": 5
+        }
+      ]
+    },
+    "updatedPlanFromS": {
+      "edges": [
+        "SB",
+        "BT"
+      ],
+      "minutes": 10
+    }
+  },
+  "environment": {
+    "land": {
+      "id": "P1",
+      "cover": "cover.water.inland-water",
+      "feature": "feature.lake",
+      "knownWaterStock": null,
+      "connectionIds": []
+    },
+    "farm": {
+      "id": "P2",
+      "cover": "cover.agriculture.field",
+      "harvested": 0,
+      "access": "unknown"
+    },
+    "topo": {
+      "groundElevation": 12,
+      "relativeLayer": 1,
+      "indoorLevel": null,
+      "routeGrade": "grade.unknown"
+    }
+  }
+}

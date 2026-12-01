@@ -217,3 +217,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U53 — 건물·시설·이동수단 카탈로그
 
 [연구 56](docs/56-building-facility-and-vehicle-catalogue-study.md) · [건물·시설 후보](docs/research-data/building-facility-catalogue-candidates-2026-12-01.json) · [이동수단 후보](docs/research-data/mobility-catalogue-candidates-2026-12-01.json). 건물 형태 18·시설 기능 54·구역 17, 차체 19·동력 9·명시 차량 38·이동/수송 7 후보. 기존 12개 시설 분포·167개 아이템/20 probe 보존. 독립 22개 단언은 실제 제품/지도/차량·사람 검증 아님. 개발 동결 유지.
+
+### U54 — 도로·지형·자연환경 카탈로그
+
+[연구 57](docs/57-road-terrain-and-environment-catalogue-study.md) · [도로/연결 후보](docs/research-data/road-and-route-catalogue-candidates-2026-12-01.json) · [지형/환경 후보](docs/research-data/terrain-and-environment-catalogue-candidates-2026-12-01.json). 도로 역할 18·구조 11·노면 10·모드 7, 피복 7개 대분류/19개 후보·자연 지형 12·경사 6. 독립 20개 단언, 실제 지도/차량/안전/제품·사람 검증 아님. 기존 카탈로그·개발 동결 유지.

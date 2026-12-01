@@ -366,3 +366,7 @@ OpenStreetMap, [Copyright and License](https://www.openstreetmap.org/copyright).
 ## U53 후속 — 건물 형태와 시설 기능의 카탈로그
 
 [연구 56](56-building-facility-and-vehicle-catalogue-study.md)에서 형태/기능·가상 구역과 외부 시설, 실제 지리 ID/관측의 분리 및 기존 시설 분포 참조를 작성했다. 실제 평면/안전·재고/지도 매핑·권리 및 제품 검증 미실행.
+
+## U54 후속 — 도로·지형의 명시 카탈로그와 유향 연결
+
+[연구 57](57-road-terrain-and-environment-catalogue-study.md)의 SP04~07을 기존 SP01~03과 분리해 기록한다. 겹침/미확인·방향·모드, 공개 관측과 실제 차단/재개방을 비교한다. 가상 계산이며 실제 지도/중간 구간/안전/사람 검증 아님.

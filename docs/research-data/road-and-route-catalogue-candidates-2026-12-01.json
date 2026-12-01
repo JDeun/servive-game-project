@@ -1,0 +1,355 @@
+{
+  "version": "U54-road-route-candidates-v0.1",
+  "status": "research-only; generic types and synthetic game connections, not real access, safety, navigational advice or road inventory",
+  "mobilityReference": {
+    "path": "docs/research-data/mobility-catalogue-candidates-2026-12-01.json",
+    "commit": "a0877dc933671fa8333851c5428245b615b7fa00"
+  },
+  "roadRoles": [
+    {
+      "id": "route.motorway",
+      "name": "고속·자동차 전용 연결",
+      "reason": "장거리 차량 연결의 작성 후보; 실제 허용 모드 별도",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.arterial",
+      "name": "주간선도로",
+      "reason": "지역 간 주요 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.secondary-arterial",
+      "name": "보조간선도로",
+      "reason": "지역 내 주요 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.collector",
+      "name": "집산도로",
+      "reason": "생활권/간선 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.local",
+      "name": "국지·생활도로",
+      "reason": "건물·주거·생활권 접근",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.alley",
+      "name": "좁은 생활 골목",
+      "reason": "공간·운반 조건의 차이; 폭 미정",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.service",
+      "name": "시설 연결로",
+      "reason": "실제 이용 조건과 시설 접근",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.shared",
+      "name": "보행·차량 공유 생활로",
+      "reason": "모드별 이용 규칙을 명시",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.sidewalk",
+      "name": "보도",
+      "reason": "보행 및 접근성; 인접 차도와 별도 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.pedestrian",
+      "name": "보행자 전용로",
+      "reason": "보행 공간과 가상의 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.cycleway",
+      "name": "자전거도로",
+      "reason": "자전거/다른 모드의 명시된 이용 조건",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.track",
+      "name": "비포장 작업·농로 후보",
+      "reason": "용도와 실제 노면/권리 분리",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.trail",
+      "name": "등산·산책로",
+      "reason": "보행 연결 및 가상 환경 부담",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.steps",
+      "name": "계단형 연결",
+      "reason": "수직 이동과 인물·운반 기능",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.indoor-link",
+      "name": "실내 구역 연결",
+      "reason": "연구56의 가상 구역·시설 연결, 실제 내부 추정 금지",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.rail-corridor",
+      "name": "철도 연결",
+      "reason": "수송 서비스용 연결; 일반 도보 경로 아님",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.water-service",
+      "name": "수상 수송 연결",
+      "reason": "정의된 여객 서비스; 수역 자체의 이동 가능성을 의미하지 않음",
+      "scope": "candidate"
+    },
+    {
+      "id": "route.unknown",
+      "name": "미확인 연결 유형",
+      "reason": "누락을 통행 허용/불가로 자동 변경하지 않음",
+      "scope": "candidate"
+    }
+  ],
+  "structures": [
+    {
+      "id": "structure.ordinary",
+      "name": "일반 지표 구간",
+      "reason": "구간의 노면·방향/상태와 별도",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.junction",
+      "name": "평면 교차로",
+      "reason": "명시 연결 및 방향/회전 조건",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.crosswalk",
+      "name": "보행 횡단 연결",
+      "reason": "별도의 이용 조건이 확인된 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.grade-separated",
+      "name": "입체 교차 구조",
+      "reason": "위치 중첩과 실제 연결을 분리",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.bridge",
+      "name": "교량 구간",
+      "reason": "상부 연결·물리 상태/실제 이용 조건",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.tunnel",
+      "name": "터널 구간",
+      "reason": "가상 내부 환경·운영과 실제 연결",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.overpass",
+      "name": "육교형 보행 연결",
+      "reason": "명시 보행 연결, 모드/기능 조건",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.underpass",
+      "name": "지하보도형 연결",
+      "reason": "명시 보행 연결과 환경/이용 조건",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.rail-crossing",
+      "name": "명시 철도 횡단 연결",
+      "reason": "정해진 횡단 기능·운영과 철도 이용 분리",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.transfer-node",
+      "name": "환승·승하차 연결",
+      "reason": "수송 서비스와 인물/차량의 실제 이전",
+      "scope": "candidate"
+    },
+    {
+      "id": "structure.unknown",
+      "name": "구조 미확인",
+      "reason": "교차 형태/접근을 추정하지 않음",
+      "scope": "candidate"
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "surface.asphalt",
+      "name": "아스팔트",
+      "reason": "기본 재질 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.concrete",
+      "name": "콘크리트",
+      "reason": "기본 재질 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.pavers",
+      "name": "블록·포장석",
+      "reason": "기본 재질/형상 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.compacted",
+      "name": "다져진 비포장면",
+      "reason": "기본 재질 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.gravel",
+      "name": "자갈",
+      "reason": "기본 재질 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.earth",
+      "name": "흙",
+      "reason": "기본 재질 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.grass",
+      "name": "초지형 노면",
+      "reason": "기본 피복 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.sand",
+      "name": "모래",
+      "reason": "기본 재질 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.rock",
+      "name": "암석·불규칙 지면",
+      "reason": "기본 형태 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "surface.unknown",
+      "name": "미확인 노면",
+      "reason": "결손을 아스팔트/평지로 처리하지 않음",
+      "scope": "candidate"
+    }
+  ],
+  "movementModes": [
+    {
+      "id": "mode.walk",
+      "serviceRef": "mobility.walk",
+      "vehicleRefs": [],
+      "description": "인물 보행"
+    },
+    {
+      "id": "mode.assisted",
+      "serviceRef": "mobility.assisted-walk",
+      "vehicleRefs": [],
+      "description": "실제 도움/보조기기의 적합성"
+    },
+    {
+      "id": "mode.cart",
+      "serviceRef": null,
+      "vehicleRefs": [
+        "vehicle.cart-human"
+      ],
+      "description": "인력 운반"
+    },
+    {
+      "id": "mode.bicycle",
+      "serviceRef": null,
+      "vehicleRefs": [
+        "vehicle.bicycle-human",
+        "vehicle.bicycle-assist"
+      ],
+      "description": "자전거와 실제 운행 조건"
+    },
+    {
+      "id": "mode.car",
+      "serviceRef": null,
+      "vehicleRefs": [
+        "vehicle.sedan-gasoline",
+        "vehicle.suv-bev"
+      ],
+      "description": "가상 차량 후보 참조; 전체 차량 자동 허용 아님"
+    },
+    {
+      "id": "mode.rail-service",
+      "serviceRef": "mobility.rail",
+      "vehicleRefs": [],
+      "description": "실제 운행/승하차 서비스"
+    },
+    {
+      "id": "mode.ferry-service",
+      "serviceRef": "mobility.ferry",
+      "vehicleRefs": [],
+      "description": "실제 수송 서비스"
+    }
+  ],
+  "stateAxes": {
+    "structuralConnection": [
+      "explicit",
+      "unresolved"
+    ],
+    "permission": [
+      "allowed",
+      "restricted",
+      "unknown"
+    ],
+    "physicalState": [
+      "available",
+      "limited",
+      "unavailable",
+      "unknown"
+    ],
+    "operatingService": [
+      "operating",
+      "suspended",
+      "not-applicable",
+      "unknown"
+    ],
+    "observation": [
+      "not-observed",
+      "report",
+      "direct-observation"
+    ]
+  },
+  "firstPaperSlice": {
+    "roadRoles": [
+      "route.local",
+      "route.pedestrian",
+      "route.steps"
+    ],
+    "structures": [
+      "structure.ordinary",
+      "structure.grade-separated"
+    ],
+    "surfaces": [
+      "surface.asphalt",
+      "surface.concrete"
+    ],
+    "modes": [
+      "mode.walk",
+      "mode.car"
+    ],
+    "note": "independent toy cases only, not selected MVP"
+  },
+  "rules": [
+    "road legal class is source metadata, not role or physical geometry; no inferred access",
+    "only explicit node/edge connections and directed allowed mode links; no connecting by planar intersection/cell adjacency",
+    "surface is base; wetness, snow, damage, closure and actual service are dynamic state",
+    "missing attribute stays unresolved unless explicitly authored in fictional layer; no hidden-world routing filter",
+    "rail/water transport only via defined services; no off-route or restricted-access bypass; no real location or route recommendation"
+  ]
+}

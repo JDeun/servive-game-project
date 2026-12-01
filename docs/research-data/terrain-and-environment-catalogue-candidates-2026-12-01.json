@@ -1,0 +1,301 @@
+{
+  "version": "U54-terrain-environment-candidates-v0.1",
+  "status": "research-only. No real terrain extraction, hazard prediction, water safety or natural resource survey",
+  "landCoverGroups": [
+    {
+      "id": "cover.built",
+      "name": "시가화·건조지역",
+      "variants": [
+        {
+          "id": "cover.built.residential",
+          "name": "주거 중심 피복",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.built.commercial",
+          "name": "상업·업무 중심 피복",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.built.industrial",
+          "name": "산업 중심 피복",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.built.transport",
+          "name": "교통 중심 피복",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.built.mixed",
+          "name": "복합 시가화 피복",
+          "scope": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "cover.agriculture",
+      "name": "농업지역",
+      "variants": [
+        {
+          "id": "cover.agriculture.paddy",
+          "name": "논",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.agriculture.field",
+          "name": "밭",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.agriculture.orchard",
+          "name": "과수원",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.agriculture.greenhouse",
+          "name": "시설재배 구역",
+          "scope": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "cover.forest",
+      "name": "산림지역",
+      "variants": [
+        {
+          "id": "cover.forest.forest",
+          "name": "산림",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.forest.managed-woods",
+          "name": "관리되는 수목 지역",
+          "scope": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "cover.grassland",
+      "name": "초지",
+      "variants": [
+        {
+          "id": "cover.grassland.grass",
+          "name": "초지",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.grassland.managed-green",
+          "name": "관리 녹지",
+          "scope": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "cover.wetland",
+      "name": "습지·수변식생",
+      "variants": [
+        {
+          "id": "cover.wetland.inland",
+          "name": "내륙 수변식생",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.wetland.coastal",
+          "name": "해안 수변식생",
+          "scope": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "cover.bare",
+      "name": "나지",
+      "variants": [
+        {
+          "id": "cover.bare.bare-soil",
+          "name": "나지·노출 지면",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.bare.rock-sand",
+          "name": "암석·모래 피복",
+          "scope": "candidate"
+        }
+      ]
+    },
+    {
+      "id": "cover.water",
+      "name": "수역",
+      "variants": [
+        {
+          "id": "cover.water.inland-water",
+          "name": "내륙 수역",
+          "scope": "candidate"
+        },
+        {
+          "id": "cover.water.marine-water",
+          "name": "해양 수역",
+          "scope": "candidate"
+        }
+      ]
+    }
+  ],
+  "naturalFeatures": [
+    {
+      "id": "feature.river",
+      "name": "하천·강",
+      "reason": "물의 존재와 실제 이용/횡단 분리",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.stream",
+      "name": "소하천",
+      "reason": "물과 연결의 구분",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.lake",
+      "name": "호수·저수지",
+      "reason": "수역과 접근/서비스 별개",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.coast",
+      "name": "해안",
+      "reason": "육상/수상 공간·서비스 경계",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.island",
+      "name": "섬",
+      "reason": "연결 교통 서비스와 지리 분리",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.hill",
+      "name": "구릉",
+      "reason": "고도·구간별 경사의 구분",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.mountain",
+      "name": "산지",
+      "reason": "지형과 피복/경로 분리",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.valley",
+      "name": "계곡·골짜기",
+      "reason": "지형 맥락; 실제 위험도 추정 없음",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.ridge",
+      "name": "능선",
+      "reason": "지형 형태; 실제 통행 추정 없음",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.plain",
+      "name": "평야",
+      "reason": "고도/지형 맥락과 이용권 별개",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.cliff",
+      "name": "급경사·절벽형 지형",
+      "reason": "명시 연결이 없는 경우 경로로 만들지 않음",
+      "scope": "candidate"
+    },
+    {
+      "id": "feature.unknown",
+      "name": "미분류 자연 지형",
+      "reason": "불명확한 자료를 유지",
+      "scope": "candidate"
+    }
+  ],
+  "gradeProfiles": [
+    {
+      "id": "grade.flat",
+      "name": "완만/평탄",
+      "reason": "가상 범주; 수치 임계값 미정",
+      "scope": "candidate"
+    },
+    {
+      "id": "grade.ascending",
+      "name": "오르막",
+      "reason": "방향별 비용 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "grade.descending",
+      "name": "내리막",
+      "reason": "방향별 비용 후보",
+      "scope": "candidate"
+    },
+    {
+      "id": "grade.steep-up",
+      "name": "급한 상승",
+      "reason": "가상 조건; 실제 안전 한계 미정",
+      "scope": "candidate"
+    },
+    {
+      "id": "grade.steep-down",
+      "name": "급한 하강",
+      "reason": "가상 조건; 실제 안전 한계 미정",
+      "scope": "candidate"
+    },
+    {
+      "id": "grade.unknown",
+      "name": "경사 미확인",
+      "reason": "0으로 보정하지 않음",
+      "scope": "candidate"
+    }
+  ],
+  "dynamicAxes": {
+    "weather": [
+      "dry",
+      "rain",
+      "snow",
+      "unknown"
+    ],
+    "surfaceCondition": [
+      "ordinary",
+      "wet",
+      "snow-covered",
+      "damaged",
+      "unknown"
+    ],
+    "environmentAssessment": [
+      "not-assessed",
+      "reported",
+      "assessed"
+    ],
+    "resourceAvailability": [
+      "unknown",
+      "not-available",
+      "explicitly-available"
+    ]
+  },
+  "rules": [
+    "land cover differs from land use, legal title and actual access; source classes are not direct gameplay tags",
+    "natural feature and land cover may overlap but do not create a traversable edge or resource",
+    "water presence not potable stock; farm/forest not free harvest; require authored resource and actual conditions",
+    "elevation datum/resolution/source retained; relative layer and building level not elevation",
+    "do not infer bridge/tunnel travel grade from bare-earth DEM alone",
+    "weather/season changes actual fictional state with a recorded event; no universal risk multiplier or real vulnerability map"
+  ],
+  "firstPaperSlice": {
+    "coverIds": [
+      "cover.built.residential",
+      "cover.forest.forest",
+      "cover.water.inland-water"
+    ],
+    "gradeIds": [
+      "grade.flat",
+      "grade.ascending",
+      "grade.unknown"
+    ],
+    "note": "candidate only; no generation or safety values"
+  }
+}
