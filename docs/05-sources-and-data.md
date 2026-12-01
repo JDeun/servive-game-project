@@ -345,3 +345,25 @@ COM01~04는 이러한 자료를 참고해 작성한 독립 가상 카드이며 �
 전달 단계마다 같은 비율로 정확도가 줄거나 모든 NPC가 과신한다는 근거가 아니다. 원문 보존·요약·이해를 구분하고 조건 소실을 살펴볼 근거로 사용한다. 되읽기를 사실성·최신성·정직성의 자동 검증으로 확대하지 않는다. 기존 S182·S184·S185는 재사용하며 새 출처 번호로 중복 등록하지 않는다.
 
 COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자가 작성한 게임 비교 입력이다. 실제 한국 재난의 발생률, 우리 게임의 사람 관찰 또는 제품 테스트 결과가 아니다.
+
+## U42 — 첫 범위·플랫폼·생산과 재난 서비스 보완 근거
+
+확인일 **2026-12-01, Asia/Seoul**. 신규 자료는 **S192~S202 11건**이다. 아래 연결 문서에 URL·발행 시점·직접 열람 범위·적용 한계를 기록한다. 기존 **S31**은 같은 ICRC 보고서의 PDF 선별 열람 확대이므로 새 독립 자료로 세지 않는다.
+
+| ID | 자료와 직접 확인한 범위 | 적용과 한계 |
+| --- | --- | --- |
+| [S192](45-first-scope-platform-and-production-study.md#s192) | MDN Service Worker 공식 설명: 등록·설치·캐시·활성화·갱신과 HTTPS/localhost | 오프라인 자산의 기술 조건. 현재 제품에서 구현·실행했다는 뜻 아님 |
+| [S193](45-first-scope-platform-and-production-study.md#s193) | WebKit 2023-08-10 저장 정책: best-effort·축출·영속성 요청 | 저장 보존의 별도 검증 필요. 특정 2026 기기에서의 검증이나 영구 보장 아님 |
+| [S194](45-first-scope-platform-and-production-study.md#s194) | WHATWG Web Storage: 공유 상태·잠금 가정 금지·저장 실패 | 다중 탭 잠재 위험을 소스와 대조. 이번에 버그를 재현했다는 뜻 아님 |
+| [S195](45-first-scope-platform-and-production-study.md#s195) | itch.io HTML5 업로드·실행·ZIP/진입점/경로 안내 | 웹 배포 후보의 패키지 조건. 실제 업로드·출시 미실행 |
+| [S196](45-first-scope-platform-and-production-study.md#s196) | Valve Steam Playtest 공식 운영·appID·접근/검토 안내 | 향후 체험 배포 후보. 현재 제품의 상점·빌드 승인 아님 |
+| [S197](45-first-scope-platform-and-production-study.md#s197) | Godot stable 웹 내보내기 문서 | 엔진 후보의 웹 요구·제약. 엔진 전환 결정·성능 측정 아님 |
+| [S198](45-first-scope-platform-and-production-study.md#s198) | Valve Steam Direct Fee 공식 안내 | 확인 당시 앱 등록비 조건. 총 제작·유통 비용이나 환율 견적 아님 |
+| [S199](22-disaster-services-and-community-study.md#s199) | 복지부 행사일 2025-03-26 산불 대응 HTML | 당시 이송 현황과 병상/기관 정보·지원 계획. 개인별 지원 도달·효과 검증 아님 |
+| [S200](22-disaster-services-and-community-study.md#s200) | 질병청 산불 임시주거시설 안내, 작성 2026-01-02·수정 2026-02-12, HTML/이미지 대체 텍스트 | 공동생활의 위생·건강 운영 조건. 첨부 PDF 미열람, 감염 발생률·임상 계수 아님 |
+| [S201](22-disaster-services-and-community-study.md#s201) | 완주군 2024-02-16 특정 낙석구간 통행 재개 HTML | 특정 도로의 응급복구·통행 재개 발표. 일반 복구시간·전체 물류 회복·현재 안전 경로 아님 |
+| [S202](22-disaster-services-and-community-study.md#s202) | 동대문구 2025-03-28 청송군 구호물품 전달 HTML 요약 | 전달 주체의 실행 공표. 첨부 HWP 미열람, 최종 수령·배분·지속 공급의 독립 감사 아님 |
+
+**S31의 추가 열람:** [ICRC 2015 보고서 PDF](https://www.icrc.org/sites/default/files/document/file_list/4249_002_urban-services.4.pdf)의 Executive summary, Essential services의 인력·설비·소모품 논의, §3.4 Working with others 관련 부분. [22 v0.3](22-disaster-services-and-community-study.md)에 범위를 기록한다. 66쪽 전체 정독·한국 자연재난 통계·회복 계수로 확대하지 않는다. 기존 22/28의 소개 페이지 열람 이력과 구별한다.
+
+실제 저장·배포 상태는 기준 main `6575079667ab8459fad65cb90dc4a28a1c975d1a`의 코드·문서 감사에서 얻은 별도 프로젝트 사실이다. 공식 자료가 우리 코드의 기능·플랫폼 준비도·재미를 입증하는 것은 아니다. EX01 제작 단위 집계는 기존 42의 작성물을 다시 읽은 것이며 새 자동화 시험·참가자 자료가 아니다.

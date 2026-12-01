@@ -1,6 +1,8 @@
 # 프리프로덕션 종합 감사 및 연구 게이트 v0.1
 
-- 기준일: 2026-11-30 / Asia/Seoul.
+**현재 연구 현황 U42(2026-12-01):** [첫 범위·플랫폼·생산 연구 45](45-first-scope-platform-and-production-study.md)와 [재난 서비스 22 v0.3](22-disaster-services-and-community-study.md)를 보완했다. 아래 최초 감사와 각 회차 기록은 이력이며, 최신 확보 증거와 남은 과제는 [U42 현황](#u42-research-status)에 기록한다. 이슈의 자료·문서·반례 검토 완료 표시를 실제 근거에 맞춰 갱신하고 사람·기기·제작·사용자 결정은 별도로 남긴다.
+
+- 최초 감사 기준일: 2026-11-30 / Asia/Seoul.
 - 감사 기준: `6e12a90d65e1bfa959df4eb58851582ed1661969`, README 및 docs/01~18 문서 구조·결정 등록부·실험/검증 기록 대조. 코드 전수 감사, 새 테스트 실행 및 사용자 플레이테스트는 아니다.
 - 사용자 요청: 개발보다 성긴 기획/조사 보완, 종합 감사와 GitHub 조사 이슈, 참고작 심층 분석 착수.
 - 상위 [R00 #2](https://github.com/JDeun/servive-game-project/issues/2). 신규 제품 기능 개발을 동결하고 기존 Core v0.3 및 브라우저 시제품 v0.1을 검증 도구로 보존한다. 연구 우선순위 및 재개 기준은 검토자의 제안이다. 게임 기능의 최종 확정이 아니다.
@@ -194,3 +196,54 @@ S172~S174는 공식 공지와 개발자 증언이며 원작 내부 판정·실�
 남은 과제는 오류 경고가 없는 정보에 대한 기대, 제한된 출처·시각·범위로 판단하는 부담, 실제 확인 비용과 불확실한 출발, 선의의 오보·기만·상태 변화의 구분, 인과 이해와 피해 수용의 차이다. 모든 원인을 알아낼 수 있거나 정정하면 손실이 복구된다는 보장은 두지 않는다. 자동 녹취·소문 네트워크·오류 빈도·세부 행동 비용을 제품 범위로 확정하지 않는다.
 
 문서 대조·링크·변경 범위 점검은 연구 관리 검토이며 새 제품/자동화 시험·사람 증거로 세지 않는다. 실제 참가자 0명, R00/R06/R08/R10/R12의 열린 상태·기존 체크리스트·제품 계약·U21 기능 개발 동결을 유지한다. R12 전체와 미발행 37·38의 유보는 남아 있다.
+
+<a id="u42-research-status"></a>
+## U42 / 남은 연구 현황과 R12 첫 범위
+
+2026-12-01, Asia/Seoul. 기준 main `6575079667ab8459fad65cb90dc4a28a1c975d1a`의 연구 문서·현재 시제품 소스와 열린 #2~#14의 완료 조건을 대조했다. 기존 결과의 증거 수준을 검토한 작업이며 새 제품 테스트·직접 원작 플레이·사람 관찰은 수행하지 않았다.
+
+### 이번에 보완한 결과
+
+- [45 — R12 첫 범위·플랫폼·콘텐츠 생산](45-first-scope-platform-and-production-study.md): 역할 A/B/C와 한 유한 원정 후보, 기기/입력·배포·구현 도구의 구분, 현재 구현과 연구 카드의 차이, 저장/오프라인/갱신 위험, EX01의 기존 작성 수량과 실제 제작시간 측정 장부.
+- [22 v0.3 — R04 재난 서비스](22-disaster-services-and-community-study.md): 한국의 산불 의료 대응·임시주거 위생·도로 복구·구호 전달 공식 자료 S199~S202 및 기존 S31 PDF 선별 열람. 지원 발표와 실제 전달·수령/이용·지속 운영의 구분.
+- [34 — 현재 D16 적용 정정](34-competition-market-and-positioning-study.md): U36 이후의 조건부 현장 화폐 거래·물물교환을 현재 포지셔닝에 반영. 2026-11-30의 가격·리뷰 관측은 보존.
+- [33](33-art-audio-and-narrative-direction-study.md)·[35](35-design-charter-and-success-criteria.md)에 R12 생산 단위와 첫 범위를 연결하고 [05](05-sources-and-data.md)에 S192~S202 및 S31의 확인 범위를 등록.
+
+### 영역별 확보 증거와 남은 작업
+
+‘문서/자료 확보’는 실제 제품의 성공·최종 설계·이슈 종료와 다른 상태다. 남은 작업 중 일부는 후속 문헌·계약 검토로 진행할 수 있고, 실제 사람·기기·제작 기록이 필요한 항목은 그 증거를 만들어야 한다.
+
+| 연구 | 현재 확보한 근거 | 다음 문서·설계 작업 | 실제 결정·관찰·검증이 필요한 것 |
+| --- | --- | --- | --- |
+| R00 [#2](https://github.com/JDeun/servive-game-project/issues/2) | 연구 목록·결정/가설·검증 수준과 재개 게이트 | 아래 선후 관계와 잔여 위험을 범위안에 유지 | 핵심 과제 결과와 위험을 보고 사용자 개발 재개 판단 |
+| R01 [#3](https://github.com/JDeun/servive-game-project/issues/3) | [35 헌장](35-design-charter-and-success-criteria.md), [36 관찰 계획](36-charter-playtest-protocol.md), 역할 A/B/C·성공 기준 | 선택 역할과 생존/관계/시간 범위를 45와 연결 | 역할·대상·결과 단위 선택, 실제 이해·선택·재시도 관찰 |
+| R02 [#4](https://github.com/JDeun/servive-game-project/issues/4) | [20 핵심 참고작](20-reference-game-study.md), [39 공간 플레이](39-pokemon-go-and-hybrid-spatial-play-study.md)의 공식 기능·판본·한계 | 미관찰한 조작·리듬·반복·실패 표현의 비교와 채택/유보 이유 보완 | 직접 플레이 증거 및 실제 설계 판단. 설명에 나온 기능을 재미 입증으로 바꾸지 않음 |
+| R03 [#5](https://github.com/JDeun/servive-game-project/issues/5) | [34](34-competition-market-and-positioning-study.md)의 인접 6작품·날짜/지역 고정 가격·30고유 리뷰 목적 표본·타깃/비목표 | U36 경제 방향에 맞는 제품 설명·제공 가치와 범위 연결 | 실제 기대·비구매 이유·체험·가격 수용·해외 대상/수요. 리뷰 수를 판매량으로 전환하지 않음 |
+| R04 [#6](https://github.com/JDeun/servive-game-project/issues/6) | [22 v0.3](22-disaster-services-and-community-study.md)의 장애/복구/지원/협력과 사회 갈등의 맥락·한계 | 첫 시나리오에 필요한 서비스 의존·운영 주체·관측/공급 경계를 선택 | 사례 편향·역사/현행 구분의 추가 검토, 추상화의 사용자 판단. 임상 모델·일반 복구율·교육 전이 미입증 |
+| R05 [#7](https://github.com/JDeun/servive-game-project/issues/7) | [23](23-survival-character-and-items-study.md), [30](30-character-background-and-container-study.md), [32](32-condition-dependent-load-study.md)의 상태·가방·부담 근거와 임시 계수 구분 | 가방 외 실제 품목 사양 표본, 수면/누적 피로/즉시 스태미나, 착용/설치/휴대/보관·중복 효과 경계 | 선택 가치·다른 가방/장소·재계획과 실제 조작. 안전 중량·치료/생존시간 주장으로 확대하지 않음 |
+| R06 [#8](https://github.com/JDeun/servive-game-project/issues/8) | [25](25-social-agents-and-information-study.md)·[26](26-companion-conflict-and-loss.md)·[40](40-facility-economy-and-need-driven-expeditions-study.md)·[41](41-coercion-betrayal-and-cost-of-survival-study.md)·[44](44-communications-radio-and-rumor-study.md)의 인물·갈등·정보 인과 | 첫 범위의 동시 요청·예약/취소·실제 인계·정보 수신과 공통 시간 계약 | 역할 선택, 거절/지원 실패/기만의 이해·관리 부담. 범용 NPC 실행·저장 미구현 |
+| R07 [#9](https://github.com/JDeun/servive-game-project/issues/9) | [27](27-location-data-and-exploration-study.md)·[39](39-pokemon-go-and-hybrid-spatial-play-study.md)의 레이어·공급 경로·권리/비용·비GPS 비교 계획 | V-World 미확인 공식 조건과 선택 자료의 표시·가공·저장·재배포·갱신 경계 | 첫 지역/공급자 선택, 데이터 품질·현실 이동 없이 완주·권한 철회·오프라인·호출량/비용·삭제의 실제 증거 |
+| R08 [#10](https://github.com/JDeun/servive-game-project/issues/10) | [28](28-scenarios-events-and-long-term-world-study.md)의 모드·사건/복구 계획, [42](42-first-expedition-paper-protocol.md)·[43](43-first-expedition-observation-packet.md)의 EX01 규칙/기록 양식 | 첫 유한 시나리오의 공통/고유 사건, 동시 사건·이동 중 중단·시간 압축 경계 | 서로 다른 제약이 실제 판단·재계획을 만드는지 관찰. 무한 모드를 검토 범위에 넣는다면 채택 판단 전에 장기 공급·회복·관계·콘텐츠 지속성 증거 필요 |
+| R09 [#11](https://github.com/JDeun/servive-game-project/issues/11) | [29](29-progression-economy-and-replay-study.md)의 해금·예산·실패 파밍·리롤·필수품/성장 격차 반례 | 준비 P와 작중 자산, 실패/재시작/리롤·중복 지급·정책 이전의 경계 | 해금·예산·저장 정책 선택, 실제 절충·지급/복원·재도전 동기. 현 품목으로 8kg 준비 한도 압박을 입증하지 않음 |
+| R10 [#12](https://github.com/JDeun/servive-game-project/issues/12) | [31](31-ux-onboarding-and-playtest-study.md)·[36](36-charter-playtest-protocol.md)·[43](43-first-expedition-observation-packet.md)의 과제·공개 규칙·빈 기록 양식 | 사용할 빌드·과제·버전·노출 기회 고정. COM을 모두 추가하지 않음 | 기존 5~8명 계획의 실제 관찰, 문제 우선순위·수정/재관찰, 터치·키보드·확대·무음·낭독·중단/복원 |
+| R11 [#13](https://github.com/JDeun/servive-game-project/issues/13) | [33](33-art-audio-and-narrative-direction-study.md)의 표현/무음/정보 경계·생산 조합 예시 | 소수 장면의 자산·상태 변주·문구·캡션·권리·호환 목록과 측정 단위 | 실제 제작/수정/통합 시간과 권리, 가독성·조합 호환·정서/반복 피로. 72/22 산술은 실측 아님 |
+| R12 [#14](https://github.com/JDeun/servive-game-project/issues/14) | [45](45-first-scope-platform-and-production-study.md)의 첫 범위·플랫폼/배포·BOM·위험·검증 순서 1차 연구 | 선택 범위와 타 연구의 남은 계약을 연결하고 비용 장부를 준비 | 최종 역할/범위/플랫폼/데이터·실측 제작비/일정, 사람/기기 결과 및 개발 재개 판단 |
+
+### 완료 표시의 기준
+
+상단 공통 1번 ‘출처·확인일·판본·범위’와 3번 ‘사실/추론/가설/미검증 및 문서·검토 연결’은 관련 연구와 이번 감사로 충족한 항목만 체크한다. 이는 기존부터 있었던 증거를 완료 조건에 대응한 진척이며 새 플레이 결과를 만들었다는 뜻이 아니다.
+
+개별 상단 2번 중 R03은 가격/리뷰의 해석·타깃/비목표, R04는 상반 사례와 적용 한계, R06은 자동 도덕 판정·고통 보상 배제 및 인물의 행동이 실제 자원/관계/정보를 바꾸는 작성 사례, R08은 목표/생존 실패 구분·장기 고갈/복구/반복의 검증 **계획**·96조합 한계, R09는 실패 파밍/리롤/필수품/성장 격차의 반례 **검토**를 근거로 완료 표시할 수 있다. 각 이슈에 그 범위를 함께 적는다.
+
+R02의 남은 비교·설계 검토, R05의 실제 선택 가치, R07의 선택 자료 권리·완주·기기, R10의 실제 사람 관찰, R11의 실제 제작량·권리, R12의 핵심 의사결정·플레이 결과·사용자 재개 검토를 요구하는 복합 조건은 미체크로 남긴다. 하단 후속 조건과 R00 전체 체크는 그대로 보존한다. **모든 연구 이슈는 열린 상태이며 최종 제품 승인 또는 연구 전체 종료가 아니다.**
+
+### 다음 순서
+
+1. R05의 실제 품목·수면/피로·착용/설치 효과 경계를 한정된 목록으로 보완한다. 첫 선택을 바꾸지 않는 대규모 품목 도감은 선행 조건으로 만들지 않는다.
+2. R06/R08/R09의 첫 통합 범위에서 동시 사건·약속/예약·실제 이전·수신/기억·중단/저장을 같은 시간과 장부로 정리한다. 42/43과 COM의 기존 작성 기록은 보존한다.
+3. 실제 지리 후보를 선택할 때 해당 자료의 공식 권리·저장/재배포·품질 표본을 확인한다. GPS·네트워크·지역 데이터·가상 이동의 요구를 구별한다.
+4. 기존 36/43의 5~8명·45~60분 형성평가 계획을 사용한다. EX01은 기존 종이 과제 구간을 대체하고 COM01~07 전체를 추가하지 않는다. 참가자 없는 현재 상태를 실제 관찰 결과로 채우지 않는다.
+5. 선택한 입력·기기와 소수 콘텐츠 묶음에서 실제 조작/저장·제작시간을 얻어 45의 범위·비용·일정 가설을 갱신한다. 새 제품 코드나 표현 구현의 착수는 기존 동결과 분리해 검토한다.
+6. 그 결과로 R00의 핵심 공백과 남은 위험을 검토하고 사용자에게 구체 범위와 개발 재개를 판단할 자료를 제시한다.
+
+현재 참가자 0명, 실제 모바일/오프라인/새 저장 재현 및 자산 제작시간 실측 없음. 제품 코드·기존 계수·테스트 기록, EX01 42/43/입력/판정/25개 검증, COM01~07을 변경하지 않는다. 37·38은 기준 main에 미포함인 미발행 초안 상태를 보존한다. U21 제품 기능 개발 동결은 계속 적용한다.

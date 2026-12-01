@@ -1,5 +1,7 @@
 # R01 디자인 헌장·대상 이용자·성공 기준 v0.1
 
+**U42 후속(2026-12-01):** [첫 범위·플랫폼·콘텐츠 생산 연구 45](45-first-scope-platform-and-production-study.md)에 역할 A/B/C의 제작 차이, 유한 원정, 기기·배포·도구, 저장과 제작 단위·검증 순서를 연결했다. B 우선 비교·시간·대상 가설과 기존 36/43 관찰 계획은 유지하며 최종 제품 범위나 개발 재개로 확정하지 않는다.
+
 **U37 후속(2026-12-01):** [강압·배신·생존의 대가 연구 41](41-coercion-betrayal-and-cost-of-survival-study.md)에 플레이어·NPC 모두의 가해·피해, 사고·공격·부상·사망, 생존과 남긴 피해·인간성 변화의 구분을 연결한다. 이 사용자 방향을 반영하되 구체 갈등·평가 규칙과 기존 역할 가설·현재 구현·종료 계약을 함께 확정하지 않는다.
 
 **U36 후속 갱신:** [시설 경제·필요에 따른 원정 연구 40](40-facility-economy-and-need-driven-expeditions-study.md)에 따라 D16의 연구 방향을 갱신한다. 준비 상점·준비 포인트의 경계를 유지하고 조건부 현장 작중 화폐 거래·물물교환을 포함한다. 사용자 입력과 구체 구현 제안을 구분하며 기존 역할 가설·관찰 계획·코드·시험 결과와 제품 개발 동결은 유지한다.
@@ -268,4 +270,3 @@ U33 당시 문서 검토에서는 기존 사용자 권위와 구현을 별도로
 - Pieter Wouters, Christof van Nimwegen, Herre van Oostendorp, Erik D. van der Spek (2013), *A meta-analysis of the cognitive and motivational effects of serious games*. Journal of Educational Psychology, 105(2), 249–265. DOI: [10.1037/a0031311](https://doi.org/10.1037/a0031311).
 - [저자 소속대학 연구 포털](https://research-portal.uu.nl/en/publications/a-meta-analysis-of-the-cognitive-and-motivational-effects-of-seri/).
 - 확인: 초록·서지. 전문 PDF는 403으로 열람하지 못했다. 초록은 전통적 교수 대비 학습·유지의 긍정적 효과, 유의하지 않은 동기 차이와 일부 조절 요인을 보고한다. 이는 모든 게임의 동기 효과 부재를 뜻하지 않으며 본 게임·한국 재난 행동으로의 전이를 입증하지 않는다.
-

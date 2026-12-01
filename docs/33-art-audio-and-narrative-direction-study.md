@@ -1,5 +1,7 @@
 # R11 아트·사운드·서사·적응형 표현 가이드 v0.1
 
+**U42 후속(2026-12-01):** [45의 제작 단위 장부](45-first-scope-platform-and-production-study.md#6-콘텐츠-생산량-확인한-수량과-다음에-셀-단위)와 연결한다. 이 문서의 72개 조합·22개 레이어 산술은 실제 완성 자산 수나 제작 시간·절감률의 관측이 아니다.
+
 - 기준일: 2026-11-30 / Asia/Seoul. [R11 #13](https://github.com/JDeun/servive-game-project/issues/13), 상위 [R00 #2](https://github.com/JDeun/servive-game-project/issues/2).
 - 기준 커밋: `84284d1d47dc0ee3b6529058ac8986a90c78ff36`. [기존 화면·미술](06-experience-ui-and-art-direction.md), [정서 방향](12-narrative-tone.md), [정신 상태](24-psychological-state-and-adaptive-presentation.md), [사회·정보](25-social-agents-and-information-study.md), [갈등·상실](26-companion-conflict-and-loss.md), [시나리오](28-scenarios-events-and-long-term-world-study.md), [인물/가방](30-character-background-and-container-study.md), [UX](31-ux-onboarding-and-playtest-study.md), [휴대 부담](32-condition-dependent-load-study.md).
 - F=공개자료에서 확인한 사실, H=검토 가설, V=미실행 비교. 본 문서는 아트·사운드·서사의 제작 브리프와 비교 계획이다. 실제 일러스트·음원·영상 제작, 원작 플레이/자산 분석·추출, 감정 효과·사용자 관찰, 실제 작업시간/비용 실측은 하지 않았다. 엔진/미술/플랫폼 확정 및 기능 개발 재개 아님.
@@ -130,6 +132,12 @@ U31 휴대 부담 연구와 공통으로 독립 JS의 13개 단언(휴대/진행
 | V-R11-7 | R10 형성 평가의 동일 카드 비교 및 접근성 설정 | 도움 필요/오류·식별·정서/편안함·자발적 재시도, 접근성 문제와 수정 우선순위 |
 
 아트 스타일/장면 구성·음악 모티프·대본/권리 및 실제 제작비를 확정하기 전 소수 시안을 만들어 R10의 형성 평가 절차로 비교해야 한다. 이번에는 텍스트 브리프와 논리/제작 수량 예시를 작성했으며 시안·음원 및 실제 사람의 관찰은 없다. #13 열린 상태 유지. 개발 동결 해제 및 엔진/기술 결정 아님.
+
+### U42 / 실제 제작량으로 연결할 단위
+
+[45](45-first-scope-platform-and-production-study.md)는 장소+상태, 원출처+전달/정정, 인물+요청/실제 이전의 작은 묶음을 제작·검수 시간 측정 후보로 제안한다. 자산별 기본 그림·상태 변형·소리·캡션·문구·권리·호환 검수와 새 작성/재사용/수정 작업을 나누어 기록한다. 레이어 수가 줄어도 조합 호환·가독성·수정 작업이 사라지는 것은 아니다.
+
+현재 실제 시안·음원 제작시간, 단가, 권리 검토, 사람의 정서·반복 피로·무음 이용 결과는 없다. U21 동결 아래 이번 작업은 생산 장부와 비교 방법을 마련한 것이며 새 제품 표현의 제작 착수가 아니다. 실제 측정은 선택한 범위와 작업 조건을 기록한 뒤 별도 증거로 추가한다.
 
 ## 7. 출처 (확인일 2026-11-30)
 
