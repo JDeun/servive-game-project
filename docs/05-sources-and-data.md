@@ -1,6 +1,8 @@
 # 연구 근거와 데이터 적용 범위
 
-**최신 자료 U93 (2026-12-02 KST):** [연구74](74-facility-vehicle-state-and-catalogue-binding-study.md)에 신규 공식 근거 U93-S01~S05와 기존 CAT-S09 재사용의 총6행을 연결했다. 공식 안내·정책 계획·종료된 예약 서비스·특정 차량 설명서의 판본과 읽은 범위를 구별한다. 기존 연구 DB의 출처21행은 보존하며 새 시설 맥락34행은 출처 사실이 아닌 H다. 정확 URL·근거에서 설계로의 해석·한계는 연구74와 아래 U93 기록에서 추적한다.
+**최신 자료 U94 (2026-12-02 KST):** [연구75](75-item-repurposing-and-opportunity-cost-study.md)에 더 롱 다크의 공식 역사적 업데이트2건과 투모로우 창작자 직접 인터뷰1건을 연결한다. 게임의 기능·손실 경고 기록, 기자의 장면 서술, 창작자의 의도 진술을 구별한다. 실제 게임 실행·영화 영상 시청·현실 연소 성능 검증은 없으며, 새 자료를 기존 연구 DB의 출처 행에 적재한 것으로 세지 않는다.
+
+**선행 자료 U93 (2026-12-02 KST):** [연구74](74-facility-vehicle-state-and-catalogue-binding-study.md)에 신규 공식 근거 U93-S01~S05와 기존 CAT-S09 재사용의 총6행을 연결했다. 공식 안내·정책 계획·종료된 예약 서비스·특정 차량 설명서의 판본과 읽은 범위를 구별한다. 기존 연구 DB의 출처21행은 보존하며 새 시설 맥락34행은 출처 사실이 아닌 H다. 정확 URL·근거에서 설계로의 해석·한계는 연구74와 아래 U93 기록에서 추적한다.
 
 **선행 자료 U92 (2026-12-02 KST):** [연구72](72-finite-natural-resources-and-seasonal-acquisition-study.md)에 국내 생태·계절/접근 자료와 PZ의 2021년 공식 기록·CDDA 0.H 고정 문서의 날짜·판본·읽은 범위를 연결했다. 예측/관측·과거 접근 안내·개발 예고/출시 기록·문서 스키마를 구별한다. [연구73](73-concept-coverage-and-research-closure-audit.md)은 기존 근거와 U92의 대표 문서 대조를 감사하며 새 현장 조사나 실제 플레이 자료로 계상하지 않는다. 세부 수치와 원문 URL은 각 연구의 출처 장부에서 관리한다.
 
@@ -685,3 +687,18 @@ U89의 시장·모델·측정 기준·공시 차이는 참고 근거로 보존�
 | CAT-S09 재사용 | [서울시설공단 공공자전거](https://sisul.or.kr/open_content/traffic/bikeseoul.jsp) | 기존 대여 서비스 근거를 재사용해 서비스 정의와 실제 차량·이용/반납을 구분. 신규 독립 출처로 중복 계상하거나 현행 가용 대수·가격·개별 이용 승인을 생성하지 않음. |
 
 시설 공간·전원·운영, 차량의 추진·외부 전력·좌석/적재 상태를 나누는 적용안과 OP01~06의 가상 값은 H다. 34시설 맥락은 이 설계 판단을 기존 ID에 연결한 별도 연구 자료이며 기존 DB의 출처21행을 새로 검증된 사실27개로 바꾸지 않는다. 원문·도면·차량 자산의 재사용 권리 또는 실제 사람/제품 검증을 확보한 것은 아니다.
+
+## U94 — 물품 전용과 기회비용의 참고작 근거 (2026-12-02 KST)
+
+[연구75](75-item-repurposing-and-opportunity-cost-study.md)는 아래 세 자료의 읽은 범위를 구분한다. 게임 기능의 역사적 기록과 창작자의 의도를 참고하며, 작품의 장면이나 가상 수치를 현실 생존 효과의 증거로 사용하지 않는다.
+
+| ID | 자료·판본 | 직접 읽은 범위와 적용 한계 |
+| --- | --- | --- |
+| U94-S01 | [The Long Dark — Penitent Scholar, 공식 Time Capsule](https://www.thelongdark.com/time-capsule/penitent-scholar/) | 페이지 상단은 v.349/2016-06-24, 보존된 원본 릴리스 노트는 v.346이다. 원문 GAMEPLAY의 연구서 추가·시간을 들인 기술 학습을 확인했다. 현재 모든 모드·일반 책의 독서·학습 수치를 확인한 자료가 아니며 게임을 실행하지 않았다. |
+| U94-S02 | [The Long Dark — Vigilant Trespass, 공식 Time Capsule](https://www.thelongdark.com/time-capsule/vigilant-trespass/) | 페이지 상단은 v.365/2016-09-22, 보존된 원본 릴리스 노트는 v.364이다. 일부 연구한 책의 연소 경고와 미독 연구서 연소 관련 충돌 수정 기록을 읽었다. 같은 책의 학습/소모 선택을 뒷받침하지만 정확한 Fuel/Tinder 슬롯·연소 시간·열량·최신 판본 동작은 확정하지 않는다. |
+| U94-S03 | [Matthew Rozsa, Salon — The Day After Tomorrow 창작자 인터뷰](https://www.salon.com/2024/06/22/the-day-after-tomorrow-is-one-of-the-only-true-climate-change-films-why-do-scientists-hate-it/), 2024-06-22 | HTML의 책 연소·보존 장면에 대한 기자 서술은 2차 자료다. 무엇을 태울지의 발상과 문학·문화유산 보존에 관한 Jeffrey Nachmanoff/Roland Emmerich의 직접 진술은 창작 의도의 1차 근거다. 영화 영상·각본을 직접 검토하지 않았으며 현실 연소·기후·생존 효율을 검증하지 않는다. |
+
+S01/S02와 같은 발표의 포럼·Steam 복제본은 독립 근거로 중복 계수하지 않는다. Fandom의 명칭이나 공식 포럼에 실린 일반 이용자 글도 개발사 확인 사실로 승격하지 않는다. 읽기 전/후의 모든 최신 동작·책의 점화재/연료 UI 분류 등 미확인은 연구75에 남긴다.
+
+[전용 계약](research-data/item-repurposing-contracts-v0.1-2026-12-02.json)과 [참조 검토 기록](research-data/item-repurposing-review-2026-12-02.json)은 기존 정의에 연결한 H와 검토 경계를 관리하는 자료다. 연구 DB v0.3의 정의/출처/표를 늘리거나 새로운 물성 측정·재사용 권리를 확보한 것으로 세지 않는다.
+

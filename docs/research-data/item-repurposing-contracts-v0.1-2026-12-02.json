@@ -1,0 +1,633 @@
+{
+  "version": "item-repurposing-contracts-v0.1",
+  "authoredDate": "2026-12-02",
+  "baseCommit": "4134282882f02d3e3b4e2c1a525a6262f3661765",
+  "status": "Research-only authored H action contracts; no runtime adoption or actual world transitions.",
+  "userContext": {
+    "id": "U94",
+    "quote": "재난 상황에선 물품을 원래 목적과 다르게 쓸수 있잖아. 더롱다크도 그렇고 영화 투모로우도 그렇고 책은 불쏘시개로도 쓰이잖아",
+    "interpretation": "일상 물품의 분류 밖 사용과 원래 기능을 잃는 선택을 연구한다. 구체 효과·계수·모든 물건의 적용 또는 새 제품 구현 승인은 정하지 않는다."
+  },
+  "policy": {
+    "productFeatureFreeze": "U21",
+    "functionalAbstraction": "D25",
+    "productionExclusion": "D24",
+    "categoryMeaning": "분류는 검색·표현·분포 작성의 출발점이며 허용 행동을 원래 용도 하나로 고정하지 않는다.",
+    "eligibilityMeaning": "행동은 명시 재질/형태·현재 상태·지원 기능·작업장/점유·접근·지식·시간 등 작성된 과제 조건에서 판단한다. 물리적으로 가능해 보이는 모든 조합을 자동 생성하지 않는다.",
+    "sameAssetCanHaveCompatibleConcurrentRoles": true,
+    "oneRolePerAssetGlobalRule": false,
+    "noDuplicateInventoryOrEffect": true,
+    "physicalFeasibilityDistinctFromPermission": true,
+    "consentFailureAutomaticallyMakesActionImpossible": false,
+    "learnedKnowledgeSurvivesMediumConsumption": true,
+    "consumptionAutomaticallyTeachesContent": false,
+    "assumeUnknownCopyIsGloballyUnique": false,
+    "instanceGeneration": false,
+    "runtimeAdoption": false,
+    "databaseBoundary": "기존 DB v0.3과 440개 정의를 보존한다. 이 파일은 기존 정의를 참조하는 별도 행동 계약 H이며 새 물품·연료·재료 정의를 추가하지 않는다.",
+    "quantityAndEffectBoundary": "효과량·성공률·소요시간·수율은 null이다. 문서 사례의 가상 값과 현실 물성/안전·현재 원작 규칙을 구별한다.",
+    "sourceBoundary": "공식 과거 변경 기록과 창작자 인터뷰를 기능 경쟁의 근거로 사용한다. 여섯 프로필의 현실 적합성·보호/의료 효과·연소 성능을 검증한 자료가 아니다."
+  },
+  "baseDatabase": {
+    "path": "docs/research-data/catalogue-research-v0.3-2026-12-02.sqlite",
+    "sha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e"
+  },
+  "referenceDocuments": [
+    "docs/49-item-taxonomy-and-abstraction-study.md",
+    "docs/50-item-distribution-medical-and-supply-study.md",
+    "docs/70-functional-equipment-abstraction-and-improvised-protection-study.md",
+    "docs/74-facility-vehicle-state-and-catalogue-binding-study.md"
+  ],
+  "evidenceSources": [
+    {
+      "id": "U94-S01",
+      "title": "The Long Dark Time Capsule — Penitent Scholar",
+      "publisher": "Hinterland Studio",
+      "url": "https://www.thelongdark.com/time-capsule/penitent-scholar/",
+      "accessedDate": "2026-12-02",
+      "publishedDate": null,
+      "version": "캡슐 v.349 / 표시일 2016-06-24; 페이지에 보존된 원본 changelist v.346",
+      "locator": "보존된 GAMEPLAY 변경 목록의 Research Books 읽기와 Skill 향상 설명.",
+      "sourceType": "official_archived_game_changelog",
+      "support": "해당 과거 판본에서 연구서를 읽는 행동이 기술 향상에 연결됨.",
+      "limit": "현재 판본 전수 검증·직접 게임 실행·실제 책의 물리 성능 근거가 아님."
+    },
+    {
+      "id": "U94-S02",
+      "title": "The Long Dark Time Capsule — Vigilant Trespass",
+      "publisher": "Hinterland Studio",
+      "url": "https://www.thelongdark.com/time-capsule/vigilant-trespass/",
+      "accessedDate": "2026-12-02",
+      "publishedDate": null,
+      "version": "캡슐 v.365 / 표시일 2016-09-22; 페이지에 보존된 원본 changelist v.364",
+      "locator": "partly-researched Books 연소 경고와 unread Research Book 강제 연소 관련 크래시 수정 항목.",
+      "sourceType": "official_archived_game_changelog",
+      "support": "해당 과거 판본은 연구가 남은 책을 태우는 선택과 그에 관한 경고를 다룸.",
+      "limit": "현재 모든 책의 규칙, fuel/tinder 상세 구분·효과 수치, 실제 연소 사용법의 근거가 아님."
+    },
+    {
+      "id": "U94-S03",
+      "title": "The Day After Tomorrow is one of the only true climate change films. Why do scientists hate it?",
+      "publisher": "Salon",
+      "author": "Matthew Rozsa",
+      "publishedDate": "2024-06-22",
+      "accessedDate": "2026-12-02",
+      "url": "https://www.salon.com/2024/06/22/the-day-after-tomorrow-is-one-of-the-only-true-climate-change-films-why-do-scientists-hate-it/",
+      "sourceType": "director_and_cowriter_interview",
+      "locator": "공동각본가 Jeffrey Nachmanoff의 도서관에서 무엇을 태울지라는 발상에 관한 직접 답변과, 감독/공동각본가 Roland Emmerich의 문화적 보존 의미에 관한 답변을 구분해 읽는다.",
+      "support": "Nachmanoff의 답변은 도서관에서 태울 대상을 고르는 장면의 발상을, Emmerich의 답변은 그 선택에 담긴 문화적 가치 보존의 의미를 설명한다. 두 창작자의 직접 진술을 책의 물리적 사용과 내용/가치 보존이 경쟁하는 서사 참고로 사용한다.",
+      "limit": "인터뷰의 직접 진술 범위만 사용. 영화 장면/공식 자막을 직접 재생해 검증한 자료나 실제 난방·안전 성능 근거가 아님."
+    }
+  ],
+  "reusedContracts": [
+    {
+      "id": "improvised-cover.book",
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "jsonPointer": "/improvisedProtectionRoles/0"
+    },
+    {
+      "id": "improvised-cover.cardboard-box",
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "jsonPointer": "/improvisedProtectionRoles/1"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "repurpose.paper-consumption",
+      "label": "책·종이 기록의 조건부 직접 소모",
+      "mode": "consume_for_function",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "leisure.book"
+        },
+        {
+          "kind": "item_variant",
+          "id": "paper-record.manual"
+        },
+        {
+          "kind": "item_variant",
+          "id": "paper-record.map"
+        },
+        {
+          "kind": "item_variant",
+          "id": "paper-record.note"
+        }
+      ],
+      "supportDefinitionRefs": [],
+      "supportReferenceMeaning": "지원도구 참조도 작성 후보이며 모든 전용에 필수이거나 모든 같은 이름의 도구가 적합하다는 뜻이 아니다.",
+      "targetFunctionCandidates": [
+        {
+          "id": "role.fire-initiation-support",
+          "label": "작성된 불붙이기 과제의 소모 입력",
+          "epistemic": "H",
+          "definitionReference": false
+        },
+        {
+          "id": "role.sustained-heat-input",
+          "label": "작성된 지속 열원 과제의 소모 입력",
+          "epistemic": "H",
+          "definitionReference": false
+        }
+      ],
+      "activationConditions": [
+        "일반 정의 전체가 아니라 재질·형태·현재 상태가 해당 작성 과제에 적합하다고 명시된 개체만 평가한다.",
+        "불붙이기 지원과 지속 열원 입력의 요구를 별도로 작성하며 한 기능 적합성이 다른 기능의 적합성을 자동 보장하지 않는다.",
+        "실제 접근·가용량과 과제의 작업장/점유·필요 도구·현재 조건을 확인한다. 이름 또는 분류만으로 작업 환경을 생성하지 않는다.",
+        "읽기/기록·휴대·다른 사용에 실제 배정된 부분과 시간을 확인한다. 미확인 재질·상태는 유효한 것으로 자동 승격하지 않는다."
+      ],
+      "sourceIdentityPolicy": {
+        "retainSourceAssetOrOriginRecord": true,
+        "duplicateOriginalAndRepurposedAsset": false,
+        "actualConsumptionRequiresLedgerEntry": true,
+        "modeLabelCreatesInventory": false,
+        "note": "가역 사용은 같은 자산 ID를 유지한다. 소모/변형은 해당 원천의 실제 변화와 잔여/종료 이력을 보존하며 결과물을 만들면 원천과의 계보를 연결한다."
+      },
+      "stateTransition": {
+        "before": "해당 원천 자산의 남은 사용 가능량과 보유/소유, 물리 매체의 현재 내용 접근을 참조한다.",
+        "commit": "실제로 소비한 부분만 원천의 잔여량/손상 또는 종료 상태와 소비 장부에 반영한다. 별도 연료 아이템을 먼저 지급하지 않는다.",
+        "interrupt": "중단 전 이미 실제 소비한 부분·시간·발생 효과는 되돌리지 않는다. 아직 소비하지 않은 잔여는 기존 상태로 남는다.",
+        "after": "아직 보유한 원천 잔여와 이미 소비한 부분을 구별한다. 읽을 수 없어진 내용의 재열람/실물 전달 기회도 갱신한다.",
+        "reversal": "소모한 부분을 역할 해제만으로 원상 복원하지 않는다. 잔류물 표현 여부는 별도 작성하며 자동 회수 자원으로 지급하지 않는다."
+      },
+      "roleConflicts": [
+        "동일 부분을 소모하고 동시에 온전한 읽기/기록 매체로 유지할 수 없다.",
+        "같은 소모량을 불붙이기 지원과 지속 열원 입력에 각각 전량 중복 계상하지 않는다. 하나의 작업에서 복수 효과를 주려면 공통 소비에 명시적으로 연결한다."
+      ],
+      "coexistencePolicy": "동시에 양립 가능한 역할은 허용 후보이며 하나의 역할만 허용하는 전역 규칙을 두지 않는다. 실제 같은 부분·수량·공간·시간·효과의 중복 사용은 과제별 조건으로 막는다.",
+      "opportunityCosts": [
+        "읽기·기록·거래·개인적 의미의 원래 용도 상실 또는 부분 제한.",
+        "이미 알지 못했던 내용의 추후 학습과 다른 인물의 재열람/실물 공유 기회.",
+        "보관·소유 관계에 따른 타인의 실제 손실과 이후 선택."
+      ],
+      "contentAndKnowledgePolicy": [
+        "보유·열람과 실제 학습/이해는 구별한다. 소모가 지식을 자동 지급하지 않는다.",
+        "이미 실제 학습한 인물의 지식·기억은 매체의 소모만으로 자동 삭제하지 않는다.",
+        "물리 매체에서 다시 확인할 수 있었던 세부 내용과 다른 인물의 열람 기회는 실제 매체 상태·접근에 따라 달라진다.",
+        "원본이 유일한지 미확인이면 전 세계 마지막 사본이라고 확정하지 않는다. 알려진 사본의 판본·내용·접근 조건도 따로 확인한다."
+      ],
+      "ownershipAndObservationPolicy": {
+        "physicalFeasibilityDistinctFromPermission": true,
+        "consentFailureAutomaticallyMakesActionImpossible": false,
+        "preserveOwnerAndHolderHistory": true,
+        "unauthorizedActionConsequences": "비동의 사용을 물리적으로 무조건 불가능하게 만들지 않는다. 선택 가능 범위와 소유자의 실제 손실·목격/인지·책임/관계 결과는 기존 인물/윤리 계약에 연결하며 자동 전역 도덕 수치를 만들지 않는다."
+      },
+      "outputContract": {
+        "newDefinitionRefs": [],
+        "createsSeparateOutputAsset": false,
+        "status": "same_asset_or_direct_consumption_no_automatic_output"
+      },
+      "gameParameters": {
+        "effectAmount": null,
+        "successProbability": null,
+        "duration": null,
+        "yield": null
+      },
+      "evidenceSourceIds": [
+        "U94-S01",
+        "U94-S02",
+        "U94-S03"
+      ],
+      "reusedContractIds": [],
+      "evidenceUseLimit": "출처와 선행 계약은 용도 경쟁·선택·상태 구별의 참고다. 이 프로필의 현실 안전성·효과량·성공률·수율 또는 특정 실제 물건의 적합성을 검증한 근거가 아니다.",
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "repurpose.reversible-cover",
+      "label": "기존 책·상자의 가역 임시 역할 재사용",
+      "mode": "reversible_role",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "leisure.book"
+        },
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box"
+        }
+      ],
+      "supportDefinitionRefs": [],
+      "supportReferenceMeaning": "지원도구 참조도 작성 후보이며 모든 전용에 필수이거나 모든 같은 이름의 도구가 적합하다는 뜻이 아니다.",
+      "targetFunctionCandidates": [
+        {
+          "id": "role.authored-temporary-cover",
+          "label": "선행 U90에 작성한 임시 가림 역할",
+          "epistemic": "H",
+          "definitionReference": false
+        }
+      ],
+      "activationConditions": [
+        "책의 두께·형태 또는 상자의 재질을 해당 개체에 명시한다. 모든 일반 읽을거리·상자가 같은 조건을 갖는 것으로 상속하지 않는다.",
+        "실제 가리는 범위·유지 상태·점유와 작업 제약을 확인한다. 역할 이름 자체가 보호량을 부여하지 않는다.",
+        "현재 내용을 읽거나 수납에 쓰는 기능과의 동시 성립 여부를 작성한 구체 상태에서 판단한다."
+      ],
+      "sourceIdentityPolicy": {
+        "retainSourceAssetOrOriginRecord": true,
+        "duplicateOriginalAndRepurposedAsset": false,
+        "actualConsumptionRequiresLedgerEntry": true,
+        "modeLabelCreatesInventory": false,
+        "note": "가역 사용은 같은 자산 ID를 유지한다. 소모/변형은 해당 원천의 실제 변화와 잔여/종료 이력을 보존하며 결과물을 만들면 원천과의 계보를 연결한다."
+      },
+      "stateTransition": {
+        "before": "U90의 기존 자산과 역할 후보를 참조한다.",
+        "commit": "같은 자산의 역할·위치·점유를 갱신한다. 별도 완제품을 생성하지 않는다.",
+        "interrupt": "현재 위치·실제 손상·이미 소비된 시간/보조품을 보존한다.",
+        "after": "현재 상태가 허용하는 원래 기능과 임시 기능을 각각 평가한다.",
+        "reversal": "해제 후 같은 자산이 남는다. 손상·젖음·변형과 이미 소모된 보조품은 자동 초기화하지 않는다."
+      },
+      "roleConflicts": [
+        "같은 자산을 원래 품목과 새 방호품으로 이중 보유하지 않는다.",
+        "가리는 범위·점유가 실제 충돌하는 역할만 구분하며 가능한 동시 기능까지 일괄 금지하지 않는다."
+      ],
+      "coexistencePolicy": "동시에 양립 가능한 역할은 허용 후보이며 하나의 역할만 허용하는 전역 규칙을 두지 않는다. 실제 같은 부분·수량·공간·시간·효과의 중복 사용은 과제별 조건으로 막는다.",
+      "opportunityCosts": [
+        "원래 읽기/수납과의 가용 시간·공간 경쟁.",
+        "질량·점유와 사용 중 손상 및 해제/정리 시간."
+      ],
+      "contentAndKnowledgePolicy": [
+        "매체/기록과 관련된 변화가 없다면 인물의 지식·권한을 자동 변경하지 않는다."
+      ],
+      "ownershipAndObservationPolicy": {
+        "physicalFeasibilityDistinctFromPermission": true,
+        "consentFailureAutomaticallyMakesActionImpossible": false,
+        "preserveOwnerAndHolderHistory": true,
+        "unauthorizedActionConsequences": "비동의 사용을 물리적으로 무조건 불가능하게 만들지 않는다. 선택 가능 범위와 소유자의 실제 손실·목격/인지·책임/관계 결과는 기존 인물/윤리 계약에 연결하며 자동 전역 도덕 수치를 만들지 않는다."
+      },
+      "outputContract": {
+        "newDefinitionRefs": [],
+        "createsSeparateOutputAsset": false,
+        "status": "same_asset_or_direct_consumption_no_automatic_output"
+      },
+      "gameParameters": {
+        "effectAmount": null,
+        "successProbability": null,
+        "duration": null,
+        "yield": null
+      },
+      "evidenceSourceIds": [],
+      "reusedContractIds": [
+        "improvised-cover.book",
+        "improvised-cover.cardboard-box"
+      ],
+      "evidenceUseLimit": "출처와 선행 계약은 용도 경쟁·선택·상태 구별의 참고다. 이 프로필의 현실 안전성·효과량·성공률·수율 또는 특정 실제 물건의 적합성을 검증한 근거가 아니다.",
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "repurpose.material-transformation",
+      "label": "상자·의복의 비가역 분해/변형 계약 후보",
+      "mode": "transform_material",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box"
+        },
+        {
+          "kind": "item_variant",
+          "id": "midlayer.fleece"
+        }
+      ],
+      "supportDefinitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "hand-tool.cut"
+        }
+      ],
+      "supportReferenceMeaning": "지원도구 참조도 작성 후보이며 모든 전용에 필수이거나 모든 같은 이름의 도구가 적합하다는 뜻이 아니다.",
+      "targetFunctionCandidates": [
+        {
+          "id": "role.authored-material-transformation",
+          "label": "출력 정의를 작성해야 하는 유한 재료 전환",
+          "epistemic": "H",
+          "definitionReference": false
+        }
+      ],
+      "activationConditions": [
+        "재질·형태·현재 상태와 실제 작업이 무엇을 바꾸는지 명시한다.",
+        "상자 내부 물품이나 착용 상태의 처리 및 다음 위치를 먼저 작성한다. 내용물을 소실시키거나 이동한 것으로 추정하지 않는다.",
+        "작업에 맞는 실제 도구 기능·접근·시간을 별도로 작성한다.",
+        "출력으로 독립 보유할 재료의 정의·단위·유한량이 아직 없어 이번 계약은 비실행 후보로 남긴다."
+      ],
+      "sourceIdentityPolicy": {
+        "retainSourceAssetOrOriginRecord": true,
+        "duplicateOriginalAndRepurposedAsset": false,
+        "actualConsumptionRequiresLedgerEntry": true,
+        "modeLabelCreatesInventory": false,
+        "note": "가역 사용은 같은 자산 ID를 유지한다. 소모/변형은 해당 원천의 실제 변화와 잔여/종료 이력을 보존하며 결과물을 만들면 원천과의 계보를 연결한다."
+      },
+      "stateTransition": {
+        "before": "원천 자산의 기능·내용물·현재 소유/위치를 참조한다.",
+        "commit": "향후 출력 계약이 작성된 경우 원천의 실제 변형/종료와 유한 출력의 발생을 같은 사건에 연결해야 한다. 이번 데이터로는 실행하지 않는다.",
+        "interrupt": "미래 부분 작업 정책에서 이미 생긴 손상을 보존해야 하며 취소를 온전한 원상 복원으로 취급하지 않는다.",
+        "after": "온전한 원본과 그 원본에서 나온 전량의 재료를 동시에 지급하지 않는다. 원천/결과 계보와 남은 기능을 명시해야 한다.",
+        "reversal": "원래 상태로 복구 가능한지와 별도 수리 비용은 미정이다. 역할 해제만으로 멀쩡한 상자·옷이 돌아오지 않는다."
+      },
+      "roleConflicts": [
+        "원본에 남겨 둔 재료와 출력으로 부여한 재료의 동일 부분을 중복 계산하지 않는다."
+      ],
+      "coexistencePolicy": "동시에 양립 가능한 역할은 허용 후보이며 하나의 역할만 허용하는 전역 규칙을 두지 않는다. 실제 같은 부분·수량·공간·시간·효과의 중복 사용은 과제별 조건으로 막는다.",
+      "opportunityCosts": [
+        "원래 수납·착용 기능과 물품 가치의 부분/전체 상실.",
+        "작업·도구·보조품·내용물 이동 비용.",
+        "출력 수율과 복구 가능성은 미확인."
+      ],
+      "contentAndKnowledgePolicy": [
+        "매체/기록과 관련된 변화가 없다면 인물의 지식·권한을 자동 변경하지 않는다."
+      ],
+      "ownershipAndObservationPolicy": {
+        "physicalFeasibilityDistinctFromPermission": true,
+        "consentFailureAutomaticallyMakesActionImpossible": false,
+        "preserveOwnerAndHolderHistory": true,
+        "unauthorizedActionConsequences": "비동의 사용을 물리적으로 무조건 불가능하게 만들지 않는다. 선택 가능 범위와 소유자의 실제 손실·목격/인지·책임/관계 결과는 기존 인물/윤리 계약에 연결하며 자동 전역 도덕 수치를 만들지 않는다."
+      },
+      "outputContract": {
+        "newDefinitionRefs": [],
+        "createsSeparateOutputAsset": false,
+        "status": "unresolved_output_definitions_and_units",
+        "outputQuantity": null,
+        "missingConcepts": [
+          "종이 기반 재료의 독립 정의/단위",
+          "직물 기반 재료의 독립 정의/단위"
+        ],
+        "rule": "불쏘시개·천 조각·끈을 기존 정의처럼 참조하지 않는다. parts.common 등 다른 기능군으로 임의 대체하지 않는다."
+      },
+      "gameParameters": {
+        "effectAmount": null,
+        "successProbability": null,
+        "duration": null,
+        "yield": null
+      },
+      "evidenceSourceIds": [],
+      "reusedContractIds": [],
+      "evidenceUseLimit": "출처와 선행 계약은 용도 경쟁·선택·상태 구별의 참고다. 이 프로필의 현실 안전성·효과량·성공률·수율 또는 특정 실제 물건의 적합성을 검증한 근거가 아니다.",
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "repurpose.vessel-storage",
+      "label": "조리 용기의 적합한 작은 물품 운반/보관",
+      "mode": "reversible_role",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "cookware.vessel"
+        }
+      ],
+      "supportDefinitionRefs": [],
+      "supportReferenceMeaning": "지원도구 참조도 작성 후보이며 모든 전용에 필수이거나 모든 같은 이름의 도구가 적합하다는 뜻이 아니다.",
+      "targetFunctionCandidates": [
+        {
+          "id": "role.temporary-small-item-storage",
+          "label": "작성된 내용물을 담는 임시 수납",
+          "epistemic": "H",
+          "definitionReference": false
+        }
+      ],
+      "activationConditions": [
+        "실제 용기의 형상·상태·가용 공간과 내용물의 적합성을 해당 과제에 작성한다.",
+        "기존 내용물과 새 내용물의 실제 위치·소유·질량/공간을 참조한다.",
+        "용기가 필요했던 조리 과제와 동시 사용 가능한지, 다시 사용하기 전 필요한 정리·확인 조건을 작성한다."
+      ],
+      "sourceIdentityPolicy": {
+        "retainSourceAssetOrOriginRecord": true,
+        "duplicateOriginalAndRepurposedAsset": false,
+        "actualConsumptionRequiresLedgerEntry": true,
+        "modeLabelCreatesInventory": false,
+        "note": "가역 사용은 같은 자산 ID를 유지한다. 소모/변형은 해당 원천의 실제 변화와 잔여/종료 이력을 보존하며 결과물을 만들면 원천과의 계보를 연결한다."
+      },
+      "stateTransition": {
+        "before": "원래 용기와 실제 내용물 참조를 읽는다.",
+        "commit": "같은 용기의 내용물 관계와 실제 위치를 갱신한다. 추가 수납 용기 사본을 생성하지 않는다.",
+        "interrupt": "실제 옮겨 담은 물품은 실제 위치에 남으며 미이전분을 이동 완료로 처리하지 않는다.",
+        "after": "용기 자체와 내용물의 질량/공간·현재 상태를 한 번씩 계산한다.",
+        "reversal": "실제 비우기·이전·정리 조건을 충족해야 원래 과제에 재사용할 수 있다. 사용 이력을 초기화하지 않는다."
+      },
+      "roleConflicts": [
+        "같은 용기 내부 공간을 서로 양립할 수 없는 내용물에 각각 전량 제공하지 않는다.",
+        "임시 수납이 모든 내용물 적합성이나 원래 조리 기능의 즉시 회복을 보장하지 않는다."
+      ],
+      "coexistencePolicy": "동시에 양립 가능한 역할은 허용 후보이며 하나의 역할만 허용하는 전역 규칙을 두지 않는다. 실제 같은 부분·수량·공간·시간·효과의 중복 사용은 과제별 조건으로 막는다.",
+      "opportunityCosts": [
+        "조리 도구로 쓸 수 있는 시간/공간의 감소 또는 재정리 비용.",
+        "운반 중 내용물과 용기의 현재 상태 변화."
+      ],
+      "contentAndKnowledgePolicy": [
+        "매체/기록과 관련된 변화가 없다면 인물의 지식·권한을 자동 변경하지 않는다."
+      ],
+      "ownershipAndObservationPolicy": {
+        "physicalFeasibilityDistinctFromPermission": true,
+        "consentFailureAutomaticallyMakesActionImpossible": false,
+        "preserveOwnerAndHolderHistory": true,
+        "unauthorizedActionConsequences": "비동의 사용을 물리적으로 무조건 불가능하게 만들지 않는다. 선택 가능 범위와 소유자의 실제 손실·목격/인지·책임/관계 결과는 기존 인물/윤리 계약에 연결하며 자동 전역 도덕 수치를 만들지 않는다."
+      },
+      "outputContract": {
+        "newDefinitionRefs": [],
+        "createsSeparateOutputAsset": false,
+        "status": "same_asset_or_direct_consumption_no_automatic_output"
+      },
+      "gameParameters": {
+        "effectAmount": null,
+        "successProbability": null,
+        "duration": null,
+        "yield": null
+      },
+      "evidenceSourceIds": [],
+      "reusedContractIds": [],
+      "evidenceUseLimit": "출처와 선행 계약은 용도 경쟁·선택·상태 구별의 참고다. 이 프로필의 현실 안전성·효과량·성공률·수율 또는 특정 실제 물건의 적합성을 검증한 근거가 아니다.",
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "repurpose.towel-wrapping",
+      "label": "수건의 물품 감싸기·완충 과제 대체 후보",
+      "mode": "conditional_substitution",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "household-supply.towel"
+        }
+      ],
+      "supportDefinitionRefs": [],
+      "supportReferenceMeaning": "지원도구 참조도 작성 후보이며 모든 전용에 필수이거나 모든 같은 이름의 도구가 적합하다는 뜻이 아니다.",
+      "targetFunctionCandidates": [
+        {
+          "id": "role.authored-wrapping-support",
+          "label": "물품 감싸기 과제의 조건부 지원",
+          "epistemic": "H",
+          "definitionReference": false
+        },
+        {
+          "id": "role.authored-padding-support",
+          "label": "작성된 물품 완충 과제의 조건부 지원",
+          "epistemic": "H",
+          "definitionReference": false
+        }
+      ],
+      "activationConditions": [
+        "수건 개체의 크기·형태·젖음/손상과 대상 물품의 작성 조건을 확인한다.",
+        "기존 전용 포장재의 모든 기능을 대신한다고 보지 않는다. 지원할 과제와 제한된 역할을 명시한다.",
+        "실제 감싸는 범위·유지·점유를 확인하고 사람 보호·의료 기능으로 자동 확장하지 않는다."
+      ],
+      "sourceIdentityPolicy": {
+        "retainSourceAssetOrOriginRecord": true,
+        "duplicateOriginalAndRepurposedAsset": false,
+        "actualConsumptionRequiresLedgerEntry": true,
+        "modeLabelCreatesInventory": false,
+        "note": "가역 사용은 같은 자산 ID를 유지한다. 소모/변형은 해당 원천의 실제 변화와 잔여/종료 이력을 보존하며 결과물을 만들면 원천과의 계보를 연결한다."
+      },
+      "stateTransition": {
+        "before": "같은 수건과 대상 물품의 실제 위치·상태를 참조한다.",
+        "commit": "작성된 감싸기/완충 사용 상태와 대상 관계를 연결한다. 새 포장재 아이템을 지급하지 않는다.",
+        "interrupt": "현재 감싸진 범위와 이미 생긴 상태 변화를 보존한다.",
+        "after": "수건의 질량·점유를 대상/가방 양쪽에 중복 합산하지 않는다. 실제 사용 이력에 따른 원래 용도의 가용성을 남긴다.",
+        "reversal": "실제 풀기/정리 후 같은 수건이 남는다. 젖음·손상·사용 이력은 유지된다."
+      },
+      "roleConflicts": [
+        "같은 수건 부분을 서로 다른 떨어진 물품에 동시에 사용하지 않는다.",
+        "적합한 물품 감싸기 기능을 방호·의료 또는 모든 충격의 보장 효과로 승격하지 않는다."
+      ],
+      "coexistencePolicy": "동시에 양립 가능한 역할은 허용 후보이며 하나의 역할만 허용하는 전역 규칙을 두지 않는다. 실제 같은 부분·수량·공간·시간·효과의 중복 사용은 과제별 조건으로 막는다.",
+      "opportunityCosts": [
+        "개인 위생/건조 등 원래 과제에서 쓸 수 있는 수건의 가용성.",
+        "포장된 물품에 접근하기 위한 해제·정리 시간과 상태 변화."
+      ],
+      "contentAndKnowledgePolicy": [
+        "매체/기록과 관련된 변화가 없다면 인물의 지식·권한을 자동 변경하지 않는다."
+      ],
+      "ownershipAndObservationPolicy": {
+        "physicalFeasibilityDistinctFromPermission": true,
+        "consentFailureAutomaticallyMakesActionImpossible": false,
+        "preserveOwnerAndHolderHistory": true,
+        "unauthorizedActionConsequences": "비동의 사용을 물리적으로 무조건 불가능하게 만들지 않는다. 선택 가능 범위와 소유자의 실제 손실·목격/인지·책임/관계 결과는 기존 인물/윤리 계약에 연결하며 자동 전역 도덕 수치를 만들지 않는다."
+      },
+      "outputContract": {
+        "newDefinitionRefs": [],
+        "createsSeparateOutputAsset": false,
+        "status": "same_asset_or_direct_consumption_no_automatic_output"
+      },
+      "gameParameters": {
+        "effectAmount": null,
+        "successProbability": null,
+        "duration": null,
+        "yield": null
+      },
+      "evidenceSourceIds": [],
+      "reusedContractIds": [],
+      "evidenceUseLimit": "출처와 선행 계약은 용도 경쟁·선택·상태 구별의 참고다. 이 프로필의 현실 안전성·효과량·성공률·수율 또는 특정 실제 물건의 적합성을 검증한 근거가 아니다.",
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "repurpose.tape-temporary-fix",
+      "label": "수리용 테이프의 작성된 임시 고정 과제",
+      "mode": "consume_for_function",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "maintenance.repair-tape"
+        }
+      ],
+      "supportDefinitionRefs": [],
+      "supportReferenceMeaning": "지원도구 참조도 작성 후보이며 모든 전용에 필수이거나 모든 같은 이름의 도구가 적합하다는 뜻이 아니다.",
+      "targetFunctionCandidates": [
+        {
+          "id": "role.authored-temporary-fix",
+          "label": "과제별 조건을 갖춘 임시 고정 지원",
+          "epistemic": "H",
+          "definitionReference": false
+        }
+      ],
+      "activationConditions": [
+        "명시된 대상·접촉 조건·작업 범위와 현재 테이프 상태가 해당 작성 과제에 맞아야 한다.",
+        "실제 남은 양과 다른 작업의 예약/사용 부분을 확인한다.",
+        "한 고정 작업의 성공을 대상의 구조적 복구·모든 기능 회복 또는 현실 안전 보장으로 바꾸지 않는다."
+      ],
+      "sourceIdentityPolicy": {
+        "retainSourceAssetOrOriginRecord": true,
+        "duplicateOriginalAndRepurposedAsset": false,
+        "actualConsumptionRequiresLedgerEntry": true,
+        "modeLabelCreatesInventory": false,
+        "note": "가역 사용은 같은 자산 ID를 유지한다. 소모/변형은 해당 원천의 실제 변화와 잔여/종료 이력을 보존하며 결과물을 만들면 원천과의 계보를 연결한다."
+      },
+      "stateTransition": {
+        "before": "동일 원천 테이프의 실제 남은 양과 대상 상태를 참조한다.",
+        "commit": "실제로 사용한 부분을 원천 잔량에서 차감하고 대상의 작성된 사용 상태/작업 기록에 연결한다.",
+        "interrupt": "이미 소모한 부분과 시간은 유지한다. 아직 쓰지 않은 부분만 원천에 남는다.",
+        "after": "원천의 미사용 잔량과 설치/소모된 부분의 이력을 중복 계산하지 않는다.",
+        "reversal": "임시 역할 해제만으로 테이프 잔량을 전부 돌려주지 않는다. 별도로 작성한 회수량·상태가 없는 경우 새 회수 자산을 지급하지 않는다."
+      },
+      "roleConflicts": [
+        "같은 잔량을 여러 동시 작업의 실제 소비로 중복 사용하지 않는다.",
+        "고정 기능과 별도 완전 수리를 같은 효과로 중복 지급하지 않는다."
+      ],
+      "coexistencePolicy": "동시에 양립 가능한 역할은 허용 후보이며 하나의 역할만 허용하는 전역 규칙을 두지 않는다. 실제 같은 부분·수량·공간·시간·효과의 중복 사용은 과제별 조건으로 막는다.",
+      "opportunityCosts": [
+        "다른 수리·고정 과제에 쓸 수 있는 유한 잔량.",
+        "작업 시간과 이후 해제·재정리·재설치의 비용."
+      ],
+      "contentAndKnowledgePolicy": [
+        "매체/기록과 관련된 변화가 없다면 인물의 지식·권한을 자동 변경하지 않는다."
+      ],
+      "ownershipAndObservationPolicy": {
+        "physicalFeasibilityDistinctFromPermission": true,
+        "consentFailureAutomaticallyMakesActionImpossible": false,
+        "preserveOwnerAndHolderHistory": true,
+        "unauthorizedActionConsequences": "비동의 사용을 물리적으로 무조건 불가능하게 만들지 않는다. 선택 가능 범위와 소유자의 실제 손실·목격/인지·책임/관계 결과는 기존 인물/윤리 계약에 연결하며 자동 전역 도덕 수치를 만들지 않는다."
+      },
+      "outputContract": {
+        "newDefinitionRefs": [],
+        "createsSeparateOutputAsset": false,
+        "status": "same_asset_or_direct_consumption_no_automatic_output"
+      },
+      "gameParameters": {
+        "effectAmount": null,
+        "successProbability": null,
+        "duration": null,
+        "yield": null
+      },
+      "evidenceSourceIds": [],
+      "reusedContractIds": [],
+      "evidenceUseLimit": "출처와 선행 계약은 용도 경쟁·선택·상태 구별의 참고다. 이 프로필의 현실 안전성·효과량·성공률·수율 또는 특정 실제 물건의 적합성을 검증한 근거가 아니다.",
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "observedParticipants": 0
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U94-U01-material-outputs",
+      "value": null,
+      "reason": "독립 운반/보유할 분해 결과물의 정의·단위·유한 수율이 아직 없다. 이번에는 출력 생성 규칙을 실행하지 않는다."
+    },
+    {
+      "id": "U94-U02-task-parameters",
+      "value": null,
+      "reason": "소수 작업의 적합 프로필·소요/소모·효과·실패/중단·회수 규칙을 작성해야 한다."
+    },
+    {
+      "id": "U94-U03-world-and-person-validation",
+      "value": null,
+      "reason": "실제 상태 전이·동시성·저장, 사람의 이해/반복 부담·선호·콘텐츠 제작량은 미검증이다."
+    }
+  ],
+  "validationBoundary": {
+    "staticReferenceReviewOnly": true,
+    "worldInstancesCreated": 0,
+    "productTestsExecuted": 0,
+    "stateSimulatorExecuted": false,
+    "observedParticipants": 0,
+    "databaseRebuilt": false
+  }
+}
