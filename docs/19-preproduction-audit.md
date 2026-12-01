@@ -409,3 +409,12 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 [연구20 U67](20-reference-game-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/06cc518cc8cb815f30f1e6ea4f84c0c74c7689b8). 사용자 제안 Little City의 [고정 커밋 b8fa39b](https://github.com/yaoderek/littlecity.io/tree/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4) tree/README/MIT 및 관련 소스를 읽기 전용으로 검토. 시드·World/Shape/Dressing/표시 분리, 규칙/파트·청크/차분 갱신 및 주민 이동/작업·인계·보관의 개념은 기술 참고 후보; 유희적 폴백 생산/스토어 제거·군중 cap 및 형상 중심 저장은 생존의 유한 자원/권위 인구·시간·상태/관계의 영속성을 대신할 수 없다. LC01~04의 제작/표현/재현·상태 보존 검증을 #4/#8/#9/#10/#13/#14에 연결. 실제 코드/의존성/자산 이식·게임 실행/테스트·벤치마크·외부 분석 서비스 도입 없음. #4의 U66 전쟁/아포칼립스 비교 미완료 유지.
 
 현재 확대 범위 사전 연구 종료 1/12(#6), 기존 연구 이력 보존. #9의 권리/VWorld 원문 미확인 등 미완료 유지. 다음 집중 연구는 R02 #4의 U66 전쟁·포스트 아포칼립스 참고작 비교와 적용/배제·공통 계약 매트릭스이며 Little City는 별도 기술 참고작으로 유지. 기존 제품 코드/시험/카탈로그/저장 및 U21 개발 동결 유지.
+
+
+## U68 — R02 확대 연구 재종료 및 지역 적응형 시나리오 연구 (2026-12-01)
+
+[연구20 U68](20-reference-game-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/0de88c9e93e4892147560e3efaafb458fdf1ace4). TWoM Final Cut·CDDA 공식 문서·PZ Build42.20/2026-04 지역 시작 제한과 planned features·Fallout New Vegas·Frostpunk 원작 Endless·NEO Scavenger PC·IFZ EA 공식 자료의 7작품을 전쟁/붕괴 및 장기 세계 관점에서 비교하고 W01~03/A01~03 적용/배제·반례 및 R01/R05/R06/R07/R08/R09/R10/R11/R12의 연계를 작성. #4 U66 체크 3/3로 자료·개념 연구 completed 재종료. 직접 원작 플레이/현재 전체 판본 실측·시장/실제 제품·사용자 검증은 미완료. U67 Little City의 기술 참고는 별개.
+
+[연구28 U68](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/40c12f431e75c8ff56edb67716877855a78b57c8). 사용자 제안에 따른 ScenarioTemplate/RegionProfile/ScenarioBinding/RunState의 독립 계약, CDDA/PZ/IFZ와 퀘스트 생성 공개 연구 및 SGIS 공식 격자통계 메타데이터의 적용 범위, 동일 템플릿/다른 가상 생활권 RB01~05 수동 비교와 RB06~09의 검증 요구. 지역 정보/결측·권리/선택 GPS와 수동 대안·시작/역할/대체/보류·실제 자원/시간/인물/지식 및 저장 보존. #3/#5/#7~#14 및 #2에 연계. 실제 데이터/권리(VWorld·SGIS 포함)/GIS 결합·자동 바인딩/완주·기기/사람·생산량/사용자 결정 없음. 전국 자동 생성 보장 아님. #9/#10과 U65 확대 시나리오·다른 U66 조건 유지.
+
+현재 확대 사전 연구 종료 2/12(#4/#6), 기존 제품 코드/시험/카탈로그 및 U21 개발 동결 보존. 다음 집중 연구 R05 #7의 장기 전쟁·문명 붕괴에서 개인 상태/건강·돌봄/장기 품질·장비/기술·유한 물자/생산의 공통 계약과 지역 적응형 역할·능력/가방의 정합성. R00 미완료.
