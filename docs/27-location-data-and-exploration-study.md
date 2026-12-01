@@ -262,3 +262,83 @@ GEO01~06은 고정 작성 조건과 단순 시간 합의 수동 비교; GEO07~08
 ## U68 후속 — 지역 프로필과 시나리오 바인딩
 
 [28 U68](28-scenarios-events-and-long-term-world-study.md)의 네 책임/지역 프로필 및 시작·역할 바인딩과 RB01~09를 R07에 연결. SGIS의 인구·가구·주택/사업체·종사자 격자통계 및 경계 목록/통계비밀보호·자료 신청 절차를 공식 페이지에서 확인했다. 실제 자료 취득·결합·약관/상업 이용/재배포 권리와 VWorld 원문은 미확인. 같은 지역/시드에서 GPS 허용·거부만 다르면 같은 게임 상태/기회가 되어야 하고 실제 개인 위치/가구나 실재 재고·시설 위험·접근을 추정하지 않는다. 실제 GIS 통합·바인딩·완주/삭제·기기/사람 검증 없음. U21 동결.
+
+
+## U79 — 상용 오프라인 지도 데이터 후보·라이선스 산출물별 감사 (2026-12-01)
+
+U78의 사용자 방향(출시 전 현금 지출 최소화·유료 판매)을 [45 U78](45-first-scope-platform-and-production-study.md), U63/R07, U68~71의 지역/시설/인구 모델 및 [60](60-geodata-conflation-and-conflict-policy-study.md)에 연결한다. F=이번에 직접 확인한 공식 공개 HTML/메타데이터, H=권고 후보, P=작성 대조, V=미완료. U63 당시의 권리·비용·종이 검토와 U55~58의 취득/표본 상태를 보존한다. 신규 원본 지리 파일 다운로드, API 호출/키·계정/비용 결제, 실제 GIS 통합/좌표·실제 시설 상세/개인 위치 취득, 코드·자동 시험·실기기/사람 관찰 없음. 실제 법률/계약의 개별 적용에 대한 자격 있는 전문가·생산기관/운영기관 확인과 출시 승인 전 데이터 반입/배포 금지. U21 동결.
+
+### A. OSM의 권리와 유료 게임 배포 (F)
+
+2026-12-01 직접 열람:
+- [OSM Copyright and License](https://www.openstreetmap.org/copyright): ODbL 아래 가공·배포 및 출처 표시, 파생 데이터베이스의 동일조건 공유. 데이터 라이선스와 호스팅/API/타일 이용 조건이 다르다.
+- [ODbL v1.0 본문](https://opendatacommons.org/licenses/odbl/1-0/) 정의 및 4.2~4.8: 공개 배포 DB의 고지·라이선스, Produced Work의 출처표시, 공개 이용하는 Derivative Database의 동일조건, 독립 Collective Database의 범위. 파생 DB 또는 그 DB에서 나온 공개 Produced Work는 4.6에 따라 기계 판독 가능한 전체 파생 DB 또는 변경분/변환 방법과 추가 콘텐츠를 제공해야 하며 인터넷 제공은 무료. 4.7의 기술적/추가 제한 및 병행 배포 조건, 4.8의 추가 제한 금지도 검토. 유료 게임 그 자체의 모든 코드/서사/그림을 동일조건으로 공개해야 한다는 일반 규칙은 아니다. 게임의 탐색용 지리/가상 시설 DB가 어느 범주인지 실제 관계·내용/결합 방식에 따라 확인한다.
+- OSMF [Collective Database guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Collective_Database_Guideline_Guideline) (이사회 2016-06-17 승인)와 [Produced Work guideline](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline) (2014-06-06 승인). 독립 자료 또는 지역 내 특정 데이터 종류의 전면 대체/추가 등의 조건을 설명. 같은 공간 내 OSM과 타 공급원에서 동일 유형 객체를 행 단위로 골라 병합하는 경우 단순 독립 레이어로 간주하지 않음. 파일을 나누거나 렌더 이미지로 보인다는 이유만으로 파생 DB의 4.6 의무가 사라지지 않는다. 개별 분류·호환 여부 최종 법률 판단 아님.
+- OSMF [Attribution Guidelines §Computer games and simulations](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) (2021-06-25 채택, 2026-09-10 최종 편집 표기): 게임에서 시작 화면/게임 화면/크레딧/메뉴 등 적합한 위치에 읽을 수 있는 고지 및 상세 정보 제공. 지도 화면의 출처와 오프라인 크레딧·라이선스 원문/URL·데이터 패키지 안내를 함께 제공하는 후보. 명칭 예: “© OpenStreetMap contributors”, https://www.openstreetmap.org/copyright. 제품 페이지에 공급기관의 후원/안전 보증을 암시하지 않음.
+- [OSMF raster Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/): 공용 래스터 타일 서버의 대량 선취득·prefetch/오프라인 패키지 금지, 일반 요청의 캐시·출처/식별 요구 및 SLA 없음. 공용 서버를 게임 실행의 필수 의존성이나 패키지 취득 원천으로 사용하지 않는다.
+- [Geofabrik 한국 다운로드](https://download.geofabrik.de/asia/south-korea.html): 2026-12-01 공개 페이지의 latest PBF 280MB, SHP zip 567MB, GPKG zip 583MB, 실험적 Shortbread 벡터 타일 패키지 459MB. 날짜별 보관본 및 체크섬 링크도 제공(예: 2026-11-01 PBF 277MB). 파일 크기는 목록의 표기, 실제 파일/압축 해제·정규화/지역별 배포 용량/품질을 측정한 것이 아니다. PBF를 전국 게임 파일에 통째로 넣지 않고 권리 확인 후 소규모 지역별 변환을 비교한다. 원본 취득/가공 비용과 게임 실행 중 외부 지도 요청 비용은 별개다.
+
+### B. 신규 대안 후보 — Overture Maps의 테마별 권리와 지역 취득 (F/H)
+
+[공식 릴리스 일정](https://docs.overturemaps.org/release-calendar/) 및 [2026-11-18 릴리스 노트](https://docs.overturemaps.org/blog/2026/11/18/release-notes/): 현재 공개 릴리스 2026-11-18.0, schema v2.0.0. 전월 등 최근 두 달의 릴리스 보관, 변경기록/GERS 지원 및 원천별 갱신을 설명. 11월 릴리스의 세계 전체 통계/커버리지는 한국의 실제 품질이 아니다. buildings의 OSM·Microsoft·Google·Esri·Zenodo 등과 transportation의 OSM/TomTom 혼합 때문에 OSM과 독립된 정답 데이터가 아님. 릴리스/원천·관측 시점 및 필드 단위 출처, 변경·누락/오류와 객체 식별자 이력의 확인이 필요하다.
+
+[스키마 v2.0.0](https://docs.overturemaps.org/schema/) 및 [Quickstart](https://docs.overturemaps.org/getting-data/): addresses/base/buildings/divisions/places/transportation의 여섯 테마, 클라우드 GeoParquet의 지역 단위 추출/Python 클라이언트·DuckDB, STAC의 공개 자료 설명. 이는 이전 U55 전국 PBF·큰 파일 접근 실패에 대한 또 다른 소규모 표본 취득 후보. 실제 클라이언트 설치·AWS/Azure 데이터 호출·지역 파일 취득/스키마 검증·비용 발생 여부는 확인하지 않았다. 공개 다운로드 경로의 존재가 무제한 전송/클라우드 계산 비용 0 보장을 뜻하지 않는다.
+
+[공식 Attribution and Licensing](https://docs.overturemaps.org/attribution/)의 테마 및 공급원별 조건:
+
+| 테마 | 공개 표기 | 판단 H/V |
+| --- | --- | --- |
+| base | ODbL, OSM 등 및 ESA WorldCover 등 원천 | 일반 지형/피복 맥락의 비교 후보. 원천/판본·정확도 및 고지 별도. |
+| buildings | ODbL, 여러 원천의 결합 | 일반 건물 형상/유형·누락의 비교 후보. 개별 원천의 조건/실제 필드 확인, 법적 재배포 가능성과 품질 검증 선행. |
+| divisions | ODbL | 지역 선택/행정 경계의 참조 후보. 실제 국내 행정구역의 정확성/권리 확인 전 사용하지 않음. |
+| transportation | ODbL, OSM과 TomTom | 추상 이동 연결의 비교 후보. 실제 도로 통행·안전/정확도 판정 아님. |
+| places | Meta 등 다수 CDLA Permissive 2.0, Foursquare Apache 2.0/NOTICE, AllThePlaces CC0 등 | 일반 시설 분류의 보완 후보. 공급원별 조건·출처/가공·혼합 호환을 유지. 상업 이용/배포 승인된 전체 장소 DB로 일괄 간주하지 않는다. |
+| addresses | 여러 국가의 별도 permissive 조건, alpha(릴리스 노트) | 첫 제품에 필요하지 않음. 실제 주소·전화번호·개인/개별 시설 세부정보는 배포/게임 생성에 불필요. 국내 주소 커버리지와 권리 미검증. |
+
+[CDLA Permissive 2.0](https://cdla.dev/permissive-2-0/) 본문 1.1/2.1/3.1은 해당 데이터를 사용/변경/공유할 수 있고 공유 시 약정 전문을 제공하도록 하며 계산 결과에는 별도 의무를 두지 않는다고 명시. CDLA 적용 출처와 Apache 2.0/CC0 등 다른 출처를 구분. 데이터 자체의 수정 배포와 계산 결과의 구별·ODbL 결합 호환성 및 개인정보·현지 법령은 실제 산출물 단위로 추가 검토. Overture 전체를 CDLA 또는 무조건 독점 데이터로 재라이선스 가능한 자료라고 주장하지 않는다. Overture의 POI/주소·영업 상태도 게임의 실제 운영/재고·위험을 나타내지 않는다.
+
+### C. 국내 데이터 및 법정 제한 재확인 (F/V)
+
+| 공급원 | 이번 직접 확인 결과 | 채택/보류 |
+| --- | --- | --- |
+| [GIS건물통합정보 15083092](https://www.data.go.kr/data/15083092/fileData.do) · [JSON 메타데이터](https://www.data.go.kr/catalog/15083092/fileData.json) | 국토교통부, 배포명 20260809, 수정 2026-08-31, SHP, 무료, KOGL 제1유형 | 저작권상 유력 추가 후보. 실제 파일/생산기관·원천/공공측량성과 여부 및 국내·국외 게임 배포/가공/재배포 확인 전 반입 보류. |
+| [KOGL 제1유형 일반증서](https://www.kogl.or.kr/info/licenseType1.do) | 출처 표시 조건으로 상업 이용/변경·온오프라인 공유 허용, 기관 후원 오인 금지·저작인격권 존중 | 해당 저작물에만 적용. 상위 데이터 목록의 무료/유형 표기가 국외 반출 허가나 제3자/API 계약을 대체하지 않는다. |
+| [SGIS 제공 목록](https://sgis.mods.go.kr/view/pss/openDataIntrcn) 및 [신청 안내](https://sgis.mods.go.kr/view/pss/dataProvdIntrcn) | 인구/가구/주택·사업체/종사자 집계구/행정/격자 CSV 2024년까지 무료, 2025 격자/지역경계 SHP 무료, EPSG:5179 및 비밀보호 N/A. 로그인·신청/약관 동의. 센서스 지도 데이터 자체의 제공 종료 안내 | 지역 프리셋의 집계 특성 보완 후보. 집계 원본과 경계/기준시점·신청 약관/유료 게임 내 파생 프로필·재배포/국외 반출 적용의 원문·서면 확인 미완료. N/A=0 처리·개인/가구 역추정 금지. |
+| [공간정보산업진흥원 VWorld 소개](https://spacen.or.kr/business/vworld), [지오코더 15101106](https://www.data.go.kr/data/15101106/openapi.do) | 무료 지도 API/다운로드 서비스의 구분, 외부망/제한 및 생산기관 문의. 지오코더는 40,000건/일과 응답 저장 금지 명시 | 지도 API/응답·타일/3D의 영속 가공/배포 후보 제외 유지. 다운로드 파일의 조건은 별개. |
+| VWorld 직접 약관 | https://www.vworld.kr/v4po_prcint_a001.do 502, https://www.vworld.kr/dev/v4dv_apicla_a001.do 접근 불가, https://www.vworld.kr/ timeout. 2026-10-30 개정 관련 외부 [설명 A](https://canuseit.com/maps/vworld-open-api), [설명 B](https://mindpang.com/vworld-map-open-api-guide)의 상업 이용 조건/개정 해석은 여전히 확정 근거가 아님 | 원문·개별 계약 및 생산기관/운영기관 회신 미확인. #9 기존 원문 체크를 완료/삭제하지 않음. 실제 문의 발송 없음. |
+
+[공간정보관리법 제16조](https://law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0016&lsiSeq=284007&urlMode=lsScJoRltInfoR)·[제16/21조 본문](https://www.law.go.kr/LSW/lsInfoP.do?lsId=011023) 및 [시행령 제16조](https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=67669), 2026-07-01 시행판 재확인. 기본/공공측량성과 중 지도 등·측량용 사진의 국외 반출에 허가/예외가 적용됨. 게임 패키지/파생 DB·해외 스토어·CDN·공개 저장소·해외 이용자 배포 및 해당 데이터 분류·그 밖의 지도 간행/판매 심사 등의 적용을 기관에 문의할 필요. 모든 OSM/Overture 자료나 일반 가상 지도에 같은 법적 제한이 적용된다고 단정하지 않으며, 해외 공개 다운로드 자료·저작권상 오픈 라이선스라는 이유로 모든 국내 법령/안보·개인정보 조건이 자동 면제된다고 판단하지 않는다. 실제 원본/권리 미확인 자료를 국외 호스팅/공개 저장소 또는 게임 패키지로 반출하지 않는다.
+
+### D. 데이터 산출물의 책임·권리 장부 및 배포 전략 H/P
+
+사용자 비용 조건에서 실행 시 외부 지도 API 호출/유료 지도 의존을 0으로 만드는 **L1 로컬 패키지**를 우선 검증하고, 기존 L0 가상 생활권을 독립 실행/관찰 비교로 유지. L2 온라인 조회는 최종 선택·권리/비용 확인 전 유보. 처음부터 여러 공급원을 혼합하여 전국 통합 DB를 판매하는 대신 한 공급원/한 판본으로 제한한 소수 검수 지역과 원천 비교를 먼저 수행한다. OSM을 최초 기본 지리 후보, Overture를 지역별 추출/보완·품질 비교 후보, GIS건물통합정보와 SGIS는 개별 권리가 확인될 경우의 추가 후보로 둔다. 최종 채택·권리/해외 배포 가능성 확인 아님.
+
+| 논리적 산출물 | 예시 책임 | 권리/배포 조건 후보 |
+| --- | --- | --- |
+| SourceManifest / BaseGeo | 원천·판본/범위·출처·권리/공간참조·가상 지리 후보 | 원본과 출처 보존. 지역 파생 DB의 ODbL 고지/기계판독 공유 및 실제 법정 제한 검토. |
+| RegionProfile / 독립 참조 데이터 | 집계 기반의 생활권 특성 및 별도 작성 분류 | 원천별 권리·필드/관계·변환 기록과 독립성 검토. OSM과 섞여 새 파생 DB가 되는지 별도. |
+| ScenarioTemplate / FictionalCatalog | 독자적 사건/캐릭터·시설 기능/가방·물자·서사 규칙 | 독립 작성 자산의 권리/제3자 조건. ODbL이 전체 게임을 자동 공개시키지 않으며 파생 지리 데이터에 붙인 필드의 실제 범위는 확인. |
+| ScenarioBinding / WorldPackage | 시나리오 역할과 지리·가상 공간의 관계 | 파생 DB 또는 독립 DB/제작물 구분, 결합 관계와 배포 권리/공개본 판본·해시 확인. 파일 형식/암호화/가상 명칭 변경으로 의무 회피 금지. |
+| RunState / RunKnowledge | 가상 인물·자산/시간·사건·관측·진행 및 세이브 | 실제 위치/개인정보를 공개 지리 DB의 데이터에 포함하지 않는다. 실제 ODbL 적용 범위·비밀/개인 기록의 분리 및 세이브/삭제·지도 판본 보존. |
+| Renderer / Produced Work / 게임 코드 | 시각·음향·조작과 독립 작성 코드/표현 | 필요한 출처와 파생 DB 접근을 제공. 지리 원본/파생 DB에 배포 스토어 EULA/DRM이 추가 제한을 가하면 ODbL 4.7의 병행 배포 조건과 스토어 계약의 실제 양립 확인. |
+
+출처 권리 장부 후보: sourceID, URL, producer/licensor, retrievedDate, releaseID, checksum, geographicScope, originalLicense, attribution, provenance/fieldSource, allowedUse/transform/storage/redistribution, thirdParty/국외반출·간행 심사 검토, packageID, combinedWith, derivativeClassification, releaseNotice, downloadableDB 또는 changes, evidence/approvalState. 미확인 권리는 unknown, 조건부 공개 표기는 candidate, 실제 파일/개별 검토·계약·법정 제한/스토어 배포 게이트를 충족한 경우만 approved. 라이선스 정보나 원천이 빠진 기록을 편의상 허용으로 간주하지 않는다.
+
+| ID | 합성 권리/배포 반례 및 기대 조건 |
+| --- | --- |
+| LIC01 | OSM으로 만든 가상 지역 지리 DB를 유료 게임에 포함 → ODbL 조건 충족 후보; 게임 코드의 별도 권리와 지리 파생 DB의 기계판독 제공 구분. |
+| LIC02 | OSM 지도 렌더 이미지 사용 → Produced Work 후보 및 표시 고지. 기반에 별도 공개 파생 DB가 있으면 4.6 검토 유지. |
+| LIC03 | OSM의 일부 건물과 국내 파일의 일부 건물을 같은 공간·유형에서 행 단위 결합 → 결합/파생 및 권리 호환을 검토. KOGL 표기만으로 자동 허용 금지. |
+| LIC04 | 완전히 독립된 가상 캐릭터/물품 카탈로그 → 별도 권리 후보. 특정 실제 지리 행에 추가된 데이터/바인딩 관계가 있다면 산출물별 재검토. |
+| LIC05 | API 응답 저장 금지 또는 공용 타일 대량 다운로드 금지 → 무료 서비스라도 영속 지도 제작 원천에서 제외. |
+| LIC06 | 국내 파일에 상업/변경 가능 표시, 국외 반출/배포의 적용 미확인 → 국내외 배포 포함 여부 보류. |
+| LIC07 | 스토어 구매자가 유료 실행 파일을 받지만 지리 DB의 DRM/추가 제한 존재 → 별도 제한 없는 판본의 접근성/라이선스 및 실제 계약 검토. |
+| LIC08 | 동일 지역/시드·지도 판본에서 권한 거부·오프라인/갱신 → 같은 초기 세계/장부·기회, 실제 세이브·출처/데이터 갱신 검증. 지역 데이터 결측/실제 가상 부재 구분. |
+
+LIC01~08은 작성한 권리/설계 반례이며 법적 분류 결정·실제 파일 검사/게임 시험 결과가 아니다. 기존 GEO01~08, CF01~12 및 U63의 비용 산술/정확도 계획을 보존한다. 월 실행 API 호출0은 설계 목표이며 실제 비용 0이나 사용량 측정 아님. 초기 원본 다운로드·검수/저장/배포·실제 법정/스토어/정산 비용을 [45 U78](45-first-scope-platform-and-production-study.md)에 연결. 실제 다운로드 파일/패키지 크기·설치/오프라인/저장·권리/출시 비용 및 사용자 관찰 검증 전 완료 처리하지 않는다.
+
+### E. 남은 공식 확인 질문 및 실제 실행 게이트 V
+
+실제 문의 전송 대신 문의 항목을 작성한다. VWorld/국토교통부·GIS건물통합정보 생산기관(공개 연락처 1661-0115)에는 15083092의 파일별 조건과 가상 추상화·유료 다운로드/오프라인 기기 포함·국내외 스토어 제공/공공측량성과·지도 간행/국외 반출 심사 및 비용, ODbL 자료와 결합 가능 범위, VWorld 최신 통합/개별 API 약관의 저장/상업·재배포 조건을 질문. SGIS 자료제공 담당(공개 042-481-2246, 2517)에는 신청 약관 원문/판본, 상업 게임에서 집계 자료로 파생한 지역 분류·게임 내 배포/국외 이용·출처표시 조건, 비밀보호와 경계 데이터 조건 및 별도 신청/비용을 질문. 회신을 실제로 받은 것은 아니다. 공식 원문/개별 파일·회신/법정 범위 확인 또는 사용자에 의한 명시적 범위 제외 판단이 필요하다.
+
+실제 다음 비교 후보: 권리 확인된 OSM 판본의 소규모 대표 일반 생활권(현재 사용자 위치와 무관한 가상/선택 지역)과 별도 Overture 판본의 일반 건물/시설/연결 데이터; 60의 누락/보류 및 원천 공통성·정답 검수/매칭 지표, 56/61의 분류·가상 역할 및 28 U68~72의 시나리오 유효성을 비교. 실제 민감 시설·주소·실내·위험/공격 취약성 또는 물자 재고 추정은 제외. 권리 확인 후에만 원본 취득/검수/실제 제품·기기/사람 테스트를 진행하며 U21의 구현 승인과 분리한다. 현재 R07 #9의 공식 약관/개별 파일·국외 배포·실제 품질/비GPS 완주/저장·삭제·사용자 조건 미충족 유지. #2/#12/#13/#14에 연결. 실제 데이터 없는 가상 생활권은 권리/비용 비교의 대조군이지 실제 지리 지원을 완료한 제품이 아니다.
