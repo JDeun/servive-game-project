@@ -317,3 +317,70 @@ EX01 규모를 집계 출발점으로 삼되, 사회·정보·동적 부담을 �
 ## U55 후속 — 실측 지도 취득의 미완료와 제작 게이트
 
 [연구 58](58-geodata-acquisition-and-world-conversion-study.md). 실제 지역 지리 표본 취득 실패(DNS/웹 접근/대체 스냅샷 파일 용량), 공식 피복 통계 분류 열 41개 중 27개 가상 맥락 후보/14개 보류, 합성 태그·연결 및 참조 21개 독립 단언. 실제 객체 매핑률/경로/제품·사람 검증 아님. 실제 소규모 표본·매핑/연결 검수·권리·용량/제작량/사람 및 범위 결정 전 전국 지도 구축/출시 사양 확정 없음.
+
+
+## U78 — PC/모바일 플랫폼·선납비 최소화 및 유료 배포 연구 (2026-12-01)
+
+사용자 방향: "우선 출시에 비용을 내고싶지 않고, 기왕이면 적게라도 판매 시 돈을 받고싶어." 출시 전 현금 지출을 가능한 한 0으로 유지하고 유료 판매 가능성을 우선 비교한다. 이는 기존 D05의 작중/회차 보상이나 결제 도입이 아니라 **제품의 판매 방식**에 관한 요구다. 무료 공개 후 선택적 후원과 정가 유료 다운로드는 서로 다른 모델이다. 어떤 스토어/가격/엔진·사업자 유형 또는 출시를 승인한 것이 아니다. [35 U75](35-design-charter-and-success-criteria.md), [29 U74](29-progression-economy-and-replay-study.md), [33 U76](33-art-audio-and-narrative-direction-study.md), [31 U77](31-ux-onboarding-and-playtest-study.md) 및 기존 §1~11과 연결. F=공식 자료 및 현재 소스 확인, H=권고, P=단순 가정 산술, V=미확인/미실행. 실제 계정·결제·심사/입점 신청·게임 출시·실제 수익/세무 판단, 코드/빌드·패키징·자동 시험/사용자 검증 없음. U21 개발 동결.
+
+### A. 2026-12-01 기준 스토어 공식 자료 F
+
+| 경로 | 공개 선납 조건 / 정산 | 제한 및 판단 |
+| --- | --- | --- |
+| itch.io | [Creator FAQ](https://itch.io/docs/creators/faq) 무료 계정/페이지/파일 호스팅. [Pricing](https://itch.io/docs/creators/pricing) 유료 다운로드/최소 가격·선택 후원. [Payments](https://itch.io/docs/creators/payments) 플랫폼 배분 기본 10%, 0~100% 조정, 결제 처리 통상 2.9%+$0.30 (실제 거래별 상이). | [HTML5](https://itch.io/docs/creators/html5)는 브라우저 게임을 현재 후원 결제로 운영하며 유료 접근은 Downloadable 방식으로 안내. [Getting started](https://itch.io/docs/creators/getting-started)의 무료 데모 파일과 유료 본편 가능. 유료 PC 다운로드의 우선 후보. 실제 한국 구매/정산·등급/서명·법적 비용 미확인. |
+| Microsoft Store (Windows) | [신규 등록 안내](https://learn.microsoft.com/en-us/windows/apps/publish/faq/open-developer-account), [등록 유형](https://learn.microsoft.com/en-us/windows/apps/publish/partner-center/open-a-developer-account?tabs=individual): storedeveloper.microsoft.com의 새 흐름에서 개인/회사 등록비 없음. [배포 안내](https://learn.microsoft.com/en-us/windows/apps/publish/get-started): MSIX 게임 제출, MS 상거래의 게임 수수료 12%, MSIX의 MS 제공 호스팅/서명. | 개인/회사의 사업 관련성 및 신원/사업 검증을 준수. 무료 신규 흐름 외 레거시 등록비 조건과 Xbox 별도 계약 구별. [IARC](https://learn.microsoft.com/en-us/gaming/game-publishing/concepts/age-ratings)의 무료 등급 절차와 [한국 등급 안내](https://learn.microsoft.com/ko-kr/gaming/game-publishing/concepts/age-ratings-guidance)의 19+ 제한/별도 심의. 실제 해당 Windows PC 게임 경로·콘텐츠·판매자 자격/지역 및 심사 적용 확인 필요. itch.io와 별도 다운로드·인증/라이선스/정산·저장/업데이트 검증. |
+| ONE store Android | [공식 개발자 문서](https://onestore-dev.gitbook.io/dev)의 무료 회원 가입 및 개인/법인 Android 앱·게임 판매, [회원 FAQ](https://onestore-dev.gitbook.io/dev/help/faq/member) 유료 판매 전 정산정보 등록, [한국 서비스 이용료](https://onestore-dev.gitbook.io/dev/docs/payment/service_fee/korea) 공개 기본 유료 앱·인앱 판매 20%(VAT 포함 결제액/서비스 이용료의 정의 보존, 별도 할인 조건), 외부 인앱결제 5%는 별도 모델. | 무료 등록 기반 Android 유료 본편의 유력 후속 후보. [상품 FAQ](https://onestore-dev.gitbook.io/dev/help/faq/apps) 자율심의·[검증 FAQ](https://onestore-dev.gitbook.io/dev/help/faq/review) RC는 GRAC 등급분류 신청 필요, [정산](https://onestore-dev.gitbook.io/dev/docs/member/info/settlement-info) 유형별 서류/계좌 인증. 가입/유료 SKU/개별 계약·등급/인증 비용 및 실제 Android 기기/정책/정산 미검증. 20%를 세후 실수령으로 보지 않음. |
+| Steam | [Steam Direct](https://partner.steamgames.com/doc/gettingstarted/appfee?language=english) 앱당 USD100 또는 현지 동등액(관련 세금 별도 가능), 조정 총수익 USD1000 이상 시 회수 가능. | 미리 납부 필요. Steam Playtest가 최초 본편 등록비를 면제하는 것은 아님. 판매 계약/지역 가격·정산/등급·검수 별도. 사용자 우선 조건상 후속 후보. |
+| Epic Games Store | [Submission Fee](https://dev.epicgames.com/docs/epic-games-store/publishing-tools/organization-management/manage-org?lang=en-US) 제품당 USD100 + 해당 세금, USD1000 수익 조건의 회수. | 선납 필요, 최초 비교 제외 후보. 판매 수수료/별도 계약은 이번 자료에서 확정하지 않음. |
+| Google Play | [계정 등록](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) USD25 일회성, [신규 개인 계정 테스트](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en-en) 2023-11-13 이후 생성 계정의 12명/연속 14일 비공개 테스트·프로덕션 신청. [서비스 수수료](https://support.google.com/googleplay/android-developer/answer/112622?hl=en-en) 현재 KR 등 적용 시장의 등록된 15% 구간 첫 연간 USD1M. | [변경 안내](https://support.google.com/googleplay/android-developer/answer/16954621?hl=en-en)의 KR 예정 시행 2026-12-31 및 다른 국가별 신/기존 설치·결제 수수료 차이. 향후 출시 시 재확인. 실제 15% 일률 적용/테스트 자동 승인 아님. 원스토어와 달리 선납 있음. |
+| Apple App Store | [한국 개발자 프로그램](https://developer.apple.com/kr/programs/) USD99/년(현지 금액 별도), [Small Business Program](https://developer.apple.com/kr/app-store/small-business-program/) 자격/가입 시 유료 앱·IAP 15%. | 무료 개인 기기 테스트와 공개 상업 배포를 구별. 연회비/심사·기기/저장·정책 부담으로 초기 후순위. 실제 가입/수수료 자격·등급/현지 청구 미검증. |
+| STOVE | [스마일게이트 공식 STOVE 소개](https://www.smilegate.com/ko/business/stove.do)의 1인 창작자/소규모 개발사 및 데모·게임 등록 지원. | 국내 패키지 게임/인디 입점 후보. 현재 패키지 입점 계약, 초기 비용·정산 수수료 및 등급 지원·개인/사업자 자격 확인 전 무료 출시로 간주하지 않음. 일반 온라인 연동 가이드를 인디 패키지 계약에 동일 적용하지 않음. |
+
+표는 공개 문서 확인일의 조건 비교이며 실제 판매자 계정/현지 세금·계약/승인·입금 가능성 및 매출/노출을 입증하지 않는다. 공개 수수료는 각자의 기준금액/세금/결제·환불/원천징수/환전 조건이 달라 세후 실수익률로 비교하지 않는다.
+
+### B. 국내 판매의 필수 확인 및 지급 리스크 F/V
+
+- [게임산업법 제21조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025570237)와 [제21조의2](https://www.law.go.kr/lsInfoP.do?lsId=010196), [제25조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025570319): 유통 전 원칙적 등급분류와 지정 사업자의 분류 범위, 게임제작/배급업 등록 요건 및 예외(2025-10-23 시행 표시 자료). 무료 데모/후원·공개 시험도 자동 면제가 아니며 예외 요건/절차를 별도 확인. [GCRB 제도 안내](https://www.gcrb.or.kr/Institution/EtcForm01.aspx) 및 [모의 수수료 계산](https://www.gcrb.or.kr/Mobile_NEW/sub/fee%20calculation.aspx)의 플랫폼/비압축 용량·장르/이용형태/한글화 및 감면·세금 조건. 실제 분류 장르/용량·등급/감면/신청 비용은 미정이며 최종 법령·개별 적용을 확인해야 함. [IARC FAQ](https://www.globalratings.com/ko/faq/)의 참여 플랫폼 무료 등급분류는 모든 플랫폼에 통용되는 무료 심의가 아니다.
+- 전쟁/갈등/상실의 가상 표현을 R11에 따라 작성하고 최종 내용에 맞는 등급을 정직하게 신청. 특정 연령등급 보장·심의 회피나 사실과 다른 제출 금지. 실제 상업 배포 전에 사업자/게임제작·배급업 등록, 통신판매/세금·정산/개인정보 및 판매지역의 요건을 담당 기관/플랫폼·전문가로 확인. 실제 비용이 생기면 사용자에게 먼저 제시하고 선납 0 조건과 양립하는 합법 경로가 없으면 출시 보류.
+- itch.io Payouts의 [공식 지급 안내](https://itch.io/docs/creators/payments): Collected by itch.io는 플랫폼이 판매대금을 수령/merchant of record, 세무 인터뷰·USD/PayPal 또는 Payoneer, 지급 요청 최소 가용 USD5·구매 후 7일 대기, 계정에 일회 USD3 세무 신원 확인비 부과 안내 및 별도 원천징수/송금·환전/환불 비용. Direct to you는 판매자가 결제사/세금 책임을 맡고 별도 자격 필요. [PayPal KR](https://www.paypal.com/kr/digital-wallet/system-enhancement-faq?locale.x=ko_KR)은 한국 계정 간 국내 결제 불가와 해외 결제 수령 가능의 구분을 안내. Collected 방식의 실제 한국 구매·판매/정산 자격·세무 인터뷰 결과·수수료는 계정 생성/실제 거래 전 미확인. 0원 등록이 0원 공제 또는 즉시 소액 정산을 뜻하지 않음.
+- 현재 저장소 package.json의 private:true는 npm 배포 관련 설정이지 유료 제품의 전체 권리 확인이 아님. 루트 LICENSE 정확한 경로 요청은 404였다. 다른 라이선스 문서/의존성·기여자의 권리 및 실제 자산/지도/폰트 등 상용 배포 권한을 출시 전에 별도로 확인. 라이선스 변경·저장소 공개 범위 변경 없음.
+
+### C. 기술/기기 및 비용 권고 H
+
+사용자가 PC/모바일 선택을 아직 확정하지 않았다. 우선순위 가설: **현재 웹 Core/시제품 유지 → Windows PC 유한 버전 우선 비교 → 무료 등록/판매가 가능한 적합 스토어 1곳에서 첫 유료 다운로드(한국 판매 요건/정산 확인 선행) → 원스토어 Android 및 기타 플랫폼 후속**. itch.io는 무료 브라우저 데모/유료 다운로드와 해외 유통 후보, Windows의 Microsoft Store는 MSIX 호스팅/서명/등급 체계가 적합하다면 국내 첫 판매 후보. STOVE는 계약/심의 지원 확인 뒤 비교. 모바일도 원스토어 무료 등록 대안이 있어 비용만으로 배제하지 않는다.
+
+| 기기 | 장점 후보 | 추가 확인 |
+| --- | --- | --- |
+| PC 가로/키보드·마우스 | 지도·인벤토리·보고·상태 병렬 비교, 상대적으로 조작 공간 충분, 장기 세계 계산/데이터 파일·저장에 적합 | Windows 실기기/설치·입력/해상도·패키지/서명·저장/갱신 및 배포 심사, 실제 성능/사용자 비교 |
+| Android 세로/가로 | 현재 지역 선택/GPS(선택적, 권리/개인정보 확인), 짧은 세션/휴대성 | 터치/작은 화면/화면 전환·메모리/배터리·앱 백그라운드 종료와 저장·기기 호환, 등급/권한/스토어 검증. 원스토어도 무료 등록이 개발비 면제가 아님 |
+| 모바일 iOS | 후속 기기 지원/같은 규칙 | 연회비·서명/심사·실기기와 갱신, 현재 우선 조건과 충돌 |
+| 웹 브라우저 | 기존 JS/DOM 재사용·별도 설치 없이 제한 비교, 정적 호스팅/무료 데모 후보 | 현재 로컬 서버·localStorage의 사실과 공개 HTTPS/PWA·캐시/오프라인/저장 내보내기/브라우저별 차이 구분. iframe/패키지와 서비스 워커 범위, 스토어별 유료 방식 검증. 유료 본편의 무단 접근 방지/권리·환불을 자체 서버로 즉시 해결하지 않음 |
+
+[Electron 공식 배포 개요](https://www.electronjs.org/docs/latest/tutorial/distribution-overview)와 [코드 서명](https://www.electronjs.org/docs/latest/tutorial/code-signing), [Godot MIT 라이선스](https://godotengine.org/license/) 및 [stable 플랫폼 소개](https://docs.godotengine.org/en/stable/about/introduction.html) 확인. 현재 JS Core/DOM의 재사용 기반 웹→PC 패키징(예: Electron 후보)을 먼저 비교하며, 2D/등각형 자산·오디오/성능 및 에디터의 생산 효율이 실제 중요해지는 경우 Godot의 Windows/Android 내보내기 후보를 대조한다. Godot 무료·로열티 없음(엔진 및 제3자 고지 의무)과 스토어·서명/기기/제작 비용 별개. Electron도 실제 용량/보안·메모리/업데이트 및 서명·배포·오프라인 저장 검증 필요. 직접 배포는 OS 신뢰/서명 비용이 발생할 수 있으므로 보호 기능 우회를 권하지 않음. 엔진 설치/이식·패키징 및 성능 비교 실험은 하지 않았다. 기존 390×844 테스트는 실제 모바일 기기 검증 아님.
+
+비용 우선 아키텍처 후보: 단일 플레이어 로컬 권위 시뮬레이션/시드와 회차 저장, 권리 확인된 가상/지역 데이터 패키지, UI/입력·결제/배포 어댑터 분리. 첫 버전의 상시 자체 서버/유료 지도 API/유료 LLM NPC·클라우드 저장/실시간 GPS·멀티플레이/광고·가챠를 필수로 만들지 않는다. 자율 인물은 작성 행동/가치와 제한된 평가 및 기존 세계 규칙으로 검증. 지도 원천 이용 조건에 맞지 않는 오프라인 패키지/캐시 또는 실제 주소 수집 금지. 실제 지도 권리가 확인되기 전에는 가상 지역으로 연구만 진행하고 실제 한국 지리 지원을 판매 약속으로 삼지 않는다. 공개 웹 무료 호스팅의 무료 한도/상업 이용 조건·전송/운영비는 선택 시 확인.
+
+### D. 단품 판매의 작은 가정 비교 P/H
+
+가격은 수요·구매/환율/시장 검증 후 사용자 결정. 후보 USD3/USD5의 다운로드형 본편(실제 제공 분량/품질 확인 뒤). 가격이 낮다고 결제 고정비가 사라지지 않는다. itch.io 기본 플랫폼 배분 10%와 공식 예시 처리비 2.9%+$0.30, Microsoft의 12% 공제만을 적용한 **세금/환불/할인/계약별 조정·출금/원천징수/환전·실제 비용 이전의 단순 산술**. 가격 p에 itch 가정 순액=0.871p−0.30, MS 가정 순액=0.88p. 실제 수입 전망/회계/스토어 비교 승률 아님.
+
+| 가상 USD 판매가 | itch 가정 잔액 | Microsoft 가정 잔액 |
+| --- | ---: | ---: |
+| 1 | 0.571 | 0.88 |
+| 3 | 2.313 | 2.64 |
+| 5 | 4.055 | 4.40 |
+
+itch.io Collected 경로의 일회 신원 확인 USD3·최소 USD5 가용 지급 및 기타 공제는 위 건당 산술에 포함하지 않는다. 예컨대 동일 가정 USD5의 판매 100건이면 gross500, itch405.50/MS440(다른 공제 전)이며 100건이 팔릴 것이라는 예측은 아니다. ONE store의 20%는 VAT 포함 가격/서비스 이용료 및 개별 할인 조건이 있어 동일한 USD 세전 모델에 억지 합산하지 않는다. 0원 선납 기준은 스토어/등급/등록/서명/필수 자산·툴/호스팅·기기 비용의 실제 확인 합을 사용. 지출을 예상 매출로 상쇄하여 선납 비용을 0이라고 부르지 않는다.
+
+단품 유료 구매 또는 별도 무료 체험(브라우저/다운로드 구분)을 우선 비교하고, 작중 준비 P·해금/실패 보상·자원과 실제 현금 결제를 분리. 게임을 유료로 판매하는 것과 광고·IAP·구독/확률형 상품은 다르다. DLC/장기 모드는 실제 제공 범위와 가치 검증 뒤, 후원은 선택적이므로 최소 판매금액을 보장하지 않는다. 동의 없이 광고/계정/유료 도구·법적 신청 도입 없음.
+
+### E. MVP 및 확대 연구의 절단선/실제 게이트 H/V
+
+| 단계 | 우선 비교 범위 (출시 확정 아님) | 게이트 |
+| --- | --- | --- |
+| 연구 현재 | 기존 단독 웹 시제품과 EX01의 유한 선택 비교·R10 관찰 계획, 지역 가상·카드, R11 소규모 시안/권리 | #12 실제 관찰, #13 제작/사용 파일 권리 및 #2 사용자 재개 승인 전 제품 개발 금지 |
+| 승인 뒤 기술 검증 후보 | Windows 실행/저장·기기/입력, 단일 가상 시나리오와 선택적 NPC, 자산/시간·정보 보존 및 설치/업데이트 | Core의 기존 테스트·동등성, UI/권리, 오프라인/설치·버전 저장·기기/실제 제작/비용 확인. #9 실제 지도/권리 미해결 유지 |
+| 첫 판매 후보 | 한정된 유한 민간인 경험의 완결성(초기 준비→관측→행동/동의/실제 결과→재계획/종료·복기). 지역 범위는 검수/권리 확보된 경우만 확장, 판매 페이지에 지원범위·한계 명시 | #2/#14 사용자 승인, 실제 사용성/설치/저장·자산/지도 권리·등급/사업/정산·세금/환불·실제 선납 비용. 플랫폼 계정 개설/신청/결제는 별도 사용자 지시 |
+| 후속 | 7개 지역 프리셋·시설 기능/인구·12 페르소나 변주, 6개 확대 시나리오·장기 경제/생산/정착, Android 등 | 지역/자산·인물/세계 지속성·제작량 및 입력/기기/등급·운영 비용의 실제 비교. 전국/무한/모든 조합 및 출시 일정 약속 없음 |
+
+기존 EX01의 4장소/6역할/19 비이동 행동 및 R11의 ENV/AV·64/20 가상 제작 단위·R10 관찰 패킷, 기존 167품목/54시설/REG 후보 등은 서로 다른 단위/연구이며 제품 완료 수가 아니다. 실제 규칙·시나리오/지도·자산 작업/수정·검수/배포 수량 및 작업시간·실기기/가격 수용성 미측정. R12 #14의 상단 P0/R09~11 실제 의사결정 근거/플레이테스트·사용자 승인 조건은 **미충족**. #9 지도/데이터 권리, #12 실제 사람 관찰, #13 실제 제작/권리, #14/R00 승인 open 유지. 이번 연구는 비용/플랫폼 선택 근거 보완이며 제품 개발 동결 해제/판매 약속/결제/실제 사업·심사 착수 아님.
