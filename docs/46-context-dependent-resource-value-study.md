@@ -283,3 +283,7 @@ KoboToolbox, [Collecting data using KoboCollect](https://support.kobotoolbox.org
 ### S213
 
 WFP, [Types of WFP assistance](https://www.wfp.org/wfp-assistance). HTML의 현물/현금·필요·공급/가격·결제 접근 및 상황 변화에 따른 지원 방식을 확인. 발행일 미표시. 특정 지역의 효과 추정·거래 가격·현금 붕괴 시점의 근거가 아님. 기존 [S169 MFI](https://www.wfp.org/publications/market-functionality-index-mfi)(페이지 날짜 2026-01-05)는 소개 HTML의 여러 시장 평가 차원을 재확인하여 재사용했으며 새 번호로 세지 않는다.
+
+## U44 후속 — 부패·도구와 집단 질서
+
+[연구 47](47-food-decay-tools-and-faction-governance-study.md)은 The Long Dark 공식 과거 기록의 미방문 지역 부패, 보존·재공급·장기 재료 고갈을 기존 품질/안전/보관 이력에 연결한다. 조명/작업 도구/가상 호신 장비의 사용 조건·사회적 의미와 지역별 공적 규칙·서비스·사적 통제를 구분한다. 현행 게임 계수나 실제 법·식품 안전·전투 판정으로 채택하지 않는다.

@@ -190,4 +190,6 @@ Christopher Livingston, [The making of Frostpunk — 개발자 문답](https://w
 
 Paweł Miechowski / 11 bit studios, [Acclaimed survival sim This War of Mine: The Little Ones announced for PS4](https://blog.playstation.com/archive/2015/08/27/acclaimed-survival-sim-this-war-of-mine-the-little-ones-announced-for-ps4/), PlayStation Blog, 2015-08-27. 민간인·물품 부족·타인의 식량과 자신의 생존 사이의 선택·외부 수색을 설명한 개발자 본문을 확인했다. The Little Ones 소개이며 2014 원작 전체의 기능·규칙을 검증한 자료가 아니다. 공개되지 않은 댓글·정확한 절도/사망·정신 상태 판정은 사용하지 않는다. 기존 S18 계열의 보완 자료다.
 
+## U44 후속 — 지역 질서와 집단의 변질
 
+[연구 47](47-food-decay-tools-and-faction-governance-study.md)에서 공권력 서비스와 공식 규칙·실제 통제/사적 규칙, 집단의 선언·행위·내부 이견·외부 인식을 분리한다. 협력·이탈·변질·회복은 필연적 단계가 아니다. 집단 변경으로 과거 피해/약속·관측을 초기화하지 않는다. 실제 공격/약탈/통제 전술 없이 기존 인과·피해 장부를 보존한다.

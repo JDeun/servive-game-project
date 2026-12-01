@@ -387,3 +387,24 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 | [S213](46-context-dependent-resource-value-study.md#s213) | WFP Types of assistance HTML | 공급·가격·결제·필요에 맞춘 지원 방식. 개별 거래가격·현금 소멸 시점의 근거 아님 |
 
 기존 S169의 WFP Market Functionality Index 소개를 재확인하여 재사용하며 새 독립 출처로 세지 않는다. 새 자료의 사실, 모델 적용 해석, 가상 비교 질문 V-CV-1~7을 구분한다. 제품·식품/수질·임상·거래·사람 관찰은 실행하지 않았다.
+
+## U44 추가 자료 — 식량 부패·도구·집단 질서 (2026-12-01)
+
+[연구 47](47-food-decay-tools-and-faction-governance-study.md#8-자료와-확인-범위)의 확인 범위를 참조한다. 아래는 동일 자료의 색인으로 별도의 독립 검증 횟수로 집계하지 않는다.
+
+- **S214** — [Hinterland, Tireless Menace (2016-04-20; archive v.339, original release note v.321)](https://www.thelongdark.com/time-capsule/tireless-menace/). 원문에서 미방문 지역도 시작부터 상태 변화, 식품의 보관 및 조리 상태, 도구 사용 마모, 조명별 비용의 구분을 확인. 현행 수치 아님.
+- **S215** — [Hinterland, Vigilant Flame (2018, v1.33)](https://www.thelongdark.com/time-capsule/vigilant-flame/). 조리의 시간 진행과 다른 작업 병행, 준비·실패·자원 손실. 실제 조리 안전 지침 아님.
+- **S216** — [Hinterland, Frontier Comforts (2023, TALES Part Three)](https://www.thelongdark.com/news/tales-from-the-far-territory-part-three-frontier-comforts-available-now/). 새 식재료·조리 용기·레시피와 숙련. DLC와 무료 업데이트를 구분.
+- **S217** — [Hinterland, Broken Silence (2024-12-02, TALES Part Six)](https://www.thelongdark.com/news/tales-from-the-far-territory-part-six-broken-silence-now-available/). DLC 보존 장치와 소금, 상인 재공급, 무료 거점 꾸미기 구분. 실물 보존법 아님.
+- **S218** — [Hinterland, Dev Diary – April 2025](https://www.thelongdark.com/news/dev-diary-april-2025/). 부패 재료 제한과 장기 판의 희귀 재료 고갈 문제, 보존·재공급·밸런스 계획. 현재 버전 규칙이 아님.
+- **S219** — [Hinterland, Steam 공식 공지 모음 (2026-03-18 이전 색인)](https://store.steampowered.com/news/posts/?appgroupname=The+Long+Dark&appids=305620&enddate=1773864360&feed=steam_community_announcements). 검색 발췌에서 부패 재료 사용의 임시 복원과 음식 내구도 조정 확인. 개별 공지 원문 날짜/현행 판본 미확인, 별도 원문 열기 실패. 실제 안전 보장으로 해석하지 않음.
+- **S220** — [Bethesda, Fallout: New Vegas 공식 PC 매뉴얼 (2010, 인쇄면 17~19)](https://cdn.akamai.steamstatic.com/steam/apps/22380/manuals/fnv_gfw_manual-10-steam.pdf). 평판·복장 반응·범죄와 대화 절의 추출 텍스트 확인. PDF 스크린샷 요청은 cache miss; 시각 페이지 검증/원작 직접 플레이 미실행. 게임 규칙의 선례에 한정.
+- **S221** — [Bethesda, Fallout 4 – Vacationing in Nuka-World (2016)](https://bethesda.net/ko-KR/news/fallout-4-vacationing-in-nuka-world). 공식 개발자 소개의 세 Raider 집단 간 동기 차이와 불안정한 관계, 플레이어 선택의 영향. 검색 발췌 확인, 직접 재열람 실패. 전술·정복 절차는 사용하지 않음.
+- **S222** — [Bethesda, Steel Reign (2021-07-07)](https://fallout.bethesda.net/en-US/news/steel-reign-available-now). 자원 부족과 지도부 이념 갈등, 동일 조직의 미래 선택에 관한 공식 본문.
+- **S223** — [Bethesda, The Pitt Update Notes (2022-09-13)](https://fallout.bethesda.net/en-US/news/fallout-76-the-pitt-update-notes-september-13-2022). Responders의 사명 계승과 구호 활동·제한된 자원. 실제 구호 조직의 발생률 근거 아님.
+- **S224** — [Bethesda, Beyond the Show: Fallout Season 2](https://fallout.bethesda.net/en/beyond-the-show-2). Minutemen·Railroad·Institute·Brotherhood 및 New Vegas의 상이한 정치 목표에 관한 공식 소개. 발행일 미확인; 게임별 시기·지역 구분.
+- **S225** — [John Twigg & Irina Mosel, Emergent groups and spontaneous volunteers in urban disaster response (2017), DOI 10.1177/0956247817721413](https://journals.sagepub.com/doi/10.1177/0956247817721413). 공개 초록·본문에서 자발적 구호·협력, 배제 가능성, 재난 약탈의 비전형성을 검토. 자연재난의 사례 중심이며 장기 무정부 시나리오의 발생률로 일반화하지 않음.
+- **S226** — [대한민국 경범죄 처벌법 제3조 제1항 제2호 (2026-10-02 시행판)](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1026370155). 정당한 이유 없는 흉기 은닉 휴대의 규정. 모든 칼·도구 휴대를 포괄 금지한다는 의미 아님.
+- **S227** — [대한민국 형법 제116조의3 (2026-10-02 시행판, 2025-04-08 신설)](https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0116&lsiSeq=290185&urlMode=lsScJoRltInfoR). 공공장소 흉기 소지·드러냄·공중 불안/공포와 정당한 이유의 구체 구성요건. 게임의 자의적 전면 금지/허용, 실제 법률 자문 아님.
+- **S228** — [대한민국 자율방범대 설치 및 운영에 관한 법률 제2·8·9·15조](https://www.law.go.kr/LSW/lsInfoP.do?lsId=014274). 신고·위촉·자원봉사·경찰 감독과 명칭/행위 제한. 법정 자율방범대와 가상의 사적 무장집단을 동일시하지 않음.
+- **S229** — [Nobel Prize, Elinor Ostrom & Oliver E. Williamson 인터뷰 (2009)](https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/164465-ostrom-williamson-interview-transcript/). 협력과 규칙·신뢰·공유자원 관리의 맥락 의존성, 조직 자체가 선함을 보장하지 않음. 재난 치안·정치 변질 발생률을 제공하지 않음.
