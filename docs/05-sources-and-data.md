@@ -557,3 +557,14 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S314** — [IETF RFC 7946 — The GeoJSON Format (2016-08)](https://www.rfc-editor.org/rfc/rfc7946.html). Polygon/MultiPolygon의 ring 구조·닫힘·위경도 순서·WGS84와 winding 규칙 참고. 전체 지리 위상 검사나 CRS 확인을 대신하지 않음.
 - **S315** — [tyrasd/osmtogeojson — historical Overpass test data](https://github.com/tyrasd/osmtogeojson/blob/c97381a0c86c0a021641dd47d7bea01fb5514716/test-cli/data/map.json). 고정 커밋의 파일 본문 직접 읽고 JSON 파싱. 파일 자체의 Overpass API generator 및 2014-03-13T12:44:02Z OSM base timestamp와 ODbL 표시 확인. 한국 표본 아님. 실제 현재/전체 지역 완전성 및 원본 수집 질의 미검증. © OpenStreetMap contributors, ODbL 1.0.
 - **S316** — [OpenStreetMap copyright](https://www.openstreetmap.org/copyright). 기존 S304의 원본 ODbL 및 출처표시 원칙 재사용. 제3자 코드 라이선스와 데이터 라이선스 별도.
+
+## U84 추가 자료 — 아동·동물 돌봄, 거처·지원 및 복합 재난 (2026-12-01)
+
+[연구65](65-care-conflict-shelter-access-and-compound-disaster-study.md)의 §2(U84-F01~F11)·§6(U84-G01~G04)에 URL·발행/확인일·확인 범위·한계를 함께 기록한다. U84 키는 로컬 출처 식별자이며 기존 S번호와 조사 이력을 재번호화하지 않는다.
+
+- U84-F01~F03: 국회입법조사처의 2025-06-24 산불 동물구호 보고서 소개/보도자료 HTML, CDC의 동물 동반 거처 및 개인별 기능·보조동물 안내 HTML. 한국 보고서 PDF 전문·현재 개별 시설 및 국내 법제 적용 판단은 미실행.
+- U84-F04~F06: IRC/LPC의 2021-02 레바논 아동노동/식량 보고서 PDF 관련 본문, Heath 외 2001 AJE 원연구의 저자 초록, UNICEF 아동의 재난 대비/회복 참여 소개. 단일 지역/지원 맥락·관찰과 기관 원칙을 구분하며 원자료 재분석이나 게임 계수 산출 없음.
+- U84-F07~F11: IFRC 2024 Disaster Risk Governance Guidelines pp.41–45, 행안부 산불 복구(2026-03-17)·호우 구호 대책(2026-06-29) HTML, UNICEF 2023-02-07 지진 초기 브리핑, IFRC 2024-06-17 아동 친화 냉방 공간 소개/3쪽 PDF. 제도 권고·보고된 경과·계획·초기 관측을 서로 다른 근거로 사용.
+- U84-G01~G04: The Little Ones 개발자 PS Blog/PC DLC 설명, Frostpunk Console Edition 개발진의 Xbox 공식 본문, Sheltered 공식 소개/2018 가이드, 60 Seconds! Reatomized 개발사 presskit. 기존 참고작 중복을 신규 작품 수로 세지 않고 직접 플레이·화면/영상 분석·버전별 상세 수치는 미확인.
+
+원문 복제·공개 자료 전체 정독·법률/의학/수의 효과 검증을 주장하지 않는다. 새 자료의 구체 처치·실제 배급량/위험 계수는 채택하지 않는다. CF-P01~03은 작성 가정의 수동 비교, CF01~08은 미실행 검증 질문. U83의 농어업/축산·상시 자급 생산 제외 및 U21 제품 기능 개발 동결 유지.
