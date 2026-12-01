@@ -1,0 +1,1620 @@
+{
+  "version": "facility-context-bindings-v0.1",
+  "authoredDate": "2026-12-02",
+  "baseCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+  "epistemic": "H",
+  "status": "Research-only authored context bindings. No actual stock, world instances, appearance probabilities or runtime rules.",
+  "baseDatabase": {
+    "path": "docs/research-data/catalogue-research-v0.2-2026-12-01.sqlite",
+    "sha256": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f",
+    "gitBlobSha": "ef15cf383c0d208eae8d6d1cbf2e921bfbccbdcb"
+  },
+  "basis": {
+    "type": "authored_catalogue_role_mapping",
+    "referenceDocuments": [
+      "docs/50-item-distribution-medical-and-supply-study.md",
+      "docs/56-building-facility-and-vehicle-catalogue-study.md",
+      "docs/68-catalogue-database-and-korean-equipment-study.md",
+      "docs/70-functional-equipment-abstraction-and-improvised-protection-study.md",
+      "docs/72-finite-natural-resources-and-seasonal-acquisition-study.md",
+      "docs/73-concept-coverage-and-research-closure-audit.md"
+    ],
+    "limit": "기존 카탈로그의 기능 이유·추상화·이전/운영 계약을 연결한 H다. 각 시설의 실제 한국 보유품·수량·등장률·법적 접근을 조사한 통계가 아니다. 원문/사진/실제 시설 데이터를 재배포하지 않는다."
+  },
+  "baselineReferences": [
+    {
+      "path": "docs/research-data/building-facility-catalogue-candidates-2026-12-01.json",
+      "gitCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+      "gitBlobSha": "9a92aec60fd94fd64e042e4a46441e0371c7be16",
+      "sha256": "18b36f281c96cb7a3a5cda76168f88cafcec9441f4d2a26897e9dd52a31f5976"
+    },
+    {
+      "path": "docs/research-data/facility-distribution-candidates-2026-12-01.json",
+      "gitCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+      "gitBlobSha": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c",
+      "sha256": "b7013b931dfb9efbc633cc3752a7c14ef1629bfd6b438e8f71c7a954a6330dbd"
+    },
+    {
+      "path": "docs/research-data/mobility-catalogue-candidates-2026-12-01.json",
+      "gitCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+      "gitBlobSha": "a6284e0c5149324bb16835c946810e6b4561fe52",
+      "sha256": "017e225a0579ca61719ef8b1fdd7dc573ad955c15a78d0751e4d2ceafafa4332"
+    },
+    {
+      "path": "docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json",
+      "gitCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+      "gitBlobSha": "89163a8259ddc4e20b36d79f6edd179418364813",
+      "sha256": "74699ec85c68b413eccffb5ccdd85478c4795308a76f4032de45a663ee007c68"
+    },
+    {
+      "path": "docs/research-data/catalogue-research-extension-2026-12-01.json",
+      "gitCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+      "gitBlobSha": "084c969dba0ffe29b9cb0e3086c572e94adf82c5",
+      "sha256": "b979132e892909d151c2837b670259555dd8b447aa5717dcec6949e2159b73ae"
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "gitCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+      "gitBlobSha": "8c7a522403af6fa8917158c1305e40422a6e95e5",
+      "sha256": "5cc0c53f042d890c6be1cab4ee75653796628dffa325d924f597811184a4b3d4"
+    }
+  ],
+  "policy": {
+    "productFeatureFreeze": "U21",
+    "functionalAbstraction": "D25",
+    "productionExclusion": "D24",
+    "instanceGeneration": false,
+    "noAutomaticInventory": true,
+    "quantityPolicy": "authored_finite_instances_only_else_unknown",
+    "candidateRelationMeaning": "각 typed reference는 해당 조건을 만족하도록 별도 작성한 기능/자산에 연결할 수 있다는 후보다. 포함·보유·가용·소유·접근의 확정 사실이 아니다.",
+    "assetRolesRemainDistinct": "판매 후보, 서비스 입력, 운영 장비, 대여 대상, 개인 배정, 하위 기능을 구별한다. 같은 실물을 여러 기능이 참조해도 하나의 자산으로 유지한다.",
+    "regionSeasonCrisisPolicy": "지역/계절/재난·전쟁·붕괴 시점은 작성 조건의 렌즈다. 출현 확률·인구 밀도·피해 순서·자동 재고/재생이나 실제 지역 위험 모형을 만들지 않는다.",
+    "emptyReferenceListMeaning": "unknown 모드의 빈 참조는 미확인이다. 공간/서비스 중심 모드의 빈 물품 후보는 물품 없음의 실측 판정이 아니다.",
+    "runtimeAdoption": false,
+    "rightsStatus": "No new source or asset redistribution clearance obtained."
+  },
+  "legacyPolicy": {
+    "preserveOriginal12Profiles": true,
+    "preserveOriginal21FacilityMappings": true,
+    "legacyNullsRemainUnmodified": true,
+    "allPriorMappingsAreCandidateOnly": true,
+    "productionProfile": {
+      "id": "production",
+      "facilityIds": [
+        "facility.factory",
+        "facility.farm",
+        "facility.workshop"
+      ],
+      "reviewFlag": "requires_D24_filter",
+      "runtimeFilterImplemented": false,
+      "excludedActionDomains": [
+        "crop_production",
+        "fishing_and_aquaculture",
+        "livestock_breeding_and_production",
+        "continuous_self_sufficient_production_economy",
+        "detailed_npc_production"
+      ],
+      "retainedAssetUses": [
+        "authored_finite_existing_stock",
+        "simple_repair",
+        "cooking_and_preservation",
+        "limited_crafting"
+      ],
+      "note": "기존 production 분포의 seed/grow-tool 등은 역사적 후보 연결이다. 현재 행동 채택·자동 생산의 근거로 상속하지 않는다. 공장/농장/작업장에 별도 작성한 유한 보관품이나 간단 수리·조리/보존·소규모 제작의 이용까지 전부 금지하는 의미가 아니다."
+    }
+  },
+  "unresolvedBindings": [
+    {
+      "id": "U93-U01-vehicle-fuel",
+      "status": "unresolved",
+      "value": null,
+      "substituteFamilyId": null,
+      "targetDefinitionRefs": [
+        {
+          "kind": "powertrain",
+          "id": "power.gasoline"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.diesel"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.lpg"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.fcev"
+        }
+      ],
+      "question": "차량별 추상 호환 연료를 어떤 자원/자산 계약으로 연결할 것인가?",
+      "note": "현재 아이템군 cooking-energy와 cooking-energy.fuel은 조리/작업용이다. 시설명이나 fuel 단어만으로 차량 연료에 대입하지 않는다. T01/T03/T06에서 별도 역할/호환 계약을 정하기 전 null 유지."
+    },
+    {
+      "id": "U93-U02-world-instance-binding",
+      "status": "unimplemented",
+      "value": null,
+      "question": "실제 시설/공간/차량/물품/서비스의 동일성·소유·현재 위치·조건/예약·관측을 어떤 상태 계약으로 연결할 것인가?",
+      "note": "이번 보조표는 정의 참조와 조건부 가능성만 저장한다. 인스턴스/재고/운영/대여·반납 사건은 생성하지 않는다."
+    },
+    {
+      "id": "U93-U03-authored-scenario-and-review",
+      "status": "unvalidated",
+      "value": null,
+      "question": "첫 범위에 필요한 실제 대표 배치·유한량·시간/접근 조건을 어떻게 작성·검수할 것인가?",
+      "note": "34개 legacy 공백의 처리 방식을 작성했으며 실제 지역 분포·수율·사용자 이해·콘텐츠 제작량·재사용 권리는 미검증이다."
+    }
+  ],
+  "contexts": [
+    {
+      "id": "context.hotel",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.hotel"
+      },
+      "mode": "conditional_assets",
+      "epistemic": "H",
+      "label": "호텔·모텔 등 숙박",
+      "rationale": "숙박 기능과 객실에 배정된 운영 자산을 구별한다.",
+      "conditions": {
+        "regionalBinding": "지역 이름이나 건물 외형으로 객실 수·운영자를 추정하지 않고 작성한 객실/공용 구역을 바인딩한다.",
+        "seasonalVariation": "계절에 따른 운영 기간·실내 기능·예약 조건은 작성된 경우에만 달라진다.",
+        "crisisPhase": "폐업·부분 운영·임시 거처 전환은 별도 기능/운영 사건이며 객실의 보관품을 초기화하지 않는다.",
+        "acquisitionBoundary": "예약·숙박 승인·객실 접근·물품 인계는 별도이며 폐쇄가 무주물이나 무료 취득을 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "bedding",
+          "role": "operating_equipment",
+          "condition": "실제로 객실에 배정한 침구 자산만 참조하며 숙박 이용이 소유 이전은 아니다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "hygiene",
+          "role": "service_input",
+          "condition": "작성된 객실 서비스에 실제 배정한 유한 소모품만 사용한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.market",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.market"
+      },
+      "mode": "composite_facilities",
+      "epistemic": "H",
+      "label": "시장·공동 소매 공간",
+      "rationale": "시장 전체의 재고를 단일 판매자 재고로 합치지 않는다.",
+      "conditions": {
+        "regionalBinding": "도시·읍면 시장 여부는 실제 입점 기능과 연결을 작성할 맥락이며 취급품·규모 계수가 아니다.",
+        "seasonalVariation": "장날·휴무·계절 영업을 작성했다면 해당 판매자의 시간창에 적용한다.",
+        "crisisPhase": "일부 판매자가 중단되거나 떠나도 다른 기능/소유 이력은 별도로 유지한다.",
+        "acquisitionBoundary": "하위 판매자의 자산을 상위 시장에도 새로 생성하지 않고 실제 거래/인계 조건을 따른다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "facility",
+          "id": "facility.grocery",
+          "role": "child_function",
+          "condition": "별도로 작성한 식료품 판매자가 있을 때 해당 기능의 기존 자산/소유자를 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.clothing",
+          "role": "child_function",
+          "condition": "실제 입점 기능으로 작성된 경우에만 연결하며 다른 판매자의 물품을 합산하지 않는다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.household",
+          "role": "child_function",
+          "condition": "작성된 생활용품 판매 기능만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.department",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.department"
+      },
+      "mode": "composite_facilities",
+      "epistemic": "H",
+      "label": "백화점·복합 쇼핑시설",
+      "rationale": "복합 건물과 입점 기능의 공간·소유·운영을 분리한다.",
+      "conditions": {
+        "regionalBinding": "건물 형태·지역 표기와 입점 기능/층·출입 연결을 독립적으로 작성한다.",
+        "seasonalVariation": "계절 행사나 운영 시간은 실제 작성한 입점 기능에만 적용한다.",
+        "crisisPhase": "공용 전원·출입 중단과 개별 입점 기능의 운영 중단을 따로 작성한다.",
+        "acquisitionBoundary": "공용 공간에 접근해도 개별 점포의 물품 취득·사용권이 생기지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "facility",
+          "id": "facility.clothing",
+          "role": "child_function",
+          "condition": "작성한 입점 의류 기능과 실제 자산에만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.household",
+          "role": "child_function",
+          "condition": "작성한 생활용품 기능만 연결하며 건물 전체 공통 재고로 복제하지 않는다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.restaurant",
+          "role": "child_function",
+          "condition": "실제 입점 조리/식사 제공 기능이 작성된 경우 별도 운영 조건을 가진다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.parking",
+          "role": "child_function",
+          "condition": "해당 건물에 실제 연결된 주차 기능만 연결하며 주차 차량을 건물 소유로 바꾸지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.electronics",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.electronics"
+      },
+      "mode": "conditional_assets",
+      "epistemic": "H",
+      "label": "전자·통신용품점",
+      "rationale": "판매 후보와 작동/호환 가능한 실제 기기를 구별한다.",
+      "conditions": {
+        "regionalBinding": "소매 업종을 작성하되 지역 이름에서 기종·수량·전원 가용성을 생성하지 않는다.",
+        "seasonalVariation": "계절별 품목 변경은 명시한 입고/이전 사건이 있을 때만 재고에 반영한다.",
+        "crisisPhase": "매장의 영업·통신·전원 상태와 개별 기기의 잔량/손상을 별도로 유지한다.",
+        "acquisitionBoundary": "기기가 있어도 전원·호환·사용권을 보장하지 않고 구매/인계 완료 뒤에만 개인 자산으로 옮긴다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "digital-device",
+          "role": "candidate_sale",
+          "condition": "취급하도록 작성한 기기의 유한 판매 자산만 후보이다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "battery",
+          "role": "candidate_sale",
+          "condition": "실제로 취급하는 추상 전원군이 명시된 자산만 후보이다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "charging",
+          "role": "candidate_sale",
+          "condition": "작성된 충전 기능/호환군이 맞는 실제 품목에 한정한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.bookshop",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bookshop"
+      },
+      "mode": "conditional_assets",
+      "epistemic": "H",
+      "label": "서점·문구점",
+      "rationale": "기록/여가 매체의 판매 후보와 실제 내용·소유를 구별한다.",
+      "conditions": {
+        "regionalBinding": "서점·문구 기능의 실제 구색은 작성된 운영자/자산에 두며 모든 점포의 동일 구색을 가정하지 않는다.",
+        "seasonalVariation": "계절·학기 표기는 작성한 영업/입고 맥락일 뿐 새 책/물품을 자동 지급하지 않는다.",
+        "crisisPhase": "정보 제공·거래·휴업 여부를 따로 두고 오래된 자료의 내용과 현재성도 별개로 남긴다.",
+        "acquisitionBoundary": "책 발견이 유효한 정보 습득·구매 완료·보호 성능의 확보를 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "candidate_sale",
+          "condition": "작성된 판매 품목에 해당하는 종이 매체만 후보이다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "leisure",
+          "role": "candidate_sale",
+          "condition": "실제 취급한 읽을거리/여가 물품의 유한 자산만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.restaurant",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.restaurant"
+      },
+      "mode": "conditional_assets",
+      "epistemic": "H",
+      "label": "음식점",
+      "rationale": "재료·기구·완성된 음식과 실제 제공 작업을 분리한다.",
+      "conditions": {
+        "regionalBinding": "음식점 기능과 실제 조리 공간·보관 공간·제공 장소를 연결하며 업종만으로 수량을 정하지 않는다.",
+        "seasonalVariation": "외부 기온/계절의 영향은 작성된 보관/운영 조건으로만 연결한다.",
+        "crisisPhase": "영업 중단·부분 조리·지원 배식 전환은 명시한 작업/인계로 표현하며 재료와 완성품을 중복 지급하지 않는다.",
+        "acquisitionBoundary": "시설명·주방 접근만으로 완성 음식이나 무제한 급식이 생기지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "cook-food",
+          "role": "service_input",
+          "condition": "해당 조리 과제에 실제 배정한 유한 재료만 입력으로 사용한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "perishable-food",
+          "role": "service_input",
+          "condition": "작성된 보관 이력을 가진 실제 재료만 참조한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "cookware",
+          "role": "operating_equipment",
+          "condition": "업무에 실제 배정된 조리 기구이며 개인 소지품으로 자동 인계하지 않는다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "prepared-food",
+          "role": "candidate_sale",
+          "condition": "실제 조리 완료된 배치가 있는 경우에만 완성품으로 취급한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "cooking-energy",
+          "role": "service_input",
+          "condition": "해당 조리 장비의 작성된 호환 에너지군에 한정하며 차량 연료로 일반화하지 않는다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "powered-storage",
+          "role": "operating_equipment",
+          "condition": "냉장/보관 기능이 실제 작성된 장비에만 연결하고 과거 내용물 이력을 유지한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.cafe",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.cafe"
+      },
+      "mode": "conditional_assets",
+      "epistemic": "H",
+      "label": "카페·제과점",
+      "rationale": "카페/제과의 재료·완성품·실제 제공을 유한 작업으로 연결한다.",
+      "conditions": {
+        "regionalBinding": "지역/상호가 아닌 작성된 제공 기능·공간·운영자와 자산을 연결한다.",
+        "seasonalVariation": "계절 메뉴나 운영 시간은 작성된 품목/시간창 조건이며 자동 보충 주기가 아니다.",
+        "crisisPhase": "물·전원·담당자·재료 중 어느 조건이 바뀌었는지 구별해 현재 제공 기능을 작성한다.",
+        "acquisitionBoundary": "실내 체류 허용·서비스 주문·실제 물품 인계는 서로 다르다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "cook-food",
+          "role": "service_input",
+          "condition": "명시한 간단 조리/제공 과제의 실제 재료에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "perishable-food",
+          "role": "service_input",
+          "condition": "실제 보관 상태와 잔량이 작성된 재료만 사용한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "prepared-food",
+          "role": "candidate_sale",
+          "condition": "실제 완료/입고된 완성품 배치에만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "cookware",
+          "role": "operating_equipment",
+          "condition": "실제 배정된 제공/조리 기구이며 임의 소유 이전을 만들지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.laundry",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.laundry"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "세탁·의류 관리",
+      "rationale": "세탁 가능성은 건물보다 설비·입력·작업 시간의 조건에 달린 후보이다.",
+      "conditions": {
+        "regionalBinding": "시설 배치·도달 경로와 실제 의류 관리 서비스를 독립 작성한다.",
+        "seasonalVariation": "기온/건조 조건이나 휴무가 영향을 주는 경우에만 작업/운영 상태에 명시한다.",
+        "crisisPhase": "물·전원 또는 담당자 중단과 맡긴 의류의 소유/위치를 따로 보존한다.",
+        "acquisitionBoundary": "접수·예약·작업 완료·의류 반환을 구별하며 세탁 서비스가 새 의류를 생성하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "household-supply",
+          "role": "service_input",
+          "condition": "명시한 의류 관리 작업의 실제 소모품에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "hygiene",
+          "role": "service_input",
+          "condition": "해당 작업에 적합하다고 작성한 물품만 입력으로 사용한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.personal-care",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.personal-care"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "일반 개인 관리 서비스",
+      "rationale": "일반 개인 관리의 동의·담당자·도구와 실제 제공을 구별한다.",
+      "conditions": {
+        "regionalBinding": "도시/읍면 표기로 서비스 범위나 인력을 추정하지 않고 작성된 제공 과제만 둔다.",
+        "seasonalVariation": "계절적 필요·운영 시간 변화가 있으면 개인 요구와 시간창으로 명시한다.",
+        "crisisPhase": "중단·재개·임시 장소 이전에도 이미 접수한 요청과 자산/작업 이력을 유지한다.",
+        "acquisitionBoundary": "입장·호의·비용 지불만으로 동의나 실제 작업 완료를 기록하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "hygiene",
+          "role": "service_input",
+          "condition": "실제로 작성한 관리 과제에 적합한 소모품만 입력으로 사용한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.dental",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.dental"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "치과 진료",
+      "rationale": "의료 서비스 범위와 장비/소모품 자산의 실제 배정을 구별한다.",
+      "conditions": {
+        "regionalBinding": "시설 유형과 실제 업무·인력·장비·이용 조건을 별도로 작성한다.",
+        "seasonalVariation": "계절 이름은 진료 능력이나 재고 변화의 자동 계수가 아니다.",
+        "crisisPhase": "일부 업무 유지·휴진·지원 전환을 독립 상태로 두고 실제 수용/제공을 기록한다.",
+        "acquisitionBoundary": "의약품 목록이나 치료 효과를 시설명에서 생성하지 않고 실제 제공 범위와 인계를 따로 둔다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "medical-hygiene",
+          "role": "service_input",
+          "condition": "작성된 해당 서비스의 실제 입력 물품일 뿐 개인 치료·취득 가능성을 뜻하지 않는다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "building_zone",
+          "id": "zone.care",
+          "role": "operating_space",
+          "condition": "실제 공간 연결·업무 범위·담당자를 작성한 경우에만 사용한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.care-centre",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.care-centre"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "돌봄·요양시설",
+      "rationale": "생활 지원 과제와 개인에게 배정된 물품·공간을 연결한다.",
+      "conditions": {
+        "regionalBinding": "시설 간판과 개인별 적합성·수용 공간·담당자·접근을 분리한다.",
+        "seasonalVariation": "계절적 요구 변화는 해당 개인의 실제 과제/공간 조건으로 작성한다.",
+        "crisisPhase": "실향·일부 운영·이전 상황에서도 실제 담당/인계와 물품 위치를 유지한다.",
+        "acquisitionBoundary": "시설 수용 승인이 모든 지원 수행이나 물품 소유 이전을 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "care-supply",
+          "role": "service_input",
+          "condition": "작성된 개인 과제에 적합한 실제 유한 물품만 입력으로 사용한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "assistive",
+          "role": "personal_allocation",
+          "condition": "개별 인물에게 적합하도록 작성된 기기와 사용권만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "bedding",
+          "role": "operating_equipment",
+          "condition": "실제 수용 공간에 배정된 침구 자산만 참조한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.public-health",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.public-health"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "지역 보건서비스",
+      "rationale": "안내·접수·지원과 실제 서비스 제공을 구별한다.",
+      "conditions": {
+        "regionalBinding": "관할·방문 경로와 현재 제공 과제·운영 주체를 별도로 작성한다.",
+        "seasonalVariation": "계절별 지원 일정이 있다면 발표/운영/실제 이용을 구별한다.",
+        "crisisPhase": "업무 중단·한정 운영·정정 공지를 실제 시각/수신·제공과 연결한다.",
+        "acquisitionBoundary": "안내·자격 확인·신청 완료가 실제 처치나 물품 지급을 자동 완료하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "operating_equipment",
+          "condition": "작성된 접수/안내 기록의 실제 자산만 참조한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "medical-hygiene",
+          "role": "service_input",
+          "condition": "실제로 정한 서비스에 필요한 물품만 별도 배정한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.school",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.school"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "학교",
+      "rationale": "교육 공간과 명시적으로 전환된 다른 기능을 같은 건물에 연결한다.",
+      "conditions": {
+        "regionalBinding": "학교의 존재와 실제 교육/공유 공간·출입 조건을 별도 작성한다.",
+        "seasonalVariation": "학기·휴일·계절 운영을 시간창에 연결하되 같은 시간/담당자를 중복 배정하지 않는다.",
+        "crisisPhase": "재난이라는 이름만으로 대피소·식량 창고로 전환하지 않고 명시한 기능 변경을 요구한다.",
+        "acquisitionBoundary": "학생/주민의 참여 승인과 물자·공간 인계는 별개이며 실제 소유·재고가 필요하다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "operating_equipment",
+          "condition": "실제 학습/운영에 배정한 자료만 참조한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "building_zone",
+          "id": "zone.learning",
+          "role": "operating_space",
+          "condition": "작성한 교육 활동의 공간·시간·참여 조건에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.shelter",
+          "role": "conditional_function",
+          "condition": "실제 지정·배정·운영 사건을 작성한 경우만 지원 기능을 연결하며 건물/자산은 복제하지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.university",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.university"
+      },
+      "mode": "composite_facilities",
+      "epistemic": "H",
+      "label": "대학·교육연구 공간",
+      "rationale": "교육연구 건물의 하위 기능을 구별하고 전문 재고를 자동 추정하지 않는다.",
+      "conditions": {
+        "regionalBinding": "대학/지역 이름은 하위 시설·업무 범위·전문 장비의 보유 근거가 아니다.",
+        "seasonalVariation": "학기·휴무·운영 시간 변화는 각 하위 기능에 따로 적용한다.",
+        "crisisPhase": "일부 기능 유지·전환·폐쇄가 다른 기능과 재고를 동시에 초기화하지 않는다.",
+        "acquisitionBoundary": "캠퍼스 접근이 전문 장비·약품·연구물의 취득/사용권을 만들지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "facility",
+          "id": "facility.library",
+          "role": "child_function",
+          "condition": "자료 이용 기능이 실제 작성된 경우에만 해당 자산/서비스로 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.office",
+          "role": "child_function",
+          "condition": "작성된 업무 기능만 연결하며 연구실·전문 물품을 자동 생성하지 않는다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "facility",
+          "id": "facility.restaurant",
+          "role": "child_function",
+          "condition": "실제 작성한 식사 제공 기능만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.childcare",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.childcare"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "보육시설",
+      "rationale": "보호자·담당자·실제 인계와 개인별 물품을 연결한다.",
+      "conditions": {
+        "regionalBinding": "시설명·연령 표기만으로 수용 가능성·음식 재고·지원량을 정하지 않는다.",
+        "seasonalVariation": "운영 기간·보호자 일정 변화는 실제 인계 시간창과 함께 작성한다.",
+        "crisisPhase": "휴원·이전·임시 지원은 담당자와 실제 도착/인계 사건을 구별한다.",
+        "acquisitionBoundary": "연락·예약·보호자 동의와 실제 지원 시작/물품 이전은 다른 사건이다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "care-supply",
+          "role": "service_input",
+          "condition": "작성된 개별 지원 과제의 실제 소모품만 사용한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "special-food",
+          "role": "personal_allocation",
+          "condition": "개인 필요·적합성이 작성된 실제 배정품에 한정한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.library",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.library"
+      },
+      "mode": "conditional_assets",
+      "epistemic": "H",
+      "label": "도서관",
+      "rationale": "자료의 열람·대출·보관과 개인 소유를 구별한다.",
+      "conditions": {
+        "regionalBinding": "자료실 위치·출입·소장 자료와 이용 조건은 별도로 작성한다.",
+        "seasonalVariation": "휴관/계절 운영 시간 변화는 실제 이용 가능한 시간창에만 반영한다.",
+        "crisisPhase": "전원·통신 중단과 종이 자료 접근은 독립 기능으로 남길 수 있다.",
+        "acquisitionBoundary": "열람·대출 승인으로 소유권이나 정보의 정확성이 자동 확정되지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "leisure",
+          "role": "loan_candidate",
+          "condition": "실제 대출/열람 가능한 자료로 작성된 자산에만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "loan_candidate",
+          "condition": "이용 조건이 명시된 기록 매체만 후보이며 현재 내용은 별도 확인한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "digital-device",
+          "role": "operating_equipment",
+          "condition": "이용 기능이 작성된 공용 기기의 실제 상태/시간만 참조한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.civic",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.civic"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "공공 행정·주민서비스",
+      "rationale": "기록·판단·안내와 실제 지원을 구별한다.",
+      "conditions": {
+        "regionalBinding": "행정시설 위치·관할과 현재 제공하는 업무/권한·인력은 따로 작성한다.",
+        "seasonalVariation": "휴무·특정 기간의 운영 차이는 공지·현재 창구 시간으로 남긴다.",
+        "crisisPhase": "기록 확인 경로 변경과 실제 지급/수용 능력은 별도 상태다.",
+        "acquisitionBoundary": "신청·자격 확인과 승인으로 부여되는 이용 권한을 구별한다. 승인이 실제 물품·공간을 생성하거나 인계·이용 완료를 대신하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "operating_equipment",
+          "condition": "작성된 신청/기록 확인 업무에서 실제 존재하는 자료만 참조한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "digital-device",
+          "role": "operating_equipment",
+          "condition": "해당 업무에 실제 배정한 기기의 작동/접근 조건을 따른다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.emergency-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.emergency-service"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "공적 응급·생활 안전 지원",
+      "rationale": "요청·출동/지원 약속·실제 제공과 업무용 자산을 구별한다.",
+      "conditions": {
+        "regionalBinding": "공적 지원 표지로 가용 인력·장비·차량·출동 시간을 확정하지 않는다.",
+        "seasonalVariation": "날씨/계절의 영향은 작성된 접근·시간·운영 상태에 한정한다.",
+        "crisisPhase": "요청 접수·약속·담당 배정·실제 도착과 제공을 따로 기록한다.",
+        "acquisitionBoundary": "공공기관이라는 이유로 무기·의약품·차량 재고나 접근 권한을 부여하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "communication",
+          "role": "operating_equipment",
+          "condition": "실제 해당 업무에 배정된 통신 자산만 참조한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "signal",
+          "role": "operating_equipment",
+          "condition": "명시한 업무용 수단의 실제 사용 상태만 후보이다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "aid-kit",
+          "role": "service_input",
+          "condition": "작성된 제공 과제의 실제 도구/입력만 연결하며 개인 취득을 뜻하지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.community",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.community"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "복지·주민 공동체시설",
+      "rationale": "공유 공간과 운영 시간·담당자·활동의 실제 배정을 연결한다.",
+      "conditions": {
+        "regionalBinding": "시설 형태와 지역 공동체의 소속·이용권·활동 배정을 따로 작성한다.",
+        "seasonalVariation": "계절 운영이나 생활 지원 프로그램은 실제 시간창/담당자를 가진 작성 활동이다.",
+        "crisisPhase": "지원 기능 전환·운영 주체 변경에도 기존 자산/참여·실제 제공 이력을 보존한다.",
+        "acquisitionBoundary": "회원·요청 수락이 물품이나 빈 공간을 새로 만들지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.shared-living",
+          "role": "operating_space",
+          "condition": "공동 이용 활동에 실제 배정된 공간과 동시 수용 한도를 작성한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "operating_equipment",
+          "condition": "공지/활동에 실제 쓰는 자료만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.religious",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.religious"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "종교·모임 시설",
+      "rationale": "모임·관계·공간 이용과 실제 지원을 구별한다.",
+      "conditions": {
+        "regionalBinding": "종교·지역 이름으로 구성원의 성향·물자 보유·지원 의무를 추정하지 않는다.",
+        "seasonalVariation": "모임 일정·계절 운영이 있으면 실제 활동의 시간창으로 작성한다.",
+        "crisisPhase": "임시 거처나 지원 기능은 별도 합의·배정·실제 제공으로 성립한다.",
+        "acquisitionBoundary": "관계·소속·호의가 재고·사용권·실제 지원을 자동 보장하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.shared-living",
+          "role": "operating_space",
+          "condition": "작성된 모임/공동 이용의 실제 공간·시간·사용 조건만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.sports",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.sports"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "체육·운동시설",
+      "rationale": "체육 공간과 현재 가능한 활동·다른 용도 전환을 구별한다.",
+      "conditions": {
+        "regionalBinding": "시설 형태·규모 표기와 실제 이용 가능한 공간/기능을 따로 작성한다.",
+        "seasonalVariation": "실내/외와 계절 운영 조건을 작성한 경우에만 활동 가능성에 반영한다.",
+        "crisisPhase": "행사·임시 체류·지원 전환은 실제 공간 배정과 기능 변경을 요구한다.",
+        "acquisitionBoundary": "체육시설 접근이 개인 장비·식량·상시 거처를 지급하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.common",
+          "role": "operating_space",
+          "condition": "작성된 활동/이용권·시간창·공간 용량에만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "hygiene",
+          "role": "service_input",
+          "condition": "실제 운영에 배정한 소모품만 사용하며 시설 존재에서 수량을 추정하지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.culture",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.culture"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "문화·집회시설",
+      "rationale": "모임/문화 활동과 정보·공간 자산의 실제 이용을 구별한다.",
+      "conditions": {
+        "regionalBinding": "문화시설 표지에서 현재 행사·장비·보관품을 추정하지 않는다.",
+        "seasonalVariation": "계절 행사/운영 일정은 개별 활동의 명시된 시간창이다.",
+        "crisisPhase": "행사 취소·임시 기능 전환·부분 재개 후에도 기존 기록/자산 이력은 남는다.",
+        "acquisitionBoundary": "입장 허용과 공연/장비 제공·물품 취득은 별개다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.common",
+          "role": "operating_space",
+          "condition": "작성된 행사/모임의 실제 공간·시간·출입 조건만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "paper-record",
+          "role": "operating_equipment",
+          "condition": "행사·기록/안내에 실제 배정한 자료만 참조한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.repair",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.repair"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "일반 생활 장비 수리",
+      "rationale": "수리 서비스와 도구·호환 부품·실제 작업의 유한 입력을 연결한다.",
+      "conditions": {
+        "regionalBinding": "수리시설 표지와 제공 가능한 과제·담당자·대상 자산을 따로 작성한다.",
+        "seasonalVariation": "운영 시간·공급 기간의 변화가 있다면 부품 입고/인계와 구별한다.",
+        "crisisPhase": "전원·도구·인력의 일부 유지/중단에 따라 수행 가능한 작성 과제만 달라진다.",
+        "acquisitionBoundary": "검사·접수·수리 약속이 기능 회복이나 새 부품 생성이 되지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "item_family",
+          "id": "hand-tool",
+          "role": "operating_equipment",
+          "condition": "작성된 간단 작업에 적합한 실제 도구만 사용한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "parts",
+          "role": "service_input",
+          "condition": "대상과의 호환이 명시된 실제 유한 부품만 장착/소모한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_family",
+          "id": "maintenance",
+          "role": "service_input",
+          "condition": "실제 과제에 적합하다고 작성한 소모품에 한정한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.parking",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.parking"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "차량 주차/보관",
+      "rationale": "주차 공간과 실제 차량의 위치·소유·사용 상태를 분리한다.",
+      "conditions": {
+        "regionalBinding": "주차장이라는 표지나 면적에서 차량 수·종류·운행 가능성을 생성하지 않는다.",
+        "seasonalVariation": "계절에 따른 출입/노면 영향은 작성된 경로·공간 상태가 있을 때만 적용한다.",
+        "crisisPhase": "차량을 이동하거나 공간 운영이 바뀌어도 같은 차량·내용물·소유 이력을 보존한다.",
+        "acquisitionBoundary": "주차장 진입·차량 발견·사용권·실제 운전/물품 인계는 서로 다르다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.parking",
+          "role": "operating_space",
+          "condition": "작성된 실제 주차 구획·출입 연결·점유/이용권만 참조한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.bus-stop",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bus-stop"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "버스 정류장",
+      "rationale": "정류장 위치와 실제 운행·승차 기회를 구별한다.",
+      "conditions": {
+        "regionalBinding": "정류장 존재와 연결 경로·정차 노선/현재 운행을 별도 작성한다.",
+        "seasonalVariation": "계절별 시간표 변경은 발표·수신·실제 운행 시점으로 구별한다.",
+        "crisisPhase": "운행 중단·우회·부분 재개가 정류장 재고나 새 차량을 만들지 않는다.",
+        "acquisitionBoundary": "정류장 도착이 탑승 완료나 차량·식량 획득을 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "mobility_service",
+          "id": "mobility.bus",
+          "role": "service_contract",
+          "condition": "작성된 운행/정차·실제 차량/좌석·승차 조건이 있을 때만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.bus-terminal",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bus-terminal"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "버스 터미널",
+      "rationale": "터미널과 운행 서비스·대기 공간의 현재 조건을 구별한다.",
+      "conditions": {
+        "regionalBinding": "지역 거점 표지와 실제 연결 노선·공간/운행을 독립 작성한다.",
+        "seasonalVariation": "계절 운영·운휴는 해당 서비스의 시간창/현재성으로 남긴다.",
+        "crisisPhase": "대기 공간 개방과 운행 재개·매표/승차 가능성은 별개다.",
+        "acquisitionBoundary": "승차권·예약·실제 탑승을 구별하며 부대 소매점은 별도 작성된 기능이 있어야 한다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "mobility_service",
+          "id": "mobility.bus",
+          "role": "service_contract",
+          "condition": "실제 작성한 운행·차량·좌석/적재·승차 시간창에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "building_zone",
+          "id": "zone.public-service",
+          "role": "operating_space",
+          "condition": "작성된 대기/접수 공간의 현재 출입·운영 조건만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.rail-station",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.rail-station"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "철도·지하철역",
+      "rationale": "역·노선 표기와 실제 접근/정차·승차를 구별한다.",
+      "conditions": {
+        "regionalBinding": "역의 존재에서 현재 운행·연결·수송 능력을 생성하지 않는다.",
+        "seasonalVariation": "계절/일정 변화는 특정 서비스와 시점에 작성된 경우만 반영한다.",
+        "crisisPhase": "지역별 부분 운행·역 폐쇄·정정 공지와 개인의 수신 정보를 따로 둔다.",
+        "acquisitionBoundary": "역 진입·운행 발표·예약이 실제 이동 완료나 적재 승인을 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "mobility_service",
+          "id": "mobility.rail",
+          "role": "service_contract",
+          "condition": "실제 작성된 구간 운행·정차·탑승 조건에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "building_zone",
+          "id": "zone.public-service",
+          "role": "operating_space",
+          "condition": "작성된 출입/대기 기능과 현재 접근 연결만 참조한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.ferry-terminal",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.ferry-terminal"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "여객선 터미널",
+      "rationale": "도서/해안 터미널과 실제 수송·승선 조건을 구별한다.",
+      "conditions": {
+        "regionalBinding": "해안/도서라는 지리 표지가 운항 중인 선박·접근권·충분한 수송을 보장하지 않는다.",
+        "seasonalVariation": "계절/날씨 때문에 달라지는 운행은 실제 작성한 일정·중단/재개 사건으로만 표현한다.",
+        "crisisPhase": "터미널 이용·운항 발표·승선·도착은 별도의 상태/사건이다.",
+        "acquisitionBoundary": "항구나 선박 수송 기능이 어업·낚시·해양 식량 생산을 열지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "mobility_service",
+          "id": "mobility.ferry",
+          "role": "service_contract",
+          "condition": "작성된 실제 운행·선박/승선·적재 조건과 시간창에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "building_zone",
+          "id": "zone.public-service",
+          "role": "operating_space",
+          "condition": "해당 대기/접수 기능의 실제 공간 접근에 한정한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.fuel-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.fuel-service"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "일반 연료 공급 서비스",
+      "rationale": "차량의 호환 동력군과 실제 유한 공급/이전을 구별한다.",
+      "conditions": {
+        "regionalBinding": "연료시설 표지에서 취급 자원군·현재 잔량·공급 설비를 추정하지 않는다.",
+        "seasonalVariation": "계절 수요/공급 차이를 작성해도 실제 입고·이전 사건 없이 잔량을 늘리지 않는다.",
+        "crisisPhase": "운영·전원·담당자·공급 재고/경로와 차량의 실제 보충을 각각 작성한다.",
+        "acquisitionBoundary": "차량 연료 아이템군 연결은 미해결이며 cooking-energy로 자동 대체하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "powertrain",
+          "id": "power.gasoline",
+          "role": "compatibility_target",
+          "condition": "작성된 공급 기능이 이 동력군에 대응할 수 있다는 후보이며 실제 호환/잔량은 별도다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.diesel",
+          "role": "compatibility_target",
+          "condition": "작성된 공급 기능과 실제 차량/자원의 호환 조건을 명시한 경우만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.lpg",
+          "role": "compatibility_target",
+          "condition": "해당 공급 기능을 별도로 작성한 경우만 후보이다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.fcev",
+          "role": "compatibility_target",
+          "condition": "수소 공급을 명시적으로 작성한 경우만 후보이며 모든 연료 시설에 일반화하지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.charge-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.charge-service"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "차량 충전 서비스",
+      "rationale": "충전 장소와 차량/전원 호환·실제 공급 시간·상태를 구별한다.",
+      "conditions": {
+        "regionalBinding": "충전시설 존재와 현재 사용 가능한 접점·출입·운영 주체를 분리한다.",
+        "seasonalVariation": "계절의 영향은 작성된 잔량/부담·운영 시간 조건에 한정하고 실제 성능 계수를 만들지 않는다.",
+        "crisisPhase": "충전기 전원·고장·예약/점유·공급 제한과 실제 이전량을 구별한다.",
+        "acquisitionBoundary": "예약·연결 시도·호환 표기가 충전 완료나 무료 전원/배터리 지급을 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "powertrain",
+          "id": "power.bev",
+          "role": "compatibility_target",
+          "condition": "실제 작성된 추상 충전 호환군과 차량 기능이 맞는 경우만 연결한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.phev",
+          "role": "compatibility_target",
+          "condition": "외부 충전 기능/호환이 작성된 해당 차량에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "powertrain",
+          "id": "power.assist-electric",
+          "role": "compatibility_target",
+          "condition": "해당 보조전원 공급 형태를 작성한 경우만 후보이며 차량용 충전기와 자동 호환되지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.utility-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.utility-service"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "생활 기반시설 지원 서비스",
+      "rationale": "기반 서비스의 안내·작업·현재 공급을 물품 재고와 구별한다.",
+      "conditions": {
+        "regionalBinding": "기반시설 지원 표지로 해당 지역 모든 가구의 전력/물 공급을 확정하지 않는다.",
+        "seasonalVariation": "계절 제약을 작성하면 실제 서비스 시간창·한도와 관측 시점에 연결한다.",
+        "crisisPhase": "복구 계획·공급 재개·부분 기능·실제 개인 이용은 별개로 남긴다.",
+        "acquisitionBoundary": "시설 이름으로 물병·배터리·연료를 생성하지 않고 필요한 공급 자원 계약은 T06에 남긴다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.public-service",
+          "role": "operating_space",
+          "condition": "실제 작성한 안내/지원 기능의 공간·접근만 연결한다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.park",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.park"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "공원·외부 공용 공간",
+      "rationale": "외부 공용 공간의 이용 조건을 자연 식량 공급과 구별한다.",
+      "conditions": {
+        "regionalBinding": "도시 공원은 D24의 자연 식량 기본 제외를 유지하며 녹지 표지가 식량 원천이 아니다.",
+        "seasonalVariation": "계절 조건은 작성된 공간 이용·접근 상태에 반영할 수 있으나 자동 자원 재생 규칙이 아니다.",
+        "crisisPhase": "집결·휴식·임시 활동은 실제 배정/운영 조건을 가진 별도 활동이다.",
+        "acquisitionBoundary": "공원 접근이 안전한 거처·식수·채집 성공·공용 자산 소유를 보장하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "building_zone",
+          "id": "zone.outdoor",
+          "role": "operating_space",
+          "condition": "작성된 실제 외부 공간·접근·머무를 수 있는 조건만 후보이다.",
+          "epistemic": "H"
+        }
+      ]
+    },
+    {
+      "id": "context.unknown",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.unknown"
+      },
+      "mode": "unknown",
+      "epistemic": "H",
+      "label": "미확인 시설",
+      "rationale": "미확인은 물품이 없다는 확인이나 알려진 기능이라는 뜻이 아니다.",
+      "conditions": {
+        "regionalBinding": "어떤 지역에 있든 확인하지 않은 기능·내부 공간·물품은 미확인으로 유지한다.",
+        "seasonalVariation": "계절 표기만으로 알 수 없는 시설의 기능·자원을 채우지 않는다.",
+        "crisisPhase": "재난/전쟁/붕괴 이름이나 시간 경과로 시설의 실제 운영·소유·재고를 추정하지 않는다.",
+        "acquisitionBoundary": "추가 관측/작성으로 기능이 확인되면 같은 시설/자산의 정보·상태를 연결하며 새 장소를 복제하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": []
+    },
+    {
+      "id": "context.bicycle-rental",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bicycle-rental"
+      },
+      "mode": "service_context",
+      "epistemic": "H",
+      "label": "자전거 대여소 기능",
+      "rationale": "대여소·대여 서비스·동일 자전거·반납 공간을 분리한다.",
+      "conditions": {
+        "regionalBinding": "대여소 표지나 지역 이름에서 자전거 수·빈 반납 공간·운영 여부를 추정하지 않는다.",
+        "seasonalVariation": "계절/운영 일정과 실제 대여·반납 시간창을 구별한다.",
+        "crisisPhase": "운영 중단·장소 이전 후에도 이미 대여한 같은 차량·물품·반납 의무/현재 정보를 유지한다.",
+        "acquisitionBoundary": "예약 승인·앱 표시·대여소 도착이 실제 차량 인계나 소유권 이전을 뜻하지 않는다."
+      },
+      "unknownWorldState": {
+        "actualStock": null,
+        "operatingState": null,
+        "accessState": null,
+        "ownerId": null,
+        "serviceCapacity": null,
+        "spawnProbability": null
+      },
+      "definitionRefs": [
+        {
+          "kind": "mobility_service",
+          "id": "mobility.bicycle-rental",
+          "role": "service_contract",
+          "condition": "실제 운영/접근·예약·인계 조건이 작성된 대여 서비스에 한정한다.",
+          "epistemic": "H"
+        },
+        {
+          "kind": "vehicle_variant",
+          "id": "vehicle.bicycle-human",
+          "role": "loan_candidate",
+          "condition": "작성된 서비스에 실제 배정된 기존 차량 인스턴스만 대여하며 새 차량을 생성하지 않는다.",
+          "epistemic": "H"
+        }
+      ]
+    }
+  ]
+}

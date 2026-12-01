@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "success": true,
+  "purpose": "U93 research context overlay only",
+  "baseCommit": "99b57fd23bc2919e5508bc181ccc895448a6ab6e",
+  "database": "/workspace/scratch/2d1ba5489076/u93-research/repo/docs/research-data/catalogue-research-v0.3-2026-12-02.sqlite",
+  "baseDatabase": "/workspace/scratch/2d1ba5489076/u93-research/repo/docs/research-data/catalogue-research-v0.2-2026-12-01.sqlite",
+  "contextInput": "/workspace/scratch/2d1ba5489076/u93-research/repo/docs/research-data/facility-context-bindings-v0.1-2026-12-02.json",
+  "checks": [
+    {
+      "name": "pinned_base_database_hash",
+      "passed": true,
+      "details": {
+        "sha256": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f",
+        "expectedSha256": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f"
+      }
+    },
+    {
+      "name": "six_pinned_source_files_and_git_blob_hashes",
+      "passed": true,
+      "details": {
+        "sourceCount": 6
+      }
+    },
+    {
+      "name": "exact_34_gap_coverage_and_typed_references",
+      "passed": true,
+      "details": {
+        "contexts": 34,
+        "definitionReferences": 79,
+        "modeCounts": {
+          "conditional_assets": 6,
+          "composite_facilities": 3,
+          "service_context": 24,
+          "unknown": 1
+        }
+      }
+    },
+    {
+      "name": "authored_H_null_world_state_and_no_generation",
+      "passed": true,
+      "details": {
+        "unknownWorldFieldsPerContext": [
+          "accessState",
+          "actualStock",
+          "operatingState",
+          "ownerId",
+          "serviceCapacity",
+          "spawnProbability"
+        ],
+        "worldInstancesCreated": 0
+      }
+    },
+    {
+      "name": "D24_legacy_review_and_unresolved_vehicle_fuel",
+      "passed": true,
+      "details": {
+        "productionFacilityIds": [
+          "facility.factory",
+          "facility.farm",
+          "facility.workshop"
+        ],
+        "runtimeScopeFilterImplemented": false
+      }
+    },
+    {
+      "name": "all_17_base_tables_preserved",
+      "passed": true,
+      "details": {
+        "tableCount": 17
+      }
+    },
+    {
+      "name": "existing_schema_objects_preserved",
+      "passed": true,
+      "details": {
+        "baselineObjectCount": 30
+      }
+    },
+    {
+      "name": "only_three_research_context_tables_added",
+      "passed": true,
+      "details": {
+        "tables": [
+          "context_definition_ref",
+          "context_document",
+          "facility_context"
+        ]
+      }
+    },
+    {
+      "name": "foreign_key_check",
+      "passed": true,
+      "details": {
+        "errors": []
+      }
+    },
+    {
+      "name": "sqlite_integrity_check",
+      "passed": true,
+      "details": {
+        "result": [
+          "ok"
+        ]
+      }
+    },
+    {
+      "name": "coverage_preserves_legacy_and_flags_production",
+      "passed": true,
+      "details": {
+        "context_reviewed": 34,
+        "legacy_mapped": 18,
+        "legacy_scope_requires_review": 3
+      }
+    },
+    {
+      "name": "definition_counts_and_null_legacy_links_preserved",
+      "passed": true
+    },
+    {
+      "name": "invalid_input_rejection_preserves_existing_output",
+      "passed": true,
+      "details": {
+        "rejectionCases": 2,
+        "testedViaCli": true,
+        "privateOutputCopiesOnly": true
+      }
+    },
+    {
+      "name": "base_database_file_unchanged",
+      "passed": true,
+      "details": {
+        "beforeSha256": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f",
+        "afterSha256": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f"
+      }
+    },
+    {
+      "name": "six_pinned_source_files_unchanged",
+      "passed": true,
+      "details": {
+        "sourceCount": 6
+      }
+    }
+  ],
+  "rejectionChecks": [
+    {
+      "name": "unknown_typed_reference",
+      "passed": true,
+      "returnCode": 1,
+      "expectedErrorFragment": "Unknown typed definition reference",
+      "reportedError": "ValueError: Unknown typed definition reference: ('item_family', 'U93.nonexistent-definition')",
+      "existingOutputBeforeSha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "existingOutputAfterSha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "existingOutputPreserved": true
+    },
+    {
+      "name": "H_to_F_promotion",
+      "passed": true,
+      "returnCode": 1,
+      "expectedErrorFragment": "must remain H",
+      "reportedError": "ValueError: Context context.hotel must remain H",
+      "existingOutputBeforeSha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "existingOutputAfterSha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "existingOutputPreserved": true
+    }
+  ],
+  "limitations": [
+    "Contexts and definition references are authored H possibility/role mappings, not empirical distributions.",
+    "No world assets, actual inventory, service capacity, spawn probability or game runtime are generated.",
+    "The legacy production-profile warning is a research query annotation, not an implemented runtime filter.",
+    "Passing database checks does not validate source entailment, user understanding, gameplay, safety or rights.",
+    "Existing facility profiles and unresolved vehicle-fuel mapping are not silently replaced."
+  ],
+  "baselineSources": [
+    {
+      "path": "docs/research-data/building-facility-catalogue-candidates-2026-12-01.json",
+      "sha256": "18b36f281c96cb7a3a5cda76168f88cafcec9441f4d2a26897e9dd52a31f5976",
+      "gitBlobSha": "9a92aec60fd94fd64e042e4a46441e0371c7be16"
+    },
+    {
+      "path": "docs/research-data/facility-distribution-candidates-2026-12-01.json",
+      "sha256": "b7013b931dfb9efbc633cc3752a7c14ef1629bfd6b438e8f71c7a954a6330dbd",
+      "gitBlobSha": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c"
+    },
+    {
+      "path": "docs/research-data/mobility-catalogue-candidates-2026-12-01.json",
+      "sha256": "017e225a0579ca61719ef8b1fdd7dc573ad955c15a78d0751e4d2ceafafa4332",
+      "gitBlobSha": "a6284e0c5149324bb16835c946810e6b4561fe52"
+    },
+    {
+      "path": "docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json",
+      "sha256": "74699ec85c68b413eccffb5ccdd85478c4795308a76f4032de45a663ee007c68",
+      "gitBlobSha": "89163a8259ddc4e20b36d79f6edd179418364813"
+    },
+    {
+      "path": "docs/research-data/catalogue-research-extension-2026-12-01.json",
+      "sha256": "b979132e892909d151c2837b670259555dd8b447aa5717dcec6949e2159b73ae",
+      "gitBlobSha": "084c969dba0ffe29b9cb0e3086c572e94adf82c5"
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "sha256": "5cc0c53f042d890c6be1cab4ee75653796628dffa325d924f597811184a4b3d4",
+      "gitBlobSha": "8c7a522403af6fa8917158c1305e40422a6e95e5"
+    }
+  ],
+  "authoredDate": "2026-12-02",
+  "inputSha256": "48e0d6e698795a06e90167a336509e95be5437add06c79df24194ea0658366b4",
+  "contextModeCounts": {
+    "conditional_assets": 6,
+    "composite_facilities": 3,
+    "service_context": 24,
+    "unknown": 1
+  },
+  "facilityIds": [
+    "facility.bicycle-rental",
+    "facility.bookshop",
+    "facility.bus-stop",
+    "facility.bus-terminal",
+    "facility.cafe",
+    "facility.care-centre",
+    "facility.charge-service",
+    "facility.childcare",
+    "facility.civic",
+    "facility.community",
+    "facility.culture",
+    "facility.dental",
+    "facility.department",
+    "facility.electronics",
+    "facility.emergency-service",
+    "facility.ferry-terminal",
+    "facility.fuel-service",
+    "facility.hotel",
+    "facility.laundry",
+    "facility.library",
+    "facility.market",
+    "facility.park",
+    "facility.parking",
+    "facility.personal-care",
+    "facility.public-health",
+    "facility.rail-station",
+    "facility.religious",
+    "facility.repair",
+    "facility.restaurant",
+    "facility.school",
+    "facility.sports",
+    "facility.university",
+    "facility.unknown",
+    "facility.utility-service"
+  ],
+  "definitionReferenceCount": 79,
+  "preservedBaseTables": {
+    "assertion": {
+      "before": {
+        "rows": 47,
+        "sha256": "03afb1dbec2a1fb403bd1485ed584d20bb7c73935ffc87055768820046bf9782"
+      },
+      "after": {
+        "rows": 47,
+        "sha256": "03afb1dbec2a1fb403bd1485ed584d20bb7c73935ffc87055768820046bf9782"
+      }
+    },
+    "assertion_evidence": {
+      "before": {
+        "rows": 29,
+        "sha256": "e1dcc24d063a69bf8b50401b9e2e11a782b650255d7c8460b4f3f80b1c6ea716"
+      },
+      "after": {
+        "rows": 29,
+        "sha256": "e1dcc24d063a69bf8b50401b9e2e11a782b650255d7c8460b4f3f80b1c6ea716"
+      }
+    },
+    "catalogue_selection": {
+      "before": {
+        "rows": 63,
+        "sha256": "e1c961698a7e547561e2b230e421d58de9de69d00a29dc23dc6828653886609d"
+      },
+      "after": {
+        "rows": 63,
+        "sha256": "e1c961698a7e547561e2b230e421d58de9de69d00a29dc23dc6828653886609d"
+      }
+    },
+    "definition": {
+      "before": {
+        "rows": 440,
+        "sha256": "b6377133b10df5509527164e4a2f007c91e6fad3eb0fc91452e646b91eca6a66"
+      },
+      "after": {
+        "rows": 440,
+        "sha256": "b6377133b10df5509527164e4a2f007c91e6fad3eb0fc91452e646b91eca6a66"
+      }
+    },
+    "definition_kind": {
+      "before": {
+        "rows": 14,
+        "sha256": "a93fe6b2388a44a569d79ca6de48a4d5b1962554c5add529df645a58b23a7c3b"
+      },
+      "after": {
+        "rows": 14,
+        "sha256": "a93fe6b2388a44a569d79ca6de48a4d5b1962554c5add529df645a58b23a7c3b"
+      }
+    },
+    "evidence_source": {
+      "before": {
+        "rows": 21,
+        "sha256": "a48fab5351511e35b80fbbc3ded451925d2e2ea46b6be9a05e277d4ec33ff794"
+      },
+      "after": {
+        "rows": 21,
+        "sha256": "a48fab5351511e35b80fbbc3ded451925d2e2ea46b6be9a05e277d4ec33ff794"
+      }
+    },
+    "product_profile": {
+      "before": {
+        "rows": 4,
+        "sha256": "7cc853e389f63cd97141040b0e6b808f8ab5042de6f92ebcfa1e2bbe7129ff95"
+      },
+      "after": {
+        "rows": 4,
+        "sha256": "7cc853e389f63cd97141040b0e6b808f8ab5042de6f92ebcfa1e2bbe7129ff95"
+      }
+    },
+    "profile_assertion": {
+      "before": {
+        "rows": 55,
+        "sha256": "217fffb18f9f36c6555e81de2125c7c9effab550a2f73c827452524e5d0e156e"
+      },
+      "after": {
+        "rows": 55,
+        "sha256": "217fffb18f9f36c6555e81de2125c7c9effab550a2f73c827452524e5d0e156e"
+      }
+    },
+    "profile_assertion_evidence": {
+      "before": {
+        "rows": 48,
+        "sha256": "5d62482366099c8f00dd71379fc3cc601df828f66d6d9d0de0bef48b8e9ad97c"
+      },
+      "after": {
+        "rows": 48,
+        "sha256": "5d62482366099c8f00dd71379fc3cc601df828f66d6d9d0de0bef48b8e9ad97c"
+      }
+    },
+    "profile_discrepancy": {
+      "before": {
+        "rows": 1,
+        "sha256": "63b1f33a25ba2891d55a479ee259948a64929fc6f6f4011a95767d85e54da8f2"
+      },
+      "after": {
+        "rows": 1,
+        "sha256": "63b1f33a25ba2891d55a479ee259948a64929fc6f6f4011a95767d85e54da8f2"
+      }
+    },
+    "profile_discrepancy_member": {
+      "before": {
+        "rows": 2,
+        "sha256": "05f4ad89b65d7bea3d3e58c3fb67ea136cf477b2aebd44178a7183735a3700e0"
+      },
+      "after": {
+        "rows": 2,
+        "sha256": "05f4ad89b65d7bea3d3e58c3fb67ea136cf477b2aebd44178a7183735a3700e0"
+      }
+    },
+    "relationship": {
+      "before": {
+        "rows": 546,
+        "sha256": "86e0e141480d77a9f05b7aac0905a77a0f0dbd886fb732eb7e3b6b7f9ee9ea84"
+      },
+      "after": {
+        "rows": 546,
+        "sha256": "86e0e141480d77a9f05b7aac0905a77a0f0dbd886fb732eb7e3b6b7f9ee9ea84"
+      }
+    },
+    "relationship_evidence": {
+      "before": {
+        "rows": 4,
+        "sha256": "c07c830d421b217572a2a3e6f304bff457aad9a0ff56264fdbe083d260c87d54"
+      },
+      "after": {
+        "rows": 4,
+        "sha256": "c07c830d421b217572a2a3e6f304bff457aad9a0ff56264fdbe083d260c87d54"
+      }
+    },
+    "relationship_kind": {
+      "before": {
+        "rows": 228,
+        "sha256": "aaa317ab048a4e1d96e5d62e92a675a458db590207e46d777b377a232023c5bf"
+      },
+      "after": {
+        "rows": 228,
+        "sha256": "aaa317ab048a4e1d96e5d62e92a675a458db590207e46d777b377a232023c5bf"
+      }
+    },
+    "schema_metadata": {
+      "before": {
+        "rows": 8,
+        "sha256": "f1d8dc21fffea7d5b7e3c8b430e7b317f73de55fd2cd0e9c73e752f10f46c065"
+      },
+      "after": {
+        "rows": 8,
+        "sha256": "f1d8dc21fffea7d5b7e3c8b430e7b317f73de55fd2cd0e9c73e752f10f46c065"
+      }
+    },
+    "scope_override": {
+      "before": {
+        "rows": 7,
+        "sha256": "4777f1588d3f510f475ac4d48c331a8d2368f4182dd95f78d27604819b2da74f"
+      },
+      "after": {
+        "rows": 7,
+        "sha256": "4777f1588d3f510f475ac4d48c331a8d2368f4182dd95f78d27604819b2da74f"
+      }
+    },
+    "source_document": {
+      "before": {
+        "rows": 6,
+        "sha256": "c862a44f8ab2221cde3721237defebb30b0e9a21083748847bf3441d016e9d65"
+      },
+      "after": {
+        "rows": 6,
+        "sha256": "c862a44f8ab2221cde3721237defebb30b0e9a21083748847bf3441d016e9d65"
+      }
+    }
+  },
+  "coverageCounts": {
+    "context_reviewed": 34,
+    "legacy_mapped": 18,
+    "legacy_scope_requires_review": 3
+  },
+  "legacyProfileCount": 12,
+  "legacyMappedFacilityCount": 21,
+  "legacyNullFacilityCountPreserved": 34,
+  "definitionCount": 440,
+  "facilityCount": 55,
+  "databaseSha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+  "worldInstancesCreated": 0,
+  "productTestsExecuted": 0,
+  "observedParticipants": 0
+}

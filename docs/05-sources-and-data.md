@@ -1,6 +1,8 @@
 # 연구 근거와 데이터 적용 범위
 
-**최신 자료 U92 (2026-12-02 KST):** [연구72](72-finite-natural-resources-and-seasonal-acquisition-study.md)에 국내 생태·계절/접근 자료와 PZ의 2021년 공식 기록·CDDA 0.H 고정 문서의 날짜·판본·읽은 범위를 연결했다. 예측/관측·과거 접근 안내·개발 예고/출시 기록·문서 스키마를 구별한다. [연구73](73-concept-coverage-and-research-closure-audit.md)은 기존 근거와 U92의 대표 문서 대조를 감사하며 새 현장 조사나 실제 플레이 자료로 계상하지 않는다. 세부 수치와 원문 URL은 각 연구의 출처 장부에서 관리한다.
+**최신 자료 U93 (2026-12-02 KST):** [연구74](74-facility-vehicle-state-and-catalogue-binding-study.md)에 신규 공식 근거 U93-S01~S05와 기존 CAT-S09 재사용의 총6행을 연결했다. 공식 안내·정책 계획·종료된 예약 서비스·특정 차량 설명서의 판본과 읽은 범위를 구별한다. 기존 연구 DB의 출처21행은 보존하며 새 시설 맥락34행은 출처 사실이 아닌 H다. 정확 URL·근거에서 설계로의 해석·한계는 연구74와 아래 U93 기록에서 추적한다.
+
+**선행 자료 U92 (2026-12-02 KST):** [연구72](72-finite-natural-resources-and-seasonal-acquisition-study.md)에 국내 생태·계절/접근 자료와 PZ의 2021년 공식 기록·CDDA 0.H 고정 문서의 날짜·판본·읽은 범위를 연결했다. 예측/관측·과거 접근 안내·개발 예고/출시 기록·문서 스키마를 구별한다. [연구73](73-concept-coverage-and-research-closure-audit.md)은 기존 근거와 U92의 대표 문서 대조를 감사하며 새 현장 조사나 실제 플레이 자료로 계상하지 않는다. 세부 수치와 원문 URL은 각 연구의 출처 장부에서 관리한다.
 
 **선행 자료 U91 (2026-12-01):** [연구71](71-regional-recovery-relocation-and-finite-goals-study.md#7-출처날짜실제-확인-범위)의 U91-S01~S07에 강릉 가뭄의 정부 상황 설명, 이시카와현 주거 안내/의향 조사, The Long Dark의 2023~2024년 출시 공지를 기록했다. 계획·기관 보고·응답 의향·공식 게임 소개를 구별하며 현장 이용량·실제 이동·현재 빌드·재미 검증으로 확대하지 않는다.
 
@@ -668,3 +670,18 @@ U89의 시장·모델·측정 기준·공시 차이는 참고 근거로 보존�
 | [U92-S07 CDDA 고정 문서](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s07) | `0.H`가 가리키는 commit `5d069f2eaccd125d22b53617ba73ce7fab157a9f`, `doc/JSON_INFO.md` | `transforms_into`·`HARVESTED`·`harvest_by_season` 관련 구간. 채취 이후 상태와 계절 조건을 구별할 문서 근거이며 전체 실행 경로·재생량/주기·현재 빌드 검증은 아니다. 태그의 날짜와 출시일을 같은 것으로 간주하지 않는다. |
 
 [연구73](73-concept-coverage-and-research-closure-audit.md)은 기존 문서의 결정 질문·사례·근거·제외/이관 사유를 재사용한다. U92-N01~06·U92-CV01~06의 가상 자원/시간과 결과는 작성한 H/P이며 원문의 수율·인간 행동률·제품 성능이 아니다. C01~08의 문헌·개념 조사 종료 판정은 자료가 답하는 범위를 한정한 결과로, 직접 게임 관찰·사람 검증·현실 자료의 재사용 권리 확보를 대신하지 않는다. 원문·표/이미지·게임 자산의 복제 허락도 새로 취득한 것이 아니다.
+
+## U93 — 시설·차량의 운영 조건과 자산 연결 근거 (2026-12-02 KST)
+
+[연구74](74-facility-vehicle-state-and-catalogue-binding-study.md)의 근거 장부는 신규 외부 자료5개와 기존 CAT-S09 재사용1개를 구별한다. 아래 확인 범위는 문헌·설명서의 명시 내용이며 현재 모든 시설/차량의 가용성·전국 재고·현장 성능을 조사한 결과가 아니다.
+
+| ID | 공식 자료·판본 | 읽은 범위와 적용 한계 |
+| --- | --- | --- |
+| U93-S01 | [국민안전24 정전 및 전력부족](https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=powerOutagesandShortages&menuSn=4), 본문 개정일 미확인 | HTML의 비상 전원 가동 가능 여부·승강기 확인·단지 내부 설비 관련 안내. 연결된 영상의 날짜를 본문 개정일로 쓰지 않으며 특정 건물의 공급 부하·복구 시간은 미확인. |
+| U93-S02 | [기후에너지환경부 공동주택 정전 임시 전력복구 브리핑](https://www.korea.kr/briefing/policyBriefingView.do?newsId=156762816), 2026-05-21 | HTML 발표와 질의응답의 임시 공급·내부 설비 관리 구분. 첨부 미열람. 대응 체계의 계획·목표를 실제 달성 실적이나 자동 복구 시간으로 전이하지 않음. |
+| U93-S03 | [서울시공익활동공간 삼각지 회의실4 종료 예약 페이지](https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S220510205212496203), 서비스기간 2022-05-10~2023-08-31 | 일부 공간의 운영 주체/예약 체계 변경, 승인·실제 사용·장비와 지원 인력·운영 조건의 HTML. 도면·첨부 미열람. 현재 예약 가능성이나 물리 자산의 소유권 이전으로 일반화하지 않음. |
+| U93-S04 | [현대 CE1/2024 한국어 설명서, V2L 문제 발생 시 조치 방법](https://ownersmanual.hyundai.com/full_webhelp/CE1/2024/ko_KR/id225KAJ00BHS.html) | 해당 HTML의 V2L 작동·중단 조건. URL의 모델연도를 게시일로 대신하지 않음. 특정 설명서의 조건을 모든 전기차·개별 자산의 기능/장착 보증으로 전이하지 않음. |
+| U93-S05 | [기아 MQ4/2026 한국어 설명서, 뒷좌석](https://ownersmanual.kia.com/full_webhelp/MQ4/2026/ko_KR/topics/chapter3_1_3.html) | 해당 HTML의 좌석 구성·접힘/사용 조건. URL의 모델연도를 게시일로 대신하지 않음. 실제 적재 가능량·치수·모든 차량의 탑승/수납 상태를 확정하지 않음. |
+| CAT-S09 재사용 | [서울시설공단 공공자전거](https://sisul.or.kr/open_content/traffic/bikeseoul.jsp) | 기존 대여 서비스 근거를 재사용해 서비스 정의와 실제 차량·이용/반납을 구분. 신규 독립 출처로 중복 계상하거나 현행 가용 대수·가격·개별 이용 승인을 생성하지 않음. |
+
+시설 공간·전원·운영, 차량의 추진·외부 전력·좌석/적재 상태를 나누는 적용안과 OP01~06의 가상 값은 H다. 34시설 맥락은 이 설계 판단을 기존 ID에 연결한 별도 연구 자료이며 기존 DB의 출처21행을 새로 검증된 사실27개로 바꾸지 않는다. 원문·도면·차량 자산의 재사용 권리 또는 실제 사람/제품 검증을 확보한 것은 아니다.
