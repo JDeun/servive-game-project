@@ -432,3 +432,15 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S241** — [The Indie Stone, Build 41 Released (2021-12) 및 Mist Me (2018-11)](https://projectzomboid.com/blog/news/2021/12/project-zomboid-build-41-released/). 공식 출시 기록의 의복·가방 시각 표현·온도·수선·인벤토리 및 장소별 루팅. 앞선 [Mist Me](https://projectzomboid.com/blog/news/2018/11/mist-me/)의 레이어와 의복 조합 개발 설명. 현행 B42 전체 규칙 미확인.
 - **S242** — [Hinterland, Resolute Outfitter, v.393, 2016-12-19](https://www.thelongdark.com/time-capsule/resolute-outfitter/). 과거 공식 Time Capsule의 의복 레이어·보온/방수·무게·내구·활동성 및 젖음/건조. 실제 보온/생리 계수나 현행 판본 수치가 아님.
 - **S243** — [GS1, GTIN FAQ (2024-08-30 수정)](https://support.gs1.org/support/solutions/articles/43000734072-i-ve-changed-a-product-a-little-bit-can-i-keep-using-its-gs1-gtin-). 유통 상품의 식별이 구매·규제·공급망 필요에 따라 달라지는 근거. [GTIN 정의 FAQ](https://support.gs1.org/support/solutions/articles/43000734283-what-is-a-global-trade-item-number-gtin-)도 확인. 게임 아이템의 동일성 기준과 같지 않다는 해석만 사용. PDF 표준은 본 연구 근거로 사용하지 않음.
+
+## U47 추가 자료 — 물품 분포·의료/생활 카탈로그 (2026-12-01)
+
+[연구 50](50-item-distribution-medical-and-supply-study.md)의 확인 범위를 참조. 기존 S90/S169/S240 재사용.
+
+- **S244** — [WHO — Interagency Emergency Health Kit (IEHK) 2024](https://www.who.int/emergencies/emergency-health-kits/interagency-emergency-health-kit). 공식 HTML의 basic/supplementary 서비스 수준과 unit, 재사용 장비 별도 보급 및 소모품 재주문 구조. 수량·약품 리스트·치료 규칙을 차용하지 않음.
+- **S245** — [WHO — Noncommunicable diseases kit (NCDK) 2022](https://www.who.int/emergencies/emergency-health-kits/non-communicable-diseases-kit-2022). 공식 HTML의 만성질환 관리 지원, 의약품·cold chain·소모품·장비·측정기 모듈. 실제 처방·저장 시간/온도·대체약 판정으로 사용하지 않음.
+- **S246** — [American Red Cross — Make a First Aid Kit: What to Include](https://www.redcross.org/get-help/how-to-prepare-for-emergencies/anatomy-of-a-first-aid-kit.html). 공식 HTML의 가정/직장/자동차 등의 구급함, 붕대·거즈·장갑·체온계 등 구성품 구분과 교체/기한 확인. 추천 수량·용량·처치법은 적용하지 않음.
+- **S247** — [FDA — Expiration Dates: Questions and Answers](https://www.fda.gov/drugs/pharmaceutical-quality-resources/expiration-dates-questions-and-answers). 공식 HTML의 표시 보관 조건과 안정성·품질·기한의 관계. 실제 약품별 효능 감소/안전 시간이나 임의 기한 연장은 도출하지 않음.
+- **S248** — [WHO — TRS 1025 Annex 7: Good storage and distribution practices for medical products (2020-06-17)](https://www.who.int/publications/m/item/trs-1025-annex-7/). 공식 소개 HTML의 구매·보관·운송·유통 단계별 품질 위험. 연결 PDF 전문은 열람하지 않았고 세부 규정/임상 기준으로 전용하지 않음.
+- **S249** — [보건복지부 — 안전상비의약품 약국외 판매제도; 약사법 제44조(2026-11-27 시행)](https://www.mohw.go.kr/menu.es?mid=a10702040200). 복지부 공식 HTML의 지정 품목군과 등록판매자 제도, [국가법령정보센터 제44조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032073723)의 판매 원칙 및 예외. 게임 속 약품 접근 차이를 위한 맥락. 실제 법률 상담, 모든 제제의 분류/처방 판단 아님.
+- **S250** — [The Indie Stone — Location, Location (2026-04)](https://projectzomboid.com/blog/news/2026/04/location-location/). 공식 개발 기록의 장소별 loot 조정·특정 상점 loot story 시험 기능의 일관성 문제와 유보. 과거 개발 기록이지 현재판 전체 동작/계수 아님.

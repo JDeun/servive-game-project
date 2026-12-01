@@ -1,0 +1,368 @@
+{
+  "version": "U47-distribution-audit-v0.1",
+  "limits": "Authored fictional bounds, units and deterministic ledger only; no calibrated loot rates, real medicine decisions, actual product engine, save, participant or real-world data validation.",
+  "checks": [
+    "all historical 89 variants unchanged",
+    "all historical family semantics unchanged",
+    "unique family/variant IDs",
+    "20 baseline probe preserved; all additions deferred",
+    "separate medical study slice references valid deferred IDs",
+    "facility possibility sets refer to valid families",
+    "legacy refinement references resolve",
+    "initial generation invariant to traversal order/repeated enumeration",
+    "toy generation stays within declared bounds and valid IDs",
+    "reservation does not transfer inventory",
+    "cancel releases reservation without creating goods",
+    "second explicit reservation",
+    "dispatch moves finite source stock only into transit",
+    "NPC purchase reduces shared stock",
+    "arrival announcement creates no stock",
+    "explicit loss stays in ledger",
+    "only delivered quantity becomes available at shop",
+    "duplicate event cannot mint goods",
+    "insufficient stock rejection has no side effect",
+    "physical handover precedes possession",
+    "actual consumption recorded",
+    "quality-related unusable stock separated from consumption/loss",
+    "resource conservation at each accepted event",
+    "visiting/re-reading stock does not regenerate it",
+    "physical quantity distinct from compatible eligible fictional stock",
+    "no automatic substitution or access",
+    "uninspected public observation does not expose hidden compatibility/condition"
+  ],
+  "counts": {
+    "categories": 12,
+    "families": 51,
+    "variants": 159,
+    "added": 70,
+    "probe": 20,
+    "later": 139,
+    "careBefore": 6,
+    "careAfter": 50
+  },
+  "categories": [
+    {
+      "id": "water",
+      "name": "물·물 처리",
+      "before": 8,
+      "after": 9
+    },
+    {
+      "id": "food",
+      "name": "식량·식재료",
+      "before": 9,
+      "after": 16
+    },
+    {
+      "id": "clothing",
+      "name": "의복·신발",
+      "before": 21,
+      "after": 22
+    },
+    {
+      "id": "storage",
+      "name": "가방·보관·침구",
+      "before": 7,
+      "after": 11
+    },
+    {
+      "id": "power",
+      "name": "조명·전원",
+      "before": 6,
+      "after": 9
+    },
+    {
+      "id": "tools",
+      "name": "일반 공구·부품",
+      "before": 8,
+      "after": 16
+    },
+    {
+      "id": "care",
+      "name": "돌봄·위생",
+      "before": 6,
+      "after": 50
+    },
+    {
+      "id": "information",
+      "name": "통신·정보 매체",
+      "before": 8,
+      "after": 8
+    },
+    {
+      "id": "production",
+      "name": "생산·보존 자원",
+      "before": 4,
+      "after": 5
+    },
+    {
+      "id": "safety",
+      "name": "환경 보호·안전",
+      "before": 5,
+      "after": 5
+    },
+    {
+      "id": "exchange",
+      "name": "지급·접근 수단",
+      "before": 3,
+      "after": 3
+    },
+    {
+      "id": "personal",
+      "name": "개인·관계·여가",
+      "before": 4,
+      "after": 5
+    }
+  ],
+  "initialization": {
+    "seed": "toy-2026",
+    "rules": {
+      "A": {
+        "bottled-water.500ml": 3,
+        "ready-food.can": 2
+      },
+      "B": {
+        "ready-food.can": 4,
+        "hygiene.soap": 2
+      },
+      "C": {
+        "bottled-water.1l": 2
+      }
+    },
+    "generated": {
+      "A": {
+        "bottled-water.500ml": 2,
+        "ready-food.can": 2
+      },
+      "B": {
+        "ready-food.can": 4,
+        "hygiene.soap": 1
+      },
+      "C": {
+        "bottled-water.1l": 0
+      }
+    },
+    "reverse": {
+      "A": {
+        "bottled-water.500ml": 2,
+        "ready-food.can": 2
+      },
+      "B": {
+        "ready-food.can": 4,
+        "hygiene.soap": 1
+      },
+      "C": {
+        "bottled-water.1l": 0
+      }
+    }
+  },
+  "ledger": {
+    "initial": {
+      "source": 9,
+      "shop": 3,
+      "shelter": 2,
+      "npc": 0,
+      "transit": 0,
+      "consumed": 0,
+      "lost": 0,
+      "unavailable": 0
+    },
+    "history": [
+      {
+        "id": "reserve",
+        "state": {
+          "source": 9,
+          "shop": 3,
+          "shelter": 2,
+          "npc": 0,
+          "transit": 0,
+          "consumed": 0,
+          "lost": 0,
+          "unavailable": 0
+        },
+        "reserved": 2
+      },
+      {
+        "id": "cancel",
+        "state": {
+          "source": 9,
+          "shop": 3,
+          "shelter": 2,
+          "npc": 0,
+          "transit": 0,
+          "consumed": 0,
+          "lost": 0,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "reserve2",
+        "state": {
+          "source": 9,
+          "shop": 3,
+          "shelter": 2,
+          "npc": 0,
+          "transit": 0,
+          "consumed": 0,
+          "lost": 0,
+          "unavailable": 0
+        },
+        "reserved": 2
+      },
+      {
+        "id": "dispatch",
+        "state": {
+          "source": 7,
+          "shop": 3,
+          "shelter": 2,
+          "npc": 0,
+          "transit": 2,
+          "consumed": 0,
+          "lost": 0,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "npc-sale",
+        "state": {
+          "source": 7,
+          "shop": 1,
+          "shelter": 2,
+          "npc": 2,
+          "transit": 2,
+          "consumed": 0,
+          "lost": 0,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "arrival-announcement",
+        "state": {
+          "source": 7,
+          "shop": 1,
+          "shelter": 2,
+          "npc": 2,
+          "transit": 2,
+          "consumed": 0,
+          "lost": 0,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "transport-loss",
+        "state": {
+          "source": 7,
+          "shop": 1,
+          "shelter": 2,
+          "npc": 2,
+          "transit": 1,
+          "consumed": 0,
+          "lost": 1,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "arrival",
+        "state": {
+          "source": 7,
+          "shop": 2,
+          "shelter": 2,
+          "npc": 2,
+          "transit": 0,
+          "consumed": 0,
+          "lost": 1,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "handover",
+        "state": {
+          "source": 7,
+          "shop": 1,
+          "shelter": 3,
+          "npc": 2,
+          "transit": 0,
+          "consumed": 0,
+          "lost": 1,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "consume",
+        "state": {
+          "source": 7,
+          "shop": 1,
+          "shelter": 1,
+          "npc": 2,
+          "transit": 0,
+          "consumed": 2,
+          "lost": 1,
+          "unavailable": 0
+        },
+        "reserved": 0
+      },
+      {
+        "id": "unavailable",
+        "state": {
+          "source": 7,
+          "shop": 0,
+          "shelter": 1,
+          "npc": 2,
+          "transit": 0,
+          "consumed": 2,
+          "lost": 1,
+          "unavailable": 1
+        },
+        "reserved": 0
+      }
+    ],
+    "final": {
+      "source": 7,
+      "shop": 0,
+      "shelter": 1,
+      "npc": 2,
+      "transit": 0,
+      "consumed": 2,
+      "lost": 1,
+      "unavailable": 1
+    }
+  },
+  "medical": {
+    "lots": [
+      {
+        "id": "X1",
+        "profile": "fictional-care-A",
+        "units": 2,
+        "eligible": true,
+        "known": "label not checked"
+      },
+      {
+        "id": "X2",
+        "profile": "fictional-care-B",
+        "units": 3,
+        "eligible": true,
+        "known": "label not checked"
+      },
+      {
+        "id": "X3",
+        "profile": "fictional-care-A",
+        "units": 1,
+        "eligible": false,
+        "known": "label not checked"
+      }
+    ],
+    "fictionalMatchA": 2,
+    "observed": {
+      "packages": 3,
+      "units": 6,
+      "labels": "not checked"
+    }
+  }
+}

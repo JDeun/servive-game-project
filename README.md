@@ -189,3 +189,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U46 — 아이템 종류·기능적 추상화·구현 범위
 
 [연구 49](docs/49-item-taxonomy-and-abstraction-study.md) · [후보 카탈로그](docs/research-data/item-catalogue-candidates-2026-12-01.json): 12개 대분류/41개 기능군/89개 명시 변형의 연구 후보와 20개 첫 종이 비교 후보. 브랜드/표현·물리 규격·상태·사회 맥락을 분리한다. 독립 20개 단언이며 제품 구현/실물/사람 검증 아님. 동결 유지.
+
+### U47 — 물품 분포·의료/생활 카탈로그 확장
+
+[연구 50](docs/50-item-distribution-medical-and-supply-study.md) · [후보 카탈로그 v0.2](docs/research-data/item-catalogue-candidates-v0.2-2026-12-01.json) · [시설 후보](docs/research-data/facility-distribution-candidates-2026-12-01.json). 12개 대분류/51개 기능군/159개 변형 후보(+70), 기존 89 ID 및 probe 20 유지. 의료/위생 6→50, 새 항목 later, 의료 비교 10개 별도. 12개 시설 후보 및 독립 27개 단언은 제품/사람 검증 아님. 기존 개발 동결 유지.

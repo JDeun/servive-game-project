@@ -157,3 +157,7 @@ GS1의 유통 상품 식별은 구매·규제·공급망에서 구별할 필요�
 - **S241** — [The Indie Stone, Build 41 Released (2021-12) 및 Mist Me (2018-11)](https://projectzomboid.com/blog/news/2021/12/project-zomboid-build-41-released/). 공식 출시 기록의 의복·가방 시각 표현·온도·수선·인벤토리 및 장소별 루팅. 앞선 [Mist Me](https://projectzomboid.com/blog/news/2018/11/mist-me/)의 레이어와 의복 조합 개발 설명. 현행 B42 전체 규칙 미확인.
 - **S242** — [Hinterland, Resolute Outfitter, v.393, 2016-12-19](https://www.thelongdark.com/time-capsule/resolute-outfitter/). 과거 공식 Time Capsule의 의복 레이어·보온/방수·무게·내구·활동성 및 젖음/건조. 실제 보온/생리 계수나 현행 판본 수치가 아님.
 - **S243** — [GS1, GTIN FAQ (2024-08-30 수정)](https://support.gs1.org/support/solutions/articles/43000734072-i-ve-changed-a-product-a-little-bit-can-i-keep-using-its-gs1-gtin-). 유통 상품의 식별이 구매·규제·공급망 필요에 따라 달라지는 근거. [GTIN 정의 FAQ](https://support.gs1.org/support/solutions/articles/43000734283-what-is-a-global-trade-item-number-gtin-)도 확인. 게임 아이템의 동일성 기준과 같지 않다는 해석만 사용. PDF 표준은 본 연구 근거로 사용하지 않음.
+
+## U47 후속 — 분포와 카탈로그 v0.2
+
+[연구 50](50-item-distribution-medical-and-supply-study.md)에서 의료/생활 후보 및 유한 재고·분포를 확장했다. [v0.2](research-data/item-catalogue-candidates-v0.2-2026-12-01.json). 12개 대분류/51개 기능군/159개 변형 후보(+70), 기존 89 ID 및 probe 20 유지. 의료/위생 6→50, 새 항목 later, 의료 비교 10개 별도. 12개 시설 후보 및 독립 27개 단언은 제품/사람 검증 아님. 원 v0.1/검증 자료는 역사적 입력으로 보존한다.
