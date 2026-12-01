@@ -1,0 +1,298 @@
+{
+  "manifest": [
+    {
+      "id": "KR-A",
+      "repository": "urbantraverse/map3d-korea",
+      "commit": "6b82055b831847c22ef0f35bb23dbede78659a0b",
+      "path": "pilots/daechang-dong/daechang_joined.geojson",
+      "blob": "c510d7822b8346822b071b70b4985d8e16723a66",
+      "scope": "published joined building sample; publisher describes pilot 2026-07-09; original acquisition timestamps not independently verified"
+    },
+    {
+      "id": "KR-B",
+      "repository": "urbantraverse/map3d-korea",
+      "commit": "6b82055b831847c22ef0f35bb23dbede78659a0b",
+      "path": "pilots/munhwa-dong/munhwa_joined_v2.geojson",
+      "blob": "e2f0d81aec5a17fe0e303ff215f6951dc44f8179",
+      "scope": "published joined building sample v2; not the v3 or legacy result; original acquisition timestamps not independently verified"
+    },
+    {
+      "id": "OSM-H",
+      "repository": "tyrasd/osmtogeojson",
+      "commit": "c97381a0c86c0a021641dd47d7bea01fb5514716",
+      "path": "test-cli/data/map.json",
+      "blob": "1c9725f2007be8fc3e143a4619d33fc306935280",
+      "scope": "historical Overpass-format test fixture with OSM timestamp/copyright; not Korea and not live data"
+    }
+  ],
+  "policy": {
+    "registeredPurpose": {
+      "단독주택": "facility.home",
+      "공동주택": "facility.home",
+      "업무시설": "facility.office",
+      "종교시설": "facility.religious"
+    },
+    "note": "Conservative exact string crosswalk to registered-purpose context only. No physical form, active operation, stock, occupancy, access, interior or rights inferred. Broad 근린생활/노유자/교육연구 not enough to assign specific functions. Not empirical mapping accuracy."
+  },
+  "acquisition": {
+    "directNetwork": "Overpass and raw.githubusercontent.com DNS failure in execution environment",
+    "connector": "Three public pinned file bodies parsed successfully; returned blob ids checked, not independently hash-computed",
+    "rawCommitted": false
+  },
+  "version": "U56-public-geodata-sample-audit-v0.1",
+  "scope": "Three pinned public files read and parsed; derived Korean building join samples and historical non-Korean Overpass test fixture. Aggregate counts, no individual IDs, coordinates, names, or property-level rows. No empirical truth accuracy, actual GIS topology/CRS conversion, local road/POI/DEM acquisition, access/safety/stock inference, product or participant validation.",
+  "checks": [
+    "registered-purpose targets resolve in existing catalogue",
+    "KR-A parsed FeatureCollection",
+    "KR-A registered-purpose classification partition",
+    "KR-A per-record geometry checks",
+    "KR-B parsed FeatureCollection",
+    "KR-B registered-purpose classification partition",
+    "KR-B per-record geometry checks",
+    "pinned sample record counts",
+    "registry identifiers distinct within each joined file",
+    "parcel IDs are not unique building identifiers",
+    "registered use not converted into physical form",
+    "historical Overpass fixture metadata",
+    "unique typed OSM element IDs",
+    "historical fixture candidate counts",
+    "OSM role and form partitions",
+    "no actual movement or access graph inferred from historical sample"
+  ],
+  "krA": {
+    "records": 176,
+    "geometryTypes": {
+      "MultiPolygon": 176
+    },
+    "geometryChecks": {
+      "structuralPass": 176,
+      "structuralReview": 0,
+      "rings": 176,
+      "positions": 1960,
+      "zeroAreaRings": 0,
+      "orientationMismatches": 176,
+      "identicalGeometryTextExtraRecords": 0
+    },
+    "registeredPurpose": {
+      "단독주택": 157,
+      "제1종근린생활시설": 8,
+      "공동주택": 6,
+      "제2종근린생활시설": 2,
+      "노유자시설": 1,
+      "업무시설": 1,
+      "종교시설": 1
+    },
+    "candidateContext": {
+      "facility.home": 163,
+      "review": 11,
+      "facility.office": 1,
+      "facility.religious": 1
+    },
+    "mapped": 165,
+    "review": 11,
+    "exactFormAssigned": 0,
+    "currentOperationKnown": 0,
+    "missing": {
+      "mainPurps": {
+        "absent": 0,
+        "zero": 0
+      },
+      "strct": {
+        "absent": 0,
+        "zero": 0
+      },
+      "useAprYear": {
+        "absent": 50,
+        "zero": 0
+      },
+      "grndFlr": {
+        "absent": 0,
+        "zero": 0
+      },
+      "ugrndFlr": {
+        "absent": 0,
+        "zero": 151
+      },
+      "totArea": {
+        "absent": 0,
+        "zero": 1
+      },
+      "height_m": {
+        "absent": 0,
+        "zero": 0
+      },
+      "match_via": {
+        "absent": 0,
+        "zero": 0
+      }
+    },
+    "identity": {
+      "parcel": {
+        "present": 176,
+        "unique": 169,
+        "duplicateGroups": 6,
+        "rowsInDuplicateGroups": 13
+      },
+      "registry": {
+        "present": 176,
+        "unique": 176,
+        "duplicateGroups": 0,
+        "rowsInDuplicateGroups": 0
+      },
+      "spatial": {
+        "present": 176,
+        "unique": 176,
+        "duplicateGroups": 0,
+        "rowsInDuplicateGroups": 0
+      }
+    },
+    "multiPairFlag": 104,
+    "matchVia": {
+      "pnu": 175,
+      "road": 1
+    }
+  },
+  "krB": {
+    "records": 199,
+    "geometryTypes": {
+      "MultiPolygon": 199
+    },
+    "geometryChecks": {
+      "structuralPass": 199,
+      "structuralReview": 0,
+      "rings": 199,
+      "positions": 1941,
+      "zeroAreaRings": 0,
+      "orientationMismatches": 199,
+      "identicalGeometryTextExtraRecords": 0
+    },
+    "registeredPurpose": {
+      "단독주택": 184,
+      "공동주택": 7,
+      "제1종근린생활시설": 4,
+      "제2종근린생활시설": 3,
+      "교육연구시설": 1
+    },
+    "candidateContext": {
+      "facility.home": 191,
+      "review": 8
+    },
+    "mapped": 191,
+    "review": 8,
+    "exactFormAssigned": 0,
+    "currentOperationKnown": 0,
+    "missing": {
+      "mainPurps": {
+        "absent": 0,
+        "zero": 0
+      },
+      "strct": {
+        "absent": 0,
+        "zero": 0
+      },
+      "useAprYear": {
+        "absent": 37,
+        "zero": 0
+      },
+      "grndFlr": {
+        "absent": 0,
+        "zero": 0
+      },
+      "ugrndFlr": {
+        "absent": 0,
+        "zero": 173
+      },
+      "totArea": {
+        "absent": 0,
+        "zero": 0
+      },
+      "height_m": {
+        "absent": 0,
+        "zero": 0
+      },
+      "match_via": {
+        "absent": 199,
+        "zero": 0
+      }
+    },
+    "identity": {
+      "parcel": {
+        "present": 199,
+        "unique": 193,
+        "duplicateGroups": 5,
+        "rowsInDuplicateGroups": 11
+      },
+      "registry": {
+        "present": 199,
+        "unique": 199,
+        "duplicateGroups": 0,
+        "rowsInDuplicateGroups": 0
+      },
+      "spatial": {
+        "present": 199,
+        "unique": 199,
+        "duplicateGroups": 0,
+        "rowsInDuplicateGroups": 0
+      }
+    },
+    "multiPairFlag": 80,
+    "matchVia": {
+      "missing": 199
+    }
+  },
+  "crossSampleOverlap": {
+    "pnu": 0,
+    "mgmBldrgstPk": 0,
+    "bd_mgt_sn": 0
+  },
+  "combined": {
+    "records": 375,
+    "mapped": 356,
+    "review": 19,
+    "structuralPass": 375,
+    "yearMissing": 87,
+    "multiPairFlag": 184,
+    "parcelGroupsWithinFiles": 362
+  },
+  "osm": {
+    "nodeCount": 71,
+    "wayCount": 22,
+    "relationCount": 3,
+    "distinctTypeIds": 96,
+    "roads": {
+      "ways": 8,
+      "roleMapped": 8,
+      "roleReview": 0,
+      "roleTags": {
+        "pedestrian": 5,
+        "service": 2,
+        "footway": 1
+      },
+      "surfaceTags": {
+        "missing": 8
+      },
+      "accessPresent": 1,
+      "onewayPresent": 1,
+      "explicitSharedNodeCount": 8,
+      "gameEdgesGenerated": 0
+    },
+    "buildings": {
+      "ways": 9,
+      "formMapped": 1,
+      "formReview": 8,
+      "formTags": {
+        "yes": 7,
+        "school": 1,
+        "terrace": 1
+      },
+      "closedNodeRefSequence": 9
+    },
+    "poiTaggedObjects": 4,
+    "missingWayNodeReferences": 108,
+    "missingRelationMemberReferences": 36,
+    "allNodeCoordinatesFinite": true,
+    "timestamp": "2014-03-13T12:44:02Z",
+    "sourceAttribution": "© OpenStreetMap contributors, ODbL 1.0",
+    "koreanSample": false
+  }
+}

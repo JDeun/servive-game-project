@@ -69,3 +69,7 @@ L0~L3 및 R00의 기존 게이트 유지. 이번에는 실제 지도 표본 취�
 - **S309** — [국토지리정보원 DEM 메타데이터](https://www.data.go.kr/catalog/15059920/fileData.json). 기존 S302의 공개 메타데이터 재확인. IMG 제공·이용허락범위 제한 없음 표기 및 플랫폼 다운로드 안내. 실제 파일/기준면/해상도·이용 조건 전체 검증 없음.
 - **S310** — [DongsooJung/smart-city-gis 공개 스냅샷 메타데이터](https://github.com/DongsooJung/smart-city-gis/blob/74545e210644b35a3eb2fa246898ca3f1d127bf0/data/actual/metadata.json). 고정 커밋의 2026-10-31 수집 메타데이터 실제 읽음. 저자가 보고한 9601 POI 노드/15574 그래프 노드/18820 간선과 무방향·선택된 도로 및 접근/교차 미검증의 한계. 원본 POI/그래프는 크기 제한으로 읽지 못함. 실제 지도/검증 수로 계상하지 않음. OSM 기여자 ODbL 표기 확인; 코드 MIT와 별도.
 - **S311** — [OpenStreetMap Wiki Elements / building / building:use](https://wiki.openstreetmap.org/wiki/Element). 노드/way/relation과 태그, [building](https://wiki.openstreetmap.org/wiki/Key:building)·[building:use](https://wiki.openstreetmap.org/wiki/Key:building:use)의 형태/현재 용도 차이. 기존 S157/S158/S298 등 재사용; 공식/커뮤니티 태그 문서로 실제 국내 매핑 정확도를 입증하지 않음.
+
+## U56 후속 — 공개 표본 읽기 성공, 통합 지도는 미완료
+
+[연구 59](59-public-geodata-sample-quality-study.md). 국내 공개 결합 건축물 375개 레코드(등록 용도 맥락 356, 검토 19) 및 비한국 역사적 OSM 71/22/3개 node/way/relation 본문 읽기·집계. 독립 16개 단언. 직접 API/동일 지역 원본·실제 정확도/위상·제품/사람 미검증. U55의 원본 미취득 및 합성 검증 기록은 당시 사실로 보존. 제3자 파일 본문 취득을 원본 API 직접 수집이나 실제 통합 지도 검증으로 바꾸지 않는다.

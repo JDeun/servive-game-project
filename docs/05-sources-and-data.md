@@ -547,3 +547,13 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S309** — [국토지리정보원 DEM 메타데이터](https://www.data.go.kr/catalog/15059920/fileData.json). 기존 S302의 공개 메타데이터 재확인. IMG 제공·이용허락범위 제한 없음 표기 및 플랫폼 다운로드 안내. 실제 파일/기준면/해상도·이용 조건 전체 검증 없음.
 - **S310** — [DongsooJung/smart-city-gis 공개 스냅샷 메타데이터](https://github.com/DongsooJung/smart-city-gis/blob/74545e210644b35a3eb2fa246898ca3f1d127bf0/data/actual/metadata.json). 고정 커밋의 2026-10-31 수집 메타데이터 실제 읽음. 저자가 보고한 9601 POI 노드/15574 그래프 노드/18820 간선과 무방향·선택된 도로 및 접근/교차 미검증의 한계. 원본 POI/그래프는 크기 제한으로 읽지 못함. 실제 지도/검증 수로 계상하지 않음. OSM 기여자 ODbL 표기 확인; 코드 MIT와 별도.
 - **S311** — [OpenStreetMap Wiki Elements / building / building:use](https://wiki.openstreetmap.org/wiki/Element). 노드/way/relation과 태그, [building](https://wiki.openstreetmap.org/wiki/Key:building)·[building:use](https://wiki.openstreetmap.org/wiki/Key:building:use)의 형태/현재 용도 차이. 기존 S157/S158/S298 등 재사용; 공식/커뮤니티 태그 문서로 실제 국내 매핑 정확도를 입증하지 않음.
+
+## U56 추가 자료 — 실제 공개 지리 표본 (2026-12-01)
+
+[연구 59](59-public-geodata-sample-quality-study.md)의 취득/검증 범위. 기존 S304 재사용.
+
+- **S312** — [urbantraverse/map3d-korea — 공개 건축HUB×VWorld 결합 파일](https://github.com/urbantraverse/map3d-korea/tree/6b82055b831847c22ef0f35bb23dbede78659a0b). README 및 고정 커밋의 두 실제 GeoJSON 파일을 읽음. README에 건축HUB와 VWorld LT_C_SPBD를 PNU 등으로 조인한다고 설명. 첫째 파일과 v2를 선택(읽기 가능한 크기); 원본 API/일시·조인 알고리즘/전체 모집단/실제 현장 검증 없음. 저장소의 코드·데이터 재배포 허락을 확정하지 않음.
+- **S313** — [국토교통부 건축HUB 건축물대장정보 서비스](https://www.data.go.kr/data/15134735/openapi.do). 공식 메타데이터에서 REST JSON/XML, 표제부·층별개요 등 속성, 월간 갱신, 이용허락범위 제한 없음 표기(2026-07-10 수정)를 확인. API 키/실제 응답 미취득. 결합된 VWorld 데이터의 이용 조건을 별도로 확인해야 함.
+- **S314** — [IETF RFC 7946 — The GeoJSON Format (2016-08)](https://www.rfc-editor.org/rfc/rfc7946.html). Polygon/MultiPolygon의 ring 구조·닫힘·위경도 순서·WGS84와 winding 규칙 참고. 전체 지리 위상 검사나 CRS 확인을 대신하지 않음.
+- **S315** — [tyrasd/osmtogeojson — historical Overpass test data](https://github.com/tyrasd/osmtogeojson/blob/c97381a0c86c0a021641dd47d7bea01fb5514716/test-cli/data/map.json). 고정 커밋의 파일 본문 직접 읽고 JSON 파싱. 파일 자체의 Overpass API generator 및 2014-03-13T12:44:02Z OSM base timestamp와 ODbL 표시 확인. 한국 표본 아님. 실제 현재/전체 지역 완전성 및 원본 수집 질의 미검증. © OpenStreetMap contributors, ODbL 1.0.
+- **S316** — [OpenStreetMap copyright](https://www.openstreetmap.org/copyright). 기존 S304의 원본 ODbL 및 출처표시 원칙 재사용. 제3자 코드 라이선스와 데이터 라이선스 별도.

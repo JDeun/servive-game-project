@@ -225,3 +225,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U55 — 실제 지리 취득과 가상 세계 변환
 
 [연구 58](docs/58-geodata-acquisition-and-world-conversion-study.md) · [교차표](docs/research-data/geodata-crosswalk-candidates-2026-12-01.json) · [검증 기록](docs/research-data/geodata-crosswalk-verification-2026-12-01.json). 실제 지역 지리 표본 취득 실패(DNS/웹 접근/대체 스냅샷 파일 용량), 공식 피복 통계 분류 열 41개 중 27개 가상 맥락 후보/14개 보류, 합성 태그·연결 및 참조 21개 독립 단언. 실제 객체 매핑률/경로/제품·사람 검증 아님. 개발 동결 유지.
+
+### U56 — 공개 지리 표본 품질
+
+[연구 59](docs/59-public-geodata-sample-quality-study.md) · [실측 집계/검증 기록](docs/research-data/public-geodata-sample-verification-2026-12-01.json). 국내 공개 결합 건축물 375개 레코드(등록 용도 맥락 356, 검토 19) 및 비한국 역사적 OSM 71/22/3개 node/way/relation 본문 읽기·집계. 독립 16개 단언. 직접 API/동일 지역 원본·실제 정확도/위상·제품/사람 미검증. 개발 동결 유지.
