@@ -358,3 +358,7 @@ Protomaps, [PMTiles Concepts](https://docs.protomaps.com/pmtiles/). 타일 아�
 
 ### S166
 OpenStreetMap, [Copyright and License](https://www.openstreetmap.org/copyright). ODbL·출처 및 데이터 사용 조건. S66 계열의 재확인. 구체 제품의 권리 검수·개별 공급 계약이 완료됐다는 뜻이 아니다.
+
+## U48 후속 — 이동 모드와 거점
+
+[연구 51](51-shelter-mobility-and-relocation-study.md)의 장소/서비스·수용, 차량/탑승/화물 단일 위치 및 모드별 그래프, 노드 경계 전환과 에너지/시간을 기존 공간 계약에 연결한다. 실제 지도/중간 구간/저장 구현 미검증. 현실 GPS 비강제 원칙과 기존 사례 유지.

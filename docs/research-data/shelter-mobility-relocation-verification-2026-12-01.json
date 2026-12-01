@@ -1,0 +1,1136 @@
+{
+  "version": "U48-shelter-mobility-relocation-v0.1",
+  "limits": "Hand-authored abstract support units, loads, space, times and routes. No real occupancy, safe vehicle limits, physiological rates, traffic, probabilities, product execution or human observations. No complete pathfinding/packing/clinical/engineering model.",
+  "checks": [
+    "available space and services can meet four authored needs",
+    "same beds, fewer water services",
+    "all beds occupied does not imply adequate service",
+    "access distinct from nominal physical space",
+    "one service can fail while another works",
+    "per-service demand and allocation partition",
+    "two occupants and assigned cargo fit authored limits",
+    "adding a passenger can reduce remaining cargo allowance",
+    "cargo space can bind independently of load",
+    "seat count independently constrains",
+    "installed asset cannot be loaded without separate removal action",
+    "same instance cannot be loaded twice",
+    "normal vehicle itinerary consumes time and energy",
+    "autonomous companion refusal preserved",
+    "arrival does not move left-behind or parked cargo into shelter",
+    "failure at defined waypoint changes mode and retains spent costs",
+    "only explicitly unloaded items follow actor",
+    "arrival and admission separated; other person not auto-admitted",
+    "physical arrival is not settlement",
+    "agreement alone does not remove cargo/load constraint",
+    "untraversed leg does not consume energy or grant arrival",
+    "insufficient next-leg energy can require mode switch",
+    "every defined asset retains exactly one location reference",
+    "elapsed time monotone and no free refueling"
+  ],
+  "shelters": {
+    "working": {
+      "people": 4,
+      "access": 4,
+      "supply": {
+        "sleep": 6,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "fulfilled": {
+        "sleep": 4,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "unmet": {
+        "sleep": 0,
+        "water": 0,
+        "sanitation": 0,
+        "heat": 0
+      }
+    },
+    "waterShort": {
+      "people": 4,
+      "access": 4,
+      "supply": {
+        "sleep": 6,
+        "water": 2,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "fulfilled": {
+        "sleep": 4,
+        "water": 2,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "unmet": {
+        "sleep": 0,
+        "water": 2,
+        "sanitation": 0,
+        "heat": 0
+      }
+    },
+    "crowded": {
+      "people": 6,
+      "access": 6,
+      "supply": {
+        "sleep": 6,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "fulfilled": {
+        "sleep": 6,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "unmet": {
+        "sleep": 0,
+        "water": 2,
+        "sanitation": 2,
+        "heat": 2
+      }
+    },
+    "restricted": {
+      "people": 4,
+      "access": 2,
+      "supply": {
+        "sleep": 6,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 4
+      },
+      "fulfilled": {
+        "sleep": 2,
+        "water": 2,
+        "sanitation": 2,
+        "heat": 2
+      },
+      "unmet": {
+        "sleep": 2,
+        "water": 2,
+        "sanitation": 2,
+        "heat": 2
+      }
+    },
+    "cold": {
+      "people": 4,
+      "access": 4,
+      "supply": {
+        "sleep": 6,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 0
+      },
+      "fulfilled": {
+        "sleep": 4,
+        "water": 4,
+        "sanitation": 4,
+        "heat": 0
+      },
+      "unmet": {
+        "sleep": 0,
+        "water": 0,
+        "sanitation": 0,
+        "heat": 4
+      }
+    }
+  },
+  "items": {
+    "W": {
+      "load": 2,
+      "space": 2
+    },
+    "M": {
+      "load": 1,
+      "space": 1
+    },
+    "K": {
+      "load": 1,
+      "space": 1
+    },
+    "F": {
+      "load": 3,
+      "space": 3
+    },
+    "L": {
+      "load": 2,
+      "space": 2,
+      "installed": true
+    }
+  },
+  "vehicle": {
+    "seats": 3,
+    "payload": 12,
+    "space": 6,
+    "energy": 5
+  },
+  "actors": {
+    "P": {
+      "load": 3,
+      "carry": 2,
+      "consent": true
+    },
+    "C": {
+      "load": 3,
+      "carry": 1,
+      "consent": true
+    },
+    "D": {
+      "load": 3,
+      "carry": 2,
+      "consent": false
+    }
+  },
+  "loads": {
+    "two": {
+      "eligible": true,
+      "passengers": [
+        "P",
+        "C"
+      ],
+      "cargo": [
+        "W",
+        "M",
+        "K"
+      ],
+      "peopleLoad": 6,
+      "cargoLoad": 4,
+      "cargoSpace": 4,
+      "reasons": []
+    },
+    "three": {
+      "eligible": false,
+      "passengers": [
+        "P",
+        "C",
+        "D"
+      ],
+      "cargo": [
+        "W",
+        "M",
+        "K"
+      ],
+      "peopleLoad": 9,
+      "cargoLoad": 4,
+      "cargoSpace": 4,
+      "reasons": [
+        "load"
+      ]
+    },
+    "space": {
+      "eligible": false,
+      "passengers": [
+        "P"
+      ],
+      "cargo": [
+        "W",
+        "F"
+      ],
+      "peopleLoad": 3,
+      "cargoLoad": 5,
+      "cargoSpace": 5,
+      "reasons": [
+        "space"
+      ]
+    },
+    "installed": {
+      "eligible": false,
+      "passengers": [
+        "P",
+        "C"
+      ],
+      "cargo": [
+        "L"
+      ],
+      "peopleLoad": 6,
+      "cargoLoad": 2,
+      "cargoSpace": 2,
+      "reasons": [
+        "installed"
+      ]
+    },
+    "seat": {
+      "eligible": false,
+      "passengers": [
+        "P",
+        "C",
+        "D"
+      ],
+      "cargo": [],
+      "peopleLoad": 9,
+      "cargoLoad": 0,
+      "cargoSpace": 0,
+      "reasons": [
+        "seats"
+      ]
+    },
+    "duplicate": {
+      "eligible": false,
+      "passengers": [
+        "P"
+      ],
+      "cargo": [
+        "M",
+        "M"
+      ],
+      "peopleLoad": 3,
+      "cargoLoad": 2,
+      "cargoSpace": 2,
+      "reasons": [
+        "duplicate"
+      ]
+    }
+  },
+  "routes": {
+    "H_Q": {
+      "car": {
+        "time": 20,
+        "energy": 3
+      },
+      "walk": {
+        "time": 45,
+        "energy": 0
+      }
+    },
+    "Q_B": {
+      "car": {
+        "time": 15,
+        "energy": 2
+      },
+      "walk": {
+        "time": 30,
+        "energy": 0
+      }
+    }
+  },
+  "trips": {
+    "normal": {
+      "time": 47,
+      "energy": 0,
+      "vehicleAt": "B",
+      "working": true,
+      "people": {
+        "P": "B-shelter",
+        "C": "B-shelter",
+        "D": "H"
+      },
+      "assets": {
+        "W": "car",
+        "M": "car",
+        "K": "car",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "load-and-board",
+          "time": 5,
+          "energy": 5,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-Q",
+          "time": 25,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-B",
+          "time": 40,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "alight-B",
+          "time": 42,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "B-exterior",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "separate-admission",
+          "time": 47,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "B-shelter",
+            "C": "B-shelter",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": true,
+        "passengers": [
+          "P",
+          "C"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 6,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": []
+      },
+      "admitted": [
+        "P",
+        "C"
+      ]
+    },
+    "broken": {
+      "time": 65,
+      "energy": 2,
+      "vehicleAt": "Q",
+      "working": false,
+      "people": {
+        "P": "B-shelter",
+        "C": "B-shelter",
+        "D": "H"
+      },
+      "assets": {
+        "W": "car",
+        "M": "P",
+        "K": "P",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "load-and-board",
+          "time": 5,
+          "energy": 5,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-Q",
+          "time": 25,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "authored-failure-at-Q",
+          "time": 25,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": false,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "unload-selected-at-Q",
+          "time": 30,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": false,
+          "people": {
+            "P": "Q",
+            "C": "Q",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "P",
+            "K": "P",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "walk-arrive-B",
+          "time": 60,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": false,
+          "people": {
+            "P": "B-exterior",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "P",
+            "K": "P",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "separate-admission",
+          "time": 65,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": false,
+          "people": {
+            "P": "B-shelter",
+            "C": "B-shelter",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "P",
+            "K": "P",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": true,
+        "passengers": [
+          "P",
+          "C"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 6,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": []
+      },
+      "admitted": [
+        "P",
+        "C"
+      ]
+    },
+    "onePlace": {
+      "time": 47,
+      "energy": 0,
+      "vehicleAt": "B",
+      "working": true,
+      "people": {
+        "P": "B-shelter",
+        "C": "B-exterior",
+        "D": "H"
+      },
+      "assets": {
+        "W": "car",
+        "M": "car",
+        "K": "car",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "load-and-board",
+          "time": 5,
+          "energy": 5,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-Q",
+          "time": 25,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-B",
+          "time": 40,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "alight-B",
+          "time": 42,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "B-exterior",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "separate-admission",
+          "time": 47,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "B-shelter",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": true,
+        "passengers": [
+          "P",
+          "C"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 6,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": []
+      },
+      "admitted": [
+        "P"
+      ]
+    },
+    "none": {
+      "time": 47,
+      "energy": 0,
+      "vehicleAt": "B",
+      "working": true,
+      "people": {
+        "P": "B-exterior",
+        "C": "B-exterior",
+        "D": "H"
+      },
+      "assets": {
+        "W": "car",
+        "M": "car",
+        "K": "car",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "load-and-board",
+          "time": 5,
+          "energy": 5,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-Q",
+          "time": 25,
+          "energy": 2,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-B",
+          "time": 40,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "alight-B",
+          "time": 42,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "B-exterior",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "separate-admission",
+          "time": 47,
+          "energy": 0,
+          "vehicleAt": "B",
+          "working": true,
+          "people": {
+            "P": "B-exterior",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": true,
+        "passengers": [
+          "P",
+          "C"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 6,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": []
+      },
+      "admitted": []
+    },
+    "thirdConsent": {
+      "time": 0,
+      "energy": 5,
+      "vehicleAt": "H",
+      "working": true,
+      "people": {
+        "P": "H",
+        "C": "H",
+        "D": "H"
+      },
+      "assets": {
+        "W": "H",
+        "M": "H",
+        "K": "H",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "loading-rejected",
+          "time": 0,
+          "energy": 5,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "H",
+            "C": "H",
+            "D": "H"
+          },
+          "assets": {
+            "W": "H",
+            "M": "H",
+            "K": "H",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": false,
+        "passengers": [
+          "P",
+          "C",
+          "D"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 9,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": [
+          "load"
+        ]
+      },
+      "admitted": []
+    },
+    "lowEnergy": {
+      "time": 5,
+      "energy": 2,
+      "vehicleAt": "H",
+      "working": true,
+      "people": {
+        "P": "car",
+        "C": "car",
+        "D": "H"
+      },
+      "assets": {
+        "W": "car",
+        "M": "car",
+        "K": "car",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "load-and-board",
+          "time": 5,
+          "energy": 2,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "insufficient-energy-at-H",
+          "time": 5,
+          "energy": 2,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": true,
+        "passengers": [
+          "P",
+          "C"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 6,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": []
+      },
+      "admitted": []
+    },
+    "secondLegEnergy": {
+      "time": 65,
+      "energy": 1,
+      "vehicleAt": "Q",
+      "working": true,
+      "people": {
+        "P": "B-shelter",
+        "C": "B-shelter",
+        "D": "H"
+      },
+      "assets": {
+        "W": "car",
+        "M": "P",
+        "K": "P",
+        "F": "H",
+        "L": "H-installed"
+      },
+      "history": [
+        {
+          "event": "load-and-board",
+          "time": 5,
+          "energy": 4,
+          "vehicleAt": "H",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "car-arrive-Q",
+          "time": 25,
+          "energy": 1,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "car",
+            "C": "car",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "car",
+            "K": "car",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "unload-selected-at-Q",
+          "time": 30,
+          "energy": 1,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "Q",
+            "C": "Q",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "P",
+            "K": "P",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "walk-arrive-B",
+          "time": 60,
+          "energy": 1,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "B-exterior",
+            "C": "B-exterior",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "P",
+            "K": "P",
+            "F": "H",
+            "L": "H-installed"
+          }
+        },
+        {
+          "event": "separate-admission",
+          "time": 65,
+          "energy": 1,
+          "vehicleAt": "Q",
+          "working": true,
+          "people": {
+            "P": "B-shelter",
+            "C": "B-shelter",
+            "D": "H"
+          },
+          "assets": {
+            "W": "car",
+            "M": "P",
+            "K": "P",
+            "F": "H",
+            "L": "H-installed"
+          }
+        }
+      ],
+      "boarding": {
+        "eligible": true,
+        "passengers": [
+          "P",
+          "C"
+        ],
+        "cargo": [
+          "W",
+          "M",
+          "K"
+        ],
+        "peopleLoad": 6,
+        "cargoLoad": 4,
+        "cargoSpace": 4,
+        "reasons": []
+      },
+      "admitted": [
+        "P",
+        "C"
+      ]
+    }
+  }
+}
