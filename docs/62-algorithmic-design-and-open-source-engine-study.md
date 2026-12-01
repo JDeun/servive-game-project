@@ -1,5 +1,7 @@
 # U80 — 알고리즘·기술 설계 단계 및 오픈소스 엔진/AI 후보 연구 v0.1
 
+**U89 연결:** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)와 [선택적 프로필 DDL](research-data/catalogue-research-profiles-schema.sql)을 추가하고 기존 빌더의 `--profiles` 경로로 [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)를 생성했다. 정의와 표본 모델·조건부 주장·출처별 불일치를 분리했다. 제품 인스턴스/상태 엔진은 구현하지 않았으며 T01/T03/T05/T06의 연구 입력으로만 연결한다. 무프로필 경로의 U88 DB 바이트 재현을 확인했다.
+
 **U88 연결:** [카탈로그 연구68](68-catalogue-database-and-korean-equipment-study.md)·[#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에서 정규화된 연구용 SQLite 스키마/빌더를 실행했다. 후보 정의·관계·출처·주장·범위 조정의 가져오기이며 제품 권위 상태·실물 재고·저장/재생 엔진을 구현한 결과가 아니다. T01/T03/T05/T06 후속 계약과 U21 동결 유지.
 
 **U83 기술 범위 정정:** [U83 범위 정정](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md#u83--사용자-결정-생존-중심-범위-정정). T06/T09의 경제·생계는 유한 기존 재고/획득·이전·품질/소비·간단 수리/제작·조건부 공급/서비스 회복·관계/이동/거점 유지에 한정. T03에 지역 조건부 추상 채집/수렵을 검토하고 농어업·축산/양식/자급 생산·상세 생태 모델을 구현/알고리즘 후보에서 제외. 무한 경제 구축을 목표로 하지 않는다. 기존 후보·기술 게이트와 U21 동결 유지.
@@ -86,3 +88,11 @@ T01~10은 신규 기술 단계의 별도 연구 장부. R01~12를 재개하거�
 연결별 FK 활성화·FK 검사·SQLite 무결성 검사를 분리하고 종류+기존ID, 원본hash/pointer, 부모/구성 관계, F/I 근거·H 비승격, null/물리수치 단위, U83 override를 검사했다. 실제 원본의 Git blob 매니페스트를 고정해 내용이 달라지면 같은 커밋 출처로 가져오지 않는다. 이번 실행은 연구 데이터 무결성 검증이며 SQLite의 최종 제품 적합성·성능 비교를 완료하지 않는다.
 
 후속 책임은 T01의 정의/규격/실물/관측 구분, T03의 공통 행동·전제·소모·호환, T05의 지역/시설 바인딩과 유한 초기 자산, T06의 서비스·실제 예약/인계·부분 운영이다. 새 카탈로그 행만으로 실제 소유·재고·전원·허가·접근이나 행동 성공을 생성하지 않는다. T01~10의 사전 설계 체크를 이 연구 DB만으로 완료 처리하지 않는다.
+
+## U89 — 출처별 사양과 호환 주장 보존
+
+별도 `product_profile`, `profile_assertion`, `profile_assertion_evidence`, `profile_discrepancy`, `profile_discrepancy_member`를 추가했다. `profile_id + predicate`를 유일키로 만들지 않아 다른 모드·대상·출처의 주장이 서로 덮어써지지 않는다. 값/단위·한계/근사·측정 기준·구성/환경·문서 범위·축 순서·날짜를 보존하며 미확인 값은 null이다.
+
+`--profiles` 선택 경로는 U88 확장 blob을 추가 고정하고 U88 DB/검증 보고서의 덮어쓰기를 거부한다. 불일치 묶음은 같은 프로필/속성의 최소2개 출처 주장을 연결하고 H·unresolved·canonical null을 유지한다. 범용 카탈로그 행이 프로필 도입으로 변하지 않는지 전후 해시로 확인한다. [검증 기록](research-data/catalogue-research-validation-v0.2-2026-12-01.json)의18개 검사는 자료 무결성의 범위이며 제품 런타임·행동 성능·인버터/운송 적합성 또는 실제 규격 검증을 대신하지 않는다.
+
+T01은 정의/표본/개별 자산/관측, T03은 실제 부품·전원·설치/작동 전제, T05는 지역별 대표성·유한 실제 재고, T06은 기반 기능/대여·소유와 부분 운영을 이어서 다룬다. 최종 엔진 선정과 T01~10의 전체 설계 완료는 별도다.

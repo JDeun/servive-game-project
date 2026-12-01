@@ -1,5 +1,7 @@
 # U88 — 카탈로그 확장·연구 데이터베이스와 한국 장비 범위
 
+**후속 U89:** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)에서 대표 장비4종의 공시 규격·호환과 미확인을 별도 프로필로 작성했다. [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)는 기존440 정의와 이 문서의 U88 자료를 보존하며 55개 표본 주장을 추가한다. 아래 U88의 DB·검사 수와 당시 미확인은 역사적 결과다. 실물 규격 전체의 완료나 개별 장비 법적 판정의 완료로 해석하지 않는다.
+
 - 작성·확인: 2026-12-01 (Asia/Seoul). 감사 기준 main: f238d7a96bb73b44134e412e90f12c871e87d16e.
 - 사용자 요청 원문: “계속하자. 그리고 아이템이나 차량, 건물 등에 대한 조사와 카탈로그 확장 및 db화도 더 해야하지 않나? 그리고 무기나 방어구 등은 한국 실정에서 불가능할까?”
 - 연결: [49 아이템 추상화](49-item-taxonomy-and-abstraction-study.md), [50 분포·공급](50-item-distribution-medical-and-supply-study.md), [51 거처·이동](51-shelter-mobility-and-relocation-study.md), [56 건물·시설·차량](56-building-facility-and-vehicle-catalogue-study.md), [57 도로·지형](57-road-terrain-and-environment-catalogue-study.md), [64 U83 범위 정정](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md).

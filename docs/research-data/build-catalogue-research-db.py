@@ -41,6 +41,12 @@ BASE_BLOB_SHAS = {
     "base.distribution": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c",
 }
 EXTENSION_FILE = "catalogue-research-extension-2026-12-01.json"
+CATALOGUE_COMMIT = "9837c57f8cd1313c241ba41f43bb7f8080ebdf42"
+CATALOGUE_EXTENSION_BLOB_SHA = "084c969dba0ffe29b9cb0e3086c572e94adf82c5"
+PROFILE_TABLES = (
+    "product_profile", "profile_assertion", "profile_assertion_evidence",
+    "profile_discrepancy", "profile_discrepancy_member",
+)
 KINDS = {
     "item_category", "item_family", "item_variant", "item_component",
     "building_form", "building_zone", "facility_group", "facility",
@@ -136,10 +142,15 @@ class Importer:
         sha = hashlib.sha256(raw_bytes).hexdigest()
         git_blob_sha = hashlib.sha1(
             b"blob " + str(len(raw_bytes)).encode("ascii") + b"\0" + raw_bytes).hexdigest()
-        expected_git_blob_sha = BASE_BLOB_SHAS.get(source_id) if origin == "repository_snapshot" else None
+        source_commit = None
+        expected_git_blob_sha = None
+        if origin == "repository_snapshot":
+            source_commit = CATALOGUE_COMMIT if source_id == "extension" else self.base_commit
+            expected_git_blob_sha = (CATALOGUE_EXTENSION_BLOB_SHA if source_id == "extension"
+                                     else BASE_BLOB_SHAS.get(source_id))
         summary = {
             "id": source_id, "path": relative_path, "origin": origin,
-            "gitCommit": self.base_commit if origin == "repository_snapshot" else None,
+            "gitCommit": source_commit,
             "baseCommit": self.base_commit, "sha256": sha,
             "gitBlobSha": git_blob_sha, "expectedGitBlobSha": expected_git_blob_sha,
             "byteCount": len(raw_bytes), "version": None,
@@ -163,8 +174,7 @@ class Importer:
             "INSERT INTO source_document (id, repository, path, origin_kind, git_commit, "
             "base_commit, sha256, byte_count, format_version, status, raw_json) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (source_id, "JDeun/servive-game-project", relative_path, origin,
-             self.base_commit if origin == "repository_snapshot" else None,
+            (source_id, "JDeun/servive-game-project", relative_path, origin, source_commit,
              self.base_commit, sha, len(raw_bytes), obj.get("version"), status, raw_text))
         self.documents[source_id] = obj
         return obj
@@ -371,6 +381,251 @@ class Importer:
                  text_field(obj, "aspect"), text_field(obj, "scope"), text_field(obj, "reason"),
                  obj.get("basis"), "extension", f"/scopeOverrides/{index}", compact(obj)))
 
+    def generic_snapshot(self):
+        """Detect profile import changing any pre-existing generic catalogue row."""
+        rows = {table: [dict(row) for row in self.db.execute(f"SELECT * FROM {table} ORDER BY 1, 2")]
+                for table in ("definition", "relationship", "assertion", "scope_override")}
+        return hashlib.sha256(compact(rows).encode("utf-8")).hexdigest()
+
+    def import_profiles(self, data):
+        require(data.get("baseCommit") == BASE_COMMIT, "Profile JSON baseCommit does not match the base manifest")
+        require(data.get("catalogueCommit") == CATALOGUE_COMMIT,
+                "Profile JSON catalogueCommit does not match the U88 catalogue manifest")
+        require(data.get("catalogueExtensionBlobSha") == CATALOGUE_EXTENSION_BLOB_SHA,
+                "Profile JSON catalogueExtensionBlobSha does not match the U88 extension manifest")
+        for key in ("evidenceSources", "profiles", "profileAssertions", "profileDiscrepancies"):
+            require(isinstance(data.get(key), list), f"Profile JSON {key} must be a list")
+        for index, obj in enumerate(data["evidenceSources"]):
+            rights = obj.get("rights", {})
+            require(isinstance(rights, dict), "Profile evidence rights must be an object")
+            self.db.execute(
+                "INSERT INTO evidence_source (id, title, url, publisher, published_date, accessed_date, "
+                "locator, rights_status, licence, rights_notes, source_document_id, json_pointer, raw_json) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (text_field(obj, "id"), text_field(obj, "title"), text_field(obj, "url"),
+                 obj.get("publisher"), obj.get("publishedDate"), obj.get("accessedDate"), obj.get("locator"),
+                 rights.get("status", "unknown"), rights.get("license"), rights.get("notes"),
+                 "profiles", f"/evidenceSources/{index}", compact(obj)))
+        for index, obj in enumerate(data["profiles"]):
+            definition = obj["definition"]
+            require(isinstance(obj.get("configuration"), dict), "Profile configuration must be an object")
+            self.db.execute(
+                "INSERT INTO product_profile (id, definition_kind, definition_id, brand, manufacturer, "
+                "model_name, model_code, market, product_version, configuration_json, observed_at, "
+                "identity_evidence_source_id, mapping_epistemic, note, source_document_id, json_pointer, raw_json) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (text_field(obj, "id"), text_field(definition, "kind"), text_field(definition, "id"),
+                 obj.get("brand"), obj.get("manufacturer"), text_field(obj, "modelName"), obj.get("modelCode"),
+                 obj.get("market"), obj.get("productVersion"), compact(obj["configuration"]),
+                 text_field(obj, "observedAt"), text_field(obj, "identityEvidenceSourceId"),
+                 text_field(obj, "mappingEpistemic"), obj.get("note"), "profiles", f"/profiles/{index}", compact(obj)))
+        for index, obj in enumerate(data["profileAssertions"]):
+            require("value" in obj, "Profile assertion value is required; use null when unknown")
+            require(isinstance(obj.get("conditions"), dict), "Profile assertion conditions must be an object")
+            require(isinstance(obj.get("sourceScope"), dict), "Profile assertion sourceScope must be an object")
+            require(obj.get("axisOrder") is None or isinstance(obj["axisOrder"], list),
+                    "axisOrder must be an explicit ordered list or null")
+            self.db.execute(
+                "INSERT INTO profile_assertion (id, profile_id, predicate, value_json, value_status, unit, "
+                "qualifier, measurement_basis, source_value_text, conditions_json, source_scope_json, "
+                "axis_order_json, source_date, target_profile_id, target_label, epistemic, note, "
+                "source_document_id, json_pointer, raw_json) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (text_field(obj, "id"), text_field(obj, "profileId"), text_field(obj, "predicate"),
+                 compact(obj["value"]), obj.get("valueStatus", "unknown" if obj["value"] is None else "specified"),
+                 obj.get("unit"), text_field(obj, "qualifier"), text_field(obj, "measurementBasis"),
+                 obj.get("sourceValueText"), compact(obj["conditions"]), compact(obj["sourceScope"]),
+                 compact(obj["axisOrder"]) if obj.get("axisOrder") is not None else None,
+                 obj.get("sourceDate"), obj.get("targetProfileId"), obj.get("targetLabel"),
+                 text_field(obj, "epistemic"), obj.get("note"), "profiles", f"/profileAssertions/{index}", compact(obj)))
+            evidence_ids = obj.get("evidenceSourceIds", [])
+            require(isinstance(evidence_ids, list), "Profile assertion evidenceSourceIds must be a list")
+            for evidence_id in evidence_ids:
+                self.db.execute("INSERT INTO profile_assertion_evidence VALUES (?, ?)", (obj["id"], evidence_id))
+        for index, obj in enumerate(data["profileDiscrepancies"]):
+            require("canonicalValue" in obj, "Unresolved discrepancy must explicitly provide canonicalValue:null")
+            members = obj.get("assertionIds")
+            require(isinstance(members, list), "Discrepancy assertionIds must be a list")
+            self.db.execute(
+                "INSERT INTO profile_discrepancy (id, profile_id, predicate, status, canonical_value_json, "
+                "epistemic, note, source_document_id, json_pointer, raw_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (text_field(obj, "id"), text_field(obj, "profileId"), text_field(obj, "predicate"),
+                 text_field(obj, "status"), compact(obj["canonicalValue"]), text_field(obj, "epistemic"),
+                 text_field(obj, "note"), "profiles", f"/profileDiscrepancies/{index}", compact(obj)))
+            for ordinal, assertion_id in enumerate(members):
+                self.db.execute("INSERT INTO profile_discrepancy_member VALUES (?, ?, ?, ?, ?, ?)",
+                                (obj["id"], assertion_id, ordinal, "profiles",
+                                 f"/profileDiscrepancies/{index}/assertionIds/{ordinal}", compact(assertion_id)))
+
+    def validate_profiles(self, data, generic_before):
+        checks = []
+
+        def check(name, passed, details):
+            checks.append({"name": name, "passed": bool(passed), "details": details})
+
+        expected_counts = {
+            "product_profile": len(data["profiles"]),
+            "profile_assertion": len(data["profileAssertions"]),
+            "profile_assertion_evidence": sum(len(obj.get("evidenceSourceIds", [])) for obj in data["profileAssertions"]),
+            "profile_discrepancy": len(data["profileDiscrepancies"]),
+            "profile_discrepancy_member": sum(len(obj["assertionIds"]) for obj in data["profileDiscrepancies"]),
+        }
+        actual_counts = {table: self.db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+                         for table in PROFILE_TABLES}
+        generic_after = self.generic_snapshot()
+        check("profile_counts_and_generic_catalogue_boundary",
+              expected_counts == actual_counts and generic_before == generic_after,
+              {"input": expected_counts, "database": actual_counts,
+               "genericBeforeSha256": generic_before, "genericAfterSha256": generic_after,
+               "interpretation": "Profiles do not add generic definitions or alter their properties, relationships, claims or scopes"})
+
+        snapshot_errors = []
+        for source_id, expected_commit, expected_blob in (
+                [(key, BASE_COMMIT, value) for key, value in BASE_BLOB_SHAS.items()]
+                + [("extension", CATALOGUE_COMMIT, CATALOGUE_EXTENSION_BLOB_SHA)]):
+            summary = next((item for item in self.input_summaries if item["id"] == source_id), None)
+            if summary is None or summary["gitCommit"] != expected_commit or summary["gitBlobSha"] != expected_blob:
+                snapshot_errors.append(source_id)
+        check("profile_pinned_catalogue_sources", not snapshot_errors,
+              {"errors": snapshot_errors, "baseCommit": BASE_COMMIT, "catalogueCommit": CATALOGUE_COMMIT,
+               "extensionBlobSha": CATALOGUE_EXTENSION_BLOB_SHA})
+
+        pointer_errors = []
+        for table in ("product_profile", "profile_assertion", "profile_discrepancy", "profile_discrepancy_member"):
+            for row in self.db.execute(f"SELECT source_document_id, json_pointer, raw_json FROM {table}"):
+                try:
+                    expected = resolve_pointer(self.documents[row["source_document_id"]], row["json_pointer"])
+                    if json.loads(row["raw_json"]) != expected:
+                        pointer_errors.append([table, row["json_pointer"], "value mismatch"])
+                except (KeyError, IndexError, TypeError, ValueError) as error:
+                    pointer_errors.append([table, row["json_pointer"], str(error)])
+        check("profile_source_json_pointers", not pointer_errors, pointer_errors)
+
+        metadata_errors = []
+        profile_fields = {
+            "brand": "brand", "manufacturer": "manufacturer", "model_name": "modelName",
+            "model_code": "modelCode", "market": "market", "product_version": "productVersion",
+            "observed_at": "observedAt", "identity_evidence_source_id": "identityEvidenceSourceId",
+            "mapping_epistemic": "mappingEpistemic",
+        }
+        for row in self.db.execute("SELECT * FROM product_profile"):
+            raw = json.loads(row["raw_json"])
+            if any(row[column] != raw.get(key) for column, key in profile_fields.items()):
+                metadata_errors.append([row["id"], "profile metadata changed during import"])
+            if json.loads(row["configuration_json"]) != raw["configuration"]:
+                metadata_errors.append([row["id"], "configuration changed during import"])
+        check("profile_identity_market_version_and_unknown_preservation", not metadata_errors, metadata_errors)
+
+        value_errors, epistemic_errors = [], []
+        null_count, numeric_count, unknown_axis_count = 0, 0, 0
+        for row in self.db.execute(
+                "SELECT a.*, count(e.evidence_source_id) AS evidence_count FROM profile_assertion a "
+                "LEFT JOIN profile_assertion_evidence e ON e.assertion_id=a.id GROUP BY a.id"):
+            raw = json.loads(row["raw_json"])
+            value = json.loads(row["value_json"])
+            conditions = json.loads(row["conditions_json"])
+            source_scope = json.loads(row["source_scope_json"])
+            axes = json.loads(row["axis_order_json"]) if row["axis_order_json"] is not None else None
+            preserved = {
+                "predicate": "predicate", "unit": "unit", "qualifier": "qualifier",
+                "measurement_basis": "measurementBasis", "source_value_text": "sourceValueText",
+                "source_date": "sourceDate", "epistemic": "epistemic",
+                "target_profile_id": "targetProfileId", "target_label": "targetLabel",
+            }
+            if (value != raw["value"] or conditions != raw["conditions"] or source_scope != raw["sourceScope"]
+                    or axes != raw.get("axisOrder")
+                    or any(row[column] != raw.get(key) for column, key in preserved.items())):
+                value_errors.append([row["id"], "claim value, qualifier, context, date or epistemic code changed"])
+            if value is None:
+                null_count += 1
+                if row["value_status"] not in {"unknown", "not_applicable"}:
+                    value_errors.append([row["id"], "null claim has a specified status"])
+            elif row["value_status"] != "specified":
+                value_errors.append([row["id"], "non-null claim has an unknown status"])
+            scalar_number = numeric(value)
+            vector_number = isinstance(value, list) and bool(value) and all(numeric(x) for x in value)
+            mapping_number = isinstance(value, dict) and bool(value) and all(numeric(x) for x in value.values())
+            range_number = (isinstance(value, dict) and set(value) == {"lower", "upper"}
+                            and numeric(value["lower"]) and numeric(value["upper"]))
+            if scalar_number or vector_number or mapping_number:
+                numeric_count += 1
+                if not isinstance(row["unit"], str) or not row["unit"].strip():
+                    value_errors.append([row["id"], "numeric claim requires an explicit unit"])
+                if row["measurement_basis"] == "unknown" or row["qualifier"] == "unknown":
+                    value_errors.append([row["id"], "numeric claim cannot silently imply an unknown basis or qualifier"])
+            if row["qualifier"] in {"lower_bound", "upper_bound"} and value is not None and not scalar_number:
+                value_errors.append([row["id"], "one-sided bound requires a scalar number"])
+            if row["qualifier"] == "range" and (not range_number or value["lower"] > value["upper"]):
+                value_errors.append([row["id"], "range requires ordered numeric lower/upper values"])
+            if range_number and row["qualifier"] != "range":
+                value_errors.append([row["id"], "range value lost its range qualifier"])
+            if re.search(r"^(?:weight\s+)?from\b", row["source_value_text"] or "", re.IGNORECASE):
+                if value is not None and row["qualifier"] != "lower_bound":
+                    value_errors.append([row["id"], "source 'from' qualifier must remain a lower bound"])
+            if vector_number:
+                if axes is None:
+                    unknown_axis_count += 1
+                    if conditions.get("axisLabelsUnspecified") is not True:
+                        value_errors.append([row["id"], "unlabelled vector needs axisLabelsUnspecified:true"])
+                else:
+                    known_axes = [axis for axis in axes if axis is not None]
+                    if (len(axes) != len(value) or not all(isinstance(axis, str) and axis for axis in known_axes)
+                            or len(set(known_axes)) != len(known_axes)):
+                        value_errors.append([row["id"], "axis order must match the vector; known axes must be distinct labels"])
+                    if len(known_axes) != len(axes):
+                        unknown_axis_count += 1
+                        if conditions.get("axisLabelsUnspecified") is not True:
+                            value_errors.append([row["id"], "partly unlabelled vector needs axisLabelsUnspecified:true"])
+            elif axes is not None:
+                value_errors.append([row["id"], "axis order is only valid with a numeric vector"])
+            if row["predicate"] in {"max_load", "maximum_load", "max_weight", "maximum_weight"}:
+                value_errors.append([row["id"], "load role must distinguish rider, system or another explicit subject"])
+            if numeric(value) and field_name(row["predicate"]) in COMBAT_FIELDS:
+                value_errors.append([row["id"], "combat statistic is outside this profile research scope"])
+            if row["epistemic"] in {"F", "I"} and row["evidence_count"] == 0:
+                epistemic_errors.append([row["id"], "F/I claim has no evidence link"])
+            if row["measurement_basis"] == "derived" and row["epistemic"] not in {"I", "H", "V"}:
+                epistemic_errors.append([row["id"], "a locally derived value must not be promoted to F"])
+            if row["measurement_basis"] == "independently_measured" and not conditions.get("measurementMethod"):
+                epistemic_errors.append([row["id"], "independent measurement needs its method; declaration alone is insufficient"])
+            if row["predicate"] == "compatible_with":
+                if value is not None and not isinstance(value, bool):
+                    epistemic_errors.append([row["id"], "compatibility value must be true, false or null"])
+                if not row["target_profile_id"] and not row["target_label"]:
+                    epistemic_errors.append([row["id"], "compatibility needs an explicit model/profile or declared target label"])
+                if not conditions:
+                    epistemic_errors.append([row["id"], "compatibility conditions or their unresolved status must be recorded"])
+        check("profile_units_bounds_vectors_and_nulls", not value_errors,
+              {"errors": value_errors, "nullClaims": null_count, "numericClaims": numeric_count,
+               "vectorsWithUnspecifiedAxes": unknown_axis_count,
+               "limit": "Preserves reported numbers; does not validate measurements or infer dimensions, loads or conversions"})
+        check("profile_declared_basis_evidence_and_conditional_compatibility", not epistemic_errors,
+              {"errors": epistemic_errors,
+               "limit": "F records a sourced declaration, not an independent measurement or universal compatibility"})
+
+        discrepancy_errors = []
+        expected_multiplicity = Counter((obj["profileId"], obj["predicate"]) for obj in data["profileAssertions"])
+        actual_multiplicity = {(row[0], row[1]): row[2] for row in self.db.execute(
+            "SELECT profile_id, predicate, count(*) FROM profile_assertion GROUP BY profile_id, predicate")}
+        if dict(expected_multiplicity) != actual_multiplicity:
+            discrepancy_errors.append(["claim multiplicity changed; same-property claims must not overwrite each other"])
+        for row in self.db.execute("SELECT * FROM profile_discrepancy"):
+            members = list(self.db.execute(
+                "SELECT a.id, a.profile_id, a.predicate FROM profile_discrepancy_member m "
+                "JOIN profile_assertion a ON a.id=m.assertion_id WHERE m.discrepancy_id=? ORDER BY m.ordinal", (row["id"],)))
+            if len(members) < 2:
+                discrepancy_errors.append([row["id"], "unresolved discrepancy needs at least two distinct assertions"])
+            if any(member["profile_id"] != row["profile_id"] or member["predicate"] != row["predicate"] for member in members):
+                discrepancy_errors.append([row["id"], "members must identify the same profile and comparison predicate"])
+            if json.loads(row["canonical_value_json"]) is not None or row["epistemic"] != "H":
+                discrepancy_errors.append([row["id"], "unresolved discrepancy must keep canonical null and H status"])
+        check("profile_claim_multiplicity_and_unresolved_discrepancies", not discrepancy_errors,
+              {"errors": discrepancy_errors,
+               "multipleClaimProperties": [{"profileId": key[0], "predicate": key[1], "count": count}
+                                           for key, count in sorted(actual_multiplicity.items()) if count > 1],
+               "interpretation": "Different source conditions may explain a discrepancy; the importer chooses no canonical value"})
+        return checks
+
     def counts(self):
         return {row["kind"]: row["count"] for row in self.db.execute(
             "SELECT kind, count(*) AS count FROM definition GROUP BY kind ORDER BY kind")}
@@ -538,6 +793,8 @@ def main(argv=None):
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     parser.add_argument("--extension", type=Path, default=Path(EXTENSION_FILE))
+    parser.add_argument("--profiles", type=Path,
+                        help="Optional separate model-profile JSON; keeps the generic catalogue unchanged")
     parser.add_argument("--base-commit", default=BASE_COMMIT)
     parser.add_argument("--force", action="store_true", help="Replace an existing research output database")
     args = parser.parse_args(argv)
@@ -546,6 +803,11 @@ def main(argv=None):
     if not extension_path.is_absolute():
         extension_path = repo_root / (DATA_DIRECTORY / extension_path if len(extension_path.parts) == 1 else extension_path)
     extension_path = extension_path.resolve()
+    profiles_path = args.profiles
+    if profiles_path is not None:
+        if not profiles_path.is_absolute():
+            profiles_path = repo_root / (DATA_DIRECTORY / profiles_path if len(profiles_path.parts) == 1 else profiles_path)
+        profiles_path = profiles_path.resolve()
     report = {
         "schemaVersion": 1, "success": False, "purpose": "research-only catalogue",
         "database": str(output), "baseCommit": args.base_commit,
@@ -558,12 +820,27 @@ def main(argv=None):
             "A qualitative distribution profile is not an inventory, probability or acquisition location.",
         ],
     }
+    if profiles_path is not None:
+        report.update({"schemaVersion": 2, "baseSchemaVersion": 1, "profileSchemaVersion": 1,
+                       "catalogueCommit": CATALOGUE_COMMIT, "profileInput": str(profiles_path)})
+        report["limitations"].extend([
+            "Profile F claims preserve manufacturer/registry declarations; they are not independent measurements.",
+            "Profile values do not become generic item/vehicle specifications or actual-instance state.",
+            "Unresolved source discrepancies keep every assertion and leave the canonical value null.",
+        ])
     connection, temporary_db, report_safe = None, None, False
     try:
         require(output != report_path, "Database and JSON report must have different paths")
         inputs = [repo_root / DATA_DIRECTORY / filename for filename in BASE_FILES.values()] + [extension_path]
         schema_path = Path(__file__).with_name("catalogue-research-schema.sql").resolve()
         protected = {path.resolve() for path in inputs} | {schema_path, Path(__file__).resolve()}
+        profiles_schema_path = Path(__file__).with_name("catalogue-research-profiles-schema.sql").resolve()
+        if profiles_path is not None:
+            protected.update({profiles_path, profiles_schema_path,
+                              repo_root / DATA_DIRECTORY / "catalogue-research-2026-12-01.sqlite",
+                              repo_root / DATA_DIRECTORY / "catalogue-research-validation-2026-12-01.json"})
+            require(extension_path == (repo_root / DATA_DIRECTORY / EXTENSION_FILE).resolve(),
+                    "Profile builds require the pinned U88 extension at its repository path")
         require(output not in protected and report_path not in protected, "Output/report must not replace an input or builder file")
         report_safe = True
         require(bool(re.fullmatch(r"[0-9a-f]{40}", args.base_commit)), "--base-commit must be a full lowercase Git SHA")
@@ -578,12 +855,16 @@ def main(argv=None):
         connection.execute("PRAGMA foreign_keys = ON")
         require(connection.execute("PRAGMA foreign_keys").fetchone()[0] == 1, "SQLite foreign keys could not be enabled")
         connection.executescript(schema_path.read_text(encoding="utf-8"))
+        if profiles_path is not None:
+            connection.executescript(profiles_schema_path.read_text(encoding="utf-8"))
         connection.execute("BEGIN")
         importer = Importer(connection, repo_root, args.base_commit)
         report["inputs"] = importer.input_summaries
         for source_id, filename in BASE_FILES.items():
             importer.source(source_id, repo_root / DATA_DIRECTORY / filename, "repository_snapshot")
-        extension = importer.source("extension", extension_path, "local_extension")
+        extension = importer.source("extension", extension_path,
+                                    "repository_snapshot" if profiles_path is not None else "local_extension")
+        profile_data = importer.source("profiles", profiles_path, "local_extension") if profiles_path is not None else None
         importer.import_items()
         importer.import_buildings()
         importer.import_mobility()
@@ -591,6 +872,9 @@ def main(argv=None):
         importer.import_extension_definitions(extension)
         importer.flush_relationships()
         importer.import_extension_claims(extension)
+        generic_before = importer.generic_snapshot() if profile_data is not None else None
+        if profile_data is not None:
+            importer.import_profiles(profile_data)
         report["definitionCounts"] = importer.counts()
         report["definitionCountsBySource"] = {
             source_id: dict(counts) for source_id, counts in importer.expected_counts.items()
@@ -604,6 +888,22 @@ def main(argv=None):
         report["scopeOverrides"] = [dict(row) for row in connection.execute(
             "SELECT target_kind, target_id, aspect, scope, reason FROM scope_override ORDER BY target_kind, target_id, aspect")]
         report["checks"] = importer.validate()
+        if profile_data is not None:
+            report["profileCounts"] = {
+                table: connection.execute(f"SELECT count(*) FROM {table}").fetchone()[0] for table in PROFILE_TABLES
+            }
+            report["profileAssertionsByEpistemic"] = [dict(row) for row in connection.execute(
+                "SELECT epistemic, count(*) AS count FROM profile_assertion GROUP BY epistemic ORDER BY epistemic")]
+            report["profileAssertionsByMeasurementBasis"] = [dict(row) for row in connection.execute(
+                "SELECT measurement_basis, count(*) AS count FROM profile_assertion "
+                "GROUP BY measurement_basis ORDER BY measurement_basis")]
+            report["profileDiscrepancies"] = [
+                {"id": row["id"], "profileId": row["profile_id"], "predicate": row["predicate"],
+                 "status": row["status"], "canonicalValue": json.loads(row["canonical_value_json"]),
+                 "epistemic": row["epistemic"], "note": row["note"]}
+                for row in connection.execute("SELECT * FROM profile_discrepancy ORDER BY id")
+            ]
+            report["checks"].extend(importer.validate_profiles(profile_data, generic_before))
         failed = [check["name"] for check in report["checks"] if not check["passed"]]
         require(not failed, "Validation failed: " + ", ".join(failed))
         connection.commit()

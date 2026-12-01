@@ -1,6 +1,8 @@
 # U53 — 건물·시설·차량의 기능적 추상화 및 카탈로그 연구 v0.1
 
-**최신 U88:** [연구68](68-catalogue-database-and-korean-equipment-study.md)과 연구 DB에서 기존 형태18/구역17/조합7·차체19/동력9를 보존하고 시설54→55, 차량38→39, 이동서비스7→8을 명시적으로 확장했다. 실제 건물/차량 인스턴스나 새 재고를 생성하지 않는다. 층간 연결·냉각 부대장비·접힘·대여의 기능 차이를 관계와 H/V로 기록한다.
+**최신 규격 연구 U89:** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)에서 `vehicle.bicycle-folding-human`에 DAHON UK Mariner D8 KMA081 프로필을 연결했다. 접힘 치수·공시 질량·탑승자 한도와 미확인 화물/시스템 한도를 구분한다. 차량39개/시설55개는 유지하며 실물 자산·현행 한국 철도 반입/대여 가능성을 생성하지 않는다. 건물 내부 치수·연결/현재 운영은 후속 조사다.
+
+**카탈로그 확장 U88:** [연구68](68-catalogue-database-and-korean-equipment-study.md)과 연구 DB에서 기존 형태18/구역17/조합7·차체19/동력9를 보존하고 시설54→55, 차량38→39, 이동서비스7→8을 명시적으로 확장했다. 실제 건물/차량 인스턴스나 새 재고를 생성하지 않는다. 층간 연결·냉각 부대장비·접힘·대여의 기능 차이를 관계와 H/V로 기록한다.
 
 - 작성/확인: 2026-12-01 KST, 기준 main `a1b79108dab669eda9249b06f7d4232c451d14a6`. 사용자 요청: 아이템처럼 건물·차량도 추상화하고 카탈로그화한다.
 - 연결: [39 공간](39-pokemon-go-and-hybrid-spatial-play-study.md), [49 아이템 추상화](49-item-taxonomy-and-abstraction-study.md), [50 시설 분포](50-item-distribution-medical-and-supply-study.md), [51 거점/이주](51-shelter-mobility-and-relocation-study.md), [52 시간](52-world-time-weather-sleep-and-field-supplies-study.md), [55 자율 인물](55-autonomous-characters-beliefs-goals-and-decision-study.md), [45 첫 범위](45-first-scope-platform-and-production-study.md).
@@ -198,3 +200,9 @@ FacilityDefinition/Variant는 평상시 제공할 수 있는 기능 후보와 �
 기존 `vehicle.truck-box-diesel`과 능동 냉각 구성의 관계는 선택적 특장 프로필 후보이며 기본 장착 보증이 아니다. 추진 가능·냉각 가능·적재 공간·접근을 분리하고, 제조사 특장 소개에서 실제 동력 계통/소비량을 추정하지 않는다. `zone.circulation`은 연결 공간·계단/승강기 등 종류·운영/접근 조건의 H 속성을 보강한다. 등록된 승강기 수와 실제 층간 이동 가능성을 동일시하지 않는다.
 
 연구 DB의 형태18/구역17/시설55/조합7은 별도 종류다. 차량39도 작성된 조합만 가져오며 차체19×동력9의 전체 조합을 만들지 않는다. U69의 중간 시설 계층22개는 문헌 후보로 남아 있고 이번 원본 JSON에 이미 들어 있는 행으로 계산하지 않았다. `form.agricultural`·`facility.farm`은 생산 제외/배경 후보를 별도 override로 남긴다. factory/workshop 전체가 생산 제외로 삭제되는 것은 아니다.
+
+## U89 — 접이식 차량 표본과 공간 조건
+
+[연구69](69-catalogue-specification-profiles-and-compatibility-study.md)의 DAHON UK 프로필은 제시 질량12.64kg, 접힘82.8×35.5×67cm와 탑승자 한도105kg을 각각 출처·조건에 연결한다. 접힘 치수의 축명, 무게의 페달/랙/펜더 포함 여부, 총 시스템·화물·랙 하중은 미확인이다. 탑승자 체중을105에서 빼서 적재 가능량을 계산하지 않는다. 한국 반입 조건·실제 대여 재고도 이 프로필로 확인되지 않는다.
+
+건물/시설 연결의 후속은 개구부·계단/복도·수납·설치와 사용 공간의 구별, 현재 전원/냉각/층간 이동 기능, 접근·소유/사용권·관측 시점이다. 제품 외곽 또는 텐트 실내 크기만으로 건물 안 배치나 설치 성공을 확정할 수 없다. 접힌/펼친 차량과 설치 전/후 장비는 동일 자산의 상태로 연결하는 H를 유지하며 실제 인스턴스 계약은 T01/T03/T05/T06에 남긴다.
