@@ -1,5 +1,7 @@
 # servive-game-project
 
+**최신 연구 U91 (2026-12-01):** [지역별 회복·잔류/이주/귀환과 유한 장기 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md)를 보완했다. 강릉 가뭄의 단계가 다른 회복, 노토 지진 이후 주거 재건 의향, The Long Dark의 유한 목표·거점/기록 기능을 기존 연구와 대조했다. U91-RP01~06과 목표 U91-G01/U91-G02를 통해 같은 물량의 다른 서비스 시간창·거주 기능·이동 비용, 같은 최종 휴대 재고의 다른 완료 결과를 작성했다. 세 연결 질문은 문서 대조 완료로 구분하고 C03 자연 획득/지역·계절, C05 대표 세계 조건, C07 실제 선택/반복 부담과 C08 전체 감사를 남긴다. U87 조사 균형·D25 기능 추상화·U83/D24·U21 유지.
+
 **최신 사용자 정정 U90 / D25 (2026-12-01):** 냉장고·배터리는 생존 선택에 필요한 기능·상태·호환군으로 추상화한다. [연구70](docs/70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [기능 계약 초안](docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)에 냉장 보관·전지·충전의 최소 차이와 책·골판지 상자·의복의 임시 방호 역할을 작성했다. 일상 물건의 전용은 기존 자산의 역할/상태 후보 H이며 실제 보호 성능이 확인됐다는 뜻은 아니다. U89 실물 표본은 참고 이력으로 보존하고, 미확인20개·공시 차이의 전부 해소를 기본 완료 조건에서 뺀다. D14 질량·D19 격자와 유한 자원, U83/D24·U21 유지.
 
 **선행 연구 U89 (2026-12-01):** [대표 장비 사양·호환성 연구69](docs/69-catalogue-specification-profiles-and-compatibility-study.md)에서 헤드램프·텐트·접이식 자전거·냉장고 4종의 공시 사양을 [별도 프로필](docs/research-data/catalogue-specification-profiles-v0.1-2026-12-01.json)로 작성하고 [연구 DB v0.2](docs/research-data/catalogue-research-v0.2-2026-12-01.sqlite)를 생성했다. 프로필 주장55개(F35/V20), 신규 출처8개, 출처 간 수치 불일치1건을 보존한다. 기존 정의440개(아이템183/시설55/차량39 등)는 유지하며 프로필을 품목 수에 더하지 않는다. [무결성18개 검사](docs/research-data/catalogue-research-validation-v0.2-2026-12-01.json) 통과, 무프로필 경로의 U88 DB 재현과 단위 누락 입력 거부/기존 DB 보존도 확인했다. 실제 측정·국내 보급·현행 서비스 조건·건물 치수/상태와 실물 자산 계약은 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에 남긴다. U87 조사 균형·U83/D24·U21 유지.
@@ -80,6 +82,7 @@ v0.7은 U14의 GPS·생활권 전장의 안개와 U15의 기획자 관점 공백
 
 | 문서 | 내용 |
 | --- | --- |
+| [지역별 회복·거처 선택과 유한 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md) | U91: 국내/해외 회복 근거, U91-RP01~06, U91-G01/U91-G02와 남은 C03/C05/C07/C08 |
 | [콘셉트 기준선](docs/01-concept-baseline.md) | 기획 의도, 핵심 경험, 논의의 발전 과정, 범위 |
 | [시스템 구상](docs/02-systems-design.md) | 가방·자원·시간·장소·정보·기관·NPC·반복 플레이의 연결 |
 | [결정 사항과 설계 공백](docs/03-decisions-and-open-questions.md) | 사용자 방향과 제안의 구분, 예시 수치, 우선 결정할 질문 |
