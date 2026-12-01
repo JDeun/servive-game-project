@@ -234,11 +234,11 @@ V-CV-1~4 등은 미실행 비교 질문이다. 더 넓은 품목 사양, 수면/
 | U60-06 | 구급 키트 AMK Ultralight/Watertight .5 #247862 | 3.6 oz | 9×5.5×1.5 in 제품 크기 | 31.95 | [REI](https://www.rei.com/product/247862/adventure-medical-kits-ultralightwatertight-5-medical-kit) |
 | U60-07 | SOL Emergency Blanket #813512 | 2.5 oz | 펼친 크기 84×56 in; 포장 치수 NULL | 6.95 | [REI 제품](https://www.rei.com/product/813512/sol-emergency-blanket), [가격 목록](https://www.rei.com/b/sol/c/emergency-shelter) |
 | U60-08 | Therm-a-Rest Z Lite Sol Regular #171690 | 14 oz | 포장 20×5.5×5 in, 펼친 72×20×0.75 in, R-value 2.0 표기 | 59.95 | [REI](https://www.rei.com/product/171690/therm-a-rest-z-lite-sol-sleeping-pad) |
-| U60-09 | REI Zephyr 25 Medium #228705 | 3 lb | 수납색 7.75×12.5 in/10 L, 압축 8.3 L | 199.00 | [REI](https://www.rei.com/product/228705/rei-co-op-zephyr-25-sleeping-bag) |
+| U60-09 | REI Zephyr 25 Medium #228705 | 3 lb | 수납 자루 7.75×12.5 in/10 L, 압축 8.3 L | 199.00 | [REI](https://www.rei.com/product/228705/rei-co-op-zephyr-25-sleeping-bag) |
 
 9/9 질량, 8/9 크기 또는 용량, 8/9 가격 관측. U60-05의 치수, U60-02의 가격, U60-07의 수납 크기는 각각 미확인이다. 8/9 크기/용량은 어떤 공간 정보든 기재된 비중이지 포장 크기 완비율은 아니다. 구급 키트 질량은 구성품 포함 판매 단위이며 내부 각 약/도구 질량을 추정하지 않는다. 헤드램프의 92g 표기를 그대로 두고 전원 포함 질량을 확정하지 않는다. 과거 버전 AMK .5 #708124는 6×5×1 in/3.68 oz로 표기되고 현재 비판매: 같은 이름의 판본을 합치지 않는다([별도 구판](https://www.rei.com/product/708124/adventure-medical-kits-ultralightwatertight-5-medical-kit?redirect-pup=false)). U60-03/04의 판매 상태는 가격 표시와 구분한다.
 
-비교의 의미: 20/22L 배낭의 자체 질량/외부 치수 차이, 같은 1L 빈 용기의 3.5/6.25 oz 차이, 펼친/포장/압축 크기의 차이, 조명 전원·작업 범위, 키트 구성 및 침구의 설치/사용 의존성을 확인했다. U60-09의 압축 8.3L는 U60-01 명시 용량 22L의 약 37.7%, 10L 수납색은 약 45.5%이지만 실제 입구/형상·수납 성공을 의미하지 않는다. 2.5 oz 담요와 3 lb 침낭을 동일 기능/보온 성능으로 보지 않는다. 제품 온도 등급/패드 R-value·전원 성능은 제품별 시험 조건의 비교 자료일 뿐 실제 안전 온도·생존시간·게임 계수가 아니다. 품목별 시장 전체·한국 판매가/구매 가능성·내구/사회적 인식·카탈로그 167종 전수 실측은 미확인. 기존 46의 LifeStraw 2종 및 30/52의 실제 사양은 별도 근거로 보존한다.
+비교의 의미: 20/22L 배낭의 자체 질량/외부 치수 차이, 같은 1L 빈 용기의 3.5/6.25 oz 차이, 펼친/포장/압축 크기의 차이, 조명 전원·작업 범위, 키트 구성 및 침구의 설치/사용 의존성을 확인했다. U60-09의 압축 8.3L는 U60-01 명시 용량 22L의 약 37.7%, 10L 수납 자루은 약 45.5%이지만 실제 입구/형상·수납 성공을 의미하지 않는다. 2.5 oz 담요와 3 lb 침낭을 동일 기능/보온 성능으로 보지 않는다. 제품 온도 등급/패드 R-value·전원 성능은 제품별 시험 조건의 비교 자료일 뿐 실제 안전 온도·생존시간·게임 계수가 아니다. 품목별 시장 전체·한국 판매가/구매 가능성·내구/사회적 인식·카탈로그 167종 전수 실측은 미확인. 기존 46의 LifeStraw 2종 및 30/52의 실제 사양은 별도 근거로 보존한다.
 
 ### B. 수면·환경·부상/질환/회복의 추가 근거 F → H
 
