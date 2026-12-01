@@ -367,3 +367,23 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 **S31의 추가 열람:** [ICRC 2015 보고서 PDF](https://www.icrc.org/sites/default/files/document/file_list/4249_002_urban-services.4.pdf)의 Executive summary, Essential services의 인력·설비·소모품 논의, §3.4 Working with others 관련 부분. [22 v0.3](22-disaster-services-and-community-study.md)에 범위를 기록한다. 66쪽 전체 정독·한국 자연재난 통계·회복 계수로 확대하지 않는다. 기존 22/28의 소개 페이지 열람 이력과 구별한다.
 
 실제 저장·배포 상태는 기준 main `6575079667ab8459fad65cb90dc4a28a1c975d1a`의 코드·문서 감사에서 얻은 별도 프로젝트 사실이다. 공식 자료가 우리 코드의 기능·플랫폼 준비도·재미를 입증하는 것은 아니다. EX01 제작 단위 집계는 기존 42의 작성물을 다시 읽은 것이며 새 자동화 시험·참가자 자료가 아니다.
+
+## U43 — 물품·식량·기술·정보의 상황별 가치 근거
+
+확인일 **2026-12-01, Asia/Seoul**. S203~S213은 [연구 46](46-context-dependent-resource-value-study.md#10-출처판본확인-범위)에 기록한 **11개 자료 항목/묶음**이다. 독립 실증 연구 11건이나 우리 게임의 테스트 수를 뜻하지 않는다.
+
+| ID | 공식 자료·판본/범위 | 이번 적용 한계 |
+| --- | --- | --- |
+| [S203](46-context-dependent-resource-value-study.md#s203) | FDA 정전/침수 식품 안전 HTML | 보관 이력·관측과 안전의 구분. 실제 안전시간·부패/질병 계수 미채택 |
+| [S204](46-context-dependent-resource-value-study.md#s204) | FDA 날짜 표시·품질·낭비 HTML | 미국 Best if Used By 문맥. 한국 소비기한·모든 식품/표시로 일반화하지 않음 |
+| [S205](46-context-dependent-resource-value-study.md#s205) | FoodSafety.gov 비상식량·보관 안내, 최종 검토 2023-09-20 | 물·조리·냉장 의존. FDA와 일부 중복되는 공공 안내 |
+| [S206](46-context-dependent-resource-value-study.md#s206) | FAO 1997 교육 자료 6장 선별 확인 | 저장·가공·노동·물/땔감과 영양 변화. 과거 지역 사례를 현재 한국 계수로 전용하지 않음 |
+| [S207](46-context-dependent-resource-value-study.md#s207) | LifeStraw Peak Straw 공식 제품·설명서 | 해당 모델의 질량·연결·최대 처리량과 제한. 실제 수원/수명·구매 권고 아님 |
+| [S208](46-context-dependent-resource-value-study.md#s208) | LifeStraw Family 가이드·Family 1.0 성능표 ©2020·설명서 October 2014 | 모델별 바이러스 저감·용기/유량/누적 처리량 구분. 독립 수질 시험 아님 |
+| [S209](46-context-dependent-resource-value-study.md#s209) | LifeStraw 모델별 검증·관리/온도 FAQ | 공극 크기·브랜드만으로 기능 확정 불가. 특정 모델에 범용 오염물 처리 기능을 부여하지 않음 |
+| [S210](46-context-dependent-resource-value-study.md#s210) | CDC 처리 방식 설명, Reviewed 2026-11-10 | 일반 분류와 제조사 개별 모델 성능을 구분 |
+| [S211](46-context-dependent-resource-value-study.md#s211) | WHO SARA 소개·지표·설문 설명 HTML | 인력·장비·진단·물자와 서비스 준비도. 치료 성공률·임상 규칙·개인 능력 점수 아님 |
+| [S212](46-context-dependent-resource-value-study.md#s212) | KoboCollect 공식 문서, 갱신 2026-07-17 | 준비된 양식의 오프라인 수집/편집·후속 전송. 코딩 생산성·현장 효과 미측정 |
+| [S213](46-context-dependent-resource-value-study.md#s213) | WFP Types of assistance HTML | 공급·가격·결제·필요에 맞춘 지원 방식. 개별 거래가격·현금 소멸 시점의 근거 아님 |
+
+기존 S169의 WFP Market Functionality Index 소개를 재확인하여 재사용하며 새 독립 출처로 세지 않는다. 새 자료의 사실, 모델 적용 해석, 가상 비교 질문 V-CV-1~7을 구분한다. 제품·식품/수질·임상·거래·사람 관찰은 실행하지 않았다.

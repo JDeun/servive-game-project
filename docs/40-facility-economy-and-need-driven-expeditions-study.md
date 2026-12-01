@@ -200,3 +200,9 @@ Catholic Relief Services, [Cash & Markets](https://www.crs.org/our-work/program-
 Drury, J., Brown, R., González, R., & Miranda, D., [Emergent social identity and observing social support predict social support provided by survivors in a disaster: Solidarity in the 2010 Chile earthquake](https://onlinelibrary.wiley.com/doi/10.1002/ejsp.2146), *European Journal of Social Psychology*, 46(2), 209–223 (2016); 온라인 최초 공개 2015-08-31. DOI: 10.1002/ejsp.2146. 공개 초록·서지를 확인했다. 표본 1,240명의 설문 연구로, 인과 실험·한국 전체 일반화·약탈 부재 또는 협력의 필연성을 입증하지 않는다.
 
 
+
+## U43 후속 — 시설 변화와 자원 가치
+
+[46](46-context-dependent-resource-value-study.md)에 같은 재고의 가치가 필요·보존/부패·사용 인프라·숙련·대체 수단·시간·정보에 따라 달라지는 연구를 연결했다. 시설에 남은 음식, 그 음식의 보관 이력, 실제 조리/섭취 가능성, 소유자와 인물이 믿는 상태는 서로 다른 항목이다. 공급이 끊기거나 복구되면 가치와 제안이 바뀔 수 있으나 이미 발생한 손실·소비·관계는 초기화하지 않는다.
+
+지원 발표·자원 전달·실제 수령/이용, 구매 의사·거래 수락·실제 이전을 보존한다. 주인공의 높은 필요가 현장 재고·올바른 처리 기능·상대의 동의를 자동 생성하지 않는다. 준비 P와 조건부 현장 화폐/교환, 빈손 원정과 치명적 손실을 허용하는 기존 방향 및 FE01의 작성 시각/수량을 유지한다.
