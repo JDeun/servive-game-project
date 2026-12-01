@@ -421,3 +421,14 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S235** — [IFRC, Recovery](https://www.ifrc.org/our-work/disasters-climate-and-crises/recovery). 공식 HTML의 조기 회복·생계/도구/주거·인프라·건강·사회적 연계 및 정부 협력. 회복의 고정 단계/기간 아님.
 - **S236** — [ILO, Quality Apprenticeships Recommendation, 2023 (No. 208)](https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AR208). 공식 검색 발췌 27~28항의 현장/현장 외 학습·기존 학습 인정·숙련 전수 지원. 직접 열람 오류, 교육 효과 크기나 안전/자격 기준을 이식하지 않음.
 - **S237** — [UNICEF South Sudan, Sustainable Water Sanitation and Hygiene for Resilience Project, June 2025](https://www.unicef.org/southsudan/reports/unicef-sustainable-water-sanitation-and-hygiene-resilience-project). 공식 평가 소개 Highlights의 예비부품 공급·유지관리 재원·외부 지원 의존의 지속성 한계. 연결 PDF 전문 및 원자료 미열람. 지역 사례이며 실제 한국 서비스 복구 확률 아님.
+
+## U46 추가 자료 — 아이템 추상화 (2026-12-01)
+
+[연구 49](49-item-taxonomy-and-abstraction-study.md)의 확인 범위를 참조. S238~S243 공개 HTML 자료 항목/묶음.
+
+- **S238** — [CDDA Docs, JSON INFO — copy-from and abstract](https://docs.cataclysmdda.org/JSON/JSON_INFO.html). 공식 공개 문서의 공통 정의 상속·abstract 및 override 설명. 판본/커밋 미고정; 자체 아이템 카탈로그 전체나 실행 검증 아님.
+- **S239** — [CDDA Docs, ITEM — Armor / Comestibles / Containers](https://docs.cataclysmdda.org/JSON/ITEM.html). 공식 데이터 문서의 피복/보온/부담, 식품 spoils_in, 주머니별 부피·무게·길이 및 개구부 조건 확인. 수치·전투 필드는 차용하지 않음. 판본 미고정.
+- **S240** — [The Indie Stone, Recipes for a Disaster (2022-10) 및 Play Your Cardz Right (2023-02)](https://projectzomboid.com/blog/news/2022/10/recipes-for-a-disaster/). 개발 기록의 레시피 템플릿 및 태그 재사용, 식품 수에 따른 복잡성 설명. 후속 [Play Your Cardz Right](https://projectzomboid.com/blog/news/2023/02/play-your-cardz-right/)에서 B42 상호작용 태그 사용 방향. 당시 개발 의도와 최신 구현은 별개.
+- **S241** — [The Indie Stone, Build 41 Released (2021-12) 및 Mist Me (2018-11)](https://projectzomboid.com/blog/news/2021/12/project-zomboid-build-41-released/). 공식 출시 기록의 의복·가방 시각 표현·온도·수선·인벤토리 및 장소별 루팅. 앞선 [Mist Me](https://projectzomboid.com/blog/news/2018/11/mist-me/)의 레이어와 의복 조합 개발 설명. 현행 B42 전체 규칙 미확인.
+- **S242** — [Hinterland, Resolute Outfitter, v.393, 2016-12-19](https://www.thelongdark.com/time-capsule/resolute-outfitter/). 과거 공식 Time Capsule의 의복 레이어·보온/방수·무게·내구·활동성 및 젖음/건조. 실제 보온/생리 계수나 현행 판본 수치가 아님.
+- **S243** — [GS1, GTIN FAQ (2024-08-30 수정)](https://support.gs1.org/support/solutions/articles/43000734072-i-ve-changed-a-product-a-little-bit-can-i-keep-using-its-gs1-gtin-). 유통 상품의 식별이 구매·규제·공급망 필요에 따라 달라지는 근거. [GTIN 정의 FAQ](https://support.gs1.org/support/solutions/articles/43000734283-what-is-a-global-trade-item-number-gtin-)도 확인. 게임 아이템의 동일성 기준과 같지 않다는 해석만 사용. PDF 표준은 본 연구 근거로 사용하지 않음.

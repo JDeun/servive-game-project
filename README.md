@@ -185,3 +185,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U45 — 장기 생존의 생산·유지보수·기술 전승
 
 [연구 48](docs/48-long-term-production-maintenance-and-skill-transmission-study.md): 수확 전 생활 유지, 생산/작업/검수·가동/수령, 기술 교육/검증·노동 분담·공동체 회복. 독립 가상 장부 19개 단언, 실제 제품·사람 검증 아님. 개발 동결 유지.
+
+### U46 — 아이템 종류·기능적 추상화·구현 범위
+
+[연구 49](docs/49-item-taxonomy-and-abstraction-study.md) · [후보 카탈로그](docs/research-data/item-catalogue-candidates-2026-12-01.json): 12개 대분류/41개 기능군/89개 명시 변형의 연구 후보와 20개 첫 종이 비교 후보. 브랜드/표현·물리 규격·상태·사회 맥락을 분리한다. 독립 20개 단언이며 제품 구현/실물/사람 검증 아님. 동결 유지.

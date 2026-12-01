@@ -291,3 +291,7 @@ WFP, [Types of WFP assistance](https://www.wfp.org/wfp-assistance). HTML의 현�
 ## U45 후속 — 생산·수리·기술 전승의 미래 가치
 
 [연구 48](48-long-term-production-maintenance-and-skill-transmission-study.md)에서 현재 소비와 미래 생산, 작업/검수·실제 제공, 학습/독립 수행의 경계와 기회비용을 연구한다. 기존 정보 열람 0분과 기술 학습/작업의 유상 시간 분리. 기술·씨앗·예비부품의 실제 기능/미래 가치와 사람의 가치 분리. 구체 계수 미확정.
+
+## U46 후속 — 가치 차이를 보존하는 카탈로그
+
+[연구 49](49-item-taxonomy-and-abstraction-study.md)는 동일한 기능/규격에 이름만 다른 상품을 통합하되 실제 사용/교환·개인 필요·맥락·미래 가치가 달라지는 차이는 속성·기능·상태·고유 이력으로 보존하는 후보를 작성했다. 물과 포장·부패/상태/lot·정보 매체와 지식의 구분 및 기존 값 유지.
