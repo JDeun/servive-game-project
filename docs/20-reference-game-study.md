@@ -164,3 +164,37 @@
 - R12: 공통 소수 원정과 기능별 유보, 제작량·장기 모드/플랫폼의 독립 승인. 35·36·43·45에 이미 연결된 연구를 이용한다.
 
 원작의 모든 후속 관찰을 제품 착수 전 반드시 실행하는 별도 요구사항으로 확정하지 않는다. 직접 플레이 관찰이 필요한 경우 해당 판본·플랫폼·모드·과제를 명시해 추가 관찰한다. **원작의 공식 자료/판본/한계, 미관찰 항목 보완, 우리 게임 적용·배제·반례의 설계 검토**를 R02 자료조사 완료의 근거로 한다. 실제 본 게임의 V-R02 비교와 사용자 선택은 R05~R12 및 R00에서 계속 검증한다. R02 종료는 원작 플레이 실측, 최종 사양·제품/시장 검증이나 개발 재개가 아니다.
+
+
+## U67 — Little City 읽기 전용 기술 참고 감사 (2026-12-01)
+
+사용자가 제시한 [yaoderek/littlecity.io](https://github.com/yaoderek/littlecity.io)를 기술 참고작으로 검토한다. 외부 저장소 main의 고정 커밋 [b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4](https://github.com/yaoderek/littlecity.io/tree/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4)을 API로 확인, 해당 판본의 recursive tree와 아래 소스/문서를 직접 읽었다. 공개 저장소, MIT [LICENSE](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/LICENSE) 확인. 다운로드/설치/실행/성능·실기기 테스트, 원본 코드/자산 복사, 외부 서비스 연동은 하지 않았다. 이 감사로 R02의 U66 전쟁·아포칼립스 비교가 모두 완료된 것은 아니다.
+
+### 1. 확인한 구조 F
+
+| 고정 파일 근거 | 실제 확인한 책임 |
+| --- | --- |
+| [README](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/README.md), [package.json](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/package.json) | 브라우저 기반 도시 건설, 코드 기반 시각 자산에 대한 제작자 설명, TypeScript·Three.js/Vite, Vitest/Playwright, Node >=22.12. 테스트 명령의 존재이지 이번에 통과를 확인한 것은 아님 |
+| [World](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/core/world.ts), [Grid](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/core/grid.ts), [Rand](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/core/rand.ts) | 저장되는 불변 World(버전/시드/지형 생성판·수정·블록/바닥/경계 및 손상 상태), 48×48×64 셀 범위, 16×16 열 청크, 키 기반 시드 난수 |
+| [Contracts](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/docs/swarm/CONTRACTS.md), [Rule API](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/resolve/engine/api.ts) | 세계→형태/장식 계획의 분리, roles/joinery/decoration/urban/life 규칙과 우선순위/ID/셀 순서·claim 충돌 처리, 룰/팩트/생성기/파트/시나리오의 파일 단위 등록 및 중복 ID 검사. 설계 문서 일부는 이전 32층 기준; 고정 소스의 64층을 우선 |
+| [Generation API](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/gen/api.ts), [Staged resolver](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/resolve/staged.ts), [Pace](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/app/pace.ts) | plain plan → MeshData/part·layer·청크, 형태를 먼저 계산하고 장식은 최신 버전만 처리; 동일 ID/내용 해시 구조 재사용 및 차분, 장식 계산 빈도 조절. 모든 게임 상태 갱신을 건너뛰어도 된다는 뜻 아님 |
+| [People README](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/people/README.md), [Crowd](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/people/crowd.ts), [Route](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/people/route.ts), [People system](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/people/people.system.ts) | 거주지/직업/목적지·home/walk/linger/visit 등 상태, 시드와 전달받은 시간에 따른 이동·일과. A* 및 비용/캐시, 이동과 시각 표현 분리. 실제로 작은 도시 규모와 기기별 주민 표시/시뮬레이션 cap에 의존하는 경량 모델; 큰 지역의 전체 인구 성능을 입증하지 않음 |
+| [Errand](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/people/errand.ts), [Board](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/town/board.ts), [Bread chain](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/town/chains/bread.ts), [Town tests](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/town/town.test.ts) | 작업 제안/단계/도착/실패, 한 사람 한 계획, 제한된 상점/보관 슬롯과 put/take, 시각적 물품 운반·제분/빵집/판매대 연쇄. 테스트에 인계·시설 제거/중단 및 동일 입력 재현 사례 있음. 실제 테스트 실행은 하지 않음 |
+| [Life API](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/life/api.ts), [Save](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/world/save.ts), [Autosave](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/app/autosave.ts) | 시각적 주야·풍향/신호의 실시간 프레임 진행, 여러 포맷 판본·checksum·저장/실패 처리. 저장 World 타입은 도시 형상/시드/손상 중심이며 조사 범위에서 전체 NPC 기억·보유 자산/작업·시간·관계의 영속 저장을 확인하지 못함 |
+| [Analytics](https://github.com/yaoderek/littlecity.io/blob/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4/src/app/analytics.ts) 및 README | PostHog 선택적 빌드 설정/게임 이벤트 수집. 원 개발자 키 유지 요청이 README에 있으나 우리 게임에 해당 서비스/키/분석 정책을 자동 승계하지 않음. 위치/게임 데이터와 외부 전송은 R07/R12 별도 개인정보 검토 |
+
+### 2. 가져올 원리와 가져오지 않을 전제 H
+
+- **R07/R11/R12, 우선 기술 참고:** 실제 지리 → 검수된 가상 장소/기능·공간 계획 → 절차적 표시 자산/메시 → 화면이라는 경계에 형태/장식 계획과 파트 합성·규칙/충돌 검증·청크/변경된 자산만 표시 갱신을 적용 후보로 둔다. 우리 게임은 실제 외곽/도로 지리와 가상 내부/운영을 구분하는 56~61의 모델이 필요. 원작의 작은 섬/셀 높이·유럽풍 외형·건물 자동 역할 배정을 실제 한국 시설/접근/재고로 치환하지 않는다. 외형 생성은 별도 비권위 레이어로, 숨은 세계/재고/위험·미탐색 내부를 표현하지 않는다.
+- **R06/R08, 선택적 참고:** 일상 직업/거처/목적지, 실제 작업 완료 이벤트/중단, 운반→보관의 단계 계약과 보드/이동/렌더링 분리가 유용. 단, 그 도시의 군중을 우리 인물의 BDI/개별 목표·필요/기억·관계·동의/유한 자산·건강 모델로 오인하지 않는다. 참고한 bread.ts는 제분소가 없을 때도 빵을 굽는 폴백을 두고, grain heap의 실제 존재/수량에 따라 선택적으로 투입하며, board.ts는 장소 제거 때 스토어를 삭제한다. 원작의 시각적 활기를 위한 작성 선택이 우리 장기 생존의 유한 자원/소유·생산/소비/손실 장부를 만족한다는 근거는 아님. 우리 규칙에서는 자원 투입·실제 작업자 시간/기술·권한·수량·품질/상태, 동의/예약/실제 인계와 실패/손실 원인·보존을 25/48/50/52 및 U60~64에 따라 별도 판정해야 한다.
+- **R08/R12, 재현성:** keyed RNG, 저장된 권위 데이터와 계산 가능한 파생 데이터 분리, 버전·유효성·변경 ID의 검수와 시나리오별 테스트를 참고. 원작의 프레임 초·뷰포트에 따른 군중 cap/표시 생명주기·장식 생략을 게임 시계나 실제 NPC 수/자산 삭제로 사용하지 않는다. 저장된 시드/지도/규칙 버전, NPC별 상태·관측/일정·예약/소비/이전/생산·관계/이력·이벤트/진행은 우리 게임의 권위 상태이며 별도 보존. 화면 갱신과 행동 판정의 실제 검증이 필요.
+- **채택하지 않을 것(현재):** 전체 엔진/코드 이식, 원작의 도시 건설/유희적 재난·전투/폭발 표현, 원작 시간·자산 생성/삭제·복구 수치, 공유 서버/포럼/분석 키 및 실제 지리 데이터 처리까지 그대로 가져오기. 본 게임의 장르/표현·기술/개발 재개 승인이 아님. MIT 사용 시 저작권 및 허가 고지 유지, 별도 의존성/자산/원천 데이터 권리 검토. MIT가 제3자 데이터·브랜드·개인정보/외부 서비스의 권리를 자동 부여하지 않음.
+
+### 3. 후속 비교의 최소 범위 V
+
+LC01: 동일 가상 건물/기능 계획에서 장식/시각 상세만 바꿔 실제 인벤토리·운영·관측/자원 수량 및 시간을 보존하는지.
+LC02: 실제 자원이 있는/없는 가상 작업 제안과 운반/수령/실패의 장부 보존, 장식 오브젝트 및 임시 슬롯의 존재가 새 실재 자원이 되지 않는지.
+LC03: 고정 시드·권위 입력/버전에서 동일 생성/변경 부분·프레임/기기 품질과 실제 NPC 상태 독립성, 저장/복원 및 미탐색 정보 비누출.
+LC04: 가상 생활권의 수작업 자산 vs 절차적 표시의 제작/검수량, 시각 가독성·실제 수정 시간·프레임/메모리/패키지·모바일 비용. 사용자 경험과 실제 성능은 미측정.
+
+지금은 기술 후보 목록과 읽기 전용 코드 감사로 충분하다. R02의 확대된 전쟁/아포칼립스 참고작 비교와 #8/#9/#10/#13/#14에 연결하고, 실제 엔진 선정/이식은 R00 승인 이후에만 검토한다. 신규 코드·실험 스크립트·의존성/분석 서비스 도입·원작 실행 없음, U21 동결 유지.
