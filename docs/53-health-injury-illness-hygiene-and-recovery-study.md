@@ -136,3 +136,7 @@ B를 우선 후보로 하되 기존 EX01과 시제품의 H/I를 소급 변경하
 - **S275** — [Hinterland Support, Condition and Character Status](https://hinterlandgames.zendesk.com/hc/en-us/articles/360042349471-Condition-and-Character-Status). 상태 바(온기/피로/갈증/허기)와 전체 Condition, 개별 affliction 및 조건부 회복 설명. 판본 명시 없는 도움말, 현재 모든 계수/실제 생리 아님.
 - **S276** — [Hinterland Support, Sprain Improvements — Steadfast Ranger v1.48 (2019-05)](https://hinterlandgames.zendesk.com/hc/en-us/articles/360027630272-Sprain-Improvements). 과거 공식 도움말의 손목/발목에 따른 기능 제한 및 전체 상태/통증/회복 분리, 하중·피로와 환경의 관련성. 실제 치료 방법·시간·전투 요소 및 수치 차용하지 않음.
 - **S277** — [Hinterland, TALES FROM THE FAR TERRITORY, Part Four is Here! (2023)](https://www.thelongdark.com/news/tales-from-the-far-territory-part-four-is-here/). 공식 업데이트 소개의 장기 영양 부족 affliction 및 기존 저장의 자원 고갈 문제 때문에 신규 회차에 제한한 당시 설계. 현재 판본 및 실제 영양/의학 수치 아님.
+
+## U51 후속 — 지역 보건과 환경 위험
+
+[연구 54](54-cbrn-environmental-hazards-and-outbreak-response-study.md)의 PH01~03은 피폭/오염/건강과 관측, 물품 이용 제한 및 신규/기존 돌봄 필요와 실제 지원을 분리한다. 재난 후 감염병 유행을 필연으로 만들지 않는다. 기존 HL/의료용품·EX01/제품 상태 유지. 실제 전파/역학·의료 계수 미정.

@@ -127,3 +127,7 @@
 <a id="s202"></a>
 
 - S202 동대문구 (2025-03-28), [동대문구, 산불 피해 입은 청송군에 긴급 구호물품 전달](https://www.ddm.go.kr/www/selectBbsNttView.do?bbsNo=39&integrDeptCode=&key=199&nttNo=165799&pageIndex=123&searchCnd=all&searchCtgry=&searchKrwd=). 확인 2026-12-01, HTML 제목·날짜·요약. 상세 HWP 미열람. 생수·식품의 직접 전달 공표와 후속 협력 계획을 구별했다. 최종 수혜자별 수령·분배 공정성·장기 공급은 독립 검증하지 않았다.
+
+## U51 후속 — 환경 위험과 공중보건 대응
+
+[연구 54](54-cbrn-environmental-hazards-and-outbreak-response-study.md)에서 화생방/환경 위험의 가상 평가·실제 이용 조건, 재난 후 보건 지원·기존 진료 연속성 및 공지/수신을 연결한다. 실제 지역 위험/확산·치료/대피 판단 아님. 기존 사례 및 개발 동결 유지.

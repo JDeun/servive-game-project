@@ -486,3 +486,16 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S275** — [Hinterland Support, Condition and Character Status](https://hinterlandgames.zendesk.com/hc/en-us/articles/360042349471-Condition-and-Character-Status). 상태 바(온기/피로/갈증/허기)와 전체 Condition, 개별 affliction 및 조건부 회복 설명. 판본 명시 없는 도움말, 현재 모든 계수/실제 생리 아님.
 - **S276** — [Hinterland Support, Sprain Improvements — Steadfast Ranger v1.48 (2019-05)](https://hinterlandgames.zendesk.com/hc/en-us/articles/360027630272-Sprain-Improvements). 과거 공식 도움말의 손목/발목에 따른 기능 제한 및 전체 상태/통증/회복 분리, 하중·피로와 환경의 관련성. 실제 치료 방법·시간·전투 요소 및 수치 차용하지 않음.
 - **S277** — [Hinterland, TALES FROM THE FAR TERRITORY, Part Four is Here! (2023)](https://www.thelongdark.com/news/tales-from-the-far-territory-part-four-is-here/). 공식 업데이트 소개의 장기 영양 부족 affliction 및 기존 저장의 자원 고갈 문제 때문에 신규 회차에 제한한 당시 설계. 현재 판본 및 실제 영양/의학 수치 아님.
+
+## U51 추가 자료 — 화생방·환경 위험·감염병 대응 (2026-12-01)
+
+[연구 54](54-cbrn-environmental-hazards-and-outbreak-response-study.md) 확인 범위. 기존 S272/S273 재확인/재사용.
+
+- **S278** — [Ndemic Creations — Plague Inc: The Cure (2020-11-11 release)](https://cdn.ndemiccreations.com/en/news/184-plague-inc-the-cure-is-out-now-for-ios-and-android). 개발사 출시 공지의 공중보건 대응·사회경제 지원·공공 신뢰, 과학 시뮬레이션이 아니라는 명시. 실제 확산/정책 최적화·게임 내부 수식이나 본편의 병원체 성장 기능을 차용하지 않음.
+- **S279** — [WHO — Experts and gamers join forces … Plague Inc: The Cure (2021-03-25)](https://www.who.int/news-room/feature-stories/detail/experts-and-gamers-join-forces-to-fight-covid-19-and-stop-future-disease-outbreaks-via-plague-inc-the-cure). WHO/CEPI/GOARN 협력, 공중보건·연구개발·사회경제·신뢰의 절충을 확인. 교육 효과·실제 정책 예측이나 인증으로 해석하지 않음.
+- **S280** — [WHO — Chemical incidents](https://www.who.int/health-topics/chemical-incidents). 자연/사고/의도적 사건과 공중보건/환경 피해, 즉시 또는 뒤늦게 드러나는 문제. 물질별 특성·유출/확산·공격 모델 제외.
+- **S281** — [CDC — What to Do in a Chemical Emergency](https://www.cdc.gov/chemical-emergencies/response/index.html). 상황에 따른 공식 실내대피/이동 안내, 의료 지원 및 최신 정보 필요. [실내대피](https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html)·[이동](https://www.cdc.gov/chemical-emergencies/response/evacuation.html)의 서로 다른 조건에 대한 도입부 확인. 실제 행동 절차/시간/효능을 게임 계수로 사용하지 않음.
+- **S282** — [CDC — What Causes Contamination versus Exposure (2024-04-10)](https://www.cdc.gov/radiation-emergencies/causes/index.html). 피폭과 방사성 물질 오염이 동일하지 않다는 개념만 확인. 실제 선량·위험 범위·전파/제염 방법·시간은 차용하지 않음.
+- **S283** — [IAEA — Preparedness and Response for a Nuclear or Radiological Emergency, GSR Part 7](https://nucleus.iaea.org/sites/nss-oui/Published%20Collections/m_0fce2a40-ac12-4db9-ad3b-e4bfc93f678e/m_0fce2a40-ac12-4db9-ad3b-e4bfc93f678e__59_0.Html). Requirement 9/14의 지속 평가·주민 안내·보호 조치/지원, 이후 재평가와 이주 지원의 개념. 검색 결과의 일반 조항만 사용하고 기준표·선량·구역/거리 및 시설 상세는 사용하지 않음.
+- **S284** — [WHO — Infection prevention and control (IPC) and water, sanitation and hygiene (WASH) in health emergencies](https://www.who.int/emergencies/operations/ipc-wash). 의료 서비스 확대 시 시스템 부담과 일상 진료 연속성, 공동시설의 위생 및 생활 지원. 발생률/전파 모델/정량 정책 효과를 도출하지 않음.
+- **S285** — [질병관리청 — (풍수해) 임시주거시설 내 건강 관리 수칙 (작성 2026-01-02, 수정 2026-02-11)](https://www.kdca.go.kr/kdca/2854/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQ2JTJGMzA5NTgwJTJGYXJ0Y2xWaWV3LmRvJTNG). 공식 게시 정보·설명/이미지 대체 텍스트의 공동생활 건강 관리·건강 상태 보고 및 의료 연결. 첨부 PDF 전문 미열람. 실제 대피소 감염 현황·위험/임상 수치 아님.

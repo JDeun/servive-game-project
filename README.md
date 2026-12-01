@@ -205,3 +205,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U50 — 건강·부상·질환·위생·회복
 
 [연구 53](docs/53-health-injury-illness-hygiene-and-recovery-study.md) · [독립 비교 기록](docs/research-data/health-function-and-care-verification-2026-12-01.json). HL01~03 독립 23개 단언; 동일 요약 건강/다른 기능, 실제 돌봄과 후속 회복, 위생 서비스·노출·상태/관측 분리. 실제 의료/제품/사람 검증 아님. 167개 카탈로그/20 probe·기존 제품 개발 동결 유지.
+
+### U51 — 화생방·환경 위험과 감염병 대응
+
+[연구 54](docs/54-cbrn-environmental-hazards-and-outbreak-response-study.md) · [독립 비교](docs/research-data/public-health-response-verification-2026-12-01.json). PH01~03의 가상 이용/공지·물품·보건서비스 장부 18개 단언. The Cure의 대응·지원·신뢰 관점, 화생방 위험 종류 및 평가/접근·건강/오염/관측의 독립성. 실제 확산·피해·선량·역학/의료 모델이나 제품/사람 검증 아님. 기존 카탈로그/개발 동결 유지.

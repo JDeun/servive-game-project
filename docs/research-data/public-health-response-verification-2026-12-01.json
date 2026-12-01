@@ -1,0 +1,212 @@
+{
+  "version": "U51-public-health-response-audit-v0.1",
+  "limits": "Abstract fictional administrative/stock/health-service accounting and information checks only. No agent properties, release, spread, transmission, dose, protection efficacy, real locations, operational thresholds, clinical outcomes, allocation optimization, product engine or participant validation.",
+  "checks": [
+    "uncertain assessment and access restriction independent",
+    "issuing a new notice does not deliver it to anyone",
+    "physical held stock differs from available stock",
+    "assessment completion does not itself grant access",
+    "late older notice does not supersede newer dated notice; actor-specific receipts",
+    "permission update does not erase health history",
+    "permission does not automatically release held goods",
+    "availability change without creating physical stock",
+    "actual usage consumes one unit; availability update does not mint goods",
+    "ordinary and added care demand coexist",
+    "capacity shortage can leave both types unmet",
+    "nominal capacity is not actual service received",
+    "requested and completed service ledger conservation",
+    "reject oversubscribed completed service",
+    "identical reports do not disclose hidden cause",
+    "announced support is not received",
+    "dispatch is not delivery",
+    "support units conserved; actual use distinct"
+  ],
+  "notices": {
+    "initial": {
+      "assessment": "unassessed",
+      "access": "restricted",
+      "history": [
+        "past authored health episode"
+      ],
+      "personalState": "follow-up-needed",
+      "stock": {
+        "held": 3,
+        "available": 2,
+        "used": 0
+      },
+      "issued": [
+        {
+          "id": "n1",
+          "kind": "restriction-notice",
+          "scope": "fictional-place-A",
+          "at": 1
+        },
+        {
+          "id": "n2",
+          "kind": "reassessment-notice",
+          "scope": "fictional-place-A",
+          "at": 2
+        }
+      ],
+      "receipts": {
+        "P": [
+          {
+            "id": "n1",
+            "kind": "restriction-notice",
+            "scope": "fictional-place-A",
+            "at": 1
+          }
+        ],
+        "C": []
+      }
+    },
+    "final": {
+      "assessment": "assessment-recorded",
+      "access": "permitted-for-authored-use",
+      "history": [
+        "past authored health episode"
+      ],
+      "personalState": "follow-up-needed",
+      "stock": {
+        "held": 2,
+        "available": 2,
+        "used": 1
+      },
+      "issued": [
+        {
+          "id": "n1",
+          "kind": "restriction-notice",
+          "scope": "fictional-place-A",
+          "at": 1
+        },
+        {
+          "id": "n2",
+          "kind": "reassessment-notice",
+          "scope": "fictional-place-A",
+          "at": 2
+        },
+        {
+          "id": "n3",
+          "kind": "permission-notice",
+          "scope": "fictional-place-A",
+          "at": 3
+        }
+      ],
+      "receipts": {
+        "P": [
+          {
+            "id": "n1",
+            "kind": "restriction-notice",
+            "scope": "fictional-place-A",
+            "at": 1
+          }
+        ],
+        "C": [
+          {
+            "id": "n3",
+            "kind": "permission-notice",
+            "scope": "fictional-place-A",
+            "at": 3
+          },
+          {
+            "id": "n1",
+            "kind": "restriction-notice",
+            "scope": "fictional-place-A",
+            "at": 1
+          }
+        ]
+      }
+    },
+    "latest": {
+      "P": {
+        "id": "n1",
+        "kind": "restriction-notice",
+        "scope": "fictional-place-A",
+        "at": 1
+      },
+      "C": {
+        "id": "n3",
+        "kind": "permission-notice",
+        "scope": "fictional-place-A",
+        "at": 3
+      }
+    }
+  },
+  "serviceCases": {
+    "ordinary": {
+      "capacity": 3,
+      "routine": 2,
+      "newNeed": 0,
+      "completeRoutine": 2,
+      "completeNew": 0,
+      "unmetRoutine": 0,
+      "unmetNew": 0,
+      "unused": 1
+    },
+    "shared": {
+      "capacity": 3,
+      "routine": 2,
+      "newNeed": 2,
+      "completeRoutine": 2,
+      "completeNew": 1,
+      "unmetRoutine": 0,
+      "unmetNew": 1,
+      "unused": 0
+    },
+    "expanded": {
+      "capacity": 4,
+      "routine": 2,
+      "newNeed": 2,
+      "completeRoutine": 2,
+      "completeNew": 2,
+      "unmetRoutine": 0,
+      "unmetNew": 0,
+      "unused": 0
+    },
+    "reduced": {
+      "capacity": 2,
+      "routine": 2,
+      "newNeed": 2,
+      "completeRoutine": 1,
+      "completeNew": 1,
+      "unmetRoutine": 1,
+      "unmetNew": 1,
+      "unused": 0
+    },
+    "notDelivered": {
+      "capacity": 4,
+      "routine": 2,
+      "newNeed": 2,
+      "completeRoutine": 2,
+      "completeNew": 0,
+      "unmetRoutine": 0,
+      "unmetNew": 2,
+      "unused": 2
+    }
+  },
+  "observed": {
+    "reports": [
+      {
+        "scope": "fictional-district-A",
+        "observedAt": 4,
+        "description": "additional care requests reported; assessment pending"
+      }
+    ]
+  },
+  "support": {
+    "before": {
+      "announced": 2,
+      "dispatched": 0,
+      "received": 0,
+      "used": 0,
+      "source": 2
+    },
+    "after": {
+      "announced": 2,
+      "dispatched": 0,
+      "received": 0,
+      "used": 1,
+      "source": 1
+    }
+  }
+}
