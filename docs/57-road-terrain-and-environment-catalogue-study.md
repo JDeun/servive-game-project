@@ -103,3 +103,7 @@ S302~303의 DEM은 지면 고도에 대한 자료다. 원본 해상도/기준면
 - **S301** — [OpenStreetMap Wiki, natural / landuse](https://wiki.openstreetmap.org/wiki/Key:natural). 물리적 자연 지형/피복 및 [landuse](https://wiki.openstreetmap.org/wiki/Key:landuse)의 이용 관련 태그. 원본 태그를 실제 물품·통행/권리/위험에 직접 치환하지 않음.
 - **S302** — [국토지리정보원, 수치표고모형의 구축 및 관리 등에 관한 규정 제2조 및 공개 DEM 메타데이터](https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000272806&chrClsCd=010201). 2026-01-13 시행 표기: 지표모형/지면자료 정의. [공공데이터포털 DEM 메타데이터](https://www.data.go.kr/catalog/15059920/fileData.json)에서 데이터 제공 항목 확인. 실제 파일·기준면·해상도·지역 품질 및 배포 권리 검증 없음.
 - **S303** — [USGS, What is a digital elevation model (DEM)? / glossary](https://www.usgs.gov/faqs/what-a-digital-elevation-model-dem?qt-news_science_products=0). 지면 고도와 나무/건물 등의 표면 객체 차이, [glossary](https://www.usgs.gov/ngp-standards-and-specifications/lidar-base-specification-glossary)의 해상도·DEM/DSM 정의 참고. 미국 자료의 수치나 국내 DEM의 실제 품질로 전용하지 않음.
+
+## U55 후속 — 실제 피복 통계의 분류 교차표
+
+[연구 58](58-geodata-acquisition-and-world-conversion-study.md). 41개 공식 분류 열의 가상 맥락 후보와 보류를 작성했다. 공간 폴리곤·면적/매핑률·실제 지도 정확도 미측정. 기존 도로·지형 카탈로그와 SP 비교 보존.

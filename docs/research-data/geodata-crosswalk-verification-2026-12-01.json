@@ -1,0 +1,416 @@
+{
+  "version": "U55-geodata-crosswalk-audit-v0.1",
+  "scope": "Public classification column inventory and authored synthetic fixtures only; no acquired local geometry, empirical feature coverage or actual routes.",
+  "checks": [
+    "41 public statistics classification columns transcribed uniquely",
+    "explicit coarse mappings and review entries preserve source names",
+    "source schema partition",
+    "all crosswalk targets resolve in existing catalogues",
+    "generic building tags do not invent precise form",
+    "original form not current facility",
+    "repurposed use separated from physical form",
+    "institutional form does not assert active medical service",
+    "POI alone does not invent building",
+    "unsupported and ambiguous use retained for review",
+    "road role and surface mapped independently",
+    "unknown surface and raw access/direction not auto-authorized",
+    "unsupported road values retained as unknown",
+    "no actual operation stock interior or movement edge synthesized",
+    "deterministic output ordering in same authored snapshot",
+    "fictional changes do not mutate source snapshot",
+    "separate actor observations",
+    "new source snapshot does not silently rebind existing save",
+    "unresolved connection, missing node and unknown permission held for review",
+    "no invented reverse connection",
+    "failed acquisition not counted as measured map sample"
+  ],
+  "counts": {
+    "sourceClassColumns": 41,
+    "coarseCandidates": 27,
+    "reviewColumns": 14,
+    "distinctTargetCoverIds": 17,
+    "syntheticObjects": 12,
+    "syntheticAcceptedLinks": 1,
+    "syntheticReviewLinks": 3
+  },
+  "reviewLabels": [
+    "문화체육휴양시설",
+    "기타교통통신시설",
+    "환경기초시설",
+    "교육행정시설",
+    "기타공공시설",
+    "목장양식장",
+    "기타재배지",
+    "묘지",
+    "염전",
+    "해변",
+    "강기슭",
+    "채광지역",
+    "운동장",
+    "기타나지"
+  ],
+  "fixtures": [
+    {
+      "id": "synthetic:B1",
+      "form": "form.other-unknown",
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "building": "yes"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:B2",
+      "form": "form.other-unknown",
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "building": "residential"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:B3",
+      "form": "form.apartment-block",
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "building": "apartments"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:B4",
+      "form": "form.warehouse",
+      "facility": "facility.home",
+      "facilityStatus": "candidate",
+      "evidence": [
+        {
+          "key": "building:use",
+          "value": "residential",
+          "candidate": "facility.home"
+        }
+      ],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "building": "warehouse",
+        "building:use": "residential"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:B5",
+      "form": "form.institutional",
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "building": "hospital"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:F1",
+      "form": null,
+      "facility": "facility.convenience",
+      "facilityStatus": "candidate",
+      "evidence": [
+        {
+          "key": "shop",
+          "value": "convenience",
+          "candidate": "facility.convenience"
+        }
+      ],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "shop": "convenience"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:F2",
+      "form": null,
+      "facility": "facility.supermarket",
+      "facilityStatus": "candidate",
+      "evidence": [
+        {
+          "key": "shop",
+          "value": "supermarket",
+          "candidate": "facility.supermarket"
+        }
+      ],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "shop": "supermarket"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:F3",
+      "form": null,
+      "facility": null,
+      "facilityStatus": "review",
+      "evidence": [
+        {
+          "key": "shop",
+          "value": "unsupported-example",
+          "candidate": null
+        }
+      ],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "shop": "unsupported-example"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:F4",
+      "form": null,
+      "facility": null,
+      "facilityStatus": "review",
+      "evidence": [
+        {
+          "key": "shop",
+          "value": "convenience",
+          "candidate": "facility.convenience"
+        },
+        {
+          "key": "amenity",
+          "value": "restaurant",
+          "candidate": "facility.restaurant"
+        }
+      ],
+      "roadRole": null,
+      "surface": null,
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "shop": "convenience",
+        "amenity": "restaurant"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:R1",
+      "form": null,
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": "route.local",
+      "surface": "surface.asphalt",
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:R2",
+      "form": null,
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": "route.pedestrian",
+      "surface": "surface.unknown",
+      "sourceDirection": "yes",
+      "sourceAccess": "private",
+      "sourceTags": {
+        "highway": "footway",
+        "oneway": "yes",
+        "access": "private"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    },
+    {
+      "id": "synthetic:R3",
+      "form": null,
+      "facility": null,
+      "facilityStatus": "no-current-use-evidence",
+      "evidence": [],
+      "roadRole": "route.unknown",
+      "surface": "surface.unknown",
+      "sourceDirection": null,
+      "sourceAccess": null,
+      "sourceTags": {
+        "highway": "unsupported-example",
+        "surface": "unsupported-example"
+      },
+      "operation": "unknown",
+      "permission": "unknown",
+      "stock": null,
+      "interior": null,
+      "actualEdges": []
+    }
+  ],
+  "syntheticLinkReview": {
+    "candidates": [
+      {
+        "id": "link1",
+        "from": "u1",
+        "to": "u2",
+        "connection": "explicit",
+        "authorization": "authored",
+        "mode": "walk"
+      },
+      {
+        "id": "link2",
+        "from": "u2",
+        "to": "u3",
+        "connection": "explicit",
+        "authorization": "unknown",
+        "mode": "walk"
+      },
+      {
+        "id": "link3",
+        "from": "u2",
+        "to": "missing",
+        "connection": "explicit",
+        "authorization": "authored",
+        "mode": "walk"
+      },
+      {
+        "id": "link4",
+        "from": "x1",
+        "to": "x2",
+        "connection": "unresolved",
+        "authorization": "authored",
+        "mode": "walk"
+      }
+    ],
+    "accepted": [
+      {
+        "id": "link1",
+        "from": "u1",
+        "to": "u2",
+        "connection": "explicit",
+        "authorization": "authored",
+        "mode": "walk"
+      }
+    ]
+  },
+  "acquisition": {
+    "directOverpass": {
+      "status": "failed",
+      "attempts": [
+        {
+          "path": "bounded public query via execution environment",
+          "exit": 6,
+          "httpStatus": "000",
+          "error": "Could not resolve host: overpass-api.de"
+        },
+        {
+          "path": "web direct open of small tag-only query",
+          "error": "URL not accessible via tool"
+        }
+      ],
+      "rawBytesObtained": 0,
+      "notes": "A small ordinary urban sample unrelated to user location. Exact bbox and real geographic identifiers deliberately not published."
+    },
+    "thirdParty": {
+      "status": "metadata-only",
+      "repository": "DongsooJung/smart-city-gis",
+      "commit": "74545e210644b35a3eb2fa246898ca3f1d127bf0",
+      "metadataPath": "data/actual/metadata.json",
+      "reportedFetchedAt": "2026-10-31T06:26:37.224515+00:00",
+      "reportedCounts": {
+        "poiNodes": 9601,
+        "graphNodes": 15574,
+        "graphEdges": 18820
+      },
+      "poiFile": {
+        "path": "data/actual/gangnam_pois.geojson",
+        "reportedBytes": 2081240
+      },
+      "graphFile": {
+        "path": "data/actual/gangnam_walk_graph.json",
+        "reportedBytes": 1253640
+      },
+      "attemptResult": "fetch_file returned empty content; raw fetch rejected unreadable/large file. No feature or graph validation.",
+      "limitations": "Publisher reports tagged POI nodes only, selected undirected highway graph, access and crossings unverified. Counts are publisher metadata, not our measurement. Raw responses/checksums not independently reproduced. OSM contributors ODbL noted in metadata; third-party code MIT does not relicense OSM data."
+    },
+    "officialStatistics": {
+      "status": "visible-schema-only",
+      "actualClassColumns": 41,
+      "geometryAcquired": false
+    },
+    "localGeometryAcquired": false
+  }
+}

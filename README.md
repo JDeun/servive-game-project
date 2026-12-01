@@ -221,3 +221,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U54 — 도로·지형·자연환경 카탈로그
 
 [연구 57](docs/57-road-terrain-and-environment-catalogue-study.md) · [도로/연결 후보](docs/research-data/road-and-route-catalogue-candidates-2026-12-01.json) · [지형/환경 후보](docs/research-data/terrain-and-environment-catalogue-candidates-2026-12-01.json). 도로 역할 18·구조 11·노면 10·모드 7, 피복 7개 대분류/19개 후보·자연 지형 12·경사 6. 독립 20개 단언, 실제 지도/차량/안전/제품·사람 검증 아님. 기존 카탈로그·개발 동결 유지.
+
+### U55 — 실제 지리 취득과 가상 세계 변환
+
+[연구 58](docs/58-geodata-acquisition-and-world-conversion-study.md) · [교차표](docs/research-data/geodata-crosswalk-candidates-2026-12-01.json) · [검증 기록](docs/research-data/geodata-crosswalk-verification-2026-12-01.json). 실제 지역 지리 표본 취득 실패(DNS/웹 접근/대체 스냅샷 파일 용량), 공식 피복 통계 분류 열 41개 중 27개 가상 맥락 후보/14개 보류, 합성 태그·연결 및 참조 21개 독립 단언. 실제 객체 매핑률/경로/제품·사람 검증 아님. 개발 동결 유지.

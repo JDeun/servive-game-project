@@ -370,3 +370,7 @@ OpenStreetMap, [Copyright and License](https://www.openstreetmap.org/copyright).
 ## U54 후속 — 도로·지형의 명시 카탈로그와 유향 연결
 
 [연구 57](57-road-terrain-and-environment-catalogue-study.md)의 SP04~07을 기존 SP01~03과 분리해 기록한다. 겹침/미확인·방향·모드, 공개 관측과 실제 차단/재개방을 비교한다. 가상 계산이며 실제 지도/중간 구간/안전/사람 검증 아님.
+
+## U55 후속 — 원본/카탈로그/가상 세계의 경계
+
+[연구 58](58-geodata-acquisition-and-world-conversion-study.md)의 교차표와 합성 참조 비교를 연결했다. 실제 지리/권리·공간 조인/경로·사람 검증은 미완료. 위치 비강제 및 기존 사례 유지.

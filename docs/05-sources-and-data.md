@@ -534,3 +534,16 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S301** — [OpenStreetMap Wiki, natural / landuse](https://wiki.openstreetmap.org/wiki/Key:natural). 물리적 자연 지형/피복 및 [landuse](https://wiki.openstreetmap.org/wiki/Key:landuse)의 이용 관련 태그. 원본 태그를 실제 물품·통행/권리/위험에 직접 치환하지 않음.
 - **S302** — [국토지리정보원, 수치표고모형의 구축 및 관리 등에 관한 규정 제2조 및 공개 DEM 메타데이터](https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000272806&chrClsCd=010201). 2026-01-13 시행 표기: 지표모형/지면자료 정의. [공공데이터포털 DEM 메타데이터](https://www.data.go.kr/catalog/15059920/fileData.json)에서 데이터 제공 항목 확인. 실제 파일·기준면·해상도·지역 품질 및 배포 권리 검증 없음.
 - **S303** — [USGS, What is a digital elevation model (DEM)? / glossary](https://www.usgs.gov/faqs/what-a-digital-elevation-model-dem?qt-news_science_products=0). 지면 고도와 나무/건물 등의 표면 객체 차이, [glossary](https://www.usgs.gov/ngp-standards-and-specifications/lidar-base-specification-glossary)의 해상도·DEM/DSM 정의 참고. 미국 자료의 수치나 국내 DEM의 실제 품질로 전용하지 않음.
+
+## U55 추가 자료 — 지리 취득·교차표 (2026-12-01)
+
+[연구 58](58-geodata-acquisition-and-world-conversion-study.md)의 확인 범위와 실제 취득 실패를 참조. 기존 S302 등 재사용.
+
+- **S304** — [OpenStreetMap copyright and OSMF attribution guidelines](https://www.openstreetmap.org/copyright). ODbL 및 기여자 출처표시. [Attribution Guidelines](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)와 [Legal FAQ](https://osmfoundation.org/wiki/Licence/Licence_and_Legal_FAQ)의 파생/공개 사용 관련 안내를 확인. 별도 데이터 분리가 모든 라이선스 의무를 없애지 않음.
+- **S305** — [OSMF API / Tile usage policy 및 Overpass 안내](https://operations.osmfoundation.org/policies/api/). 편집 API는 읽기 전용 프로젝트용이 아님. [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/)의 표준 타일 사전다운로드/오프라인 금지와 [Overpass API](https://wiki.openstreetmap.org/wiki/Overpass_API)의 소규모 조회/운영자 정책을 확인. 실제 API 응답 취득 실패.
+- **S306** — [Geofabrik, South Korea extract](https://download.geofabrik.de/asia/south-korea/). 검색 결과에서 PBF·SHP·GPKG 등 다운로드 형식 확인. 직접 페이지 재열람 cache miss. 전국 파일 미취득·용량/다운로드 시각을 고정된 사양으로 사용하지 않음.
+- **S307** — [국토교통부 GIS건물통합정보](https://www.data.go.kr/catalog/15083092/fileData.json). 공공데이터포털 실제 메타데이터의 SHP, 공공누리 제1유형 및 수정일 확인. [WMS/WFS API](https://www.data.go.kr/data/15123970/openapi.do)는 별도 이용 조건/승인 항목을 제공. 실제 건물 객체/파일/API 응답 미취득, 제공처 약관/공간정보 관련 제한 별도 검토.
+- **S308** — [기후에너지환경부 국가 토지피복 통계 (2024-12-31 표기)](https://www.data.go.kr/data/15163128/fileData.do). 공식 공개 페이지의 CSV 표 미리보기와 전국 2023년 면적/비율 행, 41개 분류 열 명칭, 공공누리 제1유형 확인. 분류 열만 수기 전사/매핑. 실제 면적 합산·지형 경계·지역 정확도 계산 없음. [토지피복 WMS 레이어 안내](https://aid.mcee.go.kr/api/land.do) 재확인.
+- **S309** — [국토지리정보원 DEM 메타데이터](https://www.data.go.kr/catalog/15059920/fileData.json). 기존 S302의 공개 메타데이터 재확인. IMG 제공·이용허락범위 제한 없음 표기 및 플랫폼 다운로드 안내. 실제 파일/기준면/해상도·이용 조건 전체 검증 없음.
+- **S310** — [DongsooJung/smart-city-gis 공개 스냅샷 메타데이터](https://github.com/DongsooJung/smart-city-gis/blob/74545e210644b35a3eb2fa246898ca3f1d127bf0/data/actual/metadata.json). 고정 커밋의 2026-10-31 수집 메타데이터 실제 읽음. 저자가 보고한 9601 POI 노드/15574 그래프 노드/18820 간선과 무방향·선택된 도로 및 접근/교차 미검증의 한계. 원본 POI/그래프는 크기 제한으로 읽지 못함. 실제 지도/검증 수로 계상하지 않음. OSM 기여자 ODbL 표기 확인; 코드 MIT와 별도.
+- **S311** — [OpenStreetMap Wiki Elements / building / building:use](https://wiki.openstreetmap.org/wiki/Element). 노드/way/relation과 태그, [building](https://wiki.openstreetmap.org/wiki/Key:building)·[building:use](https://wiki.openstreetmap.org/wiki/Key:building:use)의 형태/현재 용도 차이. 기존 S157/S158/S298 등 재사용; 공식/커뮤니티 태그 문서로 실제 국내 매핑 정확도를 입증하지 않음.

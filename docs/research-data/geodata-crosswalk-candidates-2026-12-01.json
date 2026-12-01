@@ -1,0 +1,376 @@
+{
+  "version": "U55-geodata-crosswalk-v0.1",
+  "status": "research only. No acquired local geometry or real route, no actual stock/safety/permission inference.",
+  "sourceSchema": {
+    "url": "https://www.data.go.kr/data/15163128/fileData.do",
+    "publisher": "기후에너지환경부",
+    "observed": "2026-12-01 public CSV table preview",
+    "tableScope": "national land-cover statistics, visible nationwide 2023 rows (area/ratio), not spatial polygons",
+    "excluded": [
+      "지역구분",
+      "기준년도",
+      "데이터기준일",
+      "지역명",
+      "통계구분",
+      "학습데이터활용면적",
+      "녹지면적",
+      "불투수면"
+    ],
+    "classColumns": [
+      {
+        "sourceLabel": "단독주거시설",
+        "target": "cover.built.residential",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "공동주거시설",
+        "target": "cover.built.residential",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "공업시설",
+        "target": "cover.built.industrial",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "상업업무시설",
+        "target": "cover.built.commercial",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "혼합지역",
+        "target": "cover.built.mixed",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "문화체육휴양시설",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "공항",
+        "target": "cover.built.transport",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "항만",
+        "target": "cover.built.transport",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "철도",
+        "target": "cover.built.transport",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "도로",
+        "target": "cover.built.transport",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "기타교통통신시설",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "환경기초시설",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "교육행정시설",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "기타공공시설",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "경지정리가 된 논",
+        "target": "cover.agriculture.paddy",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "경지정리가 안 된 논",
+        "target": "cover.agriculture.paddy",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "경지정리가 된 밭",
+        "target": "cover.agriculture.field",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "경지정리가 안 된 밭",
+        "target": "cover.agriculture.field",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "시설재배지",
+        "target": "cover.agriculture.greenhouse",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "과수원",
+        "target": "cover.agriculture.orchard",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "목장양식장",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "기타재배지",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "활엽수림",
+        "target": "cover.forest.forest",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "침엽수림",
+        "target": "cover.forest.forest",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "혼효림",
+        "target": "cover.forest.forest",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "자연초지",
+        "target": "cover.grassland.grass",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "골프장",
+        "target": "cover.grassland.managed-green",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "묘지",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "기타초지",
+        "target": "cover.grassland.grass",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "내륙습지",
+        "target": "cover.wetland.inland",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "갯벌",
+        "target": "cover.wetland.coastal",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "염전",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "해변",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "강기슭",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "암벽바위",
+        "target": "cover.bare.rock-sand",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "채광지역",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "운동장",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "기타나지",
+        "target": null,
+        "status": "review",
+        "note": "No sufficiently clear candidate; retain original label and defer."
+      },
+      {
+        "sourceLabel": "하천",
+        "target": "cover.water.inland-water",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "호소",
+        "target": "cover.water.inland-water",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      },
+      {
+        "sourceLabel": "해양수",
+        "target": "cover.water.marine-water",
+        "status": "coarse-candidate",
+        "note": "Broad fictional context only; not one-to-one equivalence or a geographic observation."
+      }
+    ]
+  },
+  "buildingForm": {
+    "apartments": "form.apartment-block",
+    "detached": "form.detached",
+    "warehouse": "form.warehouse",
+    "office": "form.office-block",
+    "hotel": "form.lodging-block",
+    "industrial": "form.industrial",
+    "school": "form.institutional",
+    "hospital": "form.institutional"
+  },
+  "currentUse": {
+    "residential": "facility.home",
+    "apartments": "facility.home",
+    "warehouse": "facility.warehouse",
+    "office": "facility.office",
+    "hotel": "facility.hotel"
+  },
+  "shop": {
+    "convenience": "facility.convenience",
+    "supermarket": "facility.supermarket",
+    "clothes": "facility.clothing",
+    "books": "facility.bookshop",
+    "hardware": "facility.hardware",
+    "outdoor": "facility.outdoor"
+  },
+  "amenity": {
+    "cafe": "facility.cafe",
+    "restaurant": "facility.restaurant",
+    "school": "facility.school",
+    "library": "facility.library",
+    "pharmacy": "facility.pharmacy",
+    "clinic": "facility.clinic",
+    "hospital": "facility.hospital"
+  },
+  "highway": {
+    "motorway": "route.motorway",
+    "primary": "route.arterial",
+    "secondary": "route.secondary-arterial",
+    "tertiary": "route.collector",
+    "residential": "route.local",
+    "living_street": "route.shared",
+    "service": "route.service",
+    "pedestrian": "route.pedestrian",
+    "footway": "route.pedestrian",
+    "cycleway": "route.cycleway",
+    "track": "route.track",
+    "path": "route.trail",
+    "steps": "route.steps"
+  },
+  "surface": {
+    "asphalt": "surface.asphalt",
+    "concrete": "surface.concrete",
+    "paving_stones": "surface.pavers",
+    "compacted": "surface.compacted",
+    "gravel": "surface.gravel",
+    "ground": "surface.earth",
+    "grass": "surface.grass",
+    "sand": "surface.sand",
+    "rock": "surface.rock"
+  },
+  "unknownPolicy": "Explicit unknown/review for missing, generic, conflicting or unsupported tags. No legal or current operation inference; candidate crosswalk not calibrated against real objects.",
+  "acquisition": {
+    "directOverpass": {
+      "status": "failed",
+      "attempts": [
+        {
+          "path": "bounded public query via execution environment",
+          "exit": 6,
+          "httpStatus": "000",
+          "error": "Could not resolve host: overpass-api.de"
+        },
+        {
+          "path": "web direct open of small tag-only query",
+          "error": "URL not accessible via tool"
+        }
+      ],
+      "rawBytesObtained": 0,
+      "notes": "A small ordinary urban sample unrelated to user location. Exact bbox and real geographic identifiers deliberately not published."
+    },
+    "thirdParty": {
+      "status": "metadata-only",
+      "repository": "DongsooJung/smart-city-gis",
+      "commit": "74545e210644b35a3eb2fa246898ca3f1d127bf0",
+      "metadataPath": "data/actual/metadata.json",
+      "reportedFetchedAt": "2026-10-31T06:26:37.224515+00:00",
+      "reportedCounts": {
+        "poiNodes": 9601,
+        "graphNodes": 15574,
+        "graphEdges": 18820
+      },
+      "poiFile": {
+        "path": "data/actual/gangnam_pois.geojson",
+        "reportedBytes": 2081240
+      },
+      "graphFile": {
+        "path": "data/actual/gangnam_walk_graph.json",
+        "reportedBytes": 1253640
+      },
+      "attemptResult": "fetch_file returned empty content; raw fetch rejected unreadable/large file. No feature or graph validation.",
+      "limitations": "Publisher reports tagged POI nodes only, selected undirected highway graph, access and crossings unverified. Counts are publisher metadata, not our measurement. Raw responses/checksums not independently reproduced. OSM contributors ODbL noted in metadata; third-party code MIT does not relicense OSM data."
+    },
+    "officialStatistics": {
+      "status": "visible-schema-only",
+      "actualClassColumns": 41,
+      "geometryAcquired": false
+    },
+    "localGeometryAcquired": false
+  }
+}
