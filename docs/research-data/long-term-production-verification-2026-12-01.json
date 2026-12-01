@@ -1,0 +1,1072 @@
+{
+  "version": "U45-paper-v0.1",
+  "disclaimer": "Fictional abstract periods, units, work blocks and fixed policies; no actual physiology, agricultural yields, technical safety, participant results or product engine validation.",
+  "checks": [
+    "five fixed policies/scenarios run for eight periods",
+    "finite cache runs out; unmet need remains",
+    "production with bridge stock preserves some external cache",
+    "harvest only after plant/tend and elapsed periods",
+    "low initial stock leaves an early unmet need despite later harvest",
+    "explicit bridge delivery prevents the modeled shortfall",
+    "failed first harvest not silently replaced; later food does not erase unmet need",
+    "production does not create next-cycle seed",
+    "demand partition and finite resource ledger",
+    "education consumes current work opportunity",
+    "teacher and learner both occupy one block",
+    "skill redundancy can help after specialist leaves; horizon matters",
+    "training without passed assessment or parts does not produce output",
+    "abstract repair parts accounted for",
+    "nominal restoration still bounded by inputs, labor and demand",
+    "repaired equipment without inputs or labor produces no delivered service",
+    "capacity and actually received service are distinct",
+    "report and unverified repair do not confer service",
+    "service token conservation and need partition"
+  ],
+  "foodCases": {
+    "collect": {
+      "input": {
+        "initial": 6,
+        "cache": 12,
+        "harvests": [
+          9,
+          9
+        ],
+        "aid": {},
+        "policy": "collect"
+      },
+      "history": [
+        {
+          "t": 1,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 9,
+          "seeds": 2,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 2,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 6,
+          "seeds": 2,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 3,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 3,
+          "seeds": 2,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 4,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 0,
+          "seeds": 2,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 5,
+          "action": "collect",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 3,
+          "cache": 0,
+          "seeds": 2,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 6,
+          "action": "collect",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 0,
+          "seeds": 2,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 7,
+          "action": "collect",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 0,
+          "stock": 0,
+          "cache": 0,
+          "seeds": 2,
+          "unmet": 3,
+          "crop": null
+        },
+        {
+          "t": 8,
+          "action": "collect",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 0,
+          "stock": 0,
+          "cache": 0,
+          "seeds": 2,
+          "unmet": 6,
+          "crop": null
+        }
+      ],
+      "total": {
+        "stock": 0,
+        "cache": 0,
+        "seeds": 2,
+        "received": 12,
+        "produced": 0,
+        "aidReceived": 0,
+        "consumed": 18,
+        "unmet": 6,
+        "planted": 0
+      }
+    },
+    "grow": {
+      "input": {
+        "initial": 6,
+        "cache": 12,
+        "harvests": [
+          9,
+          9
+        ],
+        "aid": {},
+        "policy": "grow"
+      },
+      "history": [
+        {
+          "t": 1,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 3,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": false,
+            "index": 0
+          }
+        },
+        {
+          "t": 2,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": true,
+            "index": 0
+          }
+        },
+        {
+          "t": 3,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 4,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 3,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": {
+            "start": 4,
+            "tended": false,
+            "index": 1
+          }
+        },
+        {
+          "t": 5,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": {
+            "start": 4,
+            "tended": true,
+            "index": 1
+          }
+        },
+        {
+          "t": 6,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 7,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 9,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 8,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 6,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": null
+        }
+      ],
+      "total": {
+        "stock": 6,
+        "cache": 6,
+        "seeds": 0,
+        "received": 6,
+        "produced": 18,
+        "aidReceived": 0,
+        "consumed": 24,
+        "unmet": 0,
+        "planted": 2
+      }
+    },
+    "low": {
+      "input": {
+        "initial": 3,
+        "cache": 12,
+        "harvests": [
+          9,
+          9
+        ],
+        "aid": {},
+        "policy": "grow"
+      },
+      "history": [
+        {
+          "t": 1,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": false,
+            "index": 0
+          }
+        },
+        {
+          "t": 2,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 0,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 3,
+          "crop": {
+            "start": 1,
+            "tended": true,
+            "index": 0
+          }
+        },
+        {
+          "t": 3,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 3,
+          "crop": null
+        },
+        {
+          "t": 4,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 3,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 3,
+          "crop": {
+            "start": 4,
+            "tended": false,
+            "index": 1
+          }
+        },
+        {
+          "t": 5,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 3,
+          "crop": {
+            "start": 4,
+            "tended": true,
+            "index": 1
+          }
+        },
+        {
+          "t": 6,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 3,
+          "crop": null
+        },
+        {
+          "t": 7,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 9,
+          "seeds": 0,
+          "unmet": 3,
+          "crop": null
+        },
+        {
+          "t": 8,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 6,
+          "seeds": 0,
+          "unmet": 3,
+          "crop": null
+        }
+      ],
+      "total": {
+        "stock": 6,
+        "cache": 6,
+        "seeds": 0,
+        "received": 6,
+        "produced": 18,
+        "aidReceived": 0,
+        "consumed": 21,
+        "unmet": 3,
+        "planted": 2
+      }
+    },
+    "bridge": {
+      "input": {
+        "initial": 3,
+        "cache": 12,
+        "harvests": [
+          9,
+          9
+        ],
+        "aid": {
+          "2": 3
+        },
+        "policy": "grow"
+      },
+      "history": [
+        {
+          "t": 1,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": false,
+            "index": 0
+          }
+        },
+        {
+          "t": 2,
+          "action": "tend",
+          "aid": 3,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": true,
+            "index": 0
+          }
+        },
+        {
+          "t": 3,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 4,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 3,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": {
+            "start": 4,
+            "tended": false,
+            "index": 1
+          }
+        },
+        {
+          "t": 5,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": {
+            "start": 4,
+            "tended": true,
+            "index": 1
+          }
+        },
+        {
+          "t": 6,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 7,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 9,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": null
+        },
+        {
+          "t": 8,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 6,
+          "seeds": 0,
+          "unmet": 0,
+          "crop": null
+        }
+      ],
+      "total": {
+        "stock": 6,
+        "cache": 6,
+        "seeds": 0,
+        "received": 6,
+        "produced": 18,
+        "aidReceived": 3,
+        "consumed": 24,
+        "unmet": 0,
+        "planted": 2
+      }
+    },
+    "failedHarvest": {
+      "input": {
+        "initial": 6,
+        "cache": 12,
+        "harvests": [
+          0,
+          9
+        ],
+        "aid": {},
+        "policy": "grow"
+      },
+      "history": [
+        {
+          "t": 1,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 3,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": false,
+            "index": 0
+          }
+        },
+        {
+          "t": 2,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 0,
+          "crop": {
+            "start": 1,
+            "tended": true,
+            "index": 0
+          }
+        },
+        {
+          "t": 3,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 0,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 1,
+          "unmet": 3,
+          "crop": null
+        },
+        {
+          "t": 4,
+          "action": "plant",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 0,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 6,
+          "crop": {
+            "start": 4,
+            "tended": false,
+            "index": 1
+          }
+        },
+        {
+          "t": 5,
+          "action": "tend",
+          "aid": 0,
+          "received": 0,
+          "harvest": 0,
+          "consumed": 0,
+          "stock": 0,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 9,
+          "crop": {
+            "start": 4,
+            "tended": true,
+            "index": 1
+          }
+        },
+        {
+          "t": 6,
+          "action": "harvest",
+          "aid": 0,
+          "received": 0,
+          "harvest": 9,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 12,
+          "seeds": 0,
+          "unmet": 9,
+          "crop": null
+        },
+        {
+          "t": 7,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 9,
+          "seeds": 0,
+          "unmet": 9,
+          "crop": null
+        },
+        {
+          "t": 8,
+          "action": "collect",
+          "aid": 0,
+          "received": 3,
+          "harvest": 0,
+          "consumed": 3,
+          "stock": 6,
+          "cache": 6,
+          "seeds": 0,
+          "unmet": 9,
+          "crop": null
+        }
+      ],
+      "total": {
+        "stock": 6,
+        "cache": 6,
+        "seeds": 0,
+        "received": 6,
+        "produced": 9,
+        "aidReceived": 0,
+        "consumed": 15,
+        "unmet": 9,
+        "planted": 2
+      }
+    }
+  },
+  "skills": {
+    "direct": {
+      "input": {
+        "teach": false,
+        "pass": true,
+        "parts": 4
+      },
+      "history": [
+        {
+          "t": 1,
+          "aPresent": true,
+          "action": "expert-task",
+          "aBlocks": 1,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 2,
+          "parts": 2,
+          "output": 2
+        },
+        {
+          "t": 2,
+          "aPresent": false,
+          "action": "unavailable",
+          "aBlocks": 0,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 0,
+          "parts": 2,
+          "output": 2
+        },
+        {
+          "t": 3,
+          "aPresent": false,
+          "action": "unavailable",
+          "aBlocks": 0,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 0,
+          "parts": 2,
+          "output": 2
+        },
+        {
+          "t": 4,
+          "aPresent": false,
+          "action": "unavailable",
+          "aBlocks": 0,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 0,
+          "parts": 2,
+          "output": 2
+        }
+      ],
+      "total": {
+        "output": 2,
+        "remainingParts": 2,
+        "trained": false
+      }
+    },
+    "teach": {
+      "input": {
+        "teach": true,
+        "pass": true,
+        "parts": 4
+      },
+      "history": [
+        {
+          "t": 1,
+          "aPresent": true,
+          "action": "teach-and-assess",
+          "aBlocks": 1,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 0,
+          "parts": 4,
+          "output": 0
+        },
+        {
+          "t": 2,
+          "aPresent": false,
+          "action": "basic-task",
+          "aBlocks": 0,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 1,
+          "parts": 3,
+          "output": 1
+        },
+        {
+          "t": 3,
+          "aPresent": false,
+          "action": "basic-task",
+          "aBlocks": 0,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 1,
+          "parts": 2,
+          "output": 2
+        },
+        {
+          "t": 4,
+          "aPresent": false,
+          "action": "basic-task",
+          "aBlocks": 0,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 1,
+          "parts": 1,
+          "output": 3
+        }
+      ],
+      "total": {
+        "output": 3,
+        "remainingParts": 1,
+        "trained": true
+      }
+    },
+    "failCheck": {
+      "input": {
+        "teach": true,
+        "pass": false,
+        "parts": 4
+      },
+      "history": [
+        {
+          "t": 1,
+          "aPresent": true,
+          "action": "teach-and-assess",
+          "aBlocks": 1,
+          "bBlocks": 1,
+          "trained": false,
+          "made": 0,
+          "parts": 4,
+          "output": 0
+        },
+        {
+          "t": 2,
+          "aPresent": false,
+          "action": "unavailable",
+          "aBlocks": 0,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 0,
+          "parts": 4,
+          "output": 0
+        },
+        {
+          "t": 3,
+          "aPresent": false,
+          "action": "unavailable",
+          "aBlocks": 0,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 0,
+          "parts": 4,
+          "output": 0
+        },
+        {
+          "t": 4,
+          "aPresent": false,
+          "action": "unavailable",
+          "aBlocks": 0,
+          "bBlocks": 0,
+          "trained": false,
+          "made": 0,
+          "parts": 4,
+          "output": 0
+        }
+      ],
+      "total": {
+        "output": 0,
+        "remainingParts": 4,
+        "trained": false
+      }
+    },
+    "noParts": {
+      "input": {
+        "teach": true,
+        "pass": true,
+        "parts": 0
+      },
+      "history": [
+        {
+          "t": 1,
+          "aPresent": true,
+          "action": "teach-and-assess",
+          "aBlocks": 1,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 0,
+          "parts": 0,
+          "output": 0
+        },
+        {
+          "t": 2,
+          "aPresent": false,
+          "action": "basic-task",
+          "aBlocks": 0,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 0,
+          "parts": 0,
+          "output": 0
+        },
+        {
+          "t": 3,
+          "aPresent": false,
+          "action": "basic-task",
+          "aBlocks": 0,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 0,
+          "parts": 0,
+          "output": 0
+        },
+        {
+          "t": 4,
+          "aPresent": false,
+          "action": "basic-task",
+          "aBlocks": 0,
+          "bBlocks": 1,
+          "trained": true,
+          "made": 0,
+          "parts": 0,
+          "output": 0
+        }
+      ],
+      "total": {
+        "output": 0,
+        "remainingParts": 0,
+        "trained": true
+      }
+    }
+  },
+  "services": {
+    "full": {
+      "ready": true,
+      "verified": true,
+      "capacity": 4,
+      "input": 5,
+      "staff": 4,
+      "access": 4,
+      "need": 4,
+      "report": false,
+      "possible": 4,
+      "delivered": 4,
+      "remainingInput": 1,
+      "unmet": 0
+    },
+    "noInput": {
+      "ready": true,
+      "verified": true,
+      "capacity": 4,
+      "input": 0,
+      "staff": 4,
+      "access": 4,
+      "need": 4,
+      "report": false,
+      "possible": 0,
+      "delivered": 0,
+      "remainingInput": 0,
+      "unmet": 4
+    },
+    "shortStaff": {
+      "ready": true,
+      "verified": true,
+      "capacity": 4,
+      "input": 5,
+      "staff": 2,
+      "access": 4,
+      "need": 4,
+      "report": false,
+      "possible": 2,
+      "delivered": 2,
+      "remainingInput": 3,
+      "unmet": 2
+    },
+    "limitedAccess": {
+      "ready": true,
+      "verified": true,
+      "capacity": 4,
+      "input": 5,
+      "staff": 4,
+      "access": 1,
+      "need": 4,
+      "report": false,
+      "possible": 4,
+      "delivered": 1,
+      "remainingInput": 4,
+      "unmet": 3
+    },
+    "onlyReport": {
+      "ready": false,
+      "verified": true,
+      "capacity": 4,
+      "input": 5,
+      "staff": 4,
+      "access": 4,
+      "need": 4,
+      "report": true,
+      "possible": 0,
+      "delivered": 0,
+      "remainingInput": 5,
+      "unmet": 4
+    },
+    "unverified": {
+      "ready": true,
+      "verified": false,
+      "capacity": 4,
+      "input": 5,
+      "staff": 4,
+      "access": 4,
+      "need": 4,
+      "report": false,
+      "possible": 0,
+      "delivered": 0,
+      "remainingInput": 5,
+      "unmet": 4
+    },
+    "noStaff": {
+      "ready": true,
+      "verified": true,
+      "capacity": 4,
+      "input": 5,
+      "staff": 0,
+      "access": 4,
+      "need": 4,
+      "report": false,
+      "possible": 0,
+      "delivered": 0,
+      "remainingInput": 5,
+      "unmet": 4
+    }
+  }
+}

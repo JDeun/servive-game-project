@@ -408,3 +408,16 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S227** — [대한민국 형법 제116조의3 (2026-10-02 시행판, 2025-04-08 신설)](https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=03&joNo=0116&lsiSeq=290185&urlMode=lsScJoRltInfoR). 공공장소 흉기 소지·드러냄·공중 불안/공포와 정당한 이유의 구체 구성요건. 게임의 자의적 전면 금지/허용, 실제 법률 자문 아님.
 - **S228** — [대한민국 자율방범대 설치 및 운영에 관한 법률 제2·8·9·15조](https://www.law.go.kr/LSW/lsInfoP.do?lsId=014274). 신고·위촉·자원봉사·경찰 감독과 명칭/행위 제한. 법정 자율방범대와 가상의 사적 무장집단을 동일시하지 않음.
 - **S229** — [Nobel Prize, Elinor Ostrom & Oliver E. Williamson 인터뷰 (2009)](https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/164465-ostrom-williamson-interview-transcript/). 협력과 규칙·신뢰·공유자원 관리의 맥락 의존성, 조직 자체가 선함을 보장하지 않음. 재난 치안·정치 변질 발생률을 제공하지 않음.
+
+## U45 추가 자료 — 생산·유지보수·기술 전승 (2026-12-01)
+
+[연구 48](48-long-term-production-maintenance-and-skill-transmission-study.md)의 확인 범위를 참조. 기존 S82를 재사용한다.
+
+- **S230** — [The Indie Stone, Features Overview: Build 42.20](https://projectzomboid.com/blog/features-overview-build-42-20/). 공식 HTML의 농업/축산·계절과 성장·제작 입력/작업대 및 숙련 설명. 특정 42.20 기능 소개이며 최신 버전의 수치나 전체 검증이 아님.
+- **S231** — [Undead Labs, State of Decay 3 Closed Beta Announcement](https://www.stateofdecay.com/state-of-decay-3-closed-beta-announcement/). 공식 검색 발췌의 일일 식량/물, 시설 운영 비용·전문 인력 부분. 직접 열람 cache miss, 개별 발행일/최종 사양 미확인. 참고 후보에 한정.
+- **S232** — [FAO, Seeds in Emergencies: A technical handbook](https://www.fao.org/agriculture/crops/publications/detail/en/item/51229/icode/1/). 공식 소개 HTML에서 씨앗의 품질·보관·지역 적합성 확인. 전문/실제 수율·파종일은 미확인.
+- **S233** — [FAO, Protecting and promoting good nutrition in crisis and recovery, Part V](https://www.fao.org/4/y5815e/y5815e09.htm). Theme I, Input requirements와 Box 30의 문서 본문 확인. 생산 재개까지 식량 지원, 종자 소비/생산 자산 판매, 지역 공급·시장과의 연결. 오래된 지침의 사례로 일반적 발생률·농사법을 도출하지 않음.
+- **S234** — [ICRC, What is Economic Security?](https://www.icrc.org/en/document/introduction-economic-security). 공식 HTML의 식량 소비/생산/소득/생활조건/역량 및 구호·생계 지원·역량 강화 구분. 실제 지원 효과나 게임 산식 아님.
+- **S235** — [IFRC, Recovery](https://www.ifrc.org/our-work/disasters-climate-and-crises/recovery). 공식 HTML의 조기 회복·생계/도구/주거·인프라·건강·사회적 연계 및 정부 협력. 회복의 고정 단계/기간 아님.
+- **S236** — [ILO, Quality Apprenticeships Recommendation, 2023 (No. 208)](https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB%3A12100%3A0%3A%3ANO%3A%3AP12100_ILO_CODE%3AR208). 공식 검색 발췌 27~28항의 현장/현장 외 학습·기존 학습 인정·숙련 전수 지원. 직접 열람 오류, 교육 효과 크기나 안전/자격 기준을 이식하지 않음.
+- **S237** — [UNICEF South Sudan, Sustainable Water Sanitation and Hygiene for Resilience Project, June 2025](https://www.unicef.org/southsudan/reports/unicef-sustainable-water-sanitation-and-hygiene-resilience-project). 공식 평가 소개 Highlights의 예비부품 공급·유지관리 재원·외부 지원 의존의 지속성 한계. 연결 PDF 전문 및 원자료 미열람. 지역 사례이며 실제 한국 서비스 복구 확률 아님.

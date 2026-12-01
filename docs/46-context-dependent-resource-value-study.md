@@ -287,3 +287,7 @@ WFP, [Types of WFP assistance](https://www.wfp.org/wfp-assistance). HTML의 현�
 ## U44 후속 — 부패·도구와 집단 질서
 
 [연구 47](47-food-decay-tools-and-faction-governance-study.md)은 The Long Dark 공식 과거 기록의 미방문 지역 부패, 보존·재공급·장기 재료 고갈을 기존 품질/안전/보관 이력에 연결한다. 조명/작업 도구/가상 호신 장비의 사용 조건·사회적 의미와 지역별 공적 규칙·서비스·사적 통제를 구분한다. 현행 게임 계수나 실제 법·식품 안전·전투 판정으로 채택하지 않는다.
+
+## U45 후속 — 생산·수리·기술 전승의 미래 가치
+
+[연구 48](48-long-term-production-maintenance-and-skill-transmission-study.md)에서 현재 소비와 미래 생산, 작업/검수·실제 제공, 학습/독립 수행의 경계와 기회비용을 연구한다. 기존 정보 열람 0분과 기술 학습/작업의 유상 시간 분리. 기술·씨앗·예비부품의 실제 기능/미래 가치와 사람의 가치 분리. 구체 계수 미확정.
