@@ -1,6 +1,8 @@
 # 연구 근거와 데이터 적용 범위
 
-**최신 자료 U89 (2026-12-01):** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md) 및 [대표 프로필 JSON](research-data/catalogue-specification-profiles-v0.1-2026-12-01.json)에 SPEC-S01~S08을 추가했다. 제조사 영문/일본/영국/한국 자료의 시장·판본·읽은 범위와 효율 신고 기록의 날짜 의미를 분리한다. 새 공시 주장35개는 연구자의 실측값이 아니며, 미확인20개는 null로 남긴다. 기존 U88 출처13개·주장47개는 보존한다.
+**최신 자료 U90 (2026-12-01):** [연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [추상화 초안](research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)에 U90-S01~S04의 포장 완충/환경 물성·승차용 의복 연구와 기존 CAT-S07의 시험 범위를 연결했다. 출처의 결과와 일상 물건의 신체 방호 가설을 구분한다. U89 실물 사양은 참고 이력이며 모든 미확인 수치를 채우는 연구 의무를 두지 않는다.
+
+**선행 자료 U89 (2026-12-01):** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md) 및 [대표 프로필 JSON](research-data/catalogue-specification-profiles-v0.1-2026-12-01.json)에 SPEC-S01~S08을 추가했다. 제조사 영문/일본/영국/한국 자료의 시장·판본·읽은 범위와 효율 신고 기록의 날짜 의미를 분리한다. 새 공시 주장35개는 연구자의 실측값이 아니며, 미확인20개는 null로 남긴다. 기존 U88 출처13개·주장47개는 보존한다.
 
 **선행 자료 U88 (2026-12-01):** [연구68](68-catalogue-database-and-korean-equipment-study.md)과 [확장 JSON](research-data/catalogue-research-extension-2026-12-01.json)의 CAT-S01~S13에 한국 장비 법령·보호 목적·시설/차량 기능 및 SQLite 검증 근거를 기록했다. 기존 자료/후보 JSON4종은 고정 커밋·Git blob으로 보존한다. 출처가 붙은 설계 후보도 H이며 실물 규격·재고·재사용 권리 전체를 검증한 결과가 아니다.
 
@@ -624,3 +626,11 @@ PDF는 관련 부분 선별 확인이며 전체 정독 아님. 경기도·청주
 | SPEC-S08 | SR 2026-07-09 개정 기준 공지 | 최신 본문 재확인이 필요하다는 맥락만 사용. 2026-12-01 현재 사업자/열차별 반입 허용을 확정한 출처가 아님. |
 
 LG 제품 페이지10.2와 신고 기록8.85kWh/월은 별도 주장이다. 정확한 생산 판본·시험조건·개정 경위를 확인하지 못해 어느 값을 우선·평균하지 않는다. 각 기록은 해당 출처 공시 F, 두 기록을 한 비교 묶음으로 연결하는 판단은 H다. 과거4 JSON 및 U88 확장 파일을 각각 고정 Git blob으로 가져왔으며 외부 웹 페이지 자체를 영구 보존하거나 해시 검증한 것은 아니다. 이미지·매뉴얼 전체 재배포/상표·외형 사용 권리는 여전히 미확정이다.
+
+## U90 — 기능 추상화와 임시 방호의 자료 경계
+
+[연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [설계 JSON](research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)의 U90-S01~S04는 신규 외부 출처4개다. 기존 CAT-S07 NIJ 안내를 다시 확인했으며 독립 신규 출처로 중복 계상하지 않는다. F01~F06은 포장 완충/수분 영향, 압축 저항과 완충의 차이, 온도·습도에 따른 시험 물성, 승차용 의복의 손상 유형별 관찰 관련성 및 특정 더운 조건의 열/작업 부담, 방검/탄도 시험 범위를 구분한다.
+
+ASABE는 공식 초록만, MDPI는 공개 HTML의 초록·목적·Discussion·Conclusions, 승차용 의복 두 자료는 PubMed/출판사 검색 제공 초록을 확인했다. 전문 정독·수치표 재현이나 책/박스 착용 실험을 수행하지 않았다. 목적 보호복·포장 시료의 수치를 일상 물건의 신체 방호 계수로 전이하지 않는다. 움직임·시야·전용 유지·가리는 부위의 게임 효과는 H/V로 따로 남긴다.
+
+U89의 시장·모델·측정 기준·공시 차이는 참고 근거로 보존한다. D25에 따라 모든 제품 규격을 게임 필드로 수집·노출하거나 미확인 값을 전부 해소해야 한다는 조건을 두지 않는다. 자료는 구별할 선택이나 반례가 있을 때 선별해서 사용한다.

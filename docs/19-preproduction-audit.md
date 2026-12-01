@@ -1,6 +1,8 @@
 # 프리프로덕션 종합 감사 및 연구 게이트 v0.1
 
-**현재 연구 현황 U89 (2026-12-01):** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)에서 제품 표본4개·주장55개(F35/V20)와 출처 불일치1건을 [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)에 적재했다. 정의440개는 그대로이고 출처는 총21개다. [18개 무결성 검사](research-data/catalogue-research-validation-v0.2-2026-12-01.json), U88 무프로필 DB 해시 재현, 숫자 단위 누락 거부/기존 출력 보존을 확인했다. 대표 사양 1차 작성이며 실측·세계 자산/행동·사람 검증과 CAT00/R/C/T 전체 완료는 아니다. U83/D24·U21 유지.
+**현재 연구 현황 U90 (2026-12-01):** [연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)에서 D25 냉장고·배터리 추상화 지시를 반영하고 기능 계약3·임시 방호 역할3·문서 비교6을 작성했다. [자료 참조 점검](research-data/catalogue-functional-abstraction-review-2026-12-01.json)은 기존 ID·출처 및 H/V 경계를 확인한다. SQLite/빌더·제품 동작을 새로 구현하거나 물성·플레이를 시험한 결과가 아니다. U89의 미확인20개 전부 해소를 완료 게이트에서 제외하고 중요한 선택에 필요한 질문만 선별한다.
+
+**선행 연구 현황 U89 (2026-12-01):** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)에서 제품 표본4개·주장55개(F35/V20)와 출처 불일치1건을 [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)에 적재했다. 정의440개는 그대로이고 출처는 총21개다. [18개 무결성 검사](research-data/catalogue-research-validation-v0.2-2026-12-01.json), U88 무프로필 DB 해시 재현, 숫자 단위 누락 거부/기존 출력 보존을 확인했다. 대표 사양 1차 작성이며 실측·세계 자산/행동·사람 검증과 CAT00/R/C/T 전체 완료는 아니다. U83/D24·U21 유지.
 
 **선행 연구 현황 U88 (2026-12-01):** [연구68](68-catalogue-database-and-korean-equipment-study.md)과 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에서 아이템·차량·시설 카탈로그 확장 및 근거 연결 연구 DB를 작성·실행했다. 정의440/관계546/출처13/주장47/범위조정7, 참조·출처·범위11개 검사와 원본4 Git blob 일치·손상 원본 거부를 확인했다. 연구 데이터 무결성 결과이며 제품·사람 검증이 아니다. 실물 규격/호환·분포·가용성·권리 및 R/C/T 게이트는 미완료, U83/D24·U21 유지.
 
@@ -573,3 +575,11 @@ R01~12의 자료·개념 연구8/12 종료 이력과 #9/#12/#13/#14의 실제 �
 프로필 전후의 범용 정의·관계·주장·범위 해시 일치, 고정 원본5개(기존4+U88 확장)의 Git blob, JSON Pointer와 메타데이터 보존, 단위/한계/축/unknown, 조건부 호환과 불일치 보존을 확인했다. 별도 무프로필 실행은 U88 DB SHA-256 `0909dd48f025a2e181f84cc0e763b8c619bec3549b6498c4ae9a66d4a1bbca15`와 동일했다. 임시 입력의 질량 단위를 null로 바꾸면 가져오기를 거부하고 기존 출력 파일을 보존했다.
 
 이 확인은 데이터 가져오기 경계다. [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)의6개 비교는 문서상 논리 대조이며 실제 게임 실행·실기기/식품/안전 검증이나 사람 관찰 수에 더하지 않는다. 대표 프로필1차 작성 공백은 보완했지만, 건물 공간/현재 기능·품목별 부품/운용·국내 대표성·유한 분포34개·실물 계약·권리/제작량은 남는다. CAT00/C/T 전체와 R00를 종료하지 않는다.
+
+## U90 — 추상화 수준과 조사 완료 조건 정정
+
+D25는 냉장고·배터리를 기능·상태·호환 수준으로 추상화하는 사용자 지시다. [연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [초안](research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)의 기능 계약3개·임시 방호 후보3개는 기존 정의를 참조하며 신규 아이템/실물 재고를 만들지 않는다. 책/상자의 효과는 가설이고 일반 정의에 특정 재질·두께·보호 등급을 일괄 부여하지 않는다.
+
+[자료 참조 점검](research-data/catalogue-functional-abstraction-review-2026-12-01.json)으로 기존 ID·근거 연결·후보 지위·미확인 보호 계수와 미실행 비교 표시를 확인했다. 수동 문서 비교6개는 작성된 반례이며 게임 실행·실물 방호 시험·사람 관찰 횟수에 더하지 않는다. SQLite/빌더 및 U88/U89 사양 데이터를 변경하지 않았다.
+
+CAT00의 U89 미확인20개·공시 차이 전부 해소를 일괄 완료 조건에서 뺀다. 중요한 선택을 바꾸는 질문만 재조사하고 나머지는 참고 이력으로 보존한다. 다음은 적은 용량/전원/호환 범주와 상태·전용의 보존 계약, 실제 이해/선택에 대한 검토다. 이는 전체 CAT/C/T 또는 R 게이트의 종료가 아니며 실제 권리·제작/사람 검증·첫 제품 범위와 U21은 유지한다.

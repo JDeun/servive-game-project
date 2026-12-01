@@ -1,5 +1,7 @@
 # U80 — 알고리즘·기술 설계 단계 및 오픈소스 엔진/AI 후보 연구 v0.1
 
+**U90 추상화 정정:** [연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [기능 계약 초안](research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)을 T01/T03/T06의 연구 입력으로 연결한다. 냉장/전지/충전의 최소 상태·전제와 같은 자산의 임시 방호 역할을 명시한다. 새 JSON은 설계 명세이며 기존 SQLite 빌더 입력이나 제품 런타임 규칙이 아니다. U89의 모델 사양·20개 미확인을 모두 해결해야 기술 설계가 진행된다는 조건을 두지 않는다.
+
 **U89 연결:** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)와 [선택적 프로필 DDL](research-data/catalogue-research-profiles-schema.sql)을 추가하고 기존 빌더의 `--profiles` 경로로 [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)를 생성했다. 정의와 표본 모델·조건부 주장·출처별 불일치를 분리했다. 제품 인스턴스/상태 엔진은 구현하지 않았으며 T01/T03/T05/T06의 연구 입력으로만 연결한다. 무프로필 경로의 U88 DB 바이트 재현을 확인했다.
 
 **U88 연결:** [카탈로그 연구68](68-catalogue-database-and-korean-equipment-study.md)·[#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에서 정규화된 연구용 SQLite 스키마/빌더를 실행했다. 후보 정의·관계·출처·주장·범위 조정의 가져오기이며 제품 권위 상태·실물 재고·저장/재생 엔진을 구현한 결과가 아니다. T01/T03/T05/T06 후속 계약과 U21 동결 유지.
@@ -96,3 +98,11 @@ T01~10은 신규 기술 단계의 별도 연구 장부. R01~12를 재개하거�
 `--profiles` 선택 경로는 U88 확장 blob을 추가 고정하고 U88 DB/검증 보고서의 덮어쓰기를 거부한다. 불일치 묶음은 같은 프로필/속성의 최소2개 출처 주장을 연결하고 H·unresolved·canonical null을 유지한다. 범용 카탈로그 행이 프로필 도입으로 변하지 않는지 전후 해시로 확인한다. [검증 기록](research-data/catalogue-research-validation-v0.2-2026-12-01.json)의18개 검사는 자료 무결성의 범위이며 제품 런타임·행동 성능·인버터/운송 적합성 또는 실제 규격 검증을 대신하지 않는다.
 
 T01은 정의/표본/개별 자산/관측, T03은 실제 부품·전원·설치/작동 전제, T05는 지역별 대표성·유한 실제 재고, T06은 기반 기능/대여·소유와 부분 운영을 이어서 다룬다. 최종 엔진 선정과 T01~10의 전체 설계 완료는 별도다.
+
+## U90 — 기능 계약과 역할 기반 상태의 연구 입력
+
+[기능 추상화 JSON](research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)은 제품 실행 데이터가 아닌 설계 명세다. 기존 builder/SQLite에 자동 적재하는 새 옵션을 만들지 않았다. 냉장/전지/충전의 선택에 필요한 최소 상태, 같은 개별 물품의 임시 방호 역할과 참조를 기록했다.
+
+T01은 정의·현재 자산/역할·내용물·관측의 구별, T03은 전원/호환·잔량/소모·전용/해제·부분 변형의 전제와 보존, T06은 유한 공급·전원 상실/회복과 보관 이력을 다룬다. 모델표의 수치를 전부 채우거나 모든 호환 규격을 재현하는 일을 전제하지 않는다. 연구 V/null을 제품 판정의 무조건0·허용·보호로 변환하지 않으며, 실제 채택할 추상 효과는 명시한 H로 작성·검증해야 한다.
+
+AB01~06은 작성된 문서 반례다. 실제 실행 엔진·시간/재고 보존 시험·물리 성능·사용자 이해 검증과 다르다. T01~10과 U21 제품 기능 동결은 유지한다.

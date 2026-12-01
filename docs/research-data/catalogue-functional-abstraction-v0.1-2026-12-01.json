@@ -1,0 +1,654 @@
+{
+  "version": "catalogue-functional-abstraction-v0.1",
+  "authoredDate": "2026-12-01",
+  "baseCommit": "fc942b61ff184159c3ec452eb5f5352e66cf60b8",
+  "status": "연구용 기능 추상화 계약과 임시 방호 후보. 제품 런타임·SQLite 규칙 적재·물리 검증 결과가 아니다.",
+  "userContext": {
+    "id": "U90",
+    "quote": "냉장고나 배터리는 추상화를 시켜야지. 그리고 꼭 방탄 방검 장비가 아니라도 두꺼운 책이나 박스 등도 몸에 둘러서 방어를 어느정도 할수 있지 않아?",
+    "decisionId": "D25",
+    "decision": "냉장고·배터리를 생존 선택에 필요한 기능·상태·호환 수준으로 추상화한다.",
+    "researchQuestion": "일상 물건을 임시 방호 용도로 전용하는 선택과 한계를 검토한다. 구체 효과는 사용자 확정 성능이 아니다."
+  },
+  "policy": {
+    "productFeatureFreeze": "U21 maintained",
+    "productionScope": "U83/D24 maintained",
+    "physicalConstraintPolicy": "D14의 질량 및 D19의 실제 점유 제약 유지. 게임용 범주/수치는 작성된 H이며 모두 무게 없는 물품으로 단순화하지 않는다.",
+    "modelProfileUse": "U89 실물 프로필은 참고 이력. 게임 기본값으로 자동 전파하지 않음.",
+    "u89UnknownsPolicy": "20개 미확인과 월간 전력량 불일치의 전부 해소를 기본 완료 조건에서 제외. 추상적 선택을 바꿀 질문일 때만 재조사.",
+    "sourceEvidenceBoundary": "포장 물성·목적 보호복 연구에서 책/박스의 인체 보호량으로 직접 전이하지 않음.",
+    "runtimeAdoption": "기능 규칙과 보호 계수는 제품 채택/검증 전 H. 연구 V/null을 런타임의 숨은 0·허용·무적 값으로 변환하지 않음.",
+    "databaseBoundary": "기존 SQLite 및 입력/모델 프로필을 수정하지 않음. 이 JSON은 별도의 설계 명세이며 기존 빌더의 적재 입력이 아니다."
+  },
+  "evidenceSources": [
+    {
+      "id": "U90-S01",
+      "title": "Marcondes (1992), Cushioning Properties of Corrugated Fiberboard and the Effects of Moisture Content",
+      "url": "https://elibrary.asabe.org/abstract.asp?aid=28821",
+      "publisher": "ASABE",
+      "publishedDate": null,
+      "accessedDate": "2026-12-01",
+      "locator": "Transactions of the ASAE 35(6), 1949–1953; DOI 10.13031/2013.28821. 발행연도1992. 공식 서지·초록만 확인, 전문 미열람. 골판지 포장 완충과 수분 영향이며 신체 착용/보호 실험이 아니다.",
+      "rights": {
+        "status": "unknown",
+        "license": null,
+        "notes": "짧은 연구 요약과 링크만 저장. 원문·표·이미지의 묶음 재배포 없음."
+      }
+    },
+    {
+      "id": "U90-S02",
+      "title": "Mrówczyński et al., Impact of Temperature and Humidity on Key Mechanical Properties of Corrugated Board",
+      "url": "https://www.mdpi.com/2076-3417/14/24/12012",
+      "publisher": "MDPI Applied Sciences",
+      "publishedDate": "2024-12-22",
+      "accessedDate": "2026-12-01",
+      "locator": "공개 HTML 초록·연구 목적·Discussion·Conclusions 확인. 수치표 전수 검산·PDF 전체 정독은 아님. 포장용 재료의 압축/굽힘/전단/비틀림 물성; 몸에 착용한 보호 성능으로 전이하지 않음. DOI 10.3390/app142412012.",
+      "rights": {
+        "status": "licensed",
+        "license": "CC BY 4.0",
+        "notes": "짧은 연구 요약과 링크만 저장. 원문·표·이미지의 묶음 재배포 없음."
+      }
+    },
+    {
+      "id": "U90-S03",
+      "title": "Wu et al., Effectiveness of protective clothing for motorized 2-wheeler riders",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30901230/",
+      "publisher": "Traffic Injury Prevention / PubMed",
+      "publishedDate": null,
+      "accessedDate": "2026-12-01",
+      "locator": "2019;20(2):196–203. 출판사/PubMed 검색 제공 초록을 교차 확인. DOI 10.1080/15389588.2018.1545090. 사고 자료의 후향 관찰 연구. 승차용 보호 의류의 결과를 일반 옷·책·박스 또는 게임 감소율로 전환하지 않는다.",
+      "rights": {
+        "status": "unknown",
+        "license": null,
+        "notes": "짧은 연구 요약과 링크만 저장. 원문·표·이미지의 묶음 재배포 없음."
+      }
+    },
+    {
+      "id": "U90-S04",
+      "title": "de Rome (2019), Could wearing motorcycle protective clothing compromise rider safety in hot weather?",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31071655/",
+      "publisher": "Accident Analysis & Prevention / PubMed",
+      "publishedDate": null,
+      "accessedDate": "2026-12-01",
+      "locator": "2019;128:240–247. PubMed 및 출판사 검색 제공 초록의 방법/결과/결론 확인. DOI 10.1016/j.aap.2019.04.011. 특정 승차용 보호 의류와 더운 실험 조건의 열/작업 부담이다. 책·박스의 열·시야·움직임 부담을 측정한 결과가 아니다.",
+      "rights": {
+        "status": "unknown",
+        "license": null,
+        "notes": "짧은 연구 요약과 링크만 저장. 원문·표·이미지의 묶음 재배포 없음."
+      }
+    }
+  ],
+  "reusedEvidenceSources": [
+    {
+      "id": "CAT-S07",
+      "sourceDocument": "docs/research-data/catalogue-research-extension-2026-12-01.json",
+      "url": "https://nij.ojp.gov/topics/equipment-and-technology/body-armor/stab-resistance-personal-body-armor-nij-standard-011500",
+      "accessedDate": "2026-12-01",
+      "locator": "공식 HTML의 범위와 한계 설명 재확인. 별도 신규 출처 수에 가산하지 않음."
+    }
+  ],
+  "evidenceClaims": [
+    {
+      "id": "U90-F01",
+      "epistemic": "F",
+      "evidenceSourceIds": [
+        "U90-S01"
+      ],
+      "claim": "골판지의 포장용 충격 완충 특성을 시험한 연구가 있으며 수분 함량이 그 특성에 영향을 주었다고 보고한다.",
+      "limit": "운송 포장 재료 연구. 책/박스의 신체 방호량을 측정한 근거가 아니다."
+    },
+    {
+      "id": "U90-F02",
+      "epistemic": "F",
+      "evidenceSourceIds": [
+        "U90-S01"
+      ],
+      "claim": "해당 초록은 압축 저항에 유리한 조건과 충격 흡수·에너지 소산에 유리한 조건이 같지 않을 수 있음을 지적한다.",
+      "limit": "단단함 또는 젖음에 모든 방호 성질을 하나의 배율로 연결하지 않는다."
+    },
+    {
+      "id": "U90-F03",
+      "epistemic": "F",
+      "evidenceSourceIds": [
+        "U90-S02"
+      ],
+      "claim": "시험한 골판지의 압축·굽힘·전단·비틀림 성질은 온도와 습도 조건에 따라 달라졌다.",
+      "limit": "조사한 물성·시료·조건 범위의 결과이며 찔림·탄도·인체 상해 감소 성능이 아니다."
+    },
+    {
+      "id": "U90-F04",
+      "epistemic": "F",
+      "evidenceSourceIds": [
+        "U90-S03"
+      ],
+      "claim": "승차용 의류의 사고 관찰 연구에서 보호 효과와의 관련성은 손상 유형별로 달랐다.",
+      "limit": "관찰 관련성이며 일반 옷이나 임시 재료에 동일한 효과·계수를 부여하지 않는다."
+    },
+    {
+      "id": "U90-F05",
+      "epistemic": "F",
+      "evidenceSourceIds": [
+        "U90-S04"
+      ],
+      "claim": "특정 승차용 보호 의류를 더운 실험 조건에서 착용했을 때 열 부담 및 주관적 작업 부담 등의 변화가 보고됐다.",
+      "limit": "모든 장비·날씨의 효과 또는 책/박스 착용의 실측 비용이 아니다."
+    },
+    {
+      "id": "U90-F06",
+      "epistemic": "F",
+      "evidenceSourceIds": [
+        "CAT-S07"
+      ],
+      "claim": "NIJ의 방검 표준 안내는 방검과 탄도 시험 범위를 구분하며 제한된 시험 범위가 모든 위협을 보장하지 않는다고 설명한다.",
+      "limit": "기존 U88 출처를 범위 구분에 재사용. 등급/위협 수치나 실제 제품 인증을 추가 채택하지 않는다."
+    }
+  ],
+  "functionalRules": [
+    {
+      "id": "abstraction.cold-storage",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "powered-storage.refrigerator"
+        }
+      ],
+      "epistemic": "H",
+      "userDirection": "D25",
+      "label": "전력을 쓰는 냉장 보관",
+      "decisionQuestions": [
+        "어떤 물품을 얼마나 보관할까",
+        "전력과 장소를 유지할 수 있는가",
+        "내용물을 옮길 시점인가"
+      ],
+      "gameFields": [
+        {
+          "id": "capacityClass",
+          "purpose": "보관 가능한 양의 작성된 게임 등급",
+          "candidateValues": [
+            "small",
+            "medium",
+            "large"
+          ],
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "handlingClass",
+          "purpose": "설치/이동에 필요한 공간·부담의 등급",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "requiredPowerGroup",
+          "purpose": "허용된 추상 전원 계통",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "powerConnectionState",
+          "purpose": "현재 유효 전원 연결 상태",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "coolingState",
+          "purpose": "현재 냉각 기능 상태",
+          "candidateValues": [
+            "operating",
+            "off",
+            "degraded",
+            "unusable"
+          ],
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "contentsAndStorageHistory",
+          "purpose": "실제 내용물 참조와 시간에 따른 보관 상태 이력",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        }
+      ],
+      "rules": [
+        "설비의 존재·전원 연결·냉각 작동을 구별한다.",
+        "전원 상실 시 냉각 조건이 달라져도 내용물·소유·과거 보관 이력은 보존한다.",
+        "다시 전원을 넣거나 다른 용기로 옮겨도 이전 품질 손상을 초기화하지 않는다.",
+        "장비 자체의 질량·점유와 내용물을 중복 가산하거나 지우지 않는다.",
+        "휴대 전원이 있다는 이유만으로 냉장 장비와 자동 호환되지 않는다."
+      ],
+      "referenceOnlyDetails": [
+        "brand",
+        "modelCode",
+        "exactMonthlyKWh",
+        "compressorSpecification",
+        "startupCurrent",
+        "productionRevision"
+      ],
+      "illustrativeUi": "냉장 보관 / 중형 / 거점 전원 필요 / 현재 정지 / 내용물 보관 상태 변화 중",
+      "unresolved": [
+        "용량/부담 등급의 개수와 게임값",
+        "전력 소모·냉각/보관 변화 규칙"
+      ],
+      "comparisonDefinitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "storage-box.cooler"
+        }
+      ]
+    },
+    {
+      "id": "abstraction.replaceable-battery",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "battery.a"
+        },
+        {
+          "kind": "item_variant",
+          "id": "battery.b"
+        }
+      ],
+      "epistemic": "H",
+      "userDirection": "D25",
+      "label": "가상 규격별 유한 전지",
+      "decisionQuestions": [
+        "이 기기에 쓸 수 있는가",
+        "남은 에너지를 어디에 쓸까",
+        "충전 가능한 조건이 있는가"
+      ],
+      "gameFields": [
+        {
+          "id": "compatibilityGroup",
+          "purpose": "소수의 가상 호환군",
+          "candidateValues": [
+            "A",
+            "B"
+          ],
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "quantity",
+          "purpose": "실제 개별 전지 또는 동질 묶음의 수량",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "remainingEnergy",
+          "purpose": "유한한 게임 에너지와 요약 표시",
+          "candidateValues": [
+            "full",
+            "partial",
+            "low",
+            "empty"
+          ],
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "rechargeable",
+          "purpose": "해당 작성 유형이 충전 가능한지",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "condition",
+          "purpose": "현재 사용 가능한 상태와 고장/손상",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "massAndFootprint",
+          "purpose": "D14/D19에 따른 작성된 질량·점유",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        }
+      ],
+      "rules": [
+        "A/B는 실제 AA/AAA를 뜻하지 않으며 이름 유사성으로 대응시키지 않는다.",
+        "잔량이 있어도 기기의 가상 호환군이 다르면 사용할 수 없다.",
+        "방전은 자산 삭제·무게 소멸·다른 호환군으로의 변환이 아니다.",
+        "충전 가능 유형에만 적합한 전원·연결·시간과 유한한 에너지 이전을 적용한다.",
+        "이동·착탈·묶기만으로 잔량이나 손상 이력을 초기화하지 않는다."
+      ],
+      "referenceOnlyDetails": [
+        "realCellSizeCatalogue",
+        "brandChemistryMatrix",
+        "voltage",
+        "manufacturerMilliampHours",
+        "fullDischargeCurves"
+      ],
+      "illustrativeUi": "규격 A 전지 / 잔량 낮음 / 충전 불가",
+      "unresolved": [
+        "최종 호환군 개수",
+        "잔량 표시 해상도와 기기별 게임 소모량",
+        "충전 가능한 작성 유형"
+      ]
+    },
+    {
+      "id": "abstraction.charging-support",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "charging.power-bank"
+        },
+        {
+          "kind": "item_variant",
+          "id": "charging.charger"
+        },
+        {
+          "kind": "item_variant",
+          "id": "charging.cable"
+        }
+      ],
+      "epistemic": "H",
+      "userDirection": "D25 application proposal",
+      "label": "휴대 충전원과 연결 조건",
+      "decisionQuestions": [
+        "어떤 전원/기기에 연결할 수 있는가",
+        "실제로 에너지를 제공하는 것은 무엇인가"
+      ],
+      "gameFields": [
+        {
+          "id": "supportedPowerGroups",
+          "purpose": "작성된 공급/입력 호환군",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "storedEnergy",
+          "purpose": "에너지 저장 기능을 가진 자산만 가지는 유한 잔량",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "connectionAndAvailability",
+          "purpose": "필요한 연결과 실제 전원 가용성",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        },
+        {
+          "id": "condition",
+          "purpose": "현재 작동 상태",
+          "candidateValues": null,
+          "epistemic": "H",
+          "finalRuleApproved": false
+        }
+      ],
+      "roleSeparation": {
+        "charging.power-bank": "저장 에너지를 가진 공급 후보",
+        "charging.charger": "다른 전원이 필요한 연결/변환 후보",
+        "charging.cable": "연결을 돕는 물품이며 자체 에너지원으로 계산하지 않음"
+      },
+      "rules": [
+        "연결 케이블이나 충전 장치의 존재만으로 에너지를 생성하지 않는다.",
+        "소형 충전원과 시설 전원은 필요한 기능이 다르면 서로 다른 추상 군으로 둔다.",
+        "수량·잔량·호환 조건을 보존하면서 모든 현실 단자/협상 절차를 재현할 의무는 두지 않는다."
+      ],
+      "referenceOnlyDetails": [
+        "allConnectorTypes",
+        "usbProtocolNegotiation",
+        "manufacturerChargingCurve"
+      ],
+      "unresolved": [
+        "지원할 소수 전원군과 연결 예외"
+      ]
+    }
+  ],
+  "threatDimensions": [
+    {
+      "id": "abrasion_contact",
+      "label": "마찰·찰과/표면 접촉"
+    },
+    {
+      "id": "blunt_impact",
+      "label": "둔한 충격"
+    },
+    {
+      "id": "cutting",
+      "label": "베임"
+    },
+    {
+      "id": "puncture",
+      "label": "찌름·관통"
+    },
+    {
+      "id": "ballistic",
+      "label": "탄도 위협"
+    }
+  ],
+  "improvisedProtectionRoles": [
+    {
+      "id": "improvised-cover.book",
+      "label": "두꺼운 책 형태의 임시 가림",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "leisure.book"
+        }
+      ],
+      "epistemic": "H",
+      "scope": "candidate",
+      "activationConditions": [
+        "일반 읽을거리 전체가 아니라 두꺼운 책 형태로 작성된 개체",
+        "실제 가리는 부위와 유지 조건이 충족된 사용 상태"
+      ],
+      "potentialGameFunctions": [
+        "부분 가림·접촉/마찰 대응을 위한 게임 후보",
+        "충격 대응의 적용 여부는 작성할 상황별 H로 한정"
+      ],
+      "tradeoffsToAuthor": [
+        "질량·부피와 자세/작업 부담",
+        "읽기·내용 보존·거래 등 원래 용도와의 경쟁",
+        "사용 중 손상과 복원 가능 여부"
+      ],
+      "evidenceSourceIds": [
+        "U90-S01",
+        "CAT-S07"
+      ],
+      "evidenceUseLimit": "책의 신체 방호 실증을 확보하지 못했다. 포장 완충 및 시험 범위 자료는 개념상 구분의 참고일 뿐이다.",
+      "actualHumanProtectivePerformance": {
+        "abrasion_contact": null,
+        "blunt_impact": null,
+        "cutting": null,
+        "puncture": null,
+        "ballistic": null
+      },
+      "gameEffectCoefficients": null,
+      "assetIdentity": "same assetId; no automatic new item",
+      "realWorldCertificationClaim": null
+    },
+    {
+      "id": "improvised-cover.cardboard-box",
+      "label": "골판지 상자 재료의 임시 가림",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box"
+        }
+      ],
+      "epistemic": "H",
+      "scope": "candidate",
+      "activationConditions": [
+        "보관 상자 전체가 아니라 골판지 재질로 작성된 개체",
+        "현재 형상·젖음/눌림·손상과 유지 가능 범위를 확인한 게임 조건"
+      ],
+      "potentialGameFunctions": [
+        "부분 가림과 제한적 완충의 게임 후보",
+        "압축 저항과 충격 완충을 동일 효과로 취급하지 않음"
+      ],
+      "tradeoffsToAuthor": [
+        "외형 부피·움직임/작업 부담",
+        "재질·젖음·변형에 따른 상태 변화",
+        "용기로 다시 쓸 수 있는지와 실제 보관 기능"
+      ],
+      "evidenceSourceIds": [
+        "U90-S01",
+        "U90-S02"
+      ],
+      "evidenceUseLimit": "포장용 시료의 완충·물성 결과를 신체 보호량으로 변환하지 않는다. 젖음의 영향을 모든 성질에 같은 배율로 적용하지 않는다.",
+      "actualHumanProtectivePerformance": {
+        "abrasion_contact": null,
+        "blunt_impact": null,
+        "cutting": null,
+        "puncture": null,
+        "ballistic": null
+      },
+      "gameEffectCoefficients": null,
+      "assetIdentity": "same assetId; no automatic new item",
+      "realWorldCertificationClaim": null
+    },
+    {
+      "id": "improvised-cover.thick-clothing",
+      "label": "두꺼운 의복의 피복 활용",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "outerwear.insulated"
+        },
+        {
+          "kind": "item_variant",
+          "id": "outerwear.work"
+        },
+        {
+          "kind": "item_variant",
+          "id": "midlayer.fleece"
+        }
+      ],
+      "epistemic": "H",
+      "scope": "candidate",
+      "activationConditions": [
+        "실제 작성된 피복/핏과 현재 착용 부위가 있는 개체",
+        "겹침·젖음·손상 상태가 기록된 사용 상태"
+      ],
+      "potentialGameFunctions": [
+        "일상 피복의 접촉/마찰 대응 후보",
+        "보온·환경 기능과 물리적 충격 대응을 별도 표현"
+      ],
+      "tradeoffsToAuthor": [
+        "더위/습기와 작업 부담의 상황별 가능성",
+        "겹침에 따른 활동 제약",
+        "원래 의복의 보온/피복과 질량을 중복 가산하지 않음"
+      ],
+      "evidenceSourceIds": [
+        "U90-S03",
+        "U90-S04"
+      ],
+      "evidenceUseLimit": "승차용 보호 의류 연구는 위해 유형·부담 구분의 참고다. 일반 의복에 동일한 보호 성능을 부여하는 근거가 아니다.",
+      "actualHumanProtectivePerformance": {
+        "abrasion_contact": null,
+        "blunt_impact": null,
+        "cutting": null,
+        "puncture": null,
+        "ballistic": null
+      },
+      "gameEffectCoefficients": null,
+      "assetIdentity": "same assetId; no automatic new item",
+      "realWorldCertificationClaim": null
+    }
+  ],
+  "sharedRoleRules": [
+    "임시 전용은 기존 자산의 역할/상태다. 같은 물건을 원래 품목과 방어구로 중복 생성하지 않는다.",
+    "실제 가리는 부위·유지 상태·위해 종류·재료 상태를 함께 평가한다.",
+    "단순 착용·해제 시 질량·소유·손상 이력을 보존한다. 변형/분해를 작성한 경우 원래 멀쩡한 물품을 함께 보유한 것으로 세지 않는다.",
+    "질량·부피와 같은 원인의 부담은 기존 휴대 규칙과 중복 가산하지 않는다. 사용 모드의 작업 제약은 별도 H다.",
+    "겹침은 무한 가산하지 않고 같은 부위의 피복·유지·부담을 함께 본다.",
+    "게임에서 적용할 효과는 작성된 H로 보정하고 검증한다. 모든 현실 재료 시험을 완료해야 게임 후보를 작성할 수 있는 것은 아니다.",
+    "지식/관측과 실제 상태를 구별한다. 플레이어에게 미확인 실제 상태를 자동 공개하지 않는다."
+  ],
+  "paperComparisons": [
+    {
+      "id": "AB01",
+      "ruleIds": [
+        "abstraction.cold-storage"
+      ],
+      "case": "같은 냉장고와 내용물에서 전원 공급만 상실",
+      "expected": "내용물과 과거 보관 이력을 유지하면서 냉각 조건만 달라진다. 재연결이 이미 생긴 품질 손상을 지우지 않는다.",
+      "epistemic": "H",
+      "status": "authored_paper_comparison",
+      "executedInProduct": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "AB02",
+      "ruleIds": [
+        "abstraction.replaceable-battery"
+      ],
+      "case": "잔량은 같지만 요구 가상 호환군과 전지가 다름",
+      "expected": "작동 가능성이 다르다. 현실 AA/AAA 목록이나 브랜드를 전수 조사하지 않아도 구별할 수 있다.",
+      "epistemic": "H",
+      "status": "authored_paper_comparison",
+      "executedInProduct": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "AB03",
+      "ruleIds": [
+        "abstraction.replaceable-battery",
+        "abstraction.charging-support"
+      ],
+      "case": "전지 방전 및 케이블만 보유한 상태",
+      "expected": "방전된 자산의 질량·소유는 남는다. 케이블만으로 충전 에너지가 생성되지 않는다.",
+      "epistemic": "H",
+      "status": "authored_paper_comparison",
+      "executedInProduct": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "AB04",
+      "ruleIds": [
+        "improvised-cover.book"
+      ],
+      "case": "같은 책을 보관하다 임시 가림으로 전용",
+      "expected": "원래 책과 별도 방어구를 동시에 지급하지 않는다. 읽기/보존 가용성과 질량·손상 이력을 같은 자산에 연결한다.",
+      "epistemic": "H",
+      "status": "authored_paper_comparison",
+      "executedInProduct": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "AB05",
+      "ruleIds": [
+        "improvised-cover.cardboard-box"
+      ],
+      "case": "같은 재료라도 가리는 부위·유지 상태·재료 상태가 다름",
+      "expected": "가리지 않는 부위까지 효과를 부여하지 않는다. 상태별 효과는 작성된 H로 비교하며 실제 보호량을 이미 측정했다고 기록하지 않는다.",
+      "epistemic": "H",
+      "status": "authored_paper_comparison",
+      "executedInProduct": false,
+      "observedParticipants": 0
+    },
+    {
+      "id": "AB06",
+      "ruleIds": [
+        "improvised-cover.book",
+        "improvised-cover.cardboard-box",
+        "improvised-cover.thick-clothing"
+      ],
+      "case": "이미 가린 부위에 재료를 추가하고 서로 다른 위해를 비교",
+      "expected": "층마다 동일한 방어율을 무한 가산하지 않는다. 피복·유지·부담과 위해별 작성 효과를 함께 보며 탄도/찌름 성능을 다른 효과에서 자동 추정하지 않는다.",
+      "epistemic": "H",
+      "status": "authored_paper_comparison",
+      "executedInProduct": false,
+      "observedParticipants": 0
+    }
+  ],
+  "researchStopRule": "어떤 선택이 달라지는지와 최소 기능/상태·예외·비교 사례를 작성하면 그 추상화의 자료 단계를 종료 검토한다. 실물 SKU와 모든 물성의 전수 수집은 요구하지 않는다.",
+  "remainingDecisions": [
+    "최소 용량/전원/잔량 범주와 작성 게임값",
+    "임시 방호의 위해별 제한 효과와 착용/관리 부담",
+    "동일 자산/부분 변형·손상/해제 계약",
+    "간단 비교의 실제 이해·재미와 첫 제품 포함 범위"
+  ]
+}

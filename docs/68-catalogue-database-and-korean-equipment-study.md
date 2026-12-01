@@ -1,5 +1,7 @@
 # U88 — 카탈로그 확장·연구 데이터베이스와 한국 장비 범위
 
+**U90 후속 정정:** [연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)에서 냉장고·배터리의 기능 추상화(D25)와 일상 물건의 임시 방호 후보를 작성했다. 아래 U88의 실물 규격 우선순위는 U90의 선택 중심 기준으로 좁힌다. 방탄·방검 제품 목록 밖의 물건도 역할 후보로 다루며 실제 보호 성능은 H/V와 구분한다. 기존 카탈로그/DB는 참고 이력으로 보존한다.
+
 **후속 U89:** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)에서 대표 장비4종의 공시 규격·호환과 미확인을 별도 프로필로 작성했다. [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)는 기존440 정의와 이 문서의 U88 자료를 보존하며 55개 표본 주장을 추가한다. 아래 U88의 DB·검사 수와 당시 미확인은 역사적 결과다. 실물 규격 전체의 완료나 개별 장비 법적 판정의 완료로 해석하지 않는다.
 
 - 작성·확인: 2026-12-01 (Asia/Seoul). 감사 기준 main: f238d7a96bb73b44134e412e90f12c871e87d16e.
