@@ -472,3 +472,17 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S266** — [AmeriQual Packaging, Disaster Rations — APack Ready Meals](https://www.ameriqualpackaging.com/disaster-rations/). 민간 제조사 상업용 재난 식량 소개와 일반 소비자 판매 가능·개별 포장/발열 구성 주장. 독립 성능·보존 기간 검증, 실제 국내 판매/가격 확인 아님.
 - **S267** — [Helikon-Tex, M65 Jacket. Two versions of a classic (2024-09-16)](https://blog.helikon-tex.com/en/m65-jacket-two-versions-of-a-classic/). 제조사의 클래식/현대형 의복 비교 중 내피 결합·핏·일반 수납·재질만 확인. 군복 인증/실물 내구·방수/보온 시험, 전술 장구의 기능·착용 지침은 사용하지 않음.
 - **S268** — [국가법령정보센터, 군복 및 군용장구의 단속에 관한 법률 (2025-07-22 시행, 법률 제20995호)](https://www.law.go.kr/lsInfoP.do?lsiSeq=272903). 공식 검색 발췌의 제1~3조 정의/제조·판매 허가 및 규율 범위. 제8조 직접 열람 요청 실패. 개별 상품의 적법성/예외나 최신 모든 조문을 검토한 법률 자문 아님.
+
+## U50 추가 자료 — 건강·부상·질환·위생·회복 (2026-12-01)
+
+[연구 53](53-health-injury-illness-hygiene-and-recovery-study.md)의 확인 범위. 기존 S259의 Build30 부분 추가 확인 및 S244/S245/S261~264 재사용.
+
+- **S269** — [WHO, International Classification of Functioning, Disability and Health (ICF)](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health). 공식 소개 HTML: 기능·장애와 환경 맥락. ICF 코드·평가 도구 전체를 도입하거나 임상/개인 분류에 사용하지 않음.
+- **S270** — [WHO, Rehabilitation (2024-04-22) 및 World Rehabilitation Alliance — Emergencies](https://www.who.int/news-room/fact-sheets/detail/rehabilitation). 공식 HTML의 일상 기능·참여, 재난 시 급성/지속적인 재활 필요와 서비스 장애. [Emergencies](https://www.who.int/initiatives/world-rehabilitation-alliance/emergencies)도 확인. 실제 회복 기간·치료율/예후 아님.
+- **S271** — [WHO, Strengthening NCD integration in humanitarian emergencies](https://www.who.int/activities/strengthening-ncd-integration-in-humanitarian-emergencies). 기존 질환 관리의 연속성과 의약품/서비스 접근 단절. 2024-12-23 [운영 매뉴얼 소개](https://www.who.int/publications/i/item/9789240102187)의 일차/상위 서비스 역할도 확인. 매뉴얼 PDF 전문 미열람.
+- **S272** — [WHO, Environmental health in emergencies — disease outbreaks](https://www.who.int/teams/environment-climate-change-and-health/emergencies/disease-outbreaks/). 급수·위생·식품·기후 등의 건강 위험 맥락. 실제 발병/전염 확률이나 병원체·대응 절차 모형 아님.
+- **S273** — [WHO, Emergencies: Myths and realities in disaster situations (2019-12-24)](https://www.who.int/news-room/questions-and-answers/item/emergencies-myths-and-realities-in-disaster-situations). 자연재난 이후 유행병이 필연적이지 않다는 설명. 무조건적 발병/시신 관련 전염 공포를 게임 규칙으로 만들지 않음.
+- **S274** — [CDC, Keep Food Safe After a Disaster or Emergency (2025-11-24)](https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html). 공식 HTML의 정전/침수·보관 조건과 외관/냄새만으로 안전 판정 불가. 실제 식품 안전 수치/처리 절차 차용하지 않음.
+- **S275** — [Hinterland Support, Condition and Character Status](https://hinterlandgames.zendesk.com/hc/en-us/articles/360042349471-Condition-and-Character-Status). 상태 바(온기/피로/갈증/허기)와 전체 Condition, 개별 affliction 및 조건부 회복 설명. 판본 명시 없는 도움말, 현재 모든 계수/실제 생리 아님.
+- **S276** — [Hinterland Support, Sprain Improvements — Steadfast Ranger v1.48 (2019-05)](https://hinterlandgames.zendesk.com/hc/en-us/articles/360027630272-Sprain-Improvements). 과거 공식 도움말의 손목/발목에 따른 기능 제한 및 전체 상태/통증/회복 분리, 하중·피로와 환경의 관련성. 실제 치료 방법·시간·전투 요소 및 수치 차용하지 않음.
+- **S277** — [Hinterland, TALES FROM THE FAR TERRITORY, Part Four is Here! (2023)](https://www.thelongdark.com/news/tales-from-the-far-territory-part-four-is-here/). 공식 업데이트 소개의 장기 영양 부족 affliction 및 기존 저장의 자원 고갈 문제 때문에 신규 회차에 제한한 당시 설계. 현재 판본 및 실제 영양/의학 수치 아님.

@@ -132,3 +132,7 @@ V-DIST-6: 수량·격자·질량·가격·부패·작업/시간/환경을 추가
 ## U49 후속 — 민간 필드 물품과 공급 이력
 
 [연구 52](52-world-time-weather-sleep-and-field-supplies-study.md) 및 [v0.3](research-data/item-catalogue-candidates-v0.3-2026-12-01.json). 민간 판매·기관 지급/지원·실제 소유 및 권한과 기능 규격 분리. 기존 12 시설 프로필/159개 ID 보존, 새 분포/스폰 확정 없음. 카탈로그 v0.3 167개(+8), 기존 159개 및 probe 20 보존. CLK01~03 독립 20개 단언, 실제 제품/생리/기상/사람 검증 아님.
+
+## U50 후속 — 의료 물품의 실제 이용과 회복 경계
+
+[연구 53](53-health-injury-illness-hygiene-and-recovery-study.md)에서 의료/돌봄의 개인별 적합성·동의/접근·실제 전달/소모·완료/중단과 후속 상태를 별도 연구했다. HL02의 가상 M 장부는 처방/의학적 효과가 아니다. EX01·DIST 및 카탈로그 167개/20 probe 변경 없음.

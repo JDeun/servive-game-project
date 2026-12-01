@@ -1,0 +1,1283 @@
+{
+  "version": "U50-health-function-care-audit-v0.1",
+  "limits": "Hand-authored fictional task units, state transitions, abstract M tokens, fixed events and capability thresholds. No medical diagnosis, clinical treatment/recovery prediction, infection probability, safe behavior advice, product engine, participant or epidemiological validation.",
+  "checks": [
+    "same general reserve, different mobility task",
+    "same reserve, distinct hand function",
+    "matched accessible support changes effective activity, not underlying impairment",
+    "limb limitation not global work or cognition penalty",
+    "same canonical physical effect not counted twice; independent channel retained",
+    "contradictory duplicate effect requires explicit resolution",
+    "delivery alone has no care effect",
+    "reservation no consumption",
+    "care completion and later authored recovery distinct",
+    "resolved episode can retain functional limitation; symptom not cure",
+    "later recovery not guaranteed by completed care",
+    "incompatible, unauthorized or refused item use rejected without spending",
+    "no delivery no fictional care",
+    "interruption preserves actual costs/progress but no completion",
+    "terminal event at same boundary prevents care completion and future actions",
+    "actual helper time independent from patient recovery",
+    "finite fictional token conserved at each recorded step",
+    "exposure does not imply illness",
+    "restored service cannot erase past exposure or later authored onset",
+    "world onset distinct from observed symptom",
+    "same visible symptom need not reveal same underlying cause",
+    "service interruption is not itself an illness generator",
+    "public view cannot disclose hidden exposure/condition from identical observations"
+  ],
+  "abilities": {
+    "baseline": {
+      "reserve": 4,
+      "move": 3,
+      "hand": 3,
+      "attention": 3,
+      "access": true,
+      "matchedSupport": false,
+      "effectiveMove": 3,
+      "tasks": {
+        "walk": true,
+        "carryWork": true,
+        "twoHandWork": true,
+        "readRecord": true
+      }
+    },
+    "leg": {
+      "reserve": 4,
+      "move": 1,
+      "hand": 3,
+      "attention": 3,
+      "access": true,
+      "matchedSupport": false,
+      "effectiveMove": 1,
+      "tasks": {
+        "walk": false,
+        "carryWork": false,
+        "twoHandWork": true,
+        "readRecord": true
+      }
+    },
+    "arm": {
+      "reserve": 4,
+      "move": 3,
+      "hand": 1,
+      "attention": 3,
+      "access": true,
+      "matchedSupport": false,
+      "effectiveMove": 3,
+      "tasks": {
+        "walk": true,
+        "carryWork": false,
+        "twoHandWork": false,
+        "readRecord": true
+      }
+    },
+    "assisted": {
+      "reserve": 4,
+      "move": 1,
+      "hand": 3,
+      "attention": 3,
+      "access": true,
+      "matchedSupport": true,
+      "effectiveMove": 2,
+      "tasks": {
+        "walk": true,
+        "carryWork": true,
+        "twoHandWork": true,
+        "readRecord": true
+      }
+    },
+    "inaccessibleSupport": {
+      "reserve": 4,
+      "move": 1,
+      "hand": 3,
+      "attention": 3,
+      "access": false,
+      "matchedSupport": true,
+      "effectiveMove": 1,
+      "tasks": {
+        "walk": false,
+        "carryWork": false,
+        "twoHandWork": true,
+        "readRecord": true
+      }
+    }
+  },
+  "causalEffects": {
+    "input": [
+      {
+        "effectId": "injury-L:mobility",
+        "channel": "move",
+        "amount": 2,
+        "kind": "world-effect"
+      },
+      {
+        "effectId": "injury-L:mobility",
+        "channel": "move",
+        "amount": 2,
+        "kind": "world-effect"
+      },
+      {
+        "effectId": "injury-L:mobility",
+        "channel": "move",
+        "amount": 2,
+        "kind": "observation"
+      },
+      {
+        "effectId": "injury-A:hand",
+        "channel": "hand",
+        "amount": 2,
+        "kind": "world-effect"
+      }
+    ],
+    "result": {
+      "move": 2,
+      "hand": 2
+    }
+  },
+  "care": {
+    "complete": {
+      "time": 4,
+      "stock": 0,
+      "source": 1,
+      "used": 1,
+      "reserved": 0,
+      "alive": true,
+      "phase": "resolved",
+      "functionLimit": 1,
+      "discomfort": "reduced",
+      "work": "completed",
+      "progress": 2,
+      "helperBlocks": 2,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "reserved",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 1,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "reserved",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "committed-token",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 1,
+          "helperBlocks": 1
+        },
+        {
+          "event": "authored-care-completed",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "authored-recovery-event",
+          "time": 4,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "resolved",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "resolved",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        }
+      ]
+    },
+    "noDelivery": {
+      "time": 4,
+      "stock": 0,
+      "source": 2,
+      "used": 0,
+      "reserved": 0,
+      "alive": true,
+      "phase": "active",
+      "functionLimit": 1,
+      "discomfort": "present",
+      "work": "none",
+      "progress": 0,
+      "helperBlocks": 0,
+      "history": [
+        {
+          "event": "unavailable-or-refused",
+          "time": 0,
+          "stock": 0,
+          "source": 2,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 0,
+          "source": 2,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 0,
+          "source": 2,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 0,
+          "source": 2,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 0,
+          "source": 2,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        }
+      ]
+    },
+    "mismatch": {
+      "time": 4,
+      "stock": 1,
+      "source": 1,
+      "used": 0,
+      "reserved": 0,
+      "alive": true,
+      "phase": "active",
+      "functionLimit": 1,
+      "discomfort": "present",
+      "work": "none",
+      "progress": 0,
+      "helperBlocks": 0,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "unavailable-or-refused",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        }
+      ]
+    },
+    "noAccess": {
+      "time": 4,
+      "stock": 1,
+      "source": 1,
+      "used": 0,
+      "reserved": 0,
+      "alive": true,
+      "phase": "active",
+      "functionLimit": 1,
+      "discomfort": "present",
+      "work": "none",
+      "progress": 0,
+      "helperBlocks": 0,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "unavailable-or-refused",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        }
+      ]
+    },
+    "refused": {
+      "time": 4,
+      "stock": 1,
+      "source": 1,
+      "used": 0,
+      "reserved": 0,
+      "alive": true,
+      "phase": "active",
+      "functionLimit": 1,
+      "discomfort": "present",
+      "work": "none",
+      "progress": 0,
+      "helperBlocks": 0,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "unavailable-or-refused",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        }
+      ]
+    },
+    "interrupted": {
+      "time": 4,
+      "stock": 0,
+      "source": 1,
+      "used": 1,
+      "reserved": 0,
+      "alive": true,
+      "phase": "active",
+      "functionLimit": 1,
+      "discomfort": "present",
+      "work": "interrupted",
+      "progress": 2,
+      "helperBlocks": 2,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "reserved",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 1,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "reserved",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "committed-token",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 1,
+          "helperBlocks": 1
+        },
+        {
+          "event": "interrupted-before-completion",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "interrupted",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "interrupted",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "interrupted",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "interrupted",
+          "progress": 2,
+          "helperBlocks": 2
+        }
+      ]
+    },
+    "terminal": {
+      "time": 2,
+      "stock": 0,
+      "source": 1,
+      "used": 1,
+      "reserved": 0,
+      "alive": false,
+      "phase": "active",
+      "functionLimit": 1,
+      "discomfort": "present",
+      "work": "interrupted",
+      "progress": 2,
+      "helperBlocks": 2,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "reserved",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 1,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "reserved",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "committed-token",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 1,
+          "helperBlocks": 1
+        },
+        {
+          "event": "explicit-terminal-event",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": false,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "interrupted",
+          "progress": 2,
+          "helperBlocks": 2
+        }
+      ]
+    },
+    "noRecoveryOpportunity": {
+      "time": 4,
+      "stock": 0,
+      "source": 1,
+      "used": 1,
+      "reserved": 0,
+      "alive": true,
+      "phase": "controlled",
+      "functionLimit": 1,
+      "discomfort": "reduced",
+      "work": "completed",
+      "progress": 2,
+      "helperBlocks": 2,
+      "history": [
+        {
+          "event": "delivered",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "none",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "reserved",
+          "time": 0,
+          "stock": 1,
+          "source": 1,
+          "used": 0,
+          "reserved": 1,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "reserved",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "committed-token",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 0,
+          "helperBlocks": 0
+        },
+        {
+          "event": "boundary",
+          "time": 1,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "active",
+          "functionLimit": 1,
+          "discomfort": "present",
+          "work": "active",
+          "progress": 1,
+          "helperBlocks": 1
+        },
+        {
+          "event": "authored-care-completed",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 2,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 3,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        },
+        {
+          "event": "boundary",
+          "time": 4,
+          "stock": 0,
+          "source": 1,
+          "used": 1,
+          "reserved": 0,
+          "alive": true,
+          "phase": "controlled",
+          "functionLimit": 1,
+          "discomfort": "reduced",
+          "work": "completed",
+          "progress": 2,
+          "helperBlocks": 2
+        }
+      ]
+    }
+  },
+  "environment": {
+    "exposureOnly": {
+      "time": 4,
+      "service": "available",
+      "exposures": [
+        {
+          "id": "fictional-contact-1",
+          "time": 1
+        }
+      ],
+      "condition": "none",
+      "observations": [],
+      "history": [
+        {
+          "time": 1,
+          "service": "interrupted",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 2,
+          "service": "available",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 3,
+          "service": "available",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 4,
+          "service": "available",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "none",
+          "observations": []
+        }
+      ]
+    },
+    "delayed": {
+      "time": 4,
+      "service": "available",
+      "exposures": [
+        {
+          "id": "fictional-contact-1",
+          "time": 1
+        }
+      ],
+      "condition": "authored-illness-episode",
+      "observations": [
+        {
+          "time": 4,
+          "description": "reported discomfort; cause unconfirmed"
+        }
+      ],
+      "history": [
+        {
+          "time": 1,
+          "service": "interrupted",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 2,
+          "service": "available",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 3,
+          "service": "available",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "authored-illness-episode",
+          "observations": []
+        },
+        {
+          "time": 4,
+          "service": "available",
+          "exposures": [
+            {
+              "id": "fictional-contact-1",
+              "time": 1
+            }
+          ],
+          "condition": "authored-illness-episode",
+          "observations": [
+            {
+              "time": 4,
+              "description": "reported discomfort; cause unconfirmed"
+            }
+          ]
+        }
+      ]
+    },
+    "sameSymptom": {
+      "time": 4,
+      "service": "available",
+      "exposures": [],
+      "condition": "none",
+      "observations": [
+        {
+          "time": 4,
+          "description": "reported discomfort; cause unconfirmed"
+        }
+      ],
+      "history": [
+        {
+          "time": 1,
+          "service": "interrupted",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 2,
+          "service": "available",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 3,
+          "service": "available",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 4,
+          "service": "available",
+          "exposures": [],
+          "condition": "none",
+          "observations": [
+            {
+              "time": 4,
+              "description": "reported discomfort; cause unconfirmed"
+            }
+          ]
+        }
+      ]
+    },
+    "noContact": {
+      "time": 4,
+      "service": "available",
+      "exposures": [],
+      "condition": "none",
+      "observations": [],
+      "history": [
+        {
+          "time": 1,
+          "service": "interrupted",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 2,
+          "service": "available",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 3,
+          "service": "available",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        },
+        {
+          "time": 4,
+          "service": "available",
+          "exposures": [],
+          "condition": "none",
+          "observations": []
+        }
+      ]
+    }
+  }
+}

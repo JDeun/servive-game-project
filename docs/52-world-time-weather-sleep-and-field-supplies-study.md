@@ -103,3 +103,7 @@ R00의 실제 사람 관찰·핵심 경험·제품 범위/플랫폼·제작량/�
 - **S266** — [AmeriQual Packaging, Disaster Rations — APack Ready Meals](https://www.ameriqualpackaging.com/disaster-rations/). 민간 제조사 상업용 재난 식량 소개와 일반 소비자 판매 가능·개별 포장/발열 구성 주장. 독립 성능·보존 기간 검증, 실제 국내 판매/가격 확인 아님.
 - **S267** — [Helikon-Tex, M65 Jacket. Two versions of a classic (2024-09-16)](https://blog.helikon-tex.com/en/m65-jacket-two-versions-of-a-classic/). 제조사의 클래식/현대형 의복 비교 중 내피 결합·핏·일반 수납·재질만 확인. 군복 인증/실물 내구·방수/보온 시험, 전술 장구의 기능·착용 지침은 사용하지 않음.
 - **S268** — [국가법령정보센터, 군복 및 군용장구의 단속에 관한 법률 (2025-07-22 시행, 법률 제20995호)](https://www.law.go.kr/lsInfoP.do?lsiSeq=272903). 공식 검색 발췌의 제1~3조 정의/제조·판매 허가 및 규율 범위. 제8조 직접 열람 요청 실패. 개별 상품의 적법성/예외나 최신 모든 조문을 검토한 법률 자문 아님.
+
+## U50 후속 — 시간 경계와 건강/돌봄
+
+[연구 53](53-health-injury-illness-hygiene-and-recovery-study.md)는 돌봄의 작업자 시간·중단/완료/사망과 이후 회복, 위생 서비스 변화와 과거 노출/관측의 지속을 공통 시간 후보로 연결한다. 기존 CLK 및 16 종료 계약과 제품 코드 보존.

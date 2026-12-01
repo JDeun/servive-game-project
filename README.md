@@ -201,3 +201,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U49 — 세계 시간·기상·수면 및 민간 필드 물품
 
 [연구 52](docs/52-world-time-weather-sleep-and-field-supplies-study.md) · [카탈로그 v0.3](docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json). 카탈로그 v0.3 167개(+8), 기존 159개 및 probe 20 보존. CLK01~03 독립 20개 단언, 실제 제품/생리/기상/사람 검증 아님. 개발 동결 유지.
+
+### U50 — 건강·부상·질환·위생·회복
+
+[연구 53](docs/53-health-injury-illness-hygiene-and-recovery-study.md) · [독립 비교 기록](docs/research-data/health-function-and-care-verification-2026-12-01.json). HL01~03 독립 23개 단언; 동일 요약 건강/다른 기능, 실제 돌봄과 후속 회복, 위생 서비스·노출·상태/관측 분리. 실제 의료/제품/사람 검증 아님. 167개 카탈로그/20 probe·기존 제품 개발 동결 유지.
