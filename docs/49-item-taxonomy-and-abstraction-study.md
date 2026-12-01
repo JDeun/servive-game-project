@@ -1,5 +1,7 @@
 # U46 — 아이템 카탈로그의 기능적 추상화와 구현 범위 연구 v0.1
 
+**최신 카탈로그 U88:** [연구68](68-catalogue-database-and-korean-equipment-study.md)에서 기존 v0.3의167개를 보존하고 확장16개를 결합한183개 연구 후보/54 기능군을 DB로 연결했다. 원본 v0.1~v0.3은 누적 판본 이력이며 합산하지 않는다. 보호구8·허가관리 장비범주5와 일반3은 H/later, 실제 규격·성능·제품 채택은 미확인이다.
+
 - 작성·확인: 2026-12-01, Asia/Seoul. 기준 main: `d916a477a24ebd3f44526ba03c28293141879d52`.
 - 사용자 요청: 거점·이동수단·정착/이주 연구 전에 아이템 종류와 구현 범위를 정리한다. 생수의 용량은 의미 있지만 브랜드 구분은 불필요할 수 있고 의복의 용도(스포츠·정장·등산·작업)는 물리/사회 맥락에 영향을 줄 수 있다.
 - 기존 연결: [23 물품/상태](23-survival-character-and-items-study.md), [29 경제](29-progression-economy-and-replay-study.md), [30 인물/가방](30-character-background-and-container-study.md), [32 휴대 부담](32-condition-dependent-load-study.md), [40 시설/경제](40-facility-economy-and-need-driven-expeditions-study.md), [44 정보](44-communications-radio-and-rumor-study.md), [45 첫 범위](45-first-scope-platform-and-production-study.md), [46 상황별 가치](46-context-dependent-resource-value-study.md), [47 부패/집단](47-food-decay-tools-and-faction-governance-study.md), [48 생산/기술 전승](48-long-term-production-maintenance-and-skill-transmission-study.md).
@@ -169,3 +171,13 @@ GS1의 유통 상품 식별은 구매·규제·공급망에서 구별할 필요�
 P01은 의류2개라도 α/β 적합성이 다르면 배정 가능성이 다름을, P02/P03은 같은 물량의 위치와 다음 장소 용량이 생활 선택을 바꿈을 보여준다. P04의 검사는 동일 D1의 상태를 알게 하고, 수리는 호환 부품1을 미장착에서 장착으로 이전한다. 예약은 미장착 물량에 포함되며 중복 가산하지 않는다.
 
 기록·기념품은 관계/내용·소유를 가진 개별 자산으로 남길 수 있다. 확인/회수·사용권·수리 완료를 합치거나 검사 결과로 자원을 생성하지 않는다. 상세 처리장/재활용 생산경제는 이 최소 후보에 필요하지 않다. 네 비교는 수동 문서 대조이며 기술·사람 검증과 첫 제품 채택은 별도다.
+
+## U88 — 기능 차이에 따른 확장과 근거 연결 DB
+
+[확장 JSON](research-data/catalogue-research-extension-2026-12-01.json)은 일반 물품3(착용형 헤드램프·설치형 텐트·능동 냉장 보관), 보호구8(작업/승차용 안전모·보안경·보안면·안전화·방열복·방검/방탄 보호복), 허가 관리 범주5(법률상 총포·도검·분사기·전자충격기·석궁)를 추가한다. `powered-storage`, `regulated-equipment`의2 기능군과 능동 냉각의 추상 구성1을 명시했다.
+
+기존 `protection.eye/head`·`shoes.work` 등의 추상 항목과 신규 항목의 겹침은 refines/related_to로 기록한다. 이를 별개 물건으로 중복 생성하지 않는다. 이번 DB는 정의 관계만 담으며 실제 물품의 동일성·소유/위치·키트 내용물·내구/수량의 계약은 T01/T03/T06 후속이다.
+
+통합 결과 아이템183개 중 신규16개는 모두 later다. 기존 probe20 및167 ID/이름/scope는 보존했다. `seed.crop`, `seed.garden`, `grow-tool.hand`의 생산 측면은 U83 제외 override이며, 후보 행 수를 현재 구현 기능 수로 세지 않는다. 저장/보존은 유지한다.
+
+한국 장비 법령과 보호 목적의 구분은 [연구68](68-catalogue-database-and-korean-equipment-study.md)에 기록했다. 소지 가능성·휴대/사용·법정 보관·개별 규격·게임 가용성을 분리하며 출처로 뒷받침한 사실 F와 후보 H/미확인 V를 분리한다. 실제 수치가 없는 항목은 null이며 임의 방어력·가격·등장 확률을 넣지 않았다.

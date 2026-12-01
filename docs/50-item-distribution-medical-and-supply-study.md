@@ -1,5 +1,7 @@
 # U47 — 물품 분포·희소성·유통과 의료/생활 아이템 카탈로그 확장 v0.1
 
+**U88 데이터 보완:** [연구68](68-catalogue-database-and-korean-equipment-study.md)의 연구 DB는 기존12개 정성 분포를 그대로 연결한다. 기존시설54 중33개의 분포 참조가 미작성이고, 새 대여소1을 포함하면55 중34개다. null을 재고0·시설 부재로 해석하지 않으며 아이템183 후보를 즉시 출현 가능한 물품으로 바꾸지 않는다.
+
 - 작성/확인일: 2026-12-01, Asia/Seoul. 기준 main: `3fb9bf398881764024d79a138c8623178ea8bd47`.
 - 사용자 요청: U46의 아이템 후보를 더 확장하고 약·구급용품을 포함한다. 이전 제안의 물품 획득·분포·희소성·유통을 함께 연구한다.
 - 연결: [49 추상화](49-item-taxonomy-and-abstraction-study.md), [23 상태/물품](23-survival-character-and-items-study.md), [40 시설/경제](40-facility-economy-and-need-driven-expeditions-study.md), [42 EX01](42-first-expedition-paper-protocol.md), [44 정보](44-communications-radio-and-rumor-study.md), [46 상황별 가치](46-context-dependent-resource-value-study.md), [47 부패/집단](47-food-decay-tools-and-faction-governance-study.md), [48 생산/회복](48-long-term-production-maintenance-and-skill-transmission-study.md), [45 첫 범위](45-first-scope-platform-and-production-study.md).
@@ -140,3 +142,11 @@ V-DIST-6: 수량·격자·질량·가격·부패·작업/시간/환경을 추가
 ## U53 후속 — 시설 기능과 분포 참조
 
 [연구 56](56-building-facility-and-vehicle-catalogue-study.md)의 시설 기능 후보에 기존 12개 분포 ID를 참조한다. 다른 기능의 분포는 미작성, 시설명만으로 재고/사용권을 만들지 않는다. 기존 데이터·167개 아이템 및 독립 시험 보존.
+
+## U88 — 분포 미작성 범위와 연구 DB의 경계
+
+[연구 DB](research-data/catalogue-research-2026-12-01.sqlite)는 기존12 분포 프로필의 `families`를 item family ID로 연결했다. 분포 원본·기존21 시설 매핑을 유지하고, 기존33개와 신규 자전거 대여소1은 분포 미작성으로 남겼다. 시설55 중34개 미매핑은 재고0이나 공급 불가능을 뜻하지 않는다.
+
+대여소 기능과 대여 서비스는 같은 실제 차량을 참조해야 한다는 H를 작성했다. 이 연구 DB에는 실제 차량·대여 예약/거래·소유/재고 테이블이 없으므로 중복 생성 방지를 실제 세계에서 검증했다고 주장하지 않는다. 시설의 존재·용도 코드·지도 표시는 운영·접근·전원·사용권·실제 물량의 증거가 아니다.
+
+후속 CAT00은 대표 지역/계절·재난/전쟁/붕괴 시점의 유한 기존 물자와 작성된 공급 사건에 각 프로필을 대조한다. 법적 관리 범주를 일반 탐색 재고나 특정 현실 장소의 취득 가능성으로 자동 변환하지 않는다. 출처/규격·호환·상태가 바뀌면 행동 선택이 실제로 달라지는 사례부터 보강한다. 기존 의료 후보와 과거 DIST 검증 이력은 보존하고 이번 분포 DB 감사를 의학/현실 공급 검증으로 확대하지 않는다.

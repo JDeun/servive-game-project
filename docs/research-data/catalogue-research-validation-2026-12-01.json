@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "success": true,
+  "purpose": "research-only catalogue",
+  "database": "/workspace/scratch/2d1ba5489076/u88-research/repo/docs/research-data/catalogue-research-2026-12-01.sqlite",
+  "baseCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+  "sqliteVersion": "3.53.1",
+  "inputs": [
+    {
+      "id": "base.items",
+      "path": "docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json",
+      "origin": "repository_snapshot",
+      "gitCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "baseCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "sha256": "74699ec85c68b413eccffb5ccdd85478c4795308a76f4032de45a663ee007c68",
+      "gitBlobSha": "89163a8259ddc4e20b36d79f6edd179418364813",
+      "expectedGitBlobSha": "89163a8259ddc4e20b36d79f6edd179418364813",
+      "byteCount": 43552,
+      "version": "U49-catalogue-candidates-v0.3"
+    },
+    {
+      "id": "base.buildings",
+      "path": "docs/research-data/building-facility-catalogue-candidates-2026-12-01.json",
+      "origin": "repository_snapshot",
+      "gitCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "baseCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "sha256": "18b36f281c96cb7a3a5cda76168f88cafcec9441f4d2a26897e9dd52a31f5976",
+      "gitBlobSha": "9a92aec60fd94fd64e042e4a46441e0371c7be16",
+      "expectedGitBlobSha": "9a92aec60fd94fd64e042e4a46441e0371c7be16",
+      "byteCount": 25190,
+      "version": "U53-building-facility-candidates-v0.1"
+    },
+    {
+      "id": "base.mobility",
+      "path": "docs/research-data/mobility-catalogue-candidates-2026-12-01.json",
+      "origin": "repository_snapshot",
+      "gitCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "baseCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "sha256": "017e225a0579ca61719ef8b1fdd7dc573ad955c15a78d0751e4d2ceafafa4332",
+      "gitBlobSha": "a6284e0c5149324bb16835c946810e6b4561fe52",
+      "expectedGitBlobSha": "a6284e0c5149324bb16835c946810e6b4561fe52",
+      "byteCount": 16354,
+      "version": "U53-mobility-candidates-v0.1"
+    },
+    {
+      "id": "base.distribution",
+      "path": "docs/research-data/facility-distribution-candidates-2026-12-01.json",
+      "origin": "repository_snapshot",
+      "gitCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "baseCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "sha256": "b7013b931dfb9efbc633cc3752a7c14ef1629bfd6b438e8f71c7a954a6330dbd",
+      "gitBlobSha": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c",
+      "expectedGitBlobSha": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c",
+      "byteCount": 4847,
+      "version": "U47-facility-profile-candidates-v0.1"
+    },
+    {
+      "id": "extension",
+      "path": "docs/research-data/catalogue-research-extension-2026-12-01.json",
+      "origin": "local_extension",
+      "gitCommit": null,
+      "baseCommit": "f238d7a96bb73b44134e412e90f12c871e87d16e",
+      "sha256": "b979132e892909d151c2837b670259555dd8b447aa5717dcec6949e2159b73ae",
+      "gitBlobSha": "084c969dba0ffe29b9cb0e3086c572e94adf82c5",
+      "expectedGitBlobSha": null,
+      "byteCount": 67099,
+      "version": "catalogue-research-extension-v0.1"
+    }
+  ],
+  "checks": [
+    {
+      "name": "foreign_keys_enabled",
+      "passed": true,
+      "details": "Enabled on this connection; integrity_check does not replace foreign_key_check"
+    },
+    {
+      "name": "foreign_keys",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "sqlite_integrity",
+      "passed": true,
+      "details": [
+        "ok"
+      ]
+    },
+    {
+      "name": "input_cardinality_and_no_implicit_variants",
+      "passed": true,
+      "details": {
+        "base.items": {
+          "input": {
+            "item_category": 12,
+            "item_family": 52,
+            "item_variant": 167
+          },
+          "database": {
+            "item_category": 12,
+            "item_family": 52,
+            "item_variant": 167
+          }
+        },
+        "base.buildings": {
+          "input": {
+            "building_form": 18,
+            "building_zone": 17,
+            "facility_group": 6,
+            "facility": 54,
+            "facility_assembly": 7
+          },
+          "database": {
+            "building_form": 18,
+            "building_zone": 17,
+            "facility": 54,
+            "facility_assembly": 7,
+            "facility_group": 6
+          }
+        },
+        "base.mobility": {
+          "input": {
+            "vehicle_body": 19,
+            "powertrain": 9,
+            "vehicle_variant": 38,
+            "mobility_service": 7
+          },
+          "database": {
+            "mobility_service": 7,
+            "powertrain": 9,
+            "vehicle_body": 19,
+            "vehicle_variant": 38
+          }
+        },
+        "base.distribution": {
+          "input": {
+            "distribution_profile": 12
+          },
+          "database": {
+            "distribution_profile": 12
+          }
+        },
+        "extension": {
+          "input": {
+            "item_family": 2,
+            "item_variant": 16,
+            "item_component": 1,
+            "vehicle_variant": 1,
+            "mobility_service": 1,
+            "facility": 1
+          },
+          "database": {
+            "facility": 1,
+            "item_component": 1,
+            "item_family": 2,
+            "item_variant": 16,
+            "mobility_service": 1,
+            "vehicle_variant": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "kind_and_legacy_id_uniqueness",
+      "passed": true,
+      "details": {
+        "duplicates": [],
+        "enforcement": "composite primary key; no INSERT OR IGNORE/REPLACE"
+      }
+    },
+    {
+      "name": "lossless_source_links_hashes_and_json_pointers",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "typed_hierarchy_and_explicit_vehicle_pairings",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "component_graph_is_acyclic",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "evidence_links_and_no_H_to_F_promotion",
+      "passed": true,
+      "details": []
+    },
+    {
+      "name": "unknown_null_units_and_physical_claim_guards",
+      "passed": true,
+      "details": {
+        "errors": [],
+        "nullOccurrences": 36,
+        "specifiedNumericOccurrences": 0,
+        "limit": "Integrity check only; source entailment, units and real-world applicability still require human review"
+      }
+    },
+    {
+      "name": "U83_aspect_exclusions_and_preserved_imported_scope",
+      "passed": true,
+      "details": {
+        "missingProductionExclusions": [],
+        "rewrittenImportedScopes": []
+      }
+    }
+  ],
+  "limitations": [
+    "No product code, runtime database, world instances, stock or spawn rules are generated.",
+    "Candidate definitions and relationships are authored research material, not validated real objects.",
+    "Database checks do not verify source entailment, real measurements, licences or gameplay.",
+    "Body and powertrain combinations are imported only when explicitly authored.",
+    "A qualitative distribution profile is not an inventory, probability or acquisition location."
+  ],
+  "definitionCounts": {
+    "building_form": 18,
+    "building_zone": 17,
+    "distribution_profile": 12,
+    "facility": 55,
+    "facility_assembly": 7,
+    "facility_group": 6,
+    "item_category": 12,
+    "item_component": 1,
+    "item_family": 54,
+    "item_variant": 183,
+    "mobility_service": 8,
+    "powertrain": 9,
+    "vehicle_body": 19,
+    "vehicle_variant": 39
+  },
+  "definitionCountsBySource": {
+    "base.items": {
+      "item_category": 12,
+      "item_family": 52,
+      "item_variant": 167
+    },
+    "base.buildings": {
+      "building_form": 18,
+      "building_zone": 17,
+      "facility_group": 6,
+      "facility": 54,
+      "facility_assembly": 7
+    },
+    "base.mobility": {
+      "vehicle_body": 19,
+      "powertrain": 9,
+      "vehicle_variant": 38,
+      "mobility_service": 7
+    },
+    "base.distribution": {
+      "distribution_profile": 12
+    },
+    "extension": {
+      "item_family": 2,
+      "item_variant": 16,
+      "item_component": 1,
+      "vehicle_variant": 1,
+      "mobility_service": 1,
+      "facility": 1
+    }
+  },
+  "tableCounts": {
+    "source_document": 5,
+    "definition": 440,
+    "relationship": 546,
+    "evidence_source": 13,
+    "assertion": 47,
+    "assertion_evidence": 29,
+    "relationship_evidence": 4,
+    "scope_override": 7,
+    "catalogue_selection": 63
+  },
+  "scopesByKind": [
+    {
+      "kind": "building_form",
+      "scope": "candidate",
+      "count": 18
+    },
+    {
+      "kind": "building_zone",
+      "scope": "candidate",
+      "count": 17
+    },
+    {
+      "kind": "distribution_profile",
+      "scope": null,
+      "count": 12
+    },
+    {
+      "kind": "facility",
+      "scope": "later",
+      "count": 55
+    },
+    {
+      "kind": "facility_assembly",
+      "scope": null,
+      "count": 7
+    },
+    {
+      "kind": "facility_group",
+      "scope": null,
+      "count": 6
+    },
+    {
+      "kind": "item_category",
+      "scope": null,
+      "count": 12
+    },
+    {
+      "kind": "item_component",
+      "scope": "later",
+      "count": 1
+    },
+    {
+      "kind": "item_family",
+      "scope": null,
+      "count": 52
+    },
+    {
+      "kind": "item_family",
+      "scope": "later",
+      "count": 2
+    },
+    {
+      "kind": "item_variant",
+      "scope": "later",
+      "count": 163
+    },
+    {
+      "kind": "item_variant",
+      "scope": "probe",
+      "count": 20
+    },
+    {
+      "kind": "mobility_service",
+      "scope": "candidate",
+      "count": 7
+    },
+    {
+      "kind": "mobility_service",
+      "scope": "later",
+      "count": 1
+    },
+    {
+      "kind": "powertrain",
+      "scope": null,
+      "count": 9
+    },
+    {
+      "kind": "vehicle_body",
+      "scope": null,
+      "count": 19
+    },
+    {
+      "kind": "vehicle_variant",
+      "scope": "later",
+      "count": 39
+    }
+  ],
+  "scopeOverrides": [
+    {
+      "target_kind": "building_form",
+      "target_id": "form.agricultural",
+      "aspect": "production",
+      "scope": "excluded",
+      "reason": "U83/D24는 농업(재배·수확 운영) 등 자급 생산 시스템을 제외한다. 역사적 후보 ID는 보존하되 생산 기능 채택으로 계산하지 않는다."
+    },
+    {
+      "target_kind": "building_form",
+      "target_id": "form.agricultural",
+      "aspect": "representation",
+      "scope": "background",
+      "reason": "기존 지리·과거 이력·유한 기존 재고 및 명시 공급 사건의 배경으로만 유지 가능. 농업 생산 기능을 활성화하지 않는다."
+    },
+    {
+      "target_kind": "facility",
+      "target_id": "facility.farm",
+      "aspect": "production",
+      "scope": "excluded",
+      "reason": "U83/D24는 농업(재배·수확 운영) 등 자급 생산 시스템을 제외한다. 역사적 후보 ID는 보존하되 생산 기능 채택으로 계산하지 않는다."
+    },
+    {
+      "target_kind": "facility",
+      "target_id": "facility.farm",
+      "aspect": "representation",
+      "scope": "background",
+      "reason": "기존 지리·과거 이력·유한 기존 재고 및 명시 공급 사건의 배경으로만 유지 가능. 농업 생산 기능을 활성화하지 않는다."
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "grow-tool.hand",
+      "aspect": "production",
+      "scope": "excluded",
+      "reason": "U83/D24는 농업(재배·수확 운영) 등 자급 생산 시스템을 제외한다. 역사적 후보 ID는 보존하되 생산 기능 채택으로 계산하지 않는다."
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "seed.crop",
+      "aspect": "production",
+      "scope": "excluded",
+      "reason": "U83/D24는 농업(재배·수확 운영) 등 자급 생산 시스템을 제외한다. 역사적 후보 ID는 보존하되 생산 기능 채택으로 계산하지 않는다."
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "seed.garden",
+      "aspect": "production",
+      "scope": "excluded",
+      "reason": "U83/D24는 농업(재배·수확 운영) 등 자급 생산 시스템을 제외한다. 역사적 후보 ID는 보존하되 생산 기능 채택으로 계산하지 않는다."
+    }
+  ],
+  "databaseSha256": "0909dd48f025a2e181f84cc0e763b8c619bec3549b6498c4ae9a66d4a1bbca15"
+}
