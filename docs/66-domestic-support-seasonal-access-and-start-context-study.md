@@ -1,5 +1,7 @@
 # U85 — 국내 생활지원·계절별 서비스 접근과 위기 시작 상황 연구
 
+**후속 U86:** [돌봄·생활 위생 최소 범위67](67-minimum-care-and-household-sanitation-scope-study.md)에서 아래 후속 과제였던 C01/C02의 국내 근거·최소 상태/행동과 카탈로그 연결을 작성했다. 해당 하위 질문은 해소됐으며 현재 다음 작업은 대표 지역·세계/시점 교차와 C07/C08 감사다. 이 문서의 U85 근거·장부와 C06 이관은 보존한다.
+
 - 작성·자료 확인: 2026-12-01, Asia/Seoul.
 - 기준: `bdd6112a94b44083124796af63fd276371fcee21`의 [생활 단위·공백 감사63](63-concept-coverage-and-household-daily-life-study.md), [시작 상황64](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md), [돌봄 갈등·거처65](65-care-conflict-shelter-access-and-compound-disaster-study.md). 사용자 요청: 연구 계속.
 - 목적: C04의 국내 거주·기록 재확인/지원 조정, C05의 국내 폭염·한파 운영 사례, C06의 경보·일과·준비/재개 질문을 좁히고 C01 돌봄·C02 생활 위생에 연결한다.
