@@ -499,3 +499,15 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S283** — [IAEA — Preparedness and Response for a Nuclear or Radiological Emergency, GSR Part 7](https://nucleus.iaea.org/sites/nss-oui/Published%20Collections/m_0fce2a40-ac12-4db9-ad3b-e4bfc93f678e/m_0fce2a40-ac12-4db9-ad3b-e4bfc93f678e__59_0.Html). Requirement 9/14의 지속 평가·주민 안내·보호 조치/지원, 이후 재평가와 이주 지원의 개념. 검색 결과의 일반 조항만 사용하고 기준표·선량·구역/거리 및 시설 상세는 사용하지 않음.
 - **S284** — [WHO — Infection prevention and control (IPC) and water, sanitation and hygiene (WASH) in health emergencies](https://www.who.int/emergencies/operations/ipc-wash). 의료 서비스 확대 시 시스템 부담과 일상 진료 연속성, 공동시설의 위생 및 생활 지원. 발생률/전파 모델/정량 정책 효과를 도출하지 않음.
 - **S285** — [질병관리청 — (풍수해) 임시주거시설 내 건강 관리 수칙 (작성 2026-01-02, 수정 2026-02-11)](https://www.kdca.go.kr/kdca/2854/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGa2RjYSUyRjQ2JTJGMzA5NTgwJTJGYXJ0Y2xWaWV3LmRvJTNG). 공식 게시 정보·설명/이미지 대체 텍스트의 공동생활 건강 관리·건강 상태 보고 및 의료 연결. 첨부 PDF 전문 미열람. 실제 대피소 감염 현황·위험/임상 수치 아님.
+
+## U52 추가 자료 — 자율 인물과 의사결정 (2026-12-01)
+
+[연구 55](55-autonomous-characters-beliefs-goals-and-decision-study.md)의 확인 범위. 기존 재난 사회행동/정보/수면 자료 재사용.
+
+- **S286** — [EA, The Sims 4 — Bug Bash and Maker Packs (2026-03-17)](https://www.ea.com/games/the-sims/the-sims-4/news/update-3-17-2026). 공식 업데이트 페이지의 자율 행동 과다/반복 문제, 선호·재실행 제한. 전체 자율 엔진이나 현재 모든 규칙의 확인 아님.
+- **S287** — [Ludeon Studios — RimWorld official game overview](https://rimworldgame.com/?lang=en). 공식 소개의 개별 필요·기분·건강·관계 및 AI storyteller. 외생 사건 연출과 인물 결정의 분리 시사점. 실제 내부 알고리즘/플레이 비교 아님.
+- **S288** — [Jeff Orkin, Three States and a Plan: The AI of F.E.A.R. (GDC 2006)](https://gdcvault.com/play/1013459/Three-States-and-a-Plan). 공식 세션 소개에서 상태 기계와 행동 계획/재계획 결합의 일반 원리만 참고. 발표 전문/전투 관련 구현·전술은 사용하지 않음.
+- **S289** — [Georgeff & Rao, The Semantics of Intention Maintenance for Rational Agents (IJCAI 1995)](https://ijcai.org/proceedings/1995/92). 학회 초록의 belief/desire/intention 및 변화에 따른 의도 유지. 전체 형식 논리 및 논문 PDF 미분석; 본 연구는 BDI 완전 구현이 아님.
+- **S290** — [Stanford Encyclopedia of Philosophy — Bounded Rationality (substantive revision 2024-12-13)](https://plato.stanford.edu/entries/bounded-rationality/). Simon의 제한된 정보/계산 능력과 선택 모델의 개념적 소개. 실제 심리 계수 또는 최적 행동의 입증 아님.
+- **S291** — [Schwartz, An Overview of the Schwartz Theory of Basic Values (2012)](https://doi.org/10.9707/2307-0919.1116). 공개 초록에서 가치의 상충/양립 및 사람별 우선순위 차이, 가치와 믿음·특성 등의 구분. 심리검사 또는 가치 설문/수치 이식 아님.
+- **S292** — [Park et al., Generative Agents: Interactive Simulacra of Human Behavior (UIST 2023)](https://doi.org/10.1145/3586183.3606763). 공개 ACM 초록의 관측·기억·성찰·계획과 25인 가상 환경 평가. 실제 사람의 행동 예측·재난 적합성, 비용/지연·오프라인 안정성의 증거 아님.

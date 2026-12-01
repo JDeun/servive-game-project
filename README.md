@@ -209,3 +209,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U51 — 화생방·환경 위험과 감염병 대응
 
 [연구 54](docs/54-cbrn-environmental-hazards-and-outbreak-response-study.md) · [독립 비교](docs/research-data/public-health-response-verification-2026-12-01.json). PH01~03의 가상 이용/공지·물품·보건서비스 장부 18개 단언. The Cure의 대응·지원·신뢰 관점, 화생방 위험 종류 및 평가/접근·건강/오염/관측의 독립성. 실제 확산·피해·선량·역학/의료 모델이나 제품/사람 검증 아님. 기존 카탈로그/개발 동결 유지.
+
+### U52 — 인물의 지식·가치·목표와 자율 판단
+
+[연구 55](docs/55-autonomous-characters-beliefs-goals-and-decision-study.md) · [독립 비교](docs/research-data/autonomous-character-decision-verification-2026-12-01.json). NPC01~04, 23개 독립 단언. 인물의 관측/믿음·가치/목표·의도/계획과 권위 있는 세계 판정, 동의·실제 인계 및 반복/재계획을 분리한다. 실제 NPC/LLM/사람 검증 아님. 기존 개발 동결 유지.
