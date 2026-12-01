@@ -142,3 +142,7 @@ VehicleDefinition/Instance 후보: 추진 방식, 탑승 좌석과 화물 구획
 - **S257** — [U.S. DOE AFDC, Electric Vehicle Charging Stations; Procurement and Installation](https://afdc.energy.gov/fuels/electricity-stations). 충전 설비와 호환·전력·속도/시간·가용 포트 및 [운영·설치 조건](https://afdc.energy.gov/fuels/electricity-infrastructure-development)의 네트워크/비네트워크·결제/유지 조건. 미국 규격/설치 절차를 게임이나 한국 실제 운용에 이식하지 않음.
 - **S258** — [U.S. DOE, Business Owners: Respond to an Energy Emergency (2023-09-25 갱신)](https://www.energy.gov/ceser/business-owners-respond-energy-emergency). 공식 HTML의 연료 공급자의 접근/전력 장애·대체 공급 계약 고려. 정전에서 내연기관 차량의 실제 연료 공급이 보장되지 않음. 재난별 공급 속도/안전 운용 절차는 채택하지 않음.
 - **S259** — [The Indie Stone, Status and Build History — Build 39, stable May 2018; Grave Harvest (2017-10)](https://projectzomboid.com/blog/status-and-build-history/). 공식 개발 이력에서 차량의 적재/부품/고장·충돌 피해, [과거 개발 글](https://projectzomboid.com/blog/news/2017/10/grave-harvest/)의 차량 상태와 용량/에너지 관련 설계 방향 확인. 과거 판본과 당시 개발 계획을 구분; 실제 운전/차량 취득 절차·최신 규칙/실행 미검증.
+
+## U53 후속 — 차체/동력과 거점 기능 후보 카탈로그
+
+[연구 56](56-building-facility-and-vehicle-catalogue-study.md), 건물 형태 18·시설 기능 54·구역 17, 차체 19·동력 9·명시 차량 38·이동/수송 7 후보. 기존 12개 시설 분포·167개 아이템/20 probe 보존. 독립 22개 단언은 실제 제품/지도/차량·사람 검증 아님. 실제 적재/구획·에너지·모드별 이동/서비스 값은 미정. 기존 SM01~03 및 U21 개발 동결 유지.

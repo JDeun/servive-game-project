@@ -1,0 +1,527 @@
+{
+  "version": "U53-mobility-candidates-v0.1",
+  "status": "research-only. No brand data, real vehicle load/range, driving, acquisition or maintenance instructions",
+  "bodies": [
+    {
+      "id": "body.handcart",
+      "name": "손수레·운반 카트",
+      "reason": "화물과 인물의 이동 부담"
+    },
+    {
+      "id": "body.bicycle",
+      "name": "일반 자전거",
+      "reason": "개인 이동·제한적 적재"
+    },
+    {
+      "id": "body.cargo-bike",
+      "name": "화물형 자전거",
+      "reason": "별도 적재 구획과 부담"
+    },
+    {
+      "id": "body.scooter",
+      "name": "소형 스쿠터형",
+      "reason": "개인 이동과 제한된 공간"
+    },
+    {
+      "id": "body.motorcycle",
+      "name": "오토바이형",
+      "reason": "개인 운행 조건·적재"
+    },
+    {
+      "id": "body.microcar",
+      "name": "경형 자동차형",
+      "reason": "작은 차체 및 제한된 공간"
+    },
+    {
+      "id": "body.sedan",
+      "name": "세단형",
+      "reason": "승차 구획과 별도 화물 공간"
+    },
+    {
+      "id": "body.hatchback",
+      "name": "해치백형",
+      "reason": "후면 화물 구획과 가변 공간 후보"
+    },
+    {
+      "id": "body.wagon",
+      "name": "왜건형",
+      "reason": "생활/화물 공간 및 구획"
+    },
+    {
+      "id": "body.suv",
+      "name": "SUV·크로스오버형",
+      "reason": "차체/공간·실제 구동과 도로 조건"
+    },
+    {
+      "id": "body.mpv",
+      "name": "다목적 승용·미니밴형",
+      "reason": "좌석과 가변 화물 구획"
+    },
+    {
+      "id": "body.passenger-van",
+      "name": "승합차형",
+      "reason": "다인 수송/좌석"
+    },
+    {
+      "id": "body.cargo-van",
+      "name": "화물 밴형",
+      "reason": "화물 구획/허용 하중"
+    },
+    {
+      "id": "body.pickup",
+      "name": "픽업형",
+      "reason": "개방 화물 구획/보관 조건"
+    },
+    {
+      "id": "body.light-truck",
+      "name": "소형 화물차형",
+      "reason": "화물 공간과 총하중"
+    },
+    {
+      "id": "body.box-truck",
+      "name": "중대형 탑차형",
+      "reason": "별도 화물 구획·운행 제약"
+    },
+    {
+      "id": "body.camper",
+      "name": "캠핑형 차량",
+      "reason": "이동과 생활 설비의 공간/에너지 경쟁"
+    },
+    {
+      "id": "body.bus",
+      "name": "버스형",
+      "reason": "다인 탑승·운행/서비스"
+    },
+    {
+      "id": "body.special-service",
+      "name": "공적 지원용 특수차량형",
+      "reason": "실제 제공 서비스와 차량 자체 독립"
+    }
+  ],
+  "propulsion": [
+    {
+      "id": "power.human",
+      "name": "인력/페달",
+      "resource": "activity",
+      "reason": "가상 인물 능력·부담"
+    },
+    {
+      "id": "power.assist-electric",
+      "name": "전동 보조",
+      "resource": "activity + compatible stored electricity",
+      "reason": "지원되는 모델의 기능만"
+    },
+    {
+      "id": "power.gasoline",
+      "name": "휘발유 내연기관",
+      "resource": "compatible gasoline",
+      "reason": "연료 공급 조건"
+    },
+    {
+      "id": "power.diesel",
+      "name": "경유 내연기관",
+      "resource": "compatible diesel",
+      "reason": "연료 공급 조건"
+    },
+    {
+      "id": "power.lpg",
+      "name": "LPG 차량",
+      "resource": "compatible LPG",
+      "reason": "해당 공급의 실제 가용성"
+    },
+    {
+      "id": "power.hev",
+      "name": "일반 하이브리드",
+      "resource": "compatible fuel + internal electric system",
+      "reason": "외부 충전 기능을 일반화하지 않음"
+    },
+    {
+      "id": "power.phev",
+      "name": "플러그인 하이브리드",
+      "resource": "compatible fuel + external charging",
+      "reason": "명시된 운행 모드/공급 조건"
+    },
+    {
+      "id": "power.bev",
+      "name": "배터리 전기",
+      "resource": "compatible electricity",
+      "reason": "실제 배터리/충전 조건"
+    },
+    {
+      "id": "power.fcev",
+      "name": "수소 연료전지",
+      "resource": "compatible hydrogen + electric system",
+      "reason": "외부 충전/연료 대체를 가정하지 않음"
+    }
+  ],
+  "variants": [
+    {
+      "id": "vehicle.cart-human",
+      "name": "수동 운반 카트",
+      "bodyId": "body.handcart",
+      "propulsionId": "power.human",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.bicycle-human",
+      "name": "일반 자전거",
+      "bodyId": "body.bicycle",
+      "propulsionId": "power.human",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.bicycle-assist",
+      "name": "전기자전거",
+      "bodyId": "body.bicycle",
+      "propulsionId": "power.assist-electric",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.cargo-bike-human",
+      "name": "화물 자전거",
+      "bodyId": "body.cargo-bike",
+      "propulsionId": "power.human",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.cargo-bike-assist",
+      "name": "전동 보조 화물 자전거",
+      "bodyId": "body.cargo-bike",
+      "propulsionId": "power.assist-electric",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.scooter-gasoline",
+      "name": "내연기관 스쿠터",
+      "bodyId": "body.scooter",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.scooter-bev",
+      "name": "전동 스쿠터형 이륜차",
+      "bodyId": "body.scooter",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.motorcycle-gasoline",
+      "name": "내연기관 오토바이",
+      "bodyId": "body.motorcycle",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.microcar-gasoline",
+      "name": "경형 내연기관차",
+      "bodyId": "body.microcar",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.microcar-bev",
+      "name": "소형 전기차 후보",
+      "bodyId": "body.microcar",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.sedan-gasoline",
+      "name": "휘발유 세단",
+      "bodyId": "body.sedan",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.sedan-lpg",
+      "name": "LPG 세단",
+      "bodyId": "body.sedan",
+      "propulsionId": "power.lpg",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.sedan-hev",
+      "name": "하이브리드 세단",
+      "bodyId": "body.sedan",
+      "propulsionId": "power.hev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.sedan-bev",
+      "name": "전기 세단",
+      "bodyId": "body.sedan",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.hatchback-gasoline",
+      "name": "내연기관 해치백",
+      "bodyId": "body.hatchback",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.hatchback-bev",
+      "name": "전기 해치백",
+      "bodyId": "body.hatchback",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.wagon-gasoline",
+      "name": "내연기관 왜건",
+      "bodyId": "body.wagon",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.suv-gasoline",
+      "name": "휘발유 SUV",
+      "bodyId": "body.suv",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.suv-diesel",
+      "name": "경유 SUV",
+      "bodyId": "body.suv",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.suv-hev",
+      "name": "하이브리드 SUV",
+      "bodyId": "body.suv",
+      "propulsionId": "power.hev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.suv-phev",
+      "name": "플러그인 하이브리드 SUV",
+      "bodyId": "body.suv",
+      "propulsionId": "power.phev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.suv-bev",
+      "name": "전기 SUV",
+      "bodyId": "body.suv",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.suv-fcev",
+      "name": "수소 연료전지 SUV",
+      "bodyId": "body.suv",
+      "propulsionId": "power.fcev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.mpv-gasoline",
+      "name": "다목적 승용차",
+      "bodyId": "body.mpv",
+      "propulsionId": "power.gasoline",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.mpv-hev",
+      "name": "하이브리드 다목적 승용차",
+      "bodyId": "body.mpv",
+      "propulsionId": "power.hev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.van-passenger-diesel",
+      "name": "내연기관 승합차",
+      "bodyId": "body.passenger-van",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.van-passenger-bev",
+      "name": "전기 승합차",
+      "bodyId": "body.passenger-van",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.van-cargo-diesel",
+      "name": "내연기관 화물 밴",
+      "bodyId": "body.cargo-van",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.van-cargo-bev",
+      "name": "전기 화물 밴",
+      "bodyId": "body.cargo-van",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.pickup-diesel",
+      "name": "내연기관 픽업",
+      "bodyId": "body.pickup",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.truck-light-diesel",
+      "name": "소형 내연기관 화물차",
+      "bodyId": "body.light-truck",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.truck-light-lpg",
+      "name": "소형 LPG 화물차",
+      "bodyId": "body.light-truck",
+      "propulsionId": "power.lpg",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.truck-light-bev",
+      "name": "소형 전기 화물차",
+      "bodyId": "body.light-truck",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.truck-box-diesel",
+      "name": "내연기관 탑차",
+      "bodyId": "body.box-truck",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.camper-diesel",
+      "name": "캠핑형 차량",
+      "bodyId": "body.camper",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.bus-diesel",
+      "name": "내연기관 버스",
+      "bodyId": "body.bus",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.bus-bev",
+      "name": "전기 버스",
+      "bodyId": "body.bus",
+      "propulsionId": "power.bev",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    },
+    {
+      "id": "vehicle.service-diesel",
+      "name": "가상 공적 지원 차량",
+      "bodyId": "body.special-service",
+      "propulsionId": "power.diesel",
+      "scope": "later",
+      "specStatus": "TBD; no real vehicle specification or guaranteed capability"
+    }
+  ],
+  "services": [
+    {
+      "id": "mobility.walk",
+      "name": "도보 이동",
+      "kind": "actor activity",
+      "scope": "candidate"
+    },
+    {
+      "id": "mobility.assisted-walk",
+      "name": "보행 보조/동행 도움",
+      "kind": "actor activity and actual support",
+      "scope": "candidate"
+    },
+    {
+      "id": "mobility.taxi",
+      "name": "택시·호출 수송",
+      "kind": "service and eligible vehicle instance",
+      "scope": "candidate"
+    },
+    {
+      "id": "mobility.bus",
+      "name": "버스 수송",
+      "kind": "service and actual assigned vehicle",
+      "scope": "candidate"
+    },
+    {
+      "id": "mobility.rail",
+      "name": "철도·도시철도",
+      "kind": "service-level only",
+      "scope": "candidate"
+    },
+    {
+      "id": "mobility.ferry",
+      "name": "여객선 수송",
+      "kind": "service-level only",
+      "scope": "candidate"
+    },
+    {
+      "id": "mobility.public-transfer",
+      "name": "공적/공동 이동 지원",
+      "kind": "service and actual allocation",
+      "scope": "candidate"
+    }
+  ],
+  "firstPaperSlice": {
+    "vehicleIds": [
+      "vehicle.cart-human",
+      "vehicle.sedan-gasoline",
+      "vehicle.suv-bev"
+    ],
+    "serviceIds": [
+      "mobility.walk"
+    ],
+    "note": "small independent comparisons, not all vehicles in first scope"
+  },
+  "rules": [
+    "explicit variants only, not body×power product",
+    "energy type and actual compatible supply separate",
+    "capacity/size/seat/cargo configuration fields TBD at variant level; instance state and physical occupancy separate",
+    "optional actual functions (e.g. external power output) need explicit specification, not guaranteed by shape or power",
+    "role such as taxi or emergency support is service/assignment, not universal physical class",
+    "no military vehicles or combat systems in this candidate list; no automatic acquisition, keys, repair, range or real road access inference",
+    "mobility aids already in item catalogue stay items; no duplicate asset"
+  ]
+}

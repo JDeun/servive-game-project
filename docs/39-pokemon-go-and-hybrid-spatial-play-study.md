@@ -362,3 +362,7 @@ OpenStreetMap, [Copyright and License](https://www.openstreetmap.org/copyright).
 ## U48 후속 — 이동 모드와 거점
 
 [연구 51](51-shelter-mobility-and-relocation-study.md)의 장소/서비스·수용, 차량/탑승/화물 단일 위치 및 모드별 그래프, 노드 경계 전환과 에너지/시간을 기존 공간 계약에 연결한다. 실제 지도/중간 구간/저장 구현 미검증. 현실 GPS 비강제 원칙과 기존 사례 유지.
+
+## U53 후속 — 건물 형태와 시설 기능의 카탈로그
+
+[연구 56](56-building-facility-and-vehicle-catalogue-study.md)에서 형태/기능·가상 구역과 외부 시설, 실제 지리 ID/관측의 분리 및 기존 시설 분포 참조를 작성했다. 실제 평면/안전·재고/지도 매핑·권리 및 제품 검증 미실행.

@@ -1,0 +1,792 @@
+{
+  "version": "U53-building-facility-candidates-v0.1",
+  "status": "research-only, no actual facility geometry, real stock, safe occupancy, access/vulnerability or spawn rules",
+  "legacyDistribution": {
+    "path": "docs/research-data/facility-distribution-candidates-2026-12-01.json",
+    "commit": "a1b79108dab669eda9249b06f7d4232c451d14a6",
+    "profileIds": [
+      "home",
+      "convenience",
+      "grocery",
+      "general-retail",
+      "outdoor-retail",
+      "workshop-retail",
+      "pharmacy",
+      "medical-service",
+      "shelter",
+      "workplace",
+      "production",
+      "transfer"
+    ]
+  },
+  "forms": [
+    {
+      "id": "form.detached",
+      "name": "단독주택형",
+      "reason": "개별 주거와 부속 공간",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.lowrise-multi",
+      "name": "저층 다세대·연립형",
+      "reason": "세대 단위와 공유 생활 공간",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.apartment-block",
+      "name": "아파트 공동주택형",
+      "reason": "세대·공용부·층간 이동과 공동 서비스",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.mixed-use",
+      "name": "주상복합·복합용도 건물형",
+      "reason": "서로 다른 사용 단위·운영 주체와 공용부",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.small-shop",
+      "name": "소규모 상가형",
+      "reason": "하나 또는 소수의 독립 영업 공간",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.commercial-complex",
+      "name": "대형 상업복합형",
+      "reason": "여러 독립 시설과 공용 공간",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.office-block",
+      "name": "업무용 건물형",
+      "reason": "업무 단위·공용 서비스·층",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.lodging-block",
+      "name": "숙박용 건물형",
+      "reason": "개별 체류 단위와 공용 서비스",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.institutional",
+      "name": "교육·의료·공공 건물형",
+      "reason": "다수의 기능 단위 및 관리 주체",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.large-hall",
+      "name": "대형 홀·체육관형",
+      "reason": "넓은 공유 공간과 분리된 생활 서비스",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.workshop",
+      "name": "소규모 작업장형",
+      "reason": "일반 작업 기능과 지원 공간",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.warehouse",
+      "name": "창고형",
+      "reason": "보관 기능과 생활 서비스의 차이",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.industrial",
+      "name": "일반 산업 건물형",
+      "reason": "작업·생산 기능과 별도 운영 조건",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.agricultural",
+      "name": "농업 부속 건물형",
+      "reason": "작물·생산·보관의 서로 다른 기능",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.parking-structure",
+      "name": "주차용 구조물형",
+      "reason": "차량 보관과 다른 생활 기능",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.temporary-unit",
+      "name": "임시·조립식 거처형",
+      "reason": "설치된 장소·사용 기간·생활 지원",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.underground",
+      "name": "지하 공간형",
+      "reason": "가상 층·실내외 연결과 운영 상태",
+      "scope": "candidate"
+    },
+    {
+      "id": "form.other-unknown",
+      "name": "미분류/정보 부족",
+      "reason": "용도/내부를 추정하지 않는 보류",
+      "scope": "candidate"
+    }
+  ],
+  "zones": [
+    {
+      "id": "zone.dwelling",
+      "name": "개별 주거 단위",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.shared-living",
+      "name": "공동 생활 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.sleep",
+      "name": "수면/숙박 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.food-prep",
+      "name": "식사 준비 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.sanitation",
+      "name": "위생 이용 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.storage",
+      "name": "보관 구획",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.retail",
+      "name": "일반 영업/판매 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.public-service",
+      "name": "공적·민간 서비스 제공 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.work",
+      "name": "일반 작업 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.care",
+      "name": "돌봄·의료 서비스 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.learning",
+      "name": "학습·정보 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.common",
+      "name": "공용 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.circulation",
+      "name": "가상 이동 연결 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.parking",
+      "name": "차량 보관 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.production",
+      "name": "가상 생산 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.outdoor",
+      "name": "개방된 외부 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    },
+    {
+      "id": "zone.unknown",
+      "name": "미확인 공간",
+      "scope": "candidate",
+      "description": "기능 후보; 실제 시설 내부/설비/동선 또는 이용권을 추정하지 않음"
+    }
+  ],
+  "facilityGroups": [
+    {
+      "id": "residential",
+      "name": "주거·숙박",
+      "facilities": [
+        {
+          "id": "facility.home",
+          "name": "일반 주거",
+          "legacyProfile": "home",
+          "zoneCandidate": "zone.dwelling",
+          "reason": "가구별 실제 생활 이력 및 소유",
+          "scope": "later"
+        },
+        {
+          "id": "facility.dorm",
+          "name": "기숙사·공동거주",
+          "legacyProfile": "home",
+          "zoneCandidate": "zone.shared-living",
+          "reason": "개별 거주/공유 서비스",
+          "scope": "later"
+        },
+        {
+          "id": "facility.hotel",
+          "name": "호텔·모텔 등 숙박",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.sleep",
+          "reason": "숙박 가능 공간·예약·운영",
+          "scope": "later"
+        },
+        {
+          "id": "facility.guest",
+          "name": "친지/호스트의 거처",
+          "legacyProfile": "home",
+          "zoneCandidate": "zone.dwelling",
+          "reason": "호스트 동의와 기간",
+          "scope": "later"
+        },
+        {
+          "id": "facility.temporary",
+          "name": "임시 개별 주거",
+          "legacyProfile": "shelter",
+          "zoneCandidate": "zone.dwelling",
+          "reason": "배정/이용 기간과 생활 서비스",
+          "scope": "later"
+        }
+      ]
+    },
+    {
+      "id": "retail",
+      "name": "소매·식품·생활",
+      "facilities": [
+        {
+          "id": "facility.convenience",
+          "name": "편의점·소형 생활 소매",
+          "legacyProfile": "convenience",
+          "zoneCandidate": "zone.retail",
+          "reason": "구색·등록된 취급·실제 판매",
+          "scope": "later"
+        },
+        {
+          "id": "facility.grocery",
+          "name": "동네 식료품점",
+          "legacyProfile": "grocery",
+          "zoneCandidate": "zone.retail",
+          "reason": "식품 보관·유한 재고",
+          "scope": "later"
+        },
+        {
+          "id": "facility.supermarket",
+          "name": "마트·대형 식료품 소매",
+          "legacyProfile": "grocery",
+          "zoneCandidate": "zone.retail",
+          "reason": "구색/규모·관리 및 실제 판매",
+          "scope": "later"
+        },
+        {
+          "id": "facility.market",
+          "name": "시장·공동 소매 공간",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.retail",
+          "reason": "여러 판매자의 독립 소유와 거래",
+          "scope": "later"
+        },
+        {
+          "id": "facility.department",
+          "name": "백화점·복합 쇼핑시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.common",
+          "reason": "시설 집합과 실제 입점 기능",
+          "scope": "later"
+        },
+        {
+          "id": "facility.clothing",
+          "name": "의류·신발 판매",
+          "legacyProfile": "general-retail",
+          "zoneCandidate": "zone.retail",
+          "reason": "착용·규격/실제 재고",
+          "scope": "later"
+        },
+        {
+          "id": "facility.household",
+          "name": "생활용품점",
+          "legacyProfile": "general-retail",
+          "zoneCandidate": "zone.retail",
+          "reason": "가정 기능/구색",
+          "scope": "later"
+        },
+        {
+          "id": "facility.outdoor",
+          "name": "야외활동용품점",
+          "legacyProfile": "outdoor-retail",
+          "zoneCandidate": "zone.retail",
+          "reason": "기능/규격·구색",
+          "scope": "later"
+        },
+        {
+          "id": "facility.hardware",
+          "name": "공구·생활 수리용품점",
+          "legacyProfile": "workshop-retail",
+          "zoneCandidate": "zone.retail",
+          "reason": "호환되는 일반 작업 기능",
+          "scope": "later"
+        },
+        {
+          "id": "facility.electronics",
+          "name": "전자·통신용품점",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.retail",
+          "reason": "전원/호환·실제 서비스",
+          "scope": "later"
+        },
+        {
+          "id": "facility.bookshop",
+          "name": "서점·문구점",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.retail",
+          "reason": "기록/정보 매체와 구색",
+          "scope": "later"
+        },
+        {
+          "id": "facility.restaurant",
+          "name": "음식점",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.food-prep",
+          "reason": "실제 조리·판매·재료 및 노동",
+          "scope": "later"
+        },
+        {
+          "id": "facility.cafe",
+          "name": "카페·제과점",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.food-prep",
+          "reason": "제공 과제와 재료·운영",
+          "scope": "later"
+        },
+        {
+          "id": "facility.laundry",
+          "name": "세탁·의류 관리",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.work",
+          "reason": "가용한 생활 관리 서비스",
+          "scope": "later"
+        },
+        {
+          "id": "facility.personal-care",
+          "name": "일반 개인 관리 서비스",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "실제 제공과 개인 동의",
+          "scope": "later"
+        }
+      ]
+    },
+    {
+      "id": "health",
+      "name": "의료·돌봄",
+      "facilities": [
+        {
+          "id": "facility.pharmacy",
+          "name": "약국",
+          "legacyProfile": "pharmacy",
+          "zoneCandidate": "zone.public-service",
+          "reason": "판매/조제·실제 접근과 적합성",
+          "scope": "later"
+        },
+        {
+          "id": "facility.clinic",
+          "name": "의원·외래 진료",
+          "legacyProfile": "medical-service",
+          "zoneCandidate": "zone.care",
+          "reason": "업무 범위·실제 인력/서비스",
+          "scope": "later"
+        },
+        {
+          "id": "facility.hospital",
+          "name": "병원급 의료서비스",
+          "legacyProfile": "medical-service",
+          "zoneCandidate": "zone.care",
+          "reason": "여러 의료 기능 및 실제 수용",
+          "scope": "later"
+        },
+        {
+          "id": "facility.dental",
+          "name": "치과 진료",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.care",
+          "reason": "독립 서비스 범위",
+          "scope": "later"
+        },
+        {
+          "id": "facility.care-centre",
+          "name": "돌봄·요양시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.care",
+          "reason": "개인별 돌봄 필요·생활 지원",
+          "scope": "later"
+        },
+        {
+          "id": "facility.public-health",
+          "name": "지역 보건서비스",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "안내·의료/보건 지원의 실제 이행",
+          "scope": "later"
+        }
+      ]
+    },
+    {
+      "id": "public",
+      "name": "교육·공공·공동체",
+      "facilities": [
+        {
+          "id": "facility.school",
+          "name": "학교",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.learning",
+          "reason": "평시 교육 및 실제 기능 변경",
+          "scope": "later"
+        },
+        {
+          "id": "facility.university",
+          "name": "대학·교육연구 공간",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.learning",
+          "reason": "여러 시설/지식·업무 범위",
+          "scope": "later"
+        },
+        {
+          "id": "facility.childcare",
+          "name": "보육시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.care",
+          "reason": "돌봄 인력 및 보호자/인계",
+          "scope": "later"
+        },
+        {
+          "id": "facility.library",
+          "name": "도서관",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.learning",
+          "reason": "자료 접근/정보와 운영",
+          "scope": "later"
+        },
+        {
+          "id": "facility.civic",
+          "name": "공공 행정·주민서비스",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "정보·접수·서비스",
+          "scope": "later"
+        },
+        {
+          "id": "facility.emergency-service",
+          "name": "공적 응급·생활 안전 지원",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "공식 안내/요청·실제 지원",
+          "scope": "later"
+        },
+        {
+          "id": "facility.community",
+          "name": "복지·주민 공동체시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.shared-living",
+          "reason": "공동 이용·지원",
+          "scope": "later"
+        },
+        {
+          "id": "facility.religious",
+          "name": "종교·모임 시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.shared-living",
+          "reason": "공동체·관계 및 실제 활동",
+          "scope": "later"
+        },
+        {
+          "id": "facility.sports",
+          "name": "체육·운동시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.common",
+          "reason": "공간과 실제 이용/생활 서비스 별개",
+          "scope": "later"
+        },
+        {
+          "id": "facility.culture",
+          "name": "문화·집회시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.common",
+          "reason": "정보·모임·운영",
+          "scope": "later"
+        },
+        {
+          "id": "facility.shelter",
+          "name": "임시 공동 대피·지원시설",
+          "legacyProfile": "shelter",
+          "zoneCandidate": "zone.shared-living",
+          "reason": "실제 수용·서비스·물자 배분",
+          "scope": "later"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "name": "업무·생산·유통",
+      "facilities": [
+        {
+          "id": "facility.office",
+          "name": "일반 사무·업무",
+          "legacyProfile": "workplace",
+          "zoneCandidate": "zone.work",
+          "reason": "인력/작업·업무 자료",
+          "scope": "later"
+        },
+        {
+          "id": "facility.repair",
+          "name": "일반 생활 장비 수리",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.work",
+          "reason": "가용 도구·부품·숙련/실제 작업",
+          "scope": "later"
+        },
+        {
+          "id": "facility.workshop",
+          "name": "소규모 제작 작업장",
+          "legacyProfile": "production",
+          "zoneCandidate": "zone.work",
+          "reason": "입력·작업·검수/산출",
+          "scope": "later"
+        },
+        {
+          "id": "facility.factory",
+          "name": "일반 생산시설",
+          "legacyProfile": "production",
+          "zoneCandidate": "zone.production",
+          "reason": "정의된 생산과 운영 자원",
+          "scope": "later"
+        },
+        {
+          "id": "facility.warehouse",
+          "name": "보관·창고",
+          "legacyProfile": "transfer",
+          "zoneCandidate": "zone.storage",
+          "reason": "실제 보유·보관 및 이용권",
+          "scope": "later"
+        },
+        {
+          "id": "facility.distribution",
+          "name": "공급·물류 서비스",
+          "legacyProfile": "transfer",
+          "zoneCandidate": "zone.storage",
+          "reason": "유한 입출고 및 실제 수령",
+          "scope": "later"
+        },
+        {
+          "id": "facility.farm",
+          "name": "가상 재배·생산",
+          "legacyProfile": "production",
+          "zoneCandidate": "zone.production",
+          "reason": "생산 조건과 작업/수확",
+          "scope": "later"
+        }
+      ]
+    },
+    {
+      "id": "mobility",
+      "name": "교통·생활 인프라",
+      "facilities": [
+        {
+          "id": "facility.parking",
+          "name": "차량 주차/보관",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.parking",
+          "reason": "차량의 별도 소유/상태",
+          "scope": "later"
+        },
+        {
+          "id": "facility.bus-stop",
+          "name": "버스 정류장",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.outdoor",
+          "reason": "운행 서비스와 시설 독립",
+          "scope": "later"
+        },
+        {
+          "id": "facility.bus-terminal",
+          "name": "버스 터미널",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "수송 요청/실제 운행",
+          "scope": "later"
+        },
+        {
+          "id": "facility.rail-station",
+          "name": "철도·지하철역",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "노선·정차/접근 및 실제 이용",
+          "scope": "later"
+        },
+        {
+          "id": "facility.ferry-terminal",
+          "name": "여객선 터미널",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "수송 서비스/실제 운행",
+          "scope": "later"
+        },
+        {
+          "id": "facility.fuel-service",
+          "name": "일반 연료 공급 서비스",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "호환 공급·실제 운영/권한",
+          "scope": "later"
+        },
+        {
+          "id": "facility.charge-service",
+          "name": "차량 충전 서비스",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "전원·호환·시간/실제 운영",
+          "scope": "later"
+        },
+        {
+          "id": "facility.utility-service",
+          "name": "생활 기반시설 지원 서비스",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.public-service",
+          "reason": "공급/복구 안내와 실제 서비스",
+          "scope": "later"
+        },
+        {
+          "id": "facility.park",
+          "name": "공원·외부 공용 공간",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.outdoor",
+          "reason": "이용 조건과 외부 환경",
+          "scope": "later"
+        },
+        {
+          "id": "facility.unknown",
+          "name": "미확인 시설",
+          "legacyProfile": null,
+          "zoneCandidate": "zone.unknown",
+          "reason": "알려지지 않은 기능을 생성하지 않음",
+          "scope": "later"
+        }
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "example.apartment",
+      "formId": "form.apartment-block",
+      "facilityIds": [
+        "facility.home",
+        "facility.parking"
+      ],
+      "note": "가상 세대/공용 공간의 사례, 실제 평면 아님"
+    },
+    {
+      "id": "example.mixed",
+      "formId": "form.mixed-use",
+      "facilityIds": [
+        "facility.home",
+        "facility.convenience",
+        "facility.office"
+      ],
+      "note": "한 건물 내 다른 시설 ID 및 독립 권리/재고"
+    },
+    {
+      "id": "example.school-day",
+      "formId": "form.institutional",
+      "facilityIds": [
+        "facility.school"
+      ],
+      "note": "원래 용도"
+    },
+    {
+      "id": "example.school-relief",
+      "formId": "form.institutional",
+      "facilityIds": [
+        "facility.school",
+        "facility.shelter"
+      ],
+      "note": "같은 구조의 별도 가상 기능 전환; 실제 수용/지원 필요"
+    },
+    {
+      "id": "example.commercial",
+      "formId": "form.commercial-complex",
+      "facilityIds": [
+        "facility.clothing",
+        "facility.restaurant",
+        "facility.household"
+      ],
+      "note": "여러 시설이 별도 운영"
+    },
+    {
+      "id": "example.warehouse",
+      "formId": "form.warehouse",
+      "facilityIds": [
+        "facility.warehouse"
+      ],
+      "note": "저장과 주거는 별도"
+    },
+    {
+      "id": "example.outdoor-stop",
+      "formId": null,
+      "facilityIds": [
+        "facility.bus-stop"
+      ],
+      "note": "시설이 항상 건물을 필요로 하지 않음"
+    }
+  ],
+  "firstPaperSlice": {
+    "forms": [
+      "form.apartment-block",
+      "form.mixed-use",
+      "form.institutional"
+    ],
+    "facilities": [
+      "facility.home",
+      "facility.convenience",
+      "facility.school",
+      "facility.shelter"
+    ],
+    "note": "4 functions in limited comparisons, not product scope"
+  },
+  "mappingRules": [
+    "form and facility separate; multi-use does not duplicate shell",
+    "building outline/type is not operating function or floor plan",
+    "unknown facility remains unknown; actual user observation separate",
+    "legacy profile is an optional qualitative reference, not a spawn rule; null means not yet authored",
+    "no facility stock or rights inferred from its type; no automatic conversion of group or public to private assets",
+    "facility may occupy a building zone, multiple buildings, or open area; no cross product generation"
+  ]
+}

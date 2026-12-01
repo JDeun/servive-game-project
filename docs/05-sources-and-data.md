@@ -511,3 +511,13 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S290** — [Stanford Encyclopedia of Philosophy — Bounded Rationality (substantive revision 2024-12-13)](https://plato.stanford.edu/entries/bounded-rationality/). Simon의 제한된 정보/계산 능력과 선택 모델의 개념적 소개. 실제 심리 계수 또는 최적 행동의 입증 아님.
 - **S291** — [Schwartz, An Overview of the Schwartz Theory of Basic Values (2012)](https://doi.org/10.9707/2307-0919.1116). 공개 초록에서 가치의 상충/양립 및 사람별 우선순위 차이, 가치와 믿음·특성 등의 구분. 심리검사 또는 가치 설문/수치 이식 아님.
 - **S292** — [Park et al., Generative Agents: Interactive Simulacra of Human Behavior (UIST 2023)](https://doi.org/10.1145/3586183.3606763). 공개 ACM 초록의 관측·기억·성찰·계획과 25인 가상 환경 평가. 실제 사람의 행동 예측·재난 적합성, 비용/지연·오프라인 안정성의 증거 아님.
+
+## U53 추가 자료 — 건물·시설·차량 카탈로그 (2026-12-01)
+
+[연구 56](56-building-facility-and-vehicle-catalogue-study.md)의 확인 범위. 기존 지도/거점/차량 근거를 재사용한다.
+
+- **S293** — [건축법 (2026-11-12 시행판), 제2조](https://www.law.go.kr/LSW/lsInfoP.do?ancNo=21880&ancYd=20260811&efYd=20261112&lsiSeq=288701)와 [시행령 제3조의5](https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1029889421). 구조·이용 목적·형태에 따른 용도 분류 및 별표 1 위임. 현재 시행판의 검색 발췌에서 정의/조문을 확인했으나 법률 본문 재열람 cache miss. 별표 PDF 전문/세부 면적·층수 기준을 분석하지 않았다. 실제 법적 분류·허가/건축 안전 판정 아님.
+- **S294** — [자동차관리법 제3조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031640807), [자동차관리법 시행규칙 제2조](https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024181383). 공식 검색 발췌(2026-10-02 시행 법률)와 직접 열람(2026-06-16 시행 표시)의 제3조 분류가 일치함을 확인. 규모·구조·원동기 등으로 세분 가능. 판본 표시 차이 때문에 최신 전체 개정 이력의 검증으로 해석하지 않음. 법적 좌석/적재/면허 기준이나 별표 PDF 수치를 채택하지 않음.
+- **S295** — [U.S. DOE AFDC, Electric Vehicles](https://afdc.energy.gov/vehicles/electric). 공식 HTML 본문에서 BEV/HEV/PHEV의 외부 충전과 연료/전동 구분 및 관련 연료전지 차량 자료 링크를 확인. 개별 차종의 주행거리·배터리·충전/전력 공급 기능 및 한국 시장 모델 목록 미검증.
+- 기존 **S158/S160** 재사용: [OSM building](https://wiki.openstreetmap.org/wiki/Key:building), [building:use](https://wiki.openstreetmap.org/wiki/Key:building:use), [Simple Indoor Tagging](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging). 용도 분리와 별도 층/실내 공간 모델의 필요 확인. 실제 OSM 추출·실내 데이터/권리 및 경로 검증 없음.
+- 기존 **S251/S256~259**의 거점/차량·공급·게임 이력은 연구51에서 재사용, 독립 신규 자료나 시험으로 집계하지 않는다.

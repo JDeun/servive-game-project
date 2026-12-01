@@ -213,3 +213,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U52 — 인물의 지식·가치·목표와 자율 판단
 
 [연구 55](docs/55-autonomous-characters-beliefs-goals-and-decision-study.md) · [독립 비교](docs/research-data/autonomous-character-decision-verification-2026-12-01.json). NPC01~04, 23개 독립 단언. 인물의 관측/믿음·가치/목표·의도/계획과 권위 있는 세계 판정, 동의·실제 인계 및 반복/재계획을 분리한다. 실제 NPC/LLM/사람 검증 아님. 기존 개발 동결 유지.
+
+### U53 — 건물·시설·이동수단 카탈로그
+
+[연구 56](docs/56-building-facility-and-vehicle-catalogue-study.md) · [건물·시설 후보](docs/research-data/building-facility-catalogue-candidates-2026-12-01.json) · [이동수단 후보](docs/research-data/mobility-catalogue-candidates-2026-12-01.json). 건물 형태 18·시설 기능 54·구역 17, 차체 19·동력 9·명시 차량 38·이동/수송 7 후보. 기존 12개 시설 분포·167개 아이템/20 probe 보존. 독립 22개 단언은 실제 제품/지도/차량·사람 검증 아님. 개발 동결 유지.

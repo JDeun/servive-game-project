@@ -1,0 +1,176 @@
+{
+  "version": "U53-world-asset-catalogue-audit-v0.1",
+  "limits": "Static reference checks and synthetic state examples only; no product engine, real geography/indoor data, vehicle specifications, generation rates, safety estimates or participant validation.",
+  "checks": [
+    "unique IDs in each catalogue",
+    "all facility references resolve",
+    "all twelve previous qualitative facility profiles referenced",
+    "all historical item-family references resolve in v0.3",
+    "historical catalogue and probe count preserved",
+    "explicit example assemblies resolve",
+    "small comparison references resolve",
+    "vehicle body and power references resolve",
+    "explicit combinations not Cartesian product",
+    "all facilities and vehicles research-only",
+    "one facility operation change does not change shell or neighbor",
+    "operation update does not regenerate physical stock",
+    "new planned facility does not copy stock, grant service or change old assets",
+    "unobserved operating change not exposed by exterior view",
+    "open-air facility need not own a building",
+    "known structure does not establish current use",
+    "body and energy independently classified",
+    "fictional energy compatibility and actual supply status separate",
+    "positive stored energy does not imply vehicle operation",
+    "working vehicle does not guarantee scheduled service",
+    "optional output not inferred from name or propulsion",
+    "cosmetic name is not a new vehicle/stock"
+  ],
+  "counts": {
+    "forms": 18,
+    "zoneTemplates": 17,
+    "facilityGroups": 6,
+    "facilityTemplates": 54,
+    "legacyProfiles": 12,
+    "exampleAssemblies": 7,
+    "bodyProfiles": 19,
+    "propulsionProfiles": 9,
+    "vehicleVariants": 38,
+    "mobilityServices": 7,
+    "itemVariants": 167
+  },
+  "facilityGroups": [
+    {
+      "name": "주거·숙박",
+      "count": 5
+    },
+    {
+      "name": "소매·식품·생활",
+      "count": 15
+    },
+    {
+      "name": "의료·돌봄",
+      "count": 6
+    },
+    {
+      "name": "교육·공공·공동체",
+      "count": 11
+    },
+    {
+      "name": "업무·생산·유통",
+      "count": 7
+    },
+    {
+      "name": "교통·생활 인프라",
+      "count": 10
+    }
+  ],
+  "examples": {
+    "before": {
+      "id": "B1",
+      "formId": "form.mixed-use",
+      "facilities": [
+        {
+          "id": "F1",
+          "def": "facility.home",
+          "zone": "Z1",
+          "state": "operating",
+          "owner": "A",
+          "assets": [
+            "X"
+          ]
+        },
+        {
+          "id": "F2",
+          "def": "facility.convenience",
+          "zone": "Z2",
+          "state": "closed",
+          "owner": "B",
+          "assets": [
+            "Y"
+          ]
+        }
+      ],
+      "visible": {
+        "formId": "form.mixed-use",
+        "use": "not-confirmed"
+      }
+    },
+    "after": {
+      "id": "B1",
+      "formId": "form.mixed-use",
+      "facilities": [
+        {
+          "id": "F1",
+          "def": "facility.home",
+          "zone": "Z1",
+          "state": "operating",
+          "owner": "A",
+          "assets": [
+            "X"
+          ]
+        },
+        {
+          "id": "F2",
+          "def": "facility.convenience",
+          "zone": "Z2",
+          "state": "operating",
+          "owner": "B",
+          "assets": [
+            "Y"
+          ]
+        }
+      ],
+      "visible": {
+        "formId": "form.mixed-use",
+        "use": "not-confirmed"
+      }
+    },
+    "converted": {
+      "id": "B2",
+      "formId": "form.institutional",
+      "facilities": [
+        {
+          "id": "F3",
+          "def": "facility.school",
+          "state": "suspended",
+          "assets": [
+            "Z"
+          ]
+        },
+        {
+          "id": "F4",
+          "def": "facility.shelter",
+          "state": "planned",
+          "assets": []
+        }
+      ]
+    },
+    "vehicle": {
+      "id": "V1",
+      "definitionId": "vehicle.suv-gasoline",
+      "owner": "A",
+      "location": "L1",
+      "state": "unavailable",
+      "cargo": [
+        "X1"
+      ],
+      "passengers": [],
+      "energyKind": "toy-A",
+      "energy": 2,
+      "optionalPowerOutput": false
+    },
+    "service": {
+      "id": "S1",
+      "type": "mobility.bus",
+      "state": "cancelled",
+      "assignedVehicleId": "V2"
+    },
+    "parkedBus": {
+      "id": "V2",
+      "definitionId": "vehicle.bus-bev",
+      "state": "working",
+      "location": "L2",
+      "cargo": []
+    }
+  }
+}
