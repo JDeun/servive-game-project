@@ -458,3 +458,17 @@ COM05~07의 시각·수량·전달 경로·의도와 수신 조건은 연구자�
 - **S257** — [U.S. DOE AFDC, Electric Vehicle Charging Stations; Procurement and Installation](https://afdc.energy.gov/fuels/electricity-stations). 충전 설비와 호환·전력·속도/시간·가용 포트 및 [운영·설치 조건](https://afdc.energy.gov/fuels/electricity-infrastructure-development)의 네트워크/비네트워크·결제/유지 조건. 미국 규격/설치 절차를 게임이나 한국 실제 운용에 이식하지 않음.
 - **S258** — [U.S. DOE, Business Owners: Respond to an Energy Emergency (2023-09-25 갱신)](https://www.energy.gov/ceser/business-owners-respond-energy-emergency). 공식 HTML의 연료 공급자의 접근/전력 장애·대체 공급 계약 고려. 정전에서 내연기관 차량의 실제 연료 공급이 보장되지 않음. 재난별 공급 속도/안전 운용 절차는 채택하지 않음.
 - **S259** — [The Indie Stone, Status and Build History — Build 39, stable May 2018; Grave Harvest (2017-10)](https://projectzomboid.com/blog/status-and-build-history/). 공식 개발 이력에서 차량의 적재/부품/고장·충돌 피해, [과거 개발 글](https://projectzomboid.com/blog/news/2017/10/grave-harvest/)의 차량 상태와 용량/에너지 관련 설계 방향 확인. 과거 판본과 당시 개발 계획을 구분; 실제 운전/차량 취득 절차·최신 규칙/실행 미검증.
+
+## U49 추가 자료 — 시간·기상·수면 및 민간 필드 물품 (2026-12-01)
+
+[연구 52](52-world-time-weather-sleep-and-field-supplies-study.md) 확인 범위. 기존 S230/S242 재사용.
+
+- **S260** — [기상청 기상관측정보 사전공개](https://www.weather.go.kr/kma/public/adm/open01_05.jsp). ASOS 기온/강수/습도/풍향·풍속/일사 등 관측 축과 공개 경로의 HTML 확인. 실제 관측 데이터 취득·지역 기후 모델 적합·예보 오차/권리 검토는 미실행.
+- **S261** — [NIH NHLBI, How Sleep Works — Your Sleep/Wake Cycle (2022-03-24 안내 계열)](https://www.nhlbi.nih.gov/health/sleep/sleep-wake-cycle). 수면 필요의 누적 및 약 24시간 생체 시계, 환경의 명암과 각성/수면. 실제 수면 필요량·개인별 생리 계수나 수면 교대표를 옮기지 않음.
+- **S262** — [CDC NIOSH, Fatigue and Work (2026-07-14 페이지 표시)](https://www.cdc.gov/niosh/fatigue/about/). 수면 외에도 스트레스·활동 부담·열 환경 등 피로 요인과 주의/판단 영향. 실제 안전한 작업/수면시간·실수 확률을 정하지 않음.
+- **S263** — [CDC NIOSH, Heat Stress and Workers (2026-03-03), Workplace Recommendations](https://www.cdc.gov/niosh/heat-stress/about/). 활동열·환경·의복/보호구의 복합 부담 및 [권고](https://www.cdc.gov/niosh/heat-stress/recommendations/)의 환경/업무 조건·휴식 고려. 실제 음수량·작업/휴식 주기·의학 임계값 차용 금지.
+- **S264** — [CDC NIOSH, The Physiological Response of Working in Cold Environments and how your PPE can Help (2021)](https://www.cdc.gov/niosh/bulletin/2021/cold_ppe.html). 레이어/젖음·의복 움직임과 보온의 절충. 실제 의복별 안전 온도·보온 계수 미확인.
+- **S265** — [U.S. Defense Logistics Agency, Meal, Ready-to-Eat (MRE)](https://www.dla.mil/Troop-Support/Subsistence/Operational-Rations/MRE/). 공식 군 지급용 제품 설명에서 식사 구성과 조건부 보존 기간/공급 대상 확인. 실제 군 보급 장소/수량·취득/가열 절차 및 게임 영양 수치 차용하지 않음.
+- **S266** — [AmeriQual Packaging, Disaster Rations — APack Ready Meals](https://www.ameriqualpackaging.com/disaster-rations/). 민간 제조사 상업용 재난 식량 소개와 일반 소비자 판매 가능·개별 포장/발열 구성 주장. 독립 성능·보존 기간 검증, 실제 국내 판매/가격 확인 아님.
+- **S267** — [Helikon-Tex, M65 Jacket. Two versions of a classic (2024-09-16)](https://blog.helikon-tex.com/en/m65-jacket-two-versions-of-a-classic/). 제조사의 클래식/현대형 의복 비교 중 내피 결합·핏·일반 수납·재질만 확인. 군복 인증/실물 내구·방수/보온 시험, 전술 장구의 기능·착용 지침은 사용하지 않음.
+- **S268** — [국가법령정보센터, 군복 및 군용장구의 단속에 관한 법률 (2025-07-22 시행, 법률 제20995호)](https://www.law.go.kr/lsInfoP.do?lsiSeq=272903). 공식 검색 발췌의 제1~3조 정의/제조·판매 허가 및 규율 범위. 제8조 직접 열람 요청 실패. 개별 상품의 적법성/예외나 최신 모든 조문을 검토한 법률 자문 아님.

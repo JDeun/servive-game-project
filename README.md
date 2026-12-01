@@ -197,3 +197,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U48 — 거점·이동수단·정착과 이주
 
 [연구 51](docs/51-shelter-mobility-and-relocation-study.md) · [독립 비교 결과](docs/research-data/shelter-mobility-relocation-verification-2026-12-01.json): 공간/서비스·사용권, 인원/화물/하중·에너지/경로, 이동/수용·남은 물품/관계의 지속. 가상 24개 단언 통과; 제품·실물·사람 검증 아님. 기존 카탈로그 159/20 probe와 개발 동결 유지.
+
+### U49 — 세계 시간·기상·수면 및 민간 필드 물품
+
+[연구 52](docs/52-world-time-weather-sleep-and-field-supplies-study.md) · [카탈로그 v0.3](docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json). 카탈로그 v0.3 167개(+8), 기존 159개 및 probe 20 보존. CLK01~03 독립 20개 단언, 실제 제품/생리/기상/사람 검증 아님. 개발 동결 유지.

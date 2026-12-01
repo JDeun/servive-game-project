@@ -327,3 +327,7 @@ console.log(JSON.stringify(runResearch(), null, 2));
 ## U45 후속 — 지연된 생산과 회복의 지속성
 
 [연구 48](48-long-term-production-maintenance-and-skill-transmission-study.md)은 기존 단일 보관함 공급 장부와 별개의 LT01~03 비교를 추가한다. 생산 투자/수확 전 결핍, 기술 전승/인력 부재, 복구/가동/수령 및 운영 자원과 외부 교역의 후보를 장기 세계에 연결한다. 8주기는 가상 단위이며 반복 생존·적응형 정책/무한 모드·실제 참여자 검증 아님. 기존 결과/제품 개발 동결 유지.
+
+## U49 후속 — 세계 시간과 활동 경계
+
+[연구 52](52-world-time-weather-sleep-and-field-supplies-study.md)의 공통 시계, 날씨/전력/정보/수면·동시 작업과 중단, 단계 진행/JSON 체크포인트 비교를 기존 16/28의 사망·종료 계약과 연결한다. 실제 시간 점프/저장·동시 처리/사람 검증 미실행.

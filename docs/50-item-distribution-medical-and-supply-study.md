@@ -128,3 +128,7 @@ V-DIST-6: 수량·격자·질량·가격·부패·작업/시간/환경을 추가
 - **S248** — [WHO — TRS 1025 Annex 7: Good storage and distribution practices for medical products (2020-06-17)](https://www.who.int/publications/m/item/trs-1025-annex-7/). 공식 소개 HTML의 구매·보관·운송·유통 단계별 품질 위험. 연결 PDF 전문은 열람하지 않았고 세부 규정/임상 기준으로 전용하지 않음.
 - **S249** — [보건복지부 — 안전상비의약품 약국외 판매제도; 약사법 제44조(2026-11-27 시행)](https://www.mohw.go.kr/menu.es?mid=a10702040200). 복지부 공식 HTML의 지정 품목군과 등록판매자 제도, [국가법령정보센터 제44조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032073723)의 판매 원칙 및 예외. 게임 속 약품 접근 차이를 위한 맥락. 실제 법률 상담, 모든 제제의 분류/처방 판단 아님.
 - **S250** — [The Indie Stone — Location, Location (2026-04)](https://projectzomboid.com/blog/news/2026/04/location-location/). 공식 개발 기록의 장소별 loot 조정·특정 상점 loot story 시험 기능의 일관성 문제와 유보. 과거 개발 기록이지 현재판 전체 동작/계수 아님.
+
+## U49 후속 — 민간 필드 물품과 공급 이력
+
+[연구 52](52-world-time-weather-sleep-and-field-supplies-study.md) 및 [v0.3](research-data/item-catalogue-candidates-v0.3-2026-12-01.json). 민간 판매·기관 지급/지원·실제 소유 및 권한과 기능 규격 분리. 기존 12 시설 프로필/159개 ID 보존, 새 분포/스폰 확정 없음. 카탈로그 v0.3 167개(+8), 기존 159개 및 probe 20 보존. CLK01~03 독립 20개 단언, 실제 제품/생리/기상/사람 검증 아님.

@@ -1,0 +1,1594 @@
+{
+  "version": "U49-clock-and-field-supply-audit-v0.1",
+  "limits": "Toy discrete periods and arbitrary integer states, fixed authored actions, no real physiological/weather/ration/engineering/safety coefficients. Not a product test or human observation.",
+  "checks": [
+    "all previous 159 variants unchanged",
+    "unique family and variant IDs",
+    "20 prior probe preserved; additions later",
+    "field supply references resolve",
+    "previous medical and refinement references retained",
+    "split advancement and serialized checkpoint match full advancement in toy model",
+    "rest and sleep can restore immediate capacity equally but differ in sleep pressure",
+    "interruption keeps elapsed sleep, awake time not counted as sleep",
+    "NPC completes work while protagonist sleeps on one clock",
+    "external interruption at completion boundary preserves progress but withholds output",
+    "abstract job token has one state; no duplicate input/output",
+    "bulletin before completion/start boundary received only by actual listener",
+    "device record is not automatic personal knowledge",
+    "cold storage loss changes prospectively at power boundary",
+    "world elapsed once, not once per actor",
+    "weather changes only remaining movement cost, not elapsed progress",
+    "closure preserves prior movement progress",
+    "authored boundary closure withholds arrival despite completed distance",
+    "same physical profile invariant to styling and origin",
+    "fictional warm garment ranking reverses with climate"
+  ],
+  "counts": {
+    "categories": 12,
+    "families": 52,
+    "variants": 167,
+    "added": 8,
+    "probe": 20,
+    "later": 147
+  },
+  "added": [
+    "field-meal.ready-set",
+    "field-meal.heating-set",
+    "field-meal.reconstitution-set",
+    "top.field-shirt",
+    "trousers.field-cargo",
+    "midlayer.detachable-liner",
+    "outerwear.field-shell",
+    "carry-bag.field-pack"
+  ],
+  "clock": {
+    "sleep": {
+      "t": 8,
+      "options": {
+        "pActivity": "sleep",
+        "wakeAt2": false,
+        "stopJobAt3": false,
+        "record": false
+      },
+      "weather": "dry",
+      "power": false,
+      "lotQuality": 2,
+      "actors": {
+        "P": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 6,
+          "pressure": 6,
+          "receipts": []
+        },
+        "C": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 3,
+          "pressure": 10,
+          "receipts": [
+            "bulletin@4"
+          ]
+        }
+      },
+      "job": {
+        "input": 0,
+        "wip": 0,
+        "output": 1,
+        "worked": 3,
+        "status": "completed"
+      },
+      "recordings": [],
+      "events": [
+        "rain@2",
+        "power lost@3",
+        "C completed work@3",
+        "C received@4",
+        "P completed sleep@4",
+        "rain ends@5",
+        "P completed listen@5",
+        "C completed listen@5"
+      ],
+      "history": [
+        {
+          "t": 1,
+          "weather": "dry",
+          "power": true,
+          "lotQuality": 19,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 1,
+            "status": "active"
+          }
+        },
+        {
+          "t": 2,
+          "weather": "rain",
+          "power": true,
+          "lotQuality": 18,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 2,
+            "status": "active"
+          }
+        },
+        {
+          "t": 3,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 17,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 4,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 14,
+          "P": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 6,
+            "pressure": 2,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 6,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 5,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 11,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 3,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 7,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 6,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 8,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 8,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 7,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 5,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 9,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 8,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 2,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 6,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 10,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "rest": {
+      "t": 8,
+      "options": {
+        "pActivity": "rest",
+        "wakeAt2": false,
+        "stopJobAt3": false,
+        "record": false
+      },
+      "weather": "dry",
+      "power": false,
+      "lotQuality": 2,
+      "actors": {
+        "P": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 6,
+          "pressure": 14,
+          "receipts": []
+        },
+        "C": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 3,
+          "pressure": 10,
+          "receipts": [
+            "bulletin@4"
+          ]
+        }
+      },
+      "job": {
+        "input": 0,
+        "wip": 0,
+        "output": 1,
+        "worked": 3,
+        "status": "completed"
+      },
+      "recordings": [],
+      "events": [
+        "rain@2",
+        "power lost@3",
+        "C completed work@3",
+        "C received@4",
+        "P completed rest@4",
+        "rain ends@5",
+        "P completed listen@5",
+        "C completed listen@5"
+      ],
+      "history": [
+        {
+          "t": 1,
+          "weather": "dry",
+          "power": true,
+          "lotQuality": 19,
+          "P": {
+            "activity": "rest",
+            "end": 4,
+            "stamina": 3,
+            "pressure": 7,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 1,
+            "status": "active"
+          }
+        },
+        {
+          "t": 2,
+          "weather": "rain",
+          "power": true,
+          "lotQuality": 18,
+          "P": {
+            "activity": "rest",
+            "end": 4,
+            "stamina": 4,
+            "pressure": 8,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 2,
+            "status": "active"
+          }
+        },
+        {
+          "t": 3,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 17,
+          "P": {
+            "activity": "rest",
+            "end": 4,
+            "stamina": 5,
+            "pressure": 9,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 4,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 14,
+          "P": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 6,
+            "pressure": 10,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 6,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 5,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 11,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 11,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 7,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 6,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 8,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 12,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 8,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 7,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 5,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 13,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 9,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 8,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 2,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 14,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 10,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "interrupted": {
+      "t": 8,
+      "options": {
+        "pActivity": "sleep",
+        "wakeAt2": true,
+        "stopJobAt3": false,
+        "record": false
+      },
+      "weather": "dry",
+      "power": false,
+      "lotQuality": 2,
+      "actors": {
+        "P": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 4,
+          "pressure": 10,
+          "receipts": []
+        },
+        "C": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 3,
+          "pressure": 10,
+          "receipts": [
+            "bulletin@4"
+          ]
+        }
+      },
+      "job": {
+        "input": 0,
+        "wip": 0,
+        "output": 1,
+        "worked": 3,
+        "status": "completed"
+      },
+      "recordings": [],
+      "events": [
+        "rain@2",
+        "P sleep interrupted@2",
+        "power lost@3",
+        "C completed work@3",
+        "C received@4",
+        "rain ends@5",
+        "P completed listen@5",
+        "C completed listen@5"
+      ],
+      "history": [
+        {
+          "t": 1,
+          "weather": "dry",
+          "power": true,
+          "lotQuality": 19,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 1,
+            "status": "active"
+          }
+        },
+        {
+          "t": 2,
+          "weather": "rain",
+          "power": true,
+          "lotQuality": 18,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 2,
+            "status": "active"
+          }
+        },
+        {
+          "t": 3,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 17,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 4,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 4,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 14,
+          "P": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 4,
+            "pressure": 6,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 6,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 5,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 11,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 4,
+            "pressure": 7,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 7,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 6,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 8,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 4,
+            "pressure": 8,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 8,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 7,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 5,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 4,
+            "pressure": 9,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 9,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 8,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 2,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 4,
+            "pressure": 10,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 10,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "jobStop": {
+      "t": 8,
+      "options": {
+        "pActivity": "sleep",
+        "wakeAt2": false,
+        "stopJobAt3": true,
+        "record": false
+      },
+      "weather": "dry",
+      "power": false,
+      "lotQuality": 2,
+      "actors": {
+        "P": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 6,
+          "pressure": 6,
+          "receipts": []
+        },
+        "C": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 3,
+          "pressure": 10,
+          "receipts": [
+            "bulletin@4"
+          ]
+        }
+      },
+      "job": {
+        "input": 0,
+        "wip": 1,
+        "output": 0,
+        "worked": 3,
+        "status": "interrupted"
+      },
+      "recordings": [],
+      "events": [
+        "rain@2",
+        "power lost@3",
+        "work interrupted before completion@3",
+        "C received@4",
+        "P completed sleep@4",
+        "rain ends@5",
+        "P completed listen@5",
+        "C completed listen@5"
+      ],
+      "history": [
+        {
+          "t": 1,
+          "weather": "dry",
+          "power": true,
+          "lotQuality": 19,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 1,
+            "status": "active"
+          }
+        },
+        {
+          "t": 2,
+          "weather": "rain",
+          "power": true,
+          "lotQuality": 18,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 2,
+            "status": "active"
+          }
+        },
+        {
+          "t": 3,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 17,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 3,
+            "status": "interrupted"
+          }
+        },
+        {
+          "t": 4,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 14,
+          "P": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 6,
+            "pressure": 2,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 6,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 3,
+            "status": "interrupted"
+          }
+        },
+        {
+          "t": 5,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 11,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 3,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 7,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 3,
+            "status": "interrupted"
+          }
+        },
+        {
+          "t": 6,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 8,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 8,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 3,
+            "status": "interrupted"
+          }
+        },
+        {
+          "t": 7,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 5,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 9,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 3,
+            "status": "interrupted"
+          }
+        },
+        {
+          "t": 8,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 2,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 6,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 10,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 3,
+            "status": "interrupted"
+          }
+        }
+      ]
+    },
+    "recorded": {
+      "t": 8,
+      "options": {
+        "pActivity": "sleep",
+        "wakeAt2": false,
+        "stopJobAt3": false,
+        "record": true
+      },
+      "weather": "dry",
+      "power": false,
+      "lotQuality": 2,
+      "actors": {
+        "P": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 6,
+          "pressure": 6,
+          "receipts": []
+        },
+        "C": {
+          "activity": "idle",
+          "end": null,
+          "stamina": 3,
+          "pressure": 10,
+          "receipts": [
+            "bulletin@4"
+          ]
+        }
+      },
+      "job": {
+        "input": 0,
+        "wip": 0,
+        "output": 1,
+        "worked": 3,
+        "status": "completed"
+      },
+      "recordings": [
+        "bulletin@4"
+      ],
+      "events": [
+        "rain@2",
+        "power lost@3",
+        "C completed work@3",
+        "C received@4",
+        "P completed sleep@4",
+        "rain ends@5",
+        "P completed listen@5",
+        "C completed listen@5"
+      ],
+      "history": [
+        {
+          "t": 1,
+          "weather": "dry",
+          "power": true,
+          "lotQuality": 19,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 1,
+            "status": "active"
+          }
+        },
+        {
+          "t": 2,
+          "weather": "rain",
+          "power": true,
+          "lotQuality": 18,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "work",
+            "end": 3,
+            "stamina": 4,
+            "pressure": 4,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 1,
+            "output": 0,
+            "worked": 2,
+            "status": "active"
+          }
+        },
+        {
+          "t": 3,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 17,
+          "P": {
+            "activity": "sleep",
+            "end": 4,
+            "stamina": 5,
+            "pressure": 3,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 5,
+            "receipts": []
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 4,
+          "weather": "rain",
+          "power": false,
+          "lotQuality": 14,
+          "P": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 6,
+            "pressure": 2,
+            "receipts": []
+          },
+          "C": {
+            "activity": "listen",
+            "end": 5,
+            "stamina": 3,
+            "pressure": 6,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 5,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 11,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 3,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 7,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 6,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 8,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 4,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 8,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 7,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 5,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 5,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 9,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        },
+        {
+          "t": 8,
+          "weather": "dry",
+          "power": false,
+          "lotQuality": 2,
+          "P": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 6,
+            "pressure": 6,
+            "receipts": []
+          },
+          "C": {
+            "activity": "idle",
+            "end": null,
+            "stamina": 3,
+            "pressure": 10,
+            "receipts": [
+              "bulletin@4"
+            ]
+          },
+          "job": {
+            "input": 0,
+            "wip": 0,
+            "output": 1,
+            "worked": 3,
+            "status": "completed"
+          }
+        }
+      ]
+    },
+    "splitMatches": true
+  },
+  "routes": {
+    "dry": {
+      "t": 3,
+      "progress": 6,
+      "status": "arrived",
+      "trace": [
+        {
+          "t": 1,
+          "progress": 2,
+          "status": "moving"
+        },
+        {
+          "t": 2,
+          "progress": 4,
+          "status": "moving"
+        },
+        {
+          "t": 3,
+          "progress": 6,
+          "status": "arrived"
+        }
+      ]
+    },
+    "mixed": {
+      "t": 4,
+      "progress": 6,
+      "status": "arrived",
+      "trace": [
+        {
+          "t": 1,
+          "progress": 2,
+          "status": "moving"
+        },
+        {
+          "t": 2,
+          "progress": 4,
+          "status": "moving"
+        },
+        {
+          "t": 3,
+          "progress": 5,
+          "status": "moving"
+        },
+        {
+          "t": 4,
+          "progress": 6,
+          "status": "arrived"
+        }
+      ]
+    },
+    "wet": {
+      "t": 6,
+      "progress": 6,
+      "status": "arrived",
+      "trace": [
+        {
+          "t": 1,
+          "progress": 1,
+          "status": "moving"
+        },
+        {
+          "t": 2,
+          "progress": 2,
+          "status": "moving"
+        },
+        {
+          "t": 3,
+          "progress": 3,
+          "status": "moving"
+        },
+        {
+          "t": 4,
+          "progress": 4,
+          "status": "moving"
+        },
+        {
+          "t": 5,
+          "progress": 5,
+          "status": "moving"
+        },
+        {
+          "t": 6,
+          "progress": 6,
+          "status": "arrived"
+        }
+      ]
+    },
+    "closed": {
+      "t": 2,
+      "progress": 4,
+      "status": "interrupted",
+      "trace": [
+        {
+          "t": 1,
+          "progress": 2,
+          "status": "moving"
+        },
+        {
+          "t": 2,
+          "progress": 4,
+          "status": "interrupted"
+        }
+      ]
+    },
+    "closedAtArrival": {
+      "t": 3,
+      "progress": 6,
+      "status": "interrupted",
+      "trace": [
+        {
+          "t": 1,
+          "progress": 2,
+          "status": "moving"
+        },
+        {
+          "t": 2,
+          "progress": 4,
+          "status": "moving"
+        },
+        {
+          "t": 3,
+          "progress": 6,
+          "status": "interrupted"
+        }
+      ]
+    }
+  },
+  "garmentComparison": {
+    "sameA": {
+      "physical": {
+        "warmth": 2,
+        "heatBurden": 2,
+        "space": 3
+      },
+      "style": "ordinary",
+      "origin": "commercial"
+    },
+    "sameB": {
+      "physical": {
+        "warmth": 2,
+        "heatBurden": 2,
+        "space": 3
+      },
+      "style": "field-style",
+      "origin": "commercial"
+    },
+    "sameC": {
+      "physical": {
+        "warmth": 2,
+        "heatBurden": 2,
+        "space": 3
+      },
+      "style": "field-style",
+      "origin": "institution-issued"
+    },
+    "light": {
+      "physical": {
+        "warmth": 1,
+        "heatBurden": 1,
+        "space": 2
+      },
+      "style": "outdoor",
+      "origin": "commercial"
+    }
+  }
+}
