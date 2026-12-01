@@ -1,5 +1,7 @@
 # U49 — 공통 세계 시간·기상·계절·수면·활동과 민간 필드 물품 연구 v0.1
 
+**U83 적용:** [U83 범위 정정](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md#u83--사용자-결정-생존-중심-범위-정정). 계절·날씨·세계 시계와 활동/수면/보존 조건은 유지한다. 재배 적합/성장·수확 및 농어업·축산 생산 활동은 구현 요구가 아니다. 자연 획득은 지역·계절·유한 자원의 제한적 채집/수렵 후보에 한정한다. 기존 품목/검증/제품 코드 미변경.
+
 - 작성/확인: 2026-12-01 Asia/Seoul. 기준 main `7f7a028d5a5aaacf247226a22c458b378956e947`. U48 다음 연구와 사용자 민간생산 군용 전투식량/의복 제안.
 - 연결: [21 수면·거점](21-survivalism-duration-and-shelter-study.md), [23 물품/상태](23-survival-character-and-items-study.md), [24 정서](24-psychological-state-and-adaptive-presentation.md), [28 장기 세계](28-scenarios-events-and-long-term-world-study.md), [32 상태별 부담](32-condition-dependent-load-study.md), [39 공간](39-pokemon-go-and-hybrid-spatial-play-study.md), [44 통신](44-communications-radio-and-rumor-study.md), [47 부패/질서](47-food-decay-tools-and-faction-governance-study.md), [48 생산](48-long-term-production-maintenance-and-skill-transmission-study.md), [49 분류](49-item-taxonomy-and-abstraction-study.md), [50 유통](50-item-distribution-medical-and-supply-study.md), [51 거점·이주](51-shelter-mobility-and-relocation-study.md).
 - F 공개 자료/기존 기록, I 해석, H 연구 후보, V 후속 검증. U21 제품 기능 동결, [16 종료 정책](16-termination-policies.md), EX01/COM/LT/DIST/SM 및 기존 카탈로그/제품 코드·수치/시험 기록 보존. 실제 수면·의학/식품 안전·기상 위험·차량 운행·군수품 취득/운용·전술 지침을 설계하지 않는다. 참가자 0명.

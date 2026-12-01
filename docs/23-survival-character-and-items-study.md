@@ -1,5 +1,7 @@
 # R05 캐릭터·생존 과학·환경·아이템 연구 v0.1
 
+**U83 적용:** [U83 범위 정정](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md#u83--사용자-결정-생존-중심-범위-정정). 생존에 필요한 탐색·보존·조리·수리/간단 제작 및 제한적 채집·수렵만 자연/생산 관련 직접 행동 후보로 보존한다. 이전 장기 농업/어업/축산·종자/수확·동물 생산 후보는 현행 범위에서 제외. 자연 자원은 가상 유한 재고/상태이며 실제 수렵/채집법·식용 판별·건강/수율 수치 없음. 카탈로그·기존 실험/제품은 수정하지 않는다.
+
 **U43 후속(2026-12-01):** [46 상황별 자원 가치](46-context-dependent-resource-value-study.md)에 식량의 잔량·품질/안전·보관 이력·준비 비용, 물 처리 도구의 모델별 사양·지원 조건과 기술의 실제 과제를 연결했다. 기존 임시 계수·품목·중량/격자·실험 결과는 보존한다.
 
 - 기준일: 2026-11-30 / Asia/Seoul. [R05 #7](https://github.com/JDeun/servive-game-project/issues/7), [R00 #2](https://github.com/JDeun/servive-game-project/issues/2).

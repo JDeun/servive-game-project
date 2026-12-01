@@ -1,5 +1,7 @@
 # U45 — 장기 생존의 생산·유지보수·기술 전승·공동체 회복 연구 v0.1
 
+**U83 정정 — 이 문서의 농업·축산/재배·수확/종자 생산 및 자급 경제 가설은 현재 구현 범위에서 제외한다.** [U83 범위 정정](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md#u83--사용자-결정-생존-중심-범위-정정). 이전 LT 장부·검증 결과는 소급 삭제/재작성하지 않으며 생산 기능의 승인/후속 연구 요구가 아니다. Job의 시간·예약/투입·중단·검수/인계, 수리·생활물품 보존/간단 제작·교육/전승·거점 유지 및 외부 유한 공급/교역 등 생존 관련 계약만 참조한다. 수확/생산 슬롯과 실제 생산계수는 후속 사양에서 제외. U21 동결.
+
 - 작성/확인: 2026-12-01, Asia/Seoul. 기준 main: `1c8db7e8c0ddb40b66b07630fb4dee892c352f18`. U44의 후속 연구 제안에 대한 사용자 계속 진행 요청.
 - 연결: [28 장기 세계](28-scenarios-events-and-long-term-world-study.md), [23 물품/상태](23-survival-character-and-items-study.md), [30 인물/가방](30-character-background-and-container-study.md), [25 사회/정보](25-social-agents-and-information-study.md), [40 시설/경제](40-facility-economy-and-need-driven-expeditions-study.md), [44 정보](44-communications-radio-and-rumor-study.md), [45 첫 범위](45-first-scope-platform-and-production-study.md), [46 상황별 가치](46-context-dependent-resource-value-study.md), [47 부패/집단](47-food-decay-tools-and-faction-governance-study.md).
 - 지위: F 공개 자료/기존 기록 확인, I 해석, H 설계 가설, V 후속 검증. U21 제품 기능 개발 동결 유지. 코드 변경은 독립 연구 장부만이며 제품 Core/테스트/기존 EX01·COM과 별개. 실제 농법·수율·위생/의료·전기/수도 수리 안전 절차나 공격·무기 제조를 설계하지 않는다. 실제 사람 관찰·원작 직접 플레이·실기기 검증은 미실행.
