@@ -1,6 +1,12 @@
 # servive-game-project
 
-**최신 연구 U91 (2026-12-01):** [지역별 회복·잔류/이주/귀환과 유한 장기 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md)를 보완했다. 강릉 가뭄의 단계가 다른 회복, 노토 지진 이후 주거 재건 의향, The Long Dark의 유한 목표·거점/기록 기능을 기존 연구와 대조했다. U91-RP01~06과 목표 U91-G01/U91-G02를 통해 같은 물량의 다른 서비스 시간창·거주 기능·이동 비용, 같은 최종 휴대 재고의 다른 완료 결과를 작성했다. 세 연결 질문은 문서 대조 완료로 구분하고 C03 자연 획득/지역·계절, C05 대표 세계 조건, C07 실제 선택/반복 부담과 C08 전체 감사를 남긴다. U87 조사 균형·D25 기능 추상화·U83/D24·U21 유지.
+**최신 연구 U92 (2026-12-02 KST):** [유한 자연자원·계절별 제한적 획득 연구72](docs/72-finite-natural-resources-and-seasonal-acquisition-study.md)와 [대표 상황 연결·개념 연구 종료 감사73](docs/73-concept-coverage-and-research-closure-audit.md)를 연결했다. 자연 획득의 계절 적합성·실제 유한량·관측/지식·접근·실제 취득을 분리하고 U92-N01~06으로 문서 대조한다. 기존 SC01~04/W01~03/A01~03의 대표 판단축을 U92-CV01~06에 연결하고 공동공간·담당자·시간 조정의 C04 공백을 보완하여, **C01~08은 현행 범위의 문헌·개념 조사 종료로 판정한다.** 전 지역·전 시점의 모든 조합이나 실제 사람·제품 시험을 완료했다는 뜻은 아니다.
+
+**남아 있는 작업:** 기존 R01~12의 조사 종료 이력은 **8/12**이며 [#9](https://github.com/JDeun/servive-game-project/issues/9) 권리/실제 데이터·[#12](https://github.com/JDeun/servive-game-project/issues/12) 사람 관찰·[#13](https://github.com/JDeun/servive-game-project/issues/13) 표현/제작·[#14](https://github.com/JDeun/servive-game-project/issues/14) 첫 범위/플랫폼 및 [#2 R00](https://github.com/JDeun/servive-game-project/issues/2)는 열린 상태다. [#15 T00](https://github.com/JDeun/servive-game-project/issues/15)의 T01~10과 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)의 기능/상태·실물 자산·유한 분포34개 등도 미완료다. C00의 연구 종료 판정을 이 장부들의 완료나 U21 제품 기능 개발 동결 해제로 사용하지 않는다. 냉장고·배터리의 D25 기능 추상화와 D24 생산 제외를 유지한다.
+
+**이력 해석:** 아래 U91 이전의 ‘남음/열림/다음 연구’는 해당 작성 시점의 기록이다. 현재 문헌·개념 조사와 이관 범위는 U92 및 연구73을 따른다. 새 가설을 사용자 결정으로 승격하지 않는다.
+
+**선행 연구 U91 (2026-12-01):** [지역별 회복·잔류/이주/귀환과 유한 장기 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md)를 보완했다. 강릉 가뭄의 단계가 다른 회복, 노토 지진 이후 주거 재건 의향, The Long Dark의 유한 목표·거점/기록 기능을 기존 연구와 대조했다. U91-RP01~06과 목표 U91-G01/U91-G02를 통해 같은 물량의 다른 서비스 시간창·거주 기능·이동 비용, 같은 최종 휴대 재고의 다른 완료 결과를 작성했다. U91 당시 세 연결 질문을 문서 대조 완료로 구분하고 C03 자연 획득/지역·계절, C05 대표 세계 조건, C07 실제 선택/반복 부담과 C08 전체 감사를 남겼다. 후속 문헌·개념 판정은 U92를 따른다. U87 조사 균형·D25 기능 추상화·U83/D24·U21 유지.
 
 **최신 사용자 정정 U90 / D25 (2026-12-01):** 냉장고·배터리는 생존 선택에 필요한 기능·상태·호환군으로 추상화한다. [연구70](docs/70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [기능 계약 초안](docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)에 냉장 보관·전지·충전의 최소 차이와 책·골판지 상자·의복의 임시 방호 역할을 작성했다. 일상 물건의 전용은 기존 자산의 역할/상태 후보 H이며 실제 보호 성능이 확인됐다는 뜻은 아니다. U89 실물 표본은 참고 이력으로 보존하고, 미확인20개·공시 차이의 전부 해소를 기본 완료 조건에서 뺀다. D14 질량·D19 격자와 유한 자원, U83/D24·U21 유지.
 
@@ -43,7 +49,7 @@
 ## 현재 상태
 
 - 문서 버전: **논의 기준선 v0.7 + 상세 게임 규칙 v0.1(실험용)**
-- 갱신일: **2026-12-01, Asia/Seoul**
+- 갱신일: **2026-12-02, Asia/Seoul**
 - 초기 플레이 방향: **싱글플레이 우선**
 - 시간 진행 선호: **실시간보다 턴제 우선 검토**, 상세 규칙 v0.1에서는 행동별 소요시간을 실험 계약으로 적용
 - 진행 단계: **프리프로덕션 조사·기획 보완 / 신규 제품 기능 개발 동결**. 기존 Core v0.3과 연결 플레이 시제품 v0.1을 설계 검증 도구로 보존.
@@ -82,7 +88,9 @@ v0.7은 U14의 GPS·생활권 전장의 안개와 U15의 기획자 관점 공백
 
 | 문서 | 내용 |
 | --- | --- |
-| [지역별 회복·거처 선택과 유한 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md) | U91: 국내/해외 회복 근거, U91-RP01~06, U91-G01/U91-G02와 남은 C03/C05/C07/C08 |
+| [대표 상황 연결·개념 연구 종료 감사](docs/73-concept-coverage-and-research-closure-audit.md) | U92: 대표 판단축 U92-CV01~06, C04 시간 조정, C01~08의 문헌·개념 종료 판정과 R/T/CAT 이관 |
+| [유한 자연자원·계절별 제한적 획득](docs/72-finite-natural-resources-and-seasonal-acquisition-study.md) | U92: 국내 생태/접근 근거·공식 게임 참고, 계절/유한량/관측/접근/취득의 구별과 U92-N01~06 |
+| [지역별 회복·거처 선택과 유한 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md) | U91: 국내/해외 회복 근거, U91-RP01~06, U91-G01/U91-G02 및 U92 후속 감사 연결 |
 | [콘셉트 기준선](docs/01-concept-baseline.md) | 기획 의도, 핵심 경험, 논의의 발전 과정, 범위 |
 | [시스템 구상](docs/02-systems-design.md) | 가방·자원·시간·장소·정보·기관·NPC·반복 플레이의 연결 |
 | [결정 사항과 설계 공백](docs/03-decisions-and-open-questions.md) | 사용자 방향과 제안의 구분, 예시 수치, 우선 결정할 질문 |
@@ -252,3 +260,12 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 ### U56 — 공개 지리 표본 품질
 
 [연구 59](docs/59-public-geodata-sample-quality-study.md) · [실측 집계/검증 기록](docs/research-data/public-geodata-sample-verification-2026-12-01.json). 국내 공개 결합 건축물 375개 레코드(등록 용도 맥락 356, 검토 19) 및 비한국 역사적 OSM 71/22/3개 node/way/relation 본문 읽기·집계. 독립 16개 단언. 직접 API/동일 지역 원본·실제 정확도/위상·제품/사람 미검증. 개발 동결 유지.
+
+
+### U92 — 남은 문헌·개념 조사와 이관 판정 (2026-12-02 KST)
+
+[연구72](docs/72-finite-natural-resources-and-seasonal-acquisition-study.md)는 제한적 채집·수렵을 유한 환경 상태와 추상 행동으로 다루고 도시형 생활권의 기본 자연 식량 공급 없음, 계절과 실제 잔량의 구별, 탐색 실패와 자원 부재의 구별을 대조한다. 현실 수율·종별 행동/식용 판별·수렵법이나 자동 재생 규칙을 추가한 것은 아니다.
+
+[연구73](docs/73-concept-coverage-and-research-closure-audit.md)은 준비·정보·이동/탐색·획득/소비·거처 유지/이주·갈등/손실·회복/종료를 기존 연구와 대표 상황에서 연결한다. C01~08 문헌·개념 종료 판정은 현행 질문의 근거·최소 후보·반례·제외/이관 이유가 작성됐다는 뜻이다. U92-N01~06과 U92-CV01~06은 문서 대조이며 새 제품 자동 시험·게임 플레이·사람 관찰 결과가 아니다.
+
+다음 작업은 T01~10의 실제 상태·사건·동시성/저장·성능, CAT00의 선택에 필요한 기능/상태·유한 분포와 실물 계약, R10의 이해/반복 부담·R12의 범위/플랫폼 선택 및 남은 권리/제작 검증이다. 카탈로그 전수 사양 수집이나 돌봄 일반 문헌의 반복을 기본 선행 조건으로 삼지 않는다. 기존 선택을 바꾸는 새 근거·중요한 누락/모순이 발견되면 해당 질문만 다시 연구한다. R 8/12, #9/#12/#13/#14/#2 및 T/CAT 미완료와 D25·D24·U21을 유지한다.

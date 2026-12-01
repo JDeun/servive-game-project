@@ -1,6 +1,8 @@
 # 연구 근거와 데이터 적용 범위
 
-**최신 자료 U91 (2026-12-01):** [연구71](71-regional-recovery-relocation-and-finite-goals-study.md#7-출처날짜실제-확인-범위)의 U91-S01~S07에 강릉 가뭄의 정부 상황 설명, 이시카와현 주거 안내/의향 조사, The Long Dark의 2023~2024년 출시 공지를 기록했다. 계획·기관 보고·응답 의향·공식 게임 소개를 구별하며 현장 이용량·실제 이동·현재 빌드·재미 검증으로 확대하지 않는다.
+**최신 자료 U92 (2026-12-02 KST):** [연구72](72-finite-natural-resources-and-seasonal-acquisition-study.md)에 국내 생태·계절/접근 자료와 PZ의 2021년 공식 기록·CDDA 0.H 고정 문서의 날짜·판본·읽은 범위를 연결했다. 예측/관측·과거 접근 안내·개발 예고/출시 기록·문서 스키마를 구별한다. [연구73](73-concept-coverage-and-research-closure-audit.md)은 기존 근거와 U92의 대표 문서 대조를 감사하며 새 현장 조사나 실제 플레이 자료로 계상하지 않는다. 세부 수치와 원문 URL은 각 연구의 출처 장부에서 관리한다.
+
+**선행 자료 U91 (2026-12-01):** [연구71](71-regional-recovery-relocation-and-finite-goals-study.md#7-출처날짜실제-확인-범위)의 U91-S01~S07에 강릉 가뭄의 정부 상황 설명, 이시카와현 주거 안내/의향 조사, The Long Dark의 2023~2024년 출시 공지를 기록했다. 계획·기관 보고·응답 의향·공식 게임 소개를 구별하며 현장 이용량·실제 이동·현재 빌드·재미 검증으로 확대하지 않는다.
 
 **선행 자료 U90 (2026-12-01):** [연구70](70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [추상화 초안](research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)에 U90-S01~S04의 포장 완충/환경 물성·승차용 의복 연구와 기존 CAT-S07의 시험 범위를 연결했다. 출처의 결과와 일상 물건의 신체 방호 가설을 구분한다. U89 실물 사양은 참고 이력이며 모든 미확인 수치를 채우는 연구 의무를 두지 않는다.
 
@@ -649,3 +651,20 @@ U89의 시장·모델·측정 기준·공시 차이는 참고 근거로 보존�
 | U91-S05~07 | Hinterland의 Signal Void/Last Horizon/Broken Silence 출시 공지, 2023~2024 | 유한 목표·종결/보상, 거점/기록, 조건부 교환 및 플랫폼 안내. 영상·직접 플레이·2026 빌드·반복 피로 검증 없음 |
 
 강릉 첫 문서의 텍스트 이용 표기를 두 번째 문서나 보도 사진에 전이하지 않는다. 일본 PDF·게임 소개도 자체 요약과 링크만 기록하며 원문/이미지·게임 자산 사용 허락을 얻은 것은 아니다. 기존 복구 정의·거처·정보 연구를 새 출처 수로 중복 계상하지 않는다. U91-RP01~06의 숫자와 U91-G01/U91-G02의 행동/비용은 출처 통계가 아닌 작성한 가설이다.
+
+
+## U92 — 유한 자연자원·계절/접근과 대표 감사의 출처 범위 (2026-12-02 KST)
+
+[연구72 §7](72-finite-natural-resources-and-seasonal-acquisition-study.md#7-출처와-읽은-범위)의 출처 장부에 원문 URL·자료 날짜·판본·실제 읽은 구간·적용 한계를 기록했다. 이 목록은 근거 위치를 찾기 위한 연결이며 출처의 세부 수치·표본·예측값을 복제하지 않는다. 기존 S/CAT/SPEC/U91 번호와 연구 데이터는 재번호화하지 않는다.
+
+| 근거 묶음 | 자료/판본 | 읽은 범위와 적용 경계 |
+| --- | --- | --- |
+| [U92-S01 국내 야생동물 조사](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s01) | 국립생물자원관, 『야생동물 실태조사(2024년)』 | 공식 전자책의 표지·요약문 인쇄 i~iii HTML. 조사 방법/범위와 특정 조사 대상의 지역·계절 차이만 참조하며 본문 전체·원자료·추정 타당성 감사는 아님. |
+| [U92-S02 지역·연도별 결실](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s02) | 「지리산국립공원 참나무류의 결실에 대한 연구」, 2011.11 학술대회논문집 | 서지와 공개 초록란의 서론/방법/결과·고찰. 유료 PDF·표 원본은 미확인이고 정규 학술지 논문/PDF 전문 검토로 표시하지 않음. 한정된 지역/기간을 현실 수율로 전이하지 않음. |
+| [U92-S03 계절 예측](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s03) | 산림청, 「2025년 봄철 꽃나무 개화 예측지도」, 2025-02-25 | 제목·날짜·HTML 설명문. 지도 이미지의 개별값·모형/원자료 미확인. 예측을 실제 관측·식용 생산량으로 바꾸지 않음. |
+| [U92-S04 접근·사용 관계](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s04) | 산림청, 「가을철 산림 내 불법행위 집중 단속 실시」, 2026-09-14 | 정규 페이지의 제목/날짜·첨부 목록과 공식 모바일 보도자료 HTML. 첨부 PDF 미확인. 진입과 취득 관계의 구별이며 현재 개별 장소·수렵 허가 제도 전체의 법적 판정이 아님. |
+| [U92-S05 PZ 개발 설명](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s05) | The Indie Stone, *Search and DeZtroy*, 2021-11-04 | 조사 창·Search Mode·가시성·작은 물품/보관물 탐색 설명. 개발 단계의 소개이며 당시와 현재 출시 기능 전체를 동일시하지 않는다. |
+| [U92-S06 PZ 시험 빌드 변경](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s06) | The Indie Stone, *41.61 released [41.60 changelog inside]*, 2021-12-13 | 공식 작성자의 41.61 `FORAGING / SEARCH SYSTEM` 변경 부분. 미발견 아이콘 재배치/발견 보조를 유한 자원 보존 규칙으로 자동 채택하지 않는다. 이용자 댓글·실제 플레이를 근거로 포함하지 않는다. |
+| [U92-S07 CDDA 고정 문서](72-finite-natural-resources-and-seasonal-acquisition-study.md#u92-s07) | `0.H`가 가리키는 commit `5d069f2eaccd125d22b53617ba73ce7fab157a9f`, `doc/JSON_INFO.md` | `transforms_into`·`HARVESTED`·`harvest_by_season` 관련 구간. 채취 이후 상태와 계절 조건을 구별할 문서 근거이며 전체 실행 경로·재생량/주기·현재 빌드 검증은 아니다. 태그의 날짜와 출시일을 같은 것으로 간주하지 않는다. |
+
+[연구73](73-concept-coverage-and-research-closure-audit.md)은 기존 문서의 결정 질문·사례·근거·제외/이관 사유를 재사용한다. U92-N01~06·U92-CV01~06의 가상 자원/시간과 결과는 작성한 H/P이며 원문의 수율·인간 행동률·제품 성능이 아니다. C01~08의 문헌·개념 조사 종료 판정은 자료가 답하는 범위를 한정한 결과로, 직접 게임 관찰·사람 검증·현실 자료의 재사용 권리 확보를 대신하지 않는다. 원문·표/이미지·게임 자산의 복제 허락도 새로 취득한 것이 아니다.
