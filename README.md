@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U95 (2026-12-02 KST):** [분해 재료와 중단된 행동 연구76](docs/76-salvage-materials-and-interrupted-action-study.md)은 U94에서 남긴 분해 출력·소모 시점·중단/회수를 보완한다. 준비 취소, 불가역 변형 후 중단, 현재 상태에서 재개, 별도 회수를 구분하고 물질계열별 작성 예산과 원형·진행 중·출력·설치·회수·손실 이력을 연결한다. 재료 기능군1개와 종이·직물 변형2개는 별도 보충 연구 DB의 H 후보이며 기존 DB v0.3의 정의440·아이템183·기능군54를 변경하지 않는다. 문서 사례와 자료 적재·정적 검토는 제품 상태 엔진이나 실제 수율 검증이 아니다.
+**최신 연구 U96 (2026-12-02 KST):** 사용자 정정 “전체 물건에 대해 회수나 제거 등 선택 구조를 연결해야하지 않아?”를 [카탈로그 전체 행동 연결 연구77](docs/77-catalogue-wide-action-coverage-study.md)에 반영한다. 대표 종이·직물 사례 뒤 전원/연료 조사로 이동하려던 U95의 우선순위를 고쳐, 현재 카탈로그 전체의 행동 연결을 먼저 다룬다. 기존440정의와 U95 후보3개를 구분한443개 목록에서 아이템185·차량39·건물/구역35의259대상에12개 선택 축을 연결하고, 시설55·추상 기능 구성1·비물체 맥락128은 별도 책임으로 분류한다. 연결된 후보와 직접 해당 없음·미확정·실제 자산으로의 위임을 구별하며 모든 행동의 가능성이나 제품 구현 완료를 뜻하지 않는다.
+
+**선행 연구 U95 (2026-12-02 KST):** [분해 재료와 중단된 행동 연구76](docs/76-salvage-materials-and-interrupted-action-study.md)은 U94에서 남긴 분해 출력·소모 시점·중단/회수를 보완한다. 준비 취소, 불가역 변형 후 중단, 현재 상태에서 재개, 별도 회수를 구분하고 물질계열별 작성 예산과 원형·진행 중·출력·설치·회수·손실 이력을 연결한다. 재료 기능군1개와 종이·직물 변형2개는 별도 보충 연구 DB의 H 후보이며 기존 DB v0.3의 정의440·아이템183·기능군54를 변경하지 않는다. 문서 사례와 자료 적재·정적 검토는 제품 상태 엔진이나 실제 수율 검증이 아니다.
 
 **선행 연구 U94 (2026-12-02 KST):** [물품 전용과 원래 용도의 기회비용 연구75](docs/75-item-repurposing-and-opportunity-cost-study.md)는 사용자의 책 연소 사례를 바탕으로, 주분류가 사용 가능한 행동을 닫지 않는 공통 H를 작성한다. U90의 임시 방호 전용을 재사용해 가역 역할 변경·직접 소모·분해/변형·조건부 대체를 구분하고 원래 기능·내용/지식·소유와 실제 손실 이력을 연결한다. U94-RP01~05는 문서 비교이며 제품 실행·현실 연소/방호 성능 검증이 아니다. 기존 정의440·연구 DB v0.3과 제품 코드는 유지한다.
 
@@ -8,13 +10,13 @@
 
 **선행 연구 U92 (2026-12-02 KST):** [유한 자연자원·계절별 제한적 획득 연구72](docs/72-finite-natural-resources-and-seasonal-acquisition-study.md)와 [대표 상황 연결·개념 연구 종료 감사73](docs/73-concept-coverage-and-research-closure-audit.md)를 연결했다. 자연 획득의 계절 적합성·실제 유한량·관측/지식·접근·실제 취득을 분리하고 U92-N01~06으로 문서 대조한다. 기존 SC01~04/W01~03/A01~03의 대표 판단축을 U92-CV01~06에 연결하고 공동공간·담당자·시간 조정의 C04 공백을 보완하여, **C01~08은 현행 범위의 문헌·개념 조사 종료로 판정한다.** 전 지역·전 시점의 모든 조합이나 실제 사람·제품 시험을 완료했다는 뜻은 아니다.
 
-**남아 있는 작업:** 기존 R01~12의 조사 종료 이력은 **8/12**이며 [#9](https://github.com/JDeun/servive-game-project/issues/9) 권리/실제 데이터·[#12](https://github.com/JDeun/servive-game-project/issues/12) 사람 관찰·[#13](https://github.com/JDeun/servive-game-project/issues/13) 표현/제작·[#14](https://github.com/JDeun/servive-game-project/issues/14) 첫 범위/플랫폼 및 [#2 R00](https://github.com/JDeun/servive-game-project/issues/2)는 열린 상태다. [#15 T00](https://github.com/JDeun/servive-game-project/issues/15)의 T01~10과 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)은 열린 상태다. U93의 대표 상태·34행 맥락 작성, U94의 전용/원래 용도 비용과 U95의 최소 재료·중단/회수 계약은 해당 하위 질문을 보완했으며, 실제 유한 월드 초기량·상태 엔진·선택에 필요한 사양/호환·차량 연료 결합·권리·사람 검증은 남는다. C00의 연구 종료 판정을 이 장부들의 완료나 U21 제품 기능 개발 동결 해제로 사용하지 않는다. 냉장고·배터리의 D25 기능 추상화와 D24 생산 제외, U87 조사 균형을 유지한다.
+**남아 있는 작업:** 기존 R01~12의 조사 종료 이력은 **8/12**이며 [#9](https://github.com/JDeun/servive-game-project/issues/9) 권리/실제 데이터·[#12](https://github.com/JDeun/servive-game-project/issues/12) 사람 관찰·[#13](https://github.com/JDeun/servive-game-project/issues/13) 표현/제작·[#14](https://github.com/JDeun/servive-game-project/issues/14) 첫 범위/플랫폼 및 [#2 R00](https://github.com/JDeun/servive-game-project/issues/2)는 열린 상태다. [#15 T00](https://github.com/JDeun/servive-game-project/issues/15)의 T01~10과 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)은 열린 상태다. U93의 대표 상태·34행 맥락, U94의 전용/원래 용도 비용과 U95의 최소 재료·중단/회수 계약을 U96의 전체 카탈로그 선택 구조에 연결한다. 우선 남은 미확정·예외와 과제별 결과/비용을 구체화하고, 실제 유한 월드 초기량·상태 엔진·필요한 사양/호환·차량 연료 결합·권리·사람 검증을 이어간다. C00의 연구 종료 판정을 이 장부들의 완료나 U21 제품 기능 개발 동결 해제로 사용하지 않는다. 냉장고·배터리의 D25 기능 추상화와 D24 생산 제외, U87 조사 균형을 유지한다.
 
-**이력 해석:** 아래 U94까지의 ‘남음/열림/다음 연구’는 해당 작성 시점의 기록이다. C00의 문헌·개념 종료 범위는 U92/연구73, 시설·차량·자산 연결은 U93/연구74, 전용/원래 용도 비용은 U94/연구75, 최소 분해 재료와 중단/회수의 후속은 U95/연구76을 따른다. 새 가설을 사용자 결정으로 승격하지 않는다.
+**이력 해석:** 아래 U95까지의 ‘남음/열림/다음 연구’는 해당 작성 시점의 기록이다. C00의 문헌·개념 종료 범위는 U92/연구73, 시설·차량·자산 연결은 U93/연구74, 전용/원래 용도 비용은 U94/연구75, 최소 분해 재료와 중단/회수는 U95/연구76을 따른다. 전체 카탈로그 행동 연결의 현재 범위와 우선순위 정정은 U96/연구77을 따른다. 새 가설을 사용자 결정으로 승격하지 않는다.
 
 **선행 연구 U91 (2026-12-01):** [지역별 회복·잔류/이주/귀환과 유한 장기 목표](docs/71-regional-recovery-relocation-and-finite-goals-study.md)를 보완했다. 강릉 가뭄의 단계가 다른 회복, 노토 지진 이후 주거 재건 의향, The Long Dark의 유한 목표·거점/기록 기능을 기존 연구와 대조했다. U91-RP01~06과 목표 U91-G01/U91-G02를 통해 같은 물량의 다른 서비스 시간창·거주 기능·이동 비용, 같은 최종 휴대 재고의 다른 완료 결과를 작성했다. U91 당시 세 연결 질문을 문서 대조 완료로 구분하고 C03 자연 획득/지역·계절, C05 대표 세계 조건, C07 실제 선택/반복 부담과 C08 전체 감사를 남겼다. 후속 문헌·개념 판정은 U92를 따른다. U87 조사 균형·D25 기능 추상화·U83/D24·U21 유지.
 
-**최신 사용자 정정 U90 / D25 (2026-12-01):** 냉장고·배터리는 생존 선택에 필요한 기능·상태·호환군으로 추상화한다. [연구70](docs/70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [기능 계약 초안](docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)에 냉장 보관·전지·충전의 최소 차이와 책·골판지 상자·의복의 임시 방호 역할을 작성했다. 일상 물건의 전용은 기존 자산의 역할/상태 후보 H이며 실제 보호 성능이 확인됐다는 뜻은 아니다. U89 실물 표본은 참고 이력으로 보존하고, 미확인20개·공시 차이의 전부 해소를 기본 완료 조건에서 뺀다. D14 질량·D19 격자와 유한 자원, U83/D24·U21 유지.
+**선행 사용자 정정 U90 / D25 (2026-12-01):** 냉장고·배터리는 생존 선택에 필요한 기능·상태·호환군으로 추상화한다. [연구70](docs/70-functional-equipment-abstraction-and-improvised-protection-study.md)과 [기능 계약 초안](docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json)에 냉장 보관·전지·충전의 최소 차이와 책·골판지 상자·의복의 임시 방호 역할을 작성했다. 일상 물건의 전용은 기존 자산의 역할/상태 후보 H이며 실제 보호 성능이 확인됐다는 뜻은 아니다. U89 실물 표본은 참고 이력으로 보존하고, 미확인20개·공시 차이의 전부 해소를 기본 완료 조건에서 뺀다. D14 질량·D19 격자와 유한 자원, U83/D24·U21 유지.
 
 **선행 연구 U89 (2026-12-01):** [대표 장비 사양·호환성 연구69](docs/69-catalogue-specification-profiles-and-compatibility-study.md)에서 헤드램프·텐트·접이식 자전거·냉장고 4종의 공시 사양을 [별도 프로필](docs/research-data/catalogue-specification-profiles-v0.1-2026-12-01.json)로 작성하고 [연구 DB v0.2](docs/research-data/catalogue-research-v0.2-2026-12-01.sqlite)를 생성했다. 프로필 주장55개(F35/V20), 신규 출처8개, 출처 간 수치 불일치1건을 보존한다. 기존 정의440개(아이템183/시설55/차량39 등)는 유지하며 프로필을 품목 수에 더하지 않는다. [무결성18개 검사](docs/research-data/catalogue-research-validation-v0.2-2026-12-01.json) 통과, 무프로필 경로의 U88 DB 재현과 단위 누락 입력 거부/기존 DB 보존도 확인했다. 실제 측정·국내 보급·현행 서비스 조건·건물 치수/상태와 실물 자산 계약은 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에 남긴다. U87 조사 균형·U83/D24·U21 유지.
 
@@ -94,6 +96,7 @@ v0.7은 U14의 GPS·생활권 전장의 안개와 U15의 기획자 관점 공백
 
 | 문서 | 내용 |
 | --- | --- |
+| [카탈로그 전체 행동 연결](docs/77-catalogue-wide-action-coverage-study.md) | U96: 전체 정의의 대상/맥락 분류, 기능군 상속·예외와259대상×12개 선택 축, 미확정·위임 경계 |
 | [분해 재료와 중단된 행동](docs/76-salvage-materials-and-interrupted-action-study.md) | U95: 최소 재료 후보, 준비 취소·중단·재개·회수, 물질계열별 보존과 보충 연구 DB |
 | [물품 전용과 원래 용도의 기회비용](docs/75-item-repurposing-and-opportunity-cost-study.md) | U94: 주분류/행동 구분, 같은 물건의 역할·소모/변형과 손실, U94-RP01~05 및 전용 계약 H |
 | [시설·차량 상태와 카탈로그 연결](docs/74-facility-vehicle-state-and-catalogue-binding-study.md) | U93: OP01~06, 최소 자산·상태 H 계약, currentCore 읽기 대조와 34시설 맥락·DB v0.3 |
@@ -291,3 +294,11 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 
 [재료·과정 JSON](docs/research-data/repurposing-materials-and-processes-v0.1-2026-12-02.json), [보충 연구 DB](docs/research-data/repurposing-research-v0.1-2026-12-02.sqlite)와 [적재·검토 기록](docs/research-data/repurposing-research-validation-2026-12-02.json)은 신규 H 후보3개와 기존 정의 참조·과정·문서 사례를 연결한다. 기존 DB의 정의440·아이템183·기능군54, 기존 U94 JSON과 이 작업복사에서 고정한 research-data22파일을 보존하며 끈 후보는 보류한다. 일반 효과·시간·확률·수율은 미확인이고 문서 사례의 작성값을 현실 또는 원작 수치로 전파하지 않는다. 연구용 빌더·SQLite를 제품 상태 엔진이나 T01~10 완료로 세지 않으며 새 D-ID·제품 채택·개발 재개 결정은 없다.
 
+
+### U96 — 전체 카탈로그의 행동 연결과 우선순위 정정 (2026-12-02 KST)
+
+사용자 요청은 “전체 물건에 대해 회수나 제거 등 선택 구조를 연결해야하지 않아?”다. [연구77](docs/77-catalogue-wide-action-coverage-study.md)과 [전체 연결 JSON](docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.json), [보충 DB](docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.sqlite), [검토 기록](docs/research-data/catalogue-action-coverage-validation-2026-12-02.json)을 연결한다. U95의 종이·직물 대표 사례를 보존하면서, 전체 카탈로그에 선택 구조를 연결하기 전에 전원/연료로 우선순위를 옮긴 판단을 수정한다.
+
+443개는 기존440정의와 U95 연구 후보3개의 감사 목록이며 실제 물건443개나 기준 DB의 행수 증가가 아니다. 직접 물품/차량224개와 건물 형태/구역35개의259대상에12개 행동 축을 연결한다. 시설55개의 기능 맥락, 추상 냉각 구성1개와 분류/서비스 등128개를 별도 처리하며, 도로·지형의90개 맥락 정의는 이 DB 밖의 경계로 기록한다. 기능군55개 결합과 명시적 예외를 통해 미연결 대상을 찾을 수 있게 하되, 미확정과 위임을 가능 판정으로 바꾸지 않는다.
+
+공간 비우기는 실제 이전/해제를 통한 공간 확보이고, 버림은 물리 자산 삭제가 아니며, 파괴 제거는 별도 불가역 결과를 요구한다. 내용물·설치물·공유 자원·소유와 물리 가능성·권한을 구분한다. 남는 조사는 이 연결표의 미확정·과제별 결과/비용과 실제 상태/저장·사람 검증이며, 전원/차량 연료는 그중 하나다. C00 닫힘·R8/12 이력, T01~10/CAT00/R00 미완료와 D25·D24·U87·U21을 유지한다.
