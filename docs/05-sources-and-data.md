@@ -1,6 +1,8 @@
 # 연구 근거와 데이터 적용 범위
 
-**최신 자료 U94 (2026-12-02 KST):** [연구75](75-item-repurposing-and-opportunity-cost-study.md)에 더 롱 다크의 공식 역사적 업데이트2건과 투모로우 창작자 직접 인터뷰1건을 연결한다. 게임의 기능·손실 경고 기록, 기자의 장면 서술, 창작자의 의도 진술을 구별한다. 실제 게임 실행·영화 영상 시청·현실 연소 성능 검증은 없으며, 새 자료를 기존 연구 DB의 출처 행에 적재한 것으로 세지 않는다.
+**최신 자료 U95 (2026-12-02 KST):** [연구76](76-salvage-materials-and-interrupted-action-study.md)은 The Long Dark의 개발자 사전 설명1개와 C:DDA stable 0.I 고정 커밋의 문서·소스3개를 U95-S01~S04로 연결한다. 개발 의도·문서 명세·정적 코드 해석과 우리 게임의 H/P를 구별하며, 원작 실행·컴파일·저장 시험이나 현실 분해/수율 검증으로 확대하지 않는다. 신규 재료 후보·과정·문서 사례는 기존 DB와 분리한 보충 연구 자료에 적재한다.
+
+**선행 자료 U94 (2026-12-02 KST):** [연구75](75-item-repurposing-and-opportunity-cost-study.md)에 더 롱 다크의 공식 역사적 업데이트2건과 투모로우 창작자 직접 인터뷰1건을 연결한다. 게임의 기능·손실 경고 기록, 기자의 장면 서술, 창작자의 의도 진술을 구별한다. 실제 게임 실행·영화 영상 시청·현실 연소 성능 검증은 없으며, 새 자료를 기존 연구 DB의 출처 행에 적재한 것으로 세지 않는다.
 
 **선행 자료 U93 (2026-12-02 KST):** [연구74](74-facility-vehicle-state-and-catalogue-binding-study.md)에 신규 공식 근거 U93-S01~S05와 기존 CAT-S09 재사용의 총6행을 연결했다. 공식 안내·정책 계획·종료된 예약 서비스·특정 차량 설명서의 판본과 읽은 범위를 구별한다. 기존 연구 DB의 출처21행은 보존하며 새 시설 맥락34행은 출처 사실이 아닌 H다. 정확 URL·근거에서 설계로의 해석·한계는 연구74와 아래 U93 기록에서 추적한다.
 
@@ -701,4 +703,19 @@ U89의 시장·모델·측정 기준·공시 차이는 참고 근거로 보존�
 S01/S02와 같은 발표의 포럼·Steam 복제본은 독립 근거로 중복 계수하지 않는다. Fandom의 명칭이나 공식 포럼에 실린 일반 이용자 글도 개발사 확인 사실로 승격하지 않는다. 읽기 전/후의 모든 최신 동작·책의 점화재/연료 UI 분류 등 미확인은 연구75에 남긴다.
 
 [전용 계약](research-data/item-repurposing-contracts-v0.1-2026-12-02.json)과 [참조 검토 기록](research-data/item-repurposing-review-2026-12-02.json)은 기존 정의에 연결한 H와 검토 경계를 관리하는 자료다. 연구 DB v0.3의 정의/출처/표를 늘리거나 새로운 물성 측정·재사용 권리를 확보한 것으로 세지 않는다.
+
+## U95 — 분해·회수와 중단된 행동의 고정 근거 (2026-12-02 KST)
+
+[연구76](76-salvage-materials-and-interrupted-action-study.md)은 아래4개를 채택한다. The Long Dark의 개발자 설명은 출시 전 의도·행동 구별의 근거이고, C:DDA는 stable `0.I`가 가리키는 commit `27939e29b8b4ddc081490d9f51de59a459c88df6`에 고정한 문서·소스의 정적 읽기다. 태그를 최신 전체 게임과 동일시하거나 소스를 읽은 일을 게임 실행·컴파일·저장 검증으로 세지 않는다.
+
+| ID | 공식 자료·판본 | 확인한 범위와 적용 한계 |
+| --- | --- | --- |
+| U95-S01 | [Raphael van Lierop, Part Six — Setting Expectations around Safehouse Customization](https://hinterlandforums.com/forums/topic/45737-part-six-setting-expectations-around-safehouse-customization-spoilers/?comment=285179&do=findComment), 2024-11-15 게시 | Hinterland 개발자의 첫 게시글에서 빠른 제거와 자원 회수 분해, 내용물이 있는 수납장의 선행 비우기, 바이스 회수에 따른 기존 제작대 기능 상실과 다른 위치의 재구성을 확인했다. 공식 원문과 검색 반환 본문을 확인했으며 일부 직접 열기 요청은403이었다. 출시 전 설명이며 수치 빌드·전체 예외·취소 후 비용·현재 동작을 확정하지 않는다. 일반 이용자 댓글은 근거에서 제외한다. |
+| U95-S02 | [C:DDA 0.I — ITEM_CRAFT_AND_DISASSEMBLY.md](https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/doc/JSON/ITEM_CRAFT_AND_DISASSEMBLY.md), 위 고정 커밋 | 도구 기능·도구 잔량·투입 재료·결과·회수 불가를 따로 명시하는 문서 항목을 읽었다. `reversible`과 `uncraft` 병용 설명의 내부 충돌은 적용 근거로 채택하지 않는다. 문서의 각 필드가 실제 모든 작업에서 같은 소모 시점을 가진다는 근거가 아니다. |
+| U95-S03 | [C:DDA 0.I — src/crafting.cpp](https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/src/crafting.cpp), 위 고정 커밋 2832~2991행 | 원래 구성 이력, 회수 후보, 손상과 확정 출력 처리 및 분해 도구 잔량의 완료 시점 소비를 정적으로 읽었다. 원형 복구·회수율100%·작업 취소 시 전액 환급이나 모든 제작의 동일 처리로 일반화하지 않는다. |
+| U95-S04 | [C:DDA 0.I — src/activity_actor.cpp](https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/src/activity_actor.cpp), 위 고정 커밋 4240~4367·5970~6083행 | 제작 진행물·중단·진행도와 제작 도구의 구간별 소비, 분해 완료 처리 경로를 읽었다. S03의 완료 시점 도구 소비와 구분하며 모든 작업에 같은 소비/환급 규칙을 부여하지 않는다. 실제 재개·저장/불러오기·동시성 동작은 시험하지 않았다. |
+
+코드의 처리 차이를 참고해 준비 취소·변형 후 중단·현재 상태 재개·별도 회수를 구분하는 계약을 제안한다. 우리 자료의 물질계열별 예산·최소 재료 후보·과정과 문서 사례는 H/P이며 원작 수치나 현실 물성을 옮긴 것이 아니다. 일반 효과·시간·확률·수율은 null로 남기고 합성 사례 값의 적용 범위를 따로 표시한다. 외부 코드·게임 자산을 복사한 것은 아니다.
+
+[재료·과정 입력](research-data/repurposing-materials-and-processes-v0.1-2026-12-02.json), [연구용 스키마](research-data/repurposing-research-schema.sql), [적재·정적 검토 빌더](research-data/build-repurposing-research-db.py), [보충 연구 DB](research-data/repurposing-research-v0.1-2026-12-02.sqlite), [검토 기록](research-data/repurposing-research-validation-2026-12-02.json)을 연결한다. 신규 H 후보3개와 기존 정의 참조·과정·문서 사례를 적재하는 별도 자료이며 기존 DB v0.3의 정의440·아이템183·기능군54와 기존 U94 JSON과 이 작업복사에서 고정한 research-data22파일은 보존한다. 적재·참조 무결성을 제품 상태 엔진·행동 효과·사람 관찰의 검증으로 바꾸지 않는다.
 

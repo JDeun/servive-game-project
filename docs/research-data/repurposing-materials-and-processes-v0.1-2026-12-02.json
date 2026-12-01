@@ -1,0 +1,2106 @@
+{
+  "version": "repurposing-materials-and-processes-v0.1",
+  "authoredDate": "2026-12-02",
+  "baseCommit": "0751275800882318a49f14cbd8dda8637b6efb72",
+  "status": "Research-only candidate definitions, process contracts and authored static snapshots. No game engine or runtime state simulator.",
+  "policy": {
+    "productFeatureFreeze": "U21",
+    "productionExclusion": "D24",
+    "functionalAbstraction": "D25",
+    "runtimeAdoption": false,
+    "instanceGeneration": false,
+    "copyWholeCatalogueDatabase": false,
+    "candidateCountMeaning": "기존 DB 정의440/아이템183/기능군54는 그대로다. 이 보충 자료는 신규 H후보3(기능군1+변형2)을 별도로 보관한다. 통합 수량443/185/55는 실제 기존 DB 행 수가 아니다.",
+    "materialBudgetMeaning": "완제품 개수와 조각 개수는 합산하지 않는다. 각 사례의 같은 재료 계열·같은 단위로 정의한 합성 회수 예산만 보존한다. 실제 질량·현실 수율·재료 교환 화폐가 아니다.",
+    "compartments": [
+      "originalRemaining",
+      "workInProgress",
+      "usableOutput",
+      "installed",
+      "recoveredLimited",
+      "lossOrUnrecovered"
+    ],
+    "crossMaterialExchange": false,
+    "quantityGuaranteesShapeOrSuitability": false,
+    "universalPartsSubstitution": false,
+    "automaticCordageGauzeOrBlankPaper": false,
+    "interruptionMeaning": "중단은 이미 발생한 시간·변형·소모·분리된 출력의 환불이 아니다. 준비/예약과 실제 비가역 변화를 구별한다.",
+    "restorationMeaning": "해제·실제 회수·수리/원형 복원은 별도 행동이다. 해당 분해 사례에서 첫 불가역 단계 뒤 원래 매체/의복/수납 기능을 자동 복원하지 않는다.",
+    "knowledgeMeaning": "매체의 물리 상태와 이미 학습한 지식은 구분한다. 분해가 지식을 자동 지급/삭제하지 않으며 알려지지 않은 전세계 유일성도 가정하지 않는다.",
+    "ownershipMeaning": "물리 가능성과 권한/동의는 구별한다. 비동의 행동을 무조건 불가능으로 만들지 않으며 실제 손실·인지·책임은 기존 계약에 연결한다.",
+    "toolWearPolicySelected": false,
+    "paperCaseNumbersAreEmpirical": false,
+    "externalCodeCopied": false
+  },
+  "baseDatabase": {
+    "path": "docs/research-data/catalogue-research-v0.3-2026-12-02.sqlite",
+    "sha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e"
+  },
+  "predecessorContract": {
+    "path": "docs/research-data/item-repurposing-contracts-v0.1-2026-12-02.json",
+    "sha256": "8301987302e9ab8545dabeb8bbc431290a3bfe3bba3bb5337ec0c45852ef2816",
+    "supplementedProfileIds": [
+      "repurpose.material-transformation",
+      "repurpose.paper-consumption",
+      "repurpose.towel-wrapping",
+      "repurpose.tape-temporary-fix"
+    ],
+    "historicalFileModified": false
+  },
+  "baselineReferences": [
+    {
+      "path": "docs/research-data/build-catalogue-context-db.py",
+      "sha256": "8bbe65a8e6b4f51bc6a99ed3f083c84dae8d32d3f194c2ab6f56077b9024efa2",
+      "gitBlobSha": "ca0c8e3bb8b873634b2234d7bd09fa3423c540b6",
+      "bytes": 28275
+    },
+    {
+      "path": "docs/research-data/build-catalogue-research-db.py",
+      "sha256": "7e6202f3bb8fe93b6f0f1ae00f74c633b6a4c781f8416999e6667316efcf44f0",
+      "gitBlobSha": "f0757345937b37c89489c0b1bdeb366100d28d30",
+      "bytes": 60475
+    },
+    {
+      "path": "docs/research-data/building-facility-catalogue-candidates-2026-12-01.json",
+      "sha256": "18b36f281c96cb7a3a5cda76168f88cafcec9441f4d2a26897e9dd52a31f5976",
+      "gitBlobSha": "9a92aec60fd94fd64e042e4a46441e0371c7be16",
+      "bytes": 25190
+    },
+    {
+      "path": "docs/research-data/catalogue-context-validation-2026-12-02.json",
+      "sha256": "c2a53f48fbb69dc725cab554044fa30077940f1e67179fd23266077a546fcaa5",
+      "gitBlobSha": "64c79ffe83356fcf3d2cf2841e549109248b2946",
+      "bytes": 13581
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-review-2026-12-01.json",
+      "sha256": "60703cccd089faebc7dbbcd7346f08e162e5dee7923b98aa7fec4085d2e36ba3",
+      "gitBlobSha": "4012c08b88098177e529afd35ef49921849c8cea",
+      "bytes": 5636
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "sha256": "5cc0c53f042d890c6be1cab4ee75653796628dffa325d924f597811184a4b3d4",
+      "gitBlobSha": "8c7a522403af6fa8917158c1305e40422a6e95e5",
+      "bytes": 26430
+    },
+    {
+      "path": "docs/research-data/catalogue-research-2026-12-01.sqlite",
+      "sha256": "0909dd48f025a2e181f84cc0e763b8c619bec3549b6498c4ae9a66d4a1bbca15",
+      "gitBlobSha": "14b88cd94acca48d6ea18fecd9e5ee73792fed34",
+      "bytes": 995328
+    },
+    {
+      "path": "docs/research-data/catalogue-research-context-schema.sql",
+      "sha256": "5f35afd90b03a2596987881a4a7df2f9524ee56596bab14aecbd48660f775178",
+      "gitBlobSha": "a60c66366ecda588a2e9a02c52fa96cda3b3166a",
+      "bytes": 4168
+    },
+    {
+      "path": "docs/research-data/catalogue-research-extension-2026-12-01.json",
+      "sha256": "b979132e892909d151c2837b670259555dd8b447aa5717dcec6949e2159b73ae",
+      "gitBlobSha": "084c969dba0ffe29b9cb0e3086c572e94adf82c5",
+      "bytes": 67099
+    },
+    {
+      "path": "docs/research-data/catalogue-research-profiles-schema.sql",
+      "sha256": "3a5397e4e8ed54fdac4b39c8e73e5a085e2e3444559586cf47f0e6db1ee71d08",
+      "gitBlobSha": "d44bf3cf8dfbac774d677d09d359fe1508daa592",
+      "bytes": 4792
+    },
+    {
+      "path": "docs/research-data/catalogue-research-schema.sql",
+      "sha256": "7d919b623ee8a738fb61d6f206f47f5da7cdc5880823bb42f1fe5a61554a2a85",
+      "gitBlobSha": "8f03fb34583fafa2d98777497617b50b4236ca80",
+      "bytes": 11337
+    },
+    {
+      "path": "docs/research-data/catalogue-research-v0.2-2026-12-01.sqlite",
+      "sha256": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f",
+      "gitBlobSha": "ef15cf383c0d208eae8d6d1cbf2e921bfbccbdcb",
+      "bytes": 1208320
+    },
+    {
+      "path": "docs/research-data/catalogue-research-v0.3-2026-12-02.sqlite",
+      "sha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "gitBlobSha": "a03c8851416efc9590b11ce9938b8db23984d144",
+      "bytes": 1437696
+    },
+    {
+      "path": "docs/research-data/catalogue-research-validation-2026-12-01.json",
+      "sha256": "4a8efe2242117f07067cff309fd6a46a01a1f206a9dc8c4deff0253ff9e71d4f",
+      "gitBlobSha": "c306de6dcf7a8c7a6fb3e442d1eb613a5a37a1b3",
+      "bytes": 12422
+    },
+    {
+      "path": "docs/research-data/catalogue-research-validation-v0.2-2026-12-01.json",
+      "sha256": "9e4f43b6f0bf24635dea5292425853aa2808489d11e8f61c34220dc3fed2e6f1",
+      "gitBlobSha": "34b52ce10403008471a87b968445661f3f325dc7",
+      "bytes": 18731
+    },
+    {
+      "path": "docs/research-data/catalogue-specification-profiles-v0.1-2026-12-01.json",
+      "sha256": "99aa6b9bdf171d06f6e784f15ff6e4994412441b5e4ff6218caac011cc036c4f",
+      "gitBlobSha": "acedc040d0f356833329b52348b352762342a560",
+      "bytes": 60143
+    },
+    {
+      "path": "docs/research-data/facility-context-bindings-v0.1-2026-12-02.json",
+      "sha256": "48e0d6e698795a06e90167a336509e95be5437add06c79df24194ea0658366b4",
+      "gitBlobSha": "6c8a3251baead034b94b55a58e179e4ace24553d",
+      "bytes": 67239
+    },
+    {
+      "path": "docs/research-data/facility-distribution-candidates-2026-12-01.json",
+      "sha256": "b7013b931dfb9efbc633cc3752a7c14ef1629bfd6b438e8f71c7a954a6330dbd",
+      "gitBlobSha": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c",
+      "bytes": 4847
+    },
+    {
+      "path": "docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json",
+      "sha256": "74699ec85c68b413eccffb5ccdd85478c4795308a76f4032de45a663ee007c68",
+      "gitBlobSha": "89163a8259ddc4e20b36d79f6edd179418364813",
+      "bytes": 43552
+    },
+    {
+      "path": "docs/research-data/item-repurposing-contracts-v0.1-2026-12-02.json",
+      "sha256": "8301987302e9ab8545dabeb8bbc431290a3bfe3bba3bb5337ec0c45852ef2816",
+      "gitBlobSha": "aa4c57069283fc4c0523fe3620040c114df36f39",
+      "bytes": 36949
+    },
+    {
+      "path": "docs/research-data/item-repurposing-review-2026-12-02.json",
+      "sha256": "8045097f6f1805a030a68fb140f14243343c8f079b25b18dc573b97197f3b0a3",
+      "gitBlobSha": "b49b0c7e5a1ae9fca7dbdce6ef3c4cd9fd2f3e3d",
+      "bytes": 17538
+    },
+    {
+      "path": "docs/research-data/mobility-catalogue-candidates-2026-12-01.json",
+      "sha256": "017e225a0579ca61719ef8b1fdd7dc573ad955c15a78d0751e4d2ceafafa4332",
+      "gitBlobSha": "a6284e0c5149324bb16835c946810e6b4561fe52",
+      "bytes": 16354
+    }
+  ],
+  "evidenceSources": [
+    {
+      "id": "U95-S01",
+      "title": "Part Six — Setting Expectations around Safehouse Customization",
+      "publisher": "Hinterland Studio official forum",
+      "author": "Raphael van Lierop",
+      "publishedDate": "2024-11-15",
+      "accessedDate": "2026-12-02",
+      "url": "https://hinterlandforums.com/forums/topic/45737-part-six-setting-expectations-around-safehouse-customization-spoilers/",
+      "sourceType": "official_developer_preview",
+      "readScope": "개발자 사전 설명의 자원을 회수하는 Break Down과 자원 없는 빠른 Destroy, 수납물 먼저 비우기, Vice 회수 후 기존 제작대가 일반 탁자로 남는 설명. 공식 원문 및 검색 반환 본문 확인 범위.",
+      "supportedDistinction": "제거·분해와 기능 보존/상실·실제 내용물을 구별할 수 있다는 설계 참고.",
+      "limit": "사전 설명이다. 현재 게임 실행·정식 출시 전체 동작·취소/회수 규칙을 직접 검증한 결과가 아니다."
+    },
+    {
+      "id": "U95-S02",
+      "title": "C:DDA ITEM_CRAFT_AND_DISASSEMBLY.md",
+      "publisher": "CleverRaven/Cataclysm-DDA",
+      "publishedDate": null,
+      "accessedDate": "2026-12-02",
+      "version": "stable 0.I, commit 27939e29b8b4ddc081490d9f51de59a459c88df6",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/doc/JSON/ITEM_CRAFT_AND_DISASSEMBLY.md",
+      "sourceType": "pinned_official_documentation",
+      "readScope": "도구 기능·도구 잔량·재료의 구분, 회수 불가와 분해 명세에 관한 문서 부분.",
+      "supportedDistinction": "지원 도구와 실제 소비 재료, 회수 가능성과 선언된 분해 결과를 구별하는 자료.",
+      "limit": "reversible/uncraft 병용에 관한 문장 충돌은 채택하지 않았다. 코드와 문서의 모든 규칙이 동일하다고 일반화하지 않으며 게임 실행 없음."
+    },
+    {
+      "id": "U95-S03",
+      "title": "C:DDA crafting.cpp",
+      "publisher": "CleverRaven/Cataclysm-DDA",
+      "publishedDate": null,
+      "accessedDate": "2026-12-02",
+      "version": "stable 0.I, commit 27939e29b8b4ddc081490d9f51de59a459c88df6",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/src/crafting.cpp",
+      "sourceType": "pinned_official_source_code",
+      "readScope": "고정 파일 2832~2991 부근의 원래 재료 이력·회수 후보·손상 판정·확정 출력 구분과 분해 도구 잔량의 완료 경로.",
+      "supportedDistinction": "재료 이력·후보 출력과 실제 확정 결과를 구별할 수 있다는 정적 코드 해석.",
+      "limit": "해당 경로의 코드 읽기이며 실제 게임 실행/성공률·수율 측정 아님. 아래 가상 사례의 숫자나 모든 제작/분해 규칙의 근거가 아니다."
+    },
+    {
+      "id": "U95-S04",
+      "title": "C:DDA activity_actor.cpp",
+      "publisher": "CleverRaven/Cataclysm-DDA",
+      "publishedDate": null,
+      "accessedDate": "2026-12-02",
+      "version": "stable 0.I, commit 27939e29b8b4ddc081490d9f51de59a459c88df6",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/src/activity_actor.cpp",
+      "sourceType": "pinned_official_source_code",
+      "readScope": "고정 파일 4240~4367 및 5970~6083 부근의 진행물 진행도·제작 도구 구간 소모·중단 처리와 분해 중단 경로.",
+      "supportedDistinction": "중단과 진행도 초기화·출력 지급을 같은 사건으로 취급하지 않는 코드 경로 및 진행 중 상태의 구별.",
+      "limit": "제작과 분해 경로를 하나의 공통 시간 규칙으로 일반화하지 않는다. 특수 제작물 제거 예외가 있으며 실제 실행/영구 무마모 도구 정책을 확인한 것이 아니다."
+    }
+  ],
+  "candidateDefinitions": [
+    {
+      "kind": "item_family",
+      "id": "recovered-material",
+      "name": "유한 회수 재료",
+      "parentRef": {
+        "kind": "item_category",
+        "id": "tools"
+      },
+      "description": "명시된 분해/회수 작업의 재료 결과를 원래 완제품·도구·보조품과 구별하는 연구 후보. 만능 제작 포인트가 아니다.",
+      "properties": {
+        "scope": "research_candidate",
+        "epistemic": "H",
+        "runtimeAdoption": false,
+        "physicalMass": null,
+        "physicalDimensions": null,
+        "actualMaterialSpecification": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "generalYield": null,
+        "quantityMeaning": "재료 계열과 사례별 단위를 명시한 추상 portion 후보. 실제 질량이나 완제품 개수와 동일하지 않음.",
+        "materialKinds": [
+          "paper",
+          "textile"
+        ],
+        "crossMaterialExchange": false
+      }
+    },
+    {
+      "kind": "item_variant",
+      "id": "recovered-material.paper-fragment",
+      "name": "종이 기반 조각",
+      "parentRef": {
+        "kind": "item_family",
+        "id": "recovered-material"
+      },
+      "description": "재질·형태·상태와 원천/내용 접근을 유지하는 종이 기반 조각 후보. 종이·골판지의 모든 기능을 같게 만들지 않는다.",
+      "properties": {
+        "scope": "research_candidate",
+        "epistemic": "H",
+        "runtimeAdoption": false,
+        "physicalMass": null,
+        "physicalDimensions": null,
+        "actualMaterialSpecification": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "generalYield": null,
+        "quantityMeaning": "재료 계열과 사례별 단위를 명시한 추상 portion 후보. 실제 질량이나 완제품 개수와 동일하지 않음.",
+        "materialKind": "paper",
+        "requiredInstanceFields": [
+          "materialProfile",
+          "shapeProfile",
+          "condition",
+          "originAssetId",
+          "originPortion",
+          "contentAccess"
+        ],
+        "automaticPromotionsForbidden": [
+          "blank_paper",
+          "complete_book",
+          "universal_tinder_or_fuel"
+        ],
+        "quantityDoesNotGuaranteeTaskFit": true
+      }
+    },
+    {
+      "kind": "item_variant",
+      "id": "recovered-material.textile-fragment",
+      "name": "직물 기반 조각",
+      "parentRef": {
+        "kind": "item_family",
+        "id": "recovered-material"
+      },
+      "description": "명시된 직물 개체에서 유래한 재질·형태·상태·원천을 가진 조각 후보. 완성 의복·끈·거즈와 구별한다.",
+      "properties": {
+        "scope": "research_candidate",
+        "epistemic": "H",
+        "runtimeAdoption": false,
+        "physicalMass": null,
+        "physicalDimensions": null,
+        "actualMaterialSpecification": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "generalYield": null,
+        "quantityMeaning": "재료 계열과 사례별 단위를 명시한 추상 portion 후보. 실제 질량이나 완제품 개수와 동일하지 않음.",
+        "materialKind": "textile",
+        "requiredInstanceFields": [
+          "materialProfile",
+          "shapeProfile",
+          "condition",
+          "originAssetId",
+          "originPortion"
+        ],
+        "automaticPromotionsForbidden": [
+          "complete_clothing",
+          "cordage",
+          "sterile_gauze"
+        ],
+        "quantityDoesNotGuaranteeTaskFit": true
+      }
+    }
+  ],
+  "processProfiles": [
+    {
+      "id": "process.paper-fragments",
+      "label": "명시된 종이 매체/골판지 개체의 분해",
+      "operation": "material_transform",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "leisure.book",
+          "role": "input",
+          "condition": "종이 계열과 형태/상태가 해당 작성 작업에 적합하다고 명시된 개체만 사용",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "paper-record.manual",
+          "role": "input",
+          "condition": "종이 계열과 형태/상태가 해당 작성 작업에 적합하다고 명시된 개체만 사용",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "paper-record.map",
+          "role": "input",
+          "condition": "종이 계열과 형태/상태가 해당 작성 작업에 적합하다고 명시된 개체만 사용",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "paper-record.note",
+          "role": "input",
+          "condition": "종이 계열과 형태/상태가 해당 작성 작업에 적합하다고 명시된 개체만 사용",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box",
+          "role": "input",
+          "condition": "종이 계열과 형태/상태가 해당 작성 작업에 적합하다고 명시된 개체만 사용",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "hand-tool.cut",
+          "role": "tool",
+          "condition": "작업에서 요구한 기능·현재 상태가 맞는 실제 도구",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "recovered-material.paper-fragment",
+          "role": "output",
+          "condition": "원천과 양/형태/상태/내용 접근을 연결한 유한 출력",
+          "epistemic": "H"
+        }
+      ],
+      "evidenceSourceIds": [
+        "U95-S01",
+        "U95-S02",
+        "U95-S03",
+        "U95-S04"
+      ],
+      "activationConditions": [
+        "일반 책/상자를 전부 같은 재질로 취급하지 않는다.",
+        "원천의 실제 사용·점유·소유와 내부 물품의 다음 위치를 확인한다.",
+        "이미 얻은 지식과 매체/조각에서 재열람할 내용을 구별한다."
+      ],
+      "authoredStages": [
+        "예약/준비는 실제 변형과 구별한다.",
+        "첫 불가역 변화 이후 원형 읽기/수납 기능은 해당 작성 사례에서 돌아오지 않는다.",
+        "분리된 결과와 진행 중 물질을 구별하고 중단해도 같은 장소/상태의 진행물을 유지한다.",
+        "재개 조건을 만족한 경우에만 남은 진행물의 다음 단계를 작성한다."
+      ],
+      "lossAndRecoveryPolicy": [
+        "원형 잔여+진행 중+사용 가능 출력+설치 중+제한 재사용 회수+손실/미회수의 사례별 예산 합을 보존한다.",
+        "원형 1개와 조각 개수를 직접 합산해 질량 보존이라고 말하지 않는다.",
+        "자른 기록물이 자동 빈 종이가 되거나 내용을 자동 학습하지 않는다."
+      ],
+      "generalParameters": {
+        "durationSeconds": null,
+        "yield": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "quantitativeToolWear": null
+      },
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "identityPolicy": "원천 자산/부분·진행물·결과·설치된 보조품·회수 이력을 연결한다. 같은 물질 부분을 둘 이상의 보유/소모 상태에 전량 중복 계상하지 않는다.",
+      "sameAssetCompatibleRolesAllowed": true,
+      "physicalFeasibilityDistinctFromPermission": true,
+      "evidenceUseLimit": "공식 자료의 구별을 참고한 H 과정이다. 아래 단계/시간/수율은 원작의 현재 동작이나 현실 물성·안전성을 측정한 값이 아니다."
+    },
+    {
+      "id": "process.textile-fragments",
+      "label": "명시된 플리스/수건 개체의 분해",
+      "operation": "material_transform",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "midlayer.fleece",
+          "role": "input",
+          "condition": "명시된 직물/형태/현재 상태를 가진 개체",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "household-supply.towel",
+          "role": "input",
+          "condition": "명시된 직물/형태/현재 상태를 가진 개체",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "hand-tool.cut",
+          "role": "tool",
+          "condition": "실제 기능/접근/상태가 맞는 지원도구",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "recovered-material.textile-fragment",
+          "role": "output",
+          "condition": "원천 및 직물 계열 예산과 연결한 유한 조각",
+          "epistemic": "H"
+        }
+      ],
+      "evidenceSourceIds": [
+        "U95-S02",
+        "U95-S03",
+        "U95-S04"
+      ],
+      "activationConditions": [
+        "완성 의복/수건의 현재 착용·사용 상태와 실제 작업 조건을 작성한다.",
+        "종이와 직물 예산을 교환하거나 조각 양만으로 형상 적합성을 확정하지 않는다."
+      ],
+      "authoredStages": [
+        "원형 기능과 재료 회수의 선택을 기록한다.",
+        "첫 불가역 단계 후 원래 의복 기능을 해제/취소만으로 복원하지 않는다.",
+        "도구의 동일 ID를 유지하며 도구 사용과 재료 소모를 구별한다."
+      ],
+      "lossAndRecoveryPolicy": [
+        "손실/미회수 부분과 사용할 수 있는 조각을 구별한다.",
+        "도구의 정량 마모는 미정이며 이번 예시에서 남는다고 영구 무마모로 채택하지 않는다.",
+        "직물 조각을 끈·거즈·새 의복으로 자동 승격하지 않는다."
+      ],
+      "generalParameters": {
+        "durationSeconds": null,
+        "yield": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "quantitativeToolWear": null
+      },
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "identityPolicy": "원천 자산/부분·진행물·결과·설치된 보조품·회수 이력을 연결한다. 같은 물질 부분을 둘 이상의 보유/소모 상태에 전량 중복 계상하지 않는다.",
+      "sameAssetCompatibleRolesAllowed": true,
+      "physicalFeasibilityDistinctFromPermission": true,
+      "evidenceUseLimit": "공식 자료의 구별을 참고한 H 과정이다. 아래 단계/시간/수율은 원작의 현재 동작이나 현실 물성·안전성을 측정한 값이 아니다."
+    },
+    {
+      "id": "process.quick-clear",
+      "label": "현재 사용에서 빠르게 제거",
+      "operation": "quick_clear",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box",
+          "role": "input",
+          "condition": "실제 내용물이 별도 위치로 옮겨진 명시 상자",
+          "epistemic": "H"
+        }
+      ],
+      "evidenceSourceIds": [
+        "U95-S01"
+      ],
+      "activationConditions": [
+        "내용물을 먼저 실제로 이전하고 다음 보관 위치를 유지한다.",
+        "해당 작성 사례의 공간 확보와 자원 회수의 비용 차이를 비교한다."
+      ],
+      "authoredStages": [
+        "제거 전에 내용물의 실제 위치를 확인한다.",
+        "제거 완료와 회수 결과물 획득을 구별한다."
+      ],
+      "lossAndRecoveryPolicy": [
+        "빠른 제거의 회수 가능량은 사례에서 0으로 작성한다. 일반적으로 모든 파괴의 회수량이0이라는 현실 규칙이 아니다.",
+        "원천 예산은 손실/미회수에 남기며 실제 물리량 소멸을 증명한 것으로 쓰지 않는다."
+      ],
+      "generalParameters": {
+        "durationSeconds": null,
+        "yield": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "quantitativeToolWear": null
+      },
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "identityPolicy": "원천 자산/부분·진행물·결과·설치된 보조품·회수 이력을 연결한다. 같은 물질 부분을 둘 이상의 보유/소모 상태에 전량 중복 계상하지 않는다.",
+      "sameAssetCompatibleRolesAllowed": true,
+      "physicalFeasibilityDistinctFromPermission": true,
+      "evidenceUseLimit": "공식 자료의 구별을 참고한 H 과정이다. 아래 단계/시간/수율은 원작의 현재 동작이나 현실 물성·안전성을 측정한 값이 아니다."
+    },
+    {
+      "id": "process.wrap-and-fix",
+      "label": "수건 감싸기와 유한 보조품 설치",
+      "operation": "temporary_role_with_consumable",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "household-supply.towel",
+          "role": "carrier",
+          "condition": "같은 수건의 감싸기/해제 상태",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "maintenance.repair-tape",
+          "role": "consumable",
+          "condition": "현재 적합한 미사용 부분을 실제 설치/소모",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box",
+          "role": "target",
+          "condition": "작성된 포장 대상의 실제 자산",
+          "epistemic": "H"
+        }
+      ],
+      "evidenceSourceIds": [
+        "U95-S02",
+        "U95-S04"
+      ],
+      "activationConditions": [
+        "감싸는 형상·현재 상태·대상과 작업장 조건을 명시한다.",
+        "원래 수건과 테이프 부분을 구별하며 같은 양을 여러 역할에 각각 전량 사용하지 않는다."
+      ],
+      "authoredStages": [
+        "수건의 역할/위치를 바꾸며 같은 자산을 유지한다.",
+        "실제로 쓴 테이프 부분을 원천 잔량에서 설치 중 상태로 연결한다."
+      ],
+      "lossAndRecoveryPolicy": [
+        "수건 역할은 가역 후보지만 함께 쓴 보조품은 자동 환불되지 않는다.",
+        "양립 가능한 동시 역할은 허용하되 같은 부분·점유·효과의 중복을 막는다."
+      ],
+      "generalParameters": {
+        "durationSeconds": null,
+        "yield": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "quantitativeToolWear": null
+      },
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "identityPolicy": "원천 자산/부분·진행물·결과·설치된 보조품·회수 이력을 연결한다. 같은 물질 부분을 둘 이상의 보유/소모 상태에 전량 중복 계상하지 않는다.",
+      "sameAssetCompatibleRolesAllowed": true,
+      "physicalFeasibilityDistinctFromPermission": true,
+      "evidenceUseLimit": "공식 자료의 구별을 참고한 H 과정이다. 아래 단계/시간/수율은 원작의 현재 동작이나 현실 물성·안전성을 측정한 값이 아니다."
+    },
+    {
+      "id": "process.release-and-limited-recovery",
+      "label": "해제와 명시된 제한 재사용 부분 회수",
+      "operation": "release_and_recover",
+      "epistemic": "H",
+      "definitionRefs": [
+        {
+          "kind": "item_variant",
+          "id": "household-supply.towel",
+          "role": "carrier",
+          "condition": "해제 후 같은 수건의 상태/위치 유지",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "maintenance.repair-tape",
+          "role": "input",
+          "condition": "이미 설치된 실제 부분",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "maintenance.repair-tape",
+          "role": "recovered_same_definition",
+          "condition": "새 완제품 롤이 아닌 원천이 있는 사용 부분의 상태",
+          "epistemic": "H"
+        },
+        {
+          "kind": "item_variant",
+          "id": "storage-box.box",
+          "role": "target",
+          "condition": "실제로 해제하는 대상",
+          "epistemic": "H"
+        }
+      ],
+      "evidenceSourceIds": [
+        "U95-S02",
+        "U95-S03"
+      ],
+      "activationConditions": [
+        "실제로 남은 설치 부분과 회수 조건을 확인한다.",
+        "원래 롤의 새 잔량과 제한 재사용 조각을 다르게 표시한다."
+      ],
+      "authoredStages": [
+        "해제와 회수를 완료한 부분만 실제 위치/상태를 갱신한다.",
+        "제한 재사용 가능 부분·손실/미회수·미사용 원천을 분리한다."
+      ],
+      "lossAndRecoveryPolicy": [
+        "역할 해제만으로 이미 쓴 보조품을 전량 환불하지 않는다.",
+        "같은 기존 테이프 정의를 참조해도 새것/사용조각의 적합 상태는 다르다.",
+        "회수 과정 자체의 시간·손상·미회수와 원형 복원을 구별한다."
+      ],
+      "generalParameters": {
+        "durationSeconds": null,
+        "yield": null,
+        "effectAmount": null,
+        "successProbability": null,
+        "quantitativeToolWear": null
+      },
+      "runtimeAdoption": false,
+      "executableRule": false,
+      "identityPolicy": "원천 자산/부분·진행물·결과·설치된 보조품·회수 이력을 연결한다. 같은 물질 부분을 둘 이상의 보유/소모 상태에 전량 중복 계상하지 않는다.",
+      "sameAssetCompatibleRolesAllowed": true,
+      "physicalFeasibilityDistinctFromPermission": true,
+      "evidenceUseLimit": "공식 자료의 구별을 참고한 H 과정이다. 아래 단계/시간/수율은 원작의 현재 동작이나 현실 물성·안전성을 측정한 값이 아니다."
+    }
+  ],
+  "paperCases": [
+    {
+      "id": "U95-RP01",
+      "label": "준비 후 취소: 재료 변화 없음, 시간은 유지",
+      "epistemic": "H",
+      "caseType": "authored_static_comparison",
+      "processIds": [
+        "process.paper-fragments"
+      ],
+      "primaryProcessId": "process.paper-fragments",
+      "materialBudget": {
+        "materialKind": "paper",
+        "unitId": "U95-RP01.paper-portion",
+        "total": 4,
+        "realWorldMassEquivalent": null,
+        "meaning": "이 사례 안에서만 사용하는 합성 회수 예산. 질량·원형 개수·다른 사례/재료 계열의 화폐가 아니다."
+      },
+      "assets": [
+        {
+          "id": "B1",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "paper-record.manual"
+          },
+          "role": "source"
+        }
+      ],
+      "sourceAssetId": "B1",
+      "originalFunctionRestorationForbiddenAfterIrreversibleChange": true,
+      "generalRuleAdoption": false,
+      "executedInProduct": false,
+      "stateSimulatorExecuted": false,
+      "observedParticipants": 0,
+      "priorSetupTimeTicks": 0,
+      "snapshots": [
+        {
+          "id": "RP01.initial",
+          "branch": "main",
+          "previousSnapshotId": null,
+          "stage": "unstarted",
+          "elapsedTicks": 0,
+          "totalSpentTicks": 0,
+          "materialKind": "paper",
+          "unitId": "U95-RP01.paper-portion",
+          "quantities": {
+            "originalRemaining": 4,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {},
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP01.prepared",
+          "branch": "main",
+          "previousSnapshotId": "RP01.initial",
+          "stage": "prepared",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP01.paper-portion",
+          "quantities": {
+            "originalRemaining": 4,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {},
+          "contentsLocations": {},
+          "activeReservation": true,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP01.cancelled",
+          "branch": "main",
+          "previousSnapshotId": "RP01.prepared",
+          "stage": "cancelled_before_change",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP01.paper-portion",
+          "quantities": {
+            "originalRemaining": 4,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {},
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "reservation_released_material_unchanged"
+        }
+      ],
+      "authoredChecks": [
+        {
+          "kind": "budget_equal",
+          "snapshots": [
+            "RP01.initial",
+            "RP01.prepared",
+            "RP01.cancelled"
+          ]
+        },
+        {
+          "kind": "elapsed_equals",
+          "snapshot": "RP01.cancelled",
+          "value": 1
+        },
+        {
+          "kind": "reservation_released",
+          "snapshot": "RP01.cancelled"
+        }
+      ]
+    },
+    {
+      "id": "U95-RP02",
+      "label": "종이 분해 중단과 재개: 원형 읽기 상실과 지식 보존",
+      "epistemic": "H",
+      "caseType": "authored_static_comparison",
+      "processIds": [
+        "process.paper-fragments"
+      ],
+      "primaryProcessId": "process.paper-fragments",
+      "materialBudget": {
+        "materialKind": "paper",
+        "unitId": "U95-RP02.paper-portion",
+        "total": 4,
+        "realWorldMassEquivalent": null,
+        "meaning": "이 사례 안에서만 사용하는 합성 회수 예산. 질량·원형 개수·다른 사례/재료 계열의 화폐가 아니다."
+      },
+      "assets": [
+        {
+          "id": "B2",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "paper-record.manual"
+          },
+          "role": "source"
+        },
+        {
+          "id": "CUT2",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "hand-tool.cut"
+          },
+          "role": "tool"
+        },
+        {
+          "id": "P2",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "recovered-material.paper-fragment"
+          },
+          "role": "output"
+        }
+      ],
+      "sourceAssetId": "B2",
+      "originalFunctionRestorationForbiddenAfterIrreversibleChange": true,
+      "generalRuleAdoption": false,
+      "executedInProduct": false,
+      "stateSimulatorExecuted": false,
+      "observedParticipants": 0,
+      "priorSetupTimeTicks": 0,
+      "snapshots": [
+        {
+          "id": "RP02.initial",
+          "branch": "main",
+          "previousSnapshotId": null,
+          "stage": "intact",
+          "elapsedTicks": 0,
+          "totalSpentTicks": 0,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 4,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP02.first-change",
+          "branch": "main",
+          "previousSnapshotId": "RP02.initial",
+          "stage": "partly_transformed",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 2,
+            "usableOutput": 1,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": true,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP02.paused",
+          "branch": "main",
+          "previousSnapshotId": "RP02.first-change",
+          "stage": "paused_workpiece",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 2,
+            "usableOutput": 1,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP02.completed",
+          "branch": "main",
+          "previousSnapshotId": "RP02.paused",
+          "stage": "completed",
+          "elapsedTicks": 3,
+          "totalSpentTicks": 3,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 3,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_output_three_loss_one"
+        }
+      ],
+      "contentPolicy": "첫 변형 후 이 사례의 원형 매뉴얼은 읽기 불가다. 이미 학습한 K는 유지하며 조각의 내용 접근은 별도 상태다. 모든 책의 첫 손상이 읽기 전체를 없앤다는 일반 규칙이 아니다.",
+      "outputProfile": {
+        "materialProfile": "authored_paper",
+        "shapeProfile": "case_specific_fragments",
+        "condition": "authored_usable",
+        "originAssetId": "B2",
+        "contentAccess": "partial_or_unknown_not_blank_by_default",
+        "originPortion": {
+          "unitId": "U95-RP02.paper-portion",
+          "sourceAssetId": "B2",
+          "compartment": "usableOutput",
+          "quantityLocation": "각 snapshot.quantities.usableOutput에 명시한 같은 계열의 회수 예산 부분"
+        }
+      },
+      "authoredChecks": [
+        {
+          "kind": "budget_equal",
+          "snapshots": [
+            "RP02.first-change",
+            "RP02.paused"
+          ]
+        },
+        {
+          "kind": "knowledge_equal",
+          "snapshots": [
+            "RP02.initial",
+            "RP02.first-change",
+            "RP02.paused",
+            "RP02.completed"
+          ]
+        },
+        {
+          "kind": "elapsed_equals",
+          "snapshot": "RP02.completed",
+          "value": 3
+        },
+        {
+          "kind": "expected_quantities",
+          "snapshot": "RP02.completed",
+          "value": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 3,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "U95-RP03",
+      "label": "직물 분해: 결과4/손실2, 도구 동일성 유지",
+      "epistemic": "H",
+      "caseType": "authored_static_comparison",
+      "processIds": [
+        "process.textile-fragments"
+      ],
+      "primaryProcessId": "process.textile-fragments",
+      "materialBudget": {
+        "materialKind": "textile",
+        "unitId": "U95-RP03.textile-portion",
+        "total": 6,
+        "realWorldMassEquivalent": null,
+        "meaning": "이 사례 안에서만 사용하는 합성 회수 예산. 질량·원형 개수·다른 사례/재료 계열의 화폐가 아니다."
+      },
+      "assets": [
+        {
+          "id": "F3",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "midlayer.fleece"
+          },
+          "role": "source"
+        },
+        {
+          "id": "CUT3",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "hand-tool.cut"
+          },
+          "role": "tool"
+        },
+        {
+          "id": "T3",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "recovered-material.textile-fragment"
+          },
+          "role": "output"
+        }
+      ],
+      "sourceAssetId": "F3",
+      "originalFunctionRestorationForbiddenAfterIrreversibleChange": true,
+      "generalRuleAdoption": false,
+      "executedInProduct": false,
+      "stateSimulatorExecuted": false,
+      "observedParticipants": 0,
+      "priorSetupTimeTicks": 0,
+      "snapshots": [
+        {
+          "id": "RP03.initial",
+          "branch": "main",
+          "previousSnapshotId": null,
+          "stage": "intact",
+          "elapsedTicks": 0,
+          "totalSpentTicks": 0,
+          "materialKind": "textile",
+          "unitId": "U95-RP03.textile-portion",
+          "quantities": {
+            "originalRemaining": 6,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT3": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP03.first-change",
+          "branch": "main",
+          "previousSnapshotId": "RP03.initial",
+          "stage": "partly_transformed",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "textile",
+          "unitId": "U95-RP03.textile-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 6,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT3": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": true,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP03.completed",
+          "branch": "main",
+          "previousSnapshotId": "RP03.first-change",
+          "stage": "completed",
+          "elapsedTicks": 3,
+          "totalSpentTicks": 3,
+          "materialKind": "textile",
+          "unitId": "U95-RP03.textile-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 4,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 2
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT3": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_output_four_loss_two"
+        }
+      ],
+      "outputProfile": {
+        "materialProfile": "authored_textile",
+        "shapeProfile": "case_specific_fragments",
+        "condition": "authored_usable",
+        "originAssetId": "F3",
+        "contentAccess": null,
+        "originPortion": {
+          "unitId": "U95-RP03.textile-portion",
+          "sourceAssetId": "F3",
+          "compartment": "usableOutput",
+          "quantityLocation": "각 snapshot.quantities.usableOutput에 명시한 같은 계열의 회수 예산 부분"
+        }
+      },
+      "toolPolicy": "CUT3은 같은 ID로 남는다. 정량 마모/수명은 미확인이며 영구 무마모를 채택한 것이 아니다.",
+      "authoredChecks": [
+        {
+          "kind": "tool_identity_preserved",
+          "assetId": "CUT3",
+          "snapshots": [
+            "RP03.initial",
+            "RP03.first-change",
+            "RP03.completed"
+          ]
+        },
+        {
+          "kind": "expected_quantities",
+          "snapshot": "RP03.completed",
+          "value": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 4,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "U95-RP04",
+      "label": "같은 상자의 빠른 제거와 재료 분해 비교",
+      "epistemic": "H",
+      "caseType": "authored_static_comparison",
+      "processIds": [
+        "process.quick-clear",
+        "process.paper-fragments"
+      ],
+      "primaryProcessId": "process.quick-clear",
+      "materialBudget": {
+        "materialKind": "paper",
+        "unitId": "U95-RP04.paper-portion",
+        "total": 4,
+        "realWorldMassEquivalent": null,
+        "meaning": "이 사례 안에서만 사용하는 합성 회수 예산. 질량·원형 개수·다른 사례/재료 계열의 화폐가 아니다."
+      },
+      "assets": [
+        {
+          "id": "BOX4",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "storage-box.box"
+          },
+          "role": "source"
+        },
+        {
+          "id": "C4-book",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "leisure.book"
+          },
+          "role": "contents"
+        },
+        {
+          "id": "C4-towel",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "household-supply.towel"
+          },
+          "role": "contents"
+        },
+        {
+          "id": "P4",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "recovered-material.paper-fragment"
+          },
+          "role": "output"
+        },
+        {
+          "id": "CUT4",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "hand-tool.cut"
+          },
+          "role": "tool"
+        }
+      ],
+      "sourceAssetId": "BOX4",
+      "originalFunctionRestorationForbiddenAfterIrreversibleChange": true,
+      "generalRuleAdoption": false,
+      "executedInProduct": false,
+      "stateSimulatorExecuted": false,
+      "observedParticipants": 0,
+      "priorSetupTimeTicks": 1,
+      "snapshots": [
+        {
+          "id": "RP04.fast-start",
+          "branch": "fast",
+          "previousSnapshotId": null,
+          "stage": "emptied_box",
+          "elapsedTicks": 0,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP04.paper-portion",
+          "quantities": {
+            "originalRemaining": 4,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT4": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {
+            "C4-book": "separate_storage",
+            "C4-towel": "separate_storage"
+          },
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP04.fast-end",
+          "branch": "fast",
+          "previousSnapshotId": "RP04.fast-start",
+          "stage": "removed",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 2,
+          "materialKind": "paper",
+          "unitId": "U95-RP04.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 4
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "removed_from_use",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT4": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {
+            "C4-book": "separate_storage",
+            "C4-towel": "separate_storage"
+          },
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "space_cleared_no_recovered_material"
+        },
+        {
+          "id": "RP04.recover-start",
+          "branch": "recover",
+          "previousSnapshotId": null,
+          "stage": "emptied_box",
+          "elapsedTicks": 0,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP04.paper-portion",
+          "quantities": {
+            "originalRemaining": 4,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT4": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {
+            "C4-book": "separate_storage",
+            "C4-towel": "separate_storage"
+          },
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP04.recover-end",
+          "branch": "recover",
+          "previousSnapshotId": "RP04.recover-start",
+          "stage": "completed",
+          "elapsedTicks": 3,
+          "totalSpentTicks": 4,
+          "materialKind": "paper",
+          "unitId": "U95-RP04.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 3,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {
+            "CUT4": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {
+            "C4-book": "separate_storage",
+            "C4-towel": "separate_storage"
+          },
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "space_cleared_with_recovered_material"
+        }
+      ],
+      "preparationPolicy": "타이머 비교 전에 내용물 두 개를 별도 보관지로 실제 이전한 공통 준비비용1을 작성했다. 비교 작업은 빠른 제거1/분해3이며 총 지출은 각각2/4다. 내용물 이동을 무료 또는 자동으로 처리하지 않는다.",
+      "outputProfile": {
+        "materialProfile": "authored_cardboard",
+        "shapeProfile": "case_specific_fragments",
+        "condition": "authored_usable",
+        "originAssetId": "BOX4",
+        "contentAccess": "no_content_claim",
+        "originPortion": {
+          "unitId": "U95-RP04.paper-portion",
+          "sourceAssetId": "BOX4",
+          "compartment": "usableOutput",
+          "quantityLocation": "각 snapshot.quantities.usableOutput에 명시한 같은 계열의 회수 예산 부분"
+        }
+      },
+      "authoredChecks": [
+        {
+          "kind": "contents_locations_equal",
+          "snapshots": [
+            "RP04.fast-start",
+            "RP04.fast-end",
+            "RP04.recover-start",
+            "RP04.recover-end"
+          ]
+        },
+        {
+          "kind": "elapsed_equals",
+          "snapshot": "RP04.fast-end",
+          "value": 1
+        },
+        {
+          "kind": "elapsed_equals",
+          "snapshot": "RP04.recover-end",
+          "value": 3
+        },
+        {
+          "kind": "expected_quantities",
+          "snapshot": "RP04.fast-end",
+          "value": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 4
+          }
+        },
+        {
+          "kind": "expected_quantities",
+          "snapshot": "RP04.recover-end",
+          "value": {
+            "originalRemaining": 0,
+            "workInProgress": 0,
+            "usableOutput": 3,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "U95-RP05",
+      "label": "수건 해제와 테이프의 제한 회수: 새것 잔량과 사용 조각 구별",
+      "epistemic": "H",
+      "caseType": "authored_static_comparison",
+      "processIds": [
+        "process.wrap-and-fix",
+        "process.release-and-limited-recovery"
+      ],
+      "primaryProcessId": "process.wrap-and-fix",
+      "materialBudget": {
+        "materialKind": "tape",
+        "unitId": "U95-RP05.tape-portion",
+        "total": 3,
+        "realWorldMassEquivalent": null,
+        "meaning": "이 사례 안에서만 사용하는 합성 회수 예산. 질량·원형 개수·다른 사례/재료 계열의 화폐가 아니다."
+      },
+      "assets": [
+        {
+          "id": "ROLL5",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "maintenance.repair-tape"
+          },
+          "role": "source"
+        },
+        {
+          "id": "W5",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "household-supply.towel"
+          },
+          "role": "carrier"
+        },
+        {
+          "id": "BOX5",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "storage-box.box"
+          },
+          "role": "target"
+        }
+      ],
+      "sourceAssetId": "ROLL5",
+      "originalFunctionRestorationForbiddenAfterIrreversibleChange": false,
+      "generalRuleAdoption": false,
+      "executedInProduct": false,
+      "stateSimulatorExecuted": false,
+      "observedParticipants": 0,
+      "priorSetupTimeTicks": 0,
+      "snapshots": [
+        {
+          "id": "RP05.initial",
+          "branch": "main",
+          "previousSnapshotId": null,
+          "stage": "uninstalled",
+          "elapsedTicks": 0,
+          "totalSpentTicks": 0,
+          "materialKind": "tape",
+          "unitId": "U95-RP05.tape-portion",
+          "quantities": {
+            "originalRemaining": 3,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": false,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {},
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {
+            "W5": {
+              "location": "storage",
+              "role": "available_towel",
+              "condition": "authored_usable"
+            },
+            "BOX5": {
+              "location": "workplace",
+              "role": "target",
+              "condition": "unchanged"
+            }
+          },
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP05.installed",
+          "branch": "main",
+          "previousSnapshotId": "RP05.initial",
+          "stage": "installed",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "tape",
+          "unitId": "U95-RP05.tape-portion",
+          "quantities": {
+            "originalRemaining": 1,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 2,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 0
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": null,
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {},
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {
+            "W5": {
+              "location": "BOX5",
+              "role": "wrapping",
+              "condition": "used_history_retained"
+            },
+            "BOX5": {
+              "location": "workplace",
+              "role": "wrapped_target",
+              "condition": "unchanged"
+            }
+          },
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP05.released",
+          "branch": "main",
+          "previousSnapshotId": "RP05.installed",
+          "stage": "released_with_limited_recovery",
+          "elapsedTicks": 2,
+          "totalSpentTicks": 2,
+          "materialKind": "tape",
+          "unitId": "U95-RP05.tape-portion",
+          "quantities": {
+            "originalRemaining": 1,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 1,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": true,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "storage",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [],
+          "toolStates": {},
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {
+            "W5": {
+              "location": "storage",
+              "role": "released_towel",
+              "condition": "used_history_retained"
+            },
+            "BOX5": {
+              "location": "workplace",
+              "role": "target",
+              "condition": "unchanged"
+            }
+          },
+          "outcome": "fresh_one_limited_used_one_loss_one"
+        }
+      ],
+      "compartmentMeaning": {
+        "originalRemaining": "원래 롤의 미사용 새것",
+        "installed": "실제로 설치된 부분",
+        "recoveredLimited": "같은 기존 정의를 참조하지만 제한 재사용 상태인 원천 부분"
+      },
+      "recoveredPart": {
+        "definitionRef": {
+          "kind": "item_variant",
+          "id": "maintenance.repair-tape"
+        },
+        "originAssetId": "ROLL5",
+        "condition": "used_fragment_limited_reuse",
+        "fresh": false,
+        "newWholeRoll": false,
+        "eligibleTaskClasses": [
+          "authored_low_requirement_task"
+        ],
+        "physicalPerformance": null,
+        "originPortion": {
+          "unitId": "U95-RP05.tape-portion",
+          "sourceAssetId": "ROLL5",
+          "compartment": "recoveredLimited",
+          "quantityLocation": "각 snapshot.quantities.recoveredLimited의 제한 재사용 부분"
+        }
+      },
+      "nextTask": {
+        "requiredCondition": "fresh",
+        "requiredPortions": 2,
+        "compatibleAvailablePortions": 1,
+        "meetsRequirement": false,
+        "reason": "제한 재사용 조각을 새것 잔량에 더하지 않는다. 이 과제의 새것2 요구는 H이며 실제 테이프 물성 기준이 아니다."
+      },
+      "authoredChecks": [
+        {
+          "kind": "durable_identity_preserved",
+          "assetId": "W5",
+          "snapshots": [
+            "RP05.initial",
+            "RP05.installed",
+            "RP05.released"
+          ]
+        },
+        {
+          "kind": "expected_quantities",
+          "snapshot": "RP05.released",
+          "value": {
+            "originalRemaining": 1,
+            "workInProgress": 0,
+            "usableOutput": 0,
+            "installed": 0,
+            "recoveredLimited": 1,
+            "lossOrUnrecovered": 1
+          }
+        },
+        {
+          "kind": "fresh_task_shortage",
+          "snapshot": "RP05.released"
+        }
+      ]
+    },
+    {
+      "id": "U95-RP06",
+      "label": "남겨 둔 진행물의 재개 조건 실패",
+      "epistemic": "H",
+      "caseType": "authored_static_comparison",
+      "processIds": [
+        "process.paper-fragments"
+      ],
+      "primaryProcessId": "process.paper-fragments",
+      "materialBudget": {
+        "materialKind": "paper",
+        "unitId": "U95-RP02.paper-portion",
+        "total": 4,
+        "realWorldMassEquivalent": null,
+        "meaning": "이 사례 안에서만 사용하는 합성 회수 예산. 질량·원형 개수·다른 사례/재료 계열의 화폐가 아니다."
+      },
+      "assets": [
+        {
+          "id": "B2",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "paper-record.manual"
+          },
+          "role": "source"
+        },
+        {
+          "id": "CUT2",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "hand-tool.cut"
+          },
+          "role": "tool"
+        },
+        {
+          "id": "P2",
+          "definitionRef": {
+            "kind": "item_variant",
+            "id": "recovered-material.paper-fragment"
+          },
+          "role": "output"
+        }
+      ],
+      "sourceAssetId": "B2",
+      "originalFunctionRestorationForbiddenAfterIrreversibleChange": true,
+      "generalRuleAdoption": false,
+      "executedInProduct": false,
+      "stateSimulatorExecuted": false,
+      "observedParticipants": 0,
+      "priorSetupTimeTicks": 0,
+      "snapshots": [
+        {
+          "id": "RP06.access-start",
+          "branch": "access-blocked",
+          "previousSnapshotId": null,
+          "stage": "paused_workpiece",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 2,
+            "usableOutput": 1,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": false,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP06.access-failed",
+          "branch": "access-blocked",
+          "previousSnapshotId": "RP06.access-start",
+          "stage": "resume_failed",
+          "elapsedTicks": 2,
+          "totalSpentTicks": 2,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 2,
+            "usableOutput": 1,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": false,
+            "toolAvailable": true
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "workplace",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "access_precondition_failed"
+        },
+        {
+          "id": "RP06.tool-start",
+          "branch": "tool-missing",
+          "previousSnapshotId": null,
+          "stage": "paused_workpiece",
+          "elapsedTicks": 1,
+          "totalSpentTicks": 1,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 2,
+            "usableOutput": 1,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": false
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "elsewhere",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "authored_state"
+        },
+        {
+          "id": "RP06.tool-failed",
+          "branch": "tool-missing",
+          "previousSnapshotId": "RP06.tool-start",
+          "stage": "resume_failed",
+          "elapsedTicks": 2,
+          "totalSpentTicks": 2,
+          "materialKind": "paper",
+          "unitId": "U95-RP02.paper-portion",
+          "quantities": {
+            "originalRemaining": 0,
+            "workInProgress": 2,
+            "usableOutput": 1,
+            "installed": 0,
+            "recoveredLimited": 0,
+            "lossOrUnrecovered": 1
+          },
+          "originalFunctionAvailable": false,
+          "irreversibleChanged": true,
+          "sourceLocation": "workplace",
+          "outputLocation": "workplace",
+          "conditions": {
+            "canAccess": true,
+            "toolAvailable": false
+          },
+          "retainedKnowledgeIds": [
+            "K.read-before-work"
+          ],
+          "toolStates": {
+            "CUT2": {
+              "location": "elsewhere",
+              "condition": "authored_usable",
+              "quantitativeWear": null
+            }
+          },
+          "contentsLocations": {},
+          "activeReservation": false,
+          "durableItemStates": {},
+          "outcome": "tool_precondition_failed"
+        }
+      ],
+      "continuationOf": {
+        "caseId": "U95-RP02",
+        "snapshotId": "RP02.paused",
+        "meaning": "RP02의 작성된 진행물과 회수/손실·시간·지식을 이어 받는 두 대안 비교. 같은 실제 회차를 실행한 기록이 아니다."
+      },
+      "attemptTimePolicy": "실패한 확인/시도 비용1을 명시했다. 조건 확인 전의 무료 거절 등 다른 UX/시간 정책을 전체 행동에 강제하는 규칙은 아니다.",
+      "authoredChecks": [
+        {
+          "kind": "budget_equal",
+          "snapshots": [
+            "RP06.access-start",
+            "RP06.access-failed",
+            "RP06.tool-start",
+            "RP06.tool-failed"
+          ]
+        },
+        {
+          "kind": "blocked_resume_preserves_workpiece",
+          "pairs": [
+            [
+              "RP06.access-start",
+              "RP06.access-failed"
+            ],
+            [
+              "RP06.tool-start",
+              "RP06.tool-failed"
+            ]
+          ]
+        },
+        {
+          "kind": "knowledge_equal",
+          "snapshots": [
+            "RP06.access-start",
+            "RP06.access-failed",
+            "RP06.tool-start",
+            "RP06.tool-failed"
+          ]
+        }
+      ],
+      "outputProfileRef": {
+        "caseId": "U95-RP02",
+        "field": "outputProfile",
+        "outputAssetId": "P2"
+      }
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "U95-U01-runtime-and-instance-contract",
+      "value": null,
+      "note": "새 정의와 작성 스냅샷은 실제 자산 생성/행동·동시성·저장 엔진을 구현하지 않는다."
+    },
+    {
+      "id": "U95-U02-general-yield-and-shape",
+      "value": null,
+      "note": "일반 실제 수율·질량/부피·소요·효과·성공률과 모든 개체 적합성을 확정하지 않는다."
+    },
+    {
+      "id": "U95-U03-more-materials",
+      "value": null,
+      "note": "끈과 다른 재료 계열은 별도 구체 과제가 필요할 때만 검토한다."
+    },
+    {
+      "id": "U95-U04-human-and-rights",
+      "value": null,
+      "note": "반복 부담·이해/선택·제작량·개별 자산 재사용 권리와 실제 제품 검증은 미완료다."
+    }
+  ],
+  "validationBoundary": {
+    "staticReferenceAndSnapshotChecksOnly": true,
+    "stateSimulatorExecuted": false,
+    "gameCommandsExecuted": 0,
+    "productTestsExecuted": 0,
+    "observedParticipants": 0,
+    "worldInstancesCreated": 0,
+    "wholeCatalogueDatabaseRebuilt": false
+  }
+}

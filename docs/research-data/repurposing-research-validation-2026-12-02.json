@@ -1,0 +1,369 @@
+{
+  "version": "repurposing-research-validation-v0.1",
+  "authoredDate": "2026-12-02",
+  "baseCommit": "0751275800882318a49f14cbd8dda8637b6efb72",
+  "status": "static_research_validation_passed",
+  "input": {
+    "path": "docs/research-data/repurposing-materials-and-processes-v0.1-2026-12-02.json",
+    "sha256": "817be9e7fa017786f065f64d1943345949e54f7997513801028dc26c9198ce41"
+  },
+  "schema": {
+    "path": "docs/research-data/repurposing-research-schema.sql",
+    "sha256": "2460de54c5660697ba78d34ef10c8b3d0439162f3490b2b9c8863fbf20c2ea6e"
+  },
+  "builder": {
+    "path": "docs/research-data/build-repurposing-research-db.py",
+    "sha256": "a78188691e565e31bd046d6642c2a0f7f8cb0b62a646beda920b6559bd631b1a"
+  },
+  "output": {
+    "path": "docs/research-data/repurposing-research-v0.1-2026-12-02.sqlite",
+    "sha256": "8678294ebb09e234b4a37789088adac8f8e5eab697be4626506cf50f56fcedb2",
+    "bytes": 212992
+  },
+  "counts": {
+    "tables": 6,
+    "tableRows": {
+      "research_document": 1,
+      "definition_reference": 13,
+      "process_profile": 5,
+      "process_definition_ref": 19,
+      "paper_case": 6,
+      "case_snapshot": 21
+    },
+    "baseDatabaseDefinitionRows": 440,
+    "baseDatabaseRowsByKind": {
+      "building_form": 18,
+      "building_zone": 17,
+      "distribution_profile": 12,
+      "facility": 55,
+      "facility_assembly": 7,
+      "facility_group": 6,
+      "item_category": 12,
+      "item_component": 1,
+      "item_family": 54,
+      "item_variant": 183,
+      "mobility_service": 8,
+      "powertrain": 9,
+      "vehicle_body": 19,
+      "vehicle_variant": 39
+    },
+    "referencedExistingDefinitions": 10,
+    "newCandidateDefinitions": 3,
+    "candidateFamilies": 1,
+    "candidateVariants": 2,
+    "processProfiles": 5,
+    "processDefinitionRefOccurrences": 19,
+    "authoredPaperCases": 6,
+    "staticSnapshots": 21,
+    "declaredComparisonAssertions": 20,
+    "sourceRecords": 4,
+    "preservedBaselineFiles": 22,
+    "staticCheckRecords": 22,
+    "actualCliRejectionCases": 2
+  },
+  "checks": [
+    {
+      "id": "baseline_hashes_before",
+      "status": "pass",
+      "detail": "22 pinned files present in this working copy match before reading/loading; this is not the full remote research-data inventory"
+    },
+    {
+      "id": "fixed_research_boundaries",
+      "status": "pass",
+      "detail": "U21/D24/D25; static snapshots only; runtime/game/people counts zero"
+    },
+    {
+      "id": "source_reference_shape",
+      "status": "pass",
+      "detail": "4 source IDs and scope/limit metadata; source entailment is not checked by this program"
+    },
+    {
+      "id": "predecessor_links",
+      "status": "pass",
+      "detail": "4 supplemented U94 profiles exist; historical records unchanged"
+    },
+    {
+      "id": "candidate_scope_and_nulls",
+      "status": "pass",
+      "detail": "3 H candidates; empirical parameters remain null"
+    },
+    {
+      "id": "typed_definition_references",
+      "status": "pass",
+      "detail": "13 unique typed references resolved; base/candidate origins separated"
+    },
+    {
+      "id": "candidate_parent_references",
+      "status": "pass",
+      "detail": "Existing tools category and new family parents resolve"
+    },
+    {
+      "id": "process_scope_parameters_and_sources",
+      "status": "pass",
+      "detail": "5 H/non-executable profiles; null parameters and explicit conditions/source IDs"
+    },
+    {
+      "id": "authored_case_declarations",
+      "status": "pass",
+      "detail": "6 H authored comparisons; no engine, participant, or general-rule adoption"
+    },
+    {
+      "id": "material_budget_conservation",
+      "status": "pass",
+      "detail": "21 static snapshots sum to their own same-material/unit authored budget; not a mass claim"
+    },
+    {
+      "id": "snapshot_order_and_time",
+      "status": "pass",
+      "detail": "Predecessors stay in each branch; time is nondecreasing and includes prior setup"
+    },
+    {
+      "id": "irreversible_function_and_knowledge",
+      "status": "pass",
+      "detail": "No authored original-function restoration; learned knowledge survives physical changes"
+    },
+    {
+      "id": "asset_output_and_recovery_lineage",
+      "status": "pass",
+      "detail": "Existing support/durable/contents IDs, candidate output fields and same-source recovered tape resolve"
+    },
+    {
+      "id": "authored_comparison_assertions",
+      "status": "pass",
+      "detail": "20 declared comparison assertions evaluated against supplied snapshots"
+    },
+    {
+      "id": "continuation_preserves_prior_work",
+      "status": "pass",
+      "detail": "RP06 starts from RP02 paused source/output/budget/time/knowledge; changed access/tool location are explicit"
+    },
+    {
+      "id": "supplement_table_counts",
+      "status": "pass",
+      "detail": {
+        "research_document": 1,
+        "definition_reference": 13,
+        "process_profile": 5,
+        "process_definition_ref": 19,
+        "paper_case": 6,
+        "case_snapshot": 21
+      }
+    },
+    {
+      "id": "sqlite_integrity",
+      "status": "pass",
+      "detail": "PRAGMA integrity_check returned ok"
+    },
+    {
+      "id": "sqlite_foreign_keys",
+      "status": "pass",
+      "detail": "PRAGMA foreign_key_check returned zero rows"
+    },
+    {
+      "id": "deterministic_rebuild",
+      "status": "pass",
+      "detail": "Two fresh loads of the same input/schema produced identical SQLite bytes"
+    },
+    {
+      "id": "cli_reject_unknown_typed_id",
+      "status": "pass",
+      "detail": "Actual CLI rejected input and preserved a validated database copy and a synthetic report marker"
+    },
+    {
+      "id": "cli_reject_material_budget_growth",
+      "status": "pass",
+      "detail": "Actual CLI rejected input and preserved a validated database copy and a synthetic report marker"
+    },
+    {
+      "id": "baseline_hashes_after",
+      "status": "pass",
+      "detail": "All 22 pinned working-copy file hashes unchanged after loading and checks; remote tree preservation is checked separately"
+    }
+  ],
+  "cliRejectionCases": [
+    {
+      "id": "unknown_typed_id",
+      "exitCode": 2,
+      "expectedErrorFragment": "Unknown typed definition reference",
+      "observedError": "ERROR: Unknown typed definition reference: item_variant/unknown.u95-rejection-only",
+      "existingValidDatabaseUnchanged": true,
+      "existingReportMarkerUnchanged": true,
+      "reportFixtureMeaning": "Synthetic preservation marker; the database fixture is an actual validated output copy.",
+      "databaseSha256Before": "8678294ebb09e234b4a37789088adac8f8e5eab697be4626506cf50f56fcedb2",
+      "databaseSha256After": "8678294ebb09e234b4a37789088adac8f8e5eab697be4626506cf50f56fcedb2",
+      "reportMarkerSha256Before": "09671233ca777dcd64fbc906239e33c6ccdae65f679abac1fd5bfa0fee006b6e",
+      "reportMarkerSha256After": "09671233ca777dcd64fbc906239e33c6ccdae65f679abac1fd5bfa0fee006b6e",
+      "fixtureStoredInRepository": false
+    },
+    {
+      "id": "material_budget_growth",
+      "exitCode": 2,
+      "expectedErrorFragment": "Material budget",
+      "observedError": "ERROR: Material budget growth/loss mismatch: RP01.initial",
+      "existingValidDatabaseUnchanged": true,
+      "existingReportMarkerUnchanged": true,
+      "reportFixtureMeaning": "Synthetic preservation marker; the database fixture is an actual validated output copy.",
+      "databaseSha256Before": "8678294ebb09e234b4a37789088adac8f8e5eab697be4626506cf50f56fcedb2",
+      "databaseSha256After": "8678294ebb09e234b4a37789088adac8f8e5eab697be4626506cf50f56fcedb2",
+      "reportMarkerSha256Before": "09671233ca777dcd64fbc906239e33c6ccdae65f679abac1fd5bfa0fee006b6e",
+      "reportMarkerSha256After": "09671233ca777dcd64fbc906239e33c6ccdae65f679abac1fd5bfa0fee006b6e",
+      "fixtureStoredInRepository": false
+    }
+  ],
+  "baselineIntegrity": [
+    {
+      "path": "docs/research-data/build-catalogue-context-db.py",
+      "sha256Before": "8bbe65a8e6b4f51bc6a99ed3f083c84dae8d32d3f194c2ab6f56077b9024efa2",
+      "sha256After": "8bbe65a8e6b4f51bc6a99ed3f083c84dae8d32d3f194c2ab6f56077b9024efa2",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/build-catalogue-research-db.py",
+      "sha256Before": "7e6202f3bb8fe93b6f0f1ae00f74c633b6a4c781f8416999e6667316efcf44f0",
+      "sha256After": "7e6202f3bb8fe93b6f0f1ae00f74c633b6a4c781f8416999e6667316efcf44f0",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/building-facility-catalogue-candidates-2026-12-01.json",
+      "sha256Before": "18b36f281c96cb7a3a5cda76168f88cafcec9441f4d2a26897e9dd52a31f5976",
+      "sha256After": "18b36f281c96cb7a3a5cda76168f88cafcec9441f4d2a26897e9dd52a31f5976",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-context-validation-2026-12-02.json",
+      "sha256Before": "c2a53f48fbb69dc725cab554044fa30077940f1e67179fd23266077a546fcaa5",
+      "sha256After": "c2a53f48fbb69dc725cab554044fa30077940f1e67179fd23266077a546fcaa5",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-review-2026-12-01.json",
+      "sha256Before": "60703cccd089faebc7dbbcd7346f08e162e5dee7923b98aa7fec4085d2e36ba3",
+      "sha256After": "60703cccd089faebc7dbbcd7346f08e162e5dee7923b98aa7fec4085d2e36ba3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "sha256Before": "5cc0c53f042d890c6be1cab4ee75653796628dffa325d924f597811184a4b3d4",
+      "sha256After": "5cc0c53f042d890c6be1cab4ee75653796628dffa325d924f597811184a4b3d4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-2026-12-01.sqlite",
+      "sha256Before": "0909dd48f025a2e181f84cc0e763b8c619bec3549b6498c4ae9a66d4a1bbca15",
+      "sha256After": "0909dd48f025a2e181f84cc0e763b8c619bec3549b6498c4ae9a66d4a1bbca15",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-context-schema.sql",
+      "sha256Before": "5f35afd90b03a2596987881a4a7df2f9524ee56596bab14aecbd48660f775178",
+      "sha256After": "5f35afd90b03a2596987881a4a7df2f9524ee56596bab14aecbd48660f775178",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-extension-2026-12-01.json",
+      "sha256Before": "b979132e892909d151c2837b670259555dd8b447aa5717dcec6949e2159b73ae",
+      "sha256After": "b979132e892909d151c2837b670259555dd8b447aa5717dcec6949e2159b73ae",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-profiles-schema.sql",
+      "sha256Before": "3a5397e4e8ed54fdac4b39c8e73e5a085e2e3444559586cf47f0e6db1ee71d08",
+      "sha256After": "3a5397e4e8ed54fdac4b39c8e73e5a085e2e3444559586cf47f0e6db1ee71d08",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-schema.sql",
+      "sha256Before": "7d919b623ee8a738fb61d6f206f47f5da7cdc5880823bb42f1fe5a61554a2a85",
+      "sha256After": "7d919b623ee8a738fb61d6f206f47f5da7cdc5880823bb42f1fe5a61554a2a85",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-v0.2-2026-12-01.sqlite",
+      "sha256Before": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f",
+      "sha256After": "86b037e99b772479133f249cde6f2e88c9ccd61ede3b3d5d68a021a51e20149f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-v0.3-2026-12-02.sqlite",
+      "sha256Before": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "sha256After": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-validation-2026-12-01.json",
+      "sha256Before": "4a8efe2242117f07067cff309fd6a46a01a1f206a9dc8c4deff0253ff9e71d4f",
+      "sha256After": "4a8efe2242117f07067cff309fd6a46a01a1f206a9dc8c4deff0253ff9e71d4f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-research-validation-v0.2-2026-12-01.json",
+      "sha256Before": "9e4f43b6f0bf24635dea5292425853aa2808489d11e8f61c34220dc3fed2e6f1",
+      "sha256After": "9e4f43b6f0bf24635dea5292425853aa2808489d11e8f61c34220dc3fed2e6f1",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/catalogue-specification-profiles-v0.1-2026-12-01.json",
+      "sha256Before": "99aa6b9bdf171d06f6e784f15ff6e4994412441b5e4ff6218caac011cc036c4f",
+      "sha256After": "99aa6b9bdf171d06f6e784f15ff6e4994412441b5e4ff6218caac011cc036c4f",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/facility-context-bindings-v0.1-2026-12-02.json",
+      "sha256Before": "48e0d6e698795a06e90167a336509e95be5437add06c79df24194ea0658366b4",
+      "sha256After": "48e0d6e698795a06e90167a336509e95be5437add06c79df24194ea0658366b4",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/facility-distribution-candidates-2026-12-01.json",
+      "sha256Before": "b7013b931dfb9efbc633cc3752a7c14ef1629bfd6b438e8f71c7a954a6330dbd",
+      "sha256After": "b7013b931dfb9efbc633cc3752a7c14ef1629bfd6b438e8f71c7a954a6330dbd",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/item-catalogue-candidates-v0.3-2026-12-01.json",
+      "sha256Before": "74699ec85c68b413eccffb5ccdd85478c4795308a76f4032de45a663ee007c68",
+      "sha256After": "74699ec85c68b413eccffb5ccdd85478c4795308a76f4032de45a663ee007c68",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/item-repurposing-contracts-v0.1-2026-12-02.json",
+      "sha256Before": "8301987302e9ab8545dabeb8bbc431290a3bfe3bba3bb5337ec0c45852ef2816",
+      "sha256After": "8301987302e9ab8545dabeb8bbc431290a3bfe3bba3bb5337ec0c45852ef2816",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/item-repurposing-review-2026-12-02.json",
+      "sha256Before": "8045097f6f1805a030a68fb140f14243343c8f079b25b18dc573b97197f3b0a3",
+      "sha256After": "8045097f6f1805a030a68fb140f14243343c8f079b25b18dc573b97197f3b0a3",
+      "unchanged": true
+    },
+    {
+      "path": "docs/research-data/mobility-catalogue-candidates-2026-12-01.json",
+      "sha256Before": "017e225a0579ca61719ef8b1fdd7dc573ad955c15a78d0751e4d2ceafafa4332",
+      "sha256After": "017e225a0579ca61719ef8b1fdd7dc573ad955c15a78d0751e4d2ceafafa4332",
+      "unchanged": true
+    }
+  ],
+  "execution": {
+    "portableCommand": "python docs/research-data/build-repurposing-research-db.py --repo-root . --check-rejections",
+    "regenerateExistingSupplement": "add --force",
+    "sourceEntailmentAutomaticallyChecked": false,
+    "externalCodeCopied": false,
+    "absoluteExecutionPathsStoredInDatabase": false,
+    "executionTimestampsStoredInDatabase": false,
+    "productTestsExecuted": 0,
+    "stateSimulatorExecuted": false,
+    "gameCommandsExecuted": 0,
+    "observedParticipants": 0,
+    "wholeCatalogueDatabaseRebuilt": false,
+    "baselineDatabaseModified": false,
+    "baselinePreservationScope": "22 pinned files present in this working copy; not the full remote research-data inventory. Remote tree preservation is checked separately.",
+    "remoteTreePreservationCheckedByThisBuilder": false
+  },
+  "limits": [
+    "Only authored references, constraints and snapshots were checked; no action execution or generated transitions.",
+    "Case budgets/ticks are authored integers, not real-world mass, empirical yield, physical safety or original-game values.",
+    "Four source records are checked structurally; their claims and interpretation require the accompanying research review.",
+    "The base catalogue still has 440 definitions, 183 item variants and 54 item families; the three candidates are a separate supplement."
+  ]
+}
