@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U99 (2026-12-02 KST):** [연구80](docs/80-material-component-resource-lineage-study.md) · [원천 JSON](docs/research-data/material-component-resource-lineage-v0.1-2026-12-02.json). [U98 연구79](docs/79-repair-maintenance-functional-recovery-study.md)의 수리7계약/8사례(188미정 유지)에 이어 23규칙/661판정/225고유 대상의 원천·부품 연구 경로, 6프로필·10후보, 10작성 사례(정상4/거부6)를 검토했다. 원래 정의/판정/DB 유지. 내부 전원·약품 성분 회수14판정은 초기 범위 제외 권고(미승인). 다음은 T01~03/T06의 자산/원천 예약·경쟁·부분 완료·저장이다. 제품 채택/구현 없음.
+**최신 연구 U100 (2026-12-02 KST):** [연구81](docs/81-world-state-event-and-reservation-study.md) · [독립 실행 결과](experiments/u100-world-state-results.json). 기존 Core를 읽고 이벤트/예약·실제 개체 이전, 부분 작업·취소, 저장 경계의 독립 JS 연구 모델을 작성했다. 20/20 명명 검사, 11 저장 경계, 72 경쟁 조합을 격리 JS 환경에서 실행했다. 제품 코드/테스트/DB 변경 없음. Node CLI/CI·성능/실사용 검증은 남는다. T01~03/T06/T10 미완료와 제품 동결 유지. 다음은 큐/시간 처리 및 규모별 비용 대조.
+
+**선행 연구 U99 (2026-12-02 KST):** [연구80](docs/80-material-component-resource-lineage-study.md) · [원천 JSON](docs/research-data/material-component-resource-lineage-v0.1-2026-12-02.json). [U98 연구79](docs/79-repair-maintenance-functional-recovery-study.md)의 수리7계약/8사례(188미정 유지)에 이어 23규칙/661판정/225고유 대상의 원천·부품 연구 경로, 6프로필·10후보, 10작성 사례(정상4/거부6)를 검토했다. 원래 정의/판정/DB 유지. 내부 전원·약품 성분 회수14판정은 초기 범위 제외 권고(미승인). 다음은 T01~03/T06의 자산/원천 예약·경쟁·부분 완료·저장이다. 제품 채택/구현 없음.
 
 **선행 연구 U97 (2026-12-02 KST):** [내용물·구성품 회수와 행동 후 기능·공간 연구78](docs/78-action-outcomes-contents-and-space-study.md)은 U96의 미정31규칙/1,119판정을 여섯 주원인으로 전수 분류하고, 실제 인출·채운 용기 이동·구성품 해제·빈 포장·파괴와 잔류 이동·텐트 접기의7과제를 구체화한다. 8개 작성 사례에서 같은 물건의 위치·기능·목적별 공간 사용을 대조했다. 원형 파괴와 공간 사용 완료를 나누고, 같은 수면 공간 목표까지의 비용이 잔해 운반 조건에 따라 뒤집히는 반례를 작성했다. [분류 장부](docs/research-data/action-unresolved-register-v0.1-2026-12-02.json)와 [보충 연구 DB](docs/research-data/action-outcome-research-v0.1-2026-12-02.sqlite)는 원본 미정과 기존 정의를 보존한다. 이번 좁은 과제 작성은 전체 행동 가능 판정이나 제품 구현·실제 플레이 검증이 아니다.
 

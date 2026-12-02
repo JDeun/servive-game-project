@@ -1,0 +1,36 @@
+import {createLab} from './u100-world-state-lab.mjs';
+function runSuite(createLab){
+ const lab=createLab(),tests=[],equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),assert=(b,m)=>{if(!b)throw Error(m)};
+ const test=(id,fn)=>{try{fn();tests.push({id,status:"pass"});}catch(e){tests.push({id,status:"fail",reason:String(e)});}};
+ const get=(s,id)=>s.assets.find(x=>x.id===id),act=(s,id)=>s.actions.find(x=>x.id===id);
+ const start=(id,actor,at,duration,policy="recheck",type="pickup",extra={})=>({kind:"start",id,actor,at,duration,policy,type,asset:"bottle",...extra});
+ const run=events=>lab.drain(lab.enqueue(lab.init(),events));
+ const repair=(id="r",at=1)=>start(id,"P",at,2,"reserve","repair",{asset:"tool",input:"input"});
+ test("01_completion_recheck_npc_wins",()=>{const s=run([start("p","P",1,5),start("n","N",2,1)]);assert(get(s,"bottle").location==="actor:N"&&act(s,"p").reason==="asset_changed","race");});
+ test("02_reservation_blocks_competing_task",()=>{const s=run([start("p","P",1,5,"reserve"),start("n","N",2,1)]);assert(get(s,"bottle").location==="actor:P"&&act(s,"n").reason==="reserved_by_other"&&get(s,"bottle").lock===null,"reservation");});
+ test("03_same_tick_sequence_not_player_priority",()=>{const s=run([start("n","N",1,2),start("p","P",1,2)]);assert(get(s,"bottle").location==="actor:N"&&act(s,"p").status==="failed","tie");});
+ test("04_hazard_before_completion",()=>{const s=run([start("p","P",1,2,"reserve"),{kind:"close",site:"shop",at:3}]);assert(act(s,"p").reason==="site_closed"&&get(s,"bottle").location==="shop"&&get(s,"bottle").lock===null,"hazard");});
+ test("05_reserved_asset_displaced",()=>{const s=run([start("p","P",1,2,"reserve"),{kind:"displace",asset:"bottle",to:"other",at:2}]);assert(act(s,"p").reason==="asset_changed"&&get(s,"bottle").location==="other","reserve not physical immunity");});
+ test("06_cancel_releases_reservation",()=>{const s=run([start("p","P",1,5,"reserve"),{kind:"cancel",action:"p",at:2},start("n","N",2,1)]);assert(act(s,"p").status==="cancelled"&&get(s,"bottle").location==="actor:N"&&s.log.some(e=>e.result==="stale_stage_ignored"),"release");});
+ test("07_cancel_before_first_stage_no_spend",()=>{const s=run([repair(),{kind:"cancel",action:"r",at:3}]);assert(get(s,"input").spent===0&&get(s,"tool").condition===2&&act(s,"r").done===0,"no early spend");});
+ test("08_partial_committed_no_refund",()=>{const s=run([repair(),{kind:"cancel",action:"r",at:4}]);assert(get(s,"input").spent===1&&get(s,"input").remaining===2&&get(s,"tool").condition===3&&get(s,"tool").charge===1&&act(s,"r").done===1,"partial");});
+ test("09_restart_uses_current_state",()=>{const s=run([repair(),{kind:"cancel",action:"r",at:4},repair("r2",5)]);assert(get(s,"input").remaining===0&&get(s,"input").spent===3&&get(s,"tool").condition===5&&act(s,"r2").status==="completed","new action not refund");});
+ test("10_partial_failure_after_closure",()=>{const s=run([repair(),{kind:"close",site:"shop",at:4}]);assert(act(s,"r").reason==="site_closed"&&act(s,"r").done===1&&get(s,"input").spent===1,"partial failure");});
+ test("11_actor_busy_rejected",()=>{const s=run([start("p","P",1,5),start("p2","P",2,1)]);assert(act(s,"p2").reason==="actor_busy"&&act(s,"p").status==="completed","actor busy");});
+ test("12_travel_no_remote_reservation",()=>{const s=run([start("move","M",1,4,"reserve","move",{destination:"shop"}),start("n","N",2,1),start("take","M",5,1,"reserve")]);assert(act(s,"move").status==="completed"&&act(s,"take").reason==="not_at_source"&&get(s,"bottle").location==="actor:N","travel race");});
+ test("13_observation_stale_until_refreshed",()=>{const s=run([{kind:"observe",actor:"P",at:1},start("n","N",2,1),{kind:"observe",actor:"P",at:4}]);assert(s.observations[0].assets.includes("bottle")&&!s.observations[1].assets.includes("bottle")&&get(s,"bottle").location==="actor:N","observation");});
+ test("14_prepublication_failure_keeps_input",()=>{const s=lab.enqueue(lab.init(),[start("p","P",1,2,"reserve")]);const raw=lab.save(s);let failed=false;try{lab.step(s,true)}catch(e){failed=String(e).includes("injected");}assert(failed&&lab.save(s)===raw&&lab.drain(s).assets[0].location==="actor:P","atomic candidate");});
+ test("15_corrupt_snapshot_duplicate_asset",()=>{const s=lab.init();s.assets.push({...s.assets[0]});let failed=false;try{lab.restore(JSON.stringify(s))}catch(e){failed=true;}assert(failed,"duplicate asset");});
+ test("16_corrupt_snapshot_missing_continuation",()=>{const s=lab.step(lab.enqueue(lab.init(),[repair()]));s.queue=[];let failed=false;try{lab.restore(JSON.stringify(s))}catch(e){failed=true;}assert(failed,"missing continuation");});
+ test("17_corrupt_snapshot_resource_budget",()=>{const s=lab.init();get(s,"input").remaining=4;let failed=false;try{lab.restore(JSON.stringify(s))}catch(e){failed=true;}assert(failed,"budget");});
+ test("18_deterministic_repeat",()=>{const ev=[repair(),start("n","N",1,3),{kind:"observe",actor:"P",at:4}];assert(equal(run(ev),run(ev)),"repeat");});
+ let boundaryCount=0;
+ test("19_save_resume_every_event_boundary",()=>{const ev=[repair(),start("n","N",1,2,"reserve"),{kind:"observe",actor:"M",at:2},{kind:"cancel",action:"r",at:4},repair("r2",5)];let s=lab.enqueue(lab.init(),ev);const final=lab.drain(s);while(true){const resumed=lab.drain(lab.restore(lab.save(s)));assert(equal(final,resumed),"boundary "+boundaryCount);boundaryCount++;if(!s.queue.length)break;s=lab.step(s);}});
+ let raceCount=0;
+ test("20_race_grid_single_owner",()=>{for(const policy of ["reserve","recheck"])for(const pa of [1,2,3])for(const na of [1,2,3])for(const pd of [1,2])for(const nd of [1,2]){const s=run([start("p","P",pa,pd,policy),start("n","N",na,nd,policy)]);assert(s.actions.filter(a=>a.status==="completed").length===1&&s.assets.filter(x=>x.id==="bottle").length===1&&get(s,"bottle").lock===null,"race grid "+raceCount);raceCount++;}});
+ const comparisons=["recheck","reserve"].map(policy=>{const s=run([start("p","P",1,5,policy),start("n","N",2,1,policy)]);return {policy,winner:get(s,"bottle").location,player:act(s,"p").status,playerEnd:act(s,"p").end,npc:act(s,"n").status,npcEnd:act(s,"n").end};});
+ return {tests,passed:tests.filter(t=>t.status==="pass").length,total:tests.length,boundaryCount,raceCount,comparisons};
+}
+const result=runSuite(createLab);
+console.log(JSON.stringify(result,null,2));
+if(result.passed!==result.total)process.exitCode=1;
