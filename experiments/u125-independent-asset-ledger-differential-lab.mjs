@@ -47,6 +47,16 @@ function lab(createEngine,fixture){
    need(["ACTIVE","TERMINAL"].includes(s.phase)&&s.phase===(s.now===cfg.horizon?"TERMINAL":"ACTIVE"),"phase");
    need(int(s.spent)&&s.spent<=cfg.budget&&int(s.injury),"spent/injury");
    need(new Set(s.lots.map(l=>l.id)).size===s.lots.length,"duplicate lot");
+   // Bind the source budgets to the frozen configuration and applied prefix.
+   // The actual allocation/depletion remains a separate invariant below.
+   const expectedLots=places.flatMap(p=>Object.entries(cfg.places[p].stock??{}).map(([k,n])=>makeLot("initial",p,k,n)));
+   for(const ev of events.slice(0,s.cursor))for(const [i,e] of ev.effects.entries()){
+    if(e.type!=="stock")continue;
+    const has=expectedLots.some(l=>l.place===e.place&&l.kind===e.item);
+    if(e.delta>0||!has)expectedLots.push(makeLot("event:"+canon([ev.id,i]),e.place,e.item,Math.max(0,e.delta)));
+   }
+   const identity=l=>({id:l.id,source:l.source,place:l.place,kind:l.kind,initial:l.initial});
+   need(eq(s.lots.map(identity),expectedLots.map(identity)),"source budget binding");
    need(new Set(s.instances.map(a=>a.id)).size===s.instances.length,"duplicate asset");
    need(fits(flat(s)),"bag");
    for(const a of s.instances){need(typeof a.id==="string"&&typeof a.alias==="string"&&own(cfg.items,a.kind)&&["held","consumed"].includes(a.status)&&int(a.charges)&&a.charges<=(cfg.items[a.kind].charges??0),"instance");
@@ -213,6 +223,14 @@ function lab(createEngine,fixture){
    let q=config({horizon,events:at<=horizon?[ev(at,"flow",stock("H","food",delta))]:[]});q.places.H.stock.food=n;
    paired("matrix-"+matrix,q,[],[{type:"acquire",kinds:["food","food"]}],true);matrix++;
   }return true
+ });
+ test("D28_forged_lot_budget_even_if_locally_balanced_rejected",()=>{
+ let n=candidate(config()),s=n.prepare([]);s.lots[0].initial+=3;s.lots[0].remaining+=3;
+ try{n.restore(JSON.stringify(s));return false}catch{return true}
+ });
+ test("D29_forged_lot_source_even_if_locally_balanced_rejected",()=>{
+ let n=candidate(config()),s=n.prepare([]);s.lots.push({id:canon(["fabricated","H","food"]),source:"fabricated",place:"H",kind:"food",initial:5,remaining:5,lost:0});
+ try{n.restore(JSON.stringify(s));return false}catch{return true}
  });
  return {research:"U125",scope:"independent stationary asset ledger versus actual legacy Core; scoped projections/outcomes, not full simulation or product migration",checks,passed:checks.filter(x=>x.pass).length,total:checks.length,comparedActions:compared,matrix,comparisons:diff,examples};
 }
