@@ -392,3 +392,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U139 — 첫 시나리오·카탈로그 범위 및 유한 초기 manifest (2026-12-02 KST)
 
 [연구121](docs/121-first-scenario-catalogue-scope-and-finite-manifest-study.md) · [실험](experiments/u139-scenario-catalogue-manifest-lab.mjs) · [결과/범위 장부](experiments/u139-scenario-catalogue-manifest-results.json). 실제 443개 정의의 typed ref(문자열 production 중복 종류 확인), 259대상/12축 및 미정31/1119 원본 보존, 3개 기존 겨울 시나리오 manifest, 유한 seed 배정/입력 순서·설정 binding. U139 20/20, 64 seed/67 순서 대조. OSM 취득/ODbL·게임 고지/공용 타일 오프라인 정책 재확인; 실제 동일 지역 원본 취득/공간 결합/권리·기기/제품 검증 미완료. 제품/DB/의존성 변경 없음, T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+
+### U140 — 재현·실제 검증 및 출시/연구 종료 게이트 (2026-12-02 KST)
+
+[연구122](docs/122-reproduction-verification-and-release-gates-study.md) · [구조화 게이트](docs/research-data/research-reproduction-and-release-gates-v0.1-2026-12-02.json) · [native 재현 runner](experiments/u140-reproduce-research.mjs). U119/U126/U131/U136/U139 실제 고정 함수 격리 재실행 및 역사 결과 구조 일치5/5, 비교 함수 음성 포함8/8, U139 기준 기존 제품 CI 성공. Node CLI runner는 작성/미실행, actual byte/기기/사람/GIS/실제 제품 미검증. 공식 스토어 등록·비용 재확인 및 10개 실제 게이트. 일반 탐색 반복 종료 권고, 실제 데이터/권리·native 재현·사용자/표현·범위/플랫폼 승인과 V1~6 구현 단계 분리. T01~10/CAT31/1119/R00 open, D24/D25/D26/U87/U21 유지. 제품/DB/의존성/CI 변경 없음.
