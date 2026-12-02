@@ -1,6 +1,8 @@
 // U130 independent contract experiment; no actual product integration.
 function study(){
  const clone=x=>JSON.parse(JSON.stringify(x)), assert=(ok,msg="expectation")=>{if(!ok)throw Error(msg)};
+ class RuleFailure extends Error {}
+ const guard=(ok,msg="game condition")=>{if(!ok)throw new RuleFailure(msg);};
  const sort=x=>Array.isArray(x)?x.map(sort):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,sort(x[k])])):x;
  const eq=(a,b)=>JSON.stringify(sort(a))===JSON.stringify(sort(b));
  const has=(x,k)=>typeof k==="string"&&Object.hasOwn(x,k);
@@ -19,11 +21,11 @@ function study(){
  const reserved=j=>["running","paused"].includes(j.status)&&j.locked;
  const sig=(s,ids)=>ids.map(id=>path(s,id).ids.map(k=>[k,s.assets[k].rev]));
  const clash=(s,a,b)=>a.some(x=>b.some(y=>path(s,x).ids.includes(y)||path(s,y).ids.includes(x)));
- function accessible(s,j,id){const a=s.assets[id],p=s.actors[j.actor];assert(a&&a.kind!=="spent"&&path(s,id).room===p.place&&p.awake&&p.grant,"access");assert(path(s,id).ids.every(k=>s.assets[k].owner==="shared"||s.assets[k].owner===j.actor),"permission");return a;}
+ function accessible(s,j,id){const a=s.assets[id],p=s.actors[j.actor];guard(a&&a.kind!=="spent"&&path(s,id).room===p.place&&p.awake&&p.grant,"access");guard(path(s,id).ids.every(k=>s.assets[k].owner==="shared"||s.assets[k].owner===j.actor),"permission");return a;}
  const touch=a=>a.rev++;
- function capacity(s,dest,slots){assert(has(rooms,dest)&&occ(s,dest)+slots<=rooms[dest],"capacity");}
- function noChildren(s,id){assert(!children(s,id).length,"contents");}
- function unassigned(a){assert(!a.role,"assigned role");}
+ function capacity(s,dest,slots){guard(has(rooms,dest)&&occ(s,dest)+slots<=rooms[dest],"capacity");}
+ function noChildren(s,id){guard(!children(s,id).length,"contents");}
+ function unassigned(a){guard(!a.role,"assigned role");}
  function know(s,actor,id){let p=s.actors[actor];if(!p.known.includes(id))p.known.push(id);}
  function observed(s,actor,id){let a=s.assets[id];know(s,actor,id);s.actors[actor].observed[id]={kind:a.kind,def:a.def,content:a.content,damaged:a.damaged,wet:a.wet,role:a.role,at:s.t};}
  function publicData(s,actor){const p=s.actors[actor];return{place:p.place,awake:p.awake,known:[...p.known],learned:[...p.learned],observed:clone(p.observed),closed:s.closed,jobs:Object.values(s.jobs).filter(j=>j.actor===actor).map(j=>({id:j.id,action:j.action,status:j.status,stage:j.stage,steps:registry[j.action].steps.length}))};}
@@ -48,19 +50,19 @@ function study(){
  // Stage operators share the only authoritative mutator. Registry entries cannot carry executable user input.
  const effects={
   observe(s,j){const a=accessible(s,j,j.args.target);observed(s,j.actor,j.args.target);const ids=children(s,j.args.target);for(const id of ids)observed(s,j.actor,id);s.actors[j.actor].observed[j.args.target].children=ids;},
-  move(s,j){const a=accessible(s,j,j.args.target);unassigned(a);assert(a.rel==="placed"&&a.loc!==j.args.dest,"placement");capacity(s,j.args.dest,a.slots);a.loc=j.args.dest;touch(a);},
-  withdraw(s,j){const a=accessible(s,j,j.args.target);assert(a.rel==="contained","not contained");unassigned(a);capacity(s,j.args.dest,a.slots);const parent=s.assets[a.loc];a.loc=j.args.dest;a.rel="placed";touch(a);touch(parent);},
-  detach(s,j){const a=accessible(s,j,j.args.target);assert(a.rel==="attached","not attached");const p=s.assets[a.loc],r=path(s,j.args.target).room;capacity(s,r,a.slots);a.loc=r;a.rel="placed";touch(a);touch(p);},
-  attach(s,j){const a=accessible(s,j,j.args.target),h=accessible(s,j,j.args.host);assert(j.args.target!==j.args.host&&a.rel==="placed"&&defs[a.def].part&&defs[a.def].part===defs[h.def].host&&!children(s,j.args.host).some(k=>s.assets[k].rel==="attached"),"compatibility");unassigned(a);a.loc=j.args.host;a.rel="attached";touch(a);touch(h);},
-  drink(s,j){const a=accessible(s,j,j.args.target);assert(a.def==="bottle"&&a.content>0,"content");a.content--;s.waterSpent++;touch(a);},
-  read(s,j){const a=accessible(s,j,j.args.target);assert(a.kind==="whole"&&defs[a.def].read&&!a.role,"read");let p=s.actors[j.actor];if(!p.learned.includes(j.args.target))p.learned.push(j.args.target);},
-  role(s,j){const a=accessible(s,j,j.args.target);assert(["whole","fragment"].includes(a.kind)&&!a.role&&defs[a.def].role===j.args.role,"role");a.role=j.args.role;touch(a);},
-  release(s,j){const a=accessible(s,j,j.args.target);assert(a.role,"role");a.role=null;touch(a);},
-  split(s,j){const id=j.args.target,a=accessible(s,j,id),p=s.actors[j.actor];assert(p.tool&&["whole","partial","fragment"].includes(a.kind)&&a.rel==="placed","salvage");unassigned(a);noChildren(s,id);const k=held(s,id)[0];assert(k,"material");capacity(s,j.args.dest,1);const out="out:"+j.id+":"+j.stage;assert(!has(s.assets,out),"output identity");const material=s.tokens[k].material;assert(["paper","textile"].includes(material),"material");s.assets[out]=asset(material==="paper"?"paperFragment":"textileFragment",j.args.dest);s.assets[out].kind="fragment";s.assets[out].owner=a.owner;s.tokens[k].holder=out;if(!held(s,id).length){a.kind="spent";a.loc=null;a.slots=0;}else if(a.kind==="whole")a.kind="partial";touch(a);observed(s,j.actor,out);},
-  allocate(s,j){const a=accessible(s,j,j.args.target),b=accessible(s,j,j.args.source),p=s.actors[j.actor];assert(p.tool&&a.kind==="whole"&&a.def==="jacket"&&a.damaged&&b.kind==="fragment"&&defs[b.def].material==="textile"&&b.rel==="placed","repair input");unassigned(a);unassigned(b);const k=held(s,j.args.source)[0];assert(k,"input");s.tokens[k].status="wip";s.tokens[k].holder=j.id;if(!held(s,j.args.source).length){b.kind="spent";b.loc=null;b.slots=0;}touch(b);},
-  repair(s,j){const a=accessible(s,j,j.args.target);assert(s.actors[j.actor].tool&&a.kind==="whole"&&a.def==="jacket"&&a.damaged,"repair");const keys=wip(s,j.id);assert(keys.length===1,"wip");for(const k of keys){s.tokens[k].status="spent";s.tokens[k].holder=null;}a.damaged=false;touch(a);},
-  destroy(s,j){const id=j.args.target,a=accessible(s,j,id);assert(a.rel==="placed"&&["whole","partial","fragment"].includes(a.kind)&&held(s,id).length,"destroy");unassigned(a);noChildren(s,id);for(const k of held(s,id)){s.tokens[k].status="lost";s.tokens[k].holder=null;}a.kind="residue";a.slots=Math.min(a.slots,2);touch(a);},
-  clear(s,j){const a=accessible(s,j,j.args.target);assert(a.kind==="residue","not residue");effects.move(s,j);}
+  move(s,j){const a=accessible(s,j,j.args.target);unassigned(a);guard(a.rel==="placed"&&a.loc!==j.args.dest,"placement");capacity(s,j.args.dest,a.slots);a.loc=j.args.dest;touch(a);},
+  withdraw(s,j){const a=accessible(s,j,j.args.target);guard(a.rel==="contained","not contained");unassigned(a);capacity(s,j.args.dest,a.slots);const parent=s.assets[a.loc];a.loc=j.args.dest;a.rel="placed";touch(a);touch(parent);},
+  detach(s,j){const a=accessible(s,j,j.args.target);guard(a.rel==="attached","not attached");const p=s.assets[a.loc],r=path(s,j.args.target).room;capacity(s,r,a.slots);a.loc=r;a.rel="placed";touch(a);touch(p);},
+  attach(s,j){const a=accessible(s,j,j.args.target),h=accessible(s,j,j.args.host);guard(j.args.target!==j.args.host&&a.rel==="placed"&&defs[a.def].part&&defs[a.def].part===defs[h.def].host&&!children(s,j.args.host).some(k=>s.assets[k].rel==="attached"),"compatibility");unassigned(a);a.loc=j.args.host;a.rel="attached";touch(a);touch(h);},
+  drink(s,j){const a=accessible(s,j,j.args.target);guard(a.def==="bottle"&&a.content>0,"content");a.content--;s.waterSpent++;touch(a);},
+  read(s,j){const a=accessible(s,j,j.args.target);guard(a.kind==="whole"&&defs[a.def].read&&!a.role,"read");let p=s.actors[j.actor];if(!p.learned.includes(j.args.target))p.learned.push(j.args.target);},
+  role(s,j){const a=accessible(s,j,j.args.target);guard(["whole","fragment"].includes(a.kind)&&!a.role&&defs[a.def].role===j.args.role,"role");a.role=j.args.role;touch(a);},
+  release(s,j){const a=accessible(s,j,j.args.target);guard(a.role,"role");a.role=null;touch(a);},
+  split(s,j){const id=j.args.target,a=accessible(s,j,id),p=s.actors[j.actor];guard(p.tool&&["whole","partial","fragment"].includes(a.kind)&&a.rel==="placed","salvage");unassigned(a);noChildren(s,id);const k=held(s,id)[0];guard(k,"material");capacity(s,j.args.dest,1);const out="out:"+j.id+":"+j.stage;guard(!has(s.assets,out),"output identity");const material=s.tokens[k].material;guard(["paper","textile"].includes(material),"material");s.assets[out]=asset(material==="paper"?"paperFragment":"textileFragment",j.args.dest);s.assets[out].kind="fragment";s.assets[out].owner=a.owner;s.tokens[k].holder=out;if(!held(s,id).length){a.kind="spent";a.loc=null;a.slots=0;}else if(a.kind==="whole")a.kind="partial";touch(a);observed(s,j.actor,out);},
+  allocate(s,j){const a=accessible(s,j,j.args.target),b=accessible(s,j,j.args.source),p=s.actors[j.actor];guard(p.tool&&a.kind==="whole"&&a.def==="jacket"&&a.damaged&&b.kind==="fragment"&&defs[b.def].material==="textile"&&b.rel==="placed","repair input");unassigned(a);unassigned(b);const k=held(s,j.args.source)[0];guard(k,"input");s.tokens[k].status="wip";s.tokens[k].holder=j.id;if(!held(s,j.args.source).length){b.kind="spent";b.loc=null;b.slots=0;}touch(b);},
+  repair(s,j){const a=accessible(s,j,j.args.target);guard(s.actors[j.actor].tool&&a.kind==="whole"&&a.def==="jacket"&&a.damaged,"repair");const keys=wip(s,j.id);guard(keys.length===1,"wip");for(const k of keys){s.tokens[k].status="spent";s.tokens[k].holder=null;}a.damaged=false;touch(a);},
+  destroy(s,j){const id=j.args.target,a=accessible(s,j,id);guard(a.rel==="placed"&&["whole","partial","fragment"].includes(a.kind)&&held(s,id).length,"destroy");unassigned(a);noChildren(s,id);for(const k of held(s,id)){s.tokens[k].status="lost";s.tokens[k].holder=null;}a.kind="residue";a.slots=Math.min(a.slots,2);touch(a);},
+  clear(s,j){const a=accessible(s,j,j.args.target);guard(a.kind==="residue","not residue");effects.move(s,j);}
  };
  const terminal=(s,j,status)=>{for(const k of wip(s,j.id)){s.tokens[k].status="lost";s.tokens[k].holder=null;}j.status=status;j.locked=false;j.signature=null;};
  function validate(s){
@@ -82,19 +84,19 @@ function study(){
   return shape(c,[...common,"job"])&&has(s.jobs,c.job)&&s.jobs[c.job].actor===c.actor&&({pause:["queued","running"],resume:["paused"],abandon:["queued","running","paused"]})[c.op].includes(s.jobs[c.job].status);
  }
  function step(s,j){
-  const d=registry[j.action],p=s.actors[j.actor];assert(p.awake&&p.grant,"actor unavailable");
+  const d=registry[j.action],p=s.actors[j.actor];guard(p.awake&&p.grant,"actor unavailable");
   // Consumed repair input stays reserved by ID even after tombstoning; stage 2 only needs target and WIP.
   const required=j.action==="repair"&&j.stage===1?[j.args.target]:j.locks;
   for(const id of required)accessible(s,j,id);
-  if(!j.locked){assert(!Object.values(s.jobs).some(o=>o.id!==j.id&&reserved(o)&&clash(s,j.locks,o.locks)),"busy");j.locked=true;j.signature=sig(s,j.locks);}
-  else assert(eq(j.signature,sig(s,j.locks)),"changed target");
+  if(!j.locked){guard(!Object.values(s.jobs).some(o=>o.id!==j.id&&reserved(o)&&clash(s,j.locks,o.locks)),"busy");j.locked=true;j.signature=sig(s,j.locks);}
+  else guard(eq(j.signature,sig(s,j.locks)),"changed target");
   effects[d.steps[j.stage]](s,j);j.stage++;
   for(const id of required)observed(s,j.actor,id);
   if(j.stage===d.steps.length)terminal(s,j,"done");
   else if(j.action==="salvage"&&s.assets[j.args.target].kind==="spent")terminal(s,j,"exhausted");
   else {j.status="running";j.signature=sig(s,j.locks);}
  }
- function tick(s){s.t++;for(const id of Object.keys(s.jobs).sort((a,b)=>s.jobs[a].seq-s.jobs[b].seq)){const j=s.jobs[id];if(!["queued","running"].includes(j.status))continue;const d=clone(s);try{step(d,d.jobs[id]);validate(d);Object.assign(s,d);}catch(e){j.status="paused";if(!j.locked)j.signature=null;}}}
+ function tick(s){s.t++;for(const id of Object.keys(s.jobs).sort((a,b)=>s.jobs[a].seq-s.jobs[b].seq)){const j=s.jobs[id];if(!["queued","running"].includes(j.status))continue;const d=clone(s);try{step(d,d.jobs[id]);validate(d);Object.assign(s,d);}catch(e){if(!(e instanceof RuleFailure))throw e;j.status="paused";if(!j.locked)j.signature=null;}}}
  function apply(s,c,channel){
   if(channel==="actor"){if(c.op==="start"){const id=c.actor+":"+c.id,d=registry[c.action];s.jobs[id]={id,actor:c.actor,action:c.action,args:clone(c.args),stage:0,status:"queued",locks:d.locks.map(k=>c.args[k]),locked:false,signature:null,seq:++s.seq};return{accepted:true,job:id};}let j=s.jobs[c.job];if(c.op==="pause")j.status="paused";else if(c.op==="resume")j.status=j.locked?"running":"queued";else terminal(s,j,"abandoned");return{accepted:true};}
   assert(!s.closed,"closed");if(c.op==="tick"){tick(s);return{accepted:true};}
@@ -163,6 +165,9 @@ function study(){
  test("A38 ancestor and child competing operations",()=>{let f=fixture();f.job("inspect",{target:"box"},"N");let a=f.start("move",{target:"box",dest:"yard"}),b=f.start("withdraw",{target:"note",dest:"room"},"N");f.tick();assert(status(f,a.job)==="done"&&status(f,b.job)==="paused"&&f.s.assets.note.loc==="box");});
  test("A39 no public trusted event injection",()=>{let f=fixture();assert(!f.act("P","env",{field:"grant",value:true}).accepted&&!f.act("P","tick").accepted&&f.s.t===0);});
  test("A40 same material paper fragment cannot inherit book reading",()=>{let f=fixture();let j=f.job("salvage",{target:"book",dest:"room"});f.tick();let x=f.job("read",{target:"out:"+j+":0"});assert(status(f,x)==="paused"&&!f.s.actors.P.learned.length);});
+ test("A41 unexpected stage fault aborts entire tick",()=>{let f=fixture();f.start("salvage",{target:"cloth",dest:"room"});const s=f.s,b=clone(s),old=effects.split;effects.split=()=>{throw Error("unexpected engine failure");};try{rejected(()=>transact(s,{id:"fault-step",op:"tick"},"trusted"));assert(eq(s,b));faults++;}finally{effects.split=old;}});
+ test("A42 invalid effect draft fails validation rather than becoming a game pause",()=>{let f=fixture();f.start("drink",{target:"bottle"});const s=f.s,b=clone(s),old=effects.drink;effects.drink=(d,j)=>{old(d,j);d.waterSpent+=3;};try{rejected(()=>transact(s,{id:"invalid-draft",op:"tick"},"trusted"));assert(eq(s,b));faults++;}finally{effects.drink=old;}});
+ test("A43 later tick engine fault preserves previous committed partial output",()=>{let f=fixture();let j=f.job("salvage",{target:"cloth",dest:"room"});const s=f.s,b=clone(s),old=effects.split;effects.split=()=>{throw Error("engine");};try{rejected(()=>transact(s,{id:"later-fault",op:"tick"},"trusted"));assert(eq(s,b)&&has(s.assets,"out:"+j+":0")&&held(s,"cloth").length===3);faults++;}finally{effects.split=old;}const result=transact(s,{id:"later-fault",op:"tick"},"trusted");assert(result.state.jobs[j].status==="done");});
  return{study:"U130",binding,execution:"isolated JavaScript",registeredActions:Object.keys(registry),stageOperators:Object.keys(effects),named:rows.length,passed:rows.filter(x=>x.pass).length,failed:rows.filter(x=>!x.pass).length,replayBoundaries:boundaries,conditionCombinations:combos,faultVariants:faults,results:rows};
 }
 const result=study();

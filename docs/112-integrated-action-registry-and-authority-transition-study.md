@@ -16,19 +16,19 @@ U127~129의 별개 실험 저장소를 병렬 정본으로 채택하지 않는�
 | TransactionCoordinator | 외부 명령과 내부 trusted 사건을 분리. copy→execute→validate→publish, 실제 게임 단계 실패와 인프라 실패 구별, 내부 CAS/actor request idempotence |
 | Repository / persistence | 고정 initial manifest, 단일 자산/토큰/작업/개인 관측·요청 기록, JSON snapshot과 journal replay 비교 |
 
-registry에서 표현하는 것은 구체 작업의 단계/입력 계약이지 물건의 재질/이름만으로 전용 가능성을 생성하는 규칙이 아니다. 사용자 텍스트나 LLM은 registry action/참조를 제안할 수 있지만 권위 효과를 직접 지정할 수 없다. 이번 연구의 13 action/13 operator는 제한된 fixture에 대한 작성값, 12개 CAT 행동축과 동일한 분류나 제품 UI 버튼 수가 아니다.
+registry에서 표현하는 것은 구체 작업의 단계/입력 계약이지 물건의 재질/이름만으로 전용 가능성을 생성하는 규칙이 아니다. 사용자 텍스트나 LLM은 registry action/참조를 제안할 수 있지만 권위 효과를 직접 지정할 수 없다. 이번 연구의 13 action/14 operator는 제한된 fixture에 대한 작성값, 12개 CAT 행동축과 동일한 분류나 제품 UI 버튼 수가 아니다.
 
 ## 2. 교차 실행 P/V
 
-[실험 코드](../experiments/u130-integrated-action-registry-lab.mjs) · [결과](../experiments/u130-integrated-action-registry-results.json). 2인·9개 초기 자산·12 material token 및 별도 내용물2, 2개 장소(16/7 합성 슬롯). 13개 action, 13개 stage operator. 읽기/조사, 포함 이동/인출·결합 해제/재결합, 실제 내용물 소비, 전용/해제, 분해/수리, 파괴/잔류 이동을 단일 상태에서 실행한다. 수리 입력은 fixture 직물 조각 1토큰만 허용. 실제 작업법/시간/수율/장비 물성·의료/전지/구조물 절차는 미포함.
+[실험 코드](../experiments/u130-integrated-action-registry-lab.mjs) · [결과](../experiments/u130-integrated-action-registry-results.json). 2인·9개 초기 자산·12 material token 및 별도 내용물2, 2개 장소(16/7 합성 슬롯). 13개 action, 14개 stage operator. 읽기/조사, 포함 이동/인출·결합 해제/재결합, 실제 내용물 소비, 전용/해제, 분해/수리, 파괴/잔류 이동을 단일 상태에서 실행한다. 수리 입력은 fixture 직물 조각 1토큰만 허용. 실제 작업법/시간/수율/장비 물성·의료/전지/구조물 절차는 미포함.
 
 원천 보존: 초기 각 token은 정확히 한 실제 개체 held 또는 특정 repair job의 wip 또는 종결 spent/lost. lost는 회수 예산에서 제외, 물질 소멸 주장 아님. 실제 원형/fragment/잔류/소진 tombstone과 같은 ID의 빈 병을 보존. 분해 출력의 role은 독립 프로필에 따르며 원형의 기능을 상속하지 않음. 수리 완료는 해당 손상만 변경, 젖음은 유지. 파괴만으로 잔류 위치가 자동 제거되지 않음.
 
-현장 잠금과 변경 검수: queued 때는 잠금 없음. 시작 단계에서 대상/원천·상위 관계와 기존 잠금 확인. running/paused 중 실제 예약이 있는 경우 유지하며 abandon 시 해제. 각 성공 단계에서 관련 revision signature 갱신; 외부 변경은 보수적으로 pause. 작업자가 asleep/grant 없음/현장 부재이면 단계 실행하지 않음. 실패한 단계는 draft 폐기하되 tick·이전 단계·다른 성공 작업은 유지. 실패 이유를 공개 데이터에 직접 노출하지 않으며 이 모델은 일반적인 공개 실패 분류/추가 관측 UX가 미구현이다.
+현장 잠금과 변경 검수: queued 때는 잠금 없음. 시작 단계에서 대상/원천·상위 관계와 기존 잠금 확인. running/paused 중 실제 예약이 있는 경우 유지하며 abandon 시 해제. 각 성공 단계에서 관련 revision signature 갱신; 외부 변경은 보수적으로 pause. 작업자가 asleep/grant 없음/현장 부재이면 단계 실행하지 않음. 예상 가능한 작중 조건(RuleFailure)에 의해 실패한 단계는 draft 폐기하되 tick·이전 단계·다른 성공 작업은 유지. 예기치 않은 실행 오류나 불변식 검수 실패는 전체 미확정 tick의 publish를 중지한다. 이미 앞선 tick에서 확정한 결과는 유지한다. 실패 이유를 공개 데이터에 직접 노출하지 않으며 이 모델은 일반적인 공개 실패 분류/추가 관측 UX가 미구현이다.
 
-동일 actor/request ID와 canonicalized JSON 내용은 기록된 ack 재반환, 내용 충돌은 거절. 공개 now/viewRev와 내부 expectedRevision은 별도. snapshot 복원은 동일 코드와 고정 fixture에서 fresh부터 journal을 재생, 결과와 snapshot 일치 확인. 내부 trusted 환경 사건도 journal에 포함. fault injection은 in-memory publish 전 두 지점, 디스크 내구성 검증 아님.
+동일 actor/request ID와 canonicalized JSON 내용은 기록된 ack 재반환, 내용 충돌은 거절. 공개 now/viewRev와 내부 expectedRevision은 별도. snapshot 복원은 동일 코드와 고정 fixture에서 fresh부터 journal을 재생, 결과와 snapshot 일치 확인. 내부 trusted 환경 사건도 journal에 포함. fault injection은 in-memory publish 전 두 지점 및 stage/검수 오류 세 변형, 디스크 내구성 검증 아님.
 
-**40/40 명명 검사 통과**, 내부 14 JSON/replay 경계, 16 조건 조합, 2 fault 변형(총수 별도 합산 안 함). 저장된 함수와 동일 본문을 격리 JS에서 실행했다. 별도 Node CLI/CI는 미실행. 재현 후보 `node experiments/u130-integrated-action-registry-lab.mjs`.
+초기 **40/40** 명명 검사 통과. 후속 검토에서 tick의 모든 예외를 작업 pause로 처리하는 문제가 발견됐다. A41~43을 초기 소스에 추가해 실제 재실행한 결과 **40/43**, 추가 3개 실패. 예상 가능한 작중 조건을 RuleFailure로 분리하고 나머지 예외/불변식 오류를 transaction까지 전파하도록 수정하여 최종 **43/43** 명명 검사 통과. 내부 14 JSON/replay 경계, 16 조건 조합, 5 fault 변형(총수 별도 합산 안 함). 저장된 함수와 동일 본문을 격리 JS에서 실행했다. 별도 Node CLI/CI는 미실행. 재현 후보 `node experiments/u130-integrated-action-registry-lab.mjs`.
 
 | 검사 | 검증 범위 |
 |---|---|
@@ -37,6 +37,7 @@ registry에서 표현하는 것은 구체 작업의 단계/입력 계약이지 �
 | A21~26 | 중단/재개, 숨은 owner·예약/원격 admission·수면·대상 revision |
 | A27~33 | 사본 view, stale/actor ID/canonical retry·내부 CAS·fault rollback vs 작중 실패·종료 |
 | A34~40 | 교차 replay, 변조, 16 조합, 부모/자식 이동 경쟁, trusted 명령 주입 거부, fragment의 원래 기능 상속 금지 |
+| A41~43 | 예기치 않은 stage 오류 및 검수 실패의 전체 tick rollback, 이전 확정 부분 결과 보존 |
 
 대표 인과: cloth 분해 단계에서 실제 원천 token을 새 fragment로 이전. 그 fragment를 jacket repair가 사용하면 token은 같은 root에서 WIP로 이동, 입력 fragment 소진. 재개 시 재차 배정하지 않고 WIP를 실제 소비한 뒤 jacket 손상만 회복한다. N은 P의 조사에서 얻은 note ID나 학습한 책 내용을 자동 획득하지 않는다. hidden owner/예약이 달라도 동일 공개 조건의 명령 접수는 동일하며 실제 시도에서만 차이가 난다.
 

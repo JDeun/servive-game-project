@@ -346,4 +346,4 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 
 ### U130 — 공통 행동 레지스트리·권위 상태 전이 (2026-12-02 KST)
 
-[연구112](docs/112-integrated-action-registry-and-authority-transition-study.md) · [실험](experiments/u130-integrated-action-registry-lab.mjs) · [결과](experiments/u130-integrated-action-registry-results.json). 13개 공통 action/13 stage operator의 단일 합성 상태·개인 공개 접수/현장 검수·원천 토큰·예약 및 commit/replay 교차 연구 40/40. 제품/Core/DB/시험 변경 및 실제 통합 없음. CAT31/1119·T01~10/R00 및 D24/D25/D26/U87/U21 유지. 다음 U131 V3 관측/NPC 의도·실패/재계획을 registry에 연결.
+[연구112](docs/112-integrated-action-registry-and-authority-transition-study.md) · [실험](experiments/u130-integrated-action-registry-lab.mjs) · [결과](experiments/u130-integrated-action-registry-results.json). 13개 공통 action/14 stage operator의 단일 합성 상태·개인 공개 접수/현장 검수·원천 토큰·예약 및 commit/replay 교차 연구 초기40/40, 오류 분리 보강 최종43/43. 제품/Core/DB/시험 변경 및 실제 통합 없음. CAT31/1119·T01~10/R00 및 D24/D25/D26/U87/U21 유지. 다음 U131 V3 관측/NPC 의도·실패/재계획을 registry에 연결.
