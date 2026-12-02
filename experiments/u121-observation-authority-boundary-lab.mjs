@@ -16,11 +16,12 @@ function publicCore(s,id){
  return {run:s.binding,now:s.now,terminal:s.terminal,location:a.location,receipts:copy(a.receipts),observations:copy(a.observations),tasks:copy(a.tasks),offers:copy(a.offers),inventory:s.actual.asset.owner===id?["aid1"]:[]}
 }
 function view(s,id){return {...publicCore(s,id),viewRev:s.actors[id].rev}}
+function visibleData(s,id){const {now,...data}=publicCore(s,id);return data}
 function mutate(s,fn){
- const before=Object.fromEntries(actors.map(id=>[id,JSON.stringify(publicCore(s,id))]));
+ const before=Object.fromEntries(actors.map(id=>[id,JSON.stringify(visibleData(s,id))]));
  fn(s);
  s.worldRev++;
- for(const id of actors)if(before[id]!==JSON.stringify(publicCore(s,id)))s.actors[id].rev++;
+ for(const id of actors)if(before[id]!==JSON.stringify(visibleData(s,id)))s.actors[id].rev++;
  return s;
 }
 function validate(s){
@@ -53,14 +54,14 @@ function schedule(s,at,op,args={}){
 // Strict small command shape, not a general wire protocol. Only actor/session binding supplied by app.
 function normalize(raw){
  if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
- const ks=Object.keys(raw);if(!ks.every(k=>["id","kind","ref","viewRev","confirmed"].includes(k)))return null;
- if(typeof raw.id!=="string"||!/^[A-Za-z0-9_-]{1,48}$/.test(raw.id)||!Number.isSafeInteger(raw.viewRev)||raw.viewRev<0)return null;
+ const ks=Object.keys(raw);if(!ks.every(k=>["id","kind","ref","viewRev","viewNow","confirmed"].includes(k)))return null;
+ if(typeof raw.id!=="string"||!/^[A-Za-z0-9_-]{1,48}$/.test(raw.id)||!Number.isSafeInteger(raw.viewRev)||raw.viewRev<0||!Number.isSafeInteger(raw.viewNow)||raw.viewNow<0)return null;
  if(!["search","ask","accept","blocked","cancel"].includes(raw.kind))return null;
  if(["search","ask","accept"].includes(raw.kind)&&typeof raw.ref!=="string")return null;
  if(raw.kind==="accept"&&raw.confirmed!==true)return null;
  if(raw.kind!=="accept"&&own(raw,"confirmed"))return null;
  if(["blocked","cancel"].includes(raw.kind)&&own(raw,"ref"))return null;
- return {id:raw.id,kind:raw.kind,viewRev:raw.viewRev,...(own(raw,"ref")?{ref:raw.ref}:{}),...(raw.kind==="accept"?{confirmed:true}:{})};
+ return {id:raw.id,kind:raw.kind,viewRev:raw.viewRev,viewNow:raw.viewNow,...(own(raw,"ref")?{ref:raw.ref}:{}),...(raw.kind==="accept"?{confirmed:true}:{})};
 }
 function statusOf(s,actor,id){const l=s.ledger.find(x=>x.actor===actor&&x.id===id);return l?{id,status:l.status}:null}
 function complete(s,j,outcome,detail){
@@ -81,7 +82,7 @@ function submit(state,actor,raw){
  const record=status=>{s.ledger.push({actor,id:cmd.id,fp,status});return result(status)};
  const p=view(s,actor);
  if(p.terminal)return record("terminal");
- if(cmd.viewRev!==p.viewRev)return record("stale_view");
+ if(cmd.viewRev!==p.viewRev||cmd.viewNow!==p.now)return record("stale_view");
  if(cmd.kind==="blocked")return record("not_sent");
  const pending=p.tasks.find(x=>x.status==="pending");
  if(cmd.kind==="cancel"){
@@ -164,7 +165,7 @@ function advance(state,to){
 }
 function immediate(state,op,args){return advance(schedule(state,state.now,op,args),state.now)}
 const save=s=>JSON.stringify(validate(s)),restore=s=>validate(JSON.parse(s));
-const cmd=(s,actor,id,kind,ref)=>({id,kind,viewRev:view(s,actor).viewRev,...(ref===undefined?{}:{ref}),...(kind==="accept"?{confirmed:true}:{})});
+const cmd=(s,actor,id,kind,ref)=>({id,kind,viewRev:view(s,actor).viewRev,viewNow:s.now,...(ref===undefined?{}:{ref}),...(kind==="accept"?{confirmed:true}:{})});
 const send=(s,actor,id,kind,ref)=>submit(s,actor,cmd(s,actor,id,kind,ref));
 const openOffer=()=>advance(send(initial({owner:"N"}),"P","o","ask","npc_supply").s,2);
 const report=(id,origin,claim)=>({id,origin,topic:"store_supply",claim,at:0});
@@ -284,6 +285,19 @@ test("K29_finite_cross_product_of_hidden_state_and_recheck",()=>{
   if(s.now!==2||s.lock!==null||!["completed","failed"].includes(statusOf(s,"P","x").status))return false;
   if((owner==="store"&&door&&!foreignLock&&!moved)!==(s.actual.asset.owner==="P"))return false;
  }return true
+});
+test("K30_hidden_event_time_split_does_not_change_final_view_token",()=>{
+ let a=initial(),b=schedule(initial(),1,"asset_move",{owner:"B"});
+ return same(view(advance(a,3),"P"),view(advance(b,3),"P"))
+});
+test("K31_old_time_rejected_even_when_visible_data_revision_unchanged",()=>{
+ let s=initial(),c=cmd(s,"P","x","search","reported_supply"),v=view(s,"P").viewRev;
+ s=advance(s,3);return view(s,"P").viewRev===v&&submit(s,"P",c).response.status==="stale_view"
+});
+test("K32_hidden_intermediate_event_does_not_leak_via_pending_or_final_failure",()=>{
+ let a=send(initial({owner:"B"}),"P","x","search","reported_supply").s;
+ let b=schedule(a,1,"asset_move",{owner:"lost"});
+ return same(view(advance(a,2),"P"),view(advance(b,2),"P"))
 });
 return {research:"U121",scope:"independent synthetic JS; actor-visible projection and hidden authority; no product Core import, actual LLM, real persistence, classifier or timing side-channel test",checks:tests,passed:tests.filter(t=>t.pass).length,total:tests.length,pairedPrefixes,restoreBoundaries:restored,hiddenStateCombinations:combinations};
 }
