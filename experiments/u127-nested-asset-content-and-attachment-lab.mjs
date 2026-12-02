@@ -60,6 +60,7 @@ function lab(){
  function execute(s,j,st){
   const a=s.assets[st.asset],p=s.actors[j.actor];must(p.awake,"not awake");
   if(st.op==="inspect"){
+   must(chain(s,a.id).every(x=>permitted(s,j.actor,x.id)),"no cooperative inspection access");
    const refs=children(s,a.id,"contained").concat(children(s,a.id,"attached")).map(a=>a.id);p.known=[...new Set([...p.known,...refs])];p.receipts.push({at:s.now,kind:"contents",asset:a.id,refs});return {op:"inspect",asset:a.id}
   }
   if(st.op==="exit"){must(p.inside===a.id,"not inside");p.inside=null;return {op:"exit",asset:a.id}}
@@ -67,7 +68,8 @@ function lab(){
   if(st.op==="withdraw"){
    must(a.loc.type==="contained"&&a.loc.id===st.parent&&permitted(s,j.actor,st.parent),"not contained/permission");must(wholePermitted(s,j.actor,a.id),"child permission");moveTo(s,a.id,st.dest)
   }else if(st.op==="move"){
-   must(a.loc.type!=="attached"&&!a.installed&&wholePermitted(s,j.actor,a.id),"move relation");moveTo(s,a.id,st.dest)
+   must(a.loc.type!=="attached"&&!a.installed&&wholePermitted(s,j.actor,a.id),"move relation");
+   must(chain(s,a.id).every(x=>permitted(s,j.actor,x.id)),"parent access");moveTo(s,a.id,st.dest)
   }else if(st.op==="detach"){
    must(a.loc.type==="attached"&&a.loc.id===st.parent&&permitted(s,j.actor,st.parent),"no physical attachment");const dst=rootSlot(s,st.parent);moveTo(s,a.id,dst)
   }else if(st.op==="attach"){
@@ -140,6 +142,15 @@ function lab(){
  test("V228_restore_split_boundaries",()=>{const build=[()=>run(init(),"a",[W("G1","K1","receiving"),W("D1","K1","receiving")]),()=>run(init(),"a",[C("B1",1),C("B1",1)]),()=>schedule(run(init(),"a",[D("L1","J1"),M("L1","wide")]),2,"block",{slot:"wide",value:true}),()=>run(init(),"a",[M("C1","wide")])];return build.every(f=>{let a=f(),b=a;for(let t=1;t<=3;t++){b=advance(restore(save(b)),t);boundaries++}return eq(advance(a,3),b)})});
  let matrix=0;
  test("V229_destination_capacity_and_interruption_matrix",()=>{for(const cap of [0,1,2])for(const block of [false,true])for(const reverse of [false,true]){let s=init();s.slots.receiving.cap=cap;const ids=reverse?["D1","G1"]:["G1","D1"];s=run(s,"a",ids.map(id=>W(id,"K1","receiving")));if(block)s=schedule(s,2,"block",{slot:"receiving",value:true});s=advance(s,2);matrix++;const expected=Math.min(cap,block?1:2);if(occupancy(s,"receiving")!==expected||children(s,"K1","contained").length!==2-expected)return false}return true});
+ test("V230_move_nested_container_requires_parent_access",()=>{
+ let s=init({grants:[{actor:"N",asset:"C1"},{actor:"N",asset:"N1"},{actor:"N",asset:"W1"}]});s.actors.N.known.push("C1");
+ s=advance(run(s,"a",[M("C1","wide")],"N"),1);
+ return job(s,"a","N").status==="failed"&&s.assets.C1.loc.id==="P1";
+ });
+ test("V231_inspection_requires_cooperative_access_no_hidden_contents",()=>{
+ let s=advance(run(init(),"a",[Q("inspect","K1")],"N"),1);
+ return job(s,"a","N").status==="failed"&&s.actors.N.receipts.length===0&&!s.actors.N.known.includes("G1");
+ });
  return {research:"U127",scope:"isolated authored V2 state/action contract, fixed identities and synthetic units, no actual Core integration or physical procedures",checks:tests,passed:tests.filter(t=>t.pass).length,total:tests.length,restoreBoundaries:boundaries,conditionMatrix:matrix};
 }
 const report=lab();
