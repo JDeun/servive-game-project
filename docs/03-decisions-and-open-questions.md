@@ -735,3 +735,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ## U110 — 유한 초기 자산·가상 인물 배분 선행 조사 (2026-12-02 KST)
 
 [연구91](91-finite-initial-stock-and-population-allocation-survey.md) · [참조 장부](research-data/initial-allocation-research-register-v0.1-2026-12-02.json). 기존 분포12/맥락34의 ID·유형과 원본 DB/정의를 보존한다. 8개 공식/커뮤니티 기술문서의 범위와 한계를 기록. 조건부 group/비복원 원천 예산/용량 제한 matching·min-cost flow/필요 시 CP-SAT/거친 가상 가구 템플릿을 연구 후보로 구분. 초기 유한 원천과 실제 개체/소유·위치, 상위/하위 시설 참조·서비스, 인물별 관계와 단일 위치를 분리하고 필수 역할/대체·미지원, 불가능/미해결을 구별. 실제 시설 재고/주민 추정 및 분포 복제 없음. 조사·작성 반례만, 생성기/실험·권리·기기·제품 검증 없음. 다음 U111 시드/초기 manifest/저장 지속성. T05/CAT00/R07/R00 및 D24/D25/D26/U87/U21 유지.
+
+## U111 — 결정론적 초기 생성·지연 표현·회차 저장 선행 조사 (2026-12-02 KST)
+
+[연구92](92-deterministic-world-generation-and-run-persistence-survey.md) · [장부](research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). 고정 Core/contract/save 시험의 실제 본문과 10개 기술 문서·Random123/pure-rand의 고정 라이선스 확인. 순차 stream/안정 키/CBRNG, 전역 유한 배분의 순서 독립성, 고정 초기 manifest와 현재 장부·tombstone/LOD, 판본/정규화·checkpoint/SQLite/백업 후보 분리. 실제 실행/데이터 취득/외부 라이브러리 및 권리·성능·제품/저장 내구성 미검증, 기존 코드/DB 변경 없음. U107~111 T05 선행 조사 묶음 정리; T05 전체 완료·제품 승인 아님. 다음 기술 공백/중복 감사 및 검증 범위 선정. D26/D24/D25/U87/U21 유지.

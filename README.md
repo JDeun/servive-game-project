@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U110 (2026-12-02 KST):** [연구91](docs/91-finite-initial-stock-and-population-allocation-survey.md) · [배분 조사 장부](docs/research-data/initial-allocation-research-register-v0.1-2026-12-02.json). CDDA/PZ/PopulationSim/OR-Tools/SciPy 8개 문서 근거, 기존 12개 분포/34개 맥락 참조 보존. 후보군 선택과 유한 원천 배분·필수 역할 제약/가상 가구·인물 배치 분리, 5알고리즘 후보 및 후속 검증 계획. 확률/수량 확정·신규 정의/DB/실행·제품 변경 없음. 다음 U111 시드/지연 생성/회차 저장 지속성 조사. D26/U21 유지.
+**최신 연구 U111 (2026-12-02 KST):** [연구92](docs/92-deterministic-world-generation-and-run-persistence-survey.md) · [조사 장부](docs/research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). seedrandom/Random123/pure-rand, JCS, CDDA 저장/청크, SQLite 등 10문서와 기존 Core/contract/save 시험 본문 대조. 생성 난수와 실행 난수 분리, 전역 초기 배분/manifest와 지연 표현·현재 상태/저장 판본·복구 후보. T05 U107~111 선행 조사 연결, 실제 데이터/권리·실험/제품·CLI/CI/성능 미검증. 새 결정/제품 변경 없음, D26/U21 유지. 다음 기술 연구 장부 공백 감사 및 T05 검증 범위 선정.
+
+**선행 연구 U110 (2026-12-02 KST):** [연구91](docs/91-finite-initial-stock-and-population-allocation-survey.md) · [배분 조사 장부](docs/research-data/initial-allocation-research-register-v0.1-2026-12-02.json). CDDA/PZ/PopulationSim/OR-Tools/SciPy 8개 문서 근거, 기존 12개 분포/34개 맥락 참조 보존. 후보군 선택과 유한 원천 배분·필수 역할 제약/가상 가구·인물 배치 분리, 5알고리즘 후보 및 후속 검증 계획. 확률/수량 확정·신규 정의/DB/실행·제품 변경 없음. 다음 U111 시드/지연 생성/회차 저장 지속성 조사. D26/U21 유지.
 
 **선행 연구 U109 (2026-12-02 KST):** [연구90](docs/90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 국내 출시 당시 OSM 표기·현재 위치/Wayfarer 문서, IFZ 지역 다운로드·과거 상세/외곽 원정 개발자 설명을 대조. MapLibre/PMTiles/Planetiler의 지도 표시 패키지 후보, 고정 영역과 작중 연결·인덱스·시계 분리, 2/5/10km 비교 후보 및 H3 평균 면적 비율. 실제 지도·GPS/라이브러리 실행·제품 변경 없음. D26 및 권리/성능 미확정 유지. 다음 U110 물자·NPC 배치 조사.
 

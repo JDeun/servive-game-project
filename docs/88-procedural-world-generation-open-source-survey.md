@@ -78,3 +78,7 @@ H: 먼저 지역/시나리오에 선언한 유한 원천 예산, 시설/가구 �
 ## 6. 결론 및 다음
 
 권고 H: Osmium/GDAL/OSMnx 개발용 전처리 검증을 우선하고, JS 런타임에서는 고정 지역 패키지, 기존 지역 인덱스·필요 시 Flatbush/SQLite R*Tree 중 적합한 조회, ngraph.path 후보, 시나리오 역할/유한 생성 및 seed 계약을 연구한다. H3는 다중 지역 분할이 실제로 필요한 경우 검증. CDDA/Little City/PopulationSim은 설계 참고이며 통합 엔진 도입 아님. T05를 완료 처리하지 않는다. 사용자의 조사 우선 요청에 따라 다음도 필요한 데이터 원천/시설 분류·실제 공간 범위·분포의 근거와 선행 알고리즘부터 조사하고, 실행 실험은 별도 단계로 구분한다. 전체 제품/권리/UX/실제 기기·T01~10/CAT00/R00 미완료와 D26/D24/D25/U87/U21 유지.
+
+## U111 — 결정론적 초기 생성·지연 표현·회차 저장 선행 조사 (2026-12-02 KST)
+
+[연구92](92-deterministic-world-generation-and-run-persistence-survey.md) · [장부](research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). 고정 Core/contract/save 시험의 실제 본문과 10개 기술 문서·Random123/pure-rand의 고정 라이선스 확인. 순차 stream/안정 키/CBRNG, 전역 유한 배분의 순서 독립성, 고정 초기 manifest와 현재 장부·tombstone/LOD, 판본/정규화·checkpoint/SQLite/백업 후보 분리. 실제 실행/데이터 취득/외부 라이브러리 및 권리·성능·제품/저장 내구성 미검증, 기존 코드/DB 변경 없음. U107~111 T05 선행 조사 묶음 정리; T05 전체 완료·제품 승인 아님. 다음 기술 공백/중복 감사 및 검증 범위 선정. D26/D24/D25/U87/U21 유지.
