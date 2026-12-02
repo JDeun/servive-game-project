@@ -171,3 +171,7 @@ factory/farm/workshop의 기존 `production` 프로필이 연결된3시설은 D2
 ## U101 — 사건 큐·시간 처리·지역 상세도 연구 (2026-12-02 KST)
 
 [연구82](82-scheduler-scale-and-region-lod-study.md) · [실행 결과](../experiments/u101-scheduler-lod-results.json). 자체 연구 함수의 동적 큐3정책/4규모 trace, 인물100/1000/5000·1440분의 tick/lazy/hybrid 상태/관측/임계 이력, JSON 재구성 대조가 일치했다. 인과에 영향을 주는 임계값은 늦은 누적 계산으로 대체할 수 없다는 반례와 지역 간 실제 자산 이동의 동일성 확인. 호출/배열 이동 슬롯 수 계측이며 CPU/메모리/디스크·기존 제품 시험·Node CLI/CI 미실행. 동적 임계 예약/무효화·지역 인덱싱·활성화/저장·실제 기기 성능은 후속 연구. T01~10/CAT00/R00 미완료, D24/D25/U87/U21 유지.
+
+## U102 — 턴 경계·임계 예약·지역 인덱스 (2026-12-02 KST)
+
+사용자는 싱글플레이 및 턴제를 전제로 연구했는지 확인했다. 연구 제약으로 명시하되 P15 행동별 시간·무료 열람 및 세부 중단/정신 상태 타이머를 새 승인된 D-ID로 바꾸지 않는다. [연구83](83-turn-boundary-threshold-and-region-activation-study.md)·[실행 결과](../experiments/u102-turn-threshold-region-results.json): heap 예정 경계의 revision 무효화·동일 시각 정책·행동 시간 최대 경계/플레이어 임계 중단·지역 인덱스/관측, 새 인스턴스 JSON 복원. 13/13검사·120턴·39복원 경계 대조. 분 tick 기준과 외부 효과 일부 공유; 제품 통합/실제 저장·기기 성능·LOD 압축·Node CLI/CI 미검증. T01~10/CAT00/R00 미완료. 다음은 T04 관측·신념/가치·목표와 행동 선택 비교. U21/D24/D25/U87 유지.
