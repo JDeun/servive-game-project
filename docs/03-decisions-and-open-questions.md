@@ -713,3 +713,7 @@ P07의4/5구간은 같은 수면 공간 목표까지 비교한 합성값이며 �
 ## U104 — NPC 사회 기억 및 오픈소스 소스 감사 (2026-12-02 KST)
 
 [연구85](85-npc-social-memory-and-open-source-audit.md) · [감사 장부](research-data/npc-social-open-source-audit-v0.1-2026-12-02.json) · [독립 실행 결과](../experiments/u104-social-evidence-contract-results.json). Ensemble 1.1.1 소스/라이선스 광고 조항, Yuka 기억 범위, Talk of the Town 공개 코드와 연구 소개의 차이, FAtiMA/Empneon 소스 일부를 직접 확인. Concordia/CDDA 재연결, BUSL 후보 기본 제외. 개인 수신/원천 중복·정정/방향 관계·약속과 실제 이전의 15/15 합성 검사. 외부 패키지 실행·제품 통합·CLI/CI·성능/사람 검증 없음. 우선 고정 JS 후보 adapter smoke와 기준 비교 후 T04/T05 진행. 새 D-ID 없음, D26·D24/D25/U87/U21 유지.
+
+## U106 — 다중 NPC·세계 시간·정보·관계 통합 (2026-12-02 KST)
+
+[연구87](87-integrated-npc-world-turn-study.md) · [실행 결과](../experiments/u106-integrated-npc-world-results.json). U100/102~105의 축소 계약을 한 독립 권위 상태에 재작성해 인물5/자산1, 6합성 변형에서 행동 경쟁·개인 신념/정정·약속과 실제 이전·거절/철회/외부 장애·턴 중단/종료·D26·저장 경계를 대조. 18/18검사 및 12복원 경계. 기존 모듈 직접 import/제품 통합이 아니며 동적 임계·복합 작업/예약/자원·집단·실제 지도·성능/CLI/CI 미검증. T04 미완료 유지하되 후속은 T05 고정 회차 초기 생성 및 유한 자산·시설 역할. D24/D25/D26/U87/U21 유지.

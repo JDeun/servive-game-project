@@ -187,3 +187,7 @@ factory/farm/workshop의 기존 `production` 프로필이 연결된3시설은 D2
 ## U105 — 외부 원본 모듈의 실제 Node 실행 (2026-12-02 KST)
 
 [연구86](86-npc-upstream-module-feasibility-study.md) · [결과](../experiments/u105-upstream-module-results.json). 전체 패키지 DNS/설치 실패로 고정 원본 8파일 blob 검증, Yuka 5모듈 및 Ensemble Volition+작성 Underscore 2API shim을 실제 Node22.16에서 실행. 13/13은 characterization/adapter 검사(예외·충돌·기본 수락 등 원본 동작 재현 포함). Yuka 목표/작업 후보, Ensemble 직접 통합 보류 권고와 희소 관계 유지. 전체 빌드/MemorySystem/RuleLibrary·제품·CI·CPU/RAM 미검증, 외부 코드/의존성 추가 없음. T04 다중 NPC/실제 시간 및 T05 후속, D26/U21/D24/D25/U87 유지.
+
+## U106 — 다중 NPC·세계 시간·정보·관계 통합 (2026-12-02 KST)
+
+[연구87](87-integrated-npc-world-turn-study.md) · [실행 결과](../experiments/u106-integrated-npc-world-results.json). U100/102~105의 축소 계약을 한 독립 권위 상태에 재작성해 인물5/자산1, 6합성 변형에서 행동 경쟁·개인 신념/정정·약속과 실제 이전·거절/철회/외부 장애·턴 중단/종료·D26·저장 경계를 대조. 18/18검사 및 12복원 경계. 기존 모듈 직접 import/제품 통합이 아니며 동적 임계·복합 작업/예약/자원·집단·실제 지도·성능/CLI/CI 미검증. T04 미완료 유지하되 후속은 T05 고정 회차 초기 생성 및 유한 자산·시설 역할. D24/D25/D26/U87/U21 유지.
