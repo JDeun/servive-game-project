@@ -1,0 +1,192 @@
+{
+  "study": "U135",
+  "execution": "isolated JS, pinned U134 runner and existing upstream modules",
+  "prior": {
+    "passed": 29,
+    "named": 29
+  },
+  "extended": {
+    "passed": 44,
+    "named": 44,
+    "economyEnabled": false
+  },
+  "named": 26,
+  "passed": 26,
+  "failed": 0,
+  "replayBoundaries": 15,
+  "longHorizonTicks": 40,
+  "results": [
+    {
+      "name": "E01 actual U134 and optional extension regression",
+      "pass": true
+    },
+    {
+      "name": "E02 announcements and schedules never create stock before arrival",
+      "pass": true
+    },
+    {
+      "name": "E03 same-time aid competes for finite external stock",
+      "pass": true
+    },
+    {
+      "name": "E04 late further aid cannot replenish an exhausted source",
+      "pass": true
+    },
+    {
+      "name": "E05 local inspect and collection preserve identity and private evidence",
+      "pass": true
+    },
+    {
+      "name": "E06 consumption and hunger are actual events, not elapsed time alone",
+      "pass": true
+    },
+    {
+      "name": "E07 same last stock unit cannot be acquired twice",
+      "pass": true
+    },
+    {
+      "name": "E08 groups require actual membership and local presence",
+      "pass": true
+    },
+    {
+      "name": "E09 capacity and departure preserve private and common assets",
+      "pass": true
+    },
+    {
+      "name": "E10 ration policy may deny actual distribution",
+      "pass": true
+    },
+    {
+      "name": "E11 offer and consent are not transfer; settlement is atomic",
+      "pass": true
+    },
+    {
+      "name": "E12 offer refusal by withdrawal prevents settlement",
+      "pass": true
+    },
+    {
+      "name": "E13 actual location rechecked after consent",
+      "pass": true
+    },
+    {
+      "name": "E14 expiry and repeated settlement cannot transfer again",
+      "pass": true
+    },
+    {
+      "name": "E15 actual travel keeps carried lots and membership separate",
+      "pass": true
+    },
+    {
+      "name": "E16 private report cannot mint stock or change other actor",
+      "pass": true
+    },
+    {
+      "name": "E17 automatic NPC advances only on tick and acts through registry",
+      "pass": true,
+      "detail": {
+        "history": [
+          {
+            "at": 3,
+            "proposal": {
+              "op": "start",
+              "action": "eatFood",
+              "args": {}
+            }
+          },
+          {
+            "at": 6,
+            "proposal": {
+              "op": "start",
+              "action": "inspectStock",
+              "args": {
+                "place": "room"
+              }
+            }
+          },
+          {
+            "at": 7,
+            "proposal": {
+              "op": "start",
+              "action": "takeStock",
+              "args": {
+                "place": "room",
+                "kind": "food"
+              }
+            }
+          },
+          {
+            "at": 8,
+            "proposal": {
+              "op": "start",
+              "action": "eatFood",
+              "args": {}
+            }
+          },
+          {
+            "at": 11,
+            "proposal": {
+              "op": "start",
+              "action": "takeStock",
+              "args": {
+                "place": "room",
+                "kind": "food"
+              }
+            }
+          },
+          {
+            "at": 12,
+            "proposal": {
+              "op": "start",
+              "action": "eatFood",
+              "args": {}
+            }
+          }
+        ],
+        "roomFood": 1,
+        "consumed": 3
+      }
+    },
+    {
+      "name": "E18 same private knowledge yields same policy despite hidden stock changes",
+      "pass": true
+    },
+    {
+      "name": "E19 received alternative site report changes local relocation proposal",
+      "pass": true
+    },
+    {
+      "name": "E20 facility cooling changes actual per-lot age, not stored quantity",
+      "pass": true
+    },
+    {
+      "name": "E21 long horizon finite depletion and no stock regeneration",
+      "pass": true,
+      "detail": {
+        "ticks": 40,
+        "foodConsumed": 6,
+        "foodLost": 10,
+        "totalTokens": 20
+      }
+    },
+    {
+      "name": "E22 no age or actions on close/read",
+      "pass": true
+    },
+    {
+      "name": "E23 failed transaction rolls back actual arrival and auto decisions",
+      "pass": true
+    },
+    {
+      "name": "E24 deterministic replay across arrival, trade, automatic depletion",
+      "pass": true
+    },
+    {
+      "name": "E25 balanced forgery of a lot or receipt rejected by replay",
+      "pass": true
+    },
+    {
+      "name": "E26 public command cannot inject aid or reserved automatic id",
+      "pass": true
+    }
+  ]
+}
