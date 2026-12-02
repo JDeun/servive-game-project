@@ -175,3 +175,7 @@ factory/farm/workshop의 기존 `production` 프로필이 연결된3시설은 D2
 ## U102 — 턴 경계·임계 예약·지역 인덱스 (2026-12-02 KST)
 
 사용자는 싱글플레이 및 턴제를 전제로 연구했는지 확인했다. 연구 제약으로 명시하되 P15 행동별 시간·무료 열람 및 세부 중단/정신 상태 타이머를 새 승인된 D-ID로 바꾸지 않는다. [연구83](83-turn-boundary-threshold-and-region-activation-study.md)·[실행 결과](../experiments/u102-turn-threshold-region-results.json): heap 예정 경계의 revision 무효화·동일 시각 정책·행동 시간 최대 경계/플레이어 임계 중단·지역 인덱스/관측, 새 인스턴스 JSON 복원. 13/13검사·120턴·39복원 경계 대조. 분 tick 기준과 외부 효과 일부 공유; 제품 통합/실제 저장·기기 성능·LOD 압축·Node CLI/CI 미검증. T01~10/CAT00/R00 미완료. 다음은 T04 관측·신념/가치·목표와 행동 선택 비교. U21/D24/D25/U87 유지.
+
+## U103 — 회차 바인딩과 NPC 정책 기술 비교 (2026-12-02 KST)
+
+[연구84](84-npc-policy-and-run-region-binding-study.md)·[실행 결과](../experiments/u103-npc-policy-run-binding-results.json). D26 회차 지역 고정과 U102 싱글플레이 턴제. T01/T05: immutable RunBinding 후보와 mutable RunState, 다른 region/map manifest 복원 거부. T04: fixed priority/Utility/의도 유지, bounded plan, 알려진 전제 vs 실제 시도/관측, 거절·유한 자원 이전. 15/15 검사; 제품 Core/DB·실제 GPS·CLI/CI·외부 패키지/LLM/사람 검증 없음. T01~10 및 R/CAT 열린 상태. 다음 개인 믿음/정정·관계/의도와 다중 인물 시간/경쟁. U21/D24/D25/U87 유지.

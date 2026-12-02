@@ -1,0 +1,181 @@
+{
+  "research": "U103",
+  "date": "2026-12-02",
+  "base_commit": "5bf8c3eea1b3163c607ca2c5b9d184ce77a6d3b1",
+  "execution": "Same function executed in isolated JavaScript, not Node CLI/CI/product integration.",
+  "tests": [
+    {
+      "id": "01_run_fixed_after_gps_and_map_update",
+      "status": "pass",
+      "details": {
+        "time": 6,
+        "region": "region-A"
+      }
+    },
+    {
+      "id": "02_restore_rejects_different_manifest",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "03_no_rebind_during_active_run",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "04_new_run_after_success_or_gameover",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "05_same_belief_different_values",
+      "status": "pass",
+      "details": {
+        "utility": [
+          "seekWater",
+          "share",
+          "seekContact"
+        ],
+        "rule": [
+          "seekWater",
+          "seekWater",
+          "seekWater"
+        ]
+      }
+    },
+    {
+      "id": "06_same_values_different_beliefs",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "07_hidden_state_not_decision_input",
+      "status": "pass",
+      "details": {
+        "action": "seekWater",
+        "success": "completed",
+        "failure": "failed_observed",
+        "elapsed": 5
+      }
+    },
+    {
+      "id": "08_known_constraint_and_urgent_override",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "09_oscillation_comparison",
+      "status": "pass",
+      "details": {
+        "utility": {
+          "switches": 7,
+          "seq": [
+            "seekWater",
+            "share",
+            "seekWater",
+            "share",
+            "seekWater",
+            "share",
+            "seekWater",
+            "share"
+          ]
+        },
+        "intent": {
+          "switches": 0,
+          "seq": [
+            "seekWater",
+            "seekWater",
+            "seekWater",
+            "seekWater",
+            "seekWater",
+            "seekWater",
+            "seekWater",
+            "seekWater"
+          ]
+        },
+        "scoreInputs": [
+          [
+            {
+              "id": "seekWater",
+              "score": 31
+            },
+            {
+              "id": "share",
+              "score": 22
+            }
+          ],
+          [
+            {
+              "id": "share",
+              "score": 34
+            },
+            {
+              "id": "seekWater",
+              "score": 31
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "10_no_repeat_without_new_evidence",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "11_refusal_and_conservation",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "12_deterministic_tie_and_restore",
+      "status": "pass",
+      "details": {
+        "tie": [
+          {
+            "id": "seekWater",
+            "score": 6
+          },
+          {
+            "id": "share",
+            "score": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "13_bounded_plan_multistep",
+      "status": "pass",
+      "details": {
+        "status": "plan",
+        "steps": [
+          "inspect",
+          "walk",
+          "collect"
+        ],
+        "cost": 7,
+        "expanded": 4
+      }
+    },
+    {
+      "id": "14_bounded_plan_budget_and_unknown_route",
+      "status": "pass",
+      "details": {
+        "budget": "budget_exhausted",
+        "unknown": "no_plan"
+      }
+    },
+    {
+      "id": "15_plan_alternative_and_failed_execution",
+      "status": "pass",
+      "details": {
+        "alternative": [
+          "ask"
+        ],
+        "afterFailure": "no_plan"
+      }
+    }
+  ],
+  "total": 15,
+  "passed": 15
+}
