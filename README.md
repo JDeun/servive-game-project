@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U103 / 사용자 결정 D26 (2026-12-02 KST):** [연구84](docs/84-npc-policy-and-run-region-binding-study.md) · [결과](experiments/u103-npc-policy-run-binding-results.json). 회차 시작 배경 지역을 종료까지 고정(현실 GPS 이동·지도 갱신으로 재바인딩 금지), 작중 이동/상태 변화와 분리. 고정 규칙/Utility/의도 유지·제한 계획 합성 비교 15/15 통과. 실제 GPS·제품 통합/기기·CLI/CI/사람 검증 없음. T04/T05 및 제품 동결 유지.
+**최신 연구 U104 (2026-12-02 KST):** [연구85](docs/85-npc-social-memory-and-open-source-audit.md) · [오픈소스 감사 JSON](docs/research-data/npc-social-open-source-audit-v0.1-2026-12-02.json) · [독립 실행](experiments/u104-social-evidence-contract-results.json). Ensemble/Yuka/Talk of the Town/FAtiMA/Empneon 등 소스 감사와 기존 Concordia/CDDA 연결, BUSL 후보 제외. 장기 기억 원천/정정, 방향 관계·약속/실제 인계의 15/15 합성 검사. 외부 패키지 실행·제품/CI 미검증. 다음 고정 JS 후보 adapter smoke 비교. D26·U21 유지.
+
+**선행 연구 U103 / 사용자 결정 D26 (2026-12-02 KST):** [연구84](docs/84-npc-policy-and-run-region-binding-study.md) · [결과](experiments/u103-npc-policy-run-binding-results.json). 회차 시작 배경 지역을 종료까지 고정(현실 GPS 이동·지도 갱신으로 재바인딩 금지), 작중 이동/상태 변화와 분리. 고정 규칙/Utility/의도 유지·제한 계획 합성 비교 15/15 통과. 실제 GPS·제품 통합/기기·CLI/CI/사람 검증 없음. T04/T05 및 제품 동결 유지.
 
 **선행 연구 U102 (2026-12-02 KST):** [연구83](docs/83-turn-boundary-threshold-and-region-activation-study.md) · [실행 결과](experiments/u102-turn-threshold-region-results.json). 싱글플레이·턴제 연구 제약을 재확인하고 P15 시간 후보로 동적 임계 예약/무효화·턴 중단·지역 인덱스와 JSON 경계 복원을 전원 분 tick 기준과 대조했다. 13/13 검사, 120턴·39복원 경계 통과. 실제 기기 성능/제품 통합/CI 미검증. 다음 T04 NPC 판단 비교. 제품 동결 유지.
 

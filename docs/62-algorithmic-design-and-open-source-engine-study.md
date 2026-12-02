@@ -179,3 +179,7 @@ factory/farm/workshop의 기존 `production` 프로필이 연결된3시설은 D2
 ## U103 — 회차 바인딩과 NPC 정책 기술 비교 (2026-12-02 KST)
 
 [연구84](84-npc-policy-and-run-region-binding-study.md)·[실행 결과](../experiments/u103-npc-policy-run-binding-results.json). D26 회차 지역 고정과 U102 싱글플레이 턴제. T01/T05: immutable RunBinding 후보와 mutable RunState, 다른 region/map manifest 복원 거부. T04: fixed priority/Utility/의도 유지, bounded plan, 알려진 전제 vs 실제 시도/관측, 거절·유한 자원 이전. 15/15 검사; 제품 Core/DB·실제 GPS·CLI/CI·외부 패키지/LLM/사람 검증 없음. T01~10 및 R/CAT 열린 상태. 다음 개인 믿음/정정·관계/의도와 다중 인물 시간/경쟁. U21/D24/D25/U87 유지.
+
+## U104 — NPC 사회 기억 및 오픈소스 소스 감사 (2026-12-02 KST)
+
+[연구85](85-npc-social-memory-and-open-source-audit.md) · [감사 장부](research-data/npc-social-open-source-audit-v0.1-2026-12-02.json) · [독립 실행 결과](../experiments/u104-social-evidence-contract-results.json). Ensemble 1.1.1 소스/라이선스 광고 조항, Yuka 기억 범위, Talk of the Town 공개 코드와 연구 소개의 차이, FAtiMA/Empneon 소스 일부를 직접 확인. Concordia/CDDA 재연결, BUSL 후보 기본 제외. 개인 수신/원천 중복·정정/방향 관계·약속과 실제 이전의 15/15 합성 검사. 외부 패키지 실행·제품 통합·CLI/CI·성능/사람 검증 없음. 우선 고정 JS 후보 adapter smoke와 기준 비교 후 T04/T05 진행. 새 D-ID 없음, D26·D24/D25/U87/U21 유지.

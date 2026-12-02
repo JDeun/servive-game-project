@@ -709,3 +709,7 @@ P07의4/5구간은 같은 수면 공간 목표까지 비교한 합성값이며 �
 ## U102 — 턴 경계·임계 예약·지역 인덱스 (2026-12-02 KST)
 
 사용자는 싱글플레이 및 턴제를 전제로 연구했는지 확인했다. 연구 제약으로 명시하되 P15 행동별 시간·무료 열람 및 세부 중단/정신 상태 타이머를 새 승인된 D-ID로 바꾸지 않는다. [연구83](83-turn-boundary-threshold-and-region-activation-study.md)·[실행 결과](../experiments/u102-turn-threshold-region-results.json): heap 예정 경계의 revision 무효화·동일 시각 정책·행동 시간 최대 경계/플레이어 임계 중단·지역 인덱스/관측, 새 인스턴스 JSON 복원. 13/13검사·120턴·39복원 경계 대조. 분 tick 기준과 외부 효과 일부 공유; 제품 통합/실제 저장·기기 성능·LOD 압축·Node CLI/CI 미검증. T01~10/CAT00/R00 미완료. 다음은 T04 관측·신념/가치·목표와 행동 선택 비교. U21/D24/D25/U87 유지.
+
+## U104 — NPC 사회 기억 및 오픈소스 소스 감사 (2026-12-02 KST)
+
+[연구85](85-npc-social-memory-and-open-source-audit.md) · [감사 장부](research-data/npc-social-open-source-audit-v0.1-2026-12-02.json) · [독립 실행 결과](../experiments/u104-social-evidence-contract-results.json). Ensemble 1.1.1 소스/라이선스 광고 조항, Yuka 기억 범위, Talk of the Town 공개 코드와 연구 소개의 차이, FAtiMA/Empneon 소스 일부를 직접 확인. Concordia/CDDA 재연결, BUSL 후보 기본 제외. 개인 수신/원천 중복·정정/방향 관계·약속과 실제 이전의 15/15 합성 검사. 외부 패키지 실행·제품 통합·CLI/CI·성능/사람 검증 없음. 우선 고정 JS 후보 adapter smoke와 기준 비교 후 T04/T05 진행. 새 D-ID 없음, D26·D24/D25/U87/U21 유지.
