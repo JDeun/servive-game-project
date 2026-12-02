@@ -1,0 +1,99 @@
+{
+  "checks": {
+    "names": [
+      "legacy_grid_mass_points",
+      "area_is_not_packing",
+      "tare_included",
+      "no_implicit_rotation",
+      "seat_and_payload_coupled",
+      "shared_component_not_double_allocated",
+      "unapproved_compatibility_never_inferred",
+      "required_dependency_failure_atomic",
+      "joint_option_avoids_local_role_trap",
+      "independent_oracle_and_canonical_ties",
+      "legacy_fixture_not_mutated"
+    ],
+    "passed": 11,
+    "total": 11
+  },
+  "counterexamples": {
+    "area_only": "infeasible",
+    "compatibility": {
+      "chosen": {
+        "working_radio": "install_compatible"
+      },
+      "objective": 0,
+      "remaining": {
+        "cell_compatible": 0,
+        "cell_damaged": 1,
+        "cell_unknown": 1,
+        "cell_wrong": 1,
+        "device": 0
+      },
+      "status": "optimal"
+    },
+    "joint": {
+      "chosen": {
+        "required_role_with_stock": "B"
+      },
+      "objective": 0,
+      "remaining": {
+        "place_A": 1,
+        "place_B": 0,
+        "stock_A": 0,
+        "stock_B": 0
+      },
+      "status": "optimal"
+    },
+    "vehicle": {
+      "chosen": {
+        "driver": "seat",
+        "passenger": "seat"
+      },
+      "objective": 0,
+      "remaining": {
+        "cargo_cell": 1,
+        "payload_g": 10000,
+        "seats": 0
+      },
+      "status": "optimal"
+    }
+  },
+  "legacy": {
+    "bag": {
+      "g": 650,
+      "h": 4,
+      "maxG": 8000,
+      "w": 6
+    },
+    "chosen": {
+      "aid": "x00y00",
+      "blanket": "x00y02",
+      "food": "x01y00",
+      "gloves": "x01y01",
+      "light": "x02y00",
+      "mat": "x03y00",
+      "water": "x02y02"
+    },
+    "mass_g_including_tare": 3500,
+    "occupied_cells": 18,
+    "optional_filled": 5,
+    "points_budget": 100,
+    "points_used": 100,
+    "requests": 8
+  },
+  "oracle": {
+    "cases": 96,
+    "feasible": 60,
+    "infeasible": 36,
+    "oracle_matches": 96,
+    "permutation_matches": 96
+  },
+  "policy": "research-only; no actual purchase or world initialization; rotation off; hypothetical vehicle and compatibility quantities; solver timeout/error never committed",
+  "solver": "scipy.optimize.milp (HiGHS)",
+  "study": "U146",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  }
+}
