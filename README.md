@@ -402,3 +402,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U141 — 실제 국내 역사적 OSM의 topology/시설 품질 감사 (2026-12-02 KST)
 
 [연구123](docs/123-historical-korean-osm-topology-and-facility-audit.md) · [실험](experiments/u141-historical-korean-osm-quality-lab.mjs) · [결과](experiments/u141-historical-korean-osm-quality-results.json). 직접 Overpass DNS 실패 후 고정 공개 OSM XML 실제 본문 3204객체 파싱, 동일 표본 도로295/건물 way130/시설 태그87, 원본 참조·typed crosswalk·공간 후보 검증12/12. relation91/104의 member 누락·건물 형태/시설 맥락 정보 공백; 현재 지도/다중 공급원 결합·권리/실제 region package 미완료. raw/개별 주소·좌표·ID 미커밋, © OpenStreetMap contributors ODbL. 제품/DB/의존성/CI 변경 없음, T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+### U149 — 기술 연구 수렴·전환 게이트 재감사 (2026-12-02 KST)
+
+[연구131](docs/131-technical-research-convergence-and-handoff-audit.md) · [구조화 재감사 장부](docs/research-data/u149-technical-research-convergence-register-2026-12-02.json). U141~148의 결과 8건, U137의 이전 보고서 pin 19건, 보호 제품 경로 21건 및 CAT31/1119를 대조. 제안 범위와 직접 교차하는 미정 2개는 후속 후보(parts.common/consume_input, outerwear.field-shell/repair). 전체 T/CAT 및 G01~10/R00 open, L1/L2 blocked. 광범위 후보 탐색·독립 모델 확대 중단 권고, 다음은 G04 실제 재현 및 #12/#13/#14/#2 실제 증거/범위·승인, 이후 V0~V6. U21 동결 유지. 연구 결과 감사와 제품 재실행을 구분.
