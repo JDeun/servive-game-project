@@ -102,9 +102,9 @@ function submit(state,id,raw){
  validate(s);return {s,response}
 }
 function eligible(s,j,step){
- const id=step.asset;if(step.op==="transfer"){
+ const id=step.asset;if(!s.actors[j.actor].awake)return false;if(step.op==="transfer"){
  if(j.kind==="collect")return s.door&&s.actors[j.actor].site==="store"&&site(s,id)==="store"&&owner(s,id)===null;
- return s.consent&&s.actors[step.target].site===s.actors[j.actor].site&&owner(s,id)===step.target;
+ return s.consent&&s.actors[step.target].awake&&s.actors[step.target].site===s.actors[j.actor].site&&owner(s,id)===step.target;
  }
  if(step.op==="consume")return owner(s,id)===j.actor&&s.assets[id].loc.kind!=="consumed";
  if(step.op==="repair")return owner(s,id)===j.actor&&s.assets[id].condition==="damaged";
@@ -112,7 +112,7 @@ function eligible(s,j,step){
 }
 function advanceStage(s,j){
  const st=j.stages[j.index],t=s.actors[j.actor].tasks.find(t=>t.id===j.id);
- const fail=()=>end(s,j,j.index>0?"partial":"failed");
+ const fail=()=>end(s,j,t.done.some(x=>x!=="travelled")?"partial":"failed");
  if(st.op==="travel"){
  if(!s.actors[j.actor].awake){fail();return}
  s.actors[j.actor].site="store";j.index++;t.done.push("travelled");if(j.index===j.stages.length)end(s,j,"completed");else{j.phase="check";j.due=s.now+1}return;
@@ -196,18 +196,18 @@ test("M01_initial_nested_asset_and_energy",()=>{const s=initial();return total(s
 test("M02_same_broadcast_shared_speaker_but_not_remote",()=>{const s=advance(initial(),1);return count(s,"P","broadcast")===1&&count(s,"N","broadcast")===1&&count(s,"B")===0&&s.energyUsed===1});
 test("M03_headphones_awake_attention_and_channel",()=>[{radio:{output:"headphones"}},{actor:{id:"N",patch:{awake:false}}},{actor:{id:"N",patch:{attentive:false}}},{radio:{channel:"B"}},{power:0}].every(o=>count(advance(initial(o),1),"N")===0));
 test("M04_actual_receipt_drives_npc_policy",()=>{let a=advance(initial({auto:true}),1),b=advance(initial({auto:true,radio:{output:"headphones"}}),1);return !!task(a,"N","auto-aid")&&!task(b,"N","auto-aid")});
-test("M05_npc_auto_policy_not_omniscient",()=>{let a=advance(initial({auto:true}),1),b=advance(initial({auto:true,aidOwner:"B"}),1);return same(view(a,"N"),view(b,"N"))&&task(advance(a,4),"N","auto-aid").status==="completed"&&task(advance(b,4),"N","auto-aid").status==="partial"});
+test("M05_npc_auto_policy_not_omniscient",()=>{let a=advance(initial({auto:true}),1),b=advance(initial({auto:true,aidOwner:"B"}),1);return same(view(a,"N"),view(b,"N"))&&task(advance(a,4),"N","auto-aid").status==="completed"&&task(advance(b,4),"N","auto-aid").status==="failed"});
 test("M06_hidden_resource_same_admission_and_attempt_prefix",()=>{let a=initial({known:["P"]}),b=initial({known:["P"],aidOwner:"B"});const x=send(a,"P","c","collect",{refs:["aid"]}),y=send(b,"P","c","collect",{refs:["aid"]});return same(x.response,y.response)&&same(view(advance(x.s,2),"P"),view(advance(y.s,2),"P"))&&owner(advance(x.s,3),"aid")==="P"&&owner(advance(y.s,3),"aid")==="B"});
 test("M07_remote_action_does_not_reserve_before_onsite",()=>{let s=send(initial({known:["P"]}),"P","c","collect",{refs:["aid"]}).s;s=advance(s,1);return s.actors.P.site==="store"&&s.locks.length===0&&advance(s,2).locks.length===1});
 test("M08_unheard_reference_cannot_be_requested_for_free",()=>{let s=initial(),x=send(s,"P","c","collect",{refs:["water"]});return x.response.status==="unavailable_reference"&&same(view(x.s,"P"),view(s,"P"))&&s.now===0});
 test("M09_mid_broadcast_travel_changes_listener_not_owner",()=>{let s=advance(initial({known:["P"]}),1);s=send(s,"P","c","collect",{refs:["aid"]}).s;s=advance(s,2);return count(s,"P","broadcast")===2&&count(s,"N","broadcast")===1&&site(s,"radio")==="store"});
-test("M10_npc_wins_competition_after_earlier_receipt_policy",()=>{let s=advance(initial({auto:true}),1);s=send(s,"P","p","collect",{refs:["aid"]}).s;s=advance(s,4);return owner(s,"aid")==="N"&&task(s,"P","p").status==="partial"&&task(s,"N","auto-aid").status==="completed"&&s.locks.length===0});
+test("M10_npc_wins_competition_after_earlier_receipt_policy",()=>{let s=advance(initial({auto:true}),1);s=send(s,"P","p","collect",{refs:["aid"]}).s;s=advance(s,4);return owner(s,"aid")==="N"&&task(s,"P","p").status==="failed"&&task(s,"N","auto-aid").status==="completed"&&s.locks.length===0});
 test("M11_missing_npc_reception_changes_competition_result",()=>{let s=advance(initial({auto:true,radio:{output:"headphones"}}),1);s=send(s,"P","p","collect",{refs:["aid"]}).s;s=advance(s,4);return owner(s,"aid")==="P"&&!task(s,"N","auto-aid")});
 test("M12_capacity_partial_retains_first_item",()=>{let s=send(initial({known:["P"],cap:10}),"P","c","collect",{refs:["aid","water"]}).s;s=advance(s,5);return owner(s,"aid")==="P"&&owner(s,"water")===null&&task(s,"P","c").status==="partial"&&s.locks.length===0});
 test("M13_whole_container_transfer_preserves_children",()=>{let s=send(initial({known:["P"],cap:20}),"P","c","collect",{refs:["box"]}).s;s=advance(s,3);return owner(s,"box")==="P"&&owner(s,"aid")==="P"&&s.assets.aid.loc.id==="box"&&s.assets.water.rev===0&&total(s,"box")===6});
-test("M14_parent_child_competition_resolved_at_attempt",()=>{let s=initial({known:["P","N"],cap:20});s=send(s,"P","p","collect",{refs:["box"]}).s;let y=send(s,"N","n","collect",{refs:["aid"]});s=advance(y.s,3);return y.response.status==="pending"&&owner(s,"aid")==="P"&&task(s,"N","n").status==="partial"});
+test("M14_parent_child_competition_resolved_at_attempt",()=>{let s=initial({known:["P","N"],cap:20});s=send(s,"P","p","collect",{refs:["box"]}).s;let y=send(s,"N","n","collect",{refs:["aid"]});s=advance(y.s,3);return y.response.status==="pending"&&owner(s,"aid")==="P"&&task(s,"N","n").status==="failed"});
 test("M15_independent_siblings_can_be_reserved_and_transferred",()=>{let s=initial({known:["P","N"]});s=send(s,"P","p","collect",{refs:["aid"]}).s;s=send(s,"N","n","collect",{refs:["water"]}).s;s=advance(s,2);if(s.locks.length!==2)return false;s=advance(s,3);return owner(s,"aid")==="P"&&owner(s,"water")==="N"});
-test("M16_external_ancestor_move_invalidates_child_reservation",()=>{let s=send(initial({known:["P"]}),"P","c","collect",{refs:["aid"]}).s;s=schedule(s,3,"moveAsset",{id:"box",loc:L("actor","B")});s=advance(s,3);return owner(s,"aid")==="B"&&task(s,"P","c").status==="partial"&&s.locks.length===0});
+test("M16_external_ancestor_move_invalidates_child_reservation",()=>{let s=send(initial({known:["P"]}),"P","c","collect",{refs:["aid"]}).s;s=schedule(s,3,"moveAsset",{id:"box",loc:L("actor","B")});s=advance(s,3);return owner(s,"aid")==="B"&&task(s,"P","c").status==="failed"&&s.locks.length===0});
 test("M17_repair_partial_consumption_survives_cancel",()=>{let s=send(initial(),"P","r","repair").s;s=advance(s,2);if(s.assets.part.loc.kind!=="consumed"||s.assets.tool.condition!=="damaged")return false;s=send(s,"P","x","cancel").s;s=advance(s,4);return s.assets.part.loc.kind==="consumed"&&s.assets.tool.condition==="damaged"&&s.locks.length===0});
 test("M18_completed_repair_not_repeated_after_replay",()=>{let s=initial(),c=cmd(s,"P","r","repair");s=submit(s,"P",c).s;s=advance(s,4);const x=submit(restore(save(s)),"P",c);return x.response.status==="completed"&&s.assets.tool.condition==="ok"&&same(x.s,s)});
 test("M19_timed_relay_no_free_information_before_delivery",()=>{let s=advance(initial({radio:{output:"headphones"}}),1);let id=s.actors.P.receipts[0].id;s=send(s,"P","r","relay",{ref:id,target:"N"}).s;if(count(s,"N"))return false;s=advance(s,2);return count(s,"N","relay")===1&&s.actors.N.receipts[0].origin===s.actors.P.receipts[0].origin&&s.actors.N.receipts[0].via==="P"});
@@ -236,6 +236,9 @@ test("M32_reception_competition_and_hidden_availability_matrix",()=>{
   if(owner(s,"aid")!==expect||s.locks.length||s.history.filter(e=>e.kind==="stage"&&e.asset==="aid"&&e.op==="transfer").length>1)return false;
  }return true
 });
+test("M33_sleep_during_repair_prevents_consumption",()=>{let s=send(initial(),"P","r","repair").s;s=schedule(s,2,"actor",{id:"P",patch:{awake:false}});s=advance(s,2);return owner(s,"part")==="P"&&task(s,"P","r").status==="failed"&&s.locks.length===0});
+test("M34_sleeping_donor_at_completion_prevents_transfer",()=>{let s=advance(send(initial({known:["P"],aidOwner:"N"}),"P","o","ask",{ref:"aid",target:"N"}).s,1);s=send(s,"P","a","accept",{ref:s.actors.P.offers[0].id,confirmed:true}).s;s=schedule(s,3,"actor",{id:"N",patch:{awake:false}});s=advance(s,3);return owner(s,"aid")==="N"&&task(s,"P","a").status==="failed"&&s.locks.length===0});
+test("M35_travel_only_failure_not_partial_acquisition",()=>{let s=advance(send(initial({known:["P"],aidOwner:"B"}),"P","c","collect",{refs:["aid"]}).s,3);return task(s,"P","c").status==="failed"&&same(task(s,"P","c").done,["travelled"])&&s.actors.P.site==="store"});
 return {research:"U122",scope:"independent integrated synthetic reference model, one clock and state; no previous module import, product Core, LLM, real hardware, disk or CI",checks:T,passed:T.filter(x=>x.pass).length,total:T.length,restoreBoundaries:boundaries,conditionMatrix:matrix};
 }
 const report=lab();
