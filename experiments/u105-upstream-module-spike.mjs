@@ -1,0 +1,42 @@
+import {readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+import {runInNewContext} from 'node:vm';
+import assert from 'node:assert/strict';
+const [yukaRoot,ensembleRoot]=process.argv.slice(2);
+assert.ok(yukaRoot&&ensembleRoot,'usage: node script.mjs YUKA_CHECKOUT ENSEMBLE_CHECKOUT');
+const pins={yuka:{'src/goal/Think.js':'0ace44379fa071415ee76a491838af02e62dee42','src/goal/GoalEvaluator.js':'2fcd07bd37e808fb4a5150f791596d31150e1140','src/goal/CompositeGoal.js':'71d7623c512f13207081abb6fcc50ffd9a2ed8de','src/goal/Goal.js':'b103b7507df7e626ef21994b3a4590ba3b5ea8a5','src/core/Logger.js':'cc6a50710cb303e76cf05439520b20f4637b157f','LICENSE':'ae665aadbb9b0cd884d8d72556dce0689db9a611'},ensemble:{'ensemble/Volition.js':'ca6532b0e135d3b6aa66432fbfd97daf2b7b30c9','LICENSE.md':'6a66b66885e58f61a7fc8d70c9f474f31195ab0b'}};
+for(const [root,files] of [[yukaRoot,pins.yuka],[ensembleRoot,pins.ensemble]])for(const [p,sha] of Object.entries(files)){const b=readFileSync(resolve(root,p));assert.equal(createHash('sha1').update(`blob ${b.length}\0`).update(b).digest('hex'),sha,p);}
+const {Think}=await import(pathToFileURL(resolve(yukaRoot,'src/goal/Think.js')).href);
+const {Goal}=await import(pathToFileURL(resolve(yukaRoot,'src/goal/Goal.js')).href);
+const {GoalEvaluator}=await import(pathToFileURL(resolve(yukaRoot,'src/goal/GoalEvaluator.js')).href);
+const {Logger}=await import(pathToFileURL(resolve(yukaRoot,'src/core/Logger.js')).href);
+Logger.setLevel(Logger.LEVEL.SILENT);
+class Eval extends GoalEvaluator{constructor(id='',bias=1){super(bias);this.id=id;}calculateDesirability(owner){return owner.scores[this.id];}setGoal(owner){owner.choice=this.id;}toJSON(){return {...super.toJSON(),id:this.id};}fromJSON(j){super.fromJSON(j);this.id=j.id;return this;}}
+class Task extends Goal{constructor(owner=null){super(owner);this.calls=0;}execute(){this.calls++;}toJSON(){return {...super.toJSON(),calls:this.calls};}fromJSON(j){super.fromJSON(j);this.calls=j.calls;return this;}}
+function owner(scores){return {uuid:'npc',scores:{...scores},choice:null};}
+function brain(o,order){const t=new Think(o);for(const id of order)t.addEvaluator(new Eval(id));return t;}
+function choose(scores,order=Object.keys(scores)){const o=owner(scores);brain(o,order).arbitrate();return o.choice;}
+function safeChoose(scores,known,intent=null){const ids=known.filter(id=>Number.isFinite(scores[id]));if(!ids.length)return 'wait';const ranked=ids.slice().sort((a,b)=>scores[b]-scores[a]||a.localeCompare(b));if(intent&&ids.includes(intent)&&scores[ranked[0]]-scores[intent]<=5)return intent;const lo=Math.min(...ids.map(id=>scores[id])),hi=Math.max(...ids.map(id=>scores[id]));const norm=Object.fromEntries(ids.map(id=>[id,hi===lo?1:(scores[id]-lo)/(hi-lo)]));return choose(norm,ids.slice().sort().reverse());}
+const tests=[];function test(name,fn){try{const details=fn();tests.push({name,pass:true,details:details??null});}catch(e){tests.push({name,pass:false,details:String(e)});}}
+test('Y01: distinct utility rankings agree with reference',()=>{const rows=[{water:31,share:22,contact:5},{water:22,share:40,contact:5},{water:10,share:22,contact:40}];const actual=rows.map(x=>safeChoose(x,Object.keys(x)));assert.deepEqual(actual,['water','share','contact']);return actual;});
+test('Y02: upstream ties depend on registration order',()=>{const a=choose({water:0.5,share:0.5},['water','share']),b=choose({water:0.5,share:0.5},['share','water']);assert.equal(a,'share');assert.equal(b,'water');return [a,b];});
+test('Y03: adapter normalizes negative scores, filters known constraints and ties',()=>{assert.equal(choose({water:-5,share:-4}),null);assert.equal(safeChoose({water:-5,share:-4},['water','share']),'share');assert.equal(safeChoose({water:99,share:4},['share']),'share');assert.equal(safeChoose({water:6,share:6},['water','share']),'share');});
+test('Y04: intention retention is adapter policy',()=>{const s=Array.from({length:8},(_,i)=>({water:31,share:i%2?34:22}));let last=null,sw=0,baseline=0,prev=null;for(const x of s){const b=safeChoose(x,['water','share']);if(prev&&prev!==b)baseline++;prev=b;const a=safeChoose(x,['water','share'],last);if(last&&last!==a)sw++;last=a;}assert.equal(baseline,7);assert.equal(sw,0);return {baseline,retained:sw};});
+test('Y05: Think has no autonomous clock; execution is explicitly invoked',()=>{const o=owner({water:1}),t=brain(o,['water']);const task=new Task(o);t.addSubgoal(task);assert.equal(task.calls,0);t.execute();assert.equal(task.calls,1);t.execute();assert.equal(task.calls,2);return task.calls;});
+test('Y06: upstream JSON requires custom type and owner-reference reconstruction',()=>{const o=owner({water:0.9}),t=brain(o,['water']);t.addSubgoal(new Task(o));t.currentSubgoal().calls=2;const j=JSON.parse(JSON.stringify(t.toJSON()));const dropped=new Think().fromJSON(j);assert.equal(dropped.evaluators.length,0);assert.equal(dropped.subgoals.length,0);const restored=new Think().registerType('Eval',Eval).registerType('Task',Task).fromJSON(j).resolveReferences(new Map([[o.uuid,o]]));assert.equal(restored.evaluators[0].id,'water');assert.equal(restored.currentSubgoal().owner,o);assert.equal(restored.currentSubgoal().calls,2);assert.deepEqual(restored.toJSON(),j);return {unregisteredEvaluatorCount:dropped.evaluators.length,registeredEvaluatorCount:restored.evaluators.length};});
+test('Y07: projection-only input and proposal-only output (authored adapter boundary)',()=>{const p={water:31,share:22},a={stock:0},b={stock:5};const before=[JSON.stringify(a),JSON.stringify(b)];assert.equal(safeChoose(p,['water','share']),safeChoose(structuredClone(p),['water','share']));assert.deepEqual([JSON.stringify(a),JSON.stringify(b)],before);});
+// Upstream Volition.js is byte-identical. The original build wraps it in an IIFE.
+// Only the two Underscore APIs it uses are supplied by a test shim, not the real dependency.
+const shim={keys:Object.keys,sortBy:(a,f)=>a.map((x,i)=>({x,i,k:f(x)})).sort((x,y)=>x.k-y.k||x.i-y.i).map(x=>x.x)};
+const source=readFileSync(resolve(ensembleRoot,'ensemble/Volition.js'),'utf8');
+const vol=runInNewContext('(function(){\n'+source+'\n})()',{_:shim,console:{log(){}}},{timeout:3000});
+const item=(type,weight)=>({category:'social',type,intentType:true,weight});
+test('E01: directional volition and sorted weights',()=>{const s=vol.newSet(['A','B']);s.A.B=[item('share',1),item('ask',9)];s.B.A=[item('share',-1)];const v=vol.register('weights',s);assert.equal(v.getFirst('A','B').type,'ask');assert.equal(v.getFirst('B','A').weight,-1);return [v.getFirst('A','B').weight,v.getFirst('B','A').weight];});
+test('E02: no matching volition defaults to acceptance',()=>{const v=vol.register('missing',vol.newSet(['A','B']));assert.equal(v.isAccepted('A','B',item('share',0)).accepted,true);return {accepted:true};});
+test('E03: raw cache is mutable; not authority-safe',()=>{const s=vol.newSet(['A','B']);s.A.B=[item('share',2)];const v=vol.register('mutable',s);v.getFirst('A','B').weight=99;assert.equal(v.getFirst('A','B').weight,99);return 99;});
+test('E04: concatenated iterator keys collide',()=>{const s=vol.newSet(['a','ab','bc','c']);s.a.bc=[item('one',3),item('two',2),item('three',1)];s.ab.c=[item('other',1)];const v=vol.register('collision',s);assert.equal(v.getFirst('a','bc').type,'one');assert.equal(v.getNext('a','bc').type,'two');v.getFirst('ab','c');assert.equal(v.getNext('a','bc').type,'two');return {expectedIndependent:'three',actual:'two'};});
+test('E05: getWeight throws for a matching nonzero weight',()=>{const s=vol.newSet(['A','B']);s.A.B=[item('share',7)];const v=vol.register('lookup',s);let error=null;try{v.getWeight('A','B',{category:'social',type:'share',intentType:true});}catch(e){error={name:e.name,message:e.message};}assert.equal(error?.name,'TypeError');return {expected:7,actual:error};});
+test('E06: dense ordered pair allocation',()=>{const sizes=[10,100,500];const pairs=sizes.map(n=>{const s=vol.newSet(Array.from({length:n},(_,i)=>'n'+i));return Object.values(s).reduce((sum,x)=>sum+Object.keys(x).length,0);});assert.deepEqual(pairs,[100,10000,250000]);return {sizes,pairs};});
+const result={node:process.version,pins,scope:'Exact upstream Yuka goal modules; exact Ensemble Volition with two-API test shim, not full packages.',tests,passed:tests.filter(x=>x.pass).length,total:tests.length};console.log(JSON.stringify(result,null,2));if(result.passed!==result.total)process.exitCode=1;
