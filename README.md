@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U106 (2026-12-02 KST):** [연구87](docs/87-integrated-npc-world-turn-study.md) · [통합 실험 결과](experiments/u106-integrated-npc-world-results.json). U100/102~105의 계약을 독립 인물5/자산1 월드에 연결하여 경쟁·개별 신념·약속/실제 이전·턴 중단·종료·고정 회차·저장 19/19검사, 6변형·12복원 경계 비교. 제품 코드/패키지 변경 없음, 실제 Node CLI/CI/전체 성능 미검증. 다음 T05 회차 초기 세계/유한 자산 생성. D26/U21 유지.
+**최신 연구 U107 (2026-12-02 KST):** [연구88](docs/88-procedural-world-generation-open-source-survey.md). 사용자 조사 우선 요청에 따라 실제 지리 기반 초기 월드 생성의 공식 문헌과 OSS 10개 저장소 확인 SHA·기능/라이선스 범위를 감사했다. Osmium/GDAL/OSMnx 전처리, H3/Flatbush/RBush/SQLite R*Tree 조회, ngraph.path·seedrandom, CDDA/Little City/PopulationSim의 배치/표현 참고. 원천·그래프·유한 초기 자산/역할·시드/회차 지속성 검증 계획만 기록. 신규 실행/설치/데이터 취득/제품 구현 없음. T05 및 #9·CAT/R00 미완료, D26/U21 유지.
+
+**선행 연구 U106 (2026-12-02 KST):** [연구87](docs/87-integrated-npc-world-turn-study.md) · [통합 실험 결과](experiments/u106-integrated-npc-world-results.json). U100/102~105의 계약을 독립 인물5/자산1 월드에 연결하여 경쟁·개별 신념·약속/실제 이전·턴 중단·종료·고정 회차·저장 19/19검사, 6변형·12복원 경계 비교. 제품 코드/패키지 변경 없음, 실제 Node CLI/CI/전체 성능 미검증. 다음 T05 회차 초기 세계/유한 자산 생성. D26/U21 유지.
 
 **선행 연구 U105 (2026-12-02 KST):** [연구86](docs/86-npc-upstream-module-feasibility-study.md) · [실제 Node 결과](experiments/u105-upstream-module-results.json). DNS로 전체 설치 불가, Yuka 목표 모듈5/Ensemble Volition과 라이선스2의 원본 blob8/8 확인. Node22.16에서 Yuka 원본 모듈·Ensemble 원본+2 API shim 실행, 13/13 특성 확인(원본 문제 재현 포함). Yuka 제한 후보 유지, Ensemble 직접 도입 보류 권고. 외부 코드/의존성 추가 없음, 실제 제품/CI/성능 미검증. 다음 T04 다중 NPC 실제 턴과 T05. D26/U21 유지.
 
