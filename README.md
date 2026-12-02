@@ -406,3 +406,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U149 — 기술 연구 수렴·전환 게이트 재감사 (2026-12-02 KST)
 
 [연구131](docs/131-technical-research-convergence-and-handoff-audit.md) · [구조화 재감사 장부](docs/research-data/u149-technical-research-convergence-register-2026-12-02.json). U141~148의 결과 8건, U137의 이전 보고서 pin 19건, 보호 제품 경로 21건 및 CAT31/1119를 대조. 제안 범위와 직접 교차하는 미정 2개는 후속 후보(parts.common/consume_input, outerwear.field-shell/repair). 전체 T/CAT 및 G01~10/R00 open, L1/L2 blocked. 광범위 후보 탐색·독립 모델 확대 중단 권고, 다음은 G04 실제 재현 및 #12/#13/#14/#2 실제 증거/범위·승인, 이후 V0~V6. U21 동결 유지. 연구 결과 감사와 제품 재실행을 구분.
+
+### U150 — 실제 native 재현 및 전수 GIS 증거 (2026-12-02 KST)
+
+[연구132](docs/132-native-research-reproduction-and-evidence-study.md) · [통합 runner](experiments/u150-reproduce-native-research.mjs) · [실제 결과](experiments/u150-native-reproduction-results.json) · [보존 감사](docs/research-data/u150-native-reproduction-audit-2026-12-02.json). Node22/Python3.12 실제 CLI로 역사 보고서12개 재현(11개 바이트 동일, U126 사전 선언 metadata3개만 제외 후 전체 내용 동일), U143 입력 미보존으로 blocked1·실행/내용 실패0. 원래 U140 5-suite도 수정 없이 통과. U144 해시가 같은19표본 재현 및377도형 전수 native 증거 추가, L1/L2 blocked 유지. 제품21경로·과거 결과/runner 보존, G04 부분 진전이며 T/CAT/R00·U21 및 사람/권리/범위 게이트 유지.
