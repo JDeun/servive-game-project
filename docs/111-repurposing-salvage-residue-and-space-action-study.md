@@ -26,7 +26,7 @@
 
 [코드](../experiments/u129-repurposing-salvage-space-lab.mjs) · [실행 결과](../experiments/u129-repurposing-salvage-space-results.json). 2인 P/Q, 고정 자산 6개(책·상자·직물·상자 안의 기록물·재질 미확인·추상 범주), 종이/직물 14개 합성 원천 토큰, room14/yard6의 추상 공간. 동일 salvage 함수가 종이/직물을 처리한다. 작업당 현재 조건(작업자 접근·도구·실제 남은 원천·내용물·목적지·revision)을 재검수한다. 1tick에서 active 작업은 생성 순서로 단계 실행, 각 단계 사본 검사 후 채택, 실패는 pause. 입력/열람이 별도 wall-clock 진행을 유발하지 않음. pause 보유와 고정 순서는 실험 정책이지 공정성 판정이 아니다. 실제 제품/U126/U127/U128 코드 import, DB·디스크 저장, 관측 admission 또는 LLM 통합 아님.
 
-36/36 명명 검사 통과(내부 13 JSON/replay 경계 및 16 조합은 별도 총수로 더하지 않음). 코드와 동일 함수 본문을 격리 JavaScript에서 실행했다. 재현 후보: `node experiments/u129-repurposing-salvage-space-lab.mjs`. 별도 Node CLI/CI는 실행하지 않았다.
+최초 36/36 명명 검사 통과. 후속 검토에서 2-token 조각을 그대로 새 ID에 옮긴 A28을 실제 부분 분할이라고 명명한 오류와 원래 물품의 역할 프로필을 조각이 상속하는 제약, 과다 요청이 소진된 원천을 paused 예약하는 제약을 발견했다. 1~2-token 단계 입력·재질별 별도 fragment 프로필·exhausted 종료를 추가하고 A23/A28을 수정, A37~38을 추가하여 최종 **38/38** 명명 검사 통과(내부 13 JSON/replay 경계 및 16 조합은 별도 총수로 더하지 않음). 코드와 동일 함수 본문을 격리 JavaScript에서 실행했다. 재현 후보: `node experiments/u129-repurposing-salvage-space-lab.mjs`. 별도 Node CLI/CI는 실행하지 않았다.
 
 | 검사 | 결과 범위 |
 |---|---|
@@ -34,16 +34,16 @@
 | A08~14 | 같은 분해 엔진, 실제 원천 및 내용물·중첩 이동, 미확인/추상 물품 거부 |
 | A15~23 | 준비 취소, 단계별 출력, 도구/접근/목적지 제약, 경쟁, 포기/재개 및 과다 요청 |
 | A24~28 | 파괴와 잔류·실제 공간 점유 및 재료 부분 계보 |
-| A29~36 | 동일 요청, JSON replay, 원천/지식 변조·종결·조건 조합·paused 예약 |
+| A29~38 | 동일 요청, JSON replay, 원천/지식 변조·종결·조건 조합·paused 예약 |
 
 대표 반례: 상자(슬롯4)는 파괴 이후에도 같은 ID의 잔류(슬롯2)를 남긴다. 초기 room 가용3은 통행 조건2를 만족하지만 수면 조건6은 못 만족한다. 상자 내용물 인출·파괴 뒤 가용5로 여전히 수면 불가이며 실제 잔류 이동 뒤 가용7에서 수면 가능. 목적지에 자리가 없으면 이전 실패한다. 책4 토큰 중 첫 단계에서2를 출력하고 중단한 뒤 재개하면 남은2만 출력한다. 이전 출력은 유지되고 읽은 P의 지식은 소모 이후 남지만 Q에 자동 지급되지 않는다. 출력은 동일 material/root token을 이전하므로 부분 분할을 반복해도 유한 예산을 늘리지 않는다.
 
 ## CAT 연계와 범위
 
-기준 action-unresolved-register의 31규칙/1,119칸 그대로 유지. 대표 하위 근거 연결: `rule.96d08f24865e107571093622` repurpose, `rule.fe3b5c677e87f817ef7c108c` consume_input, `rule.9ba541750e2e0c5cbe1426a3` salvage, `rule.007ca85bfdc99244c74e0de5` 용기 재질 guard, `rule.2fae347e3d0b05ca6c937607` 부분 재료, `rule.ac1401e970c11df9cbeea490` 역할 해제(부분 근거만), `rule.771c4a34d4f4cc5311a4c34e` destroy_clear. 새 정의·DB/기존 판정 변경0. 전지·의약품 성분·규제 장비·전체 구조물의 실제 해체 및 개조는 본 연구 아님. 미확인·추상 물품에서 새 출력 없음. 단순 슬롯/재질·계획된 2-token 출력은 실제 물성/질량/연속 면적/수율을 검증하지 않는다.
+기준 action-unresolved-register의 31규칙/1,119칸 그대로 유지. 대표 하위 근거 연결: `rule.96d08f24865e107571093622` repurpose, `rule.fe3b5c677e87f817ef7c108c` consume_input, `rule.9ba541750e2e0c5cbe1426a3` salvage, `rule.007ca85bfdc99244c74e0de5` 용기 재질 guard, `rule.2fae347e3d0b05ca6c937607` 부분 재료, `rule.ac1401e970c11df9cbeea490` 역할 해제(부분 근거만), `rule.771c4a34d4f4cc5311a4c34e` destroy_clear. 새 정의·DB/기존 판정 변경0. 전지·의약품 성분·규제 장비·전체 구조물의 실제 해체 및 개조는 본 연구 아님. 미확인·추상 물품에서 새 출력 없음. 단순 슬롯/재질·계획된 1~2-token 출력은 실제 물성/질량/연속 면적/수율을 검증하지 않는다.
 
 ## 한계 및 다음
 
-- 실험은 일부 일반 행동을 같은 작은 엔진에서 실행한 것. 모든 카탈로그 행의 역할/적합성·원천 manifest·실제 위치/권리·NPC 정보 및 숨은 상태 admission·동시 다중 역할·상속/공간 장애는 미완료. 고정 fixture의 역할/분해 허용은 작성 정책이다. fragment profile 재사용은 연구 간소화이며 실제 형상별 별도 역할 profile 필요.
+- 실험은 일부 일반 행동을 같은 작은 엔진에서 실행한 것. 모든 카탈로그 행의 역할/적합성·원천 manifest·실제 위치/권리·NPC 정보 및 숨은 상태 admission·동시 다중 역할·상속/공간 장애는 미완료. 고정 fixture의 역할/분해 허용은 작성 정책이다. 종이/직물의 독립 fragment profile은 원래 물품 역할을 자동 상속하지 않는다. 직물 조각의 작성된 임시 역할 외 실제 형상·크기/연속 면적별 별도 적합성 필요. 과다 요청에서 exhausted는 요청 전량 성공이 아닌 부분 완료 후 종료다.
 - canonical state + journal의 결정적 내부 replay 대조만 수행; 명령 journal까지 정합하게 재작성하는 경우의 인증·전체 저장 내구성·IPC/성능은 미검증. 동일 요청 fingerprint는 JSON 표현 기준이고 범용 canonicalization 아님. 시간 비용·작업 부담·폐기 후 실제 환경은 미검증.
 - U130 권고 H: V2 U127~129를 종합해 공통 action registry·V1 U126 단일 정본 commit/replay 및 U121 개인 관측 경계와의 통합 기준/교차 회귀를 검증한다. 독립 모듈을 별개 정본으로 제품에 넣지 않는다. 그 뒤 V3 개인 관측/NPC 및 V4 조건부 통신/공유 전원. T01~10/CAT/R00 미완료, C00 #16 종료 및 R8/12 이력, 새 D-ID/제품 개발 재개 없음.

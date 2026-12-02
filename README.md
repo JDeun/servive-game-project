@@ -341,4 +341,4 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 
 ### U129 — 전용·유한 회수·잔류/공간 정리 (2026-12-02 KST)
 
-[연구111](docs/111-repurposing-salvage-residue-and-space-action-study.md) · [격리 실행](experiments/u129-repurposing-salvage-space-lab.mjs) · [결과](experiments/u129-repurposing-salvage-space-results.json). 동일 자산 역할·개인별 지식, 원천 토큰의 부분 이전, 원형 상실과 잔류 위치/목적별 공간, 중단/재개·경쟁 및 JSON replay의 합성 검증 36/36. 실제 제품/DB/기존 시험 변경 없음. 기존 CAT 미정31/1119 및 T01~10/R00 게이트, D24/D25/D26/U87/U21 유지. U130 V2 계약 종합/권위 정본·관측 연결 우선.
+[연구111](docs/111-repurposing-salvage-residue-and-space-action-study.md) · [격리 실행](experiments/u129-repurposing-salvage-space-lab.mjs) · [결과](experiments/u129-repurposing-salvage-space-results.json). 동일 자산 역할·개인별 지식, 원천 토큰의 부분 이전, 원형 상실과 잔류 위치/목적별 공간, 중단/재개·경쟁 및 JSON replay의 합성 검증 초기36/36·후속 보강38/38. 실제 제품/DB/기존 시험 변경 없음. 기존 CAT 미정31/1119 및 T01~10/R00 게이트, D24/D25/D26/U87/U21 유지. U130 V2 계약 종합/권위 정본·관측 연결 우선.
