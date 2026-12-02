@@ -4,7 +4,7 @@
 
 ## 1. 기존 실제 연구 코드의 재사용
 
-[실험](../experiments/u135-long-horizon-economy-lab.mjs) · [결과](../experiments/u135-long-horizon-economy-results.json). 고정 U134의 run134를 직접 실행하여 29/29 재확인(내부 U133/U132 회귀 포함), 그 실제 확장 소스·경로 adapter·TinyQueue·의존성 판정 함수를 추출해 동일 U130 action registry/transact/tick/restore에 경제 계약 추가. 기존 코드 파일과 제품/DB/의존성 변경 없음. U130의 확장 회귀 44/44는 선택적 경제 모드를 **비활성 상태에서** 실행한 호환 검사다. 활성 경제 계약의 검증은 U135 E01~26. U131의 Yuka 목표 중재/개인 기억 코드 직접 import나 실제 Core/제품 이식 아님. 기존 오픈소스 tinyqueue/ngraph.path/Graphlib의 동일 핀을 재사용; Mesa/NetLogo/AgentScript 등의 별도 런타임을 설치하거나 새로운 전역 경제 엔진을 도입하지 않음.
+[실험](../experiments/u135-long-horizon-economy-lab.mjs) · [결과](../experiments/u135-long-horizon-economy-results.json). 고정 U134의 run134를 직접 실행하여 29/29 재확인(내부 U133/U132 회귀 포함), 그 실제 확장 소스·경로 adapter·TinyQueue·의존성 판정 함수를 추출해 동일 U130 action registry/transact/tick/restore에 경제 계약 추가. 기존 코드 파일과 제품/DB/의존성 변경 없음. U130의 확장 회귀 44/44는 선택적 경제 모드를 **비활성 상태에서** 실행한 호환 검사다. 활성 경제 계약의 검증은 U135 E01~29. U131의 Yuka 목표 중재/개인 기억 코드 직접 import나 실제 Core/제품 이식 아님. 기존 오픈소스 tinyqueue/ngraph.path/Graphlib의 동일 핀을 재사용; Mesa/NetLogo/AgentScript 등의 별도 런타임을 설치하거나 새로운 전역 경제 엔진을 도입하지 않음.
 
 기존 5개 소스·upstream 10개 파일의 GitHub blob metadata 확인. 재현 스크립트는 파일의 Git blob SHA-1 바이트 검수. 격리 JS에서 실행했으며 별도 byte SHA 재계산/Node CLI/npm/CI/디스크/사용자 기기·실측 없음. 재현 후보 `node experiments/u135-long-horizon-economy-lab.mjs /path/to/tinyqueue /path/to/ngraph.path /path/to/graphlib`.
 
@@ -28,7 +28,7 @@ N 정책은 hunger>=3일 때 보유 식량 소비, 없으면 현장 조사·알�
 
 ## 3. 실행 결과
 
-U135 신규 **26/26**. 원본 U134 29/29 및 비활성 확장 U130 44/44는 별도 회귀 범위. 15 JSON replay 경계와 40tick 장기 경로는 명명 검사 내부 대조이며 합산 제품 테스트 수 아님.
+U135 신규 **29/29**(초기 26/26, 추가 반례 3개 통과). 원본 U134 29/29 및 비활성 확장 U130 44/44는 별도 회귀 범위. 19 JSON replay 경계와 40tick 장기 경로는 명명 검사 내부 대조이며 합산 제품 테스트 수 아님.
 
 | 검사 | 검증 범위 |
 |---|---|
@@ -37,8 +37,9 @@ U135 신규 **26/26**. 원본 U134 29/29 및 비활성 확장 U130 44/44는 별�
 | E11~16 | 합의와 실제 양방향 이전, 철회/기한/이동 재검수·휴대 및 회원/소문 분리 |
 | E17~21 | 명시 tick에 N 자동 행동, 제한적 정보 기반 정책/이주 제안, 냉장 age 및 40tick 고갈/손실 |
 | E22~26 | 종료/read-only, fault rollback, 구호·자동 행동 replay/변조, actor 권위 주입 거부 |
+| E27~29 | 수락 후 실제 재고 소진 시 양방향 이전 차단, 실제 합의·체결 replay, 배고픈 NPC의 동일 정보·상이한 숨은 재고에서 경로 제안 일치 |
 
-E17의 13tick에서 N은 식량3개를 실제 소비하고 room의 초기 loose food3 중2개를 실제 획득(잔량1). P의 식량 획득/소비 명령 없음. E21 40tick에서 원천20개 유지, 외부 식량4의 실제 도착, 식량16개 중6 소비·10 변질 terminal lost, 비식량4 유지. 합성 식량 수요/품질 만료의 한 사례이며 장기 실제 생존율, 균형, 재난 식량 소비량 아님. E19는 대체 장소 이동 **제안**의 비교, 실제 일반 이동/거처 정착 정책 완료 아님. E24 명칭에 trade가 들어 있으나 해당 replay trace는 구호와 N 자동 소비/탐색 중심이며 E11~14의 합의/이전 실행과 별도로 구별한다. 거래 포함 replay 및 실제 실행 시 양쪽 재고 소진 반례를 추가 확인할 후속 항목으로 기록.
+E17의 13tick에서 N은 식량3개를 실제 소비하고 room의 초기 loose food3 중2개를 실제 획득(잔량1). P의 식량 획득/소비 명령 없음. E21 40tick에서 원천20개 유지, 외부 식량4의 실제 도착, 식량16개 중6 소비·10 변질 terminal lost, 비식량4 유지. 합성 식량 수요/품질 만료의 한 사례이며 장기 실제 생존율, 균형, 재난 식량 소비량 아님. E19는 대체 장소 이동 **제안**의 비교, 실제 일반 이동/거처 정착 정책 완료 아님. 초기 E24의 명칭을 실제 구호·자동 소비/탐색 replay 범위에 맞게 정정. E27~29에서 수락 뒤 판매자 재고 소진, 실제 양자 거래 replay 및 정보가 동일한 배고픈 NPC의 숨은 재고 대조를 추가 실행하여 모두 통과. 회원 수용량은 실제 동시 수면 공간이 아니라 가입 인원 상한을 나타내며, 자동 정책의 실패 억제 후 새 보고가 없을 경우 대기할 수 있다. 재조사 cooldown/지속 탐색 정책은 별도 검증.
 
 ## 4. 남은 범위 및 다음 연구
 

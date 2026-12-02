@@ -371,4 +371,4 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 
 ### U135 — 장기 유한 자원·개인 경제·거점 (2026-12-02 KST)
 
-[연구117](docs/117-long-horizon-finite-economy-and-shelter-study.md) · [실험](experiments/u135-long-horizon-economy-lab.mjs) · [결과](experiments/u135-long-horizon-economy-results.json). 실제 U134 runner 재사용 29/29, 비활성 확장 U130 44/44, U135 26/26. 유한 외부 구호/실제 식량·변질/공동 배급/합의와 이전·회원/위치 및 N 자동 명령, 40tick 유한 고갈. 제품/DB/의존성 변경 없음. CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
+[연구117](docs/117-long-horizon-finite-economy-and-shelter-study.md) · [실험](experiments/u135-long-horizon-economy-lab.mjs) · [결과](experiments/u135-long-horizon-economy-results.json). 실제 U134 runner 재사용 29/29, 비활성 확장 U130 44/44, U135 29/29(초기26/26, 거래/개인 정보 반례 추가). 유한 외부 구호/실제 식량·변질/공동 배급/합의와 이전·회원/위치 및 N 자동 명령, 40tick 유한 고갈. 제품/DB/의존성 변경 없음. CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
