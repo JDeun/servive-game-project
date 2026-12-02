@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U100 (2026-12-02 KST):** [연구81](docs/81-world-state-event-and-reservation-study.md) · [독립 실행 결과](experiments/u100-world-state-results.json). 기존 Core를 읽고 이벤트/예약·실제 개체 이전, 부분 작업·취소, 저장 경계의 독립 JS 연구 모델을 작성했다. 20/20 명명 검사, 11 저장 경계, 72 경쟁 조합을 격리 JS 환경에서 실행했다. 제품 코드/테스트/DB 변경 없음. Node CLI/CI·성능/실사용 검증은 남는다. T01~03/T06/T10 미완료와 제품 동결 유지. 다음은 큐/시간 처리 및 규모별 비용 대조.
+**최신 연구 U101 (2026-12-02 KST):** [연구82](docs/82-scheduler-scale-and-region-lod-study.md) · [실행 결과](experiments/u101-scheduler-lod-results.json). 동적 사건 큐 3정책/4규모의 전체 trace 일치, 100~5000인물·1440분 tick/lazy/hybrid 상태·관측·임계 이력 일치, 인과 경계 반례와 지역 자산 동일성 검토. 호출/배열 슬롯 수만 계측, 실제 시간/메모리·Node CLI/CI 미측정. 다음은 동적 임계 사건·지역 인덱싱/저장·재진입 및 기기 실측. T02/T07/T10·제품 동결 유지.
+
+**선행 연구 U100 (2026-12-02 KST):** [연구81](docs/81-world-state-event-and-reservation-study.md) · [독립 실행 결과](experiments/u100-world-state-results.json). 기존 Core를 읽고 이벤트/예약·실제 개체 이전, 부분 작업·취소, 저장 경계의 독립 JS 연구 모델을 작성했다. 20/20 명명 검사, 11 저장 경계, 72 경쟁 조합을 격리 JS 환경에서 실행했다. 제품 코드/테스트/DB 변경 없음. Node CLI/CI·성능/실사용 검증은 남는다. T01~03/T06/T10 미완료와 제품 동결 유지. 다음은 큐/시간 처리 및 규모별 비용 대조.
 
 **선행 연구 U99 (2026-12-02 KST):** [연구80](docs/80-material-component-resource-lineage-study.md) · [원천 JSON](docs/research-data/material-component-resource-lineage-v0.1-2026-12-02.json). [U98 연구79](docs/79-repair-maintenance-functional-recovery-study.md)의 수리7계약/8사례(188미정 유지)에 이어 23규칙/661판정/225고유 대상의 원천·부품 연구 경로, 6프로필·10후보, 10작성 사례(정상4/거부6)를 검토했다. 원래 정의/판정/DB 유지. 내부 전원·약품 성분 회수14판정은 초기 범위 제외 권고(미승인). 다음은 T01~03/T06의 자산/원천 예약·경쟁·부분 완료·저장이다. 제품 채택/구현 없음.
 
