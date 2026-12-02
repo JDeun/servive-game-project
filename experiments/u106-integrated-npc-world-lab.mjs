@@ -9,8 +9,8 @@ export function runU106(){
  const person=(s,id)=>{const a=s.actors.find(x=>x.id===id);check(a,"unknown actor");return a;};
  const claim=(s,id)=>s.claims.find(x=>x.id===id);
  const received=(s,id,c)=>s.receipts.some(r=>r.actor===id&&r.claim===c);
- function report(s,id,author,value,at){
-  check(!claim(s,id),"claim duplicate");s.claims.push({id,origin:id,author,scope:"shop.stock",value,at});
+ function report(s,id,author,value,at,kind="report"){
+  check(!claim(s,id),"claim duplicate");s.claims.push({id,origin:id,author,scope:"shop.stock",value,at,kind});
   s.receipts.push({actor:author,claim:id,from:author,at});
  }
  function relay(s,e){
@@ -21,7 +21,11 @@ export function runU106(){
  function belief(s,id){
   const removed=new Set(s.corrections.filter(x=>x.actor===id).map(x=>x.old));
   const roots=new Map();
-  for(const r of s.receipts.filter(r=>r.actor===id)){const c=claim(s,r.claim);if(c&&!removed.has(c.origin))roots.set(c.origin,c.value);}
+  // A direct, current observation of this mutable scope can age out earlier
+  // reports for this observer only. Raw receipts remain as historical evidence.
+  const own=s.receipts.filter(r=>r.actor===id&&r.from===id).map(r=>claim(s,r.claim)).filter(c=>c&&c.author===id&&c.kind==="direct"&&!removed.has(c.origin));
+  const latest=own.length?Math.max(...own.map(c=>c.at)):-1;
+  for(const r of s.receipts.filter(r=>r.actor===id)){const c=claim(s,r.claim);if(c&&!removed.has(c.origin)&&c.at>=latest)roots.set(c.origin,c.value);}
   const v=[...roots.values()];return {status:v.includes(true)&&v.includes(false)?"conflict":v.includes(true)?"available_report":v.includes(false)?"empty_report":"unknown",roots:[...roots.keys()].sort()};
  }
  function view(s,id){
@@ -83,7 +87,7 @@ export function runU106(){
    if(!s.sites.shop){finish(s,a,"failed","site_closed");log(s,e,"site_closed",{actor:p.id});return;}
    p.place="shop";const x=s.assets.find(x=>x.holder==="shop");
    if(a.kind==="seek"&&x)x.holder="actor:"+p.id;
-   report(s,"direct-"+p.id+"-"+s.now,p.id,s.assets.some(x=>x.holder==="shop"),s.now);
+   report(s,"direct-"+p.id+"-"+s.now,p.id,s.assets.some(x=>x.holder==="shop"),s.now,"direct");
    const ok=a.kind==="verify"||Boolean(x);finish(s,a,ok?"completed":"failed",ok?null:"empty");log(s,e,ok?(a.kind==="verify"?"verified":"acquired"):"empty",{actor:p.id,asset:x&&a.kind==="seek"?x.id:null});return;
   }
   const pr=s.promises.find(x=>x.id===a.promise),x=s.assets.find(x=>x.id===a.asset);
@@ -151,13 +155,14 @@ export function runU106(){
  test("09_interrupt_preserves_pending_events",()=>{const a=advance(init("blocked"),12);check(a.turn.end===5&&a.turn.status==="interrupted"&&a.state.queue.some(e=>e.type==="complete"&&e.at===7)&&!at(a.state,"complete","external_block"),"interrupt");const b=advance(restore(save(a.state)),7).state;check(b.promises[0].status==="external_block"&&b.assets[0].holder==="actor:A"&&!edge(b,"C","A"),"external failure not betrayal");return {stopAt:a.turn.end,pending:a.state.queue.length,promise:b.promises[0].status};});
  test("10_relay_cycle_deduplicates_origin",()=>{const s=advance(init(),2).state;check(belief(s,"A").roots.length===1&&belief(s,"C").roots.length===1&&belief(s,"D").roots.length===1,"dedup");});
  test("11_individual_correction_and_stale_information",()=>{const a=advance(init(),6).state,b=advance(a,1).state;check(belief(a,"C").status==="conflict"&&belief(b,"C").status==="empty_report"&&belief(b,"D").status==="available_report"&&b.claims.length>=3,"local correction");return {before:belief(a,"C").status,after:belief(b,"C").status,uninformed:belief(b,"D").status};});
- test("12_no_knowledge_of_unreceived_actual_result",()=>{const s=advance(init(),5).state;check(belief(s,"C").status==="available_report"&&belief(s,"B").status==="conflict"&&belief(s,"D").roots.length===1,"knowledge leak");});
- test("13_decision_after_failure_uses_conflict",()=>{const s=normal.s;const b=s.log.find(e=>e.type==="decide"&&e.actor==="B"&&e.at===6);check(b.result==="verify"&&b.belief==="conflict","replan");return b;});
+ test("12_no_knowledge_of_unreceived_actual_result",()=>{const s=advance(init(),5).state;check(belief(s,"C").status==="available_report"&&belief(s,"B").status==="empty_report"&&belief(s,"D").roots.length===1,"knowledge leak");});
+ test("13_direct_observation_ages_out_old_report",()=>{const s=normal.s;const b=s.log.find(e=>e.type==="decide"&&e.actor==="B"&&e.at===6);check(b.result==="idle"&&b.belief==="empty_report"&&s.receipts.some(r=>r.actor==="B"&&r.claim==="rumor")&&!s.log.some(e=>e.type==="decide"&&e.actor==="B"&&e.result==="verify"),"repeated verification");return b;});
  test("14_terminal_stops_world",()=>{const a=advance(init("gameover"),20),b=advance(a.state,50);check(a.turn.end===4&&a.state.phase==="gameover"&&eq(a.state,b.state)&&a.state.queue.length>0&&!a.state.log.some(e=>e.at>4),"terminal");});
  test("15_save_restore_all_turn_boundaries",()=>{let s=init(),count=0;while(s.phase==="active"){const a=advance(s,1).state,b=advance(restore(save(s)),1).state;check(eq(a,b),"restore divergence");s=a;count++;}check(eq(s,normal.s),"partition mismatch");return {boundaries:count};});
  test("16_repeat_and_turn_partition",()=>{const a=run("normal",[12]).s,b=run("normal",[3,2,7],true).s;check(eq(a,b)&&eq(a,normal.s),"partition determinism");});
  test("17_invalid_save_duplicate_asset_and_missing_completion",()=>{const a=advance(init(),1).state;let rejected=0;for(const mode of ["duplicate","missing"]){const b=clone(a);if(mode==="duplicate")b.assets.push(clone(b.assets[0]));else b.queue=b.queue.filter(e=>e.type!=="complete");try{restore(JSON.stringify(b))}catch(e){rejected++;}}check(rejected===2,"bad save accepted");});
  test("18_all_variants_finite_identity",()=>{const variants=["normal","hidden_empty","refuse","withdrawn","blocked","gameover"],rows=[];for(const variant of variants){let s=init(variant),steps=0;while(s.phase==="active"&&steps++<20){s=advance(s,3).state;validate(s);}check(s.phase!=="active"&&s.assets.length===1&&s.assets[0].charge===2,"resource/ending");rows.push({variant,end:s.now,outcome:s.phase,holder:s.assets[0].holder,promise:s.promises[0]?.status??null,edges:s.edges.length,processed:s.log.length});}return rows;});
+ test("19_newer_report_can_reopen_uncertainty",()=>{const s=advance(init(),6).state;check(belief(s,"B").status==="empty_report","precondition");report(s,"later-report","D",true,6);check(relay(s,{from:"D",to:"B",claim:"later-report"})==="received","new report");const v=view(s,"B");check(v.belief.status==="conflict"&&select(v).kind==="verify"&&belief(s,"C").status==="conflict","new evidence");return {belief:v.belief.status,choice:select(v).kind};});
  return {tests,total:tests.length,passed:tests.filter(t=>t.status==="pass").length,normalTrace:normal.s.log,normalTurns:normal.trace};
 }
 const result=runU106();

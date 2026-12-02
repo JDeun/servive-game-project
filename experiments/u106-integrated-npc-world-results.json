@@ -2,7 +2,13 @@
   "research": "U106",
   "date": "2026-12-02",
   "base_commit": "69d3951e6734793c448f8cac42a00b539cdc409d",
-  "execution": "Same authored function executed in isolated JavaScript. No separate Node CLI, CI, product integration or device benchmark.",
+  "execution": "Exact authored function from patched script executed in isolated JavaScript. No separate Node CLI, CI, product integration or device benchmark.",
+  "initial_run": {
+    "commit": "d0decc6f927ca7d30e00b2d04e6635d919023470",
+    "passed": 18,
+    "total": 18,
+    "discovered": "Normal trace revealed repeated verification after direct observation because old report remained current; corrected scoped temporal projection and added regression."
+  },
   "tests": [
     {
       "id": "01_turn_boundary_read_only",
@@ -81,20 +87,19 @@
       "details": {}
     },
     {
-      "id": "13_decision_after_failure_uses_conflict",
+      "id": "13_direct_observation_ages_out_old_report",
       "status": "pass",
       "details": {
         "at": 6,
         "type": "decide",
         "seq": 12,
-        "result": "verify",
+        "result": "idle",
         "actor": "B",
-        "belief": "conflict",
+        "belief": "empty_report",
         "roots": [
-          "direct-B-5",
-          "rumor"
+          "direct-B-5"
         ],
-        "score": 12
+        "score": 0
       }
     },
     {
@@ -130,7 +135,7 @@
           "holder": "actor:C",
           "promise": "delivered",
           "edges": 1,
-          "processed": 18
+          "processed": 14
         },
         {
           "variant": "hidden_empty",
@@ -139,7 +144,7 @@
           "holder": "other",
           "promise": "agreed",
           "edges": 0,
-          "processed": 18
+          "processed": 12
         },
         {
           "variant": "refuse",
@@ -148,7 +153,7 @@
           "holder": "actor:A",
           "promise": "refused",
           "edges": 0,
-          "processed": 14
+          "processed": 12
         },
         {
           "variant": "withdrawn",
@@ -157,7 +162,7 @@
           "holder": "actor:A",
           "promise": "withdrawn",
           "edges": 0,
-          "processed": 17
+          "processed": 15
         },
         {
           "variant": "blocked",
@@ -166,7 +171,7 @@
           "holder": "actor:A",
           "promise": "external_block",
           "edges": 0,
-          "processed": 17
+          "processed": 15
         },
         {
           "variant": "gameover",
@@ -178,10 +183,18 @@
           "processed": 7
         }
       ]
+    },
+    {
+      "id": "19_newer_report_can_reopen_uncertainty",
+      "status": "pass",
+      "details": {
+        "belief": "conflict",
+        "choice": "verify"
+      }
     }
   ],
-  "total": 18,
-  "passed": 18,
+  "total": 19,
+  "passed": 19,
   "normalTrace": [
     {
       "at": 1,
@@ -246,10 +259,9 @@
       "seq": 10,
       "result": "deliver",
       "actor": "A",
-      "belief": "conflict",
+      "belief": "empty_report",
       "roots": [
-        "direct-A-3",
-        "rumor"
+        "direct-A-3"
       ],
       "score": 25
     },
@@ -274,14 +286,13 @@
       "at": 6,
       "type": "decide",
       "seq": 12,
-      "result": "verify",
+      "result": "idle",
       "actor": "B",
-      "belief": "conflict",
+      "belief": "empty_report",
       "roots": [
-        "direct-B-5",
-        "rumor"
+        "direct-B-5"
       ],
-      "score": 12
+      "score": 0
     },
     {
       "at": 7,
@@ -302,59 +313,14 @@
     {
       "at": 8,
       "type": "decide",
-      "seq": 14,
-      "result": "verify",
-      "actor": "A",
-      "belief": "conflict",
-      "roots": [
-        "direct-A-3",
-        "rumor"
-      ],
-      "score": 12
-    },
-    {
-      "at": 10,
-      "type": "complete",
       "seq": 13,
-      "result": "verified",
-      "actor": "B",
-      "asset": null
-    },
-    {
-      "at": 10,
-      "type": "complete",
-      "seq": 15,
-      "result": "verified",
+      "result": "idle",
       "actor": "A",
-      "asset": null
-    },
-    {
-      "at": 11,
-      "type": "decide",
-      "seq": 16,
-      "result": "verify",
-      "actor": "B",
-      "belief": "conflict",
+      "belief": "empty_report",
       "roots": [
-        "direct-B-10",
-        "direct-B-5",
-        "rumor"
+        "direct-A-3"
       ],
-      "score": 12
-    },
-    {
-      "at": 11,
-      "type": "decide",
-      "seq": 17,
-      "result": "verify",
-      "actor": "A",
-      "belief": "conflict",
-      "roots": [
-        "direct-A-10",
-        "direct-A-3",
-        "rumor"
-      ],
-      "score": 12
+      "score": 0
     },
     {
       "at": 12,
