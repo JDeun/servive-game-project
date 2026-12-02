@@ -362,3 +362,7 @@ U96 전체 카탈로그 선택 연결 후속은 [연구78](78-action-outcomes-co
 ## U110 — 유한 초기 자산·가상 인물 배분 선행 조사 (2026-12-02 KST)
 
 [연구91](91-finite-initial-stock-and-population-allocation-survey.md) · [참조 장부](research-data/initial-allocation-research-register-v0.1-2026-12-02.json). 기존 분포12/맥락34의 ID·유형과 원본 DB/정의를 보존한다. 8개 공식/커뮤니티 기술문서의 범위와 한계를 기록. 조건부 group/비복원 원천 예산/용량 제한 matching·min-cost flow/필요 시 CP-SAT/거친 가상 가구 템플릿을 연구 후보로 구분. 초기 유한 원천과 실제 개체/소유·위치, 상위/하위 시설 참조·서비스, 인물별 관계와 단일 위치를 분리하고 필수 역할/대체·미지원, 불가능/미해결을 구별. 실제 시설 재고/주민 추정 및 분포 복제 없음. 조사·작성 반례만, 생성기/실험·권리·기기·제품 검증 없음. 다음 U111 시드/초기 manifest/저장 지속성. T05/CAT00/R07/R00 및 D24/D25/D26/U87/U21 유지.
+
+## U113 — 가상 시설 기능 의존성 및 공유 자원 선행 조사 (2026-12-02 KST)
+
+[연구94](94-service-dependency-and-shared-resource-algorithm-survey.md) · [조사 장부](research-data/service-dependency-research-register-v0.1-2026-12-02.json). 7개 기술 근거, Graphlib 고정 Tarjan/topsort/라이선스 및 SNAKES LGPL 문서 확인. AND/OR·정성적 최소 고정점과 실제 유한 배정·권리/예약/시간·기능별 운영을 구별하고 SimPy/OR-Tools/Petri net의 제한을 연결. 5후보와 8미실행 검증, 기존 12분포/34맥락·31/1,119 미정 보존. D25 소수 기능/전원·차량 연료 호환의 미정 유지, 실제 시설/기반망 분석 없음. 신규 실행/설치·제품/DB 변경 없음. T06/CAT00/R00 미완료 및 U21/D24/D25/D26/U87 유지. 다음 U114 T08 동적 사건·서사 선행 조사.

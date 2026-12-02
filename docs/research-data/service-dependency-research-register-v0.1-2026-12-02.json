@@ -1,0 +1,167 @@
+{
+  "research": "U113",
+  "date": "2026-12-02 KST",
+  "base_commit": "c7d31404b6700b3ca19a18b227eae9fe2dc58388",
+  "scope": "Survey only; fictional abstract service/asset model. No real facility network, vulnerability, damage/attack or operational analysis, no new code or execution.",
+  "sources": [
+    {
+      "id": "U113-S01",
+      "name": "Graphlib",
+      "url": "https://github.com/dagrejs/graphlib/tree/b68a0f9131f35ce08b59a66f37b90e7d2de792e6",
+      "level": "고정 원문 3파일 직접 판독",
+      "license": "MIT; LICENSE blob 7d7dd94248124266417a4438f2e8900578b637a8",
+      "files": [
+        {
+          "path": "lib/alg/tarjan.ts",
+          "blob": "15b95481b77fb2fdb7388e00b73650226f5ae0e2"
+        },
+        {
+          "path": "lib/alg/topsort.ts",
+          "blob": "9182fc4e4e264a03eae17ea0ff5770a76696bb4a"
+        }
+      ],
+      "finding": "방향 그래프의 강결합요소 탐지 및 DAG 위상 정렬 O(V+E). topsort는 순환에서 CycleException. 재귀 DFS와 객체 ID 방문 관리의 구현을 확인.",
+      "limit": "AND/OR 의미, 시간/예약/용량, 가동 판정/물량 보존은 미제공. 깊은 그래프/키와 결과 정렬/실행 성능·버전/배포 패키지 미검증."
+    },
+    {
+      "id": "U113-S02",
+      "name": "Datalog positive recursion",
+      "url": "https://link.springer.com/article/10.1007/s00778-021-00665-6",
+      "level": "공개 HTML §2.3의 재귀 질의/단조성과 최소 고정점 확인",
+      "finding": "양의 단조 규칙의 반복 적용에서 least fixpoint 개념.",
+      "limit": "게임 기능의 정성적 가능성 판정만 참고. 부정·소모·동시 자원 할당은 같은 단조 계산에 넣지 않음. 논문 PDF 전문/실행 없음."
+    },
+    {
+      "id": "U113-S03",
+      "name": "SimPy shared resources 4.1.2",
+      "url": "https://simpy.readthedocs.io/en/stable/topical_guides/resources.html",
+      "level": "공식 안정판 문서",
+      "license": "MIT는 기존 연구62 기록 재사용",
+      "finding": "Resource/PriorityResource/PreemptiveResource, Container, Store; 대기·사용권·취소 및 반환.",
+      "limit": "시뮬레이션 독립 비교 후보. 실제 소유/동의·소모 원천/게임 스케줄러와 저장은 별도; 선점 정책을 기본 채택하지 않음."
+    },
+    {
+      "id": "U113-S04",
+      "name": "OR-Tools minimum cost flows",
+      "url": "https://developers.google.com/optimization/flow/mincostflow",
+      "level": "공식 문서",
+      "finding": "단일 종류 흐름의 공급·수요·간선 용량·비용 제약.",
+      "limit": "전환 손실·불가분 장비·여러 자원 동시 필요·시간창은 일반 단일 commodity flow로 자동 해결되지 않음. 실제 물리망/실재 시설 분석 아님."
+    },
+    {
+      "id": "U113-S05",
+      "name": "OR-Tools constraint optimization and CP-SAT",
+      "url": "https://developers.google.com/optimization/cp/cp_solver",
+      "level": "공식 문서; CP 소개 https://developers.google.com/optimization/cp",
+      "finding": "정수 제약·일정/배정과 OPTIMAL/FEASIBLE/INFEASIBLE/UNKNOWN/MODEL_INVALID 구분.",
+      "limit": "작은 독립 비교/작성 검수 후보. 배포 버전·의존성·실행 시간/정합성 미검증. 최적화 가중치는 가상의 게임 정책."
+    },
+    {
+      "id": "U113-S06",
+      "name": "SNAKES",
+      "url": "https://github.com/fpom/snakes/tree/2291c6e627c85fc2932a83cc2eb9b712495b5d7a",
+      "level": "공식 사이트/API 문서 및 고정 doc/COPYING 원문",
+      "license": "LGPL v3 문서, blob fc8a5de7edf437cdc98a216370faf7c757279bcb; 전체 파일별 권리/배포 의무 미검토",
+      "finding": "Python Petri net library, places/transitions/tokens와 guard. 공식 튜토리얼은 임의 Python 식 평가도 설명.",
+      "limit": "독립 연구·유한 상태 반례 작성 후보; 일반 엔진 통합 및 비신뢰 콘텐츠의 임의 표현 실행 금지. 실행 없음."
+    },
+    {
+      "id": "U113-S07",
+      "name": "CPN Tools",
+      "url": "https://cpntools.org/",
+      "level": "공식 소개",
+      "finding": "timed/untimed Colored Petri Net 모델, boundedness/liveness 및 full/partial state space 분석.",
+      "limit": "형식 검증 개념 참고; 라이선스/현행 지원·실행 미확인, OSS 직접 채택 후보로 분류하지 않음."
+    }
+  ],
+  "candidates": [
+    {
+      "id": "SVC01",
+      "name": "방향 그래프/위상 정렬/SCC",
+      "role": "가상 기능 연결의 구조 검사 및 영향 후보 갱신",
+      "decision": "Graphlib 제한 도입 후보; 단순 Map/adjacency 기준과 비교"
+    },
+    {
+      "id": "SVC02",
+      "name": "AND/OR 조건 + 정성적 최소 고정점",
+      "role": "고정 snapshot의 긍정적 전제 도달 가능성",
+      "decision": "작은 JS 평가기 우선 후보; 일반 Datalog 엔진은 불필요 여부 검증"
+    },
+    {
+      "id": "SVC03",
+      "name": "유한 용량·잔량·예약/시간창",
+      "role": "가능성과 실제 제공을 분리하고 정본 원천을 차감",
+      "decision": "기존 U100/U102 사건/예약과 연결; SimPy 비교 참고"
+    },
+    {
+      "id": "SVC04",
+      "name": "용량 제한 배정/최소 비용 흐름/CP-SAT",
+      "role": "복잡한 선택·복합 자원 충돌의 작은 작성 검증",
+      "decision": "필요시 독립 solver; 런타임 필수 아님"
+    },
+    {
+      "id": "SVC05",
+      "name": "Petri net / 유한 상태 전이",
+      "role": "가상 토큰의 반환/소모·중복 완료/교착 반례 검증",
+      "decision": "SNAKES 설계/검증 참고; 전수 상태공간 또는 새 런타임 채택 안 함"
+    }
+  ],
+  "verificationPlan": [
+    {
+      "id": "SV01",
+      "name": "동일 장소의 독립 기능",
+      "expected": "한 기능의 비가용이 다른 모든 기능의 비가용/시설 파괴를 뜻하지 않음; 개별 접근/관측 유지",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV02",
+      "name": "대체 조건 및 순환",
+      "expected": "같은 시점의 양의 조건 계산에서 근거 없는 상호 자기 정당화 금지; 실제 상태/명시된 시작 근거와 비단조 시간 변화 별도",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV03",
+      "name": "공유 원천 두 과제",
+      "expected": "두 제안 모두 정성적 가능하더라도 동시 실행의 유한 용량/잔량을 초과하지 않음",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV04",
+      "name": "예약/중단",
+      "expected": "아직 사용하지 않은 예약만 해제; 이미 경과한 시간과 소모 유지, 낡은 완료 이벤트 무효화",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV05",
+      "name": "이전과 소비",
+      "expected": "같은 자산이 차량 내부·외부 역할 등에서 중복 공급되지 않음; 기능군 호환 없는 대체 불가",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV06",
+      "name": "기능 회복과 과거 이력",
+      "expected": "재가동과 수리를 구별, 기존 소모/품질 저하·자산 소유·관측 시점 및 완료 이력 보존",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV07",
+      "name": "시간창·권리·지식",
+      "expected": "정상 운영, 실제 제공, 이용 권한, 개인의 과거 관측을 구별; 예약·공지 자체가 지급/보상 아님",
+      "status": "not_executed"
+    },
+    {
+      "id": "SV08",
+      "name": "저장/턴 경계",
+      "expected": "실제 배정/잔량·진행 및 미래 사건·결과 재처리 방지, D26/동일 회차 유지",
+      "status": "not_executed"
+    }
+  ],
+  "baseline": {
+    "facilityProfiles": 12,
+    "linkedFacilities": 21,
+    "contextBindings": 34,
+    "definitionsChanged": 0,
+    "originalDecisionsChanged": 0
+  },
+  "next": "U114 T08 condition-based event and narrative survey"
+}
