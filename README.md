@@ -357,3 +357,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U132 — 실제 upstream 사건 큐·관측 경로 탐색 (2026-12-02 KST)
 
 [연구114](docs/114-upstream-scheduler-and-observed-routing-study.md) · [실험](experiments/u132-upstream-scheduler-routing-lab.mjs) · [결과](experiments/u132-upstream-scheduler-routing-results.json). 실제 U102+TinyQueue, 실제 U130 원본/경로 확장, ngraph.path 관측 graph 및 travel 연동. U132 25/25. 기존 제품/DB/의존성 변경 없음; CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+
+### U133 — 조건부 방송·유한 전원·개인 경로 (2026-12-02 KST)
+
+[연구115](docs/115-conditional-broadcast-shared-energy-and-routing-study.md) · [실험](experiments/u133-broadcast-energy-routing-lab.mjs) · [결과](experiments/u133-broadcast-energy-routing-results.json). 실제 U132 연구 코드+tinyqueue/ngraph.path 재사용, 장착 전지/청취·timed relay·개인별 도로 지식과 실제 travel 연동. U132 25/25, 확장 U130 44/44, U133 30/30. 제품/DB/의존성 변경 없음, CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
