@@ -1,0 +1,1167 @@
+{
+  "research": "U125",
+  "scope": "independent stationary asset ledger versus actual legacy Core; scoped projections/outcomes, not full simulation or product migration",
+  "checks": [
+    {
+      "id": "D01_prepare_search_acquire_consume_repack",
+      "pass": true
+    },
+    {
+      "id": "D02_insufficient_multi_acquire_atomic",
+      "pass": true
+    },
+    {
+      "id": "D03_loss_at_completion",
+      "pass": true
+    },
+    {
+      "id": "D04_supply_at_completion",
+      "pass": true
+    },
+    {
+      "id": "D05_close_at_completion",
+      "pass": true
+    },
+    {
+      "id": "D06_clamped_loss_order_and_zero_key",
+      "pass": true
+    },
+    {
+      "id": "D07_net_zero_events_preserve_distinct_sources",
+      "pass": true
+    },
+    {
+      "id": "D08_consume_incomplete_horizon",
+      "pass": true
+    },
+    {
+      "id": "D09_radio_charge_and_report",
+      "pass": true
+    },
+    {
+      "id": "D10_radio_charge_without_receipt_on_horizon",
+      "pass": true
+    },
+    {
+      "id": "D11_dark_search_interrupted_charge",
+      "pass": true
+    },
+    {
+      "id": "D12_aid_consumed_and_failed_after_condition_change",
+      "pass": true
+    },
+    {
+      "id": "D13_known_and_hidden_closure",
+      "pass": true
+    },
+    {
+      "id": "D14_legacy_fixture_event_and_radio_sequence",
+      "pass": true
+    },
+    {
+      "id": "D15_reject_bad_packing_and_missing_item",
+      "pass": true
+    },
+    {
+      "id": "D16_active_alias_collision_preserves_identity",
+      "pass": true
+    },
+    {
+      "id": "D17_hidden_remote_stock_pair_same_public_observation",
+      "pass": true
+    },
+    {
+      "id": "D18_old_observation_not_refreshed_by_stock_event",
+      "pass": true
+    },
+    {
+      "id": "D19_same_report_source_in_different_channels_existing_receipt_rule",
+      "pass": true
+    },
+    {
+      "id": "D20_candidate_exact_retry_no_effect_after_restore",
+      "pass": true
+    },
+    {
+      "id": "D21_candidate_conflicting_request_rejected_no_effect",
+      "pass": true
+    },
+    {
+      "id": "D22_candidate_failed_request_replay_is_not_new_attempt",
+      "pass": true
+    },
+    {
+      "id": "D23_candidate_consumed_instance_origin_and_finite_budget",
+      "pass": true
+    },
+    {
+      "id": "D24_candidate_multiple_lots_fifo_preserve_depletion",
+      "pass": true
+    },
+    {
+      "id": "D25_candidate_reject_corrupt_snapshot",
+      "pass": true
+    },
+    {
+      "id": "D26_candidate_event_not_replayed_after_restore",
+      "pass": true
+    },
+    {
+      "id": "D27_same_input_matrix_stock_supply_loss_horizon",
+      "pass": true
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "comparedActions": 107,
+  "matrix": 72,
+  "comparisons": [
+    {
+      "label": "ordinary",
+      "index": 0,
+      "command": "search",
+      "result": "COMPLETED",
+      "end": 10,
+      "held": 3,
+      "stockUnits": 6
+    },
+    {
+      "label": "ordinary",
+      "index": 1,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 15,
+      "held": 5,
+      "stockUnits": 4
+    },
+    {
+      "label": "ordinary",
+      "index": 2,
+      "command": "repack",
+      "result": "COMPLETED",
+      "end": 20,
+      "held": 5,
+      "stockUnits": 4
+    },
+    {
+      "label": "ordinary",
+      "index": 3,
+      "command": "consume",
+      "result": "COMPLETED",
+      "end": 30,
+      "held": 3,
+      "stockUnits": 4
+    },
+    {
+      "label": "shortage",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "loss",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "supply",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 3,
+      "stockUnits": 4
+    },
+    {
+      "label": "close",
+      "index": 0,
+      "command": "acquire",
+      "result": "INTERRUPTED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "clamp",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 1,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "net-zero",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 1,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "consume-horizon",
+      "index": 0,
+      "command": "consume",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 3,
+      "stockUnits": 6
+    },
+    {
+      "label": "radio",
+      "index": 0,
+      "command": "radio",
+      "result": "COMPLETED",
+      "end": 10,
+      "held": 1,
+      "stockUnits": 6
+    },
+    {
+      "label": "radio-horizon",
+      "index": 0,
+      "command": "radio",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 1,
+      "stockUnits": 6
+    },
+    {
+      "label": "dark-search",
+      "index": 0,
+      "command": "search",
+      "result": "INTERRUPTED",
+      "end": 3,
+      "held": 1,
+      "stockUnits": 6
+    },
+    {
+      "label": "aid",
+      "index": 0,
+      "command": "aid",
+      "result": "COMPLETED",
+      "end": 10,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "aid-fail",
+      "index": 0,
+      "command": "aid",
+      "result": "FAILED",
+      "end": 10,
+      "held": 1,
+      "stockUnits": 6
+    },
+    {
+      "label": "known-closed",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 1,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "known-closed",
+      "index": 1,
+      "command": "acquire",
+      "result": "REJECTED_BOTH"
+    },
+    {
+      "label": "hidden-closed",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 1,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "actual-fixture",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 20,
+      "held": 1,
+      "stockUnits": 2
+    },
+    {
+      "label": "actual-fixture",
+      "index": 1,
+      "command": "radio",
+      "result": "COMPLETED",
+      "end": 30,
+      "held": 1,
+      "stockUnits": 2
+    },
+    {
+      "label": "actual-fixture",
+      "index": 2,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 45,
+      "held": 1,
+      "stockUnits": 0
+    },
+    {
+      "label": "actual-fixture",
+      "index": 3,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 75,
+      "held": 1,
+      "stockUnits": 1
+    },
+    {
+      "label": "invalid",
+      "index": 0,
+      "command": "repack",
+      "result": "REJECTED_BOTH"
+    },
+    {
+      "label": "invalid",
+      "index": 1,
+      "command": "consume",
+      "result": "REJECTED_BOTH"
+    },
+    {
+      "label": "invalid",
+      "index": 2,
+      "command": "acquire",
+      "result": "REJECTED_BOTH"
+    },
+    {
+      "label": "alias-collision",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 3,
+      "stockUnits": 4
+    },
+    {
+      "label": "remote-plus",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 1,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "remote-minus",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 1,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "old-observation",
+      "index": 0,
+      "command": "search",
+      "result": "COMPLETED",
+      "end": 10,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "old-observation",
+      "index": 1,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 11,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "report-dedup",
+      "index": 0,
+      "command": "inspect",
+      "result": "COMPLETED",
+      "end": 10,
+      "held": 1,
+      "stockUnits": 6
+    },
+    {
+      "label": "report-dedup",
+      "index": 1,
+      "command": "radio",
+      "result": "COMPLETED",
+      "end": 20,
+      "held": 1,
+      "stockUnits": 6
+    },
+    {
+      "label": "fifo",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "end": 2,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "fifo",
+      "index": 1,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 7,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-0",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-1",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-2",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-3",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-4",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-5",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-6",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-7",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-8",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-9",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-10",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-11",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-12",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-13",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-14",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-15",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-16",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-17",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-18",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-19",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-20",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-21",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-22",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-23",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-24",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-25",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-26",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-27",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-28",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-29",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-30",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-31",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-32",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-33",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-34",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-35",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-36",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-37",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-38",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-39",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-40",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-41",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-42",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-43",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-44",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-45",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-46",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-47",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-48",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-49",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-50",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-51",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-52",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 6
+    },
+    {
+      "label": "matrix-53",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-54",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-55",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-56",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-57",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "end": 5,
+      "held": 0,
+      "stockUnits": 4
+    },
+    {
+      "label": "matrix-58",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-59",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-60",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-61",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-62",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-63",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-64",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-65",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    },
+    {
+      "label": "matrix-66",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-67",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-68",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-69",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-70",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "end": 3,
+      "held": 0,
+      "stockUnits": 7
+    },
+    {
+      "label": "matrix-71",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "end": 5,
+      "held": 2,
+      "stockUnits": 5
+    }
+  ],
+  "examples": [
+    {
+      "case": "clamped",
+      "entries": [
+        {
+          "op": "event_stock",
+          "key": "[\"a\",0]",
+          "event": "a",
+          "index": 0,
+          "at": 1,
+          "type": "stock",
+          "place": "H",
+          "kind": "food",
+          "requested": -5,
+          "applied": -2
+        },
+        {
+          "op": "event_stock",
+          "key": "[\"a\",1]",
+          "event": "a",
+          "index": 1,
+          "at": 1,
+          "type": "stock",
+          "place": "H",
+          "kind": "mat",
+          "requested": -1,
+          "applied": 0
+        },
+        {
+          "op": "event_stock",
+          "key": "[\"z\",0]",
+          "event": "z",
+          "index": 0,
+          "at": 1,
+          "type": "stock",
+          "place": "H",
+          "kind": "food",
+          "requested": 1,
+          "applied": 1
+        }
+      ]
+    },
+    {
+      "case": "fifo",
+      "lots": [
+        {
+          "id": "[\"initial\",\"H\",\"food\"]",
+          "source": "initial",
+          "place": "H",
+          "kind": "food",
+          "initial": 2,
+          "remaining": 0,
+          "lost": 1
+        },
+        {
+          "id": "[\"event:[\\\"supply\\\",0]\",\"H\",\"food\"]",
+          "source": "event:[\"supply\",0]",
+          "place": "H",
+          "kind": "food",
+          "initial": 2,
+          "remaining": 1,
+          "lost": 0
+        }
+      ],
+      "instances": [
+        {
+          "id": "asset:1:0",
+          "alias": "acq:1:0",
+          "kind": "food",
+          "x": 0,
+          "y": 0,
+          "charges": 0,
+          "origin": "[\"initial\",\"H\",\"food\"]",
+          "status": "held"
+        },
+        {
+          "id": "asset:1:1",
+          "alias": "acq:1:1",
+          "kind": "food",
+          "x": 1,
+          "y": 0,
+          "charges": 0,
+          "origin": "[\"event:[\\\"supply\\\",0]\",\"H\",\"food\"]",
+          "status": "held"
+        }
+      ]
+    }
+  ],
+  "sourceCommit": "9ea75a764e1feebc88ad6aadbee068bc533c0fae",
+  "sourceBlobs": {
+    "src/simulation/termination.mjs": "b54abaac4d6d89bc0b9f82810fd794fb2be72a90",
+    "src/simulation/contracts.mjs": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+    "src/simulation/core.mjs": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "scenarios/winter-demo.json": "92b7090521100f0b73f389bba15ee586fcf16a83"
+  },
+  "execution": "actual fixed Core functions in isolated JavaScript via import/export wrapper; independent candidate; Node CLI/CI not run"
+}
