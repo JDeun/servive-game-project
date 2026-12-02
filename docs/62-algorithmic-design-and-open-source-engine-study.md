@@ -213,3 +213,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ## U111 — 결정론적 초기 생성·지연 표현·회차 저장 선행 조사 (2026-12-02 KST)
 
 [연구92](92-deterministic-world-generation-and-run-persistence-survey.md) · [장부](research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). 고정 Core/contract/save 시험의 실제 본문과 10개 기술 문서·Random123/pure-rand의 고정 라이선스 확인. 순차 stream/안정 키/CBRNG, 전역 유한 배분의 순서 독립성, 고정 초기 manifest와 현재 장부·tombstone/LOD, 판본/정규화·checkpoint/SQLite/백업 후보 분리. 실제 실행/데이터 취득/외부 라이브러리 및 권리·성능·제품/저장 내구성 미검증, 기존 코드/DB 변경 없음. U107~111 T05 선행 조사 묶음 정리; T05 전체 완료·제품 승인 아님. 다음 기술 공백/중복 감사 및 검증 범위 선정. D26/D24/D25/U87/U21 유지.
+
+## U112 — 전체 기술 연구 근거·공백 재감사 (2026-12-02 KST)
+
+[연구93](93-technical-research-coverage-and-gap-audit.md) · [장부](research-data/technical-research-gap-register-v0.1-2026-12-02.json). 실제 #15 T01~10 전부 열린 체크, R8/12·#16 C00 종료·7개 열린 이슈(#2/#9/#12/#13/#14/#15/#17), U100~106 독립/외부 제한 실행 및 U107~111 선행 조사 기록을 재대조했다. 감사 기준 PR head와 main의 blob 차이 56개(신규42/수정14/삭제0), 제품/기존 시험 보존; 기준 head의 Prototype checks #46808002360 성공(기존 npm/browser 시험, 연구 전체 재실행 아님). 신규 실행·코드/DB·판정 변경 없음. T06 시설 의존/공유 자원(U113), T08 사건/서사(U114), T09 장기 사회·경제(U115), T07 집계/성능(U116), T10 통합(U117) 순 조사 권고. T01~05 실제 통합 및 권리/기기/사람 검증, CAT 미정31/1,119 유지. 제품 개발 재개·새 D-ID·이슈 종료 없음. D24/D25/D26/U87/U21 유지.

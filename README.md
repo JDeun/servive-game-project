@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U111 (2026-12-02 KST):** [연구92](docs/92-deterministic-world-generation-and-run-persistence-survey.md) · [조사 장부](docs/research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). seedrandom/Random123/pure-rand, JCS, CDDA 저장/청크, SQLite 등 10문서와 기존 Core/contract/save 시험 본문 대조. 생성 난수와 실행 난수 분리, 전역 초기 배분/manifest와 지연 표현·현재 상태/저장 판본·복구 후보. T05 U107~111 선행 조사 연결, 실제 데이터/권리·실험/제품·CLI/CI/성능 미검증. 새 결정/제품 변경 없음, D26/U21 유지. 다음 기술 연구 장부 공백 감사 및 T05 검증 범위 선정.
+**최신 연구 U112 (2026-12-02 KST):** [연구93](docs/93-technical-research-coverage-and-gap-audit.md) · [기술 연구 공백 장부](docs/research-data/technical-research-gap-register-v0.1-2026-12-02.json). T01~10·7개 열린 이슈 및 기존 U100~111의 문헌/정적/독립·외부 모듈 결과를 재대조. 감사 기준 PR 변경56(신규42/수정14), 제품/기존 시험 보존, 이전 head Prototype checks 성공(독립 연구 재실행 아님). T06/T08/T09의 알고리즘 공백과 T07·T10 후속 우선순위 작성. 신규 실행·제품/DB 변경 없음. 다음 U113 서비스 의존/유한 공유 자원 조사. D26/U21 유지.
+
+**선행 연구 U111 (2026-12-02 KST):** [연구92](docs/92-deterministic-world-generation-and-run-persistence-survey.md) · [조사 장부](docs/research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). seedrandom/Random123/pure-rand, JCS, CDDA 저장/청크, SQLite 등 10문서와 기존 Core/contract/save 시험 본문 대조. 생성 난수와 실행 난수 분리, 전역 초기 배분/manifest와 지연 표현·현재 상태/저장 판본·복구 후보. T05 U107~111 선행 조사 연결, 실제 데이터/권리·실험/제품·CLI/CI/성능 미검증. 새 결정/제품 변경 없음, D26/U21 유지. 다음 기술 연구 장부 공백 감사 및 T05 검증 범위 선정.
 
 **선행 연구 U110 (2026-12-02 KST):** [연구91](docs/91-finite-initial-stock-and-population-allocation-survey.md) · [배분 조사 장부](docs/research-data/initial-allocation-research-register-v0.1-2026-12-02.json). CDDA/PZ/PopulationSim/OR-Tools/SciPy 8개 문서 근거, 기존 12개 분포/34개 맥락 참조 보존. 후보군 선택과 유한 원천 배분·필수 역할 제약/가상 가구·인물 배치 분리, 5알고리즘 후보 및 후속 검증 계획. 확률/수량 확정·신규 정의/DB/실행·제품 변경 없음. 다음 U111 시드/지연 생성/회차 저장 지속성 조사. D26/U21 유지.
 
