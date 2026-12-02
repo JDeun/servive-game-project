@@ -1,0 +1,972 @@
+{
+  "schemaVersion": "u152-geodata-readiness-v0.1",
+  "studyDateKst": "2026-12-02",
+  "baselineCommit": "116d3641995d6f06b18f2a397016caf1705e0a5e",
+  "classification": "research_evidence_not_region_package",
+  "scope": {
+    "productModified": false,
+    "existingArtifactsModified": false,
+    "githubMutated": false,
+    "firstProductRegionSelected": false,
+    "paidCalls": 0,
+    "authenticatedCalls": 0,
+    "institutionContacts": 0,
+    "rawAddressesCommitted": 0,
+    "individualBuildingCoordinatesCommitted": 0
+  },
+  "result": {
+    "directHttpAttempts": 16,
+    "successfulMetadataOrPrefixResponses": 6,
+    "failedDirectRequests": 9,
+    "completeNewOsmSourceFiles": 1,
+    "officialKoreanBuildingRawFiles": 0,
+    "officialBusinessRawFiles": 0,
+    "newSourceFeatureRecordsParsed": 20,
+    "L1": "blocked",
+    "L2": "blocked",
+    "compiledRegionPackages": 0,
+    "runBindings": 0,
+    "fullSourceTransferAttempts": 1,
+    "incompleteFullSourceTransfers": 1,
+    "failureCountMeaning": "initial7 HTTP502/503 failures plus fullGET and first conditionalRange stopped at self-imposed time budgets; final conditionaltail completed source; nine unsuccessful requests are not nine HTTP errors",
+    "successfulConditionalTailResponses": 1,
+    "conditionalRangeAttempts": 2,
+    "incompleteConditionalRangeTransfers": 1,
+    "nativePointExtractionRuns": 1,
+    "sourceAcquisitionCompleted": "one dated OSM PBF assembled from same-version byte ranges and checked against publisher fixed MD5; Korean geometry/register/business raw not acquired"
+  },
+  "publicStudyArea": {
+    "id": "u152-public-study-area-v1",
+    "label": "서울광장 주변의 작은 공개 도시 구역",
+    "purpose": "source acquisition and join feasibility research only",
+    "selectedProductRegion": false,
+    "userLocationUsed": false,
+    "bboxOrder": "west,south,east,north",
+    "bboxWgs84": [
+      126.977,
+      37.5655,
+      126.979,
+      37.567
+    ],
+    "bboxContainsIndividualBuildingCoordinates": false,
+    "bboxIsAdministrativeBoundary": false,
+    "bboxGuaranteesRepresentativeness": false,
+    "queryOutcome": "original Overpass query HTTP502; later complete datedPBF produced20 GDAL significant-tag Point features for same declared bbox; not an equivalent execution of the original multi-type Overpass query",
+    "liveOverpassQueryIsHistoricalReproduction": false,
+    "actualExtractionVersion": "u152-gdal-public-point-only-extraction-v1"
+  },
+  "directAcquisitionAttempts": [
+    {
+      "name": "osm-capabilities",
+      "url": "https://api.openstreetmap.org/api/0.6/capabilities",
+      "startedUtc": "2026-12-02T14:24:07.253238+00:00",
+      "status": "acquired",
+      "httpStatus": 200,
+      "finalUrl": "https://api.openstreetmap.org/api/0.6/capabilities",
+      "contentType": "application/xml; charset=utf-8",
+      "lastModified": null,
+      "bytes": 1134,
+      "sha256": "1dff6fe58249c46108a0785926ddf92a999e136b90b0ff7768af0203c3bd8c23",
+      "elapsedSeconds": 7.347,
+      "evidenceClass": "raw_http_bytes",
+      "startedKst": "2026-12-02T23:24:07.253238+09:00",
+      "rawCommitted": false,
+      "byteHashRechecked": true
+    },
+    {
+      "name": "osm-copyright",
+      "url": "https://www.openstreetmap.org/copyright",
+      "startedUtc": "2026-12-02T14:24:07.254729+00:00",
+      "status": "acquired",
+      "httpStatus": 200,
+      "finalUrl": "https://www.openstreetmap.org/copyright",
+      "contentType": "text/html; charset=utf-8",
+      "lastModified": null,
+      "bytes": 21380,
+      "sha256": "f7e6946ae1b3674d87087ce8383a6c0c628f0bd8eafddfab6b8483d65c0a465a",
+      "elapsedSeconds": 5.517,
+      "evidenceClass": "raw_http_bytes",
+      "startedKst": "2026-12-02T23:24:07.254729+09:00",
+      "rawCommitted": false,
+      "byteHashRechecked": true
+    },
+    {
+      "name": "building-catalog",
+      "url": "https://www.data.go.kr/catalog/15083092/fileData.json",
+      "startedUtc": "2026-12-02T14:24:07.255596+00:00",
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 503: Service Unavailable",
+      "elapsedSeconds": 11.916,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:24:07.255596+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "business-catalog",
+      "url": "https://www.data.go.kr/catalog/15083033/fileData.json",
+      "startedUtc": "2026-12-02T14:24:07.256644+00:00",
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 503: Service Unavailable",
+      "elapsedSeconds": 11.871,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:24:07.256644+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "geofabrik-latest-md5",
+      "url": "https://download.geofabrik.de/asia/south-korea-latest.osm.pbf.md5",
+      "startedUtc": "2026-12-02T14:24:07.257241+00:00",
+      "status": "acquired",
+      "httpStatus": 200,
+      "finalUrl": "https://download.geofabrik.de/asia/south-korea/south-korea-latest.osm.pbf.md5",
+      "contentType": "application/octet-stream",
+      "lastModified": "Wed, 02 Dec 2026 14:15:27 GMT",
+      "bytes": 61,
+      "sha256": "2ce8b7bb32ebae1715473bc8d242233d7dc398a3dbad8c5d53b5be4e1ce2df5d",
+      "elapsedSeconds": 10.484,
+      "evidenceClass": "raw_http_bytes",
+      "startedKst": "2026-12-02T23:24:07.257241+09:00",
+      "rawCommitted": false,
+      "byteHashRechecked": true
+    },
+    {
+      "name": "osm-seoul-plaza-research-v1",
+      "url": "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%5Btimeout%3A20%5D%5Bmaxsize%3A8388608%5D%3B%28way%5B%22highway%22%5D%2837.5655%2C126.977%2C37.567%2C126.979%29%3Bnwr%5B%22building%22%5D%2837.5655%2C126.977%2C37.567%2C126.979%29%3Bnwr%5B%22amenity%22%5D%2837.5655%2C126.977%2C37.567%2C126.979%29%3Bnwr%5B%22shop%22%5D%2837.5655%2C126.977%2C37.567%2C126.979%29%3B%29%3B%28._%3B%3E%3E%3B%29%3Bout+body%3B",
+      "query": "[out:json][timeout:20][maxsize:8388608];(way[\"highway\"](37.5655,126.977,37.567,126.979);nwr[\"building\"](37.5655,126.977,37.567,126.979);nwr[\"amenity\"](37.5655,126.977,37.567,126.979);nwr[\"shop\"](37.5655,126.977,37.567,126.979););(._;>>;);out body;",
+      "startedUtc": "2026-12-02T14:27:16.985778+00:00",
+      "source": "OSM via public Overpass API, operator FOSSGIS",
+      "maxReadBytes": 8388608,
+      "requestPolicy": "one bounded request; no automated retries",
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 502: Bad Gateway",
+      "elapsedSeconds": 6.89,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:27:16.985778+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "business-file-page",
+      "url": "https://www.data.go.kr/data/15083033/fileData.do",
+      "startedUtc": "2026-12-02T14:28:14.388324+00:00",
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 503: Service Unavailable",
+      "elapsedSeconds": 10.575,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:28:14.388324+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "building-file-page",
+      "url": "https://www.data.go.kr/data/15083092/fileData.do",
+      "startedUtc": "2026-12-02T14:28:14.389423+00:00",
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 503: Service Unavailable",
+      "elapsedSeconds": 10.573,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:28:14.389423+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "building-wfs-page",
+      "url": "https://www.data.go.kr/data/15123970/openapi.do",
+      "startedUtc": "2026-12-02T14:28:14.390008+00:00",
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 503: Service Unavailable",
+      "elapsedSeconds": 10.573,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:28:14.390008+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "geofabrik-fixed-md5",
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf.md5",
+      "startedUtc": "2026-12-02T14:28:24.962200+00:00",
+      "status": "acquired",
+      "httpStatus": 200,
+      "finalUrl": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf.md5",
+      "contentType": "application/octet-stream",
+      "httpDate": "Wed, 02 Dec 2026 05:25:06 GMT",
+      "lastModified": "Wed, 02 Dec 2026 01:00:36 GMT",
+      "bytes": 61,
+      "sha256": "c79be46a6e2f31d0a3cf76960efe0fc1d77088246c532e5b9fd9cac4247ff137",
+      "elapsedSeconds": 5.927,
+      "evidenceClass": "raw_http_bytes",
+      "startedKst": "2026-12-02T23:28:24.962200+09:00",
+      "rawCommitted": false,
+      "byteHashRechecked": true
+    },
+    {
+      "name": "geofabrik-update-state",
+      "url": "https://download.geofabrik.de/asia/south-korea-updates/state.txt",
+      "startedUtc": "2026-12-02T14:28:24.962934+00:00",
+      "status": "acquired",
+      "httpStatus": 200,
+      "finalUrl": "https://download.geofabrik.de/asia/south-korea/updates/state.txt",
+      "contentType": "text/plain",
+      "httpDate": "Wed, 02 Dec 2026 14:24:58 GMT",
+      "lastModified": "Wed, 02 Dec 2026 01:00:26 GMT",
+      "bytes": 113,
+      "sha256": "5821913efacf979e76fd928917410de95de80fcc0f0be0842d2e728ea20a67ca",
+      "elapsedSeconds": 11.402,
+      "evidenceClass": "raw_http_bytes",
+      "startedKst": "2026-12-02T23:28:24.962934+09:00",
+      "rawCommitted": false,
+      "byteHashRechecked": true
+    },
+    {
+      "name": "hub-bulk-page",
+      "url": "https://www.hub.go.kr/portal/opn/lps/idx-lgcpt-pvsn-srvc-list.do?opnLgcptTaskSeCd=03",
+      "startedUtc": "2026-12-02T14:28:43.148821+00:00",
+      "requestedRange": null,
+      "maxReadBytes": 2097152,
+      "status": "blocked",
+      "errorType": "HTTPError",
+      "error": "HTTP Error 503: Service Unavailable",
+      "elapsedSeconds": 11.187,
+      "evidenceClass": "observed_request_failure",
+      "startedKst": "2026-12-02T23:28:43.148821+09:00",
+      "rawCommitted": false
+    },
+    {
+      "name": "geofabrik-fixed-pbf-prefix",
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "startedUtc": "2026-12-02T14:28:43.149876+00:00",
+      "requestedRange": "bytes=0-65535",
+      "maxReadBytes": 65536,
+      "status": "acquired",
+      "httpStatus": 206,
+      "finalUrl": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "contentType": "application/octet-stream",
+      "httpDate": "Wed, 02 Dec 2026 02:00:37 GMT",
+      "contentRange": "bytes 0-65535/293269819",
+      "contentLength": "65536",
+      "lastModified": "Wed, 02 Dec 2026 01:00:35 GMT",
+      "bytes": 65536,
+      "sha256": "53b793200e2f5afd49d7a4fcebf5d5000607e0339bed1688e075fc034918606d",
+      "entireSourceDownloaded": false,
+      "elapsedSeconds": 6.326,
+      "evidenceClass": "raw_http_bytes",
+      "startedKst": "2026-12-02T23:28:43.149876+09:00",
+      "rawCommitted": false,
+      "byteHashRechecked": true
+    },
+    {
+      "name": "geofabrik-fixed-pbf-full",
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "startedUtc": "2026-12-02T14:44:03.229343+00:00",
+      "expectedBytesFromPriorContentRange": 293269819,
+      "expectedPublisherMd5": "b23bc2ac06625e859820c5b1f757c39d",
+      "elapsedLimitSeconds": 180,
+      "requestPolicy": "one full GET; no retries, resume, auth, alternate endpoint or cache-bypass parameter",
+      "status": "blocked",
+      "rawCommitted": false,
+      "rawPersistence": "scratch_only_not_durable_reproduction_storage",
+      "httpStatus": 200,
+      "contentLength": "293269819",
+      "contentRange": null,
+      "httpDate": "Wed, 02 Dec 2026 02:04:24 GMT",
+      "lastModified": "Wed, 02 Dec 2026 01:00:35 GMT",
+      "finalUrl": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "completeFileDownloaded": false,
+      "bytesReceived": 153092096,
+      "errorType": "TimeoutError",
+      "error": "bounded full-file acquisition time budget exceeded",
+      "partialSha256": "1c6c897325f8ae4322079d599e2435264e00274caaacb010005e52f6e70a9c8b",
+      "partialMd5": "74bb8cdf7af6e501dc82e821276eabe6",
+      "elapsedSeconds": 180.364,
+      "finishedUtc": "2026-12-02T14:47:03.593188+00:00",
+      "evidenceClass": "incomplete_full_source_transfer",
+      "startedKst": "2026-12-02T23:44:03.229343+09:00",
+      "partialBytesAndHashesRechecked": true,
+      "initial64KiBMatchesPriorRange": true,
+      "completeMd5ComparisonPerformed": false,
+      "featureExtractionAttempted": false
+    },
+    {
+      "name": "geofabrik-fixed-pbf-conditional-resume",
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "startedUtc": "2026-12-02T14:50:05.216536+00:00",
+      "requestedRange": "bytes=153092096-293269818",
+      "ifRange": "Wed, 02 Dec 2026 01:00:35 GMT",
+      "conditionSource": "saved Last-Modified from previous full GET",
+      "expectedContentRange": "bytes 153092096-293269818/293269819",
+      "expectedRemainingBytes": 140177723,
+      "expectedCompleteBytes": 293269819,
+      "elapsedLimitSeconds": 210,
+      "requestPolicy": "one conditional Range request; no retries; abort before append for200/range/version mismatch",
+      "status": "incomplete_with_local_logging_error",
+      "rawCommitted": false,
+      "rawPersistence": "scratch_only_not_durable_reproduction_storage",
+      "completeFileDownloaded": false,
+      "bytesReceived": 124780544,
+      "currentPartialBytes": 277872640,
+      "remainingBytes": 15397179,
+      "resumeBodyPartialSha256": "b3ee226d23156996c0f4bc4c2a64d7d6a41c212993a3acf4703f35253f6606ac",
+      "combinedPartialSha256": "844fb8fb9c868760fad24338610145d69b774bcd3dd20b0012585113d1cee12b",
+      "responseConditionsVerifiedBeforeAppend": true,
+      "verifiedResponseConditions": {
+        "httpStatus": 206,
+        "contentRange": "bytes 153092096-293269818/293269819",
+        "lastModified": "Wed, 02 Dec 2026 01:00:35 GMT"
+      },
+      "verificationEvidence": "execution reaches append only after exact status/range/Last-Modified assertions; received header Date/ETag not preserved after post-error logger failure",
+      "errorType": "TimeoutError",
+      "error": "conditional resume time budget exceeded",
+      "localPostError": "TypeError in metadata logging: treated stat.st_size integer as callable; existing file bytes were independently remeasured and hashed",
+      "fullMd5ComparisonPerformed": false,
+      "finishedObservedUtc": "2026-12-02T14:54:15.926319+00:00",
+      "startedKst": "2026-12-02T23:50:05.216536+09:00",
+      "evidenceClass": "conditional_range_transfer"
+    },
+    {
+      "name": "geofabrik-fixed-pbf-final-conditional-tail",
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "startedUtc": "2026-12-02T14:54:48.937439+00:00",
+      "requestedRange": "bytes=277872640-293269818",
+      "ifRange": "Wed, 02 Dec 2026 01:00:35 GMT",
+      "expectedContentRange": "bytes 277872640-293269818/293269819",
+      "expectedRemainingBytes": 15397179,
+      "elapsedLimitSeconds": 90,
+      "requestPolicy": "one last exact-tail conditional Range; no retries; same source endpoint and Last-Modified",
+      "status": "acquired",
+      "rawCommitted": false,
+      "rawPersistence": "scratch_only_not_durable_reproduction_storage",
+      "httpStatus": 206,
+      "contentLength": "15397179",
+      "contentRange": "bytes 277872640-293269818/293269819",
+      "lastModified": "Wed, 02 Dec 2026 01:00:35 GMT",
+      "etag": "\"117af13b-6619c2bae86ba\"",
+      "httpDate": "Wed, 02 Dec 2026 01:38:53 GMT",
+      "finalUrl": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "responseConditionsVerifiedBeforeAppend": true,
+      "completeBytes": 293269819,
+      "completeSha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+      "completeMd5": "b23bc2ac06625e859820c5b1f757c39d",
+      "publisherExpectedMd5": "b23bc2ac06625e859820c5b1f757c39d",
+      "completeFileDownloaded": true,
+      "bytes": 15397179,
+      "bodySha256": "3cf6bfd17397b3e93e154c2b081d2b9e0c733729e9141ab78cf4f92070074347",
+      "publisherMd5Matches": true,
+      "elapsedSeconds": 28.285,
+      "finishedUtc": "2026-12-02T14:55:17.222450+00:00",
+      "startedKst": "2026-12-02T23:54:48.937439+09:00",
+      "evidenceClass": "conditional_range_transfer"
+    }
+  ],
+  "pbfMetadata": {
+    "datedUrl": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+    "advertisedTotalBytesFromContentRange": 293269819,
+    "rangeReceived": "bytes 0-65535/293269819",
+    "completeFileDownloaded": true,
+    "completeFileMd5Verified": true,
+    "completeFileSha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+    "publisherDatedSidecarMd5": "b23bc2ac06625e859820c5b1f757c39d",
+    "mutableLatestSidecarMd5AtObservation": "b23bc2ac06625e859820c5b1f757c39d",
+    "matchingSidecarsAreFullFileVerification": false,
+    "parsedHeader": {
+      "status": "parsed_header_only",
+      "blobType": "OSMHeader",
+      "blobHeaderBytes": 14,
+      "blobBytes": 178,
+      "headerPayloadBytes": 161,
+      "requiredFeatures": [
+        "OsmSchema-V0.6",
+        "DenseNodes"
+      ],
+      "optionalFeatures": [
+        "Sort.Type_then_ID"
+      ],
+      "writingprogram": [
+        "osmium/1.16.0"
+      ],
+      "source": [],
+      "osmosisReplicationTimestampSeconds": 1796158693,
+      "osmosisReplicationSequenceNumber": 4510,
+      "osmosisReplicationBaseUrl": [
+        "https://download.geofabrik.de/asia/south-korea/updates"
+      ],
+      "prefixSha256": "53b793200e2f5afd49d7a4fcebf5d5000607e0339bed1688e075fc034918606d",
+      "fullPbfVerified": true,
+      "elementBlocksParsed": false,
+      "sourceCutoffInterpretation": "header replication timestamp, not per-feature survey date",
+      "osmosisReplicationTimestampUtc": "2026-12-01T20:58:13+00:00",
+      "scopeNote": "header-only inspection remains distinct from later whole-file integrity check and separate GDAL point extraction"
+    },
+    "separateUpdateState": {
+      "timestampUtc": "2026-12-01T20:58:13Z",
+      "sequenceNumber": 4510,
+      "originalOsmMinutelySequenceNumber": 7396889,
+      "sha256": "5821913efacf979e76fd928917410de95de80fcc0f0be0842d2e728ea20a67ca"
+    },
+    "headerAndUpdateStateTimestampMatch": true,
+    "headerAndUpdateStateSequenceMatch": true,
+    "timestampInterpretation": "OSM replication synchronization timestamp; neither per-object field survey date nor complete geographic coverage guarantee",
+    "parseMethod": "bounded Python standard-library decode of first OSMHeader Blob only; OSMData blocks not decoded; field numbers cross-checked with official OSM PBF format documentation",
+    "formatDocumentation": "https://wiki.openstreetmap.org/wiki/PBF_Format",
+    "independentNativeParserCrossCheck": false,
+    "fullTransferAttempt": {
+      "status": "first_GET_incomplete_then_same_version_conditional_ranges_completed_file",
+      "httpStatus": 200,
+      "bytesReceived": 153092096,
+      "expectedCompleteBytes": 293269819,
+      "partialSha256": "1c6c897325f8ae4322079d599e2435264e00274caaacb010005e52f6e70a9c8b",
+      "partialDigestIsCompleteFileDigest": false,
+      "initial64KiBMatchesPriorRange": true,
+      "timeBudgetSeconds": 180,
+      "elapsedSeconds": 180.364
+    },
+    "completeFileBytes": 293269819,
+    "completeFileMd5": "b23bc2ac06625e859820c5b1f757c39d",
+    "completeFileAcquiredUtc": "2026-12-02T14:55:17.222450+00:00",
+    "completeFileAcquiredKst": "2026-12-02T23:55:17.222450+09:00",
+    "completeFileAssembledFromRequests": [
+      "geofabrik-fixed-pbf-full",
+      "geofabrik-fixed-pbf-conditional-resume",
+      "geofabrik-fixed-pbf-final-conditional-tail"
+    ],
+    "completeFileIntegrity": "size293269819 and wholeMD5 match dated publisher sidecar; independently calculated wholeSHA256 recorded; no publisherSHA256 was available for external comparison",
+    "conditionalResumeSafety": {
+      "savedValidator": "Last-Modified: Wed, 02 Dec 2026 01:00:35 GMT",
+      "checksBeforeAppend": [
+        "HTTP206",
+        "exactContentRangeIncludingTotal",
+        "sameLastModified",
+        "matchingRemainingLengthWhenPresent"
+      ],
+      "finalTailBytes": 15397179,
+      "finalTailStatus": 206,
+      "finalTailElapsedSeconds": 28.285,
+      "noEndpointChange": true,
+      "noUnconditionalAppend": true
+    }
+  },
+  "officialSourceMetadata": [
+    {
+      "id": "osm-public-extract",
+      "name": "OpenStreetMap / Geofabrik South Korea dated extract",
+      "officialProviderPage": "https://download.geofabrik.de/asia/south-korea/index.html",
+      "originalLicense": "https://www.openstreetmap.org/copyright",
+      "dataLicense": "ODbL-1.0",
+      "format": "OSM PBF",
+      "sourceDataAsOfUtc": "2026-12-01T20:58:13Z",
+      "asOfSemantics": "replication timestamp from acquired file header",
+      "idContract": "source namespace + node/way/relation type + ID + source version; raw element IDs not inspected this turn",
+      "crs": "GDAL point output requested as RFC7946 WGS84 longitude/latitude;20 finite coordinate pairs within declared bbox; geographic positional accuracy not independently checked",
+      "rights": {
+        "offlineAndCommercial": "allowed subject to ODbL conditions",
+        "attributionRequired": true,
+        "derivativeDatabaseShareAlike": "required on applicable public use; source/difference offer and notices need implementation",
+        "combination": "independent collective database and derivative database treated differently; this project has not classified an actual combined package",
+        "serviceAccess": "OSM editing API is not used for this read-only project; public Overpass bounded one-off query attempted; no tiles downloaded"
+      },
+      "sourceStatus": "complete_dated_PBF_integrity_verified_and20_native_GDAL_points_extracted_no_L1_package"
+    },
+    {
+      "id": "kr-gis-building-file",
+      "datasetId": "15083092",
+      "name": "국토교통부 GIS건물통합정보 SHP",
+      "metadataPage": "https://www.data.go.kr/data/15083092/fileData.do",
+      "metadataJson": "https://www.data.go.kr/catalog/15083092/fileData.json",
+      "observationMethod": "official page/catalog content through web retrieval; direct requests HTTP 503",
+      "formatAdvertised": "SHP",
+      "versionTokenInCatalog": "20260809",
+      "sourceDataAsOf": null,
+      "metadataModified": "2026-08-31",
+      "refreshLabel": "수시 자동 갱신",
+      "licenseLabelObserved": "KOGL Type 1 attribution",
+      "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+      "historicalDifference": "U108 recorded a different older page state, including unrestricted label and 2024 dates; preserved without overwriting",
+      "directRawDownloadUrlVerified": false,
+      "nativeColumnIdsVerified": false,
+      "actualPrjVerified": false,
+      "crs": null,
+      "rawAcquired": false,
+      "rights": {
+        "metadataSaysFree": true,
+        "licenseAllowsCommercialModificationOnlineOffline": "KOGL Type 1 permits these subject to attribution and its other conditions",
+        "actualArchiveNoticesRead": false,
+        "combinedPackageCompatibilityChecked": false
+      },
+      "sourceStatus": "metadata_only_raw_route_and_file_schema_unverified"
+    },
+    {
+      "id": "kr-gis-building-wfs",
+      "datasetId": "15123970",
+      "name": "국토교통부 GIS건물통합정보 WMS/WFS",
+      "metadataPage": "https://www.data.go.kr/data/15123970/openapi.do",
+      "observationMethod": "official metadata via web retrieval; direct page HTTP 503; VWorld web open unavailable",
+      "formatAdvertised": "JSON+XML",
+      "deliveryType": "LINK",
+      "metadataModified": "2026-11-30",
+      "advertisedTemporalCoverage": "2026년 11월",
+      "refreshLabel": "실시간",
+      "licenseLabelObserved": "KOGL Type 1 attribution",
+      "originalServiceResponseAcquired": false,
+      "layerSchemaAndKeyVerifiedFromCurrentOfficialService": false,
+      "serviceCrsVerified": false,
+      "sourceDataAsOf": null,
+      "sourceStatus": "metadata_only_current_service_endpoint_terms_and_schema_unverified"
+    },
+    {
+      "id": "kr-building-hub-api",
+      "datasetId": "15134735",
+      "name": "건축HUB 건축물대장정보 API",
+      "metadataPage": "https://www.data.go.kr/data/15134735/openapi.do",
+      "apiBase": "https://apis.data.go.kr/1613000/BldRgstHubService",
+      "titleMethod": "getBrTitleInfo",
+      "formats": [
+        "JSON",
+        "XML"
+      ],
+      "defaultFormat": "XML",
+      "formatRequestParameter": "_type",
+      "refreshLabel": "월간",
+      "metadataModified": "2026-07-10",
+      "authentication": "serviceKey required; none obtained or submitted; authenticated source call not attempted",
+      "documentedRequestFields": [
+        "serviceKey",
+        "sigunguCd",
+        "bjdongCd",
+        "platGbCd",
+        "bun",
+        "ji",
+        "startDate",
+        "endDate",
+        "_type",
+        "numOfRows",
+        "pageNo"
+      ],
+      "parcelTypeCodesFromOfficialDocs": {
+        "0": "대지",
+        "1": "산",
+        "2": "블록"
+      },
+      "idContract": "provider explicitly warns PK migration; current output PK and conversion attachment not acquired; historical mgmBldrgstPk not assumed compatible",
+      "crs": "attribute source; no geometry CRS verified",
+      "sourceDataAsOf": null,
+      "licenseLabelObserved": "이용허락범위 제한 없음",
+      "rawAcquired": false,
+      "rights": "portal dataset label observed; API access and any archive/web route must be evaluated separately from HUB website terms",
+      "sourceStatus": "metadata_only_service_key_and_current_pk_mapping_required"
+    },
+    {
+      "id": "kr-building-hub-bulk",
+      "name": "건축HUB 표제부 대용량 파일 route",
+      "portalDatasetId": "15044720",
+      "portalPage": "https://www.data.go.kr/data/15044720/fileData.do",
+      "providerPage": "https://www.hub.go.kr/portal/opn/lps/idx-lgcpt-pvsn-srvc-list.do?opnLgcptTaskSeCd=03",
+      "providerTerms": "https://www.hub.go.kr/portal/psg/idx-policy.do",
+      "portalAdvertisedFormat": "XLSX",
+      "actualBulkArchiveFormatVerified": false,
+      "portalLicenseLabel": "이용허락범위 제한 없음",
+      "listedDataMonth": "2026-10",
+      "listedProvisionMonth": "2026-11",
+      "sourceDataAsOfDay": null,
+      "monthlyDeliveryRule": "provider describes previous-month updates provided around following-month day 20; not an exact per-record snapshot guarantee",
+      "providerMetadataDescribesOfflineUse": "bulk data for users to build their own databases",
+      "termsScopeConflict": "HUB website terms articles 15(2)-(3) require prior consent for commercial service use and copying/modification/provision; relationship to unrestricted portal datasets and bulk-data purpose not resolved",
+      "authRequirementForExactDownload": "not established from an actual download response; general login links alone do not prove all files require login",
+      "rawAcquired": false,
+      "directPageOutcome": "HTTP 503",
+      "sourceStatus": "metadata_only_no_current_archive_schema_or_access_route_clearance"
+    },
+    {
+      "id": "kr-sbiz-file",
+      "datasetId": "15083033",
+      "name": "소상공인시장진흥공단 상가(상권)정보 CSV",
+      "metadataPage": "https://www.data.go.kr/data/15083033/fileData.do",
+      "metadataJson": "https://www.data.go.kr/catalog/15083033/fileData.json",
+      "observationMethod": "official metadata through web retrieval; direct catalog and page HTTP 503",
+      "formatAdvertised": "CSV",
+      "refreshLabel": "분기",
+      "metadataRegistered": "2026-10-30",
+      "metadataModified": "2026-10-30",
+      "sourceDataAsOf": null,
+      "currentArchiveFilenameVerified": false,
+      "actualCsvHeadersVerified": false,
+      "licenseLabelObserved": "이용허락범위 제한 없음",
+      "metadataSaysFree": true,
+      "rawAcquired": false,
+      "authenticationForFileDownload": "not established; API key requirement is not transferred to the file route",
+      "rights": "dataset-level unrestricted label supports reuse; current archive notices and actual combined distribution still unverified",
+      "sourceStatus": "metadata_only_direct_file_page_503_and_current_archive_link_unresolved"
+    },
+    {
+      "id": "kr-sbiz-api",
+      "datasetId": "15012005",
+      "name": "소상공인시장진흥공단 상가정보 API",
+      "metadataPage": "https://www.data.go.kr/data/15012005/openapi.do",
+      "apiBase": "https://apis.data.go.kr/B553077/api/open/sdsc2",
+      "formats": [
+        "JSON",
+        "XML"
+      ],
+      "metadataModifiedObservations": [
+        {
+          "channel": "initial official search result",
+          "value": "2026-08-14"
+        },
+        {
+          "channel": "subsequent official page retrieval",
+          "value": "2026-12-02"
+        }
+      ],
+      "refreshLabel": "실시간",
+      "licenseLabelObserved": "이용허락범위 제한 없음",
+      "authentication": "service key required in documented methods; none submitted; authenticated source call not attempted",
+      "documentedOutputFields": {
+        "bizesId": "business record ID",
+        "stdrYm": "reference year-month",
+        "lnoCd": "PNU parcel code",
+        "plotSctCd": "parcel type: 1 land, 2 mountain",
+        "bldMngNo": "road-address building management number",
+        "ldongCd": "legal-dong code",
+        "adongCd": "administrative-dong code",
+        "lon": "coordinate field; document description repeats latitude",
+        "lat": "coordinate field; latitude description",
+        "indsLclsCd": "industry large 2-character code",
+        "indsMclsCd": "industry middle 4-character code",
+        "indsSclsCd": "industry small 6-character code"
+      },
+      "crsDocumented": "WGS84; bounding-box request documents west/east longitude and south/north latitude",
+      "axisDescriptionConflict": "lon and lat output rows both say latitude; actual numeric ranges and authoritative file/API guide must be checked before coordinate loading",
+      "rawAcquired": false,
+      "sourceDataAsOf": null,
+      "rawCsvAndApiSchemaEquivalenceProven": false,
+      "sourceStatus": "metadata_only_key_required_current_records_not_acquired"
+    }
+  ],
+  "temporalPolicy": {
+    "studyDateKst": "2026-12-02",
+    "requestedNewInputVersion": "u152-geodata-v0.1",
+    "chosenComparisonCutoff": null,
+    "allowedSourceTimeDifferenceDays": null,
+    "allSourcesSameSnapshot": false,
+    "rules": [
+      "record acquisition time, metadata modification, provider version token, source reference period and object update time separately",
+      "different source dates can be allowed only under explicit checked tolerance; unknown dates remain blocked",
+      "OSM replication synchronization time is not proof of field currency",
+      "new business observations must not be called reproduction of missing U143 23-row input"
+    ],
+    "studyFinishedKst": "2026-12-02T23:55:39.917247+09:00"
+  },
+  "joinReadiness": {
+    "status": "blocked",
+    "eligibleForAcquirePlanning": true,
+    "eligibleForCompile": false,
+    "newSameEntityGroundTruthPairs": 0,
+    "blockers": [
+      {
+        "id": "GEO152-01",
+        "source": "OSM",
+        "condition": "complete official OSM extract and20 significant-tag Point outputs acquired; no study-area road/building/relation dependency and geometry completeness audit, current topology/crosswalk validation or compiled L1 package",
+        "nextEvidence": "dependency-safe road/building/relation extraction or fullconversion then ROI filter; quality, scope and source-time evidence for the concrete RegionPackage"
+      },
+      {
+        "id": "GEO152-02",
+        "source": "GIS building geometry",
+        "condition": "Official SHP/WFS source bytes, current field schema and CRS unavailable; direct portal requests 503",
+        "nextEvidence": "actual provider archive/service response, .prj or declared service CRS, data version and file-level conditions"
+      },
+      {
+        "id": "GEO152-03",
+        "source": "Building register",
+        "condition": "API key absent and not requested; bulk original not acquired; PK conversion not inspected; web-route terms scope unresolved",
+        "nextEvidence": "permitted official original with current PK schema/conversion evidence and route-specific reuse conditions"
+      },
+      {
+        "id": "GEO152-04",
+        "source": "Business",
+        "condition": "CSV original/current filename not acquired after page/catalog 503; API key absent; API metadata is not actual CSV header",
+        "nextEvidence": "new fixed official CSV or permitted API response with stdrYm, typed IDs, schema, coordinates and checksum"
+      },
+      {
+        "id": "GEO152-05",
+        "source": "Common time and scope",
+        "condition": "No approved reference cutoff/tolerance and not all source dates/coverage known",
+        "nextEvidence": "explicit comparison date and allowed differences justified for chosen fields; shared study scope and completeness checks"
+      },
+      {
+        "id": "GEO152-06",
+        "source": "Identity and distribution",
+        "condition": "No current cross-source ground-truth pairs or actual combined offline package rights classification",
+        "nextEvidence": "retain candidate relations; independent identity evidence; dataset-specific attribution/ODbL and route terms matrix for concrete output"
+      }
+    ],
+    "forbiddenShortcuts": [
+      "PNU equals physical building",
+      "same address equals same entity",
+      "nearest polygon automatic merge",
+      "metadata edit date equals source snapshot",
+      "live API equals zero update delay",
+      "portal availability equals all offline combined distribution cleared",
+      "new sample equals U143 old 23 rows",
+      "PBF 64 KiB prefix equals acquired complete map"
+    ],
+    "existingHistoricalEvidenceRetained": "U141-U150 unchanged; U150 native12/13 reproduction and full377 geometry evidence remain historical, not superseded by new metadata",
+    "osmRawAcquisitionSubgate": "completed_for_fixed_261201_file_only",
+    "osmRegionPackageSubgate": "blocked"
+  },
+  "primaryReferences": [
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "topic": "OSM attribution and ODbL"
+    },
+    {
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "topic": "ODbL sections3,4 collective/derivative/notices/offer"
+    },
+    {
+      "url": "https://operations.osmfoundation.org/policies/api/",
+      "topic": "editing API purpose and alternatives"
+    },
+    {
+      "url": "https://dev.overpass-api.de/overpass-doc/en/preface/commons.html",
+      "topic": "bounded public read-only Overpass use"
+    },
+    {
+      "url": "https://wiki.openstreetmap.org/wiki/PBF_Format",
+      "topic": "header replication field definitions"
+    },
+    {
+      "url": "https://www.kogl.or.kr/info/licenseType1.do",
+      "topic": "KOGL1 online/offline commercial modification with attribution"
+    },
+    {
+      "url": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+      "topic": "portal policy and third-party rights"
+    },
+    {
+      "url": "https://www.hub.go.kr/portal/opn/tyb/idx-bdrg-ttlldr.do",
+      "topic": "building register category/parcel metadata"
+    },
+    {
+      "url": "https://gdal.org/en/stable/drivers/vector/osm.html",
+      "topic": "OSM PBF reader, significant-tag point layer, spatial filter vertex warning"
+    }
+  ],
+  "verification": {
+    "allSuccessfulResponseHashesRechecked": "initial6 metadata/prefix response hashes checked; finaltail and assembledwhole hashes recorded and wholeMD5 matched publisher; no source authenticity signature check",
+    "allSuccessfulResponseLengthsRechecked": true,
+    "successCount": 7,
+    "failureCount": 9,
+    "datedAndLatestMd5TokenMatch": true,
+    "pbfHeaderAndStateReplicationMatch": true,
+    "sourceFeatureParsing": true,
+    "productTestsRun": false,
+    "recordOrGeometryQualityClaim": "limited point output structure/IDs/finite-coordinate/bbox checks only; no road/building/relation or same-entity truth claim",
+    "rawBodyStoredInRepository": false,
+    "standaloneGeneralParserAdded": false,
+    "initialAcquisitionPhasePreserved": true,
+    "additionalPartialTransferBytesAndHashesRechecked": true,
+    "additionalPartialTransferPrefixMatchesPriorRange": true,
+    "additionalConditionalTailComplete": true,
+    "fullOsmFileLengthAndPublisherMd5Verified": true,
+    "fullOsmSha256Recorded": true,
+    "sourceFeatureParsingScope": "20 GDAL significant-tag point features only",
+    "nativePointExtractionExitCode": 0,
+    "pointBboxNumericChecks": "20/20 finite within declared bbox; not positional ground truth"
+  },
+  "initialAcquisitionPhase": {
+    "directHttpAttempts": 13,
+    "successfulMetadataOrPrefixResponses": 6,
+    "failedDirectRequests": 7,
+    "preserved": "original first 13 acquisition records retained in order"
+  },
+  "localReaderFeasibility": {
+    "reader": {
+      "command": "/usr/bin/ogr2ogr",
+      "version": "GDAL 3.10.3, released 2025/04/01",
+      "osmDriverSupports": "OpenStreetMap XML and PBF",
+      "pythonOsmiumAvailable": false,
+      "osmiumCliAvailable": false
+    },
+    "limits": {
+      "fullPbfSingleGetTimeLimitSeconds": 180,
+      "maxBytes": 300000000,
+      "firstObservedTotalBytes": 293269819,
+      "freeDiskBytesAtCheck": 16449257472
+    },
+    "config": {
+      "path": "/usr/share/gdal/osmconf.ini",
+      "bytes": 5485,
+      "sha256": "a0e81bb3a04086b2440558774bf41ccd693191e5978d8f7f1be79a0441e5f198"
+    },
+    "plannedExtraction": {
+      "layer": "points",
+      "meaning": "significantly tagged OSM nodes as selected by the installed GDAL OSM configuration",
+      "bboxWgs84": [
+        126.977,
+        37.5655,
+        126.979,
+        37.567
+      ],
+      "columns": [
+        "osm_id",
+        "other_tags"
+      ],
+      "rawOutputDestination": "scratch only",
+      "objectIdentityAndIndividualCoordinatesInRepo": false,
+      "wayRelationOrPolygonCompletenessClaim": false,
+      "executed": true,
+      "actualOutcome": "20Point records extracted; exact execution argv and aggregate in nativePointExtraction"
+    },
+    "driverSource": "https://gdal.org/en/stable/drivers/vector/osm.html",
+    "driverWarning": "spatial filter on points can affect vertices in other layers; points-only evidence does not establish road/polygon completeness",
+    "hashStorageLimit": "recorded hashes identify observed bytes but do not persist those bytes; scratch loss requires exact-source reacquisition and hash match; remote continued availability is not guaranteed",
+    "fullAcquisitionOutcome": {
+      "httpStatus": 200,
+      "bytesReceived": 153092096,
+      "elapsedSeconds": 180.364,
+      "meanBytesPerSecondIncludingSetup": 848795.19,
+      "estimatedSecondsForCompleteFileAtObservedMeanRate": 345.51,
+      "result": "first_GET_incomplete; two separately bounded same-version conditionalRange requests completed the file",
+      "finalCompleteFileBytes": 293269819,
+      "wholePublisherMd5Matches": true
+    },
+    "nextAcquisitionPrerequisites": [
+      "a permitted local/scratch destination with adequate free space",
+      "for future reacquisition use a sufficient explicitly bounded window; current measured path required180-second fullGET plus210-second partial range plus28.285-second final tail",
+      "complete 293269819-byte representation matching publisher MD5 before GDAL parsing",
+      "retain and hash the exact local osmconf.ini; record GDAL version",
+      "source raw files and point outputs remain outside repository; publish only nonidentifying aggregates",
+      "hash records alone are not durable source retention; exact reacquisition is required after scratch loss"
+    ],
+    "unexecutedNextCommands": [
+      {
+        "purpose": "alternative future single-GET reacquisition command; not the actual three-request acquisition used in this study",
+        "argv": [
+          "curl",
+          "--fail",
+          "--location",
+          "--max-time",
+          "600",
+          "--max-filesize",
+          "300000000",
+          "--user-agent",
+          "servive-game-project research/0.1 (bounded read-only)",
+          "--output",
+          "/path/to/permitted/scratch/south-korea-261201.osm.pbf",
+          "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf"
+        ]
+      },
+      {
+        "purpose": "check complete input; do not continue until length and MD5 match",
+        "argv": [
+          "md5sum",
+          "/path/to/permitted/scratch/south-korea-261201.osm.pbf"
+        ],
+        "expectedMd5": "b23bc2ac06625e859820c5b1f757c39d",
+        "expectedBytes": 293269819
+      },
+      {
+        "purpose": "record independent full SHA256 after complete download",
+        "argv": [
+          "sha256sum",
+          "/path/to/permitted/scratch/south-korea-261201.osm.pbf"
+        ]
+      },
+      {
+        "purpose": "illustrative points-only command; actual executed argv with scratch tempdir and RFC7946 option is in nativePointExtraction",
+        "argv": [
+          "ogr2ogr",
+          "-f",
+          "GeoJSON",
+          "/path/to/permitted/scratch/u152-public-points.geojson",
+          "/path/to/permitted/scratch/south-korea-261201.osm.pbf",
+          "points",
+          "-spat",
+          "126.977",
+          "37.5655",
+          "126.979",
+          "37.567",
+          "-select",
+          "osm_id,other_tags",
+          "-oo",
+          "TAGS_FORMAT=JSON"
+        ]
+      }
+    ]
+  },
+  "rawRetention": {
+    "repositoryContainsRaw": false,
+    "durableRawArtifactLocation": null,
+    "currentRawLocationClass": "scratch_only",
+    "hashesPersistRawBytes": false,
+    "afterScratchLoss": "exact dated-source reacquisition and checksum match required; remote continued availability not guaranteed",
+    "historicalReproductionClaim": "complete new datedPBF and20-point output were acquired and hashed, but raw bodies are scratch-only; hashes do not persist a durable reproduction input"
+  },
+  "nativePointExtraction": {
+    "name": "u152-gdal-public-point-only-extraction-v1",
+    "startedUtc": "2026-12-02T14:55:35.608499+00:00",
+    "argv": [
+      "/usr/bin/ogr2ogr",
+      "--config",
+      "CPL_TMPDIR",
+      "/workspace/scratch/0e238f9701de/u152-geodata-acquisition/gdal-temp",
+      "-f",
+      "GeoJSON",
+      "/workspace/scratch/0e238f9701de/u152-geodata-acquisition/u152-public-points.geojson",
+      "/workspace/scratch/0e238f9701de/u152-geodata-acquisition/south-korea-261201.osm.pbf",
+      "points",
+      "-spat",
+      "126.977",
+      "37.5655",
+      "126.979",
+      "37.567",
+      "-select",
+      "osm_id,other_tags",
+      "-oo",
+      "TAGS_FORMAT=JSON",
+      "-lco",
+      "RFC7946=YES"
+    ],
+    "gdalVersion": "GDAL 3.10.3, released 2025/04/01",
+    "timeLimitSeconds": 120,
+    "sourceBytes": 293269819,
+    "rawOutputCommitted": false,
+    "rawOutputPersistence": "scratch_only",
+    "rawIdentifiersAndCoordinatesIncludedInReport": false,
+    "sameEntityGroundTruthPairs": 0,
+    "exitCode": 0,
+    "stderrLineCount": 0,
+    "stdoutLineCount": 1,
+    "status": "extracted_and_aggregated",
+    "featureCount": 20,
+    "geometryTypeCounts": {
+      "Point": 20
+    },
+    "finitePointCoordinates": 20,
+    "pointsInsideOrOnDeclaredBbox": 20,
+    "pointsOutsideDeclaredBbox": 0,
+    "recordIdsPresent": 20,
+    "uniqueRecordIds": 20,
+    "duplicateRecordIdCount": 0,
+    "otherTagsObjectsValid": 20,
+    "emptyOtherTags": 0,
+    "selectedTagPresenceCounts": {
+      "amenity": 8,
+      "tourism": 1
+    },
+    "rawOutputBytes": 10458,
+    "rawOutputSha256": "ef42194d1332262238e8f34ecedfd06ea6a1dd104db35ce2630af4134447a574",
+    "pointMeaning": "GDAL significant-tag OSM node features, not all OSM nodes or all real facilities",
+    "sourceCrsHandling": "RFC7946 output requested: WGS84 longitude/latitude; numeric boundedness checked, positional accuracy not validated",
+    "rawOutputFieldNames": [
+      "osm_id",
+      "other_tags"
+    ],
+    "osmConfigSha256": "a0e81bb3a04086b2440558774bf41ccd693191e5978d8f7f1be79a0441e5f198",
+    "elapsedSeconds": 4.309,
+    "finishedUtc": "2026-12-02T14:55:39.917247+00:00",
+    "wayBuildingRelationOutputsAnalyzedOrVerified": false,
+    "finishedKst": "2026-12-02T23:55:39.917247+09:00",
+    "nativeExtractionMeaning": "GDAL may internally read other OSM primitives; this study inspects and reports only the points output, not road/building/relation completeness"
+  }
+}
