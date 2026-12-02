@@ -1,0 +1,188 @@
+{
+  "study": "U148",
+  "sourcePins": {
+    "experiments/u127-nested-asset-content-and-attachment-results.json": "a4ccae75f198822ab6fea19c6c9e4614337d3a49",
+    "experiments/u128-functional-repair-and-finite-input-results.json": "667107f06c947e01d510a940b6ab4caf17f28843",
+    "experiments/u129-repurposing-salvage-space-results.json": "c5ea997d35b620c37d20721c836b98b748e60a50",
+    "experiments/u147-dynamic-capacity-transition-results.json": "3c03438f78bf5c8c779f6beaf4234f06db513fee",
+    "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json": "b9bef684a7db906fa608d12571d5a4ae4d040837"
+  },
+  "execution": "isolated JavaScript, same stored function executed; source Git blob metadata checked; native Node CLI not executed",
+  "fixture": {
+    "assets": 8,
+    "tokens": 26,
+    "accountedMass": 810,
+    "units": "synthetic mass tokens, not real physical specifications"
+  },
+  "examples": {
+    "initial": {
+      "carry": 510,
+      "waterUnits": 4,
+      "cargoPayload": 250,
+      "assets": 8,
+      "deficits": {},
+      "massByState": {
+        "asset": 780,
+        "available": 30
+      }
+    },
+    "damage": {
+      "carry": 510,
+      "waterUnits": 4,
+      "cargoPayload": 250,
+      "assets": 8,
+      "deficits": {
+        "bag:mass": 190,
+        "bag:cell:2,0": 1
+      },
+      "massByState": {
+        "asset": 780,
+        "available": 30
+      }
+    },
+    "ejection": {
+      "carry": 330,
+      "waterUnits": 4,
+      "cargoPayload": 250,
+      "assets": 8,
+      "deficits": {
+        "bag:mass": 10
+      },
+      "massByState": {
+        "asset": 780,
+        "available": 30
+      }
+    },
+    "leak": {
+      "carry": 280,
+      "waterUnits": 2,
+      "cargoPayload": 250,
+      "assets": 8,
+      "deficits": {},
+      "massByState": {
+        "asset": 730,
+        "lost": 50,
+        "available": 30
+      }
+    },
+    "repair": {
+      "carry": 300,
+      "waterUnits": 2,
+      "cargoPayload": 250,
+      "assets": 8,
+      "deficits": {},
+      "massByState": {
+        "asset": 750,
+        "lost": 50,
+        "available": 10
+      }
+    },
+    "accident": {
+      "carry": 510,
+      "waterUnits": 4,
+      "cargoPayload": 100,
+      "assets": 8,
+      "deficits": {
+        "vehicle:cell:1,0": 1
+      },
+      "massByState": {
+        "asset": 730,
+        "lost": 50,
+        "available": 30
+      }
+    },
+    "clear": {
+      "carry": 510,
+      "waterUnits": 4,
+      "cargoPayload": 0,
+      "assets": 9,
+      "deficits": {},
+      "massByState": {
+        "asset": 730,
+        "lost": 50,
+        "available": 30
+      }
+    },
+    "discard": {
+      "carry": 510,
+      "waterUnits": 4,
+      "cargoPayload": 250,
+      "assets": 8,
+      "deficits": {
+        "bag:mass": 190,
+        "bag:cell:2,0": 1
+      },
+      "massByState": {
+        "asset": 780,
+        "lost": 20,
+        "available": 10
+      }
+    }
+  },
+  "checks": {
+    "passed": 39,
+    "total": 39,
+    "names": [
+      "prior inputs",
+      "initial ledger",
+      "damage alone preserves contents",
+      "explicit ejection preserves actual object",
+      "repeat ejection and sealed leak rejected",
+      "puncture separate from leakage",
+      "actual leak updates mass and deficit",
+      "stale plan rejected",
+      "new placement in damaged cell rejected",
+      "reservation not completion",
+      "target contention",
+      "tick produces WIP",
+      "pause retains WIP",
+      "resume completes with same tokens",
+      "installed mass and contents not replenished",
+      "explicit damaged asset recovery",
+      "leak bounded by remaining liquid",
+      "empty leak never creates water",
+      "loaded destruction refused",
+      "compound accident preserves package and residue identities",
+      "residue still occupies damaged cell",
+      "fragment transfers existing material",
+      "exhausted allowed salvage rejected",
+      "actual clear separate from destruction and repair",
+      "cancel unused reservation releases input",
+      "cancelled reservation history does not own reused inputs",
+      "tool loss pauses at due time",
+      "resume requires actual tool",
+      "new damage epoch blocks old completion",
+      "abandon WIP not refundable",
+      "explicit WIP disposal lost not available",
+      "exact retry and changed payload conflict",
+      "actor cannot submit damage",
+      "unrecorded loss rejected",
+      "orphan WIP rejected",
+      "wrong source holder rejected",
+      "three accepted histories replay",
+      "balanced tamper detected by trusted replay",
+      "32 combined scenarios conserve ledger and replay"
+    ]
+  },
+  "matrix": {
+    "total": 32,
+    "conserved": 32,
+    "replayMatches": 32,
+    "rejections": 16,
+    "unchangedOnReject": 16
+  },
+  "replay": {
+    "histories": 3,
+    "acceptedEvents": 28
+  },
+  "regression": {
+    "firstAttempt": "cancelled reservation history incorrectly treated as current WIP claim when tokens were reused",
+    "corrected": "cancelled_reservation distinct from abandoned_wip, no live claim from cancelled history; reused input regression checked"
+  },
+  "limitations": [
+    "Separate authored state model using prior results, not imported U127/U128/U129/U147 or product Core.",
+    "Single stationary fictional actor/location; cargo payload only; no real accident physics or calibrated material, repair, leakage or time values.",
+    "Lost is out of recoverable account, not physical disappearance. No full residue removal, general recycling or WIP recovery recipe.",
+    "Trusted accepted journal replay only; no authenticated history, rejected receipt restoration, durable disk, scheduler, access delegation, concurrency or product integration."
+  ]
+}
