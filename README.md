@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U113 (2026-12-02 KST):** [연구94](docs/94-service-dependency-and-shared-resource-algorithm-survey.md) · [조사 장부](docs/research-data/service-dependency-research-register-v0.1-2026-12-02.json). Graphlib/SNAKES 고정 소스·라이선스와 SimPy/OR-Tools/정성 규칙·Petri net 등 7근거, 가상 AND/OR·구조 순환/정성 판정과 유한 공유 원천·예약/시간·부분 운영 분리. 5후보/8미실행 검증 계획, 기존 시설12/34 맥락·미정 판정 보존. 실제 기반시설 분석·신규 실행/제품·DB 변경 없음. T06 미완료, 다음 U114 T08 동적 사건/서사 조사. D26/U21 유지.
+**현재 시나리오 기준 U155 (2026-12-03 KST):** [생존 중심 전면 개정138](docs/138-survival-first-scenario-revision.md) · [전쟁편 새 대본](docs/scenarios/u155-w01-survival-script.md) · [나머지 일곱 편](docs/scenarios/u155-other-worlds-survival-scripts.md) · [한국 사계절139](docs/139-korean-seasons-and-survival-pressure-contract.md) · [도시 전쟁 근거140](docs/140-urban-war-civilian-survival-reference-study.md). 사용자의 “전쟁인데 평화롭고 긴박함이 없으며 생존이 목표이고 한국 사계절을 반영해야 한다”는 교정에 따라 **U154의 시나리오 완성 평가를 철회**했다. U154 파일은 당시 작성 이력이며 현재 본편으로 채택하지 않는다. 기존 U03·D08/D15/D17/D21/D23의 포격·화재·붕괴·물자 소진·강압·부상·사망과 계절 요구를 본편의 선택·손실·결말에 복원했다. 새 원고의 재미·현실성·긴박함은 사람에게 검증되지 않았으며 제품 구현 완료도 아니다.
+
+**선행 연구 U113 (2026-12-02 KST):** [연구94](docs/94-service-dependency-and-shared-resource-algorithm-survey.md) · [조사 장부](docs/research-data/service-dependency-research-register-v0.1-2026-12-02.json). Graphlib/SNAKES 고정 소스·라이선스와 SimPy/OR-Tools/정성 규칙·Petri net 등 7근거, 가상 AND/OR·구조 순환/정성 판정과 유한 공유 원천·예약/시간·부분 운영 분리. 5후보/8미실행 검증 계획, 기존 시설12/34 맥락·미정 판정 보존. 실제 기반시설 분석·신규 실행/제품·DB 변경 없음. T06 미완료, 다음 U114 T08 동적 사건/서사 조사. D26/U21 유지.
 
 **선행 연구 U112 (2026-12-02 KST):** [연구93](docs/93-technical-research-coverage-and-gap-audit.md) · [기술 연구 공백 장부](docs/research-data/technical-research-gap-register-v0.1-2026-12-02.json). T01~10·7개 열린 이슈 및 기존 U100~111의 문헌/정적/독립·외부 모듈 결과를 재대조. 감사 기준 PR 변경56(신규42/수정14), 제품/기존 시험 보존, 이전 head Prototype checks 성공(독립 연구 재실행 아님). T06/T08/T09의 알고리즘 공백과 T07·T10 후속 우선순위 작성. 신규 실행·제품/DB 변경 없음. 다음 U113 서비스 의존/유한 공유 자원 조사. D26/U21 유지.
 
@@ -428,6 +430,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 기존 U152 사건의 지역 결과·관측 묶음으로 가상 장면6개(두 공고·두 번째 거처·돌아온 사람과 사용 중인 방·접수와 배분·휴전 이후 한 주·같은 동네의 변화)를 작성했다. 출처10건·기존 이정표25개에 대한 참조30회를 정적 대조하고,23개 미구현 선택 의도와 작성 반례6개를 연결했다. 새 실행/사람 검증이 아니며 U152의35검사를 재집계하지 않는다. 역사 수량·복구 기간·실제 경로, 원작 미션·이미지·음악을 이식하지 않고 D24/D25/D26/U87·U21 및 T/CAT/R00·L1/L2의 기존 상태를 유지한다. 제품/이전 작성 데이터·결과/DB/의존성/워크플로 변경 없음.
 
 ### U154 — 재미·감정·선택·결말까지 갖춘 시나리오 원고 v1.0 (2026-12-03 KST)
+
+**후속 정정:** 아래는 당시 작성 기록이다. 사용자가 생존 압박·전쟁의 긴박함·사계절 누락을 지적하여 U155에서 이 판본의 완성 평가를 철회했다. 현재 시나리오는 [개정138과 새 대본](docs/138-survival-first-scenario-revision.md)을 따른다.
 
 [전체 원고 안내137](docs/137-complete-scenario-story-bible.md) · [W01 14일 전쟁편](docs/scenarios/u154-w01-fourteen-days-script.md) · [W02/W03/A01](docs/scenarios/u154-conflict-and-fragmented-worlds.md) · [재난2편/A02/A03](docs/scenarios/u154-disaster-and-afterworlds.md) · [지역 장·공통 결말](docs/scenarios/u154-local-chapters-and-endings.md) · [구조화 장부](docs/research-data/u154-scenario-authoring-pack-v1.0-2026-12-03.json) · [검수 기록](docs/research-data/u154-scenario-authoring-review-2026-12-03.json).
 
