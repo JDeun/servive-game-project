@@ -1,0 +1,129 @@
+{
+  "research": "U111",
+  "date": "2026-12-02 KST",
+  "base_commit": "e8cb3f0f5bc726fadb5798de50bb24c58025218b",
+  "scope": "Survey only. No new simulation, actual save tests, package installation, data downloads or product changes.",
+  "sources": [
+    {
+      "id": "U111-S01",
+      "name": "seedrandom",
+      "url": "https://github.com/davidbau/seedrandom/tree/4460ad325a0a15273a211e509f03ae0beb99511a",
+      "level": "prior fixed README; released README rechecked",
+      "license": "MIT (prior review)",
+      "finding": "명시 문자열 seed 및 state 저장·복원. 순차 난수열이므로 다른 소비 순서까지 독립적이지 않음."
+    },
+    {
+      "id": "U111-S02",
+      "name": "Random123",
+      "url": "https://github.com/DEShawResearch/random123/tree/9545ff6413f258be2f04c1d319d99aaef7521150",
+      "level": "official README/docs and pinned LICENSE read",
+      "license": "BSD-3-Clause 계열, LICENSE blob c6094acaf20c26df516f01549101dabc7fde5c93의 세 조건 확인",
+      "finding": "Philox/Threefry 등 counter+key 기반 순서 독립 난수. C/C++ header 라이브러리. JS 포트/실행·통계 품질 검증 안 함."
+    },
+    {
+      "id": "U111-S03",
+      "name": "pure-rand",
+      "url": "https://github.com/dubzzz/pure-rand/tree/809713296208a3bf073df13e8aeccd64c699563e",
+      "level": "pinned README and LICENSE read",
+      "license": "MIT, LICENSE blob 7f3e3558f6200ddf1eb93879e250a9f379f27820",
+      "finding": "명시 seed, uniformInt, generator clone/pure wrapping 및 jump 예시. 실제 고정판 실행/seed 폭 및 state 직렬화 계약 검증 안 함."
+    },
+    {
+      "id": "U111-S04",
+      "name": "RFC 8785 JCS",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "level": "official informational RFC text",
+      "finding": "I-JSON 제약과 ECMAScript primitive serialization, UTF-16 순서의 재귀 객체 키 정렬; 배열 순서 유지. 게임 ID/입력 의미의 정규화는 별도."
+    },
+    {
+      "id": "U111-S05",
+      "name": "CDDA Developer FAQ",
+      "url": "https://docs.cataclysmdda.org/DEVELOPER_FAQ.html",
+      "level": "public developer documentation; unpinned",
+      "finding": "활성 map과 submap 저장/로드, 기존 방문 submap 재사용 및 overmap 설명. 현재 원작 전체 알고리즘·성능/권리 아님. 무한 지도 확대는 D26에 적용하지 않음."
+    },
+    {
+      "id": "U111-S06",
+      "name": "CDDA points and coordinates",
+      "url": "https://docs.cataclysmdda.org/c%2B%2B/POINTS_COORDINATES.html",
+      "level": "public developer documentation; unpinned",
+      "finding": "map square/submap/overmap terrain/overmap 및 저장 단위의 분리. 원작 크기·코드·데이터 채택 없음."
+    },
+    {
+      "id": "U111-S07",
+      "name": "SQLite atomic commit",
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "level": "official documentation",
+      "finding": "rollback journal과 원자적 commit의 전제 및 디스크/파일시스템 관련 한계. 실제 기기/래퍼 내구성 실험 필요."
+    },
+    {
+      "id": "U111-S08",
+      "name": "SQLite WAL",
+      "url": "https://www.sqlite.org/wal.html",
+      "level": "official documentation",
+      "finding": "WAL/rollback 선택과 checkpoint, WAL 파일의 지속성·복사 주의. 단일 플레이어에 WAL 필수 아님. 채택 시 판본·설정/복구 검증."
+    },
+    {
+      "id": "U111-S09",
+      "name": "SQLite Backup API",
+      "url": "https://www.sqlite.org/backup.html",
+      "level": "official documentation",
+      "finding": "일관된 DB 백업을 위한 API, 외부 파일 복사 시 동시 쓰기/전원 중단 등 문제. 플랫폼 바인딩 지원 확인 전 미채택."
+    },
+    {
+      "id": "U111-S10",
+      "name": "SQLite PRAGMA",
+      "url": "https://www.sqlite.org/pragma.html#pragma_user_version",
+      "level": "official documentation",
+      "finding": "user_version 등 DB 관리 필드 후보. 애플리케이션 schema/recipe/map 버전은 별도이고 SQLite가 migration 의미를 판단하지 않음."
+    }
+  ],
+  "existingCore": {
+    "path": "src/simulation/core.mjs",
+    "blob": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "contracts": {
+      "path": "src/simulation/contracts.mjs",
+      "blob": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+      "saveVersion": "core-save-v0.2",
+      "binding": "canonical-json-v1: + full canonical cfg"
+    },
+    "tests": {
+      "path": "tests/save-contract.mjs",
+      "blob": "89a91771bd448de6f1f3a135765f1d2aecd0a73d",
+      "status": "read only; not rerun"
+    }
+  },
+  "candidates": [
+    {
+      "id": "G01",
+      "algorithm": "seedrandom/pure-rand explicit sequential stream",
+      "status": "candidate",
+      "boundary": "save stream state; fixed logical draw order; no global Math.random"
+    },
+    {
+      "id": "G02",
+      "algorithm": "key-addressed substream or counter-based RNG",
+      "status": "candidate",
+      "boundary": "stable domain/entity/slot/event keys, seed width/version and draw-index mapping; not automatically independent global allocation"
+    },
+    {
+      "id": "G03",
+      "algorithm": "complete initial manifest with lazy projection/materialization",
+      "status": "priority research recommendation",
+      "boundary": "global finite allocation and IDs established at start; load/unload cannot change actual state"
+    },
+    {
+      "id": "G04",
+      "algorithm": "pinned recipe + sparse overrides/tombstones + committed allocation",
+      "status": "later comparison",
+      "boundary": "requires exact old recipe/data and recovery of every prior mutation, transfers, elapsed-time events and terminal entities"
+    },
+    {
+      "id": "G05",
+      "algorithm": "validated JSON checkpoint / SQLite transaction and backup",
+      "status": "candidate",
+      "boundary": "storage atomicity/crash recovery requires independent tests; no blanket WAL requirement"
+    }
+  ],
+  "verification": "not_executed"
+}

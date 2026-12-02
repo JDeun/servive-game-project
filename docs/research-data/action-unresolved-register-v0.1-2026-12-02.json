@@ -1,0 +1,5748 @@
+{
+  "version": "action-unresolved-register-v0.1",
+  "authored_date": "2026-12-02",
+  "research_update": "U97",
+  "base_commit": "9a81411a6d30bdf4a1f93a4837a2e49dba2498f5",
+  "baseline": {
+    "database": {
+      "path": "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.sqlite",
+      "sha256": "7d9d0972577313a8980e25117524a6cb870c696d64d1b8aa5ff7af5ce389bd1a"
+    },
+    "coverage_json": {
+      "path": "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.json",
+      "sha256": "8969bacc844ea0236db13f4446edf841bb5a57fe9b87ff37da43f2ea29697e76"
+    },
+    "selection": "action_rule/effective_decision.status_id = 'unresolved'; rule_id별 실제 대상/행동 연결을 읽기 전용으로 추출",
+    "source_unresolved_rule_count": 31,
+    "source_unresolved_cell_count": 1119,
+    "source_total_action_target_count": 259,
+    "source_total_action_axis_count": 12
+  },
+  "epistemic": {
+    "extracted_repository_facts": [
+      "rule_id",
+      "action_id",
+      "source_status",
+      "source_reason",
+      "source_questions",
+      "impact_count",
+      "target_kind_counts",
+      "targets"
+    ],
+    "authored_hypotheses": [
+      "primary_cause",
+      "secondary_causes",
+      "next_deliverable",
+      "external_research_question",
+      "owner_tracks",
+      "u97_status",
+      "u97_contract_ids",
+      "u97_partial_scope"
+    ],
+    "note": "분류·후속 연결은 H이며 외부 문헌이나 물리적 사실의 검증 결과가 아니다. 질문 후보는 새 출처 확인 완료 주장이나 일괄 검색 의무가 아니다."
+  },
+  "boundaries": {
+    "product_feature_freeze": "U21",
+    "production_exclusion": "U83/D24",
+    "functional_abstraction": "U90/D25",
+    "runtime_adoption": false,
+    "runtime_state_transitions_executed": 0,
+    "world_instances_generated": 0,
+    "human_observations": 0,
+    "product_adoption_decisions": 0,
+    "existing_coverage_rewritten": false,
+    "resulting_unresolved_rule_count": 31,
+    "resulting_unresolved_cell_count": 1119,
+    "count_explanation": "U97은 좁은 실제 과제의 계약과 수동 사례를 보완한다. 각 범용 행동 규칙의 모든 대상/조건·출력·효과를 완성하지 않으므로 원본 미정 31규칙/1119칸을 낮추지 않는다. 보조 상태는 해결/제품 채택/실행 가능성 판정이 아니다.",
+    "not_added": [
+      "재료별 상세 해체법",
+      "의료 성분 회수/추출 절차",
+      "구체 위험물 조작 매뉴얼",
+      "상시 자급 생산/경영 시스템",
+      "실물 전수 호환 규격"
+    ],
+    "source_and_scope_note": "관리 장비·의료 등 기존 미정 행은 추적을 위해 원문 그대로 보존하며 새 사용/해체 과제를 승인하지 않는다. D24 범위 제외를 미정 분류로 되돌리지 않는다."
+  },
+  "grouping_method": "각 원본 규칙에 가장 먼저 필요한 산출물 하나를 주원인으로 지정한다. 주원인은 중복 없고 보조 원인은 중복 가능하다. 그룹 impact_count는 대상/행동 칸 수이며 물리 불가능 수·독립 문헌 수·완성도 점수가 아니다. unique_target_count는 그룹마다 중복 제거한 대상 수이고 그룹 간에는 같은 대상이 겹칠 수 있다.",
+  "primary_groups": [
+    {
+      "id": "task_contract",
+      "label": "작업 명세",
+      "meaning": "대상과 행동 축은 있으나 채택 과제의 전제·변화·독립 결과/단위·비용/실패/부분 진행 명세가 주된 공백이다.",
+      "rule_count": 6,
+      "impact_count": 831,
+      "unique_target_count": 224
+    },
+    {
+      "id": "object_representation",
+      "label": "대상·구성 표현",
+      "meaning": "본체·내용물·포장·물리 부품·재질/구조 또는 추상 역할의 실제 표현을 먼저 정해야 작업 결과를 작성할 수 있다.",
+      "rule_count": 12,
+      "impact_count": 125,
+      "unique_target_count": 121
+    },
+    {
+      "id": "attachment_lineage",
+      "label": "결합·원천",
+      "meaning": "실제 포함/설치·배치 관계, 동일 개체/사용 부분, 해제 뒤 원래 기능과 회수 위치/상태의 연결이 주된 공백이다.",
+      "rule_count": 6,
+      "impact_count": 94,
+      "unique_target_count": 94
+    },
+    {
+      "id": "compatibility",
+      "label": "호환",
+      "meaning": "소수 기능/전원 호환 관계와 공유 자원의 단일 원천 계약이 주된 공백이다. 전수 실물 사양 조사는 요구하지 않는다.",
+      "rule_count": 1,
+      "impact_count": 3,
+      "unique_target_count": 3
+    },
+    {
+      "id": "current_information",
+      "label": "현재 정보",
+      "meaning": "실제 공간·기능·상태/관측 입력이 부족하다. 일반 문헌 추가나 이름만으로 현재 상태를 확정하지 않는다.",
+      "rule_count": 2,
+      "impact_count": 4,
+      "unique_target_count": 2
+    },
+    {
+      "id": "scope_choice",
+      "label": "범위 선택",
+      "meaning": "구체 대상/작업을 채택할지와 어느 규모까지 표현할지 선택이 선행한다. 미작성과 물리 불가능을 혼동하지 않는다.",
+      "rule_count": 4,
+      "impact_count": 62,
+      "unique_target_count": 51
+    }
+  ],
+  "followup_status_definitions": {
+    "partial_contract_linked": "U97의 좁은 과제 계약이 해당 공백의 일부 책임을 직접 보완한다. 원래 규칙 전체는 미정 유지.",
+    "semantic_boundary_linked": "U97이 다른 행동/대상과의 구별을 보완한다. 이 미정 행동의 구체 작업/결과를 작성한 것으로 세지 않는다.",
+    "deferred": "이번 묶음에서 구체 계약을 작성하지 않는다. 구체 다음 산출물과 담당만 추적한다."
+  },
+  "u97_contracts": [
+    {
+      "id": "U97-OC01",
+      "key": "contents_withdrawal",
+      "label": "실제 내용물 인출"
+    },
+    {
+      "id": "U97-OC02",
+      "key": "loaded_container_relocation",
+      "label": "채운 용기 이동"
+    },
+    {
+      "id": "U97-OC03",
+      "key": "existing_component_release",
+      "label": "실제 구성품 해제"
+    },
+    {
+      "id": "U97-OC04",
+      "key": "packaging_after_consumption",
+      "label": "내용물 소비 뒤 포장"
+    },
+    {
+      "id": "U97-OC05",
+      "key": "destructive_transform",
+      "label": "파괴 변형과 잔류"
+    },
+    {
+      "id": "U97-OC06",
+      "key": "residue_relocation_and_space_use",
+      "label": "잔류 이동과 목적별 공간 사용"
+    },
+    {
+      "id": "U97-OC07",
+      "key": "shelter_packdown",
+      "label": "설치 거처 정리"
+    }
+  ],
+  "contract_link_boundary": "이 장부는 원본 미정 규칙만 추적한다. U97-OC02/OC07 등은 원본 조건부 행동의 내용 보완에도 쓰일 수 있다. 계약의 존재가 참조된 모든 규칙/대상의 상태 승격을 뜻하지 않는다.",
+  "owner_issue_map": {
+    "CAT00": 17,
+    "T01": 15,
+    "T02": 15,
+    "T03": 15,
+    "T04": 15,
+    "T05": 15,
+    "T06": 15,
+    "T08": 15,
+    "R10": 12,
+    "R11": 13,
+    "R12": 14
+  },
+  "rules": [
+    {
+      "rule_id": "rule.fe3b5c677e87f817ef7c108c",
+      "action_id": "consume_input",
+      "source_status": "unresolved",
+      "source_reason": "다른 과제에서 물건 자체를 소비하는 계약이 아직 없다.",
+      "source_questions": [
+        "소모 대상 부분·단위·원래 기능/내용의 손실·작업 조건"
+      ],
+      "impact_count": 219,
+      "target_kind_counts": {
+        "item_variant": 180,
+        "vehicle_variant": 39
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "access.credential"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.hat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.socks"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.underwear"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "aid-kit.basic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.cane"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.glasses"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.hearing-aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.walker"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.wheelchair"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.a"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.b"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.blanket"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.mat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.sleeping-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.tent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.1l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.200ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.2l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.500ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.daypack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.duffel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.field-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.hiking"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.suitcase"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.tote"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.cable"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.charger"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.power-bank"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.phone"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.dry"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.fresh"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.noodle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.rice"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.fuel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.stove"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.utensil"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.vessel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.laptop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.storage"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.adhesive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.compress"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.elastic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.gauze"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.roll"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.heating-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.ready-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.reconstitution-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.barrier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.cold-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.shears"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.splint"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.tweezers"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "grow-tool.hand"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.can-opener"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.cut"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.driver"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.general"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.multi"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.plier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.detergent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.towel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.waste-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.clean"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.diaper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.menstrual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.soap"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toilet-paper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothbrush"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothpaste"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.wipes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.letter"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.memento"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.photo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.game"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.flashlight"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.headlamp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.lantern"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.sewing"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.supplies"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.antiseptic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.exam-gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.hand-sanitizer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.saline"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.detachable-liner"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.fleece"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.knit"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.bp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.glucose"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.pulse-ox"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.thermometer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.accessory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.test-strip"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.allergy"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.cold"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.digestive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.fever-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.topical-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.field-shell"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.insulated"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.rain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.common"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.cash"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.voucher"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.chilled"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.frozen"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.produce"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "powered-storage.refrigerator"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prepared-food.meal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.antimicrobial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.cardiac"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.continuity"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.diabetes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.insulin"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.respiratory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.container"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.input"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.ballistic-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.eye"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.face-shield-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.footwear-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.goggles-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.head"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.heat-garment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-riding"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.resp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.stab-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.can"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.dry-ration"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.pouch"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.retort"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.snack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "receiver.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.paper-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.textile-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.crop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.garden"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.diet-specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.infant-formula"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.ready-infant"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.box"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.cooler"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.food-box"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.field-shirt"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.field-cargo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.bottle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.collapsible"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.tank"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.station"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-folding-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.camper-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cart-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.motorcycle-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.pickup-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.service-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-fcev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-phev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-box-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.wagon-gasoline"
+        }
+      ],
+      "primary_cause": "task_contract",
+      "secondary_causes": [
+        "object_representation",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "선택한 대체 소모 과제마다 실제 입력 부분·단위·소모 시점·원래 기능/내용의 잔여를 작성한다. 에너지 인출·내용물 소비와 본체 소비를 구별한다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R12"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC04",
+        "U97-OC05"
+      ],
+      "u97_partial_scope": "소비 뒤 포장과 파괴 뒤 잔류의 책임만 연결한다. 219개 대상의 다른 과제 소모 계약을 일괄 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.771c4a34d4f4cc5311a4c34e",
+      "action_id": "destroy_clear",
+      "source_status": "unresolved",
+      "source_reason": "이 물건을 파괴해 공간을 확보하는 구체 작업·잔류 계약은 미작성이다.",
+      "source_questions": [
+        "현재 내용물과 설치 연결",
+        "작업 규모·시간·잔류/손실·주변 영향과 원래 기능 상실"
+      ],
+      "impact_count": 223,
+      "target_kind_counts": {
+        "item_variant": 184,
+        "vehicle_variant": 39
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "access.credential"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.hat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.socks"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.underwear"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "aid-kit.basic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.cane"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.glasses"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.hearing-aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.walker"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.wheelchair"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.a"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.b"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.blanket"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.mat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.sleeping-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.tent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.1l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.200ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.2l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.500ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.daypack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.duffel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.field-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.hiking"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.suitcase"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.tote"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.cable"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.charger"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.power-bank"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.phone"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.dry"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.fresh"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.noodle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.rice"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.fuel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.stove"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.utensil"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.vessel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.laptop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.storage"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.adhesive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.compress"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.elastic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.gauze"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.roll"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.heating-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.ready-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.reconstitution-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.barrier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.cold-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.shears"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.splint"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.tweezers"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "grow-tool.hand"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.can-opener"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.cut"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.driver"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.general"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.multi"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.plier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.detergent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.towel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.waste-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.clean"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.diaper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.menstrual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.soap"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toilet-paper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothbrush"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothpaste"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.wipes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.letter"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.memento"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.photo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.book"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.game"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.flashlight"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.headlamp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.lantern"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.repair-tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.sewing"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.supplies"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.antiseptic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.exam-gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.hand-sanitizer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.saline"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.detachable-liner"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.fleece"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.knit"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.bp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.glucose"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.pulse-ox"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.thermometer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.accessory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.test-strip"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.allergy"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.cold"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.digestive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.fever-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.topical-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.field-shell"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.insulated"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.rain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.manual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.map"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.note"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.common"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.cash"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.voucher"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.chilled"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.frozen"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.produce"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "powered-storage.refrigerator"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prepared-food.meal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.antimicrobial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.cardiac"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.continuity"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.diabetes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.insulin"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.respiratory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.container"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.input"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.ballistic-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.eye"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.face-shield-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.footwear-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.goggles-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.head"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.heat-garment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-riding"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.resp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.stab-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.can"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.dry-ration"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.pouch"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.retort"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.snack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "receiver.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.paper-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.textile-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.crop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.garden"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.diet-specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.infant-formula"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.ready-infant"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.cooler"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.food-box"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.field-shirt"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.field-cargo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.bottle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.collapsible"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.tank"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.station"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-folding-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.camper-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cart-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.motorcycle-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.pickup-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.service-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-fcev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-phev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-box-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.wagon-gasoline"
+        }
+      ],
+      "primary_cause": "task_contract",
+      "secondary_causes": [
+        "object_representation",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "선택한 대상의 파괴 전 내용물/결합·변형 후 잔류의 위치·목적별 공간 사용 조건·실제 이동 작업을 작성한다. 파괴와 공간 확보를 별도 결과로 둔다.",
+      "external_research_question": "공식 게임 문서/고정 코드에서 원형 파괴 후 잔류 자산과 통행/배치 가능성을 별도 상태로 다루는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T02",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "partial_contract_linked",
+      "u97_contract_ids": [
+        "U97-OC05",
+        "U97-OC06"
+      ],
+      "u97_partial_scope": "선택한 합성 대상의 파괴 잔류·목적별 공간 상태를 보완한다. 223개 물품/차량의 재질별 파괴 작업이나 효과를 완성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.b3e1e8e9a120c30ed3437802",
+      "action_id": "destroy_clear",
+      "source_status": "unresolved",
+      "source_reason": "전체 구조의 파괴/철거는 일반 물품 빠른 제거로 작성되지 않았다.",
+      "source_questions": [
+        "실제 구조·규모·내용물/사용자·작업 조건·잔류/주변 영향"
+      ],
+      "impact_count": 35,
+      "target_kind_counts": {
+        "building_form": 18,
+        "building_zone": 17
+      },
+      "targets": [
+        {
+          "target_kind": "building_form",
+          "target_id": "form.agricultural"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.apartment-block"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.commercial-complex"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.detached"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.industrial"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.institutional"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.large-hall"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.lodging-block"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.lowrise-multi"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.mixed-use"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.office-block"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.other-unknown"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.parking-structure"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.small-shop"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.temporary-unit"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.underground"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.warehouse"
+        },
+        {
+          "target_kind": "building_form",
+          "target_id": "form.workshop"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.care"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.circulation"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.common"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.dwelling"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.food-prep"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.learning"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.outdoor"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.parking"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.production"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.public-service"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.retail"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.sanitation"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.shared-living"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.sleep"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.storage"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.unknown"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.work"
+        }
+      ],
+      "primary_cause": "scope_choice",
+      "secondary_causes": [
+        "task_contract",
+        "object_representation",
+        "current_information"
+      ],
+      "next_deliverable": "전체 구조 철거를 채택할지와 규모 경계를 먼저 정한다. 채택 전에는 내부 물건 이동·거처 정리와 전체 구조 파괴를 분리하고 구조별 작업을 활성화하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T03",
+        "T05",
+        "T06",
+        "R11",
+        "R12"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC05",
+        "U97-OC06",
+        "U97-OC07"
+      ],
+      "u97_partial_scope": "목적별 공간 사용과 설치 거처 정리의 경계를 연결한다. 건물/구역 35종의 구조 철거·붕괴 작업은 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.4ec095d6979762f6e64c57de",
+      "action_id": "original_use",
+      "source_status": "unresolved",
+      "source_reason": "실제 공간과 기능 정보가 아직 미확인이다.",
+      "source_questions": [
+        "관측된 공간·연결·기능/운영 상태"
+      ],
+      "impact_count": 2,
+      "target_kind_counts": {
+        "building_form": 1,
+        "building_zone": 1
+      },
+      "targets": [
+        {
+          "target_kind": "building_form",
+          "target_id": "form.other-unknown"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.unknown"
+        }
+      ],
+      "primary_cause": "current_information",
+      "secondary_causes": [
+        "object_representation"
+      ],
+      "next_deliverable": "관측된 공간 형태·연결·설비/운영과 모르는 속성을 분리하는 작성 입력을 마련한다. 실제 미확인 공간의 기능을 일반 문헌으로 대신 확정하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T04",
+        "T05",
+        "T08",
+        "R10"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC06"
+      ],
+      "u97_partial_scope": "목적별 공간 판단에 필요한 현재 정보만 명시한다. unknown 공간 2종의 실제 기능/관측은 여전히 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.9ae446274b1cc961aad3013a",
+      "action_id": "original_use",
+      "source_status": "unresolved",
+      "source_reason": "관리 범주는 구체 장비·게임 내 가용성·사용 기능이 확정된 물품 정의가 아니다.",
+      "source_questions": [
+        "실제 대상 정의·가용성·작성 기능 및 해당 권한 맥락"
+      ],
+      "impact_count": 5,
+      "target_kind_counts": {
+        "item_variant": 5
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        }
+      ],
+      "primary_cause": "scope_choice",
+      "secondary_causes": [
+        "object_representation"
+      ],
+      "next_deliverable": "관리 범주에서 실제 포함할 가상 대상·형태·가용성·기능·권한 맥락을 정하는 제품 범위 질문을 유지한다. 범주 명칭만으로 사용 행동을 부여하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T03",
+        "T05",
+        "R11",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 구체 장비 조작·위험물 사용 매뉴얼을 추가하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.f31e6a6ae6ccf6981cb562e9",
+      "action_id": "original_use",
+      "source_status": "unresolved",
+      "source_reason": "실제 물리 정의와 기능이 아직 구체화되지 않은 역할 명칭이다.",
+      "source_questions": [
+        "실제 개체 형태·기능·수량·범위"
+      ],
+      "impact_count": 4,
+      "target_kind_counts": {
+        "item_variant": 4
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "scope_choice",
+        "task_contract"
+      ],
+      "next_deliverable": "추상 역할을 실제 개체 형태·유한 수량·지원 기능과 연결할 최소 정의를 작성하거나 비물리 역할로 유지한다. 이름만으로 본체/내용물/기능을 만들지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T05",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 추상 역할 4개의 실제 형태/본래 기능은 확정하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.061822e20cb4dd9d5b879fcc",
+      "action_id": "release_recover",
+      "source_status": "unresolved",
+      "source_reason": "세트 열기·구성품 인출은 relocate와 별도 관계로 다루며 설치물 회수는 미정이다.",
+      "source_questions": [
+        "실제 설치 구성과 반환 대상"
+      ],
+      "impact_count": 5,
+      "target_kind_counts": {
+        "item_variant": 5
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "aid-kit.basic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.heating-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.ready-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.reconstitution-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.sewing"
+        }
+      ],
+      "primary_cause": "attachment_lineage",
+      "secondary_causes": [
+        "object_representation",
+        "task_contract"
+      ],
+      "next_deliverable": "키트에 실제 포함된 구성품의 위치/포함 관계와 설치된 부품의 결합 관계를 나눈다. 단순 인출과 결합 해제의 대상·목적지·원형 기능 변화를 별도 작성한다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC01",
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "구성품 인출과 실제 결합 해제의 공통 구별을 보완한다. 키트 5종의 설치 구성·해제 결과는 일괄 확정하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.81d44d81af0943b4ed4ee526",
+      "action_id": "release_recover",
+      "source_status": "unresolved",
+      "source_reason": "차량 화물 인출/반환은 이동·인계 과제이며 구성품 탈거 계약은 아직 미정이다.",
+      "source_questions": [
+        "실제 설치 구성품·물리 출력 정의·작업 조건·기능 손실"
+      ],
+      "impact_count": 39,
+      "target_kind_counts": {
+        "vehicle_variant": 39
+      },
+      "targets": [
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-folding-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.camper-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cart-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.motorcycle-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.pickup-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.service-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-fcev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-phev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-box-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.wagon-gasoline"
+        }
+      ],
+      "primary_cause": "attachment_lineage",
+      "secondary_causes": [
+        "object_representation",
+        "task_contract",
+        "compatibility"
+      ],
+      "next_deliverable": "차량에 실제 존재하는 부품과 화물을 나누고 명시 결합·해제 전제·동일 부품의 목적지·원래 기능 의존을 작성한다. 차종으로 새 부품·연료·전지를 생성하지 않는다.",
+      "external_research_question": "공식 게임 문서/고정 코드에서 부품 제거와 화물 인출을 어떻게 나누며, 제거된 실제 부품과 원래 기능 의존을 어떻게 연결하는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "partial_contract_linked",
+      "u97_contract_ids": [
+        "U97-OC01",
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "기존 부품 해제와 부모 기능 변화의 최소 계약을 보완한다. 차량 39종의 구체 부품 목록·정비/탈거 절차는 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.ac1401e970c11df9cbeea490",
+      "action_id": "release_recover",
+      "source_status": "unresolved",
+      "source_reason": "회수 재료도 임시 역할에 남아 있을 수 있으므로 이미 소모된 양의 환불과 구분한다. 해당 해제 과제는 미작성이다.",
+      "source_questions": [
+        "현재 설치/배치된 재료 부분과 원천 관계",
+        "해제 후 남는 형태·상태·양과 손실"
+      ],
+      "impact_count": 2,
+      "target_kind_counts": {
+        "item_variant": 2
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.paper-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.textile-fragment"
+        }
+      ],
+      "primary_cause": "attachment_lineage",
+      "secondary_causes": [
+        "task_contract",
+        "object_representation"
+      ],
+      "next_deliverable": "회수 재료의 실제 배치 부분과 원천 예산을 연결하고 해제 뒤 남은 양·형태·상태·손실을 작성한다. 과거 회수량을 다시 재고로 더하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC03",
+        "U97-OC06"
+      ],
+      "u97_partial_scope": "실제 배치물 해제·잔류 이동의 보존 책임만 연결한다. 회수 재료 2종의 구체 회수율/작업은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.b94bd0dcd61e6822322aded7",
+      "action_id": "release_recover",
+      "source_status": "unresolved",
+      "source_reason": "이미 소비된 양의 환불과 설치/착용된 실제 부품·재료의 해제는 다르다. 이 혼합군의 구체 회수 계약은 아직 없다.",
+      "source_questions": [
+        "실제 설치/사용 부분과 원천·남은 상태",
+        "해제 작업·회수 대상·적합성·손실"
+      ],
+      "impact_count": 28,
+      "target_kind_counts": {
+        "item_variant": 28
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.adhesive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.compress"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.elastic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.gauze"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.roll"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.barrier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.cold-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.detergent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.waste-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.clean"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.diaper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.menstrual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.soap"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toilet-paper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothpaste"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.wipes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.supplies"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.antiseptic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.exam-gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.hand-sanitizer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.saline"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.accessory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.test-strip"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.common"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.input"
+        }
+      ],
+      "primary_cause": "attachment_lineage",
+      "secondary_causes": [
+        "object_representation",
+        "task_contract"
+      ],
+      "next_deliverable": "미사용 잔량·소모로 사라진 부분·설치되어 남은 부품/재료를 구별하고, 실제 설치 부분의 해제 후 양/상태/적합성을 작성한다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06"
+      ],
+      "u97_status": "partial_contract_linked",
+      "u97_contract_ids": [
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "설치된 실물의 동일성·기능 손실과 소비분 미환불을 연결한다. 혼합군 28개 대상의 구체 회수 작업은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.caad6cd32fe4d4c43c9729f2",
+      "action_id": "release_recover",
+      "source_status": "unresolved",
+      "source_reason": "어떤 설치/역할에서 무엇을 회수할지 아직 특정되지 않았다.",
+      "source_questions": [
+        "설치된 동일 개체와 고정재·사용분의 분리",
+        "해제 조건·시간·회수 가능량과 상태"
+      ],
+      "impact_count": 19,
+      "target_kind_counts": {
+        "item_variant": 19
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "access.credential"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.letter"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.memento"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.photo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.game"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.manual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.map"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.note"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.cash"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.voucher"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        }
+      ],
+      "primary_cause": "attachment_lineage",
+      "secondary_causes": [
+        "task_contract",
+        "current_information"
+      ],
+      "next_deliverable": "선택한 설치/임시 역할의 동일 개체·고정재 사용분·해제 후 위치/상태·원래 기능 손실을 작성한다. 실제 관계가 없는 대상에 해제 결과를 만들지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "partial_contract_linked",
+      "u97_contract_ids": [
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "명시된 기존 구성품 해제 책임을 보완한다. 19개 대상별 설치/회수 작업과 사용된 고정재의 회수율은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.27f9a96e9a47eb457c9cabf9",
+      "action_id": "relocate",
+      "source_status": "unresolved",
+      "source_reason": "실제 설치 구조와 분리·운반 계약이 아직 없다.",
+      "source_questions": [
+        "실제 이동 대상·설치/고정 상태·작업/운반 조건"
+      ],
+      "impact_count": 1,
+      "target_kind_counts": {
+        "building_form": 1
+      },
+      "targets": [
+        {
+          "target_kind": "building_form",
+          "target_id": "form.temporary-unit"
+        }
+      ],
+      "primary_cause": "attachment_lineage",
+      "secondary_causes": [
+        "object_representation",
+        "task_contract",
+        "current_information"
+      ],
+      "next_deliverable": "임시/조립식 거처의 실제 이전 단위·고정 관계·포장/운반 상태·원래 공간 기능 상실을 작성한다. 이동 가능한 작은 설치 거처와 구조 전체의 운송을 구별한다.",
+      "external_research_question": "이전 대상으로 채택한 거처 유형의 공식 구성 설명이 해체 후 운반되는 동일 개체/부품 범위를 바꾸는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T05",
+        "T06",
+        "R12"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC03",
+        "U97-OC07"
+      ],
+      "u97_partial_scope": "설치 거처 정리의 최소 계약을 연결한다. form.temporary-unit 전체의 분리/운송 가능성은 확정하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.7e5aa217677a8f919c810974",
+      "action_id": "repair",
+      "source_status": "unresolved",
+      "source_reason": "소모 재료와 유지되는 부품이 섞인 기능군이므로 수리를 일괄 해당 없음으로 두지 않는다.",
+      "source_questions": [
+        "실제 대상의 손상·수리 가능 역할과 작업 계약"
+      ],
+      "impact_count": 29,
+      "target_kind_counts": {
+        "item_variant": 29
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.adhesive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.compress"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.elastic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.gauze"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.roll"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.barrier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.cold-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.detergent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.waste-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.clean"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.diaper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.menstrual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.soap"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toilet-paper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothpaste"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.wipes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.repair-tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.supplies"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.antiseptic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.exam-gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.hand-sanitizer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.saline"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.accessory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.test-strip"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.common"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.input"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "혼합 소모품군에서 유지되는 본체/부품과 소비 재료를 대상별로 구분한 뒤 실제 손상·수리 목표를 연결한다. 소비분 복원을 수리로 처리하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97에서는 혼합군 29개 대상의 수리 가능성/결과를 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.e059a5a10b407917f45c5658",
+      "action_id": "repair",
+      "source_status": "unresolved",
+      "source_reason": "기능군만으로 수리 가능성·결과를 정할 수 없다.",
+      "source_questions": [
+        "고장 종류·수리 과제·호환 입력·부분 회복과 실패 조건"
+      ],
+      "impact_count": 159,
+      "target_kind_counts": {
+        "item_variant": 120,
+        "vehicle_variant": 39
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "access.credential"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.hat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.socks"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.underwear"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "aid-kit.basic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.cane"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.glasses"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.hearing-aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.walker"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.wheelchair"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.a"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.b"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.blanket"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.mat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.sleeping-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.tent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.daypack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.duffel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.field-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.hiking"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.suitcase"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.tote"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.cable"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.charger"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.power-bank"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.phone"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.stove"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.utensil"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.vessel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.laptop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.storage"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.heating-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.ready-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.reconstitution-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.shears"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.splint"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.tweezers"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "grow-tool.hand"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.can-opener"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.cut"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.driver"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.general"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.multi"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.plier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.towel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothbrush"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.letter"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.memento"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.photo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.book"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.game"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.flashlight"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.headlamp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.lantern"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.sewing"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.detachable-liner"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.fleece"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.knit"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.bp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.glucose"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.pulse-ox"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.thermometer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.field-shell"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.insulated"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.rain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.manual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.map"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.note"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.cash"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.voucher"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "powered-storage.refrigerator"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.container"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.ballistic-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.eye"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.face-shield-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.footwear-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.goggles-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.head"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.heat-garment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-riding"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.resp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.stab-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "receiver.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.box"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.cooler"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.food-box"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.field-shirt"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.field-cargo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.bottle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.collapsible"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.tank"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.station"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-folding-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.camper-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cart-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.motorcycle-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.pickup-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.service-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-fcev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-phev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-box-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.wagon-gasoline"
+        }
+      ],
+      "primary_cause": "task_contract",
+      "secondary_causes": [
+        "object_representation",
+        "compatibility"
+      ],
+      "next_deliverable": "선택한 고장 종류에 대해 목표 기능·필요 작업/입력·부분 회복·실패/손실과 다른 상태의 불변 조건을 작성한다. 수리가 충전/내용물 보충/전면 복원과 같지 않음을 명시한다.",
+      "external_research_question": "공식 게임 문서/고정 코드가 고장 수리·내구 회복·부품 교체의 대상과 부분 결과/재료 소모 시점을 구분하는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T02",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97에서는 수리 계약을 작성하지 않는다. 부품 해제의 기능 상실을 수리 완료로 승격하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.2c29dcb2acbea312a89a4104",
+      "action_id": "repurpose",
+      "source_status": "unresolved",
+      "source_reason": "다른 기기/서비스에 전원을 제공할 구체 호환 그룹과 연결은 미정이다.",
+      "source_questions": [
+        "소수 전원 호환과 공유 에너지 계약"
+      ],
+      "impact_count": 3,
+      "target_kind_counts": {
+        "item_variant": 3
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.a"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.b"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.power-bank"
+        }
+      ],
+      "primary_cause": "compatibility",
+      "secondary_causes": [
+        "task_contract",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "소수 추상 전원 호환군·공급/부하 관계·공유 잔량의 단일 원천을 작성한다. 연결 장비와 저장 에너지/본체를 구분한다.",
+      "external_research_question": "공식 게임의 추상 전력 구성에서 호환 관계와 공유 에너지 원천을 분리하는 방식이 최소 기능 계약을 바꾸는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97에서는 전원 호환군을 채택/확정하지 않는다. 전원을 실제 구성품으로 선언한 예시는 에너지 제공 호환성의 완료가 아니다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.30b1294c081b5856465e1fc2",
+      "action_id": "repurpose",
+      "source_status": "unresolved",
+      "source_reason": "원래 의료 역할 밖의 구체 과제는 작성하지 않았다.",
+      "source_questions": [
+        "별도 과제와 근거·개인/상태 조건"
+      ],
+      "impact_count": 11,
+      "target_kind_counts": {
+        "item_variant": 11
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.allergy"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.cold"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.digestive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.fever-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.topical-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.antimicrobial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.cardiac"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.continuity"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.diabetes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.insulin"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.respiratory"
+        }
+      ],
+      "primary_cause": "scope_choice",
+      "secondary_causes": [
+        "task_contract",
+        "object_representation"
+      ],
+      "next_deliverable": "의료 역할 밖 대체 과제를 첫 범위에 둘 필요가 있는지 결정한다. 채택 전 일반 소모/재료 출력으로 확대하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T03",
+        "R11",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 의료 성분 회수·구체 의료 전용 절차를 추가하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.884201ffbbe9624b69956a84",
+      "action_id": "repurpose",
+      "source_status": "unresolved",
+      "source_reason": "추상 명칭에서 다른 용도의 기능을 만들지 않는다.",
+      "source_questions": [
+        "명시 형태·기능과 구체 대체 과제"
+      ],
+      "impact_count": 4,
+      "target_kind_counts": {
+        "item_variant": 4
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "scope_choice"
+      ],
+      "next_deliverable": "추상 역할의 실제 형태/기능을 먼저 정의하고 선택한 대체 과제와 연결한다. 명칭에서 물리 부품이나 다른 기능을 추론하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 추상 대상 4개의 대체 기능은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.96d08f24865e107571093622",
+      "action_id": "repurpose",
+      "source_status": "unresolved",
+      "source_reason": "원래 기능 밖에서 충족할 구체 과제와 재질·형태가 아직 지정되지 않았다.",
+      "source_questions": [
+        "어떤 대체 역할을 지원할지와 그 조건·충돌·원래 기능 손실"
+      ],
+      "impact_count": 112,
+      "target_kind_counts": {
+        "item_variant": 112
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "access.credential"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "aid-kit.basic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.cane"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.glasses"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.hearing-aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.walker"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.wheelchair"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.1l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.200ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.2l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.500ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.cable"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.charger"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.phone"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.dry"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.fresh"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.noodle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.rice"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.fuel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.stove"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.laptop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.storage"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.adhesive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.compress"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.elastic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.gauze"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.roll"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.heating-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.ready-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.reconstitution-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.barrier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.cold-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.detergent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.waste-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.clean"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.diaper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.menstrual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.soap"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toilet-paper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothpaste"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.wipes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.letter"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.memento"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.photo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.game"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.flashlight"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.headlamp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.lantern"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.sewing"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.supplies"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.antiseptic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.exam-gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.hand-sanitizer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.saline"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.bp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.glucose"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.pulse-ox"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.thermometer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.accessory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.test-strip"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.manual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.map"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "paper-record.note"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.common"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.cash"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.voucher"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.chilled"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.frozen"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.produce"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prepared-food.meal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.input"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.ballistic-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.eye"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.face-shield-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.footwear-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.goggles-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.head"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.heat-garment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-riding"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.resp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.stab-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.can"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.dry-ration"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.pouch"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.retort"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.snack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "receiver.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.paper-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.textile-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.crop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.garden"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.diet-specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.infant-formula"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.ready-infant"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.station"
+        }
+      ],
+      "primary_cause": "task_contract",
+      "secondary_causes": [
+        "object_representation",
+        "scope_choice"
+      ],
+      "next_deliverable": "선택에 의미 있는 대체 과제를 정하고 실제 형상/상태·기능·충돌·원래 용도 손실을 작성한다. 가능한 쓰임새를 무한 목록화하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R10",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97은 일반 대체 용도 112개 판정의 구체 효과/작업을 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.de7320162579364020321499",
+      "action_id": "repurpose",
+      "source_status": "unresolved",
+      "source_reason": "새 역할의 조건을 판단할 실제 공간 정보가 미확인이다.",
+      "source_questions": [
+        "공간 형태·현재 상태·설비와 사용 조건"
+      ],
+      "impact_count": 2,
+      "target_kind_counts": {
+        "building_form": 1,
+        "building_zone": 1
+      },
+      "targets": [
+        {
+          "target_kind": "building_form",
+          "target_id": "form.other-unknown"
+        },
+        {
+          "target_kind": "building_zone",
+          "target_id": "zone.unknown"
+        }
+      ],
+      "primary_cause": "current_information",
+      "secondary_causes": [
+        "object_representation",
+        "task_contract"
+      ],
+      "next_deliverable": "새 역할에 필요한 공간 형태·현재 점유·설비·접근/운영 조건과 인물의 관측을 작성한다. 모르는 공간을 자동 적합 공간으로 바꾸지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T04",
+        "T05",
+        "T08",
+        "R10"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC06"
+      ],
+      "u97_partial_scope": "공간의 목적별 적합성을 구분한다. unknown 공간 2종의 실제 전용 가능성은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.007ca85bfdc99244c74e0de5",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "용기라는 이름으로 재질이나 분해 출력이 정해지지 않는다.",
+      "source_questions": [
+        "내용물 인출 및 목적지",
+        "명시 재질·출력 정의·단위·유한 수율"
+      ],
+      "impact_count": 13,
+      "target_kind_counts": {
+        "item_variant": 13
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.daypack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.duffel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.field-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.hiking"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.suitcase"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "carry-bag.tote"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.vessel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.container"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.cooler"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "storage-box.food-box"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.bottle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.collapsible"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-container.tank"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "실제 용기/내용물과 목적지를 먼저 분리하고 선택된 재질·구조에만 분해 작업·출력/단위·유한 예산을 작성한다. 내용물 이동을 용기 재료 회수로 세지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC01",
+        "U97-OC02",
+        "U97-OC05",
+        "U97-OC06"
+      ],
+      "u97_partial_scope": "내용물 인출·채운 용기 이동·파괴 잔류의 구별을 보완한다. 용기 13종의 재질별 분해 계약은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.02471038f22609bc799a0f9f",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "혼합 재질·구조가 미확인이라 직물이나 금속 출력으로 일반화하지 않는다.",
+      "source_questions": [
+        "채택할 구체 작업과 개체의 재질·구조",
+        "결과 정의·단위·원천 예산과 손실",
+        "시간·도구·부분 진행·중단 계약"
+      ],
+      "impact_count": 16,
+      "target_kind_counts": {
+        "item_variant": 16
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.ballistic-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.eye"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.face-shield-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.footwear-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.goggles-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.head"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.heat-garment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-industrial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.helmet-riding"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.resp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "protection.stab-vest"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "shoes.work"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "current_information"
+      ],
+      "next_deliverable": "혼합 재질 보호/착용 물건의 실제 구조가 필요한 과제만 선택하고 원천·결과·기능 손실을 작성한다. 명칭에서 직물/금속 수율이나 보호 성능을 일반화하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 보호/착용 물건 16종의 재질별 해체·회수율·인체 방호 수치는 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.235063cd9cc931fc012eee01",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "사진·기념품·놀이 물품의 재질을 종이로 단정하지 않는다.",
+      "source_questions": [
+        "채택할 구체 작업과 개체의 재질·구조",
+        "결과 정의·단위·원천 예산과 손실",
+        "시간·도구·부분 진행·중단 계약"
+      ],
+      "impact_count": 4,
+      "target_kind_counts": {
+        "item_variant": 4
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.letter"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.memento"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "keepsake.photo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "leisure.game"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "current_information"
+      ],
+      "next_deliverable": "사진/기념품/놀이 물건의 선택된 개체 재질·구조와 정보/의미를 분리하고 필요한 경우에만 별도 분해 출력을 작성한다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T08",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 재질별 상세 분해와 의미 물품 4종의 출력 정의는 추가하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.2fae347e3d0b05ca6c937607",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "추가 분할/가공의 출력과 예산 계약은 별도 미정이다.",
+      "source_questions": [
+        "같은 원천 예산에서 줄어드는 부분·결과·손실과 단위"
+      ],
+      "impact_count": 2,
+      "target_kind_counts": {
+        "item_variant": 2
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.paper-fragment"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "recovered-material.textile-fragment"
+        }
+      ],
+      "primary_cause": "task_contract",
+      "secondary_causes": [
+        "attachment_lineage",
+        "object_representation"
+      ],
+      "next_deliverable": "회수 재료의 추가 분할/가공에서 같은 원천 예산을 줄이는 부분과 결과·손실 단위를 작성한다. 단위가 다른 결과를 무조건 합산하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97에서는 회수 재료 2종의 추가 가공 출력/예산 계약을 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.3840abce7e2ad203f7e4ca80",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "키트 명칭만으로 분해 재료나 내부 도구/약품을 생성하지 않는다.",
+      "source_questions": [
+        "실제 구성품 정의·원천 관계와 재료 분해 계약"
+      ],
+      "impact_count": 5,
+      "target_kind_counts": {
+        "item_variant": 5
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "aid-kit.basic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.heating-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.ready-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "field-meal.reconstitution-set"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.sewing"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "attachment_lineage",
+        "task_contract"
+      ],
+      "next_deliverable": "키트의 실제 구성 목록·포함/위치·수량/상태를 작성하고 구성품 인출과 본체/내용물의 재료 변형을 분리한다. 세트 명칭에서 새 내용물을 만들지 않는다.",
+      "external_research_question": "공식 게임 데이터/코드에서 키트/용기의 실제 포함물 조회·이동과 재료 분해를 분리하는 방식이 최소 구성 계약을 바꾸는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T05",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC01",
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "실제 구성품 인출·결합 해제의 조건을 보완한다. 키트 5종의 전체 구성이나 재료 분해 출력은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.596cd0bad8f2c5896643a58c",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "차종·추진 방식만으로 연료·전지·금속·부품 출력을 생성하지 않는다.",
+      "source_questions": [
+        "채택할 구체 작업과 개체의 재질·구조",
+        "결과 정의·단위·원천 예산과 손실",
+        "시간·도구·부분 진행·중단 계약"
+      ],
+      "impact_count": 39,
+      "target_kind_counts": {
+        "vehicle_variant": 39
+      },
+      "targets": [
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-folding-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bicycle-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.bus-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.camper-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-assist"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cargo-bike-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.cart-human"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.hatchback-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.microcar-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.motorcycle-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.mpv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.pickup-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.scooter-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.sedan-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.service-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-fcev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-gasoline"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-hev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.suv-phev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-box-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.truck-light-lpg"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-cargo-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-bev"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.van-passenger-diesel"
+        },
+        {
+          "target_kind": "vehicle_variant",
+          "target_id": "vehicle.wagon-gasoline"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "차량의 실제 구성과 유한 원천을 먼저 정하고 채택한 경우에만 독립 분해 출력·단위·기능 손실을 작성한다. 차종/추진 이름에서 금속·연료·전지를 만들지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T05",
+        "T06",
+        "R12"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC03",
+        "U97-OC05"
+      ],
+      "u97_partial_scope": "부품 해제와 본체 변형의 책임을 연결한다. 차량 39종의 재질별 분해/연료 회수 과정은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.9ba541750e2e0c5cbe1426a3",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "이 대상의 분해 출력과 유한 회수 계약을 아직 작성하지 않았다.",
+      "source_questions": [
+        "채택할 구체 작업과 개체의 재질·구조",
+        "결과 정의·단위·원천 예산과 손실",
+        "시간·도구·부분 진행·중단 계약"
+      ],
+      "impact_count": 116,
+      "target_kind_counts": {
+        "item_variant": 116
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "abstract-defense.placeholder"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.hat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.socks"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "accessory.underwear"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.cane"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.glasses"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.hearing-aid"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.walker"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "assistive.wheelchair"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.blanket"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.mat"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.sleeping-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bedding.tent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.m"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "care-supply.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.cable"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.charger"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.phone"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "communication.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.dry"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.fresh"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.noodle"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cook-food.rice"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.fuel"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cooking-energy.stove"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "cookware.utensil"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.laptop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "digital-device.storage"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.adhesive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.compress"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.elastic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.gauze"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.roll"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "dressing.tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.barrier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.cold-pack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.shears"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.splint"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "first-aid-tool.tweezers"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "grow-tool.hand"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.can-opener"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.cut"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.driver"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.general"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.multi"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hand-tool.plier"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.detergent"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "household-supply.waste-bag"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.clean"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.diaper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.menstrual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.soap"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toilet-paper"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothbrush"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.toothpaste"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "hygiene.wipes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.flashlight"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.headlamp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "light.lantern"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.repair-tape"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "maintenance.supplies"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.antiseptic"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.exam-gloves"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.hand-sanitizer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "medical-hygiene.saline"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.detachable-liner"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "midlayer.knit"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.bp"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.glucose"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.pulse-ox"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-device.thermometer"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.accessory"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "monitor-supply.test-strip"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.field-shell"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.insulated"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.rain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "outerwear.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.common"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "parts.specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.chilled"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.frozen"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "perishable-food.produce"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prepared-food.meal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "preservation.input"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.can"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.dry-ration"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.pouch"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.retort"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "ready-food.snack"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "receiver.radio"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.controlled-blade"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.crossbow"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.electric-shock"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.firearm"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "regulated-equipment.spray"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.crop"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "seed.garden"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "signal.signal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.diet-specific"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.infant-formula"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "special-food.ready-infant"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.field-shirt"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "top.sport"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.casual"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.field-cargo"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.formal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.hike"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "trousers.work"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.personal"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "water-treatment.station"
+        }
+      ],
+      "primary_cause": "task_contract",
+      "secondary_causes": [
+        "object_representation",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "선택한 분해 작업에 한해 원천·독립 출력·단위·예산/손실·부분 진행을 작성한다. 같은 원천과 중간/완료 결과의 중복 가산을 막는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T02",
+        "T03",
+        "T06",
+        "R12"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC03",
+        "U97-OC05"
+      ],
+      "u97_partial_scope": "동일 부품 해제와 변형 뒤 잔류의 차이를 연결한다. 일반 대상 116개의 재질별 분해 출력/수율을 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.a1f821b104f75bff23d4dd73",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "현금·이용권·인증 매체의 재질과 분해 출력은 미정이다.",
+      "source_questions": [
+        "채택할 구체 작업과 개체의 재질·구조",
+        "결과 정의·단위·원천 예산과 손실",
+        "시간·도구·부분 진행·중단 계약"
+      ],
+      "impact_count": 3,
+      "target_kind_counts": {
+        "item_variant": 3
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "access.credential"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.cash"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "payment.voucher"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "scope_choice"
+      ],
+      "next_deliverable": "현금/이용권/인증 매체의 실제 재질·상태와 가치/권한/정보를 분리하고 채택한 작업에만 물리 출력과 권리/기능 상실을 연결한다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T08",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 매체 3종의 재질별 분해 출력/가치 환급은 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.a4b634110d0d1bd77e49b5b0",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "전원을 분해해 새 전지·충전량·재료를 얻는 계약은 없다.",
+      "source_questions": [
+        "채택할 구체 작업과 개체의 재질·구조",
+        "결과 정의·단위·원천 예산과 손실",
+        "시간·도구·부분 진행·중단 계약"
+      ],
+      "impact_count": 3,
+      "target_kind_counts": {
+        "item_variant": 3
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.a"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "battery.b"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "charging.power-bank"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "task_contract",
+        "attachment_lineage"
+      ],
+      "next_deliverable": "전원 본체·저장 에너지·실제 존재하는 부품을 나눈 뒤 채택한 작업의 원천과 결과를 지정한다. 분해로 새 충전량·전지·재료를 자동 지급하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R12"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "존재하는 실물 부품 해제의 경계만 연결한다. 전원 3종의 내부 해체/재료 회수·위험물 조작 매뉴얼은 작성하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.ad44d6cc68588185c0b64bfd",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "추상 냉각 기능을 실제 회수 가능한 부품으로 취급하지 않는다.",
+      "source_questions": [
+        "별도 물리 구성품 정의·원천 관계·기능 손실·작업/유한 출력"
+      ],
+      "impact_count": 1,
+      "target_kind_counts": {
+        "item_variant": 1
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "powered-storage.refrigerator"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "attachment_lineage",
+        "task_contract"
+      ],
+      "next_deliverable": "추상 냉각 기능과 별도로 작성된 실제 부품의 존재·결합·기능 의존을 구분한다. 실제 부품이 없는 경우 해제 출력은 만들지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06"
+      ],
+      "u97_status": "semantic_boundary_linked",
+      "u97_contract_ids": [
+        "U97-OC03"
+      ],
+      "u97_partial_scope": "추상 기능은 탈거 실물이 아니라는 부정 사례를 보완한다. 냉장고의 물리 부품/분해 출력과 작업은 미정이다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.d866b54e750a469fd1f5e16c",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "약품에서 성분·재료를 회수하는 출력 계약은 없다.",
+      "source_questions": [
+        "채택할 구체 작업의 유무"
+      ],
+      "impact_count": 11,
+      "target_kind_counts": {
+        "item_variant": 11
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.allergy"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.cold"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.digestive"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.fever-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "otc-medicine.topical-pain"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.antimicrobial"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.cardiac"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.continuity"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.diabetes"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.insulin"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "prescription-medicine.respiratory"
+        }
+      ],
+      "primary_cause": "scope_choice",
+      "secondary_causes": [
+        "task_contract"
+      ],
+      "next_deliverable": "약품의 성분/재료 회수 과제를 채택할지 여부를 범위 질문으로 유지한다. 미정을 분해 가능 또는 불가능으로 일괄 변경하지 않는다.",
+      "external_research_question": null,
+      "owner_tracks": [
+        "CAT00",
+        "T03",
+        "R11",
+        "R12"
+      ],
+      "u97_status": "deferred",
+      "u97_contract_ids": [],
+      "u97_partial_scope": "U97 대상 아님. 의료 성분 회수·화학적 추출 절차/수율을 추가하지 않는다.",
+      "resulting_source_status": "unresolved"
+    },
+    {
+      "rule_id": "rule.f94307dd4397eb8a78f52f39",
+      "action_id": "salvage",
+      "source_status": "unresolved",
+      "source_reason": "물을 소비한 포장을 독립 용기로 회수하는 정의와 조건은 아직 미작성이다.",
+      "source_questions": [
+        "빈 포장 정의·상태·원천 식별·사용 적합성"
+      ],
+      "impact_count": 4,
+      "target_kind_counts": {
+        "item_variant": 4
+      },
+      "targets": [
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.1l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.200ml"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.2l"
+        },
+        {
+          "target_kind": "item_variant",
+          "target_id": "bottled-water.500ml"
+        }
+      ],
+      "primary_cause": "object_representation",
+      "secondary_causes": [
+        "attachment_lineage",
+        "task_contract"
+      ],
+      "next_deliverable": "소비 전 실제 포장과 내용물의 표현 및 동일성, 내용물 감소 후 빈 포장의 위치/상태·재사용 적합성 확인을 작성한다. 존재하지 않은 빈 용기를 보상처럼 생성하지 않는다.",
+      "external_research_question": "공식 게임 문서/고정 코드에서 소비 가능한 내용물과 남는 용기를 별도 실제 대상으로 두는가, 소비 후 포장 동일성을 유지하는가?",
+      "owner_tracks": [
+        "CAT00",
+        "T01",
+        "T03",
+        "T06",
+        "R10"
+      ],
+      "u97_status": "partial_contract_linked",
+      "u97_contract_ids": [
+        "U97-OC04"
+      ],
+      "u97_partial_scope": "소비 뒤 실제 포장이 남는 계약을 보완한다. 병입수 4종 전체의 별도 빈 용기 정의·일반 재사용 적합성·분해 수율은 미정이다.",
+      "resulting_source_status": "unresolved"
+    }
+  ]
+}

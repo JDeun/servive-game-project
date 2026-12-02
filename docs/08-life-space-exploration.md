@@ -72,3 +72,7 @@ L0~L3 미실행. 첫 시나리오의 산술을 유지하면서 별도의 초기 
 ## R07 후속 자료 및 설계 검토
 
 [연구 27](27-location-data-and-exploration-study.md)의 ODbL·타일 정책과 상용 API 약관/비용, 한국 공공데이터, H3/경로 분리 및 기상·권한/삭제/재현 후보를 참조한다. 합성 예시의 축약 논리 확인은 실제 H3/GPS/L0~L3 검증이 아니다. 공급자 및 해상도 채택 미확정.
+
+## U109 — 위치 기반 게임과 고정 지역 패키지 선행 조사 (2026-12-02 KST)
+
+[연구90](90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 한국 출시 당시 OSM 사용 보도/표기 및 공개 위치/POI·자산 다운로드 문서, IFZ OSM 지역 선택/다운로드와 과거 개발자 상세·외곽 원정 설명을 비교했다. 현재 proprietary 지도 엔진/POI 규칙/원작 면적은 미확인. GPS는 선택 시작 후보, D26 고정 RunBinding 및 작중 이동·권위 상태/관측 분리. MapLibre GL JS/PMTiles/Planetiler의 표시/배포 역할과 2×2/5×5/10×10 km·초기 그래프 범위, H3 평균 면적 비율(실제 셀수 아님)을 연구 후보로 추가. 공용 타일 오프라인 사전 저장 금지, 원천/파생 DB 권리 별도, Google 게임 SDK/Lightship 구형 경로 종료 확인. 실제 패키지/GPS/게임/성능 실행 없음. 새 D-ID/도구 선택 없음. U110 물자·NPC 초기 분포 조사 예정. #9/T05/T07/R00 및 U21/D24/D25/D26/U87 유지.

@@ -1,0 +1,1784 @@
+{
+  "research_id": "U98",
+  "as_of": "2026-12-02",
+  "source_commit": "96d5a0f37fc5367ce9955047f84e402684dc8d9b",
+  "source_register": "action-unresolved-register-v0.1-2026-12-02.json",
+  "source_register_blob": "c46ce8cf2172a81e8581a6d62c0bc38da6a6b736",
+  "status": "research_only",
+  "runtimeAdoption": false,
+  "scope": {
+    "source_rule_count": 2,
+    "unresolved_repair_cells": 188,
+    "source_overrides": 0,
+    "new_definitions": 0,
+    "group_counts": {
+      "mixed_consumable_component": 29,
+      "specialized_or_safety_critical": 37,
+      "wearable_or_load": 37,
+      "device_or_energy": 15,
+      "ordinary_or_composite": 21,
+      "information_or_value": 10,
+      "vehicle_function": 39
+    },
+    "screening_method": "Rule ID / target kind / family prefix, navigation only; neither repairability classification nor action permission."
+  },
+  "sources": [
+    {
+      "id": "U98-S01",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/master/doc/JSON/ITEM.md",
+      "scope": "repair item use_action: material, skill, tool quality and action cost; master search excerpt, not fixed commit or executed build",
+      "limit": "No numerical coefficients copied."
+    },
+    {
+      "id": "U98-S02",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/master/src/activity_handlers.cpp",
+      "scope": "repair_item_finish and repair_item_do_turn: target/tool disappearance, attempts, materials, tool charge, degradation ceiling and repeat",
+      "limit": "Static source reading of search-returned master; no runtime verification."
+    },
+    {
+      "id": "U98-S03",
+      "url": "https://www.thelongdark.com/time-capsule/resolute-outfitter/",
+      "scope": "Historical v.386 clothing design: damage visualization, wetness, freezing and drying",
+      "limit": "Historical official description, not current gameplay tested."
+    },
+    {
+      "id": "U98-S04",
+      "url": "https://www.ifixit.com/News/75533/how-ifixit-scores-repairability",
+      "scope": "Independent repairability methodology: access, tools, parts, service documentation and reassembly",
+      "limit": "Not a real repair manual or universal probability."
+    },
+    {
+      "id": "U98-S05",
+      "url": "https://www.samsungsvc.co.kr/solution/140852",
+      "scope": "2026-10-02 service FAQ: settings, door/packing, lighting versus cooling function, expert inspection",
+      "limit": "No internal repair procedures or performance coefficients."
+    },
+    {
+      "id": "U98-S06",
+      "url": "https://www.samsungsvc.co.kr/solution/34704",
+      "scope": "2025-02-12 service FAQ: outage versus internal light fault; prior food condition",
+      "limit": "Prior U93 evidence reused, not independent extra experiment."
+    },
+    {
+      "id": "U98-S07",
+      "url": "https://support.apple.com/en-us/101575",
+      "scope": "State of charge, chemical aging, peak performance, battery replacement",
+      "limit": "Phone example; not a universal battery model or electrical repair procedure."
+    }
+  ],
+  "contracts": [
+    {
+      "id": "U98-R01",
+      "label": "상태 확인·진단",
+      "intent": "관측된 증상으로 후보 원인을 좁힌다. 미관측 고장 확정 금지.",
+      "writes": [
+        "observation",
+        "diagnostic_hypothesis"
+      ],
+      "preserve": [
+        "asset_id",
+        "physical_fault",
+        "charge",
+        "contents",
+        "wear"
+      ]
+    },
+    {
+      "id": "U98-R02",
+      "label": "유지보수",
+      "intent": "명시 상태 제거 또는 미래 열화 감소; 이미 발생한 구조 손상은 별도.",
+      "writes": [
+        "specified_contamination_or_wear_rate",
+        "spent_inputs"
+      ],
+      "preserve": [
+        "asset_id",
+        "unrelated_faults",
+        "charge",
+        "contents"
+      ]
+    },
+    {
+      "id": "U98-R03",
+      "label": "소모량 보충·외부 지원 복귀",
+      "intent": "실제 유한 원천과 호환에 따른 잔량/공급 상태 변화.",
+      "writes": [
+        "remaining_quantity_or_supply",
+        "source_ledger"
+      ],
+      "preserve": [
+        "asset_id",
+        "physical_faults",
+        "capacity_ceiling",
+        "history"
+      ]
+    },
+    {
+      "id": "U98-R04",
+      "label": "한정 기능 수리",
+      "intent": "특정 손상·기능에 한해 부분 또는 완전 회복, 검수 후 적용.",
+      "writes": [
+        "target_fault",
+        "target_function",
+        "spent_inputs",
+        "repair_history"
+      ],
+      "preserve": [
+        "asset_id",
+        "unrelated_faults",
+        "contents",
+        "charge",
+        "unrelated_wear"
+      ]
+    },
+    {
+      "id": "U98-R05",
+      "label": "실제 구성품 교체",
+      "intent": "호환 부품의 원래 위치와 본체 관계를 변경; 기존 부품의 잔류·손실도 기록.",
+      "writes": [
+        "attachment",
+        "part_location_or_loss",
+        "target_function",
+        "spent_inputs"
+      ],
+      "preserve": [
+        "host_id",
+        "other_contents",
+        "other_faults",
+        "part_history"
+      ]
+    },
+    {
+      "id": "U98-R06",
+      "label": "임시 기능 회복·대체",
+      "intent": "현재 목적의 제한 기능, 부담과 만료/재검수 조건; 원래 성능이나 인증 복구 아님.",
+      "writes": [
+        "temporary_capability",
+        "limit",
+        "expiry_or_review_trigger"
+      ],
+      "preserve": [
+        "asset_id",
+        "unresolved_faults",
+        "history"
+      ]
+    },
+    {
+      "id": "U98-R07",
+      "label": "수리 실패·중단·재개",
+      "intent": "실행한 단계의 시간·소모·실제 상태를 보존; 현재 조건 재확인.",
+      "writes": [
+        "progress",
+        "spent_inputs",
+        "workpiece_state",
+        "observed_outcome"
+      ],
+      "preserve": [
+        "committed_history",
+        "unspent_inputs",
+        "asset_lineage"
+      ]
+    }
+  ],
+  "targets": [
+    {
+      "target_kind": "item_variant",
+      "target_id": "dressing.adhesive",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "dressing.compress",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "dressing.elastic",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "dressing.gauze",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "dressing.roll",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "dressing.tape",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "first-aid-tool.barrier",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "first-aid-tool.cold-pack",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "household-supply.detergent",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "household-supply.waste-bag",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.clean",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.diaper",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.menstrual",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.personal",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.soap",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.toilet-paper",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.toothpaste",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.wipes",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "maintenance.repair-tape",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "maintenance.supplies",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "medical-hygiene.antiseptic",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "medical-hygiene.exam-gloves",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "medical-hygiene.hand-sanitizer",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "medical-hygiene.saline",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "monitor-supply.accessory",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "monitor-supply.test-strip",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "parts.common",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "parts.specific",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "preservation.input",
+      "source_rule_id": "rule.7e5aa217677a8f919c810974",
+      "screening_group": "mixed_consumable_component",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "abstract-defense.placeholder",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "access.credential",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "accessory.gloves",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "accessory.hat",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "accessory.socks",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "accessory.underwear",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "aid-kit.basic",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "assistive.aid",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "assistive.cane",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "assistive.glasses",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "assistive.hearing-aid",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "assistive.walker",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "assistive.wheelchair",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "battery.a",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "battery.b",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "bedding.blanket",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "bedding.mat",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "bedding.sleeping-bag",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "bedding.tent",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "care-supply.m",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "care-supply.personal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "carry-bag.daypack",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "carry-bag.duffel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "carry-bag.field-pack",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "carry-bag.hiking",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "carry-bag.suitcase",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "carry-bag.tote",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "charging.cable",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "charging.charger",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "charging.power-bank",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "communication.phone",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "communication.radio",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "cooking-energy.stove",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "cookware.utensil",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "cookware.vessel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "digital-device.laptop",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "digital-device.storage",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "field-meal.heating-set",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "field-meal.ready-set",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "field-meal.reconstitution-set",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "first-aid-tool.shears",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "first-aid-tool.splint",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "first-aid-tool.tweezers",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "grow-tool.hand",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hand-tool.can-opener",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hand-tool.cut",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hand-tool.driver",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hand-tool.general",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hand-tool.multi",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hand-tool.plier",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "household-supply.towel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "hygiene.toothbrush",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "keepsake.letter",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "keepsake.memento",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "keepsake.photo",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "leisure.book",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "leisure.game",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "light.flashlight",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "light.headlamp",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "light.lantern",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "maintenance.sewing",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "midlayer.detachable-liner",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "midlayer.fleece",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "midlayer.knit",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "monitor-device.bp",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "monitor-device.glucose",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "monitor-device.pulse-ox",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "monitor-device.thermometer",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "outerwear.field-shell",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "outerwear.formal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "outerwear.insulated",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "outerwear.rain",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "outerwear.work",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "paper-record.manual",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "paper-record.map",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "paper-record.note",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "payment.cash",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "payment.voucher",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "information_or_value",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "powered-storage.refrigerator",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "preservation.container",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.ballistic-vest",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.eye",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.face-shield-industrial",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.footwear-industrial",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.goggles-industrial",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.head",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.heat-garment",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.helmet-industrial",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.helmet-riding",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.resp",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "protection.stab-vest",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "receiver.radio",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "device_or_energy",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "regulated-equipment.controlled-blade",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "regulated-equipment.crossbow",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "regulated-equipment.electric-shock",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "regulated-equipment.firearm",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "regulated-equipment.spray",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "shoes.casual",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "shoes.formal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "shoes.hike",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "shoes.sport",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "shoes.work",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "signal.signal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "storage-box.box",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "storage-box.cooler",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "storage-box.food-box",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "top.casual",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "top.field-shirt",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "top.formal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "top.sport",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "trousers.casual",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "trousers.field-cargo",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "trousers.formal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "trousers.hike",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "trousers.work",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "wearable_or_load",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "water-container.bottle",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "water-container.collapsible",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "water-container.tank",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "ordinary_or_composite",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "water-treatment.personal",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "item_variant",
+      "target_id": "water-treatment.station",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "specialized_or_safety_critical",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.bicycle-assist",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.bicycle-folding-human",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.bicycle-human",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.bus-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.bus-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.camper-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.cargo-bike-assist",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.cargo-bike-human",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.cart-human",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.hatchback-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.hatchback-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.microcar-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.microcar-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.motorcycle-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.mpv-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.mpv-hev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.pickup-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.scooter-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.scooter-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.sedan-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.sedan-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.sedan-hev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.sedan-lpg",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.service-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.suv-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.suv-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.suv-fcev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.suv-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.suv-hev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.suv-phev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.truck-box-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.truck-light-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.truck-light-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.truck-light-lpg",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.van-cargo-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.van-cargo-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.van-passenger-bev",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.van-passenger-diesel",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    },
+    {
+      "target_kind": "vehicle_variant",
+      "target_id": "vehicle.wagon-gasoline",
+      "source_rule_id": "rule.e059a5a10b407917f45c5658",
+      "screening_group": "vehicle_function",
+      "status": "unresolved"
+    }
+  ],
+  "cases": [
+    {
+      "id": "U98-P01",
+      "target_id": "outerwear.field-shell",
+      "contract_ids": [
+        "U98-R04",
+        "U98-R02"
+      ],
+      "before": {
+        "id": "jacket1",
+        "tear": "open",
+        "wet": "wet",
+        "insulation": "degraded",
+        "material": 3
+      },
+      "after": {
+        "id": "jacket1",
+        "tear": "closed",
+        "wet": "wet",
+        "insulation": "degraded",
+        "material": 2
+      },
+      "note": "가상 봉합 후 젖음과 별도 기능 손상은 유지; 건조와 수리는 별개."
+    },
+    {
+      "id": "U98-P02",
+      "target_id": "carry-bag.daypack",
+      "contract_ids": [
+        "U98-R04",
+        "U98-R06",
+        "U98-R07"
+      ],
+      "before": {
+        "id": "bag1",
+        "carry_limit": 2,
+        "normal_limit": 6,
+        "contents": [
+          "food1"
+        ],
+        "material": 4
+      },
+      "after": {
+        "id": "bag1",
+        "carry_limit": 4,
+        "normal_limit": 6,
+        "contents": [
+          "food1"
+        ],
+        "material": 2
+      },
+      "note": "합성 하중 단위. 임시 회복은 4까지만 지원. 물품을 자동으로 이동/복제하지 않음."
+    },
+    {
+      "id": "U98-P03",
+      "target_id": "light.flashlight",
+      "contract_ids": [
+        "U98-R01",
+        "U98-R03"
+      ],
+      "before": {
+        "id": "light1",
+        "charge": 0,
+        "capacity": 3,
+        "source": 5,
+        "emission_fault": true
+      },
+      "after": {
+        "id": "light1",
+        "charge": 3,
+        "capacity": 3,
+        "source": 2,
+        "emission_fault": true
+      },
+      "note": "추상 호환 전원, 손실 없는 합성 예. 충전에도 발광 고장은 남음."
+    },
+    {
+      "id": "U98-P04",
+      "target_id": "powered-storage.refrigerator",
+      "contract_ids": [
+        "U98-R01",
+        "U98-R03",
+        "U98-R04"
+      ],
+      "before": {
+        "id": "fridge1",
+        "power": false,
+        "cooling_fault": true,
+        "lighting_ok": true,
+        "food_age": 7
+      },
+      "after": {
+        "id": "fridge1",
+        "power": true,
+        "cooling_fault": true,
+        "lighting_ok": true,
+        "food_age": 8
+      },
+      "note": "시간 단위는 합성. 전원 복귀로 냉각 고장·이전 식품 상태를 되돌리지 않음. 내부 조작 연구 제외."
+    },
+    {
+      "id": "U98-P05",
+      "target_id": "vehicle.cart-human",
+      "contract_ids": [
+        "U98-R05",
+        "U98-R04"
+      ],
+      "before": {
+        "host": "cart1",
+        "installed": "module_old",
+        "spare": "module_new",
+        "old_location": "cart1",
+        "new_location": "store1",
+        "cargo": [
+          "box1"
+        ],
+        "mobility_fault": true
+      },
+      "after": {
+        "host": "cart1",
+        "installed": "module_new",
+        "spare": null,
+        "old_location": "store1",
+        "new_location": "cart1",
+        "cargo": [
+          "box1"
+        ],
+        "mobility_fault": true
+      },
+      "note": "명시된 호환 가상 수납 모듈. 기존 부품 상태 유지; 이동 기능·화물은 별도."
+    },
+    {
+      "id": "U98-P06",
+      "target_id": "aid-kit.basic",
+      "contract_ids": [
+        "U98-R03",
+        "U98-R05"
+      ],
+      "before": {
+        "id": "kit1",
+        "unused_supply": 0,
+        "source_supply": 2,
+        "tool_fault": true
+      },
+      "after": {
+        "id": "kit1",
+        "unused_supply": 1,
+        "source_supply": 1,
+        "tool_fault": true
+      },
+      "note": "보충과 기존 도구 수리를 분리. 오염 의료 소모품 재사용·약효·인증 회복을 모형화하지 않음."
+    },
+    {
+      "id": "U98-P07",
+      "target_id": "bedding.tent",
+      "contract_ids": [
+        "U98-R04",
+        "U98-R07"
+      ],
+      "before": {
+        "id": "tent1",
+        "state": "intact_shape_damaged_function",
+        "material": 3,
+        "time": 0,
+        "wet": true
+      },
+      "after": {
+        "id": "tent1",
+        "state": "interrupted_workpiece",
+        "material": 2,
+        "time": 2,
+        "wet": true
+      },
+      "note": "실패 확률/재료 효율 미확정. 첫 비가역 작업 뒤 중단하면 소비분·시간·젖음 유지."
+    },
+    {
+      "id": "U98-P08",
+      "target_id": "battery.a",
+      "contract_ids": [
+        "U98-R01",
+        "U98-R03",
+        "U98-R05"
+      ],
+      "before": {
+        "id": "cell1",
+        "charge": 1,
+        "capacity": 2,
+        "rated_capacity": 5,
+        "source": 4
+      },
+      "after": {
+        "id": "cell1",
+        "charge": 2,
+        "capacity": 2,
+        "rated_capacity": 5,
+        "source": 3
+      },
+      "note": "충전 가능하다고 명시된 가상 개체에 한함. 현재 용량과 정격 용량 분리. 실물 전지 수리/개조 절차 없음."
+    }
+  ],
+  "validation": {
+    "mode": "Static authored data checks in JS; no executable transition engine, gameplay or tests of runtime.",
+    "count": 18,
+    "checks": [
+      {
+        "name": "source_rule_count",
+        "status": "pass"
+      },
+      {
+        "name": "source_rule_sizes",
+        "status": "pass"
+      },
+      {
+        "name": "source_target_count",
+        "status": "pass"
+      },
+      {
+        "name": "unique_source_targets",
+        "status": "pass"
+      },
+      {
+        "name": "source_status_not_promoted",
+        "status": "pass"
+      },
+      {
+        "name": "screening_partition",
+        "status": "pass"
+      },
+      {
+        "name": "vehicle_count",
+        "status": "pass"
+      },
+      {
+        "name": "mixed_count",
+        "status": "pass"
+      },
+      {
+        "name": "case_target_reference",
+        "status": "pass"
+      },
+      {
+        "name": "case_contract_reference",
+        "status": "pass"
+      },
+      {
+        "name": "P01_identity_and_non_target",
+        "status": "pass"
+      },
+      {
+        "name": "P02_partial_not_full",
+        "status": "pass"
+      },
+      {
+        "name": "P03_energy_and_fault",
+        "status": "pass"
+      },
+      {
+        "name": "P04_independent_fault_and_age",
+        "status": "pass"
+      },
+      {
+        "name": "P05_transfer_not_duplication",
+        "status": "pass"
+      },
+      {
+        "name": "P06_restock_not_repair",
+        "status": "pass"
+      },
+      {
+        "name": "P07_committed_cost",
+        "status": "pass"
+      },
+      {
+        "name": "P08_capacity_and_energy",
+        "status": "pass"
+      }
+    ]
+  },
+  "unresolved": [
+    "actual task preconditions and compatibility",
+    "numerical repair ceiling, efficiency, duration, failure consequences",
+    "world initialization, conflict and save/reload",
+    "UX comprehension and first product scope"
+  ]
+}

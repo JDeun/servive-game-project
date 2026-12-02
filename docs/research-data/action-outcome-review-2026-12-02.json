@@ -1,0 +1,184 @@
+{
+  "research_id": "U97",
+  "authored_date": "2026-12-02",
+  "base_commit": "9a81411a6d30bdf4a1f93a4837a2e49dba2498f5",
+  "method": "static authored-data audit and SQLite import; no state-transition engine",
+  "counts": {
+    "rules": 31,
+    "unresolved_cells": 1119,
+    "contracts": 7,
+    "target_bindings": 31,
+    "paper_cases": 8,
+    "authored_snapshots": 24,
+    "explicit_static_assertions": 38
+  },
+  "cause_groups": [
+    {
+      "id": "task_contract",
+      "label": "작업 명세",
+      "meaning": "대상과 행동 축은 있으나 채택 과제의 전제·변화·독립 결과/단위·비용/실패/부분 진행 명세가 주된 공백이다.",
+      "rule_count": 6,
+      "impact_count": 831,
+      "unique_target_count": 224
+    },
+    {
+      "id": "object_representation",
+      "label": "대상·구성 표현",
+      "meaning": "본체·내용물·포장·물리 부품·재질/구조 또는 추상 역할의 실제 표현을 먼저 정해야 작업 결과를 작성할 수 있다.",
+      "rule_count": 12,
+      "impact_count": 125,
+      "unique_target_count": 121
+    },
+    {
+      "id": "attachment_lineage",
+      "label": "결합·원천",
+      "meaning": "실제 포함/설치·배치 관계, 동일 개체/사용 부분, 해제 뒤 원래 기능과 회수 위치/상태의 연결이 주된 공백이다.",
+      "rule_count": 6,
+      "impact_count": 94,
+      "unique_target_count": 94
+    },
+    {
+      "id": "compatibility",
+      "label": "호환",
+      "meaning": "소수 기능/전원 호환 관계와 공유 자원의 단일 원천 계약이 주된 공백이다. 전수 실물 사양 조사는 요구하지 않는다.",
+      "rule_count": 1,
+      "impact_count": 3,
+      "unique_target_count": 3
+    },
+    {
+      "id": "current_information",
+      "label": "현재 정보",
+      "meaning": "실제 공간·기능·상태/관측 입력이 부족하다. 일반 문헌 추가나 이름만으로 현재 상태를 확정하지 않는다.",
+      "rule_count": 2,
+      "impact_count": 4,
+      "unique_target_count": 2
+    },
+    {
+      "id": "scope_choice",
+      "label": "범위 선택",
+      "meaning": "구체 대상/작업을 채택할지와 어느 규모까지 표현할지 선택이 선행한다. 미작성과 물리 불가능을 혼동하지 않는다.",
+      "rule_count": 4,
+      "impact_count": 62,
+      "unique_target_count": 51
+    }
+  ],
+  "checks": [
+    {
+      "name": "baseline_content_pins",
+      "result": "pass"
+    },
+    {
+      "name": "base_revision_consistent",
+      "result": "pass"
+    },
+    {
+      "name": "unresolved_rules_exact",
+      "result": "pass"
+    },
+    {
+      "name": "unresolved_cells_exact_and_unique",
+      "result": "pass"
+    },
+    {
+      "name": "original_rule_text_and_status_preserved",
+      "result": "pass"
+    },
+    {
+      "name": "cause_groups_cover_once",
+      "result": "pass"
+    },
+    {
+      "name": "research_only_scope",
+      "result": "pass"
+    },
+    {
+      "name": "contract_sources_and_unmeasured_parameters",
+      "result": "pass"
+    },
+    {
+      "name": "target_bindings_valid_and_unique",
+      "result": "pass"
+    },
+    {
+      "name": "snapshot_references_single_location_and_acyclic_containment",
+      "result": "pass"
+    },
+    {
+      "name": "authored_budgets_outputs_and_residue_locations",
+      "result": "pass"
+    },
+    {
+      "name": "authored_case_assertions",
+      "result": "pass"
+    },
+    {
+      "name": "authored_path_time_order",
+      "result": "pass"
+    },
+    {
+      "name": "comparison_time_sensitivity",
+      "result": "pass"
+    },
+    {
+      "name": "existing_salvage_process_reference",
+      "result": "pass"
+    },
+    {
+      "name": "sqlite_integrity_and_foreign_keys",
+      "result": "pass"
+    },
+    {
+      "name": "sqlite_unresolved_view_count",
+      "result": "pass"
+    },
+    {
+      "name": "pinned_baseline_files_preserved",
+      "result": "pass"
+    }
+  ],
+  "check_count": 18,
+  "database": {
+    "path": "docs/research-data/action-outcome-research-v0.1-2026-12-02.sqlite",
+    "tables": {
+      "action_contract": 7,
+      "affected_cell": 1119,
+      "case_assertion": 38,
+      "case_snapshot": 24,
+      "cause": 6,
+      "definition_reference": 260,
+      "evidence_source": 4,
+      "paper_case": 8,
+      "research_document": 2,
+      "rule_contract_link": 32,
+      "target_binding": 31,
+      "unresolved_rule": 31
+    },
+    "views": 1,
+    "integrity": "ok",
+    "foreign_key_errors": 0,
+    "sha256": "f36003a6b60937f4ed4d35b3eade85760c156b86cb6a744f8daafed147049d77"
+  },
+  "inputs": {
+    "docs/research-data/action-unresolved-register-v0.1-2026-12-02.json": "ac5f070cab72728fda3662e64ac173d6af620bac059266a181118b3da40ebf28",
+    "docs/research-data/action-outcome-contracts-v0.1-2026-12-02.json": "1019cadf728e7a9c20cedb98010e59880f29385a07b9cf365673c853f1eace17"
+  },
+  "pinned_baseline_hashes": {
+    "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.sqlite": "7d9d0972577313a8980e25117524a6cb870c696d64d1b8aa5ff7af5ce389bd1a",
+    "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.json": "8969bacc844ea0236db13f4446edf841bb5a57fe9b87ff37da43f2ea29697e76",
+    "docs/research-data/repurposing-materials-and-processes-v0.1-2026-12-02.json": "817be9e7fa017786f065f64d1943345949e54f7997513801028dc26c9198ce41"
+  },
+  "builder_sha256": "600fd0f71f0054b9d44782439c362a24d94e3d86648f74291e09bb9550249d11",
+  "limits": {
+    "runtime_adoption": false,
+    "game_actions_executed": 0,
+    "state_transition_tests": 0,
+    "save_roundtrips": 0,
+    "concurrency_tests": 0,
+    "human_observations": 0,
+    "source_unresolved_rules": 31,
+    "source_unresolved_cells": 1119,
+    "source_status_overrides": 0,
+    "new_catalogue_definitions": 0,
+    "interpretation": "38 comparisons check authored snapshots, not observed play or an implementation. Grouping and narrow contracts do not resolve the full source rules."
+  }
+}

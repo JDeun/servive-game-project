@@ -1,0 +1,130 @@
+{
+  "research": "U104",
+  "date": "2026-12-02",
+  "base_commit": "6b51f2a7b791e3d8d8080a8dec7af3265a94a5fd",
+  "candidates": [
+    {
+      "repo": "ensemble-engine/ensemble",
+      "sha": "8b74bdec4ba2ef4e14795b7591df3b5d73f283e3",
+      "commitDate": "2019-12-17",
+      "language": "JavaScript",
+      "license": "BSD-4-Clause (LICENSE.md inspected; GitHub metadata NOASSERTION)",
+      "level": "source_inspected",
+      "files": [
+        "LICENSE.md",
+        "package.json",
+        "ensemble/ensemble.js",
+        "ensemble/socialRecord.js",
+        "ensemble/RuleLibrary.js"
+      ],
+      "finding": "v1.1.1: social record with category/direction/duration and history, calculateVolition and weighted motives, trigger rules that mutate state, actions. Source catch-up iterates intervening time steps and maintains record slices. LICENSE advertising acknowledgment in addition to attribution; old Grunt dev toolchain, singleton mutable state.",
+      "disposition": "priority adapter feasibility/reference; no package or source imported",
+      "boundary": "Per-agent projected beliefs, explicit authored game-clock steps, no direct mutation of authoritative world, check performance/history size and commercial notice."
+    },
+    {
+      "repo": "Mugen87/yuka",
+      "sha": "10591304811222d6856020d5de129b39ef43b58d",
+      "commitDate": "2023-01-16",
+      "language": "JavaScript",
+      "license": "MIT",
+      "level": "source_inspected",
+      "files": [
+        "src/perception/memory/MemorySystem.js",
+        "src/goal/GoalEvaluator.js (U earlier)",
+        "src/goal/Think.js (U earlier)"
+      ],
+      "finding": "MemorySystem stores per-entity sensory records and filters by elapsed-time memorySpan, not event provenance or long-term social belief. Goal arbitration/FSM are existing U62 candidates.",
+      "disposition": "priority direct-library spike for goals/short-term perception only",
+      "boundary": "Explicit turn-clock and save adapters, no authority access, avoid duplicated policy engine."
+    },
+    {
+      "repo": "james-owen-ryan/talktown",
+      "sha": "e8751ffa05def902dbc956852dad10e866b578d8",
+      "commitDate": "2024-09-23",
+      "language": "Python",
+      "license": "MIT",
+      "level": "source_inspected",
+      "files": [
+        "relationship.py",
+        "mind.py"
+      ],
+      "finding": "Relationship is owner→subject, evolving charge/spark. Author describes richer fallible knowledge in research. Public mind.py inspected is only memory capability initialization/Feature, NOT verified implementation of rumor/false-memory subsystem. Relationship contains age/job-related assumptions not adopted.",
+      "disposition": "relationship design reference; audit other release/paper before assuming memory reuse",
+      "boundary": "No real demographic inference or coefficients; Python port/old code cost, no source copied."
+    },
+    {
+      "repo": "GAIPS/FAtiMA-Toolkit",
+      "sha": "56b7cbd992f953cfe21a7b12cb1a0e6cdf6ccf9f",
+      "commitDate": "2024-05-31",
+      "language": "C#",
+      "license": "Apache-2.0",
+      "level": "source_inspected",
+      "files": [
+        "Assets/EmotionalDecisionMaking/EmotionalDecisionMakingAsset.cs"
+      ],
+      "finding": "Registered knowledge base and action-rule evaluation. README describes appraisal, social importance, role play; source read covers decision asset only.",
+      "disposition": "appraisal and authoring reference",
+      "boundary": "C# dependency and authoring overhead, not adopt physiological/emotion formulas."
+    },
+    {
+      "repo": "mf-rl/Empneon",
+      "sha": "bb4151ca2f0b79c16b22f2a8f53b205d7f88bbb9",
+      "commitDate": "2026-11-22",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "level": "source_inspected",
+      "files": [
+        "core/src/empneon/core/memory/episodic.py",
+        "core/src/empneon/core/memory/semantic.py",
+        "core/src/empneon/core/identity/relationships.py"
+      ],
+      "finding": "Canonical Event vs Observation vs Belief with source types; directed relationship strength and trust; semantic recall index. README describes bounded cognitive levels, optional LLM and confirmed outcome boundary. Beta, not proven production. Source read also shows wall-clock created_at metadata.",
+      "disposition": "high-priority architecture reference / optional offline spike only if justified",
+      "boundary": "No Python service, embedding or model required for baseline; distinguish simulated time from storage metadata; validate own disclosure/replay."
+    },
+    {
+      "repo": "google-deepmind/concordia",
+      "sha": "b79e63bdde0cce2bc67430a54f25822217abd5ce",
+      "language": "Python",
+      "license": "Apache-2.0",
+      "level": "prior_fixed_review_plus_current_readme",
+      "files": [
+        "README.md",
+        "concordia/environment/README.md (prior audit)"
+      ],
+      "finding": "Generative entities/components, memory and GM observation/resolution, LLM API and text embedder needed.",
+      "disposition": "reference only; not local baseline",
+      "boundary": "Avoid LLM deciding canonical world results, cost and dependency risk."
+    },
+    {
+      "repo": "CleverRaven/Cataclysm-DDA",
+      "sha": null,
+      "language": "C++",
+      "license": "CC BY-SA 3.0 per prior research62, check file exceptions",
+      "level": "current_master_doc_and_source_excerpt",
+      "files": [
+        "doc/JSON/NPCs.md",
+        "src/npctalk_funcs.cpp"
+      ],
+      "finding": "NPC opinion dimensions (trust/value/fear/anger etc.) and separate faction reputation changes documented; existing turn-based survival reference.",
+      "disposition": "data/relationship and survival design reference; no port or code/assets copied",
+      "boundary": "Copyleft-style attribution/share-alike scope, no transplant of coefficients, verify pinned file-specific rights before reuse."
+    },
+    {
+      "repo": "pberlizov/IntelligentNPCs",
+      "sha": null,
+      "language": "not audited",
+      "license": "BUSL-1.1 source-available",
+      "level": "readme_only",
+      "files": [
+        "README.md"
+      ],
+      "finding": "HTTP social runtime for beliefs/rumors/relationships; source-available, not standard OSI open-source license.",
+      "disposition": "excluded from default open-source reuse list",
+      "boundary": "Do not assume commercial production permission; HTTP service not needed."
+    }
+  ],
+  "licenseBoundary": "License metadata and indicated file reads are screening, not legal approval or full dependency SBOM. No third-party code/assets copied.",
+  "scope": "single-player turn based, D26 fixed run region, U21 freeze",
+  "next": "First run actual JS package/adapter smoke with licensed pinned artifacts (Yuka + Ensemble), compare with minimal local baseline on same fixtures before selection."
+}

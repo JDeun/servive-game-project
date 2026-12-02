@@ -374,3 +374,7 @@ OpenStreetMap, [Copyright and License](https://www.openstreetmap.org/copyright).
 ## U55 후속 — 원본/카탈로그/가상 세계의 경계
 
 [연구 58](58-geodata-acquisition-and-world-conversion-study.md)의 교차표와 합성 참조 비교를 연결했다. 실제 지리/권리·공간 조인/경로·사람 검증은 미완료. 위치 비강제 및 기존 사례 유지.
+
+## U109 — 위치 기반 게임과 고정 지역 패키지 선행 조사 (2026-12-02 KST)
+
+[연구90](90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 한국 출시 당시 OSM 사용 보도/표기 및 공개 위치/POI·자산 다운로드 문서, IFZ OSM 지역 선택/다운로드와 과거 개발자 상세·외곽 원정 설명을 비교했다. 현재 proprietary 지도 엔진/POI 규칙/원작 면적은 미확인. GPS는 선택 시작 후보, D26 고정 RunBinding 및 작중 이동·권위 상태/관측 분리. MapLibre GL JS/PMTiles/Planetiler의 표시/배포 역할과 2×2/5×5/10×10 km·초기 그래프 범위, H3 평균 면적 비율(실제 셀수 아님)을 연구 후보로 추가. 공용 타일 오프라인 사전 저장 금지, 원천/파생 DB 권리 별도, Google 게임 SDK/Lightship 구형 경로 종료 확인. 실제 패키지/GPS/게임/성능 실행 없음. 새 D-ID/도구 선택 없음. U110 물자·NPC 초기 분포 조사 예정. #9/T05/T07/R00 및 U21/D24/D25/D26/U87 유지.

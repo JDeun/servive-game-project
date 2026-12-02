@@ -1,0 +1,178 @@
+{
+  "research": "U102",
+  "date": "2026-12-02",
+  "base_commit": "473defe980c5091c571666847b4f3ca1bfdbca89",
+  "execution": "Isolated JavaScript function execution. No Node CLI, CI, device benchmark or product regression.",
+  "tests": [
+    {
+      "id": "01_no_time_without_command",
+      "status": "pass",
+      "turns": 0,
+      "saveBoundaries": 0
+    },
+    {
+      "id": "02_rate_change_invalidates_prediction",
+      "status": "pass",
+      "turns": 2,
+      "saveBoundaries": 2,
+      "stale": 1,
+      "thresholds": 1
+    },
+    {
+      "id": "03_restore_invalidates_prediction",
+      "status": "pass",
+      "turns": 3,
+      "saveBoundaries": 3,
+      "stale": 1,
+      "thresholds": 1
+    },
+    {
+      "id": "04_same_time_threshold_precedes_recovery",
+      "status": "pass",
+      "turns": 2,
+      "saveBoundaries": 2,
+      "stale": 0,
+      "thresholds": 1
+    },
+    {
+      "id": "05_repeated_crossing_after_recovery",
+      "status": "pass",
+      "turns": 3,
+      "saveBoundaries": 3,
+      "stale": 0,
+      "thresholds": 2
+    },
+    {
+      "id": "06_npc_threshold_no_player_interrupt",
+      "status": "pass",
+      "turns": 1,
+      "saveBoundaries": 1,
+      "stale": 0,
+      "thresholds": 1
+    },
+    {
+      "id": "07_same_time_npc_order",
+      "status": "pass",
+      "turns": 1,
+      "saveBoundaries": 1,
+      "stale": 0,
+      "thresholds": 2
+    },
+    {
+      "id": "08_future_events_preserved_after_interrupt",
+      "status": "pass",
+      "turns": 3,
+      "saveBoundaries": 3,
+      "stale": 0,
+      "thresholds": 1
+    },
+    {
+      "id": "09_region_depart_return_identity",
+      "status": "pass",
+      "turns": 4,
+      "saveBoundaries": 4,
+      "stale": 0,
+      "thresholds": 0
+    },
+    {
+      "id": "10_zero_rate_then_resume",
+      "status": "pass",
+      "turns": 3,
+      "saveBoundaries": 3,
+      "stale": 1,
+      "thresholds": 1
+    },
+    {
+      "id": "11_initial_low_can_recover",
+      "status": "pass",
+      "turns": 2,
+      "saveBoundaries": 2,
+      "stale": 0,
+      "thresholds": 1
+    },
+    {
+      "id": "12_missing_prediction_restore_rejected",
+      "status": "pass",
+      "negative": true
+    },
+    {
+      "id": "13_generated_worlds",
+      "status": "pass",
+      "worlds": 3,
+      "turns": 96,
+      "saveBoundaries": 15
+    }
+  ],
+  "scales": [
+    {
+      "actors": 100,
+      "assets": 200,
+      "regions": 20,
+      "minutes": 1440,
+      "externalEvents": 600,
+      "seed": 19,
+      "turns": 32,
+      "saveBoundaries": 5,
+      "crossings": 155,
+      "tickUpdates": 144000,
+      "eventUpdates": 655,
+      "tickActorVisits": 10000,
+      "indexActorVisits": 737,
+      "tickAssetVisits": 20000,
+      "indexAssetVisits": 1157,
+      "scheduled": 165,
+      "stale": 10,
+      "validThresholds": 155,
+      "peakQueue": 682,
+      "identical": true
+    },
+    {
+      "actors": 1000,
+      "assets": 2000,
+      "regions": 20,
+      "minutes": 1440,
+      "externalEvents": 6000,
+      "seed": 23,
+      "turns": 32,
+      "saveBoundaries": 5,
+      "crossings": 1565,
+      "tickUpdates": 1440000,
+      "eventUpdates": 6562,
+      "tickActorVisits": 1000000,
+      "indexActorVisits": 67392,
+      "tickAssetVisits": 2000000,
+      "indexAssetVisits": 116512,
+      "scheduled": 1678,
+      "stale": 96,
+      "validThresholds": 1565,
+      "peakQueue": 6817,
+      "identical": true
+    },
+    {
+      "actors": 100,
+      "assets": 200,
+      "regions": 20,
+      "minutes": 1440,
+      "externalEvents": 600,
+      "seed": 42,
+      "turns": 32,
+      "saveBoundaries": 5,
+      "crossings": 153,
+      "tickUpdates": 144000,
+      "eventUpdates": 652,
+      "tickActorVisits": 10000,
+      "indexActorVisits": 732,
+      "tickAssetVisits": 20000,
+      "indexAssetVisits": 1252,
+      "scheduled": 165,
+      "stale": 9,
+      "validThresholds": 153,
+      "peakQueue": 681,
+      "identical": true
+    }
+  ],
+  "passed": 13,
+  "total": 13,
+  "turns": 120,
+  "saveBoundaries": 39
+}

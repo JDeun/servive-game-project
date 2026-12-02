@@ -1,0 +1,369 @@
+{
+  "research": "U106",
+  "date": "2026-12-02",
+  "base_commit": "69d3951e6734793c448f8cac42a00b539cdc409d",
+  "execution": "Exact authored function from patched script executed in isolated JavaScript. No separate Node CLI, CI, product integration or device benchmark.",
+  "initial_run": {
+    "commit": "d0decc6f927ca7d30e00b2d04e6635d919023470",
+    "passed": 18,
+    "total": 18,
+    "discovered": "Normal trace revealed repeated verification after direct observation because old report remained current; corrected scoped temporal projection and added regression."
+  },
+  "tests": [
+    {
+      "id": "01_turn_boundary_read_only",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "02_fixed_region_across_gps_and_map_refresh",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "03_actual_npc_competition",
+      "status": "pass",
+      "details": {
+        "winner": "A",
+        "winnerAt": 3,
+        "loser": "B",
+        "loserAt": 5
+      }
+    },
+    {
+      "id": "04_hidden_state_does_not_change_initial_policy",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "05_promise_is_not_inventory_transfer",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "06_delivery_is_single_authoritative_transfer",
+      "status": "pass",
+      "details": {
+        "holder": "actor:C",
+        "reliability": 2
+      }
+    },
+    {
+      "id": "07_refusal_not_implicit_consent",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "08_withdrawal_at_execution",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "09_interrupt_preserves_pending_events",
+      "status": "pass",
+      "details": {
+        "stopAt": 5,
+        "pending": 5,
+        "promise": "external_block"
+      }
+    },
+    {
+      "id": "10_relay_cycle_deduplicates_origin",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "11_individual_correction_and_stale_information",
+      "status": "pass",
+      "details": {
+        "before": "conflict",
+        "after": "empty_report",
+        "uninformed": "available_report"
+      }
+    },
+    {
+      "id": "12_no_knowledge_of_unreceived_actual_result",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "13_direct_observation_ages_out_old_report",
+      "status": "pass",
+      "details": {
+        "at": 6,
+        "type": "decide",
+        "seq": 12,
+        "result": "idle",
+        "actor": "B",
+        "belief": "empty_report",
+        "roots": [
+          "direct-B-5"
+        ],
+        "score": 0
+      }
+    },
+    {
+      "id": "14_terminal_stops_world",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "15_save_restore_all_turn_boundaries",
+      "status": "pass",
+      "details": {
+        "boundaries": 12
+      }
+    },
+    {
+      "id": "16_repeat_and_turn_partition",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "17_invalid_save_duplicate_asset_and_missing_completion",
+      "status": "pass",
+      "details": {}
+    },
+    {
+      "id": "18_all_variants_finite_identity",
+      "status": "pass",
+      "details": [
+        {
+          "variant": "normal",
+          "end": 12,
+          "outcome": "success",
+          "holder": "actor:C",
+          "promise": "delivered",
+          "edges": 1,
+          "processed": 14
+        },
+        {
+          "variant": "hidden_empty",
+          "end": 12,
+          "outcome": "success",
+          "holder": "other",
+          "promise": "agreed",
+          "edges": 0,
+          "processed": 12
+        },
+        {
+          "variant": "refuse",
+          "end": 12,
+          "outcome": "success",
+          "holder": "actor:A",
+          "promise": "refused",
+          "edges": 0,
+          "processed": 12
+        },
+        {
+          "variant": "withdrawn",
+          "end": 12,
+          "outcome": "success",
+          "holder": "actor:A",
+          "promise": "withdrawn",
+          "edges": 0,
+          "processed": 15
+        },
+        {
+          "variant": "blocked",
+          "end": 12,
+          "outcome": "success",
+          "holder": "actor:A",
+          "promise": "external_block",
+          "edges": 0,
+          "processed": 15
+        },
+        {
+          "variant": "gameover",
+          "end": 4,
+          "outcome": "gameover",
+          "holder": "actor:A",
+          "promise": "agreed",
+          "edges": 0,
+          "processed": 7
+        }
+      ]
+    },
+    {
+      "id": "19_newer_report_can_reopen_uncertainty",
+      "status": "pass",
+      "details": {
+        "belief": "conflict",
+        "choice": "verify"
+      }
+    }
+  ],
+  "total": 19,
+  "passed": 19,
+  "normalTrace": [
+    {
+      "at": 1,
+      "type": "relay",
+      "seq": 0,
+      "result": "received",
+      "from": "B",
+      "to": "C",
+      "claim": "rumor"
+    },
+    {
+      "at": 1,
+      "type": "decide",
+      "seq": 1,
+      "result": "seek",
+      "actor": "A",
+      "belief": "available_report",
+      "roots": [
+        "rumor"
+      ],
+      "score": 14
+    },
+    {
+      "at": 1,
+      "type": "decide",
+      "seq": 2,
+      "result": "seek",
+      "actor": "B",
+      "belief": "available_report",
+      "roots": [
+        "rumor"
+      ],
+      "score": 12
+    },
+    {
+      "at": 2,
+      "type": "request",
+      "seq": 3,
+      "result": "agreed",
+      "actor": "A"
+    },
+    {
+      "at": 2,
+      "type": "relay",
+      "seq": 4,
+      "result": "received",
+      "from": "C",
+      "to": "A",
+      "claim": "rumor"
+    },
+    {
+      "at": 3,
+      "type": "complete",
+      "seq": 8,
+      "result": "acquired",
+      "actor": "A",
+      "asset": "water-1"
+    },
+    {
+      "at": 4,
+      "type": "decide",
+      "seq": 10,
+      "result": "deliver",
+      "actor": "A",
+      "belief": "empty_report",
+      "roots": [
+        "direct-A-3"
+      ],
+      "score": 25
+    },
+    {
+      "at": 5,
+      "type": "complete",
+      "seq": 9,
+      "result": "empty",
+      "actor": "B",
+      "asset": null
+    },
+    {
+      "at": 6,
+      "type": "relay",
+      "seq": 5,
+      "result": "received",
+      "from": "B",
+      "to": "C",
+      "claim": "direct-B-5"
+    },
+    {
+      "at": 6,
+      "type": "decide",
+      "seq": 12,
+      "result": "idle",
+      "actor": "B",
+      "belief": "empty_report",
+      "roots": [
+        "direct-B-5"
+      ],
+      "score": 0
+    },
+    {
+      "at": 7,
+      "type": "correct",
+      "seq": 6,
+      "result": "accepted_local",
+      "actor": "C"
+    },
+    {
+      "at": 7,
+      "type": "complete",
+      "seq": 11,
+      "result": "delivered",
+      "actor": "A",
+      "target": "C",
+      "asset": "water-1"
+    },
+    {
+      "at": 8,
+      "type": "decide",
+      "seq": 13,
+      "result": "idle",
+      "actor": "A",
+      "belief": "empty_report",
+      "roots": [
+        "direct-A-3"
+      ],
+      "score": 0
+    },
+    {
+      "at": 12,
+      "type": "terminal",
+      "seq": 7,
+      "result": "success"
+    }
+  ],
+  "normalTurns": [
+    {
+      "start": 0,
+      "end": 1,
+      "status": "completed"
+    },
+    {
+      "start": 1,
+      "end": 2,
+      "status": "completed"
+    },
+    {
+      "start": 2,
+      "end": 3,
+      "status": "completed"
+    },
+    {
+      "start": 3,
+      "end": 5,
+      "status": "completed"
+    },
+    {
+      "start": 5,
+      "end": 6,
+      "status": "completed"
+    },
+    {
+      "start": 6,
+      "end": 7,
+      "status": "completed"
+    },
+    {
+      "start": 7,
+      "end": 12,
+      "status": "terminal"
+    }
+  ]
+}

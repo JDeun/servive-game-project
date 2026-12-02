@@ -1,0 +1,1395 @@
+{
+  "research": "U124",
+  "scope": "read-only action/event ledger reconciliation on actual legacy Core; no replacement engine, live migration, product/DB changes or full regression",
+  "checks": [
+    {
+      "id": "L01_prepare_budget_grid_and_finite_initial_stock",
+      "pass": true
+    },
+    {
+      "id": "L02_prepare_rejects_invalid_grid_or_budget",
+      "pass": true
+    },
+    {
+      "id": "L03_search_observes_without_transfer",
+      "pass": true
+    },
+    {
+      "id": "L04_acquire_multi_and_repeated_kind_atomic",
+      "pass": true
+    },
+    {
+      "id": "L05_shortage_no_partial_grant",
+      "pass": true
+    },
+    {
+      "id": "L06_stock_loss_at_completion_precedes_acquire",
+      "pass": true
+    },
+    {
+      "id": "L07_replenishment_at_completion_available_once",
+      "pass": true
+    },
+    {
+      "id": "L08_closure_at_completion_preserves_stock_no_transfer",
+      "pass": true
+    },
+    {
+      "id": "L09_repack_no_id_or_charge_change",
+      "pass": true
+    },
+    {
+      "id": "L10_consume_multi_removes_exact_ids",
+      "pass": true
+    },
+    {
+      "id": "L11_horizon_before_consume_completion_no_removal",
+      "pass": true
+    },
+    {
+      "id": "L12_aid_completed_only_removes_selected_item",
+      "pass": true
+    },
+    {
+      "id": "L13_changed_injury_aid_fails_without_removal",
+      "pass": true
+    },
+    {
+      "id": "L14_radio_charge_spent_and_received_report_not_stock",
+      "pass": true
+    },
+    {
+      "id": "L15_radio_horizon_spends_charge_without_receiving",
+      "pass": true
+    },
+    {
+      "id": "L16_dark_search_spends_light_charge_on_interruption",
+      "pass": true
+    },
+    {
+      "id": "L17_same_timestamp_order_and_clamped_loss_actual_delta",
+      "pass": true
+    },
+    {
+      "id": "L18_net_zero_event_pair_not_no_activity",
+      "pass": true
+    },
+    {
+      "id": "L19_explicit_zero_key_preserved",
+      "pass": true
+    },
+    {
+      "id": "L20_remote_hidden_stock_pair_identical_public_view",
+      "pass": true
+    },
+    {
+      "id": "L21_failed_request_with_hidden_stock_same_cost_and_public_failure",
+      "pass": true
+    },
+    {
+      "id": "L22_invalid_packing_no_time_or_stock_mutation",
+      "pass": true
+    },
+    {
+      "id": "L23_snapshot_after_acquisition_continuation_conserves",
+      "pass": true
+    },
+    {
+      "id": "L24_real_fixture_supply_and_depletion_trace",
+      "pass": true
+    }
+  ],
+  "passed": 24,
+  "total": 24,
+  "traces": [
+    {
+      "label": "search",
+      "command": "search",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 2,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "acquire-multi",
+      "command": "acquire",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [
+        {
+          "id": "acq:0:0",
+          "kind": "food",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        },
+        {
+          "id": "acq:0:1",
+          "kind": "food",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        },
+        {
+          "id": "acq:0:2",
+          "kind": "water",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        }
+      ],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 0,
+          "water": 1
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 0,
+        "water": 1
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "shortage",
+      "command": "acquire",
+      "result": "FAILED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 2,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "stock-loss-at-completion",
+      "command": "acquire",
+      "result": "FAILED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [
+        {
+          "event": "loss",
+          "effectIndex": 0,
+          "at": 5,
+          "place": "H",
+          "kind": "food",
+          "requested": -2,
+          "applied": -2,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 0,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 0,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "supply-at-completion",
+      "command": "acquire",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [
+        {
+          "event": "supply",
+          "effectIndex": 0,
+          "at": 5,
+          "place": "H",
+          "kind": "food",
+          "requested": 1,
+          "applied": 1,
+          "clipped": false
+        }
+      ],
+      "added": [
+        {
+          "id": "acq:0:0",
+          "kind": "food",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        },
+        {
+          "id": "acq:0:1",
+          "kind": "food",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        },
+        {
+          "id": "acq:0:2",
+          "kind": "food",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        }
+      ],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 0,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 0,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "closure",
+      "command": "acquire",
+      "result": "INTERRUPTED",
+      "reason": "FACILITY_UNAVAILABLE",
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "repack",
+      "command": "repack",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "consume",
+      "command": "consume",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [
+        {
+          "id": "w",
+          "kind": "water"
+        },
+        {
+          "id": "f",
+          "kind": "food"
+        }
+      ],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "consume-horizon",
+      "command": "consume",
+      "result": "INCOMPLETE",
+      "reason": "HORIZON",
+      "start": 0,
+      "end": 3,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "TERMINAL"
+    },
+    {
+      "label": "aid",
+      "command": "aid",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [
+        {
+          "id": "a",
+          "kind": "aid"
+        }
+      ],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "aid-recheck",
+      "command": "aid",
+      "result": "FAILED",
+      "reason": null,
+      "start": 0,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "radio",
+      "command": "radio",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [
+        {
+          "id": "r",
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR",
+        "r"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "radio-horizon",
+      "command": "radio",
+      "result": "INCOMPLETE",
+      "reason": "HORIZON",
+      "start": 0,
+      "end": 3,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [
+        {
+          "id": "r",
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "TERMINAL"
+    },
+    {
+      "label": "dark-search-closure",
+      "command": "search",
+      "result": "INTERRUPTED",
+      "reason": "FACILITY_UNAVAILABLE",
+      "start": 0,
+      "end": 3,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [
+        {
+          "id": "l",
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "clamped-loss",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 1,
+      "events": [
+        {
+          "event": "a",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "H",
+          "kind": "food",
+          "requested": -5,
+          "applied": -2,
+          "clipped": true
+        },
+        {
+          "event": "z",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "H",
+          "kind": "food",
+          "requested": 1,
+          "applied": 1,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 1,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "net-zero",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 1,
+      "events": [
+        {
+          "event": "a",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "H",
+          "kind": "food",
+          "requested": -1,
+          "applied": -1,
+          "clipped": false
+        },
+        {
+          "event": "b",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "H",
+          "kind": "food",
+          "requested": 1,
+          "applied": 1,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "zero-key",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 1,
+      "events": [
+        {
+          "event": "loss",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "H",
+          "kind": "mat",
+          "requested": -1,
+          "applied": 0,
+          "clipped": true
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2,
+          "mat": 0
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "remote-add",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 1,
+      "events": [
+        {
+          "event": "x",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "C",
+          "kind": "food",
+          "requested": 1,
+          "applied": 1,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 2
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "remote-remove",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 1,
+      "events": [
+        {
+          "event": "x",
+          "effectIndex": 0,
+          "at": 1,
+          "place": "C",
+          "kind": "food",
+          "requested": -1,
+          "applied": -1,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 2,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 0
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "hidden-shortage-0",
+      "command": "acquire",
+      "result": "FAILED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 0,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 0,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "hidden-shortage-1",
+      "command": "acquire",
+      "result": "FAILED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 1,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 1,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "restore-acquire",
+      "command": "acquire",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 5,
+      "events": [],
+      "added": [
+        {
+          "id": "acq:0:0",
+          "kind": "food",
+          "sourcePlace": "H",
+          "origin": "unknown_legacy_unit"
+        }
+      ],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 1,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 1,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "consume-original",
+      "command": "consume",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 5,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [
+        {
+          "id": "acq:0:0",
+          "kind": "food"
+        }
+      ],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 1,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 1,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "consume-restored",
+      "command": "consume",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 5,
+      "end": 10,
+      "events": [],
+      "added": [],
+      "removed": [
+        {
+          "id": "acq:0:0",
+          "kind": "food"
+        }
+      ],
+      "chargeChanges": [],
+      "stock": {
+        "H": {
+          "food": 1,
+          "water": 2
+        },
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": {
+        "food": 1,
+        "water": 2
+      },
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "legacy-t20",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 0,
+      "end": 20,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {},
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "legacy-radio",
+      "command": "radio",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 20,
+      "end": 30,
+      "events": [],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [
+        {
+          "id": "r",
+          "before": 2,
+          "after": 1
+        }
+      ],
+      "stock": {
+        "H": {},
+        "C": {
+          "water": 1,
+          "food": 1
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR",
+        "unconfirmedR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "legacy-t45",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 30,
+      "end": 45,
+      "events": [
+        {
+          "event": "consumeC",
+          "effectIndex": 0,
+          "at": 45,
+          "place": "C",
+          "kind": "water",
+          "requested": -1,
+          "applied": -1,
+          "clipped": false
+        },
+        {
+          "event": "consumeC",
+          "effectIndex": 1,
+          "at": 45,
+          "place": "C",
+          "kind": "food",
+          "requested": -1,
+          "applied": -1,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {},
+        "C": {
+          "water": 0,
+          "food": 0
+        },
+        "M": {
+          "mat": 0,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR",
+        "unconfirmedR"
+      ],
+      "phase": "ACTIVE"
+    },
+    {
+      "label": "legacy-t75",
+      "command": "wait",
+      "result": "COMPLETED",
+      "reason": null,
+      "start": 45,
+      "end": 75,
+      "events": [
+        {
+          "event": "matM",
+          "effectIndex": 0,
+          "at": 75,
+          "place": "M",
+          "kind": "mat",
+          "requested": 1,
+          "applied": 1,
+          "clipped": false
+        }
+      ],
+      "added": [],
+      "removed": [],
+      "chargeChanges": [],
+      "stock": {
+        "H": {},
+        "C": {
+          "water": 0,
+          "food": 0
+        },
+        "M": {
+          "mat": 1,
+          "water": 0,
+          "food": 0
+        },
+        "G": {
+          "water": 0,
+          "food": 0
+        },
+        "R": {}
+      },
+      "observedStock": null,
+      "reportIds": [
+        "planR",
+        "unconfirmedR"
+      ],
+      "phase": "ACTIVE"
+    }
+  ],
+  "sourceCommit": "ab54e904c8e7a979a260599ab97e9f1f74115448",
+  "sourceBlobs": {
+    "src/simulation/termination.mjs": "b54abaac4d6d89bc0b9f82810fd794fb2be72a90",
+    "src/simulation/contracts.mjs": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+    "src/simulation/core.mjs": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "scenarios/winter-demo.json": "92b7090521100f0b73f389bba15ee586fcf16a83"
+  },
+  "execution": "actual source functions in isolated JavaScript using import/export wrapper; Node CLI/CI not run"
+}

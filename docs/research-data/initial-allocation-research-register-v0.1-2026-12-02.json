@@ -1,0 +1,635 @@
+{
+  "research": "U110",
+  "date": "2026-12-02 KST",
+  "base_commit": "90d8e325f9babd7e7445b72b6c06cc7eef51ccee",
+  "scope": "문헌·공식 문서 및 기존 데이터 참조 감사만. 외부 원본 테이블/수치 복제, 실험·다운로드·의존성 설치·제품/DB 변경 없음.",
+  "policy": {
+    "D26": "회차 시작 지역 및 지도/recipe/seed 판본 고정",
+    "D24": "생산 경영 제외, 기존 제한적 자연 획득 경계 유지",
+    "D25": "기능적 추상화",
+    "U21": "제품 개발 동결"
+  },
+  "baseline": {
+    "definitions": 440,
+    "facilities": 55,
+    "legacyProfiles": 12,
+    "linkedFacilities": 21,
+    "contextBindings": 34,
+    "modeCounts": {
+      "conditional_assets": 6,
+      "composite_facilities": 3,
+      "service_context": 24,
+      "unknown": 1
+    },
+    "profileBlob": "ce32965dfdcea2ba1bc69d74b150fd22d41ad31c",
+    "contextBlob": "6c8a3251baead034b94b55a58e179e4ace24553d",
+    "changedBaselineRows": 0
+  },
+  "sources": [
+    {
+      "id": "U110-S01",
+      "name": "CDDA official item spawn documentation",
+      "url": "https://docs.cataclysmdda.org/JSON/ITEM_SPAWN.html",
+      "type": "official documentation",
+      "finding": "독립 collection과 가중 단일 distribution, 중첩 그룹, count/damage/charges 및 컨테이너 관련 필드",
+      "limit": "가변 공개 문서. 원작 전체 구현/실행 및 고정 버전의 실제 계수 미검증. 원작 테이블 복제 없음."
+    },
+    {
+      "id": "U110-S02",
+      "name": "Project Zomboid forum, Quick Guide: How To Mod The Loot Distribution System",
+      "url": "https://theindiestone.com/forums/topic/38165-quick-guide-how-to-mod-the-loot-distribution-system-distributionslua-proceduraldistributionslua/",
+      "type": "community modding guide, 2021-07-15",
+      "finding": "Build 41.51 시기 room/container와 재사용 가능한 ProceduralDistributions 그룹의 분리 설명",
+      "limit": "공식 포럼 내 커뮤니티 게시물이지 개발자 사양 또는 현재 엔진의 확률식/라이선스 근거 아님."
+    },
+    {
+      "id": "U110-S03",
+      "name": "The Indie Stone, Location, Location",
+      "url": "https://projectzomboid.com/blog/news/2026/04/location-location/",
+      "type": "official historical development update, April 2026",
+      "finding": "장소별 시작 기능/물자 분포의 제한과 시험적 상점 loot story의 일관성 문제로 인한 유보",
+      "limit": "당시 개발 기록만 확인. 원작 직접 플레이/전체 소스/현판의 동작을 확인한 것은 아님."
+    },
+    {
+      "id": "U110-S04",
+      "name": "PopulationSim 0.5.1, Application & Configuration",
+      "url": "https://activitysim.github.io/populationsim/application_configuration.html",
+      "type": "official documentation",
+      "finding": "가구 표본의 상대 엔트로피 가중치 조정, 지역 계층의 control totals, 정수화와 가중치 상한/완화",
+      "limit": "허가된 표본/통계의 존재 및 실제 적합성 미검증. 이론이 실제 특정 가구/주민 식별을 허용하는 것은 아님."
+    },
+    {
+      "id": "U110-S05",
+      "name": "PopulationSim 0.5.1, Software Implementation",
+      "url": "https://activitysim.github.io/populationsim/software.html",
+      "type": "official documentation",
+      "finding": "list balancing, integerization, 상위 지역/하위 지역 일관성, OR-Tools 등 플랫폼/solver 판본별 edge case 결과 차이",
+      "limit": "외부 구현 설치/실행 없음. 회차 재현을 위해 실제 산출물 고정 필요."
+    },
+    {
+      "id": "U110-S06",
+      "name": "OR-Tools, Assignment as a Minimum Cost Flow Problem",
+      "url": "https://developers.google.com/optimization/flow/assignment_min_cost_flow",
+      "type": "official documentation",
+      "finding": "공급·수요·간선 용량에 따른 제한된 배정 문제; 단순 흐름 모델의 적용 한계",
+      "limit": "해법의 최적화가 균형·재미·현실성을 보증하지 않음. 이번엔 미설치/미실행."
+    },
+    {
+      "id": "U110-S07",
+      "name": "OR-Tools, CP-SAT Solver",
+      "url": "https://developers.google.com/optimization/cp/cp_solver",
+      "type": "official documentation",
+      "finding": "정수 제약과 FEASIBLE/OPTIMAL/INFEASIBLE/UNKNOWN/MODEL_INVALID 결과 구분",
+      "limit": "탐색 예산 초과/UNKNOWN을 불가능 판정으로 취급하지 않음. 제품 의존성 도입 미확정."
+    },
+    {
+      "id": "U110-S08",
+      "name": "SciPy multivariate_hypergeom",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.multivariate_hypergeom.html",
+      "type": "official statistical API documentation",
+      "finding": "유한 모집단에서 복원 없이 n개 선택하는 종류별 수량 모델",
+      "limit": "균일 개체 표본을 전제로 하므로 임의 가중치/시설별 이질적 제약에 그대로 적용하지 않음."
+    }
+  ],
+  "profileRefs": [
+    {
+      "id": "home",
+      "name": "일반 주거",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "convenience",
+      "name": "소형 생활 소매점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "grocery",
+      "name": "식품 소매점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "general-retail",
+      "name": "일반 생활·의류 소매",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "outdoor-retail",
+      "name": "야외활동용품점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "workshop-retail",
+      "name": "생활 수리·공구점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "pharmacy",
+      "name": "가상 약국",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "medical-service",
+      "name": "가상 의료서비스 시설",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "shelter",
+      "name": "가상 지원/공동 거점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "workplace",
+      "name": "일반 업무 공간",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "production",
+      "name": "가상 생산 거점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    },
+    {
+      "id": "transfer",
+      "name": "가상 공급/물류 거점",
+      "source": "facility-distribution-candidates-2026-12-01.json",
+      "originalMeaning": "qualitative eligibility only",
+      "quantitativeSpawnRule": null,
+      "adopted": false
+    }
+  ],
+  "contextRefs": [
+    {
+      "id": "context.hotel",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.hotel"
+      },
+      "originalMode": "conditional_assets",
+      "researchRoute": "운영자가 소유하거나 실제 설치된 개별 자산의 조건부 배정만 검토",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.market",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.market"
+      },
+      "originalMode": "composite_facilities",
+      "researchRoute": "하위 실제 시설·공간의 재고를 참조하고 상위 재고 재생성 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.department",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.department"
+      },
+      "originalMode": "composite_facilities",
+      "researchRoute": "하위 실제 시설·공간의 재고를 참조하고 상위 재고 재생성 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.electronics",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.electronics"
+      },
+      "originalMode": "conditional_assets",
+      "researchRoute": "운영자가 소유하거나 실제 설치된 개별 자산의 조건부 배정만 검토",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.bookshop",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bookshop"
+      },
+      "originalMode": "conditional_assets",
+      "researchRoute": "운영자가 소유하거나 실제 설치된 개별 자산의 조건부 배정만 검토",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.restaurant",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.restaurant"
+      },
+      "originalMode": "conditional_assets",
+      "researchRoute": "운영자가 소유하거나 실제 설치된 개별 자산의 조건부 배정만 검토",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.cafe",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.cafe"
+      },
+      "originalMode": "conditional_assets",
+      "researchRoute": "운영자가 소유하거나 실제 설치된 개별 자산의 조건부 배정만 검토",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.laundry",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.laundry"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.personal-care",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.personal-care"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.dental",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.dental"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.care-centre",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.care-centre"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.public-health",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.public-health"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.school",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.school"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.university",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.university"
+      },
+      "originalMode": "composite_facilities",
+      "researchRoute": "하위 실제 시설·공간의 재고를 참조하고 상위 재고 재생성 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.childcare",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.childcare"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.library",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.library"
+      },
+      "originalMode": "conditional_assets",
+      "researchRoute": "운영자가 소유하거나 실제 설치된 개별 자산의 조건부 배정만 검토",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.civic",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.civic"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.emergency-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.emergency-service"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.community",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.community"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.religious",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.religious"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.sports",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.sports"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.culture",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.culture"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.repair",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.repair"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.parking",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.parking"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.bus-stop",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bus-stop"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.bus-terminal",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bus-terminal"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.rail-station",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.rail-station"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.ferry-terminal",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.ferry-terminal"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.fuel-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.fuel-service"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.charge-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.charge-service"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.utility-service",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.utility-service"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.park",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.park"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.unknown",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.unknown"
+      },
+      "originalMode": "unknown",
+      "researchRoute": "정의/맥락을 추가 확인할 때까지 보류, 0 또는 가능으로 변환하지 않음",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    },
+    {
+      "id": "context.bicycle-rental",
+      "facilityRef": {
+        "kind": "facility",
+        "id": "facility.bicycle-rental"
+      },
+      "originalMode": "service_context",
+      "researchRoute": "서비스 조건/시간창 및 실제 투입물 연결, 일반 취득 재고 자동 부여 금지",
+      "actualStock": null,
+      "appearanceProbability": null,
+      "adopted": false
+    }
+  ],
+  "candidateAlgorithms": [
+    {
+      "id": "U110-A01",
+      "name": "조건부 생성 그룹",
+      "role": "유한 후보 종류/상호 배타 및 공존 선택의 작성",
+      "boundary": "실제 양/권리/접근을 보장하지 않는다."
+    },
+    {
+      "id": "U110-A02",
+      "name": "원천 예산 제한 비복원 배분",
+      "role": "회차별 가상 유한 원천에서 슬롯/실물로 배분",
+      "boundary": "다중 단위와 가중 제약 별도. 모든 시설에 동일 무작위 확률 사용하지 않음."
+    },
+    {
+      "id": "U110-A03",
+      "name": "희소한 역할의 용량 제한 matching / min-cost flow",
+      "role": "일대일 또는 정수 용량·독립 비용의 작은 배정",
+      "boundary": "복합 가구/동시 다중 속성·불가분 묶음 등은 단순 flow로 불충분."
+    },
+    {
+      "id": "U110-A04",
+      "name": "정수 제약 CP-SAT (후순위)",
+      "role": "필요 시 생성 사전 검증/복합 제약의 독립 비교",
+      "boundary": "미해결/시간제한과 불가능 구별, 외부 의존성/재현·결과 저장 검증 전 미채택."
+    },
+    {
+      "id": "U110-A05",
+      "name": "가구 템플릿 + 상한 있는 거친 집계 배분",
+      "role": "가상 인물과 관계/현재 위치/시설 역할의 제한 생성",
+      "boundary": "실제 주민 추정·인구 전수 복제 없음; PopulationSim은 개발용 방법론 참고."
+    }
+  ],
+  "verification": "not_executed"
+}

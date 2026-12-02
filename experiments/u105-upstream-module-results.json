@@ -1,0 +1,125 @@
+{
+  "node": "v22.16.0",
+  "pins": {
+    "yuka": {
+      "src/goal/Think.js": "0ace44379fa071415ee76a491838af02e62dee42",
+      "src/goal/GoalEvaluator.js": "2fcd07bd37e808fb4a5150f791596d31150e1140",
+      "src/goal/CompositeGoal.js": "71d7623c512f13207081abb6fcc50ffd9a2ed8de",
+      "src/goal/Goal.js": "b103b7507df7e626ef21994b3a4590ba3b5ea8a5",
+      "src/core/Logger.js": "cc6a50710cb303e76cf05439520b20f4637b157f",
+      "LICENSE": "ae665aadbb9b0cd884d8d72556dce0689db9a611"
+    },
+    "ensemble": {
+      "ensemble/Volition.js": "ca6532b0e135d3b6aa66432fbfd97daf2b7b30c9",
+      "LICENSE.md": "6a66b66885e58f61a7fc8d70c9f474f31195ab0b"
+    }
+  },
+  "scope": "Exact upstream Yuka goal modules; exact Ensemble Volition with two-API test shim, not full packages.",
+  "tests": [
+    {
+      "name": "Y01: distinct utility rankings agree with reference",
+      "pass": true,
+      "details": [
+        "water",
+        "share",
+        "contact"
+      ]
+    },
+    {
+      "name": "Y02: upstream ties depend on registration order",
+      "pass": true,
+      "details": [
+        "share",
+        "water"
+      ]
+    },
+    {
+      "name": "Y03: adapter normalizes negative scores, filters known constraints and ties",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "Y04: intention retention is adapter policy",
+      "pass": true,
+      "details": {
+        "baseline": 7,
+        "retained": 0
+      }
+    },
+    {
+      "name": "Y05: Think has no autonomous clock; execution is explicitly invoked",
+      "pass": true,
+      "details": 2
+    },
+    {
+      "name": "Y06: upstream JSON requires custom type and owner-reference reconstruction",
+      "pass": true,
+      "details": {
+        "unregisteredEvaluatorCount": 0,
+        "registeredEvaluatorCount": 1
+      }
+    },
+    {
+      "name": "Y07: projection-only input and proposal-only output (authored adapter boundary)",
+      "pass": true,
+      "details": null
+    },
+    {
+      "name": "E01: directional volition and sorted weights",
+      "pass": true,
+      "details": [
+        9,
+        -1
+      ]
+    },
+    {
+      "name": "E02: no matching volition defaults to acceptance",
+      "pass": true,
+      "details": {
+        "accepted": true
+      }
+    },
+    {
+      "name": "E03: raw cache is mutable; not authority-safe",
+      "pass": true,
+      "details": 99
+    },
+    {
+      "name": "E04: concatenated iterator keys collide",
+      "pass": true,
+      "details": {
+        "expectedIndependent": "three",
+        "actual": "two"
+      }
+    },
+    {
+      "name": "E05: getWeight throws for a matching nonzero weight",
+      "pass": true,
+      "details": {
+        "expected": 7,
+        "actual": {
+          "name": "TypeError",
+          "message": "Cannot read properties of undefined (reading 'A')"
+        }
+      }
+    },
+    {
+      "name": "E06: dense ordered pair allocation",
+      "pass": true,
+      "details": {
+        "sizes": [
+          10,
+          100,
+          500
+        ],
+        "pairs": [
+          100,
+          10000,
+          250000
+        ]
+      }
+    }
+  ],
+  "passed": 13,
+  "total": 13
+}

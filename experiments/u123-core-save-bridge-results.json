@@ -1,0 +1,198 @@
+{
+  "research": "U123",
+  "scope": "read-only actual legacy Core save representation bridge; no new save format adopted, no live migration or product changes",
+  "checks": [
+    {
+      "id": "B_roundtrip_prepare",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_publication_without_receipt",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_radio_received",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_stock_consumed",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_item_consumed",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_moved",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_abandoned",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_interrupted",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_stock_observed",
+      "pass": true
+    },
+    {
+      "id": "B_roundtrip_acquired",
+      "pass": true
+    },
+    {
+      "id": "B11_publication_does_not_equal_receipt",
+      "pass": true
+    },
+    {
+      "id": "B12_keep_legacy_radio_charges_not_fabricated_cells",
+      "pass": true
+    },
+    {
+      "id": "B13_aggregate_stock_zero_and_unknown_provenance",
+      "pass": true
+    },
+    {
+      "id": "B14_preserve_consumed_item_absence_no_reconstruction",
+      "pass": true
+    },
+    {
+      "id": "B15_stock_acquisition_counts_preserved",
+      "pass": true
+    },
+    {
+      "id": "B16_source_state_unchanged_and_no_hidden_state_in_legacy_view",
+      "pass": true
+    },
+    {
+      "id": "B17_reject_corrupt_projection",
+      "pass": true
+    },
+    {
+      "id": "B18_legacy_save_unchanged_reject_new_format",
+      "pass": true
+    },
+    {
+      "id": "B19_continuation_parity_actual_core",
+      "pass": true
+    },
+    {
+      "id": "B20_interrupted_retreat_continuation_parity",
+      "pass": true
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "snapshots": [
+    {
+      "name": "prepare",
+      "t": 0,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 2,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 1
+    },
+    {
+      "name": "publication_without_receipt",
+      "t": 20,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 2,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 1
+    },
+    {
+      "name": "radio_received",
+      "t": 30,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 2,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 2
+    },
+    {
+      "name": "stock_consumed",
+      "t": 45,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 2,
+      "lotCount": 7,
+      "lotUnits": 0,
+      "reportCount": 2
+    },
+    {
+      "name": "item_consumed",
+      "t": 5,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 1,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 1
+    },
+    {
+      "name": "moved",
+      "t": 13,
+      "phase": "ACTIVE",
+      "location": "M",
+      "bagCount": 2,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 1
+    },
+    {
+      "name": "abandoned",
+      "t": 0,
+      "phase": "TERMINAL",
+      "location": "H",
+      "bagCount": 2,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 1
+    },
+    {
+      "name": "interrupted",
+      "t": 5,
+      "phase": "ACTIVE",
+      "location": "TRANSIT",
+      "bagCount": 0,
+      "lotCount": 7,
+      "lotUnits": 2,
+      "reportCount": 1
+    },
+    {
+      "name": "stock_observed",
+      "t": 10,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 0,
+      "lotCount": 8,
+      "lotUnits": 4,
+      "reportCount": 1
+    },
+    {
+      "name": "acquired",
+      "t": 15,
+      "phase": "ACTIVE",
+      "location": "H",
+      "bagCount": 1,
+      "lotCount": 8,
+      "lotUnits": 3,
+      "reportCount": 1
+    }
+  ],
+  "sourceCommit": "9ef742744ce7b9f3c82eb79e0c9e81a8e6a4c25b",
+  "sourceBlobs": {
+    "src/simulation/termination.mjs": "b54abaac4d6d89bc0b9f82810fd794fb2be72a90",
+    "src/simulation/contracts.mjs": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+    "src/simulation/core.mjs": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "scenarios/winter-demo.json": "92b7090521100f0b73f389bba15ee586fcf16a83"
+  },
+  "execution": "actual source functions in isolated JavaScript using import/export wrapper; Node CLI/CI not run"
+}

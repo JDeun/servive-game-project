@@ -1,0 +1,2373 @@
+{
+  "schema_version": "0.1",
+  "authored_date": "2026-12-02",
+  "timezone": "Asia/Seoul",
+  "research_id": "U97",
+  "base_commit": "9a81411a6d30bdf4a1f93a4837a2e49dba2498f5",
+  "baseline_coverage_db": {
+    "path": "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.sqlite",
+    "sha256": "7d9d0972577313a8980e25117524a6cb870c696d64d1b8aa5ff7af5ce389bd1a"
+  },
+  "scope": {
+    "epistemic": "H/P with separately attributed F",
+    "runtime_adoption": false,
+    "new_catalogue_definitions": 0,
+    "original_unresolved_rules": 31,
+    "original_unresolved_cells": 1119,
+    "source_decision_overrides": 0,
+    "product_actions_executed": 0,
+    "participants": 0
+  },
+  "common_contract": {
+    "required_authored_inputs": [
+      "실제 대상/부분과 원천 ID",
+      "포함·설치·역할 관계의 종류",
+      "실제 목적지·접근·용량/형태 조건",
+      "물리 조건·권한/동의·행위자 관측의 독립 기록",
+      "원래 기능·내용물/사용자·후속 잔류의 변화",
+      "단계별 시간/입력·부분 완료와 재개 조건"
+    ],
+    "physical_vs_social": "권한 부족을 보편적인 물리 불가능으로 변환하지 않는다. 무단 행동의 허용 범위와 실제 권리/동의·목격/손실의 결과는 별도로 작성한다.",
+    "information_boundary": "작성자가 아는 실제 자산/잔량/관계는 인물의 관측 결과가 아니다. 선택 화면에는 해당 인물에게 확인된 정보·추정 범위·미확인만 제시하는 후보다.",
+    "progress_boundary": "개별 이전/변형이 완료된 사실과 요청 전체의 성공을 구별한다. 이미 지출한 시간/소모를 자동 환불하지 않으며 현재 조건에서 재개한다.",
+    "general_parameters": {
+      "time": null,
+      "effort": null,
+      "yield": null,
+      "failure_probability": null,
+      "tool_wear": null
+    },
+    "paper_units": "시간 구간·질량 토큰·재료/물 예산은 사례 안에서만 비교하는 합성값이다. 분/초, kg, 실물 수율/용량 또는 원작 수치로 환산하지 않는다.",
+    "residue_representation": "잔해는 이번 연구의 장소 상태와 원천 장부다. 새 카탈로그 품목이나 자동 회수 가능한 재료를 생성하지 않는다.",
+    "unknown_handling": "미작성·미관측·개체 부재·물리적 부적합·범위 제외를 구분한다. null은 0 또는 성공을 뜻하지 않는다."
+  },
+  "sources": [
+    {
+      "id": "U97-S01",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/doc/JSON/ITEM.md",
+      "revision": "27939e29b8b4ddc081490d9f51de59a459c88df6",
+      "read_scope": "Containers,665–710",
+      "epistemic": "F",
+      "confirmed": "총 내용량·중량, 개별 입구조건, 외형의 가변 여부, 액체수용·개방상태·인출소요를 별도 필드로 정의",
+      "reuse": "기존 CDDA 판본의 다른 문서 범위 추가 확인",
+      "not_confirmed": "우리 과제의 계수·물성·실행·보존 검증"
+    },
+    {
+      "id": "U97-S02",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/doc/JSON/JSON_INFO.md",
+      "revision": "27939e29b8b4ddc081490d9f51de59a459c88df6",
+      "read_scope": "map_bash_info/map_deconstruct_info,3785–3878",
+      "epistemic": "F",
+      "confirmed": "변형 후 지형/가구와 별도 물품 출력 필드를 구분",
+      "reuse": "기존 CDDA 판본의 다른 문서 범위 추가 확인",
+      "not_confirmed": "우리 공간별 적합성·실제 잔해/회수 수율"
+    },
+    {
+      "id": "U97-S03",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/27939e29b8b4ddc081490d9f51de59a459c88df6/src/activity_actor.cpp",
+      "revision": "27939e29b8b4ddc081490d9f51de59a459c88df6",
+      "read_scope": "unload_activity_actor::unload,4008–4049",
+      "epistemic": "static_code_interpretation",
+      "confirmed": "내용물 인도/놓기 결과에 따라 기존 내용물 제거·봉인/내용물·질량 관련 처리를 수행하는 경로 판독",
+      "reuse": "U95-S04와 같은 파일의 다른 구간; 독립 신규 프로젝트 근거로 중복 계산하지 않음",
+      "not_confirmed": "실행·원자성·동시성·저장 안전"
+    },
+    {
+      "id": "U97-S04",
+      "url": "https://hinterlandforums.com/forums/topic/45737-part-six-setting-expectations-around-safehouse-customization-spoilers/",
+      "revision": "2024-11-15 developer preview",
+      "read_scope": "Break Down/Destroy and nonempty container restrictions",
+      "epistemic": "F_about_developer_description",
+      "confirmed": "일반 분해의 자원 회수와 빠른 제거/회수없음, 수납물 사전 인출을 개발자가 설명",
+      "reuse": "U95-S01 재사용·검색 반환의 공식 원문 재확인; 직접 열기는403",
+      "not_confirmed": "최신 게임 동작·취소·수율/시간·실제 플레이"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "U97-OC01",
+      "title": "실제로 존재하는 내용물의 선택 인출",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "relocate"
+      ],
+      "applies_only_when": [
+        "실제 용기/세트와 인출할 자식 개체/부분이 명시됨",
+        "인출 대상이 분해 재료나 추정 부품이 아님"
+      ],
+      "preconditions": [
+        "출입·열림/봉인·꺼내기 조건과 실제 인도 목적지",
+        "목적지의 현재 적재/형태·수용 조건",
+        "일괄 요청이면 개별 이전 순서·부분 완료 기준"
+      ],
+      "authored_results": [
+        "완료한 자식의 직접 부모/위치만 이전",
+        "내용물을 재료 회수 보상으로 복제하지 않음",
+        "남은 구성에서 가능한 세트 기능을 다시 구분",
+        "다시 열기·닫기나 화면 전환으로 빠진 구성품을 재생성하지 않음"
+      ],
+      "interruption_and_failure": [
+        "다음 물건이 막혀도 이미 이전한 물건/시간은 유지",
+        "아직 인출하지 않은 물건은 원래 부모에 남음",
+        "세트의 실제 구성표가 없으면 인출 출력은 미정"
+      ],
+      "does_not_resolve": [
+        "키트 전체의 재료 분해 수율",
+        "모든 키트에 공통인 구성품",
+        "원자성·동시성·저장 구현"
+      ],
+      "source_ids": [
+        "U97-S01",
+        "U97-S03"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    },
+    {
+      "id": "U97-OC02",
+      "title": "내용물을 포함한 중첩 용기 이동",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "relocate",
+        "clear_space"
+      ],
+      "applies_only_when": [
+        "용기와 자손의 실제 포함 관계가 알려진 작성 상태",
+        "용기를 내용물과 함께 옮기는 과제"
+      ],
+      "preconditions": [
+        "본체와 자손을 한 번씩 더한 운반 부담",
+        "외형·개구부·경로 및 받는 장소 조건",
+        "개방·고정 상태와 필요시 내용물 유지/유출의 명시 결과"
+      ],
+      "authored_results": [
+        "용기 자체의 직접 부모/위치 변경",
+        "내부 물건의 직접 부모는 같은 용기",
+        "총 내부 용량·외형 크기·진입 조건을 별개로 유지",
+        "원래 공간의 목적별 사용 가능과 목적지 점유를 함께 기록"
+      ],
+      "interruption_and_failure": [
+        "시작 전 통과 불가면 이전 없음; 이미 쓴 조사/준비 시간은 별도",
+        "이동 중 중단 위치·내부 상태는 과제별 작성",
+        "정량 계측을 하지 않았다면 숨은 내용물을 정확한 질량/설명으로 노출하지 않음"
+      ],
+      "does_not_resolve": [
+        "모든 용기 이동의 유출 확률",
+        "가방 격자/경로 구현",
+        "전 대상의 현실 형상 모델"
+      ],
+      "source_ids": [
+        "U97-S01"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    },
+    {
+      "id": "U97-OC03",
+      "title": "실제 결합 부품의 해제와 기능 기여 종료",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "release_recover",
+        "relocate"
+      ],
+      "applies_only_when": [
+        "본체와 별도로 식별한 실제 부품/결합이 있음",
+        "해당 개체에 비파괴 해제 가능 조건이 명시됨"
+      ],
+      "preconditions": [
+        "해제할 결합·필요 기능/도구·공간과 회수 목적지",
+        "부품 내부 물건과 이를 사용하는 기능/예약/사람의 처리",
+        "본체의 독립 기능과 부품 의존 기능의 구분"
+      ],
+      "authored_results": [
+        "같은 부품 ID/사용 상태를 유지하며 결합 해제",
+        "본체에서 해당 부품이 주던 기능 기여 종료",
+        "부품 자체 수납이 유지되는 과제에서는 내부 자식도 그대로 유지",
+        "본체의 나머지 기능·충전량·고장·권리를 초기화하지 않음"
+      ],
+      "interruption_and_failure": [
+        "현재 연결이 이미 풀렸다면 같은 해제 결과를 재지급하지 않음",
+        "과거 예약/보고가 기능을 되살리지 않음",
+        "실제 부품이 없는 추상 기능에 대해서는 회수품 생성 없음"
+      ],
+      "does_not_resolve": [
+        "차량39종의 실제 탈거 방법",
+        "추상 냉각 기능의 부품화",
+        "의료/고위험 장비 해체 절차",
+        "부품 수리·일반 해제율"
+      ],
+      "source_ids": [
+        "U97-S02"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    },
+    {
+      "id": "U97-OC04",
+      "title": "내용물 소비 후 원래 포장의 상태 보존",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "original_use"
+      ],
+      "applies_only_when": [
+        "원래 포장 실체와 내용물 잔량이 작성됨",
+        "이번 후보는 같은 병입수 개체의 빈 상태를 유지하는 방식"
+      ],
+      "preconditions": [
+        "소비하는 것은 물인지 포장 재질인지 구분",
+        "부분 소비·잔량·포장 손상/사용 이력 명시"
+      ],
+      "authored_results": [
+        "물의 실제 소비분만 감소",
+        "잔량0에서 같은 원천의 빈 포장 상태 유지",
+        "포장 회수 보상이나 별도 재사용 물통을 추가 지급하지 않음",
+        "재충전·다른 내용물 수용·세척/적합성은 별도 과제"
+      ],
+      "interruption_and_failure": [
+        "소비 중단이면 남은 물과 동일 포장을 유지",
+        "다시 빈 상태를 확인해도 새 용기를 생성하지 않음"
+      ],
+      "does_not_resolve": [
+        "water-container.bottle로 자동 변환",
+        "모든 포장 형태의 재사용 적합성",
+        "플라스틱 등 재료 분해 출력"
+      ],
+      "source_ids": [
+        "U97-S01"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    },
+    {
+      "id": "U97-OC05",
+      "title": "원형 파괴와 후속 잔류 상태",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "destroy_clear"
+      ],
+      "applies_only_when": [
+        "연구의 명시된 빈 골판지 상자 사례",
+        "원형 상실·출력/잔류·주변 결과를 별도 작성"
+      ],
+      "preconditions": [
+        "현재 내용물/사람·설치 관계의 처리 확인",
+        "영향 장소·시간/부담·작업 조건",
+        "후속 잔류가 차지하는 장소/형태와 처리 여부"
+      ],
+      "authored_results": [
+        "원형 기능 종료와 이력을 기록",
+        "회수 가능한 출력과 미회수 잔류를 별개로 기록",
+        "파괴만으로 통행·수면·작업·보관 성공을 일괄 부여하지 않음",
+        "같은 원천에서 파괴 후 온전한 물건의 분해 보상을 다시 지급하지 않음"
+      ],
+      "interruption_and_failure": [
+        "첫 변형 뒤 중단하면 원형 기능을 자동 복원하지 않음",
+        "진행률/손실 합계가 잔해의 위치를 대신하지 않음"
+      ],
+      "does_not_resolve": [
+        "258개 미정 파괴의 일괄 허용",
+        "건물 철거/위험물 처리",
+        "현실의 잔해 안전·파괴 수율"
+      ],
+      "source_ids": [
+        "U97-S02",
+        "U97-S04"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    },
+    {
+      "id": "U97-OC06",
+      "title": "잔해의 실제 이동과 목적별 공간 사용",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "clear_space",
+        "relocate"
+      ],
+      "applies_only_when": [
+        "실제 잔류의 원천·위치·점유 및 옮기는 과제가 작성됨",
+        "사용하려는 공간 과제와 기준이 명시됨"
+      ],
+      "preconditions": [
+        "수거/이동 수단·경로·다음 수용 장소의 현재 조건",
+        "목표가 통행·큰 짐 이동·수면·작업 중 무엇인지 명시",
+        "잔해 일부만 옮길 때 남는 위치/형태"
+      ],
+      "authored_results": [
+        "실제로 옮긴 잔류만 목적지로 이동",
+        "원래 장소와 목적지 각각의 점유/사용 조건 갱신",
+        "미회수라는 장부와 물리적 위치를 구분",
+        "공간 결과는 목적별로 기록; 단일 cleared 참값으로 일반화하지 않음"
+      ],
+      "interruption_and_failure": [
+        "목적지가 가득 차면 아직 옮기지 않은 잔류는 원래 위치",
+        "준비/부분 작업 비용과 남은 잔류를 보존",
+        "현재 조건 재확인 후 남은 것만 이동"
+      ],
+      "does_not_resolve": [
+        "최종 폐기 서비스/무한 수용량",
+        "미회수 잔해에서 자동 추가 재료 지급",
+        "현실적 안전 판정"
+      ],
+      "source_ids": [
+        "U97-S02",
+        "U97-S04"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    },
+    {
+      "id": "U97-OC07",
+      "title": "점유 해소 후 텐트 설치 해제",
+      "epistemic": "H",
+      "status": "authored_candidate",
+      "runtime_adoption": false,
+      "action_axes": [
+        "release_recover",
+        "relocate"
+      ],
+      "applies_only_when": [
+        "명시된 휴대 설치형 텐트 개체",
+        "그 텐트의 설치 관계와 현재 사용자/물건이 작성됨"
+      ],
+      "preconditions": [
+        "사람·물건의 실제 이동과 다음 장소/돌봄·거처 조건",
+        "접기/운반/수용 및 설치 부속품의 실제 존재",
+        "현재 젖음·손상·고정재와 이미 소비된 부분"
+      ],
+      "authored_results": [
+        "동일 텐트를 설치 상태에서 운반 상태로 전환",
+        "기존 장소의 텐트 의존 거처 기능 종료",
+        "사람/물건을 텐트 수납품으로 자동 변환하거나 삭제하지 않음",
+        "젖음·손상·시간·사용 이력 유지"
+      ],
+      "interruption_and_failure": [
+        "아직 점유한 사람이 있으면 이번 포장 과제의 완료 조건 미충족",
+        "부분 해제 상태에서 중단하면 그 상태와 실제 남은 거처 기능을 명시",
+        "다른 인물의 과거 거처 보고는 관측 전 자동 갱신하지 않음"
+      ],
+      "does_not_resolve": [
+        "18건물 형태/17구역의 즉시 이동",
+        "모든 텐트의 구성 부품/접기 시간",
+        "강제퇴거 정책이나 사람 선택 규칙"
+      ],
+      "source_ids": [
+        "U97-S04"
+      ],
+      "cost_parameters": {
+        "preparation": null,
+        "work": null,
+        "transport": null,
+        "consumables": null,
+        "failure_probability": null
+      }
+    }
+  ],
+  "target_bindings": [
+    {
+      "contract_id": "U97-OC01",
+      "target": {
+        "kind": "item_variant",
+        "id": "aid-kit.basic"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 구성/내용물이 작성된 개체의 인출. 재료 분해/설치물 회수 미정을 변경하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC01",
+      "target": {
+        "kind": "item_variant",
+        "id": "field-meal.heating-set"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 구성/내용물이 작성된 개체의 인출. 재료 분해/설치물 회수 미정을 변경하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC01",
+      "target": {
+        "kind": "item_variant",
+        "id": "field-meal.ready-set"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 구성/내용물이 작성된 개체의 인출. 재료 분해/설치물 회수 미정을 변경하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC01",
+      "target": {
+        "kind": "item_variant",
+        "id": "field-meal.reconstitution-set"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 구성/내용물이 작성된 개체의 인출. 재료 분해/설치물 회수 미정을 변경하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC01",
+      "target": {
+        "kind": "item_variant",
+        "id": "maintenance.sewing"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 구성/내용물이 작성된 개체의 인출. 재료 분해/설치물 회수 미정을 변경하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC01",
+      "target": {
+        "kind": "item_variant",
+        "id": "storage-box.box"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 구성/내용물이 작성된 개체의 인출. 재료 분해/설치물 회수 미정을 변경하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "carry-bag.daypack"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "carry-bag.duffel"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "carry-bag.field-pack"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "carry-bag.hiking"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "carry-bag.suitcase"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "carry-bag.tote"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "cookware.vessel"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "preservation.container"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "storage-box.box"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "storage-box.cooler"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "storage-box.food-box"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "water-container.bottle"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "water-container.collapsible"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC02",
+      "target": {
+        "kind": "item_variant",
+        "id": "water-container.tank"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "현재 실제 용기/포함 관계·입구/경로·부담/상태를 별도 작성해야 하는 후보. 전원/냉장·임의 수용 기능은 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC03",
+      "target": {
+        "kind": "item_variant",
+        "id": "midlayer.detachable-liner"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "명시된 실제 부품/결합에만 적용. 일반 수리·모든 설치 관계/차량 탈거 완료 아님."
+    },
+    {
+      "contract_id": "U97-OC03",
+      "target": {
+        "kind": "item_variant",
+        "id": "outerwear.field-shell"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "명시된 실제 부품/결합에만 적용. 일반 수리·모든 설치 관계/차량 탈거 완료 아님."
+    },
+    {
+      "contract_id": "U97-OC03",
+      "target": {
+        "kind": "item_variant",
+        "id": "parts.specific"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "명시된 실제 부품/결합에만 적용. 일반 수리·모든 설치 관계/차량 탈거 완료 아님."
+    },
+    {
+      "contract_id": "U97-OC03",
+      "target": {
+        "kind": "vehicle_variant",
+        "id": "vehicle.cart-human"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "P06의 실제 수납 모듈이 따로 작성된 개체에 한정. 모든 카트의 부품을 생성하지 않는다."
+    },
+    {
+      "contract_id": "U97-OC04",
+      "target": {
+        "kind": "item_variant",
+        "id": "bottled-water.200ml"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "같은 실제 원래 포장의 빈 상태 후보. 종별 포장/재사용 기능·재료 분해 미정은 유지."
+    },
+    {
+      "contract_id": "U97-OC04",
+      "target": {
+        "kind": "item_variant",
+        "id": "bottled-water.500ml"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "같은 실제 원래 포장의 빈 상태 후보. 종별 포장/재사용 기능·재료 분해 미정은 유지."
+    },
+    {
+      "contract_id": "U97-OC04",
+      "target": {
+        "kind": "item_variant",
+        "id": "bottled-water.1l"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "같은 실제 원래 포장의 빈 상태 후보. 종별 포장/재사용 기능·재료 분해 미정은 유지."
+    },
+    {
+      "contract_id": "U97-OC04",
+      "target": {
+        "kind": "item_variant",
+        "id": "bottled-water.2l"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "같은 실제 원래 포장의 빈 상태 후보. 종별 포장/재사용 기능·재료 분해 미정은 유지."
+    },
+    {
+      "contract_id": "U97-OC05",
+      "target": {
+        "kind": "item_variant",
+        "id": "storage-box.box"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "명시된 빈 골판지 사례만. 모든 상자나258미정 파괴의 가능 판정 아님."
+    },
+    {
+      "contract_id": "U97-OC06",
+      "target": {
+        "kind": "building_zone",
+        "id": "zone.storage"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "잔해는 실제 원천/위치로 위임. 공간 정의 자체가 회수 재료가 아니다."
+    },
+    {
+      "contract_id": "U97-OC07",
+      "target": {
+        "kind": "item_variant",
+        "id": "bedding.tent"
+      },
+      "binding_status": "conditional_research_scope_only",
+      "boundary": "실제 점유·설치·고정재·회수 상태가 작성된 텐트에 한정."
+    }
+  ],
+  "paper_cases": [
+    {
+      "id": "U97-P01",
+      "title": "키트 일부 인출 후 목적지 부족",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC01"
+      ],
+      "snapshots": [
+        {
+          "id": "initial",
+          "elapsed_ticks": 0,
+          "assets": {
+            "K1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "aid-kit.basic"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "shelf",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "composition_complete": true
+              }
+            },
+            "G1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "first-aid-tool.shears"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "K1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            },
+            "D1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "dressing.roll"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "K1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "destination": {
+            "capacity_tokens": 1,
+            "occupied_tokens": 0
+          }
+        },
+        {
+          "id": "first_completed",
+          "elapsed_ticks": 1,
+          "assets": {
+            "K1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "aid-kit.basic"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "shelf",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "composition_complete": false
+              }
+            },
+            "G1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "first-aid-tool.shears"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "receiving_slot",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            },
+            "D1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "dressing.roll"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "K1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "destination": {
+            "capacity_tokens": 1,
+            "occupied_tokens": 1
+          },
+          "completed_transfers": [
+            "G1"
+          ]
+        },
+        {
+          "id": "second_blocked",
+          "elapsed_ticks": 2,
+          "assets": {
+            "K1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "aid-kit.basic"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "shelf",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "composition_complete": false
+              }
+            },
+            "G1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "first-aid-tool.shears"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "receiving_slot",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            },
+            "D1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "dressing.roll"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "K1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "destination": {
+            "capacity_tokens": 1,
+            "occupied_tokens": 1
+          },
+          "completed_transfers": [
+            "G1"
+          ],
+          "pending": [
+            "D1"
+          ]
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/D1/parent_id",
+          "expected": "K1"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/G1/place_id",
+          "expected": "receiving_slot"
+        },
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/1/assets",
+            "/snapshots/2/assets"
+          ]
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/K1/state/composition_complete",
+          "expected": false
+        }
+      ],
+      "notes": [
+        "구성은 이 합성 키트 개체에만 작성했다. 실제 제품이나 모든 기초 돌봄 세트의 구성/의료 효과가 아니다.",
+        "두 번째 구간은 확인/준비에 사용한 가상 시간이다. 재료 분해 출력은 없다."
+      ],
+      "authored_space_units": {
+        "unit": "case_only_receiving_slot",
+        "capacity": 1,
+        "each_selected_item_requires": 1,
+        "physical_volume_conversion": null
+      }
+    },
+    {
+      "id": "U97-P02",
+      "title": "중첩 상자 이동의 질량·외형·자손",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC02"
+      ],
+      "snapshots": [
+        {
+          "id": "initial",
+          "elapsed_ticks": 0,
+          "assets": {
+            "P1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "carry-bag.daypack"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "origin",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": 1,
+              "state": {}
+            },
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "P1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 2,
+              "state": {
+                "shape": "large_opening_required",
+                "closed": true
+              }
+            },
+            "N1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "C1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 1,
+              "state": {}
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.500ml"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "C1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 2,
+              "state": {}
+            }
+          },
+          "route": {
+            "opening_matches": false
+          }
+        },
+        {
+          "id": "narrow_route_blocked",
+          "elapsed_ticks": 1,
+          "assets": {
+            "P1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "carry-bag.daypack"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "origin",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": 1,
+              "state": {}
+            },
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "P1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 2,
+              "state": {
+                "shape": "large_opening_required",
+                "closed": true
+              }
+            },
+            "N1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "C1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 1,
+              "state": {}
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.500ml"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "C1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 2,
+              "state": {}
+            }
+          },
+          "route": {
+            "opening_matches": false
+          }
+        },
+        {
+          "id": "suitable_route_completed",
+          "elapsed_ticks": 3,
+          "assets": {
+            "P1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "carry-bag.daypack"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "origin",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": 1,
+              "state": {}
+            },
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "destination",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": 2,
+              "state": {
+                "shape": "large_opening_required",
+                "closed": true
+              }
+            },
+            "N1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "C1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 1,
+              "state": {}
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.500ml"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "C1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": 2,
+              "state": {}
+            }
+          },
+          "route": {
+            "opening_matches": true
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/assets",
+            "/snapshots/1/assets"
+          ]
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/N1/parent_id",
+          "expected": "C1"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/W1/parent_id",
+          "expected": "C1"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/C1/place_id",
+          "expected": "destination"
+        },
+        {
+          "kind": "subtree_mass",
+          "snapshot_id": "initial",
+          "root_id": "C1",
+          "expected": 5
+        },
+        {
+          "kind": "subtree_mass",
+          "snapshot_id": "suitable_route_completed",
+          "root_id": "C1",
+          "expected": 5
+        }
+      ],
+      "notes": [
+        "합성 질량 토큰은 kg이 아니다. 상자 2+내용물 1+2=5이고, 그 합계를 자손과 다시 합산하지 않는다.",
+        "작성이 아는 값은 UI 공개값이 아니다. 관측되지 않은 내용물의 정확한 질량/정체를 자동 노출하지 않는다."
+      ]
+    },
+    {
+      "id": "U97-P03",
+      "title": "물 소비 뒤 같은 포장 남기기",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC04"
+      ],
+      "snapshots": [
+        {
+          "id": "initial",
+          "elapsed_ticks": 0,
+          "assets": {
+            "B1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.500ml"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "hand",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "water_remaining": 2,
+                "package_state": "original",
+                "reuse_suitability": "unassessed"
+              }
+            }
+          },
+          "ledgers": {
+            "water": {
+              "remaining": 2,
+              "consumed": 0
+            }
+          }
+        },
+        {
+          "id": "partial",
+          "elapsed_ticks": 1,
+          "assets": {
+            "B1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.500ml"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "hand",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "water_remaining": 1,
+                "package_state": "original",
+                "reuse_suitability": "unassessed"
+              }
+            }
+          },
+          "ledgers": {
+            "water": {
+              "remaining": 1,
+              "consumed": 1
+            }
+          }
+        },
+        {
+          "id": "empty",
+          "elapsed_ticks": 2,
+          "assets": {
+            "B1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.500ml"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "hand",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "water_remaining": 0,
+                "package_state": "empty_original",
+                "reuse_suitability": "unassessed"
+              }
+            }
+          },
+          "ledgers": {
+            "water": {
+              "remaining": 0,
+              "consumed": 2
+            }
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/assets/B1/definition",
+            "/snapshots/2/assets/B1/definition"
+          ]
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/B1/state/package_state",
+          "expected": "empty_original"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/B1/state/reuse_suitability",
+          "expected": "unassessed"
+        }
+      ],
+      "notes": [
+        "물2는 사례 예산이며 500mL를2로 환산한 실제 계수가 아니다.",
+        "빈 포장은 새 카탈로그 정의가 아니라 기존 개체의 상태다. 재사용 물통으로 바꾸거나 빈병 보상을 추가하지 않는다."
+      ],
+      "ledger_budgets": {
+        "water": 2
+      }
+    },
+    {
+      "id": "U97-P04",
+      "title": "탈착 내피와 본체의 기능 기여",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC03"
+      ],
+      "snapshots": [
+        {
+          "id": "installed",
+          "elapsed_ticks": 0,
+          "assets": {
+            "J1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "outerwear.field-shell"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "wearing",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "base_functions": [
+                  "outer_cover"
+                ]
+              }
+            },
+            "L1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "midlayer.detachable-liner"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "J1",
+              "relation": "installed",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "wet": true,
+                "wear": "used"
+              }
+            }
+          },
+          "dependent_functions": {
+            "J1_liner_insulation": true
+          }
+        },
+        {
+          "id": "released",
+          "elapsed_ticks": 1,
+          "assets": {
+            "J1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "outerwear.field-shell"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "wearing",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "base_functions": [
+                  "outer_cover"
+                ]
+              }
+            },
+            "L1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "midlayer.detachable-liner"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "carried_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "wet": true,
+                "wear": "used"
+              }
+            }
+          },
+          "dependent_functions": {
+            "J1_liner_insulation": false
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/assets/L1/state",
+            "/snapshots/1/assets/L1/state"
+          ]
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/dependent_functions/J1_liner_insulation",
+          "expected": false
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/assets/J1/state/base_functions",
+          "expected": [
+            "outer_cover"
+          ]
+        }
+      ],
+      "notes": [
+        "해제 가능·호환 결합을 이 두 가상 개체에 작성했다. 모든 필드 재킷의 실제 제품 호환성을 뜻하지 않는다.",
+        "내피를 따로 입을 수 있는지나 정량 보온 효과는 이 결과에서 생성하지 않는다."
+      ]
+    },
+    {
+      "id": "U97-P05",
+      "title": "점유를 옮긴 뒤 텐트 접기",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC01",
+        "U97-OC07"
+      ],
+      "snapshots": [
+        {
+          "id": "occupied",
+          "elapsed_ticks": 0,
+          "assets": {
+            "T1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bedding.tent"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "camp",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "form": "deployed",
+                "wet": true
+              }
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.1l"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "T1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "people": {
+            "A1": "T1"
+          },
+          "active_shelter": true,
+          "other_actor_report": {
+            "at_tick": 0,
+            "shelter_available": true
+          }
+        },
+        {
+          "id": "vacated",
+          "elapsed_ticks": 1,
+          "assets": {
+            "T1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bedding.tent"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "camp",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "form": "deployed",
+                "wet": true
+              }
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.1l"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "carried_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "people": {
+            "A1": "alternate_shelter"
+          },
+          "active_shelter": true,
+          "other_actor_report": {
+            "at_tick": 0,
+            "shelter_available": true
+          }
+        },
+        {
+          "id": "packed",
+          "elapsed_ticks": 3,
+          "assets": {
+            "T1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bedding.tent"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "carried_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "form": "packed",
+                "wet": true
+              }
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.1l"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "carried_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "people": {
+            "A1": "alternate_shelter"
+          },
+          "active_shelter": false,
+          "other_actor_report": {
+            "at_tick": 0,
+            "shelter_available": true
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/active_shelter",
+          "expected": false
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/T1/state/wet",
+          "expected": true
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/people/A1",
+          "expected": "alternate_shelter"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/assets/W1/place_id",
+          "expected": "carried_storage"
+        },
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/other_actor_report",
+            "/snapshots/2/other_actor_report"
+          ]
+        }
+      ],
+      "notes": [
+        "대체 거처와 동의/이동은 이 사례의 명시 조건이며 텐트 회수 명령이 자동으로 사람을 이동시키지 않는다.",
+        "관측하지 않은 다른 인물의 과거 보고를 실제 기능 상태와 구분한다."
+      ]
+    },
+    {
+      "id": "U97-P06",
+      "title": "실제 수납 모듈과 추상 기능의 경계",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC02",
+        "U97-OC03"
+      ],
+      "snapshots": [
+        {
+          "id": "installed",
+          "elapsed_ticks": 0,
+          "assets": {
+            "V1": {
+              "definition": {
+                "kind": "vehicle_variant",
+                "id": "vehicle.cart-human"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "yard",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "base_cargo_capacity": 1
+              }
+            },
+            "M1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "parts.specific"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "V1",
+              "relation": "installed",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "declared_role": "detachable_storage",
+                "own_cargo_capacity": 2
+              }
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.2l"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "M1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "host_cargo_capacity": 3
+        },
+        {
+          "id": "module_released",
+          "elapsed_ticks": 2,
+          "assets": {
+            "V1": {
+              "definition": {
+                "kind": "vehicle_variant",
+                "id": "vehicle.cart-human"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "yard",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "base_cargo_capacity": 1
+              }
+            },
+            "M1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "parts.specific"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "receiving_ground",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "declared_role": "detachable_storage",
+                "own_cargo_capacity": 2
+              }
+            },
+            "W1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "bottled-water.2l"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": "M1",
+              "relation": "contained",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "host_cargo_capacity": 1
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/assets/W1/parent_id",
+          "expected": "M1"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/assets/M1/place_id",
+          "expected": "receiving_ground"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/host_cargo_capacity",
+          "expected": 1
+        },
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/assets/W1",
+            "/snapshots/1/assets/W1"
+          ]
+        }
+      ],
+      "notes": [
+        "모듈은 이 수동 카트 개체에만 따로 작성한 parts.specific 실물 후보다. 모든 카트의 구성/기능에 상속하지 않는다.",
+        "냉장고의 component.active-cold-storage는 기능 정의다. 실제 부품 개체/관계가 없으면 해제 요청으로 부품이나 냉각 능력을 지급하지 않는다."
+      ],
+      "abstract_counterexample": {
+        "target": {
+          "kind": "item_component",
+          "id": "component.active-cold-storage"
+        },
+        "actual_component_id": null,
+        "request_result": "unresolved_no_physical_output",
+        "created_assets": 0
+      }
+    },
+    {
+      "id": "U97-P07",
+      "title": "빠른 파괴와 회수의 목적별 비교",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC05",
+        "U97-OC06"
+      ],
+      "snapshots": [
+        {
+          "id": "prepared_empty",
+          "elapsed_ticks": 1,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "floor",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": "storage"
+              }
+            },
+            "N0": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "declared_other_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 4,
+              "usable": 0,
+              "residue": 0
+            }
+          },
+          "residues": [],
+          "space": {
+            "walk": false,
+            "large_load": false,
+            "sleep": false
+          }
+        },
+        {
+          "id": "destroyed_branch",
+          "elapsed_ticks": 2,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            },
+            "N0": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "declared_other_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 0,
+              "residue": 4
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "floor",
+              "allocation": 4,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "scattered_irregular"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": false,
+            "sleep": false
+          }
+        },
+        {
+          "id": "destroyed_and_cleared_branch",
+          "elapsed_ticks": 4,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            },
+            "N0": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "declared_other_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 0,
+              "residue": 4
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "waste_bay",
+              "allocation": 4,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "scattered_irregular"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": true,
+            "sleep": true
+          }
+        },
+        {
+          "id": "salvaged_branch",
+          "elapsed_ticks": 4,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            },
+            "F1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "recovered-material.paper-fragment"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "floor",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "source_id": "C1",
+                "authored_quantity": 3,
+                "unit_domain": "paper",
+                "bundled_for_transport": true
+              }
+            },
+            "N0": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "declared_other_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 3,
+              "residue": 1
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "floor",
+              "allocation": 1,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "sorted_small_residue"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": false,
+            "sleep": false
+          }
+        },
+        {
+          "id": "salvaged_and_cleared_branch",
+          "elapsed_ticks": 5,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            },
+            "F1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "recovered-material.paper-fragment"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "material_store",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "source_id": "C1",
+                "authored_quantity": 3,
+                "unit_domain": "paper",
+                "bundled_for_transport": true
+              }
+            },
+            "N0": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "paper-record.map"
+              },
+              "physical": true,
+              "owner_subject_id": "H1",
+              "place_id": "declared_other_storage",
+              "parent_id": null,
+              "relation": "located",
+              "intrinsic_mass_tokens": null,
+              "state": {}
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 3,
+              "residue": 1
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "waste_bay",
+              "allocation": 1,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "sorted_small_residue"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": true,
+            "sleep": true
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/space/walk",
+          "expected": true
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/space/sleep",
+          "expected": false
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/space/sleep",
+          "expected": true
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/assets/C1/physical",
+          "expected": false
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/residues/0/place_id",
+          "expected": "waste_bay"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/4/ledgers/paper/usable",
+          "expected": 3
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/4/assets/F1/place_id",
+          "expected": "material_store"
+        },
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/assets/N0",
+            "/snapshots/1/assets/N0",
+            "/snapshots/2/assets/N0",
+            "/snapshots/3/assets/N0",
+            "/snapshots/4/assets/N0"
+          ]
+        }
+      ],
+      "notes": [
+        "각 분기는 같은 초기 조건의 독립 대안이다. 여러 스냅샷의 자원/시간을 누적 합산하지 않는다.",
+        "수면 가능은 장소 조건에 한정한 합성 결과이며 실제 안전·기상·신체 상태 전체의 성공이 아니다.",
+        "U95의2/4구간은 당시 작성 조건 이력이다. 이번4/5구간은 같은 수면 공간 목표까지 후속 이동을 추가한 별도 사례다."
+      ],
+      "ledger_budgets": {
+        "paper": 4
+      },
+      "authored_costs": {
+        "shared_content_preparation": 1,
+        "destruction_work": 1,
+        "destruction_residue_transport": 2,
+        "salvage_work": 3,
+        "salvage_output_and_residue_transport": 1
+      },
+      "alternative_paths": [
+        [
+          "prepared_empty",
+          "destroyed_branch",
+          "destroyed_and_cleared_branch"
+        ],
+        [
+          "prepared_empty",
+          "salvaged_branch",
+          "salvaged_and_cleared_branch"
+        ]
+      ],
+      "initial_contents_disposition": {
+        "C1_empty": true,
+        "prior_children": [
+          "N0"
+        ],
+        "actual_destination": "declared_other_storage",
+        "not_in_material_budget": true
+      },
+      "cost_sensitivity": {
+        "meaning": "합성 시간의 선택 의존성을 표시한다. 원작/현실의 보편 순위가 아니다.",
+        "formula": "destruction_total = 2 + destruction_transport; salvage_total = 4 + salvage_transport",
+        "authored_alternatives": [
+          {
+            "destruction_transport": 2,
+            "salvage_transport": 1,
+            "destruction_total": 4,
+            "salvage_total": 5
+          },
+          {
+            "destruction_transport": 4,
+            "salvage_transport": 1,
+            "destruction_total": 6,
+            "salvage_total": 5
+          }
+        ],
+        "conditions": "본 사례의 파괴 잔류는 흩어진 형상, 회수 출력은 옮길 묶음과 소량 잔류로 작성했다. 형태/수거 조건을 바꾸면 운반 시간도 다시 작성한다."
+      },
+      "reused_process_refs": [
+        {
+          "source_path": "docs/research-data/repurposing-materials-and-processes-v0.1-2026-12-02.json",
+          "process_id": "process.paper-fragments",
+          "scope": "U95의 명시 골판지 입력/종이 출력 계약을 재사용하고 이번에는 결과/잔류 이동과 최종 공간 목표를 보완한다."
+        }
+      ]
+    },
+    {
+      "id": "U97-P08",
+      "title": "파괴 뒤 정리 중단과 현재 조건 재개",
+      "epistemic": "P",
+      "method": "authored_snapshots_not_simulation",
+      "contract_ids": [
+        "U97-OC05",
+        "U97-OC06"
+      ],
+      "snapshots": [
+        {
+          "id": "already_transformed",
+          "elapsed_ticks": 0,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 0,
+              "residue": 4
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "floor",
+              "allocation": 4,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "authored_fragments"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": false,
+            "sleep": false
+          },
+          "destination": {
+            "free_slots": 1
+          }
+        },
+        {
+          "id": "destination_now_full",
+          "elapsed_ticks": 1,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 0,
+              "residue": 4
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "floor",
+              "allocation": 4,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "authored_fragments"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": false,
+            "sleep": false
+          },
+          "destination": {
+            "free_slots": 0
+          }
+        },
+        {
+          "id": "resumed_after_capacity_change",
+          "elapsed_ticks": 3,
+          "assets": {
+            "C1": {
+              "definition": {
+                "kind": "item_variant",
+                "id": "storage-box.box"
+              },
+              "physical": false,
+              "owner_subject_id": "H1",
+              "place_id": null,
+              "parent_id": null,
+              "relation": "history_only",
+              "intrinsic_mass_tokens": null,
+              "state": {
+                "material": "authored_cardboard",
+                "original_function": null,
+                "form": "transformed"
+              }
+            }
+          },
+          "ledgers": {
+            "paper": {
+              "intact": 0,
+              "usable": 0,
+              "residue": 4
+            }
+          },
+          "residues": [
+            {
+              "id": "R1",
+              "source_id": "C1",
+              "place_id": "waste_bay",
+              "allocation": 4,
+              "unit_domain": "paper",
+              "disposition": "not_recovered",
+              "shape": "authored_fragments"
+            }
+          ],
+          "space": {
+            "walk": true,
+            "large_load": true,
+            "sleep": true
+          },
+          "destination": {
+            "free_slots": 0
+          },
+          "resume_precondition": {
+            "capacity_before_transfer": 1
+          }
+        }
+      ],
+      "assertions": [
+        {
+          "kind": "same",
+          "pointers": [
+            "/snapshots/0/assets",
+            "/snapshots/1/assets",
+            "/snapshots/2/assets"
+          ]
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/residues/0/place_id",
+          "expected": "floor"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/1/space/sleep",
+          "expected": false
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/residues/0/place_id",
+          "expected": "waste_bay"
+        },
+        {
+          "kind": "equal",
+          "pointer": "/snapshots/2/space/sleep",
+          "expected": true
+        }
+      ],
+      "notes": [
+        "별도 합성 원천을 사용한 독립 사례다. P07의 잔류를 다시 지급한 것이 아니다.",
+        "현재 수용량 변화는 작성 조건이다. 동시 사건/예약 시스템이나 저장 왕복을 실행하지 않았다.",
+        "재개는 기지출 시간·원형 상실·실제 잔류/위치·단계 완료를 이어야 한다는 검증 입력이다."
+      ],
+      "ledger_budgets": {
+        "paper": 4
+      },
+      "time_origin": "정리 과제 시작을0으로 둔 상대시각. 이전 파괴의 시간/원형 상실은 별도 이력이며 환불·세계 시계 초기화가 아니다.",
+      "prior_action_history": {
+        "source_id": "C1",
+        "action": "destructive_transform",
+        "completed": true,
+        "elapsed_ticks_in_other_time_domain": 1,
+        "refunded": false
+      },
+      "authored_space_units": {
+        "unit": "case_only_residue_destination_slot",
+        "R1_bundle_requires": 1,
+        "physical_volume_conversion": null
+      }
+    }
+  ],
+  "follow_up": [
+    "채택할 수리 과제를 고장/원래 기능·소모품과 연결; 모든 기능/충전량을 초기화하지 않는 결과 작성",
+    "31개 규칙 장부에서 실제 다음 선택에 필요한 회수 출력/단위를 선별; 미정 수만 줄이려고 분해식을 일괄 작성하지 않음",
+    "전원/차량 연료는 전체 행동 장부의 호환 과제로 소수 기능군만 후속",
+    "T01~03/T06의 실제 상태·동시성·저장과 R10 이해 검증은 구현 동결/별도 단계 유지"
+  ],
+  "predecessor_process_source": {
+    "path": "docs/research-data/repurposing-materials-and-processes-v0.1-2026-12-02.json",
+    "sha256": "817be9e7fa017786f065f64d1943345949e54f7997513801028dc26c9198ce41"
+  }
+}

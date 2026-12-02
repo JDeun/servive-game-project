@@ -1,0 +1,1136 @@
+{
+  "id": "U99",
+  "date": "2026-12-02",
+  "status": "research_only",
+  "source_commit": "40e37ba523aaf54f8d3873f05624b7fef8a3a2af",
+  "source_register_blob": "c46ce8cf2172a81e8581a6d62c0bc38da6a6b736",
+  "source_u95_blob": "c070594c68407663a27e979f39fd3ebfb427efef",
+  "baseline": {
+    "rules": 23,
+    "cells": 661,
+    "distinct_targets": 225,
+    "action_counts": {
+      "consume_input": 219,
+      "release_recover": 93,
+      "repurpose": 132,
+      "salvage": 217
+    },
+    "overrides": 0,
+    "new_definitions": 0
+  },
+  "sources": [
+    {
+      "id": "U99-S01",
+      "name": "CDDA master",
+      "url": "https://github.com/CleverRaven/Cataclysm-DDA/blob/master/doc/JSON/ITEM_CRAFT_AND_DISASSEMBLY.md",
+      "evidence": "공식 문서 검색 본문: 세 분해 방식, 원래 제작 입력, 회수 불가능 입력, 배치 수량에 의한 자원 증가 및 재질 치환 위험. 고정 커밋 직접 열기 실패; 원작 실행 안 함."
+    },
+    {
+      "id": "U99-S02",
+      "name": "Debian 0.I-1-1",
+      "url": "https://sources.debian.org/src/cataclysm-dda/0.I-1-1/doc/JSON/ITEM_CRAFT_AND_DISASSEMBLY.md",
+      "evidence": "검색 발췌에서 세 분해 방식 및 제작한 물건과 월드 생성 물건의 입력 차이 확인; 직접 전체 문서 접근 실패. 같은 프로젝트 역사판."
+    },
+    {
+      "id": "U99-S03",
+      "name": "EU Waste Framework Directive Article 3",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02008L0098-20251016",
+      "evidence": "재사용 준비와 재활용·에너지 회수 구별. 검색 발췌; 한국 법률 또는 실제 행동의 허용 근거 아님."
+    },
+    {
+      "id": "U99-S04",
+      "name": "EPA Best Practices",
+      "url": "https://www.epa.gov/smm/best-practices-reducing-reusing-and-recycling-construction-and-demolition-materials",
+      "evidence": "전체 구조·조립체·특정 자재 회수 및 부분 해체 개념, 재질/상태 조건. 전문 건축 맥락이며 재난 현장 해체 안전성의 근거가 아님."
+    },
+    {
+      "id": "U99-S05",
+      "name": "EPA Deconstruction Rapid Assessment Tool",
+      "url": "https://www.epa.gov/large-scale-residential-demolition/deconstruction-rapid-assessment-tool",
+      "evidence": "건물 상태/위험/회수 가능 재고에 따른 선택. 현실 절차·시간·수율 미채택."
+    }
+  ],
+  "materials": [
+    {
+      "id": "paper",
+      "name": "종이·판지",
+      "output": "recovered-material.paper-fragment",
+      "fit": "형태·강성·표면 상태·내용",
+      "status": "existing_H"
+    },
+    {
+      "id": "textile",
+      "name": "직물",
+      "output": "recovered-material.textile-fragment",
+      "fit": "유연성·연속 면적·상태",
+      "status": "existing_H"
+    },
+    {
+      "id": "wood",
+      "name": "목재",
+      "output": null,
+      "fit": "형태·건전성·표면",
+      "status": "profile_only_H"
+    },
+    {
+      "id": "metal",
+      "name": "금속",
+      "output": null,
+      "fit": "형태·건전성·표면",
+      "status": "profile_only_H"
+    },
+    {
+      "id": "polymer",
+      "name": "합성수지",
+      "output": null,
+      "fit": "형태·강성·상태",
+      "status": "profile_only_H"
+    },
+    {
+      "id": "unknown_composite",
+      "name": "미확인·복합재",
+      "output": null,
+      "fit": "명시 구성 필요",
+      "status": "profile_only_H"
+    }
+  ],
+  "rule_refs": [
+    {
+      "rule_id": "rule.fe3b5c677e87f817ef7c108c",
+      "action_id": "consume_input",
+      "count": 219,
+      "status": "unresolved",
+      "route": "task_and_consumption_ledger"
+    },
+    {
+      "rule_id": "rule.061822e20cb4dd9d5b879fcc",
+      "action_id": "release_recover",
+      "count": 5,
+      "status": "unresolved",
+      "route": "actual_contents_parts"
+    },
+    {
+      "rule_id": "rule.81d44d81af0943b4ed4ee526",
+      "action_id": "release_recover",
+      "count": 39,
+      "status": "unresolved",
+      "route": "attachment_and_origin"
+    },
+    {
+      "rule_id": "rule.ac1401e970c11df9cbeea490",
+      "action_id": "release_recover",
+      "count": 2,
+      "status": "unresolved",
+      "route": "attachment_and_origin"
+    },
+    {
+      "rule_id": "rule.b94bd0dcd61e6822322aded7",
+      "action_id": "release_recover",
+      "count": 28,
+      "status": "unresolved",
+      "route": "attachment_and_origin"
+    },
+    {
+      "rule_id": "rule.caad6cd32fe4d4c43c9729f2",
+      "action_id": "release_recover",
+      "count": 19,
+      "status": "unresolved",
+      "route": "attachment_and_origin"
+    },
+    {
+      "rule_id": "rule.2c29dcb2acbea312a89a4104",
+      "action_id": "repurpose",
+      "count": 3,
+      "status": "unresolved",
+      "route": "energy_compatibility"
+    },
+    {
+      "rule_id": "rule.30b1294c081b5856465e1fc2",
+      "action_id": "repurpose",
+      "count": 11,
+      "status": "unresolved",
+      "route": "role_and_fit"
+    },
+    {
+      "rule_id": "rule.884201ffbbe9624b69956a84",
+      "action_id": "repurpose",
+      "count": 4,
+      "status": "unresolved",
+      "route": "role_and_fit"
+    },
+    {
+      "rule_id": "rule.96d08f24865e107571093622",
+      "action_id": "repurpose",
+      "count": 112,
+      "status": "unresolved",
+      "route": "role_and_fit"
+    },
+    {
+      "rule_id": "rule.de7320162579364020321499",
+      "action_id": "repurpose",
+      "count": 2,
+      "status": "unresolved",
+      "route": "space_conditions"
+    },
+    {
+      "rule_id": "rule.007ca85bfdc99244c74e0de5",
+      "action_id": "salvage",
+      "count": 13,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.02471038f22609bc799a0f9f",
+      "action_id": "salvage",
+      "count": 16,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.235063cd9cc931fc012eee01",
+      "action_id": "salvage",
+      "count": 4,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.2fae347e3d0b05ca6c937607",
+      "action_id": "salvage",
+      "count": 2,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.3840abce7e2ad203f7e4ca80",
+      "action_id": "salvage",
+      "count": 5,
+      "status": "unresolved",
+      "route": "actual_contents_parts"
+    },
+    {
+      "rule_id": "rule.596cd0bad8f2c5896643a58c",
+      "action_id": "salvage",
+      "count": 39,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.9ba541750e2e0c5cbe1426a3",
+      "action_id": "salvage",
+      "count": 116,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.a1f821b104f75bff23d4dd73",
+      "action_id": "salvage",
+      "count": 3,
+      "status": "unresolved",
+      "route": "material_and_bounded_output"
+    },
+    {
+      "rule_id": "rule.a4b634110d0d1bd77e49b5b0",
+      "action_id": "salvage",
+      "count": 3,
+      "status": "unresolved",
+      "route": "scope_exclusion_candidate"
+    },
+    {
+      "rule_id": "rule.ad44d6cc68588185c0b64bfd",
+      "action_id": "salvage",
+      "count": 1,
+      "status": "unresolved",
+      "route": "abstract_function_guard"
+    },
+    {
+      "rule_id": "rule.d866b54e750a469fd1f5e16c",
+      "action_id": "salvage",
+      "count": 11,
+      "status": "unresolved",
+      "route": "scope_exclusion_candidate"
+    },
+    {
+      "rule_id": "rule.f94307dd4397eb8a78f52f39",
+      "action_id": "salvage",
+      "count": 4,
+      "status": "unresolved",
+      "route": "same_packaging_identity"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "U99-H01",
+      "action_id": "repurpose",
+      "target_id": "household-supply.waste-bag",
+      "source_rule_id": "rule.96d08f24865e107571093622",
+      "disposition": "conditional",
+      "guard": "실제 손상 없는 유연 용기에 한해 건조 비식품 물건의 임시 덮개 역할; 동일 개체/점유. 식품·의료·보호 성능 미보장.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H02",
+      "action_id": "salvage",
+      "target_id": "bottled-water.500ml",
+      "source_rule_id": "rule.f94307dd4397eb8a78f52f39",
+      "disposition": "redirect",
+      "guard": "소비 후 같은 포장 개체 보존(U97); 실제 포장과 상태 확인. 새로운 병·재료 생성 없음.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H03",
+      "action_id": "release_recover",
+      "target_id": "parts.common",
+      "source_rule_id": "rule.b94bd0dcd61e6822322aded7",
+      "disposition": "conditional",
+      "guard": "명시 설치된 독립 개체만 같은 ID/상태로 해제, 본체 기능 기여 종료; 소모된 고정재 반환 없음.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H04",
+      "action_id": "salvage",
+      "target_id": "storage-box.food-box",
+      "source_rule_id": "rule.007ca85bfdc99244c74e0de5",
+      "disposition": "profile_required",
+      "guard": "상자 이름에서 플라스틱·목재 자동 출력 금지. 실제 재질/형태, 내용물 및 원천 필요.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H05",
+      "action_id": "salvage",
+      "target_id": "recovered-material.paper-fragment",
+      "source_rule_id": "rule.2fae347e3d0b05ca6c937607",
+      "disposition": "bounded_split",
+      "guard": "같은 원천의 부분 분할, 원본 부분 제거; 완전한 책·새 종이 자동 생성 금지.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H06",
+      "action_id": "salvage",
+      "target_id": "recovered-material.textile-fragment",
+      "source_rule_id": "rule.2fae347e3d0b05ca6c937607",
+      "disposition": "bounded_split",
+      "guard": "부분 분할·연속 면적과 합계 구별; 끈·의복·멸균용품 자동 생성 금지.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H07",
+      "action_id": "salvage",
+      "target_id": "powered-storage.refrigerator",
+      "source_rule_id": "rule.ad44d6cc68588185c0b64bfd",
+      "disposition": "abstract_guard",
+      "guard": "추상 냉각 기능은 부품이 아니므로 명시 물리 개체 없이는 출력 없음.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H08",
+      "action_id": "salvage",
+      "target_id": "vehicle.cart-human",
+      "source_rule_id": "rule.596cd0bad8f2c5896643a58c",
+      "disposition": "profile_required",
+      "guard": "U97 실제 수납 모듈 해제와 파괴 분해 구분; 차종만으로 재질·부품·연료 지급 금지.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H09",
+      "action_id": "consume_input",
+      "target_id": "maintenance.supplies",
+      "source_rule_id": "rule.fe3b5c677e87f817ef7c108c",
+      "disposition": "conditional",
+      "guard": "명시된 실제 소모 입력의 유한 부분을 사용 이력에 귀속; 미사용 잔량 및 독립 설치 부품과 분리.",
+      "status": "unresolved",
+      "adopted": false
+    },
+    {
+      "id": "U99-H10",
+      "action_id": "salvage",
+      "target_id": "aid-kit.basic",
+      "source_rule_id": "rule.3840abce7e2ad203f7e4ca80",
+      "disposition": "redirect",
+      "guard": "실제 내용물 인출은 위치 변경; 이름만으로 약품/공구 생성 금지. 본체 재질 분해는 별개.",
+      "status": "unresolved",
+      "adopted": false
+    }
+  ],
+  "model": {
+    "axes": [
+      "physical_asset_identity",
+      "material_portion",
+      "actual_component_attachment",
+      "abstract_function",
+      "committed_spent_input"
+    ],
+    "fields": [
+      "material_kind",
+      "shape_profile",
+      "condition",
+      "origin_root_id",
+      "origin_portion",
+      "content_access_if_applicable"
+    ],
+    "relations": [
+      "contains",
+      "attached_to",
+      "allocated_to_role",
+      "derived_from",
+      "contributes_to_function"
+    ],
+    "world": "Explicit actual composition or recorded creation. Unknown is not absence or automatically inferred BOM.",
+    "ledger": "Disjoint exhaustive intervals per authored root, not actual mass or transferable currency. Do not count host and its embedded portions as independent available inventory. Abstract function is not physical output.",
+    "permission": "Physical feasibility, rights and observer knowledge separate."
+  },
+  "scope_recommendation": {
+    "cells": 14,
+    "accepted": false,
+    "reason": "Initial consumer scope: no internal battery recovery or medicine ingredient extraction. Whole item reuse and compatible support separate."
+  },
+  "fixtures": [
+    {
+      "id": "P01",
+      "title": "종이 분할, 설치, 해제",
+      "roots": [
+        {
+          "id": "p",
+          "material": "paper",
+          "budget": 6,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 6,
+            "status": "available",
+            "holder": "source",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 2,
+            "hi": 5,
+            "status": "available",
+            "holder": "out2",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 5,
+            "hi": 6,
+            "status": "lost",
+            "holder": "residue",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 2,
+            "status": "installed",
+            "holder": "role",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 2,
+            "hi": 5,
+            "status": "available",
+            "holder": "out2",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 5,
+            "hi": 6,
+            "status": "lost",
+            "holder": "residue",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 2,
+            "hi": 5,
+            "status": "available",
+            "holder": "out2",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 5,
+            "hi": 6,
+            "status": "lost",
+            "holder": "residue",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "pass"
+    },
+    {
+      "id": "P02",
+      "title": "직물 부분 해제와 손실",
+      "roots": [
+        {
+          "id": "t",
+          "material": "textile",
+          "budget": 5,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "t",
+            "lo": 0,
+            "hi": 5,
+            "status": "available",
+            "holder": "source",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "t",
+            "lo": 0,
+            "hi": 3,
+            "status": "installed",
+            "holder": "role",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "t",
+            "lo": 3,
+            "hi": 5,
+            "status": "available",
+            "holder": "out2",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "t",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "t",
+            "lo": 2,
+            "hi": 3,
+            "status": "lost",
+            "holder": "residue",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "t",
+            "lo": 3,
+            "hi": 5,
+            "status": "available",
+            "holder": "out2",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "pass"
+    },
+    {
+      "id": "P03",
+      "title": "소모 입력과 동일 부품 반환",
+      "roots": [
+        {
+          "id": "a",
+          "material": "polymer",
+          "budget": 4,
+          "unit": "synthetic_portion"
+        },
+        {
+          "id": "m",
+          "material": "metal",
+          "budget": 2,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "a",
+            "lo": 0,
+            "hi": 4,
+            "status": "available",
+            "holder": "input",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "part1",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "a",
+            "lo": 0,
+            "hi": 1,
+            "status": "spent",
+            "holder": "task",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "a",
+            "lo": 1,
+            "hi": 4,
+            "status": "available",
+            "holder": "input",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 2,
+            "status": "installed",
+            "holder": "host",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "a",
+            "lo": 0,
+            "hi": 1,
+            "status": "spent",
+            "holder": "task",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "a",
+            "lo": 1,
+            "hi": 4,
+            "status": "available",
+            "holder": "input",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "part1",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "pass"
+    },
+    {
+      "id": "P04",
+      "title": "중단·부분 재개",
+      "roots": [
+        {
+          "id": "p",
+          "material": "paper",
+          "budget": 5,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 5,
+            "status": "available",
+            "holder": "source",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 2,
+            "hi": 4,
+            "status": "wip",
+            "holder": "task",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 4,
+            "hi": 5,
+            "status": "lost",
+            "holder": "residue",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 2,
+            "hi": 3,
+            "status": "available",
+            "holder": "out2",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 3,
+            "hi": 4,
+            "status": "wip",
+            "holder": "task",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 4,
+            "hi": 5,
+            "status": "lost",
+            "holder": "residue",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "pass"
+    },
+    {
+      "id": "N01",
+      "title": "본체와 부품 이중 계산",
+      "roots": [
+        {
+          "id": "m",
+          "material": "metal",
+          "budget": 3,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 3,
+            "status": "installed",
+            "holder": "host",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 3,
+            "status": "installed",
+            "holder": "host",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 3,
+            "status": "available",
+            "holder": "part",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "overlap"
+    },
+    {
+      "id": "N02",
+      "title": "소모 자원 환불",
+      "roots": [
+        {
+          "id": "a",
+          "material": "polymer",
+          "budget": 4,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "a",
+            "lo": 0,
+            "hi": 1,
+            "status": "spent",
+            "holder": "task",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "a",
+            "lo": 1,
+            "hi": 4,
+            "status": "available",
+            "holder": "input",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "a",
+            "lo": 0,
+            "hi": 4,
+            "status": "available",
+            "holder": "input",
+            "material": "polymer",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "terminal_resurrection"
+    },
+    {
+      "id": "N03",
+      "title": "재질 치환",
+      "roots": [
+        {
+          "id": "p",
+          "material": "paper",
+          "budget": 4,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 4,
+            "status": "available",
+            "holder": "source",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 4,
+            "status": "available",
+            "holder": "output",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "material_or_unit_mismatch"
+    },
+    {
+      "id": "N04",
+      "title": "배치 수량 초과",
+      "roots": [
+        {
+          "id": "t",
+          "material": "textile",
+          "budget": 4,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "t",
+            "lo": 0,
+            "hi": 4,
+            "status": "available",
+            "holder": "source",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "t",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "t",
+            "lo": 2,
+            "hi": 6,
+            "status": "available",
+            "holder": "out2",
+            "material": "textile",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "range"
+    },
+    {
+      "id": "N05",
+      "title": "중단 후 미계상 부분",
+      "roots": [
+        {
+          "id": "p",
+          "material": "paper",
+          "budget": 5,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 5,
+            "status": "available",
+            "holder": "source",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "p",
+            "lo": 0,
+            "hi": 2,
+            "status": "available",
+            "holder": "out1",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "p",
+            "lo": 3,
+            "hi": 5,
+            "status": "wip",
+            "holder": "task",
+            "material": "paper",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "gap"
+    },
+    {
+      "id": "N06",
+      "title": "원천 없는 출력",
+      "roots": [
+        {
+          "id": "m",
+          "material": "metal",
+          "budget": 3,
+          "unit": "synthetic_portion"
+        }
+      ],
+      "stages": [
+        [
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 3,
+            "status": "available",
+            "holder": "source",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ],
+        [
+          {
+            "root_id": "m",
+            "lo": 0,
+            "hi": 3,
+            "status": "available",
+            "holder": "source",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          },
+          {
+            "root_id": "unknown",
+            "lo": 0,
+            "hi": 1,
+            "status": "available",
+            "holder": "output",
+            "material": "metal",
+            "unit": "synthetic_portion"
+          }
+        ]
+      ],
+      "expected": "unknown_root"
+    }
+  ],
+  "validation": {
+    "checks": [
+      {
+        "id": "rule_count",
+        "status": "pass"
+      },
+      {
+        "id": "cell_count",
+        "status": "pass"
+      },
+      {
+        "id": "target_count",
+        "status": "pass"
+      },
+      {
+        "id": "action_counts",
+        "status": "pass"
+      },
+      {
+        "id": "output_refs",
+        "status": "pass"
+      },
+      {
+        "id": "candidate_refs",
+        "status": "pass"
+      },
+      {
+        "id": "status",
+        "status": "pass"
+      },
+      {
+        "id": "scope_recommendation_count",
+        "status": "pass"
+      },
+      {
+        "id": "fixture_outcomes",
+        "status": "pass"
+      }
+    ],
+    "results": [
+      {
+        "id": "P01",
+        "expected": "pass",
+        "actual": "pass"
+      },
+      {
+        "id": "P02",
+        "expected": "pass",
+        "actual": "pass"
+      },
+      {
+        "id": "P03",
+        "expected": "pass",
+        "actual": "pass"
+      },
+      {
+        "id": "P04",
+        "expected": "pass",
+        "actual": "pass"
+      },
+      {
+        "id": "N01",
+        "expected": "overlap",
+        "actual": "overlap"
+      },
+      {
+        "id": "N02",
+        "expected": "terminal_resurrection",
+        "actual": "terminal_resurrection"
+      },
+      {
+        "id": "N03",
+        "expected": "material_or_unit_mismatch",
+        "actual": "material_or_unit_mismatch"
+      },
+      {
+        "id": "N04",
+        "expected": "range",
+        "actual": "range"
+      },
+      {
+        "id": "N05",
+        "expected": "gap",
+        "actual": "gap"
+      },
+      {
+        "id": "N06",
+        "expected": "unknown_root",
+        "actual": "unknown_root"
+      }
+    ],
+    "limitations": "Static synthetic partition checks only. No runtime, real material yields, concurrency, saving, UX or physical procedures."
+  }
+}

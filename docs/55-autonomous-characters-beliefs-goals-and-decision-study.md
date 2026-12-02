@@ -238,3 +238,21 @@ CTX01~08은 명시 가상 조건의 수동 산술/작성 대조, CTX09~10은 논
 [연구65](65-care-conflict-shelter-access-and-compound-disaster-study.md)의 CF-P01~03/CF01~08을 기존 U73에 연결한다. 보호자·아동·원정 담당자·돌봄 담당자·거처 운영자는 서로 다른 정보·필요·가치·권한·약속을 가진다. 아동의 의사, 보호자의 주장과 다른 동행자의 동의는 독립적이다. 동물은 반려의 유대와 실제 보조 기능을 구분하며 인간의 도덕 판단을 그대로 부여하지 않는다.
 
 같은 총 부족량이라도 개인별 부담이 다르고, 같은 물량 이전이라도 양보/강압·관측/책임 이력이 다르다. 보호/거절의 실제 자원 결과와 관계 해석을 보존하되 자동 보상/징벌 또는 일정한 호감도 변화로 고정하지 않는다. 지원 의사·예약과 실제 인계/돌봄 완료를 분리한다. 나이/정체성 표기만 바꾸고 실제 조건이 같으면 물리 판정을 바꾸지 않는 반례를 유지한다. 새 NPC 알고리즘·성향 확률·제품 시험 없음. U83/D24 및 U21 동결 유지.
+
+## U103 — 정책 비교의 독립 실행 (2026-12-02 KST)
+
+[연구84](84-npc-policy-and-run-region-binding-study.md)·[결과](../experiments/u103-npc-policy-run-binding-results.json). U52/U72 모델을 보존하고 고정 규칙 vs Utility vs 의도 유지 합성 비교 및 제한 계획 탐색을 JS 실행. 비전지적 결정/관측 실패, 근소한 점수 변경·긴급 해제, 근거 변경/문의 제한, 거절/자원 보존 확인. 점수·마진 작성 예시; 외부 BT/Yuka/LLM 실제 실행, 사람/성능/제품 통합 없음. T04 미완료. 다음 개인 정보 기억/정정과 관계/시간·경쟁 연결.
+
+## U104 — NPC 사회 기억 및 오픈소스 소스 감사 (2026-12-02 KST)
+
+[연구85](85-npc-social-memory-and-open-source-audit.md) · [감사 장부](research-data/npc-social-open-source-audit-v0.1-2026-12-02.json) · [독립 실행 결과](../experiments/u104-social-evidence-contract-results.json). Ensemble 1.1.1 소스/라이선스 광고 조항, Yuka 기억 범위, Talk of the Town 공개 코드와 연구 소개의 차이, FAtiMA/Empneon 소스 일부를 직접 확인. Concordia/CDDA 재연결, BUSL 후보 기본 제외. 개인 수신/원천 중복·정정/방향 관계·약속과 실제 이전의 15/15 합성 검사. 외부 패키지 실행·제품 통합·CLI/CI·성능/사람 검증 없음. 우선 고정 JS 후보 adapter smoke와 기준 비교 후 T04/T05 진행. 새 D-ID 없음, D26·D24/D25/U87/U21 유지.
+
+## U105 — 외부 원본 모듈의 실제 Node 실행 (2026-12-02 KST)
+
+[연구86](86-npc-upstream-module-feasibility-study.md) · [결과](../experiments/u105-upstream-module-results.json). 전체 패키지 DNS/설치 실패로 고정 원본 8파일 blob 검증, Yuka 5모듈 및 Ensemble Volition+작성 Underscore 2API shim을 실제 Node22.16에서 실행. 13/13은 characterization/adapter 검사(예외·충돌·기본 수락 등 원본 동작 재현 포함). Yuka 목표/작업 후보, Ensemble 직접 통합 보류 권고와 희소 관계 유지. 전체 빌드/MemorySystem/RuleLibrary·제품·CI·CPU/RAM 미검증, 외부 코드/의존성 추가 없음. T04 다중 NPC/실제 시간 및 T05 후속, D26/U21/D24/D25/U87 유지.
+
+## U106 — 다중 NPC·세계 시간·정보·관계 통합 (2026-12-02 KST)
+
+[연구87](87-integrated-npc-world-turn-study.md) · [실행 결과](../experiments/u106-integrated-npc-world-results.json). U100/102~105의 축소 계약을 한 독립 권위 상태에 재작성해 인물5/자산1, 6합성 변형에서 행동 경쟁·개인 신념/정정·약속과 실제 이전·거절/철회/외부 장애·턴 중단/종료·D26·저장 경계를 대조. 19/19검사 및 12복원 경계. 기존 모듈 직접 import/제품 통합이 아니며 동적 임계·복합 작업/예약/자원·집단·실제 지도·성능/CLI/CI 미검증. T04 미완료 유지하되 후속은 T05 고정 회차 초기 생성 및 유한 자산·시설 역할. D24/D25/D26/U87/U21 유지.
+
+U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 충돌로 인한 반복 확인을 수정했다. 본인 직접 관측보다 이전에 발행된 동일 가변 범위 보고는 현재 판단에서만 제외하며 원기록 및 다른 인물 수신은 보존한다. 새로운 보고는 다시 불확실성을 열 수 있다. 최종 19/19 검사. 현재 의도 마진의 통합 효과는 미검증이며 제품 채택 아님.

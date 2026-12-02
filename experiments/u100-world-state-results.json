@@ -1,0 +1,111 @@
+{
+  "research": "U100",
+  "date": "2026-12-02",
+  "base_commit": "991aec629e266fe4e3a8689225360a22a7985aaf",
+  "execution": "Same function source executed in isolated JavaScript environment, not standalone Node CLI or product tests.",
+  "model": "research-only",
+  "tests": [
+    {
+      "id": "01_completion_recheck_npc_wins",
+      "status": "pass"
+    },
+    {
+      "id": "02_reservation_blocks_competing_task",
+      "status": "pass"
+    },
+    {
+      "id": "03_same_tick_sequence_not_player_priority",
+      "status": "pass"
+    },
+    {
+      "id": "04_hazard_before_completion",
+      "status": "pass"
+    },
+    {
+      "id": "05_reserved_asset_displaced",
+      "status": "pass"
+    },
+    {
+      "id": "06_cancel_releases_reservation",
+      "status": "pass"
+    },
+    {
+      "id": "07_cancel_before_first_stage_no_spend",
+      "status": "pass"
+    },
+    {
+      "id": "08_partial_committed_no_refund",
+      "status": "pass"
+    },
+    {
+      "id": "09_restart_uses_current_state",
+      "status": "pass"
+    },
+    {
+      "id": "10_partial_failure_after_closure",
+      "status": "pass"
+    },
+    {
+      "id": "11_actor_busy_rejected",
+      "status": "pass"
+    },
+    {
+      "id": "12_travel_no_remote_reservation",
+      "status": "pass"
+    },
+    {
+      "id": "13_observation_stale_until_refreshed",
+      "status": "pass"
+    },
+    {
+      "id": "14_prepublication_failure_keeps_input",
+      "status": "pass"
+    },
+    {
+      "id": "15_corrupt_snapshot_duplicate_asset",
+      "status": "pass"
+    },
+    {
+      "id": "16_corrupt_snapshot_missing_continuation",
+      "status": "pass"
+    },
+    {
+      "id": "17_corrupt_snapshot_resource_budget",
+      "status": "pass"
+    },
+    {
+      "id": "18_deterministic_repeat",
+      "status": "pass"
+    },
+    {
+      "id": "19_save_resume_every_event_boundary",
+      "status": "pass"
+    },
+    {
+      "id": "20_race_grid_single_owner",
+      "status": "pass"
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "boundaryCount": 11,
+  "raceCount": 72,
+  "comparisons": [
+    {
+      "policy": "recheck",
+      "winner": "actor:N",
+      "player": "failed",
+      "playerEnd": 6,
+      "npc": "completed",
+      "npcEnd": 3
+    },
+    {
+      "policy": "reserve",
+      "winner": "actor:P",
+      "player": "completed",
+      "playerEnd": 6,
+      "npc": "failed",
+      "npcEnd": 2
+    }
+  ]
+}

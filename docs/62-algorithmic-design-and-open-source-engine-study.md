@@ -145,3 +145,79 @@ C03의 구체 획득/갱신 계수와 시간 비용, C04의 이용 순서/취소
 | T06 | 같은 공간/자산의 부분 운영·예약/실제 인도·반환 조건 | 서비스와 실제 재고의 동시성·이행·보존, 공급과 기능 회복의 분리 |
 
 factory/farm/workshop의 기존 `production` 프로필이 연결된3시설은 D24 필터 검토 표시이며 실제 런타임 필터 구현이 아니다. cooking-energy와 차량 연료를 자동 결합하지 않으며 차량 연료 결합은 미해결이다. 나머지 T02/T04/T07~10을 포함한 T01~10 전부 미완료, CAT00 #17 열린 상태, C00 #16 종료와 R 8/12 이력을 유지한다. 연구 데이터 무결성 결과를 제품 성능·권리·사람 검증으로 승격하지 않는다.
+
+## U97 — 내용물·구성품·잔류 공간 결과의 기술 입력 (2026-12-02 KST)
+
+[연구78](78-action-outcomes-contents-and-space-study.md)의7과제와8작성 사례를 T01~03/T06/T08에 연결한다. [미정 장부](research-data/action-unresolved-register-v0.1-2026-12-02.json)는 원본31규칙/1,119판정을 보존하고 담당·다음 산출물을 구별한다.
+
+| 책임 | 이번 입력 | 실제로 남는 검증 |
+| --- | --- | --- |
+| T01 | 본체/내용물·실제 부품·추상 기능, 단일 위치/포함·원천 이력 | 자산 동일성·중첩/집계 및 기존 Core와 새 저장 계약 |
+| T02/T03 | 개별 인출의 부분 완료, 설치 해제·기능 기여 종료, 준비와 현재 조건 재확인 | 동일 자산/목적지 경쟁, 완료 순서·실패/중단·저장 재개 |
+| T05/T06 | 명시된 초기 구성·현재 소모와 포장, 잔류의 위치·목적별 공간 조건 | 실제 유한 초기량·상태 전이·서비스/수용량의 연결 |
+| T04/T08 | 실제 변한 거처/구성/내용물과 인물별 과거 보고·관측 | 숨은 내용/정확한 질량의 비누출, 인지/기억의 갱신 |
+| T10/R10 | 같은 목표까지의 비용 비교와 과제 의미 구별 | 실제 실행/저장·사용자 이해·반복 부담 |
+
+새 연구 빌더는 주어진 JSON의 참조·작성 상태/예산을 대조해 SQLite에 적재한다. 상태 전이를 계산하거나 NPC/게임 행동을 실행하지 않는다. 18검토와38작성 비교를 실행 엔진·실제 동시성/저장 시험으로 세지 않는다. 고정CDDA 문서/코드 판독도 API·엔진 채택이 아니다. T01~10 전부 미완료와 U21 제품 기능 동결을 유지한다.
+
+## U98~U99 — 수리·재질·구성품 원천 (2026-12-02 KST)
+
+[연구79](79-repair-maintenance-functional-recovery-study.md)의 수리7계약/8사례와 [연구80](80-material-component-resource-lineage-study.md)의 23규칙/661미정/225고유대상·6프로필·10후보·10작성 사례를 연결한다. U95 종이/직물 출력 H만 유지. 내부 전원·약품 성분 회수14판정의 초기 범위 제외는 미승인 권고. 정적 원천 구간 검사에서 정상4·오류6 확인; 실행 엔진·저장·동시성·사람 검증 아님. 기존 정의/판정/DB 보존, 새 D-ID 없음. T01~03/T06은 실제 자산/원천 예약·경쟁·소모·부분 완료·저장을 후속 검증. CAT/T 미완료·D24/D25/U87/U21 유지.
+
+## U100 — 권위 상태·이벤트/예약 연구 실험 (2026-12-02 KST)
+
+[연구81](81-world-state-event-and-reservation-study.md) · [독립 결과](../experiments/u100-world-state-results.json). 기존 Core의 분 tick/획득 완료 시 재고 재확인/저장 계약과 별도로, 전역 실제 개체·단계·예약/재확인 경쟁 및 관측을 작은 JS 참조 모델에서 실행했다. 20/20 검사, 11 저장 경계 및 72 경쟁 조합 대조. 결정론적 이벤트 처리와 단계별 소모, 취소·stale 이벤트·예약 해제를 보았으나 완전한 위치/포함·소유권·재료 원천/대규모 NPC·디스크 내구성·RNG·성능 및 UX 검증은 남는다. 제품 테스트 및 별도 Node CLI/CI 미실행. T01~10 및 CAT00/R00 열린 상태, 제품 동결 U21/D24/D25/U87 유지. 다음은 큐/시간 처리 비용 및 결과 정합성 비교.
+
+## U101 — 사건 큐·시간 처리·지역 상세도 연구 (2026-12-02 KST)
+
+[연구82](82-scheduler-scale-and-region-lod-study.md) · [실행 결과](../experiments/u101-scheduler-lod-results.json). 자체 연구 함수의 동적 큐3정책/4규모 trace, 인물100/1000/5000·1440분의 tick/lazy/hybrid 상태/관측/임계 이력, JSON 재구성 대조가 일치했다. 인과에 영향을 주는 임계값은 늦은 누적 계산으로 대체할 수 없다는 반례와 지역 간 실제 자산 이동의 동일성 확인. 호출/배열 이동 슬롯 수 계측이며 CPU/메모리/디스크·기존 제품 시험·Node CLI/CI 미실행. 동적 임계 예약/무효화·지역 인덱싱·활성화/저장·실제 기기 성능은 후속 연구. T01~10/CAT00/R00 미완료, D24/D25/U87/U21 유지.
+
+## U102 — 턴 경계·임계 예약·지역 인덱스 (2026-12-02 KST)
+
+사용자는 싱글플레이 및 턴제를 전제로 연구했는지 확인했다. 연구 제약으로 명시하되 P15 행동별 시간·무료 열람 및 세부 중단/정신 상태 타이머를 새 승인된 D-ID로 바꾸지 않는다. [연구83](83-turn-boundary-threshold-and-region-activation-study.md)·[실행 결과](../experiments/u102-turn-threshold-region-results.json): heap 예정 경계의 revision 무효화·동일 시각 정책·행동 시간 최대 경계/플레이어 임계 중단·지역 인덱스/관측, 새 인스턴스 JSON 복원. 13/13검사·120턴·39복원 경계 대조. 분 tick 기준과 외부 효과 일부 공유; 제품 통합/실제 저장·기기 성능·LOD 압축·Node CLI/CI 미검증. T01~10/CAT00/R00 미완료. 다음은 T04 관측·신념/가치·목표와 행동 선택 비교. U21/D24/D25/U87 유지.
+
+## U103 — 회차 바인딩과 NPC 정책 기술 비교 (2026-12-02 KST)
+
+[연구84](84-npc-policy-and-run-region-binding-study.md)·[실행 결과](../experiments/u103-npc-policy-run-binding-results.json). D26 회차 지역 고정과 U102 싱글플레이 턴제. T01/T05: immutable RunBinding 후보와 mutable RunState, 다른 region/map manifest 복원 거부. T04: fixed priority/Utility/의도 유지, bounded plan, 알려진 전제 vs 실제 시도/관측, 거절·유한 자원 이전. 15/15 검사; 제품 Core/DB·실제 GPS·CLI/CI·외부 패키지/LLM/사람 검증 없음. T01~10 및 R/CAT 열린 상태. 다음 개인 믿음/정정·관계/의도와 다중 인물 시간/경쟁. U21/D24/D25/U87 유지.
+
+## U104 — NPC 사회 기억 및 오픈소스 소스 감사 (2026-12-02 KST)
+
+[연구85](85-npc-social-memory-and-open-source-audit.md) · [감사 장부](research-data/npc-social-open-source-audit-v0.1-2026-12-02.json) · [독립 실행 결과](../experiments/u104-social-evidence-contract-results.json). Ensemble 1.1.1 소스/라이선스 광고 조항, Yuka 기억 범위, Talk of the Town 공개 코드와 연구 소개의 차이, FAtiMA/Empneon 소스 일부를 직접 확인. Concordia/CDDA 재연결, BUSL 후보 기본 제외. 개인 수신/원천 중복·정정/방향 관계·약속과 실제 이전의 15/15 합성 검사. 외부 패키지 실행·제품 통합·CLI/CI·성능/사람 검증 없음. 우선 고정 JS 후보 adapter smoke와 기준 비교 후 T04/T05 진행. 새 D-ID 없음, D26·D24/D25/U87/U21 유지.
+
+## U105 — 외부 원본 모듈의 실제 Node 실행 (2026-12-02 KST)
+
+[연구86](86-npc-upstream-module-feasibility-study.md) · [결과](../experiments/u105-upstream-module-results.json). 전체 패키지 DNS/설치 실패로 고정 원본 8파일 blob 검증, Yuka 5모듈 및 Ensemble Volition+작성 Underscore 2API shim을 실제 Node22.16에서 실행. 13/13은 characterization/adapter 검사(예외·충돌·기본 수락 등 원본 동작 재현 포함). Yuka 목표/작업 후보, Ensemble 직접 통합 보류 권고와 희소 관계 유지. 전체 빌드/MemorySystem/RuleLibrary·제품·CI·CPU/RAM 미검증, 외부 코드/의존성 추가 없음. T04 다중 NPC/실제 시간 및 T05 후속, D26/U21/D24/D25/U87 유지.
+
+## U106 — 다중 NPC·세계 시간·정보·관계 통합 (2026-12-02 KST)
+
+[연구87](87-integrated-npc-world-turn-study.md) · [실행 결과](../experiments/u106-integrated-npc-world-results.json). U100/102~105의 축소 계약을 한 독립 권위 상태에 재작성해 인물5/자산1, 6합성 변형에서 행동 경쟁·개인 신념/정정·약속과 실제 이전·거절/철회/외부 장애·턴 중단/종료·D26·저장 경계를 대조. 19/19검사 및 12복원 경계. 기존 모듈 직접 import/제품 통합이 아니며 동적 임계·복합 작업/예약/자원·집단·실제 지도·성능/CLI/CI 미검증. T04 미완료 유지하되 후속은 T05 고정 회차 초기 생성 및 유한 자산·시설 역할. D24/D25/D26/U87/U21 유지.
+
+U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 충돌로 인한 반복 확인을 수정했다. 본인 직접 관측보다 이전에 발행된 동일 가변 범위 보고는 현재 판단에서만 제외하며 원기록 및 다른 인물 수신은 보존한다. 새로운 보고는 다시 불확실성을 열 수 있다. 최종 19/19 검사. 현재 의도 마진의 통합 효과는 미검증이며 제품 채택 아님.
+
+## U107 — 절차적 월드 생성 선행 조사 (2026-12-02 KST)
+
+[연구88](88-procedural-world-generation-open-source-survey.md). 사용자 조사 우선 요청에 따라 10개 OSS 저장소의 확인 커밋/라이선스 범위, 공식 문서·일부 원문 및 기존 U67/CDDA 연구 참조. 전처리 GIS/도로 위상·정적/동적 공간 인덱스·시나리오 역할·유한 가상 인물/실물 및 seed/RunBinding의 후보와 후속 검증 항목을 분리. 실제 원천 취득/권리·그래프 품질·실행·성능·제품/CI 검증 없음. 신규 코드/DB/의존성 변경 없음. T05·#9·CAT/R00 미완료, D26/D24/D25/U87/U21 유지.
+
+## U108 — 국내 공간 데이터 공급 경로 및 권리 조사 (2026-12-02 KST)
+
+[연구89](89-korean-geodata-source-and-integration-survey.md) · [감사 장부](research-data/korean-geodata-source-audit-v0.1-2026-12-02.json). 12개 공급 경로의 공식 설명/권리·확인 수준과 키·CRS·시점 결합 공백을 기록했다. GIS건물통합/VWorld 실제 파일 약관 및 WMS/WFS 접근 미확인, 건축HUB PK 변경 안내, 주소정보 제공 신청/권리, SGIS 비공개 수치/경계 및 KOSIS 허용 집계 통계, ODbL 및 측량성과 반출의 개별 검토. 실제 다운로드/실험/코드/DB/제품 변경 없음. U109 공간 범위·분할·이동 그래프 선행 조사 예정. T05/R07/CAT00/R00 및 D26/D24/D25/U87/U21 유지.
+
+## U109 — 위치 기반 게임과 고정 지역 패키지 선행 조사 (2026-12-02 KST)
+
+[연구90](90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 한국 출시 당시 OSM 사용 보도/표기 및 공개 위치/POI·자산 다운로드 문서, IFZ OSM 지역 선택/다운로드와 과거 개발자 상세·외곽 원정 설명을 비교했다. 현재 proprietary 지도 엔진/POI 규칙/원작 면적은 미확인. GPS는 선택 시작 후보, D26 고정 RunBinding 및 작중 이동·권위 상태/관측 분리. MapLibre GL JS/PMTiles/Planetiler의 표시/배포 역할과 2×2/5×5/10×10 km·초기 그래프 범위, H3 평균 면적 비율(실제 셀수 아님)을 연구 후보로 추가. 공용 타일 오프라인 사전 저장 금지, 원천/파생 DB 권리 별도, Google 게임 SDK/Lightship 구형 경로 종료 확인. 실제 패키지/GPS/게임/성능 실행 없음. 새 D-ID/도구 선택 없음. U110 물자·NPC 초기 분포 조사 예정. #9/T05/T07/R00 및 U21/D24/D25/D26/U87 유지.
+
+## U110 — 유한 초기 자산·가상 인물 배분 선행 조사 (2026-12-02 KST)
+
+[연구91](91-finite-initial-stock-and-population-allocation-survey.md) · [참조 장부](research-data/initial-allocation-research-register-v0.1-2026-12-02.json). 기존 분포12/맥락34의 ID·유형과 원본 DB/정의를 보존한다. 8개 공식/커뮤니티 기술문서의 범위와 한계를 기록. 조건부 group/비복원 원천 예산/용량 제한 matching·min-cost flow/필요 시 CP-SAT/거친 가상 가구 템플릿을 연구 후보로 구분. 초기 유한 원천과 실제 개체/소유·위치, 상위/하위 시설 참조·서비스, 인물별 관계와 단일 위치를 분리하고 필수 역할/대체·미지원, 불가능/미해결을 구별. 실제 시설 재고/주민 추정 및 분포 복제 없음. 조사·작성 반례만, 생성기/실험·권리·기기·제품 검증 없음. 다음 U111 시드/초기 manifest/저장 지속성. T05/CAT00/R07/R00 및 D24/D25/D26/U87/U21 유지.
+
+## U111 — 결정론적 초기 생성·지연 표현·회차 저장 선행 조사 (2026-12-02 KST)
+
+[연구92](92-deterministic-world-generation-and-run-persistence-survey.md) · [장부](research-data/deterministic-world-generation-research-register-v0.1-2026-12-02.json). 고정 Core/contract/save 시험의 실제 본문과 10개 기술 문서·Random123/pure-rand의 고정 라이선스 확인. 순차 stream/안정 키/CBRNG, 전역 유한 배분의 순서 독립성, 고정 초기 manifest와 현재 장부·tombstone/LOD, 판본/정규화·checkpoint/SQLite/백업 후보 분리. 실제 실행/데이터 취득/외부 라이브러리 및 권리·성능·제품/저장 내구성 미검증, 기존 코드/DB 변경 없음. U107~111 T05 선행 조사 묶음 정리; T05 전체 완료·제품 승인 아님. 다음 기술 공백/중복 감사 및 검증 범위 선정. D26/D24/D25/U87/U21 유지.
+
+## U112 — 전체 기술 연구 근거·공백 재감사 (2026-12-02 KST)
+
+[연구93](93-technical-research-coverage-and-gap-audit.md) · [장부](research-data/technical-research-gap-register-v0.1-2026-12-02.json). 실제 #15 T01~10 전부 열린 체크, R8/12·#16 C00 종료·7개 열린 이슈(#2/#9/#12/#13/#14/#15/#17), U100~106 독립/외부 제한 실행 및 U107~111 선행 조사 기록을 재대조했다. 감사 기준 PR head와 main의 blob 차이 56개(신규42/수정14/삭제0), 제품/기존 시험 보존; 기준 head의 Prototype checks #46808002360 성공(기존 npm/browser 시험, 연구 전체 재실행 아님). 신규 실행·코드/DB·판정 변경 없음. T06 시설 의존/공유 자원(U113), T08 사건/서사(U114), T09 장기 사회·경제(U115), T07 집계/성능(U116), T10 통합(U117) 순 조사 권고. T01~05 실제 통합 및 권리/기기/사람 검증, CAT 미정31/1,119 유지. 제품 개발 재개·새 D-ID·이슈 종료 없음. D24/D25/D26/U87/U21 유지.
+
+## U113 — 가상 시설 기능 의존성 및 공유 자원 선행 조사 (2026-12-02 KST)
+
+[연구94](94-service-dependency-and-shared-resource-algorithm-survey.md) · [조사 장부](research-data/service-dependency-research-register-v0.1-2026-12-02.json). 7개 기술 근거, Graphlib 고정 Tarjan/topsort/라이선스 및 SNAKES LGPL 문서 확인. AND/OR·정성적 최소 고정점과 실제 유한 배정·권리/예약/시간·기능별 운영을 구별하고 SimPy/OR-Tools/Petri net의 제한을 연결. 5후보와 8미실행 검증, 기존 12분포/34맥락·31/1,119 미정 보존. D25 소수 기능/전원·차량 연료 호환의 미정 유지, 실제 시설/기반망 분석 없음. 신규 실행/설치·제품/DB 변경 없음. T06/CAT00/R00 미완료 및 U21/D24/D25/D26/U87 유지. 다음 U114 T08 동적 사건·서사 선행 조사.
