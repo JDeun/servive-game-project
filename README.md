@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U108 (2026-12-02 KST):** [연구89](docs/89-korean-geodata-source-and-integration-survey.md) · [12개 공급 경로 감사 장부](docs/research-data/korean-geodata-source-audit-v0.1-2026-12-02.json). 국내 GIS건물/건축HUB/주소·상권·인구·도로/DEM/피복의 공식 메타데이터·일부 법령/권리 확인. 원천/키/시점 및 실제 결합·국외 반출·개별 제공 약관 미확정. VWorld 직접 접근 실패, 실제 파일/API 응답/실험 미실행. 조사 우선, 다음 U109 지역 규모·이동 그래프. T05/#9/CAT/R00·D26/U21 유지.
+**최신 연구 U109 (2026-12-02 KST):** [연구90](docs/90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 국내 출시 당시 OSM 표기·현재 위치/Wayfarer 문서, IFZ 지역 다운로드·과거 상세/외곽 원정 개발자 설명을 대조. MapLibre/PMTiles/Planetiler의 지도 표시 패키지 후보, 고정 영역과 작중 연결·인덱스·시계 분리, 2/5/10km 비교 후보 및 H3 평균 면적 비율. 실제 지도·GPS/라이브러리 실행·제품 변경 없음. D26 및 권리/성능 미확정 유지. 다음 U110 물자·NPC 배치 조사.
+
+**선행 연구 U108 (2026-12-02 KST):** [연구89](docs/89-korean-geodata-source-and-integration-survey.md) · [12개 공급 경로 감사 장부](docs/research-data/korean-geodata-source-audit-v0.1-2026-12-02.json). 국내 GIS건물/건축HUB/주소·상권·인구·도로/DEM/피복의 공식 메타데이터·일부 법령/권리 확인. 원천/키/시점 및 실제 결합·국외 반출·개별 제공 약관 미확정. VWorld 직접 접근 실패, 실제 파일/API 응답/실험 미실행. 조사 우선, 다음 U109 지역 규모·이동 그래프. T05/#9/CAT/R00·D26/U21 유지.
 
 **선행 연구 U107 (2026-12-02 KST):** [연구88](docs/88-procedural-world-generation-open-source-survey.md). 사용자 조사 우선 요청에 따라 실제 지리 기반 초기 월드 생성의 공식 문헌과 OSS 10개 저장소 확인 SHA·기능/라이선스 범위를 감사했다. Osmium/GDAL/OSMnx 전처리, H3/Flatbush/RBush/SQLite R*Tree 조회, ngraph.path·seedrandom, CDDA/Little City/PopulationSim의 배치/표현 참고. 원천·그래프·유한 초기 자산/역할·시드/회차 지속성 검증 계획만 기록. 신규 실행/설치/데이터 취득/제품 구현 없음. T05 및 #9·CAT/R00 미완료, D26/U21 유지.
 

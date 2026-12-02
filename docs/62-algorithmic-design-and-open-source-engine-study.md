@@ -201,3 +201,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ## U108 — 국내 공간 데이터 공급 경로 및 권리 조사 (2026-12-02 KST)
 
 [연구89](89-korean-geodata-source-and-integration-survey.md) · [감사 장부](research-data/korean-geodata-source-audit-v0.1-2026-12-02.json). 12개 공급 경로의 공식 설명/권리·확인 수준과 키·CRS·시점 결합 공백을 기록했다. GIS건물통합/VWorld 실제 파일 약관 및 WMS/WFS 접근 미확인, 건축HUB PK 변경 안내, 주소정보 제공 신청/권리, SGIS 비공개 수치/경계 및 KOSIS 허용 집계 통계, ODbL 및 측량성과 반출의 개별 검토. 실제 다운로드/실험/코드/DB/제품 변경 없음. U109 공간 범위·분할·이동 그래프 선행 조사 예정. T05/R07/CAT00/R00 및 D26/D24/D25/U87/U21 유지.
+
+## U109 — 위치 기반 게임과 고정 지역 패키지 선행 조사 (2026-12-02 KST)
+
+[연구90](90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 한국 출시 당시 OSM 사용 보도/표기 및 공개 위치/POI·자산 다운로드 문서, IFZ OSM 지역 선택/다운로드와 과거 개발자 상세·외곽 원정 설명을 비교했다. 현재 proprietary 지도 엔진/POI 규칙/원작 면적은 미확인. GPS는 선택 시작 후보, D26 고정 RunBinding 및 작중 이동·권위 상태/관측 분리. MapLibre GL JS/PMTiles/Planetiler의 표시/배포 역할과 2×2/5×5/10×10 km·초기 그래프 범위, H3 평균 면적 비율(실제 셀수 아님)을 연구 후보로 추가. 공용 타일 오프라인 사전 저장 금지, 원천/파생 DB 권리 별도, Google 게임 SDK/Lightship 구형 경로 종료 확인. 실제 패키지/GPS/게임/성능 실행 없음. 새 D-ID/도구 선택 없음. U110 물자·NPC 초기 분포 조사 예정. #9/T05/T07/R00 및 U21/D24/D25/D26/U87 유지.
