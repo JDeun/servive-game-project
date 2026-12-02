@@ -382,3 +382,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U137 — 통합 기술 감사·전환 게이트 (2026-12-02 KST)
 
 [연구119](docs/119-integrated-technical-audit-and-transition-gates.md) · [감사 장부](docs/research-data/integrated-technical-audit-register-v0.1-2026-12-02.json). 기준 U136/main의 전체 tree·CI·이슈·19 기존 결과 보고서 및 source pin 대조, T01~10·7개 통합 위험/종료 후보, CAT31/1119 유지, OSS 처분. 제품 CI 성공과 연구 실행·제품 통합 구분. U138~140 연구 종료용 범위 및 승인 후 V0~V6 권고. 제품/DB/의존성 변경·게이트 종료 없음; D24/D25/D26/U87/U21 유지.
+
+
+### U138 — 정식 통합 인터페이스 및 상태 전이 계약 (2026-12-02 KST)
+
+[연구120](docs/120-canonical-world-interface-and-transition-contract.md) · [구조화 계약](docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json). PR #18 U97~137 main 병합(`28809454e7395858fbd804800b0197a050657666`), 제품 동결 유지. 15 legacy dispatch/allowlist/명세 정적 집합 일치, 14 논리 객체, 8 phase, 13 회귀 기준 후보. U138은 연구 문서/JSON만 main에 기록; 실제 통합/실행/CI 재검증 아님. 기존 두 브랜치의 미병합 commit0, 삭제 작업 미지원으로 삭제는 남음. CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.

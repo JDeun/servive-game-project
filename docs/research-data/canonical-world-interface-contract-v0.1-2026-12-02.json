@@ -1,0 +1,543 @@
+{
+  "study": "U138",
+  "date": "2026-12-02",
+  "status": "proposed_contract_not_implementation",
+  "baseline": {
+    "main": "28809454e7395858fbd804800b0197a050657666",
+    "mergedPR": 18,
+    "coreBlob": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "contractsBlob": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+    "legacySave": "core-save-v0.2",
+    "legacyCommands": [
+      "abandon",
+      "move",
+      "retreat",
+      "inspectEdge",
+      "wait",
+      "rest",
+      "inspect",
+      "radio",
+      "search",
+      "consume",
+      "setup",
+      "evacuate",
+      "aid",
+      "acquire",
+      "repack"
+    ],
+    "contractCommands": [
+      "abandon",
+      "move",
+      "retreat",
+      "wait",
+      "rest",
+      "inspect",
+      "inspectEdge",
+      "radio",
+      "search",
+      "consume",
+      "setup",
+      "aid",
+      "acquire",
+      "repack",
+      "evacuate"
+    ]
+  },
+  "branchHygiene": {
+    "merged": true,
+    "unmergedWork": 0,
+    "remainingDeletion": [
+      "prototype/playable-v0.1",
+      "research/u97-action-outcomes"
+    ],
+    "deletionPerformed": false,
+    "reason": "connected GitHub operations do not provide branch deletion; automatic delete_branch_on_merge false"
+  },
+  "researchDisposition": {
+    "concept": "current_scope_complete_C00_closed",
+    "technologyExploration": "core_candidates_identified; targeted selection/validation remains",
+    "algorithmValidation": "partial representative evidence; T01–T10 open",
+    "productDevelopmentResumed": false
+  },
+  "components": [
+    {
+      "name": "RunBinding",
+      "fields": "runId, contractVersion, rulesVersion, scenarioId/version, regionId, regionPackageHash, catalogueHash, generatorVersion, seed, initialManifestHash",
+      "invariants": "immutable after begin; hashes over pinned canonical bytes; region package does not follow real GPS",
+      "owner": "RunFactory"
+    },
+    {
+      "name": "Clock",
+      "fields": "nowMinute, phase, nextEventSeq, internalRevision",
+      "invariants": "integer simulated minute; transaction has stable phase/seq order, no wall-clock input",
+      "owner": "WorldCoordinator"
+    },
+    {
+      "name": "Actor",
+      "fields": "actorId, lifecycle, locationRef or Transit, body, needs, skill/profile refs, packRef, knowledgeRef, groupRefs",
+      "invariants": "one actor ID, one location; important identified actor is never anonymized; initial/explicit spawn only",
+      "owner": "ActorState"
+    },
+    {
+      "name": "AssetInstance",
+      "fields": "assetId, definitionId/version, originRef, ownerRef, placement tagged union, functionalState, condition, component refs via placement, units/charge refs, revision",
+      "invariants": "actual object identity; exactly one placement; parent acyclic; quantity/owner/permission separate; consumed/lost tombstone",
+      "owner": "AssetRepository"
+    },
+    {
+      "name": "Lot",
+      "fields": "lotId, definitionId/version, sourceId, unitKind, balance, locationRef, ownerRef, qualityBin/revision",
+      "invariants": "homogeneous finite quantities; materialization debits exactly once; legacy unknown origin explicit",
+      "owner": "AssetRepository"
+    },
+    {
+      "name": "ResourceLedger",
+      "fields": "sourceId, resourceKind, unit, available, reserved, transferred, consumed, lost, authorizedInflow",
+      "invariants": "per source/unit account; reservations subset, not extra stock; energy transfer and destination credit atomic; no incompatible-unit sum",
+      "owner": "AssetRepository"
+    },
+    {
+      "name": "ActionDefinition",
+      "fields": "actionId/version, argSchema, capabilityRefs, publicAdmission, durationRule, stagePlan, lockScope, guards, typedEffects, failure/interrupt/cancel policy, observedResult",
+      "invariants": "data-only registry; trusted handlers selected by ID; no user text or LLM code execution",
+      "owner": "ActionRegistry"
+    },
+    {
+      "name": "Job",
+      "fields": "jobId, actorId, requestKey, definition/version, params, status, stageIndex, start/nextDue, reservations, committedEffects, own outcome",
+      "invariants": "one active intent per actor default; stage effects remain on gameplay interruption; revalidate relevant asset versions/rights",
+      "owner": "ActionExecutor"
+    },
+    {
+      "name": "Event",
+      "fields": "eventId, kind/version, atMinute, phase, stableSeq, payload, status, revision/preconditionRef",
+      "invariants": "queue derived from pending canonical events; tie by authored phase then seq; cancel/reschedule with version token",
+      "owner": "Scheduler"
+    },
+    {
+      "name": "Knowledge",
+      "fields": "actorId, publicRef, observationId, source/originRef when actually known, issuedAt nullable, receivedAt, kind, scope, claim, supersedes nullable",
+      "invariants": "claims ≠ actual truth; private receipts, provenance dedup, correction/uncertainty, unknown ≠ empty",
+      "owner": "ObservationStore"
+    },
+    {
+      "name": "RequestReceipt",
+      "fields": "runId, actorId, requestId, fingerprint, admissionStatus, jobId nullable, latest own visible outcome",
+      "invariants": "same request returns current pending/final result; conflict no effect; rejected valid requests logged separately from world/time",
+      "owner": "RequestLedger"
+    },
+    {
+      "name": "CommitJournal",
+      "fields": "commitSeq, internalRevision, triggerRef, from/to minute, ordered actual event/effect IDs, outcome, schemaVersion",
+      "invariants": "world changes + journal atomic; public logs derived, journal never exposed; replay trusted binding, no model rerun",
+      "owner": "WorldCoordinator"
+    },
+    {
+      "name": "Cohort",
+      "fields": "cohortId, regionRef, binSchemaVersion, counts, unassigned source refs, lastUpdate, aggregate history",
+      "invariants": "anonymous only; subtract count and associated actual budget when materializing; do not create past personal memories",
+      "owner": "PopulationState"
+    },
+    {
+      "name": "SaveEnvelope",
+      "fields": "saveVersion, binding, snapshot, pending events, request ledger, commit journal/checkpoint, integrity metadata",
+      "invariants": "new format distinct from legacy; validation and durable atomic write required; no fabricated history",
+      "owner": "Persistence"
+    }
+  ],
+  "phases": [
+    {
+      "id": "P0",
+      "name": "boundary admission",
+      "contract": "validate actor session, known refs/schema, viewNow/viewRev, fingerprint, retry ledger; no time progress for reads or rejection"
+    },
+    {
+      "id": "P1",
+      "name": "interval advance",
+      "contract": "apply prior-interval activity/physiology to next integer minute and transit progress; legacy body first; no second clock for NPC"
+    },
+    {
+      "id": "P2",
+      "name": "external events",
+      "contract": "drain due authored external events by stable seq; preserve legacy complete timestamp processing; explicit source transfer only"
+    },
+    {
+      "id": "P3",
+      "name": "mandatory interruption",
+      "contract": "update local observation for actual incident; check death and route/facility interruption before completion; no dead action completion"
+    },
+    {
+      "id": "P4",
+      "name": "action stage resolution",
+      "contract": "stable accepted sequence; check access/consent/lock/actual source + completion; partial effects only by explicit action version"
+    },
+    {
+      "id": "P5",
+      "name": "shared services and reception",
+      "contract": "actual allocation/consumption once per declared interval; deliver eligible messages only; source, actual receipts and private knowledge distinct"
+    },
+    {
+      "id": "P6",
+      "name": "background and decision boundary",
+      "contract": "quality/need/cohort/expiry; NPC proposals from own projection for next interval; stable actor order, no recursive same-phase loops"
+    },
+    {
+      "id": "P7",
+      "name": "termination and commit",
+      "contract": "legacy deadline after eligible completion, death already blocks; terminal stops future intervals; atomically validate/commit state+journal+results; internal exception discards uncommitted draft"
+    }
+  ],
+  "statuses": [
+    {
+      "id": "rejected",
+      "meaning": "no job; no world/time effect, bounded reason; valid envelope receipt optional separate durable ledger"
+    },
+    {
+      "id": "pending",
+      "meaning": "admitted job not completed; admission is not authority outcome"
+    },
+    {
+      "id": "running",
+      "meaning": "actual stages in progress"
+    },
+    {
+      "id": "paused",
+      "meaning": "explicit interruption; completed stage effects preserved; release/retain reservation per contract"
+    },
+    {
+      "id": "completed",
+      "meaning": "all promised effects committed"
+    },
+    {
+      "id": "failed",
+      "meaning": "real attempt result; elapsed time and committed effects preserved; bounded observed reason"
+    },
+    {
+      "id": "cancelled",
+      "meaning": "explicit cancel; no refund of committed irreversible effect"
+    },
+    {
+      "id": "terminal_incomplete",
+      "meaning": "run ended before completion; terminal reason separate"
+    },
+    {
+      "id": "system_error",
+      "meaning": "infrastructure/internal invariant failure; discard unpublished transaction, no fabricated gameplay failure"
+    }
+  ],
+  "legacyCommands": [
+    {
+      "command": "abandon",
+      "intent": "run.abandon",
+      "fields": [],
+      "duration": "0",
+      "parity": "ABANDONED; no future work",
+      "stage": "V1"
+    },
+    {
+      "command": "move",
+      "intent": "travel.start",
+      "fields": [
+        "edge"
+      ],
+      "duration": "derived; hidden blocked attempt 1",
+      "parity": "same weighted duration, in-transit interruption, observed arrival",
+      "stage": "V1/V2"
+    },
+    {
+      "command": "retreat",
+      "intent": "travel.retreat",
+      "fields": [],
+      "duration": "elapsed outbound minutes",
+      "parity": "same interrupted transit/return/death",
+      "stage": "V1/V2"
+    },
+    {
+      "command": "inspectEdge",
+      "intent": "observe.edge",
+      "fields": [
+        "edge"
+      ],
+      "duration": "5",
+      "parity": "local observed blocked/at",
+      "stage": "V1"
+    },
+    {
+      "command": "wait",
+      "intent": "time.wait",
+      "fields": [
+        "minutes"
+      ],
+      "duration": "requested",
+      "parity": "minute physiology and due events",
+      "stage": "V1"
+    },
+    {
+      "command": "rest",
+      "intent": "body.rest",
+      "fields": [
+        "minutes"
+      ],
+      "duration": "requested; hidden unavailable 1",
+      "parity": "facility recheck and interruption",
+      "stage": "V1"
+    },
+    {
+      "command": "inspect",
+      "intent": "observe.place",
+      "fields": [],
+      "duration": "10",
+      "parity": "place and local reports only on completion",
+      "stage": "V1"
+    },
+    {
+      "command": "radio",
+      "intent": "device.legacyListen",
+      "fields": [
+        "id"
+      ],
+      "duration": "10",
+      "parity": "charge debited before task; stored channel reports on completion",
+      "stage": "V1; new timed reception V4"
+    },
+    {
+      "command": "search",
+      "intent": "observe.stock",
+      "fields": [
+        "id?"
+      ],
+      "duration": "10; hidden unavailable 1",
+      "parity": "dark light charge before task; actual observation on completion",
+      "stage": "V1"
+    },
+    {
+      "command": "consume",
+      "intent": "asset.consumeBatch",
+      "fields": [
+        "ids"
+      ],
+      "duration": "5 × item count",
+      "parity": "atomic all-item body effect and debit at completion",
+      "stage": "V1/V2"
+    },
+    {
+      "command": "setup",
+      "intent": "equipment.setup",
+      "fields": [],
+      "duration": "30",
+      "parity": "thermal setup on completion; reset on move/unavailability",
+      "stage": "V1"
+    },
+    {
+      "command": "evacuate",
+      "intent": "run.evacuate",
+      "fields": [],
+      "duration": "configured; hidden unavailable 1",
+      "parity": "window/actual place/access; EVACUATED or other existing ending",
+      "stage": "V1"
+    },
+    {
+      "command": "aid",
+      "intent": "asset.legacyAid",
+      "fields": [
+        "id"
+      ],
+      "duration": "10",
+      "parity": "actual I==1 recheck; consume only on success",
+      "stage": "V1"
+    },
+    {
+      "command": "acquire",
+      "intent": "asset.acquireBatch",
+      "fields": [
+        "kinds",
+        "positions?"
+      ],
+      "duration": "5; hidden unavailable 1",
+      "parity": "atomic stock debit/instance placement after all guards; same fit/weight/IDs",
+      "stage": "V1/V2"
+    },
+    {
+      "command": "repack",
+      "intent": "asset.repack",
+      "fields": [
+        "positions"
+      ],
+      "duration": "5",
+      "parity": "same complete layout/weight validation and atomic change",
+      "stage": "V1"
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "beginRun",
+      "access": "trusted setup",
+      "input": "approved RunBinding + initialManifest + preparation",
+      "output": "private snapshot + first actor view"
+    },
+    {
+      "name": "getView",
+      "access": "actor session",
+      "input": "runId + authenticated/session actor",
+      "output": "read-only projection, viewNow/viewRev, own requests and observed references"
+    },
+    {
+      "name": "submitIntent",
+      "access": "actor session",
+      "input": "runId, requestId, viewNow, viewRev, actionId/version, args",
+      "output": "own receipt; actor ID bound by session, not payload"
+    },
+    {
+      "name": "getReceipt",
+      "access": "actor session",
+      "input": "runId, requestId",
+      "output": "own pending/final bounded result; no world revision"
+    },
+    {
+      "name": "advance",
+      "access": "internal coordinator only",
+      "input": "approved duration/interrupt boundary and private snapshot",
+      "output": "committed snapshot + outcomes; no new public arbitrary clock command"
+    },
+    {
+      "name": "save/restore",
+      "access": "trusted persistence",
+      "input": "validated envelope and exact pinned binding",
+      "output": "snapshot or explicit incompatibility/corruption; legacy adapter separate"
+    }
+  ],
+  "regression": [
+    {
+      "id": "X01",
+      "scope": "legacy 15 commands + prepare",
+      "expected": "all existing commands map once; both source dispatch and contract allowlist checked in this audit",
+      "stage": "V1",
+      "evidence": "U123~126; core-v0.1/core-boundaries/save-contract/termination",
+      "status": "static_mapping_verified; runtime_pending"
+    },
+    {
+      "id": "X02",
+      "scope": "hidden closure vs known closure",
+      "expected": "identical public view admits same command; unknown fails at actual attempt, known rejected without time",
+      "stage": "V1/V3",
+      "evidence": "U121, core-boundaries",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X03",
+      "scope": "death, deadline, same-minute closure",
+      "expected": "physiology then full due timestamp then death/interruption then eligible completion then deadline; no post-terminal effects",
+      "stage": "V1/V2",
+      "evidence": "core.mjs, termination.mjs, U102",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X04",
+      "scope": "batch acquire/consume/aid",
+      "expected": "legacy all-or-none completion even after interruption; early charge debit for search/radio only as legacy specifies",
+      "stage": "V1",
+      "evidence": "U124~126",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X05",
+      "scope": "source, nested content, repair",
+      "expected": "one location/owner/lineage; material budget, attachment, consumed/staged resources; no automatic refunds",
+      "stage": "V2",
+      "evidence": "U127~130",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X06",
+      "scope": "retries and stale requests",
+      "expected": "same normalized key returns latest own status, conflict no duplicate, separate viewNow/viewRev; rollback on internal fault",
+      "stage": "V2/V3",
+      "evidence": "U121/U126/U130",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X07",
+      "scope": "event scheduler and partition",
+      "expected": "same ordered events and results if split on valid action boundaries; preserve pending/cancelled revisions; no same-phase recursive event insertion",
+      "stage": "V2",
+      "evidence": "U102/U132/U133",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X08",
+      "scope": "actor/knowledge/contact",
+      "expected": "same visible state same admission; NPC proposal read-only; consent at actual transfer; do not reveal hidden cause/IDs",
+      "stage": "V3",
+      "evidence": "U119~122/U131",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X09",
+      "scope": "radio and grid",
+      "expected": "timed receiver power/channel/attention, real power competition, disconnected device does not auto reconnect, distinct legacy radio version",
+      "stage": "V4",
+      "evidence": "U133~134",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X10",
+      "scope": "manifest and LOD",
+      "expected": "same run manifest/seed; view cannot create; anonymous to actor subtract population and budget; stable identified ID",
+      "stage": "V5",
+      "evidence": "U111/U136",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X11",
+      "scope": "economy and claims",
+      "expected": "external arrival not announcement; actual bilateral transfer and finite supply; claim not true stock",
+      "stage": "V5",
+      "evidence": "U135",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X12",
+      "scope": "durable save/migration",
+      "expected": "new save rejected by old engine, old save retained; replay and storage interruption, backup/restore, no synthetic historical IDs",
+      "stage": "V1 onward",
+      "evidence": "U123/U126/U136",
+      "status": "planned_not_run"
+    },
+    {
+      "id": "X13",
+      "scope": "optional LLM",
+      "expected": "only direct contact, typed validated proposal, existing choices fallback, no private state/writes; actual Korean/safety/device tests before adoption",
+      "stage": "V6",
+      "evidence": "U118/U119",
+      "status": "planned_not_run"
+    }
+  ],
+  "staticChecks": {
+    "sourceDispatchCommands": 15,
+    "contractAllowlistCommands": 15,
+    "mappedCommands": 15,
+    "exactSetMatch": true,
+    "componentNamesUnique": true,
+    "phaseIDsUnique": true,
+    "caseIDsUnique": true,
+    "execution": "source/manifest static comparison only; no new simulation/product runtime or CI"
+  },
+  "remaining": [
+    "U139 scope/catalogue/geodata manifest, rights and actual initial generation",
+    "U140 reproducibility/device/UX/approval",
+    "actual V1–V6 product integration after U21 approval",
+    "exact final schema types, schema version, actor/contact, RNG, phase semantics and durable IO implementation"
+  ],
+  "gates": {
+    "T01toT10": "open",
+    "CAT00": "31 rules / 1119 inherited cells unresolved",
+    "R00": "open",
+    "constraints": [
+      "D24",
+      "D25",
+      "D26",
+      "U87",
+      "U21"
+    ]
+  }
+}
