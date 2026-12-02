@@ -352,3 +352,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U131 — 오픈소스 재사용 및 V3 NPC 관측·정책 (2026-12-02 KST)
 
 [연구113](docs/113-npc-policy-upstream-reuse-and-evidence-registry-study.md) · [실험](experiments/u131-npc-policy-upstream-reuse-lab.mjs) · [결과](experiments/u131-npc-policy-upstream-reuse-results.json). 실제 U130 코드 재사용+고정 Yuka Think 원본 함수의 격리 실행, U130 원본/확장 44/44 각각, U131 24/24. 기존 후보 make/reuse 장부, Yuka 단순 argmax 대조와 조건부 후보 유지. 제품/DB/외부 의존성 변경 없음; CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+
+### U132 — 실제 upstream 사건 큐·관측 경로 탐색 (2026-12-02 KST)
+
+[연구114](docs/114-upstream-scheduler-and-observed-routing-study.md) · [실험](experiments/u132-upstream-scheduler-routing-lab.mjs) · [결과](experiments/u132-upstream-scheduler-routing-results.json). 실제 U102+TinyQueue, 실제 U130 원본/경로 확장, ngraph.path 관측 graph 및 travel 연동. U132 25/25. 기존 제품/DB/의존성 변경 없음; CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
