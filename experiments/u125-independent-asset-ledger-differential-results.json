@@ -109,10 +109,18 @@
     {
       "id": "D27_same_input_matrix_stock_supply_loss_horizon",
       "pass": true
+    },
+    {
+      "id": "D28_forged_lot_budget_even_if_locally_balanced_rejected",
+      "pass": true
+    },
+    {
+      "id": "D29_forged_lot_source_even_if_locally_balanced_rejected",
+      "pass": true
     }
   ],
-  "passed": 27,
-  "total": 27,
+  "passed": 29,
+  "total": 29,
   "comparedActions": 107,
   "matrix": 72,
   "comparisons": [
@@ -1163,5 +1171,25 @@
     "src/simulation/core.mjs": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
     "scenarios/winter-demo.json": "92b7090521100f0b73f389bba15ee586fcf16a83"
   },
-  "execution": "actual fixed Core functions in isolated JavaScript via import/export wrapper; independent candidate; Node CLI/CI not run"
+  "execution": "actual fixed Core functions in isolated JavaScript via import/export wrapper; independent candidate; Node CLI/CI not run",
+  "regression": {
+    "before": {
+      "passed": 27,
+      "total": 29,
+      "failed": [
+        {
+          "id": "D28_forged_lot_budget_even_if_locally_balanced_rejected",
+          "pass": false
+        },
+        {
+          "id": "D29_forged_lot_source_even_if_locally_balanced_rejected",
+          "pass": false
+        }
+      ]
+    },
+    "after": {
+      "passed": 29,
+      "total": 29
+    }
+  }
 }
