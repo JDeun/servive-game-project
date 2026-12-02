@@ -1,0 +1,125 @@
+{
+  "study": "U151-browser-preflight",
+  "version": "u151-browser-preflight-v1",
+  "baselineCommit": "95f91853d1405fc02c80320226ed494f8931a314",
+  "startedUtc": "2026-12-02T10:37:25.206Z",
+  "endedUtc": "2026-12-02T10:37:26.501Z",
+  "status": "failed",
+  "runtime": {
+    "node": "v22.16.0",
+    "platform": "linux",
+    "arch": "x64",
+    "playwrightPackage": "1.56.1",
+    "browser": "Chromium headless_shell1194 supplied executable",
+    "audioEvidence": "HTMLMediaElement play/playing/pause browser events only; physical listening not performed"
+  },
+  "actualParticipants": 0,
+  "humanObservationRecords": 0,
+  "checks": {
+    "passed": 4,
+    "total": 4,
+    "rows": [
+      {
+        "name": "local review server starts",
+        "pass": true
+      },
+      {
+        "name": "server rejects non-allowlisted path and writes",
+        "pass": true,
+        "outsideStatus": 404,
+        "postStatus": 405,
+        "headStatus": 200
+      },
+      {
+        "name": "complete authored facts, source and timestamps are present",
+        "pass": true
+      },
+      {
+        "name": "default sound is off with no play request",
+        "pass": true
+      }
+    ]
+  },
+  "sourcePins": [
+    {
+      "path": "index.html",
+      "bytes": 4937,
+      "sha256": "9e78a4867dece689df2a8d89105641c087b389cf001e1d10ec2f786002a7183c",
+      "gitBlob": "d9cd658db4e6f4d67568edbc18fdd66d6fce03a8"
+    },
+    {
+      "path": "review.css",
+      "bytes": 9656,
+      "sha256": "47dd781cdb6944f233c075e7d88f8eb7eaa314256b82555b307424362fa6e27a",
+      "gitBlob": "f3311cd566c96fe67104debbf514b627243935df"
+    },
+    {
+      "path": "review.mjs",
+      "bytes": 4754,
+      "sha256": "b650ba46e4cf50236f00f08a1a0488655f3ce9c1875142baf14bb2f98de3a29b",
+      "gitBlob": "4a7ba9a4ce41184b9c92bde7a55c8d298a5b9a1d"
+    },
+    {
+      "path": "server.mjs",
+      "bytes": 2734,
+      "sha256": "3d228855f15deec4629209c656db238ac4ea2ab5d9f7f0d723d37ccd753c2aac",
+      "gitBlob": "7d1495c140d7b1647f59ca8cf9b4a44e85f2bd2a"
+    },
+    {
+      "path": "scene.json",
+      "bytes": 10138,
+      "sha256": "a3d8ca310a1bdace171fb700dc4b5bd2095f42339b5430780a46def2360d3a8d",
+      "gitBlob": "eb3d0885811be5023ae93cf1bb09d8781ec84fb3"
+    },
+    {
+      "path": "signal.wav",
+      "bytes": 52964,
+      "sha256": "59a6b5a51e89bb4e34251dba99be9ac288777ab516aa19068228d313f9ed6fae",
+      "gitBlob": "6755d810b35a615e6d2f9ca6d71dfbbdbe694c81"
+    },
+    {
+      "path": "assets/style-a.png",
+      "bytes": 1916672,
+      "sha256": "95ebd2b1e09dc6de8b3d1751ff8af38a36fb12a2d2528ca213bc720763b938f1",
+      "gitBlob": "09ebd12b12f2a445af5adf5cf6fcd34a66d3c572"
+    },
+    {
+      "path": "assets/style-b.png",
+      "bytes": 1629348,
+      "sha256": "bb3d57ded058d7b0db6d660208e15a7d8434cc72efbc12ee0fc09dc2044a6f16",
+      "gitBlob": "a21a597a7b6cb5b120a423fb598e839a4a945e43"
+    },
+    {
+      "path": "assets/style-c.png",
+      "bytes": 3158166,
+      "sha256": "0a11a35210808ae8827a8ca106aa422ea761001c8046ef39895b6925ef24f9d7",
+      "gitBlob": "b23917ac8d3a1694d5bc8f738f44dd30b391a5f4"
+    },
+    {
+      "path": "verify-review.mjs",
+      "bytes": 15700,
+      "sha256": "ace7c4357233cbcf43ef24b865a346811e61108eeb9b4a003777aa0593fc2ca9",
+      "gitBlob": "359767fa64ba843873cec9fc4f063739130c48e9"
+    }
+  ],
+  "screenshots": [],
+  "observed": {
+    "pageErrors": [],
+    "consoleErrors": [],
+    "externalRequests": [],
+    "storageWrites": [],
+    "failedRequests": []
+  },
+  "error": {
+    "name": "Error",
+    "message": "locator.click: Error: strict mode violation: locator('[data-variant=\"a\"]') resolved to 2 elements:\n    1) <button data-variant=\"a\" aria-pressed=\"true\" class=\"variant-button\">시안 A</button> aka getByRole('button', { name: '시안 A' })\n    2) <section id=\"scene\" tabindex=\"-1\" data-variant=\"a\" aria-busy=\"false\" class=\"scene-card\" aria-labelledby=\"scene-title\">…</section> aka getByRole('region', { name: '불이 꺼진 공용실' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-variant=\"a\"]')\u001b[22m\n",
+    "stack": "locator.click: Error: strict mode violation: locator('[data-variant=\"a\"]') resolved to 2 elements:\n    1) <button data-variant=\"a\" aria-pressed=\"true\" class=\"variant-button\">시안 A</button> aka getByRole('button', { name: '시안 A' })\n    2) <section id=\"scene\" tabindex=\"-1\" data-variant=\"a\" aria-busy=\"false\" class=\"scene-card\" aria-labelledby=\"scene-title\">…</section> aka getByRole('region', { name: '불이 꺼진 공용실' })\n\nCall log:\n\u001b[2m  - waiting for locator('[data-variant=\"a\"]')\u001b[22m\n\n    at /workspace/scratch/0e238f9701de/servive-game-project/experiments/u151-review/verify-review.mjs:87:51"
+  },
+  "limitations": [
+    "Synthetic browser interaction and rendering are not human comprehension, preference, emotional response or assistive-technology evaluation.",
+    "A390pxviewport is not a real mobile device/touch/WebKit measurement.",
+    "Audio events establish software playback state, not physical loudness, audibility or comfort.",
+    "Same text/caption and coarse scene references do not establish perfectly controlled image geometry, luminance or causal style effects.",
+    "No product Core integration, human production-cost measurement, final rights sign-off or U21 release."
+  ]
+}

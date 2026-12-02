@@ -410,3 +410,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U150 — 실제 native 재현 및 전수 GIS 증거 (2026-12-02 KST)
 
 [연구132](docs/132-native-research-reproduction-and-evidence-study.md) · [통합 runner](experiments/u150-reproduce-native-research.mjs) · [실제 결과](experiments/u150-native-reproduction-results.json) · [보존 감사](docs/research-data/u150-native-reproduction-audit-2026-12-02.json). Node22/Python3.12 실제 CLI로 역사 보고서12개 재현(11개 바이트 동일, U126 사전 선언 metadata3개만 제외 후 전체 내용 동일), U143 입력 미보존으로 blocked1·실행/내용 실패0. 원래 U140 5-suite도 수정 없이 통과. U144 해시가 같은19표본 재현 및377도형 전수 native 증거 추가, L1/L2 blocked 유지. 제품21경로·과거 결과/runner 보존, G04 부분 진전이며 T/CAT/R00·U21 및 사람/권리/범위 게이트 유지.
+
+### U151 — 실제 관찰 준비 및 표현 비교 자료 (2026-12-02 KST)
+
+[연구133](docs/133-observation-and-expression-review-kit.md) · [진행 안내](experiments/u151-review/facilitator-guide.md) · [시안 비교표](experiments/u151-review/previews/style-board.png) · [빈 관찰 기록](experiments/u151-review/observation-template.json) · [준비·보존 장부](docs/research-data/u151-observation-expression-readiness-2026-12-02.json). ART02 동일 HTML 정보에 실제 생성 이미지3장과 선택형 확인음1개를 연결한 연구 화면. 저장소 root에서 `node experiments/u151-review/server.mjs` 실행 후 `http://127.0.0.1:4183/`로 열 수 있다. 비교 화면의 제한된 브라우저 점검16/16, 기존 시제품 기본 점검22/22 및 미해결 발견2종(지도 전환 포커스 소실·선택 상태 표시 부재)을 기록. 실제 참가자0명, 시안의 미세 윤곽·명도 차이와 제작/권리/청취 미검증을 보존. 지리·기기·관계 범위는 권고만 제시하고 선택은 미승인. 제품/기존 결과/의존성/CI 변경 없음, #12/#13/#14 및 T/CAT/R00·U21 유지.

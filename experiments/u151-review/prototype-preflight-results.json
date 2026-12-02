@@ -1,0 +1,983 @@
+{
+  "study": "U151-existing-prototype-preflight",
+  "baselineCommit": "95f91853d1405fc02c80320226ed494f8931a314",
+  "recordedUtc": "2026-12-02T10:30:44.319260+00:00",
+  "scope": "bounded automated browser preflight, not a human playtest, actual touch-device test or accessibility certification",
+  "humanParticipants": 0,
+  "environment": {
+    "python": "3.12.16",
+    "pythonPlaywright": "1.62.0",
+    "node": "v22.16.0",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "browserExecutable": "/workspace/scratch/0e238f9701de/u151-browser-runtime/chromium_headless_shell-1194/chrome-linux/headless_shell",
+    "browserSha256": "6c82af1bb96955970f0ff50884bcbd75f200222414dc136076ada667bf4628d1",
+    "browserVersion": "141.0.7390.37"
+  },
+  "serverCommand": [
+    "/workspace/scratch/0e238f9701de/u150-runtime/node-v22.16.0-linux-x64/bin/node",
+    "prototype/server.mjs"
+  ],
+  "serverEnvironment": {
+    "PORT": "4184"
+  },
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "checks": [
+        {
+          "name": "document has Korean title/language, one main and one nonempty h1",
+          "passed": true,
+          "details": {
+            "title": "불이 꺼진 동네 | 시제품",
+            "language": "ko",
+            "mainCount": 1,
+            "h1": [
+              "불이 꺼진 동네"
+            ],
+            "unlabelledEnabledButtons": 0
+          }
+        },
+        {
+          "name": "enabled controls have visible text or an explicit label",
+          "passed": true
+        },
+        {
+          "name": "initial keyboard focus reaches named enabled buttons with visible focus outline",
+          "passed": true,
+          "details": [
+            {
+              "tag": "BUTTON",
+              "text": "첫 하루",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "지원의 불확실성",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "예시 가방 불러오기",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "가방 비우기",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            }
+          ]
+        },
+        {
+          "name": "keyboard Enter opens map with accessible image name",
+          "passed": true
+        },
+        {
+          "name": "map and information navigation preserve visible game clock",
+          "passed": true,
+          "details": {
+            "before": "집 · D1 18:00",
+            "after": "집 · D1 18:00"
+          }
+        },
+        {
+          "name": "map and information navigation preserve committed storage bytes",
+          "passed": true,
+          "details": {
+            "before": {
+              "entries": 1,
+              "sha256": "caaa786ebc8c0a21fb39a81bcad25f66686b9a7d698dd3e4fcacc76c5f1c7f41"
+            },
+            "after": {
+              "entries": 1,
+              "sha256": "caaa786ebc8c0a21fb39a81bcad25f66686b9a7d698dd3e4fcacc76c5f1c7f41"
+            }
+          }
+        },
+        {
+          "name": "original move command commits expected visible location and time",
+          "passed": true,
+          "details": {
+            "status": "관리실 · D1 18:15",
+            "meta": "3.50 kg · 15칸 · 1425분 뒤 평가"
+          }
+        },
+        {
+          "name": "reload and explicit continue restore committed public state",
+          "passed": true,
+          "details": {
+            "before": {
+              "status": "관리실 · D1 18:15",
+              "meta": "3.50 kg · 15칸 · 1425분 뒤 평가"
+            },
+            "after": {
+              "status": "관리실 · D1 18:15",
+              "meta": "3.50 kg · 15칸 · 1425분 뒤 평가"
+            }
+          }
+        },
+        {
+          "name": "reload preserves exact committed save bytes",
+          "passed": true,
+          "details": {
+            "before": {
+              "entries": 1,
+              "sha256": "6355c47e4ce02d2b7e395dd05e7ad7cefc0fd2471dd2461657e19ba144c24236"
+            },
+            "after": {
+              "entries": 1,
+              "sha256": "6355c47e4ce02d2b7e395dd05e7ad7cefc0fd2471dd2461657e19ba144c24236"
+            }
+          }
+        },
+        {
+          "name": "no horizontal overflow at all visited task stages",
+          "passed": true,
+          "details": {
+            "preparation": {
+              "viewport": 1280,
+              "documentWidth": 1280,
+              "bodyWidth": 1280,
+              "noHorizontalOverflow": true
+            },
+            "started": {
+              "viewport": 1280,
+              "documentWidth": 1280,
+              "bodyWidth": 1280,
+              "noHorizontalOverflow": true
+            },
+            "map": {
+              "viewport": 1280,
+              "documentWidth": 1280,
+              "bodyWidth": 1280,
+              "noHorizontalOverflow": true
+            },
+            "information": {
+              "viewport": 1280,
+              "documentWidth": 1280,
+              "bodyWidth": 1280,
+              "noHorizontalOverflow": true
+            },
+            "restored": {
+              "viewport": 1280,
+              "documentWidth": 1280,
+              "bodyWidth": 1280,
+              "noHorizontalOverflow": true
+            }
+          }
+        },
+        {
+          "name": "no uncaught page errors",
+          "passed": true,
+          "details": []
+        }
+      ],
+      "measurements": {
+        "documentSemantics": {
+          "title": "불이 꺼진 동네 | 시제품",
+          "language": "ko",
+          "mainCount": 1,
+          "h1": [
+            "불이 꺼진 동네"
+          ],
+          "unlabelledEnabledButtons": 0
+        },
+        "initialKeyboardTabSequence": [
+          {
+            "tag": "BUTTON",
+            "text": "첫 하루",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          },
+          {
+            "tag": "BUTTON",
+            "text": "지원의 불확실성",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          },
+          {
+            "tag": "BUTTON",
+            "text": "예시 가방 불러오기",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          },
+          {
+            "tag": "BUTTON",
+            "text": "가방 비우기",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          }
+        ],
+        "mapActivationFocus": {
+          "before": {
+            "tag": "BUTTON",
+            "text": "지도",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": false,
+            "outlineStyle": "none",
+            "outlineWidth": "0px"
+          },
+          "after": {
+            "tag": "BODY",
+            "text": "",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": false,
+            "outlineStyle": "none",
+            "outlineWidth": "0px"
+          },
+          "nextTab": {
+            "tag": "BUTTON",
+            "text": "장소·행동",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          }
+        },
+        "navigationSemantics": {
+          "ariaLabel": null,
+          "buttons": [
+            {
+              "text": "장소·행동",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "지도",
+              "activeClass": true,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "가방",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "정보",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "기록",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            }
+          ]
+        },
+        "overflowStages": {
+          "preparation": {
+            "viewport": 1280,
+            "documentWidth": 1280,
+            "bodyWidth": 1280,
+            "noHorizontalOverflow": true
+          },
+          "started": {
+            "viewport": 1280,
+            "documentWidth": 1280,
+            "bodyWidth": 1280,
+            "noHorizontalOverflow": true
+          },
+          "map": {
+            "viewport": 1280,
+            "documentWidth": 1280,
+            "bodyWidth": 1280,
+            "noHorizontalOverflow": true
+          },
+          "information": {
+            "viewport": 1280,
+            "documentWidth": 1280,
+            "bodyWidth": 1280,
+            "noHorizontalOverflow": true
+          },
+          "restored": {
+            "viewport": 1280,
+            "documentWidth": 1280,
+            "bodyWidth": 1280,
+            "noHorizontalOverflow": true
+          }
+        }
+      },
+      "findings": [
+        {
+          "id": "F01",
+          "priorityCandidate": "P1",
+          "observed": "Keyboard activation of 지도 rebuilds the DOM and focus falls to BODY; next Tab goes to 장소·행동.",
+          "evidence": {
+            "before": {
+              "tag": "BUTTON",
+              "text": "지도",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": false,
+              "outlineStyle": "none",
+              "outlineWidth": "0px"
+            },
+            "after": {
+              "tag": "BODY",
+              "text": "",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": false,
+              "outlineStyle": "none",
+              "outlineWidth": "0px"
+            },
+            "nextTab": {
+              "tag": "BUTTON",
+              "text": "장소·행동",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            }
+          },
+          "interpretation": "Focus continuity risk for keyboard tasks; no screen-reader or human effect measured. Product unchanged."
+        },
+        {
+          "id": "F02",
+          "priorityCandidate": "review",
+          "observed": "Selected navigation panel is represented by CSS active class; active button has no aria-current/pressed/selected marker.",
+          "evidence": [
+            {
+              "text": "지도",
+              "activeClass": true,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            }
+          ],
+          "interpretation": "Programmatic selection cue candidate for later UX/accessibility review; no assistive-technology test or compliance finding."
+        }
+      ],
+      "summary": {
+        "checksPassed": 11,
+        "checksTotal": 11,
+        "findings": 2
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        {
+          "name": "document has Korean title/language, one main and one nonempty h1",
+          "passed": true,
+          "details": {
+            "title": "불이 꺼진 동네 | 시제품",
+            "language": "ko",
+            "mainCount": 1,
+            "h1": [
+              "불이 꺼진 동네"
+            ],
+            "unlabelledEnabledButtons": 0
+          }
+        },
+        {
+          "name": "enabled controls have visible text or an explicit label",
+          "passed": true
+        },
+        {
+          "name": "initial keyboard focus reaches named enabled buttons with visible focus outline",
+          "passed": true,
+          "details": [
+            {
+              "tag": "BUTTON",
+              "text": "첫 하루",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "지원의 불확실성",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "예시 가방 불러오기",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            },
+            {
+              "tag": "BUTTON",
+              "text": "가방 비우기",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            }
+          ]
+        },
+        {
+          "name": "keyboard Enter opens map with accessible image name",
+          "passed": true
+        },
+        {
+          "name": "map and information navigation preserve visible game clock",
+          "passed": true,
+          "details": {
+            "before": "집 · D1 18:00",
+            "after": "집 · D1 18:00"
+          }
+        },
+        {
+          "name": "map and information navigation preserve committed storage bytes",
+          "passed": true,
+          "details": {
+            "before": {
+              "entries": 1,
+              "sha256": "caaa786ebc8c0a21fb39a81bcad25f66686b9a7d698dd3e4fcacc76c5f1c7f41"
+            },
+            "after": {
+              "entries": 1,
+              "sha256": "caaa786ebc8c0a21fb39a81bcad25f66686b9a7d698dd3e4fcacc76c5f1c7f41"
+            }
+          }
+        },
+        {
+          "name": "original move command commits expected visible location and time",
+          "passed": true,
+          "details": {
+            "status": "관리실 · D1 18:15",
+            "meta": "3.50 kg · 15칸 · 1425분 뒤 평가"
+          }
+        },
+        {
+          "name": "reload and explicit continue restore committed public state",
+          "passed": true,
+          "details": {
+            "before": {
+              "status": "관리실 · D1 18:15",
+              "meta": "3.50 kg · 15칸 · 1425분 뒤 평가"
+            },
+            "after": {
+              "status": "관리실 · D1 18:15",
+              "meta": "3.50 kg · 15칸 · 1425분 뒤 평가"
+            }
+          }
+        },
+        {
+          "name": "reload preserves exact committed save bytes",
+          "passed": true,
+          "details": {
+            "before": {
+              "entries": 1,
+              "sha256": "6355c47e4ce02d2b7e395dd05e7ad7cefc0fd2471dd2461657e19ba144c24236"
+            },
+            "after": {
+              "entries": 1,
+              "sha256": "6355c47e4ce02d2b7e395dd05e7ad7cefc0fd2471dd2461657e19ba144c24236"
+            }
+          }
+        },
+        {
+          "name": "no horizontal overflow at all visited task stages",
+          "passed": true,
+          "details": {
+            "preparation": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "noHorizontalOverflow": true
+            },
+            "started": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "noHorizontalOverflow": true
+            },
+            "map": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "noHorizontalOverflow": true
+            },
+            "information": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "noHorizontalOverflow": true
+            },
+            "restored": {
+              "viewport": 390,
+              "documentWidth": 390,
+              "bodyWidth": 390,
+              "noHorizontalOverflow": true
+            }
+          }
+        },
+        {
+          "name": "no uncaught page errors",
+          "passed": true,
+          "details": []
+        }
+      ],
+      "measurements": {
+        "documentSemantics": {
+          "title": "불이 꺼진 동네 | 시제품",
+          "language": "ko",
+          "mainCount": 1,
+          "h1": [
+            "불이 꺼진 동네"
+          ],
+          "unlabelledEnabledButtons": 0
+        },
+        "initialKeyboardTabSequence": [
+          {
+            "tag": "BUTTON",
+            "text": "첫 하루",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          },
+          {
+            "tag": "BUTTON",
+            "text": "지원의 불확실성",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          },
+          {
+            "tag": "BUTTON",
+            "text": "예시 가방 불러오기",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          },
+          {
+            "tag": "BUTTON",
+            "text": "가방 비우기",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          }
+        ],
+        "mapActivationFocus": {
+          "before": {
+            "tag": "BUTTON",
+            "text": "지도",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": false,
+            "outlineStyle": "none",
+            "outlineWidth": "0px"
+          },
+          "after": {
+            "tag": "BODY",
+            "text": "",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": false,
+            "outlineStyle": "none",
+            "outlineWidth": "0px"
+          },
+          "nextTab": {
+            "tag": "BUTTON",
+            "text": "장소·행동",
+            "ariaLabel": null,
+            "role": null,
+            "focusVisible": true,
+            "outlineStyle": "solid",
+            "outlineWidth": "2px"
+          }
+        },
+        "navigationSemantics": {
+          "ariaLabel": null,
+          "buttons": [
+            {
+              "text": "장소·행동",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "지도",
+              "activeClass": true,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "가방",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "정보",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            },
+            {
+              "text": "기록",
+              "activeClass": false,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            }
+          ]
+        },
+        "overflowStages": {
+          "preparation": {
+            "viewport": 390,
+            "documentWidth": 390,
+            "bodyWidth": 390,
+            "noHorizontalOverflow": true
+          },
+          "started": {
+            "viewport": 390,
+            "documentWidth": 390,
+            "bodyWidth": 390,
+            "noHorizontalOverflow": true
+          },
+          "map": {
+            "viewport": 390,
+            "documentWidth": 390,
+            "bodyWidth": 390,
+            "noHorizontalOverflow": true
+          },
+          "information": {
+            "viewport": 390,
+            "documentWidth": 390,
+            "bodyWidth": 390,
+            "noHorizontalOverflow": true
+          },
+          "restored": {
+            "viewport": 390,
+            "documentWidth": 390,
+            "bodyWidth": 390,
+            "noHorizontalOverflow": true
+          }
+        }
+      },
+      "findings": [
+        {
+          "id": "F01",
+          "priorityCandidate": "P1",
+          "observed": "Keyboard activation of 지도 rebuilds the DOM and focus falls to BODY; next Tab goes to 장소·행동.",
+          "evidence": {
+            "before": {
+              "tag": "BUTTON",
+              "text": "지도",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": false,
+              "outlineStyle": "none",
+              "outlineWidth": "0px"
+            },
+            "after": {
+              "tag": "BODY",
+              "text": "",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": false,
+              "outlineStyle": "none",
+              "outlineWidth": "0px"
+            },
+            "nextTab": {
+              "tag": "BUTTON",
+              "text": "장소·행동",
+              "ariaLabel": null,
+              "role": null,
+              "focusVisible": true,
+              "outlineStyle": "solid",
+              "outlineWidth": "2px"
+            }
+          },
+          "interpretation": "Focus continuity risk for keyboard tasks; no screen-reader or human effect measured. Product unchanged."
+        },
+        {
+          "id": "F02",
+          "priorityCandidate": "review",
+          "observed": "Selected navigation panel is represented by CSS active class; active button has no aria-current/pressed/selected marker.",
+          "evidence": [
+            {
+              "text": "지도",
+              "activeClass": true,
+              "ariaCurrent": null,
+              "ariaPressed": null,
+              "ariaSelected": null
+            }
+          ],
+          "interpretation": "Programmatic selection cue candidate for later UX/accessibility review; no assistive-technology test or compliance finding."
+        }
+      ],
+      "summary": {
+        "checksPassed": 11,
+        "checksTotal": 11,
+        "findings": 2
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priorityCandidate": "P1",
+      "observed": "Keyboard activation of 지도 rebuilds the DOM and focus falls to BODY; next Tab goes to 장소·행동.",
+      "evidence": {
+        "before": {
+          "tag": "BUTTON",
+          "text": "지도",
+          "ariaLabel": null,
+          "role": null,
+          "focusVisible": false,
+          "outlineStyle": "none",
+          "outlineWidth": "0px"
+        },
+        "after": {
+          "tag": "BODY",
+          "text": "",
+          "ariaLabel": null,
+          "role": null,
+          "focusVisible": false,
+          "outlineStyle": "none",
+          "outlineWidth": "0px"
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "text": "장소·행동",
+          "ariaLabel": null,
+          "role": null,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      },
+      "interpretation": "Focus continuity risk for keyboard tasks; no screen-reader or human effect measured. Product unchanged.",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "id": "F02",
+      "priorityCandidate": "review",
+      "observed": "Selected navigation panel is represented by CSS active class; active button has no aria-current/pressed/selected marker.",
+      "evidence": [
+        {
+          "text": "지도",
+          "activeClass": true,
+          "ariaCurrent": null,
+          "ariaPressed": null,
+          "ariaSelected": null
+        }
+      ],
+      "interpretation": "Programmatic selection cue candidate for later UX/accessibility review; no assistive-technology test or compliance finding.",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      }
+    },
+    {
+      "id": "F01",
+      "priorityCandidate": "P1",
+      "observed": "Keyboard activation of 지도 rebuilds the DOM and focus falls to BODY; next Tab goes to 장소·행동.",
+      "evidence": {
+        "before": {
+          "tag": "BUTTON",
+          "text": "지도",
+          "ariaLabel": null,
+          "role": null,
+          "focusVisible": false,
+          "outlineStyle": "none",
+          "outlineWidth": "0px"
+        },
+        "after": {
+          "tag": "BODY",
+          "text": "",
+          "ariaLabel": null,
+          "role": null,
+          "focusVisible": false,
+          "outlineStyle": "none",
+          "outlineWidth": "0px"
+        },
+        "nextTab": {
+          "tag": "BUTTON",
+          "text": "장소·행동",
+          "ariaLabel": null,
+          "role": null,
+          "focusVisible": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px"
+        }
+      },
+      "interpretation": "Focus continuity risk for keyboard tasks; no screen-reader or human effect measured. Product unchanged.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "id": "F02",
+      "priorityCandidate": "review",
+      "observed": "Selected navigation panel is represented by CSS active class; active button has no aria-current/pressed/selected marker.",
+      "evidence": [
+        {
+          "text": "지도",
+          "activeClass": true,
+          "ariaCurrent": null,
+          "ariaPressed": null,
+          "ariaSelected": null
+        }
+      ],
+      "interpretation": "Programmatic selection cue candidate for later UX/accessibility review; no assistive-technology test or compliance finding.",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    }
+  ],
+  "repositoryChanged": false,
+  "summary": {
+    "viewports": 2,
+    "passed": 22,
+    "total": 22,
+    "distinctFindings": [
+      "F01",
+      "F02"
+    ],
+    "humanParticipants": 0
+  },
+  "status": "completed_with_findings",
+  "trackedRepositoryDiff": [],
+  "setup": {
+    "primaryPythonPlaywright": "1.62.0",
+    "primaryDefaultBrowser": "not installed;1.62 browser151 download failedHTTP403",
+    "systemChromium": "wrapper present but underlying executable absent",
+    "pythonCIVersionAttempt": "Python playwright1.56.1 unavailable; npm release1.56.1 is the repo CI pin",
+    "officialNpmPlaywrightVersion": "1.56.1",
+    "officialBrowserBuild": 1194,
+    "download": "Official Playwright installer used built-in Microsoft hosted fallback after first CDN403; no third-party proxy.",
+    "browserUrl": "https://playwright.download.prss.microsoft.com/dbazure/download/playwright/builds/chromium/1194/chromium-headless-shell-linux.zip",
+    "fullChromeLaunch": "failed on profile singleton socket Operation not permitted before rendering; failure report retained separately",
+    "successfulRuntime": "Official Chromium Headless Shell141.0.7390.37 via Python Playwright1.62 with explicit executable path",
+    "repositoryDependenciesChanged": false
+  },
+  "originalSourcePins": {
+    "prototype/server.mjs": "de3982d97d0a60a8b8be66ccee2c45137bd9bf46",
+    "prototype/index.html": "f7c5dfb38ee500ec04365df52ca39a5d6b546ab6",
+    "prototype/style.css": "98ca1dd545dc9afb26a54a3aa5430ee0e30c77b1",
+    "prototype/app.mjs": "e4f23ba5813730e234dbc4b07a04ae12df92eda6",
+    "prototype/model.mjs": "99c3f194c388cc5e1f7c4ffff0a268936cadb1ee"
+  },
+  "screenshots": [
+    {
+      "path": "/workspace/scratch/0e238f9701de/u151-prototype-information-1280.png",
+      "bytes": 67406,
+      "sha256": "a6ee2f814e44c92e56708dfd7d6b5ceab8ff88d0f751987bbbbd8068b817e911",
+      "surface": "existing prototype information tab; automated screenshot, not participant observation"
+    },
+    {
+      "path": "/workspace/scratch/0e238f9701de/u151-prototype-information-390.png",
+      "bytes": 62030,
+      "sha256": "e67f0fcc309f27b763a567097370eaf902d5d6c2ff1f94c1de20177a1a44499c",
+      "surface": "existing prototype information tab; automated screenshot, not participant observation"
+    }
+  ],
+  "limitations": [
+    "No human playtest or participant preference/understanding/emotion data.",
+    "Small390x844 viewport is mouse/keyboard headless automation, not a touch device, Safari/WebKit or screen-reader test.",
+    "Focus reset and missing selected-panel semantic marker are observed DOM/focus findings; priority is a review candidate, not measured user impact.",
+    "No product code changes; F01/F02 remain unresolved in frozen baseline.",
+    "This bounded preflight does not rerun the full existing CI/browser regression suite."
+  ],
+  "sourcePinValidation": {
+    "baselineCommit": "95f91853d1405fc02c80320226ed494f8931a314",
+    "method": "Recorded originalSourcePins verified against fixed baseline Git blobs; no browser rerun",
+    "allMatch": true,
+    "files": {
+      "prototype/server.mjs": {
+        "expectedBlob": "de3982d97d0a60a8b8be66ccee2c45137bd9bf46",
+        "actualBlob": "de3982d97d0a60a8b8be66ccee2c45137bd9bf46",
+        "matches": true
+      },
+      "prototype/index.html": {
+        "expectedBlob": "f7c5dfb38ee500ec04365df52ca39a5d6b546ab6",
+        "actualBlob": "f7c5dfb38ee500ec04365df52ca39a5d6b546ab6",
+        "matches": true
+      },
+      "prototype/style.css": {
+        "expectedBlob": "98ca1dd545dc9afb26a54a3aa5430ee0e30c77b1",
+        "actualBlob": "98ca1dd545dc9afb26a54a3aa5430ee0e30c77b1",
+        "matches": true
+      },
+      "prototype/app.mjs": {
+        "expectedBlob": "e4f23ba5813730e234dbc4b07a04ae12df92eda6",
+        "actualBlob": "e4f23ba5813730e234dbc4b07a04ae12df92eda6",
+        "matches": true
+      },
+      "prototype/model.mjs": {
+        "expectedBlob": "99c3f194c388cc5e1f7c4ffff0a268936cadb1ee",
+        "actualBlob": "99c3f194c388cc5e1f7c4ffff0a268936cadb1ee",
+        "matches": true
+      }
+    }
+  }
+}
