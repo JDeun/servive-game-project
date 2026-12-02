@@ -1,0 +1,234 @@
+{
+  "study": "U145",
+  "sourcePins": {
+    "experiments/u139-scenario-catalogue-manifest-results.json": "6987662bcdca2ba09b5cec896b1ff25ae7072f0b",
+    "experiments/u141-historical-korean-osm-quality-results.json": "75846364c324baac9522287e2802f1013ce89d54",
+    "experiments/u144-gis-region-gate-results.json": "3321df6cf4e3998e271037fb2462b937402471c7",
+    "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.json": "c5c151bb1f112fa7deb93573e46066eef5d757ec",
+    "scenarios/winter-demo.json": "92b7090521100f0b73f389bba15ee586fcf16a83",
+    "scenarios/winter-disruption-demo.json": "1231bd528c343ba1a31e2acc0ff80c0225ee45d2",
+    "scenarios/winter-evacuation-demo.json": "f3fc1c2070263cb125e5819210609e4cb81e8311"
+  },
+  "execution": "same audit function executed in isolated JavaScript; native Node CLI not run; input Git blob metadata checked",
+  "actualGeographicEvidence": {
+    "kind": "prior_pinned_aggregates_only",
+    "historicalOSMObjects": 3204,
+    "structuralComponents": 4,
+    "unresolvedRelations": 91,
+    "actualAccessVerified": 0,
+    "L1": "blocked",
+    "L2": "blocked",
+    "actualRegionPackageCreated": false,
+    "actualAssetCreated": false
+  },
+  "legacy": [
+    {
+      "scenario": "winter-demo",
+      "places": 5,
+      "zones": 5,
+      "edges": 6,
+      "reachable": 5,
+      "initialLots": 7,
+      "initialUnits": 2,
+      "pendingUnits": 5,
+      "lossRequests": 2,
+      "player": 1,
+      "additionalActors": 0
+    },
+    {
+      "scenario": "winter-disruption-demo",
+      "places": 5,
+      "zones": 5,
+      "edges": 6,
+      "reachable": 5,
+      "initialLots": 7,
+      "initialUnits": 2,
+      "pendingUnits": 3,
+      "lossRequests": 2,
+      "player": 1,
+      "additionalActors": 0
+    },
+    {
+      "scenario": "winter-evacuation-demo",
+      "places": 5,
+      "zones": 5,
+      "edges": 6,
+      "reachable": 5,
+      "initialLots": 7,
+      "initialUnits": 2,
+      "pendingUnits": 5,
+      "lossRequests": 2,
+      "player": 1,
+      "additionalActors": 0
+    }
+  ],
+  "synthetic": {
+    "roleGraph": {
+      "reachable": [
+        "N0",
+        "N1",
+        "N2"
+      ],
+      "excludedEdges": [
+        "E23",
+        "E34"
+      ]
+    },
+    "manifest": {
+      "roles": [
+        {
+          "slotId": "home",
+          "sourceId": "P0",
+          "quantity": 1
+        },
+        {
+          "slotId": "retail",
+          "sourceId": "P2",
+          "quantity": 1
+        },
+        {
+          "slotId": "support",
+          "sourceId": "P1",
+          "quantity": 1
+        }
+      ],
+      "omittedRoles": [
+        "shelter"
+      ],
+      "reachable": [
+        "N0",
+        "N1",
+        "N2"
+      ],
+      "stock": [
+        {
+          "assetId": "asset:a-required-water",
+          "slotId": "a-required-water",
+          "sourceId": "waterB",
+          "quantity": 1,
+          "placement": "zone:P1",
+          "definition": {
+            "kind": "item_variant",
+            "id": "bottled-water.500ml"
+          }
+        },
+        {
+          "assetId": "asset:b-optional-water",
+          "slotId": "b-optional-water",
+          "sourceId": "waterA",
+          "quantity": 1,
+          "placement": "zone:P1",
+          "definition": {
+            "kind": "item_variant",
+            "id": "bottled-water.500ml"
+          }
+        },
+        {
+          "assetId": "asset:c-required-food",
+          "slotId": "c-required-food",
+          "sourceId": "foodA",
+          "quantity": 1,
+          "placement": "zone:P2",
+          "definition": {
+            "kind": "item_variant",
+            "id": "ready-food.dry-ration"
+          }
+        }
+      ],
+      "stockBalances": [
+        {
+          "id": "foodA",
+          "initial": 1,
+          "remaining": 0
+        },
+        {
+          "id": "waterA",
+          "initial": 1,
+          "remaining": 0
+        },
+        {
+          "id": "waterB",
+          "initial": 1,
+          "remaining": 0
+        }
+      ],
+      "unfilledStock": [
+        "d-optional-food"
+      ],
+      "actors": [
+        {
+          "actorId": "actor:npc-a",
+          "seat": "retailSeat"
+        },
+        {
+          "actorId": "actor:npc-b",
+          "seat": "supportSeat"
+        },
+        {
+          "actorId": "actor:player",
+          "seat": "homeSeat"
+        }
+      ],
+      "unassignedPopulationBudget": 1
+    },
+    "bindingMethod": "canonical full-content equality, not cryptographic digest; tested only in memory"
+  },
+  "comparison": {
+    "seeds": 128,
+    "augmentingBetter": 62,
+    "ties": 66,
+    "reassignmentCases": 62,
+    "oracle": {
+      "total": 512,
+      "feasible": 329,
+      "infeasible": 183,
+      "optionalSlotsFilled": 489,
+      "greedyStrictlyWorse": 22,
+      "permutationMatches": 512
+    },
+    "largerFixture": {
+      "sources": 100,
+      "slots": 360,
+      "mandatory": 150,
+      "matched": 300,
+      "unfilled": 60,
+      "visitedEdges": 91477,
+      "reassignments": 18
+    }
+  },
+  "checks": {
+    "passed": 24,
+    "total": 24,
+    "names": [
+      "actual catalog typed 443 definitions",
+      "historical actual source not eligible for real region",
+      "legacy 3 scenario projections preserve authored stocks, events, population and graph",
+      "legacy pending not initialized",
+      "explicit connectors and unknown/blocked edges",
+      "capacity-aware role assignment and optional scarcity",
+      "oneway graph no reverse link",
+      "missing required role atomically rejects no fallback",
+      "real level cannot bypass evidence",
+      "no teleportation of initial stock",
+      "no cross-definition substitution",
+      "negative source budget rejected",
+      "required stock shortage rolls back entire manifest",
+      "population budget validated",
+      "explicit actor and seat conservation",
+      "required player capacity failure atomic",
+      "synthetic package only, finite stock and actor placement",
+      "canonical binding and manifest permutation invariant",
+      "same ID content change changes binding even if allocation unchanged",
+      "seed change is binding change",
+      "optional augmenting paths repair greedy allocation",
+      "512 exhaustive-oracle comparisons and input permutations",
+      "bounded larger unit-slot fixture",
+      "no silent legacy modifications"
+    ]
+  },
+  "limitations": [
+    "Only L0 authored topology/abstract zone and homogeneous unit slots; no geometric connector discovery, actual building interiors, real inventory or population inference.",
+    "Bipartite capacity solver does not handle joint multi-resource, mass/volume/grid packing or cross-stage global feasibility; slot compatibility and seats authored.",
+    "No actual GIS rerun, product runtime/save/CI, performance benchmark, or distribution realism; historical geography is an input gate only."
+  ]
+}
