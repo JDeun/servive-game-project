@@ -1,0 +1,282 @@
+{
+  "study": "U134",
+  "execution": "isolated JS; actual pinned U133/U132/U130 and Graphlib bundle",
+  "graphlib": {
+    "bundleVersion": "4.0.8",
+    "manifestVersion": "4.0.9-pre",
+    "structure": {
+      "scc": [
+        [
+          "budget"
+        ],
+        [
+          "coldHealthy"
+        ],
+        [
+          "coldRequested"
+        ],
+        [
+          "cool"
+        ],
+        [
+          "distribution"
+        ],
+        [
+          "light"
+        ],
+        [
+          "lightHealthy"
+        ],
+        [
+          "lightRequested"
+        ],
+        [
+          "localCell"
+        ],
+        [
+          "pump"
+        ],
+        [
+          "radioLinked"
+        ],
+        [
+          "radioPower"
+        ],
+        [
+          "raw"
+        ],
+        [
+          "ready"
+        ],
+        [
+          "sourceHealthy"
+        ],
+        [
+          "sourceOn"
+        ],
+        [
+          "space"
+        ],
+        [
+          "supply"
+        ],
+        [
+          "tx"
+        ],
+        [
+          "txHealthy"
+        ],
+        [
+          "txRequested"
+        ],
+        [
+          "waterHealthy"
+        ],
+        [
+          "waterRequested"
+        ]
+      ],
+      "topo": [
+        "sourceOn",
+        "sourceHealthy",
+        "budget",
+        "supply",
+        "coldRequested",
+        "coldHealthy",
+        "cool",
+        "txRequested",
+        "txHealthy",
+        "tx",
+        "lightRequested",
+        "lightHealthy",
+        "light",
+        "ready",
+        "waterRequested",
+        "waterHealthy",
+        "raw",
+        "space",
+        "pump",
+        "distribution",
+        "radioLinked",
+        "localCell",
+        "radioPower"
+      ]
+    }
+  },
+  "prior": {
+    "passed": 30,
+    "named": 30
+  },
+  "extended": {
+    "passed": 44,
+    "named": 44,
+    "fixtureAdjustedAssertions": 2
+  },
+  "named": 26,
+  "passed": 26,
+  "failed": 0,
+  "replayBoundaries": 10,
+  "conditionCombinations": 12,
+  "results": [
+    {
+      "name": "S01 actual pinned U133 and U130 regression",
+      "pass": true
+    },
+    {
+      "name": "S02 actual Graphlib structure and topological order",
+      "pass": true,
+      "detail": {
+        "version": "4.0.8",
+        "components": 23
+      }
+    },
+    {
+      "name": "S03 cyclic dependency not self-supporting; explicit seed allows closure",
+      "pass": true
+    },
+    {
+      "name": "S04 alternative source and AND dependency",
+      "pass": true
+    },
+    {
+      "name": "S05 installed facility is not automatically operating",
+      "pass": true
+    },
+    {
+      "name": "S06 same proposals different power priorities",
+      "pass": true,
+      "detail": {
+        "communications": [
+          {
+            "load": "txUnit",
+            "units": 1,
+            "mode": "transmit"
+          },
+          {
+            "load": "coldStore",
+            "units": 2,
+            "mode": "full"
+          }
+        ],
+        "water": [
+          {
+            "load": "waterUnit",
+            "units": 2,
+            "mode": "produce"
+          },
+          {
+            "load": "coldStore",
+            "units": 1,
+            "mode": "limited"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S07 source rate and total budget never exceeded",
+      "pass": true
+    },
+    {
+      "name": "S08 independent loads under device damage",
+      "pass": true
+    },
+    {
+      "name": "S09 power loss and restoration do not repair or reset food age",
+      "pass": true
+    },
+    {
+      "name": "S10 actual repair consumes finite maintenance and keeps history",
+      "pass": true
+    },
+    {
+      "name": "S11 repair without power not equivalent to service",
+      "pass": true
+    },
+    {
+      "name": "S12 raw water and actual collection separate",
+      "pass": true
+    },
+    {
+      "name": "S13 shared water collection contention one actual unit",
+      "pass": true
+    },
+    {
+      "name": "S14 full water tank stops input drain; empty raw never mints",
+      "pass": true
+    },
+    {
+      "name": "S15 cell charge from one bounded source; no transfer at full",
+      "pass": true
+    },
+    {
+      "name": "S16 charger request cannot charge attached or remote cell",
+      "pass": true
+    },
+    {
+      "name": "S17 power-link actual location and exclusive source use",
+      "pass": true
+    },
+    {
+      "name": "S18 relocation breaks shared connection without silent cell fallback",
+      "pass": true
+    },
+    {
+      "name": "S19 transmitter power changes actual remote reception without changing road",
+      "pass": true,
+      "detail": {
+        "communication": [
+          {
+            "load": "txUnit",
+            "units": 1,
+            "mode": "transmit"
+          },
+          {
+            "load": "coldStore",
+            "units": 2,
+            "mode": "full"
+          }
+        ],
+        "preservation": [
+          {
+            "load": "coldStore",
+            "units": 2,
+            "mode": "full"
+          },
+          {
+            "load": "lightUnit",
+            "units": 1,
+            "mode": "light"
+          }
+        ]
+      }
+    },
+    {
+      "name": "S20 hidden allocation and inspection cost",
+      "pass": true
+    },
+    {
+      "name": "S21 fixed facility cannot move or forged public grid event",
+      "pass": true
+    },
+    {
+      "name": "S22 power and material state remain finite on abort",
+      "pass": true
+    },
+    {
+      "name": "S23 saved balance/allocations and actual receipt replay",
+      "pass": true
+    },
+    {
+      "name": "S24 balanced energy forgery and water receipt forgery rejected by replay",
+      "pass": true
+    },
+    {
+      "name": "S25 closure stops consumption and supply",
+      "pass": true
+    },
+    {
+      "name": "S26 source enabled, failed, priority combinations conserve",
+      "pass": true
+    }
+  ]
+}

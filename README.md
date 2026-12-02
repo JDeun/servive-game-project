@@ -362,3 +362,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U133 — 조건부 방송·유한 전원·개인 경로 (2026-12-02 KST)
 
 [연구115](docs/115-conditional-broadcast-shared-energy-and-routing-study.md) · [실험](experiments/u133-broadcast-energy-routing-lab.mjs) · [결과](experiments/u133-broadcast-energy-routing-results.json). 실제 U132 연구 코드+tinyqueue/ngraph.path 재사용, 장착 전지/청취·timed relay·개인별 도로 지식과 실제 travel 연동. U132 25/25, 확장 U130 44/44, U133 30/30. 제품/DB/의존성 변경 없음, CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+
+### U134 — 공유 전력·시설 및 서비스 의존성 (2026-12-02 KST)
+
+[연구116](docs/116-shared-energy-facility-dependency-and-service-study.md) · [실험](experiments/u134-shared-energy-service-lab.mjs) · [결과](experiments/u134-shared-energy-service-results.json). 실제 U133 코드 및 Graphlib bundle, 정성 의존/실제 배정·유한 전원/급수/충전·수리·개인 수신/경로. U133 30/30, 확장 U130 44/44, U134 26/26. 제품/DB/의존성 변경 없음; CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
