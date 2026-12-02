@@ -205,3 +205,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ## U109 — 위치 기반 게임과 고정 지역 패키지 선행 조사 (2026-12-02 KST)
 
 [연구90](90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 한국 출시 당시 OSM 사용 보도/표기 및 공개 위치/POI·자산 다운로드 문서, IFZ OSM 지역 선택/다운로드와 과거 개발자 상세·외곽 원정 설명을 비교했다. 현재 proprietary 지도 엔진/POI 규칙/원작 면적은 미확인. GPS는 선택 시작 후보, D26 고정 RunBinding 및 작중 이동·권위 상태/관측 분리. MapLibre GL JS/PMTiles/Planetiler의 표시/배포 역할과 2×2/5×5/10×10 km·초기 그래프 범위, H3 평균 면적 비율(실제 셀수 아님)을 연구 후보로 추가. 공용 타일 오프라인 사전 저장 금지, 원천/파생 DB 권리 별도, Google 게임 SDK/Lightship 구형 경로 종료 확인. 실제 패키지/GPS/게임/성능 실행 없음. 새 D-ID/도구 선택 없음. U110 물자·NPC 초기 분포 조사 예정. #9/T05/T07/R00 및 U21/D24/D25/D26/U87 유지.
+
+## U110 — 유한 초기 자산·가상 인물 배분 선행 조사 (2026-12-02 KST)
+
+[연구91](91-finite-initial-stock-and-population-allocation-survey.md) · [참조 장부](research-data/initial-allocation-research-register-v0.1-2026-12-02.json). 기존 분포12/맥락34의 ID·유형과 원본 DB/정의를 보존한다. 8개 공식/커뮤니티 기술문서의 범위와 한계를 기록. 조건부 group/비복원 원천 예산/용량 제한 matching·min-cost flow/필요 시 CP-SAT/거친 가상 가구 템플릿을 연구 후보로 구분. 초기 유한 원천과 실제 개체/소유·위치, 상위/하위 시설 참조·서비스, 인물별 관계와 단일 위치를 분리하고 필수 역할/대체·미지원, 불가능/미해결을 구별. 실제 시설 재고/주민 추정 및 분포 복제 없음. 조사·작성 반례만, 생성기/실험·권리·기기·제품 검증 없음. 다음 U111 시드/초기 manifest/저장 지속성. T05/CAT00/R07/R00 및 D24/D25/D26/U87/U21 유지.

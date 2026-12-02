@@ -1,6 +1,8 @@
 # servive-game-project
 
-**최신 연구 U109 (2026-12-02 KST):** [연구90](docs/90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 국내 출시 당시 OSM 표기·현재 위치/Wayfarer 문서, IFZ 지역 다운로드·과거 상세/외곽 원정 개발자 설명을 대조. MapLibre/PMTiles/Planetiler의 지도 표시 패키지 후보, 고정 영역과 작중 연결·인덱스·시계 분리, 2/5/10km 비교 후보 및 H3 평균 면적 비율. 실제 지도·GPS/라이브러리 실행·제품 변경 없음. D26 및 권리/성능 미확정 유지. 다음 U110 물자·NPC 배치 조사.
+**최신 연구 U110 (2026-12-02 KST):** [연구91](docs/91-finite-initial-stock-and-population-allocation-survey.md) · [배분 조사 장부](docs/research-data/initial-allocation-research-register-v0.1-2026-12-02.json). CDDA/PZ/PopulationSim/OR-Tools/SciPy 8개 문서 근거, 기존 12개 분포/34개 맥락 참조 보존. 후보군 선택과 유한 원천 배분·필수 역할 제약/가상 가구·인물 배치 분리, 5알고리즘 후보 및 후속 검증 계획. 확률/수량 확정·신규 정의/DB/실행·제품 변경 없음. 다음 U111 시드/지연 생성/회차 저장 지속성 조사. D26/U21 유지.
+
+**선행 연구 U109 (2026-12-02 KST):** [연구90](docs/90-location-based-games-and-fixed-region-scope-survey.md). Pokémon GO 국내 출시 당시 OSM 표기·현재 위치/Wayfarer 문서, IFZ 지역 다운로드·과거 상세/외곽 원정 개발자 설명을 대조. MapLibre/PMTiles/Planetiler의 지도 표시 패키지 후보, 고정 영역과 작중 연결·인덱스·시계 분리, 2/5/10km 비교 후보 및 H3 평균 면적 비율. 실제 지도·GPS/라이브러리 실행·제품 변경 없음. D26 및 권리/성능 미확정 유지. 다음 U110 물자·NPC 배치 조사.
 
 **선행 연구 U108 (2026-12-02 KST):** [연구89](docs/89-korean-geodata-source-and-integration-survey.md) · [12개 공급 경로 감사 장부](docs/research-data/korean-geodata-source-audit-v0.1-2026-12-02.json). 국내 GIS건물/건축HUB/주소·상권·인구·도로/DEM/피복의 공식 메타데이터·일부 법령/권리 확인. 원천/키/시점 및 실제 결합·국외 반출·개별 제공 약관 미확정. VWorld 직접 접근 실패, 실제 파일/API 응답/실험 미실행. 조사 우선, 다음 U109 지역 규모·이동 그래프. T05/#9/CAT/R00·D26/U21 유지.
 
