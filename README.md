@@ -377,3 +377,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U136 — 인구 LOD·집계 및 안정 개별 ID (2026-12-02 KST)
 
 [연구118](docs/118-population-lod-aggregation-and-identity-study.md) · [실험](experiments/u136-population-lod-and-aggregate-lab.mjs) · [결과](experiments/u136-population-lod-and-aggregate-results.json). 실제 U135 runner 재사용 29/29, 경제/LOD 비활성 U130 44/44, U136 최종 25/25. 배경12의 원자적 식별·재회/이동/공유 식량/원격 이력 및 16개 독립 규모 비교(100~10000명, 960turn). 방문/좁은 JSON 바이트 비교, 실기기 성능/실제 Core 통합 아님. 제품/DB/의존성 변경 없음; CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+
+### U137 — 통합 기술 감사·전환 게이트 (2026-12-02 KST)
+
+[연구119](docs/119-integrated-technical-audit-and-transition-gates.md) · [감사 장부](docs/research-data/integrated-technical-audit-register-v0.1-2026-12-02.json). 기준 U136/main의 전체 tree·CI·이슈·19 기존 결과 보고서 및 source pin 대조, T01~10·7개 통합 위험/종료 후보, CAT31/1119 유지, OSS 처분. 제품 CI 성공과 연구 실행·제품 통합 구분. U138~140 연구 종료용 범위 및 승인 후 V0~V6 권고. 제품/DB/의존성 변경·게이트 종료 없음; D24/D25/D26/U87/U21 유지.
