@@ -1,0 +1,103 @@
+{
+  "study": "U147",
+  "sourcePins": {
+    "src/simulation/core.mjs": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json": "b9bef684a7db906fa608d12571d5a4ae4d040837",
+    "experiments/u127-nested-asset-content-and-attachment-results.json": "a4ccae75f198822ab6fea19c6c9e4614337d3a49",
+    "experiments/u146-composite-allocation-results.json": "95b999774bf07849ee0e2380320e4e880d03f62d"
+  },
+  "execution": "isolated JavaScript same stored function executed; source Git blob metadata checked; native Node CLI not executed",
+  "fixture": {
+    "assets": 8,
+    "actors": 2,
+    "vehicles": 1,
+    "assetMass": 850,
+    "units": "synthetic mass units; not realistic loads or calibrated limits"
+  },
+  "examples": {
+    "nestedInitial": {
+      "bag": 560,
+      "box": 170,
+      "radio": 110
+    },
+    "combinedShock": {
+      "bagContentExcess": 160,
+      "actorHardExcess": 110,
+      "disabledOccupiedCells": 1
+    },
+    "afterSetDown": {
+      "bagMass": 380,
+      "actorLoad": 380,
+      "deficits": 0
+    },
+    "vehicle": {
+      "boardedPayload": 2750,
+      "afterDamageExcess": 550,
+      "afterUnloadPayload": 2500,
+      "afterExitPayload": 940
+    },
+    "journalReplay": {
+      "committed": 7,
+      "finalRevision": 7
+    }
+  },
+  "checks": {
+    "passed": 40,
+    "total": 40,
+    "names": [
+      "pinned prior contract and legacy constraints",
+      "initial shape and one-count nested mass",
+      "comfort distinct from hard limit",
+      "trusted damage preserves assets",
+      "fatigue reduces carry cap without deletion",
+      "overload walk denied",
+      "new placement on damaged cell denied",
+      "explicit set-down resolves deficits and preserves owner",
+      "reacquisition cannot worsen deficit",
+      "capacity recovery does not auto-pickup",
+      "explicit reacquisition same identity",
+      "loaded box preserves child placement and mass",
+      "cycle denied",
+      "foreign custody denied",
+      "generic move cannot detach",
+      "detach and reattach same component",
+      "structural overlap denied",
+      "batch repack unchanged mass",
+      "invalid batch repack atomic",
+      "board couples carried mass and payload",
+      "vehicle shock retains occupants and cargo",
+      "drive blocked without ejection",
+      "unload decreases load without seat repair",
+      "explicit exit resolves seat and payload",
+      "disabled seat denies new boarding",
+      "repair does not reload cargo",
+      "mechanical failure independently blocks driving",
+      "repaired vehicle moves passengers and descendants together",
+      "capacity shock invalidates stale proposal",
+      "retry stable and conflicting payload rejected",
+      "event retry idempotent",
+      "unknown actor patch rejected",
+      "overlap corruption rejected",
+      "cycle corruption rejected",
+      "unexplained missing identity rejected",
+      "duplicate seat structural error",
+      "separate deficit vectors cannot net a new overload",
+      "comfort greater than hard limit is invalid input",
+      "committed journal deterministic replay",
+      "80 condition action combinations preserve assets and rejection atomicity"
+    ]
+  },
+  "matrix": {
+    "total": 80,
+    "committed": 40,
+    "rejected": 40,
+    "conservation": 80,
+    "unchangedOnReject": 40
+  },
+  "limitations": [
+    "Fixed asset identities and immutable test mass only; no consumption, spill, destructive loss, actual physiology, timed travel, physical load calibration or global recovery planning.",
+    "Stationary co-location/owner-only access and synthetic A/B movement; not real access, consent, traffic or route verification.",
+    "Authority vs actor channel is a trusted harness boundary, not authentication. Committed journal replay only; rejected receipt persistence, disk/CAS/crash and real product integration not tested.",
+    "Componentwise no-worsening is a proposed conservative policy; complex multi-stage recovery, shared capacity, and bag damage movement rule require separate design. All action exceptions are treated as rejected in this lab, not a production system-error classification."
+  ]
+}
