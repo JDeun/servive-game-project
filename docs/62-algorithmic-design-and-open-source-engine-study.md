@@ -197,3 +197,7 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ## U107 — 절차적 월드 생성 선행 조사 (2026-12-02 KST)
 
 [연구88](88-procedural-world-generation-open-source-survey.md). 사용자 조사 우선 요청에 따라 10개 OSS 저장소의 확인 커밋/라이선스 범위, 공식 문서·일부 원문 및 기존 U67/CDDA 연구 참조. 전처리 GIS/도로 위상·정적/동적 공간 인덱스·시나리오 역할·유한 가상 인물/실물 및 seed/RunBinding의 후보와 후속 검증 항목을 분리. 실제 원천 취득/권리·그래프 품질·실행·성능·제품/CI 검증 없음. 신규 코드/DB/의존성 변경 없음. T05·#9·CAT/R00 미완료, D26/D24/D25/U87/U21 유지.
+
+## U108 — 국내 공간 데이터 공급 경로 및 권리 조사 (2026-12-02 KST)
+
+[연구89](89-korean-geodata-source-and-integration-survey.md) · [감사 장부](research-data/korean-geodata-source-audit-v0.1-2026-12-02.json). 12개 공급 경로의 공식 설명/권리·확인 수준과 키·CRS·시점 결합 공백을 기록했다. GIS건물통합/VWorld 실제 파일 약관 및 WMS/WFS 접근 미확인, 건축HUB PK 변경 안내, 주소정보 제공 신청/권리, SGIS 비공개 수치/경계 및 KOSIS 허용 집계 통계, ODbL 및 측량성과 반출의 개별 검토. 실제 다운로드/실험/코드/DB/제품 변경 없음. U109 공간 범위·분할·이동 그래프 선행 조사 예정. T05/R07/CAT00/R00 및 D26/D24/D25/U87/U21 유지.
