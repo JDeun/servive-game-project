@@ -1,0 +1,303 @@
+{
+  "research": "U126",
+  "scope": "compatibility adapter using actual Core for planning and separate lot/instance commit and replay; in-memory, not independent whole-engine parity or durable storage",
+  "checks": [
+    {
+      "id": "A01_prepare_and_real_full_state_parity",
+      "pass": true
+    },
+    {
+      "id": "A02_real_acquire_repack_consume",
+      "pass": true
+    },
+    {
+      "id": "A03_actual_move_rest_setup_and_report",
+      "pass": true
+    },
+    {
+      "id": "A04_actual_interrupted_movement_and_retreat",
+      "pass": true
+    },
+    {
+      "id": "A05_actual_death_no_acquire_effect",
+      "pass": true
+    },
+    {
+      "id": "A06_actual_abandon_and_terminal_retry",
+      "pass": true
+    },
+    {
+      "id": "A07_horizon_incomplete_consume",
+      "pass": true
+    },
+    {
+      "id": "A08_closure_and_charge_cost_commit_together",
+      "pass": true
+    },
+    {
+      "id": "A09_world_supply_and_materialization_same_commit",
+      "pass": true
+    },
+    {
+      "id": "A10_failed_acquire_commits_actual_time_and_loss_only",
+      "pass": true
+    },
+    {
+      "id": "A11_actual_same_timestamp_order_clipped_and_net_zero",
+      "pass": true
+    },
+    {
+      "id": "A12_actual_aid_and_failed_recheck",
+      "pass": true
+    },
+    {
+      "id": "A13_duplicate_retry_after_restore_no_new_revision",
+      "pass": true
+    },
+    {
+      "id": "A14_same_id_changed_payload_conflict",
+      "pass": true
+    },
+    {
+      "id": "A15_stale_internal_transaction_no_mutation",
+      "pass": true
+    },
+    {
+      "id": "A16_reject_invalid_command_without_commit",
+      "pass": true
+    },
+    {
+      "id": "A17_fault_injection_each_effect_and_before_publish",
+      "pass": true
+    },
+    {
+      "id": "A18_fault_at_consume_keeps_all_items_and_world_time",
+      "pass": true
+    },
+    {
+      "id": "A19_fault_without_asset_effect_still_prevents_world_commit",
+      "pass": true
+    },
+    {
+      "id": "A20_replay_rejects_balanced_lot_counter_edit",
+      "pass": true
+    },
+    {
+      "id": "A21_replay_rejects_preparation_asset_invention",
+      "pass": true
+    },
+    {
+      "id": "A22_replay_rejects_tampered_journal_and_shell",
+      "pass": true
+    },
+    {
+      "id": "A23_replay_binds_approved_preparation_and_configuration",
+      "pass": true
+    },
+    {
+      "id": "A24_public_view_never_exposes_private_journal_or_lots",
+      "pass": true
+    },
+    {
+      "id": "A25_dual_authority_snapshot_rejected",
+      "pass": true
+    },
+    {
+      "id": "A26_failed_gameplay_attempt_replay_remains_failure",
+      "pass": true
+    }
+  ],
+  "passed": 26,
+  "total": 26,
+  "comparisons": [
+    {
+      "label": "inventory",
+      "index": 0,
+      "command": "search",
+      "result": "COMPLETED",
+      "t": 10,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "inventory",
+      "index": 1,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "t": 15,
+      "phase": "ACTIVE",
+      "revision": 2
+    },
+    {
+      "label": "inventory",
+      "index": 2,
+      "command": "repack",
+      "result": "COMPLETED",
+      "t": 20,
+      "phase": "ACTIVE",
+      "revision": 3
+    },
+    {
+      "label": "inventory",
+      "index": 3,
+      "command": "consume",
+      "result": "COMPLETED",
+      "t": 25,
+      "phase": "ACTIVE",
+      "revision": 4
+    },
+    {
+      "label": "travel",
+      "index": 0,
+      "command": "setup",
+      "result": "COMPLETED",
+      "t": 30,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "travel",
+      "index": 1,
+      "command": "rest",
+      "result": "COMPLETED",
+      "t": 40,
+      "phase": "ACTIVE",
+      "revision": 2
+    },
+    {
+      "label": "travel",
+      "index": 2,
+      "command": "move",
+      "result": "COMPLETED",
+      "t": 53,
+      "phase": "ACTIVE",
+      "revision": 3
+    },
+    {
+      "label": "travel",
+      "index": 3,
+      "command": "radio",
+      "result": "COMPLETED",
+      "t": 63,
+      "phase": "ACTIVE",
+      "revision": 4
+    },
+    {
+      "label": "travel",
+      "index": 4,
+      "command": "inspect",
+      "result": "COMPLETED",
+      "t": 73,
+      "phase": "ACTIVE",
+      "revision": 5
+    },
+    {
+      "label": "retreat",
+      "index": 0,
+      "command": "move",
+      "result": "INTERRUPTED",
+      "t": 5,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "retreat",
+      "index": 1,
+      "command": "retreat",
+      "result": "COMPLETED",
+      "t": 10,
+      "phase": "ACTIVE",
+      "revision": 2
+    },
+    {
+      "label": "death",
+      "index": 0,
+      "command": "acquire",
+      "result": "INCOMPLETE",
+      "t": 1,
+      "phase": "TERMINAL",
+      "revision": 1
+    },
+    {
+      "label": "abandon",
+      "index": 0,
+      "command": "abandon",
+      "result": "COMPLETED",
+      "t": 0,
+      "phase": "TERMINAL",
+      "revision": 1
+    },
+    {
+      "label": "horizon",
+      "index": 0,
+      "command": "consume",
+      "result": "INCOMPLETE",
+      "t": 3,
+      "phase": "TERMINAL",
+      "revision": 1
+    },
+    {
+      "label": "closure",
+      "index": 0,
+      "command": "search",
+      "result": "INTERRUPTED",
+      "t": 3,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "supply",
+      "index": 0,
+      "command": "acquire",
+      "result": "COMPLETED",
+      "t": 5,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "loss",
+      "index": 0,
+      "command": "acquire",
+      "result": "FAILED",
+      "t": 5,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "events",
+      "index": 0,
+      "command": "wait",
+      "result": "COMPLETED",
+      "t": 2,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "aid",
+      "index": 0,
+      "command": "aid",
+      "result": "COMPLETED",
+      "t": 10,
+      "phase": "ACTIVE",
+      "revision": 1
+    },
+    {
+      "label": "aid-recheck",
+      "index": 0,
+      "command": "aid",
+      "result": "FAILED",
+      "t": 10,
+      "phase": "ACTIVE",
+      "revision": 1
+    }
+  ],
+  "faultCases": 8,
+  "sourceCommit": "e8bba6586d81eb57586b15b9472a86b4f125b807",
+  "sourceBlobs": {
+    "src/simulation/termination.mjs": "b54abaac4d6d89bc0b9f82810fd794fb2be72a90",
+    "src/simulation/contracts.mjs": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a",
+    "src/simulation/core.mjs": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0",
+    "scenarios/winter-demo.json": "92b7090521100f0b73f389bba15ee586fcf16a83"
+  },
+  "execution": "actual fixed Core functions in isolated JavaScript via import/export wrapper; Node CLI/CI not run"
+}
