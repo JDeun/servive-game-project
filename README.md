@@ -387,3 +387,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U138 — 정식 통합 인터페이스 및 상태 전이 계약 (2026-12-02 KST)
 
 [연구120](docs/120-canonical-world-interface-and-transition-contract.md) · [구조화 계약](docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json). PR #18 U97~137 main 병합(`28809454e7395858fbd804800b0197a050657666`), 제품 동결 유지. 15 legacy dispatch/allowlist/명세 정적 집합 일치, 14 논리 객체, 8 phase, 13 회귀 기준 후보. U138은 연구 문서/JSON만 main에 기록; 실제 통합/실행/CI 재검증 아님. 기존 두 브랜치의 미병합 commit0, 삭제 작업 미지원으로 삭제는 남음. CAT31/1119 및 T/CAT/R00·D24/D25/D26/U87/U21 유지.
+
+
+### U139 — 첫 시나리오·카탈로그 범위 및 유한 초기 manifest (2026-12-02 KST)
+
+[연구121](docs/121-first-scenario-catalogue-scope-and-finite-manifest-study.md) · [실험](experiments/u139-scenario-catalogue-manifest-lab.mjs) · [결과/범위 장부](experiments/u139-scenario-catalogue-manifest-results.json). 실제 443개 정의의 typed ref(문자열 production 중복 종류 확인), 259대상/12축 및 미정31/1119 원본 보존, 3개 기존 겨울 시나리오 manifest, 유한 seed 배정/입력 순서·설정 binding. U139 20/20, 64 seed/67 순서 대조. OSM 취득/ODbL·게임 고지/공용 타일 오프라인 정책 재확인; 실제 동일 지역 원본 취득/공간 결합/권리·기기/제품 검증 미완료. 제품/DB/의존성 변경 없음, T/CAT/R00·D24/D25/D26/U87/U21 유지.
