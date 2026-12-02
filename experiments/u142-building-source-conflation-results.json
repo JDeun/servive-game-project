@@ -1,0 +1,139 @@
+{
+  "study": "U142",
+  "sources": [
+    {
+      "role": "registry_cache",
+      "path": "pilots/daechang-dong/buildhub_daechang.jsonl",
+      "blob": "f68e595aee38bdd1be88e2e4078baada54bf3d96",
+      "bytes": 305036
+    },
+    {
+      "role": "geometry_cache",
+      "path": "pilots/daechang-dong/vworld_daechang.json",
+      "blob": "55645f9c70228829c22010af6cea62b89eb723cf",
+      "bytes": 271094
+    },
+    {
+      "role": "published_comparison",
+      "path": "pilots/daechang-dong/daechang_joined.geojson",
+      "blob": "c510d7822b8346822b071b70b4985d8e16723a66",
+      "bytes": 197220
+    }
+  ],
+  "summary": {
+    "counts": {
+      "registry": 181,
+      "geometry": 377,
+      "published": 176,
+      "registryParcels": 171,
+      "geometryParcels": 184,
+      "registryKeys": 181,
+      "geometryKeys": 377,
+      "geometryFeatureIds": 377,
+      "publishedRegistryKeys": 176,
+      "registryScopeCodes": 1,
+      "geometryOutsideRegistryScope": 0,
+      "registryWithParcelCandidate": 178,
+      "geometryWithoutParcelCandidate": 43,
+      "registryAbsentFromPublished": 5
+    },
+    "matrix": {
+      "1:1": {
+        "parcels": 72,
+        "registry": 72,
+        "geometry": 72,
+        "candidatePairs": 72
+      },
+      "1:N": {
+        "parcels": 87,
+        "registry": 87,
+        "geometry": 241,
+        "candidatePairs": 241
+      },
+      "N:1": {
+        "parcels": 3,
+        "registry": 6,
+        "geometry": 3,
+        "candidatePairs": 6
+      },
+      "N:N": {
+        "parcels": 6,
+        "registry": 13,
+        "geometry": 18,
+        "candidatePairs": 39
+      },
+      "1:0": {
+        "parcels": 3,
+        "registry": 3,
+        "geometry": 0,
+        "candidatePairs": 0
+      },
+      "N:0": {
+        "parcels": 0,
+        "registry": 0,
+        "geometry": 0,
+        "candidatePairs": 0
+      }
+    },
+    "published": {
+      "validRegistryKey": 176,
+      "validGeometryKey": 176,
+      "sameParcel": 175,
+      "oneToOneParcelCandidate": 72,
+      "ambiguousParcelCandidate": 103,
+      "exactGeometry": 176,
+      "pnuMethod": 175,
+      "roadMethod": 1,
+      "multiFlag": 104
+    },
+    "registryRecordDate": {
+      "count": 181,
+      "min": "20221008",
+      "max": "20260330"
+    },
+    "actualSameEntityConfirmed": 0
+  },
+  "gate": {
+    "scope": "same-administrative-code-cache; exact common bbox and acquisition timestamps unverified",
+    "sourceStates": {
+      "registry": "historical_cache_verified",
+      "geometry": "historical_cache_verified",
+      "osm": "missing",
+      "business": "missing"
+    },
+    "rights": "unresolved",
+    "spatialGroundTruth": "missing",
+    "regionPackageStatus": "blocked",
+    "runBindingCreated": false,
+    "initialManifestCreated": false,
+    "actualAssetsCreated": 0
+  },
+  "checks": {
+    "passed": 16,
+    "total": 16,
+    "names": [
+      "git-blob-known-empty",
+      "three-utf8-text-blob-pins",
+      "source-counts",
+      "source-identities-unique",
+      "same-administrative-scope",
+      "all-registry-numeric-ids-safe",
+      "parcel-matrix-registry-conservation",
+      "parcel-matrix-geometry-conservation",
+      "candidate-partition",
+      "published-source-membership",
+      "published-methods-not-independent-truth",
+      "permutation-invariance",
+      "unsupported-land-type-rejected",
+      "invalid-geometry-key-rejected",
+      "unsafe-numeric-id-rejected",
+      "no-region-or-allocation-from-incomplete-sources"
+    ]
+  },
+  "execution": "same portable audit function in isolated JavaScript; native Node CLI not executed; UTF-8 connector text Git blob hashes recomputed",
+  "limitations": [
+    "third-party saved caches, not official live acquisition; original request time and response completeness unverified",
+    "PNU candidates not ground truth; no road-name join reproduction or GIS geometry validity",
+    "OSM and business rows absent; no actual L1/L2 package or product allocation"
+  ]
+}
