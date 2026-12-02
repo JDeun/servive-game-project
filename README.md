@@ -397,3 +397,8 @@ U106 후속 검토: 첫 실행 사건 trace의 오래된 보고/직접 관측 �
 ### U140 — 재현·실제 검증 및 출시/연구 종료 게이트 (2026-12-02 KST)
 
 [연구122](docs/122-reproduction-verification-and-release-gates-study.md) · [구조화 게이트](docs/research-data/research-reproduction-and-release-gates-v0.1-2026-12-02.json) · [native 재현 runner](experiments/u140-reproduce-research.mjs). U119/U126/U131/U136/U139 실제 고정 함수 격리 재실행 및 역사 결과 구조 일치5/5, 비교 함수 음성 포함8/8, U139 기준 기존 제품 CI 성공. Node CLI runner는 작성/미실행, actual byte/기기/사람/GIS/실제 제품 미검증. 공식 스토어 등록·비용 재확인 및 10개 실제 게이트. 일반 탐색 반복 종료 권고, 실제 데이터/권리·native 재현·사용자/표현·범위/플랫폼 승인과 V1~6 구현 단계 분리. T01~10/CAT31/1119/R00 open, D24/D25/D26/U87/U21 유지. 제품/DB/의존성/CI 변경 없음.
+
+
+### U141 — 실제 국내 역사적 OSM의 topology/시설 품질 감사 (2026-12-02 KST)
+
+[연구123](docs/123-historical-korean-osm-topology-and-facility-audit.md) · [실험](experiments/u141-historical-korean-osm-quality-lab.mjs) · [결과](experiments/u141-historical-korean-osm-quality-results.json). 직접 Overpass DNS 실패 후 고정 공개 OSM XML 실제 본문 3204객체 파싱, 동일 표본 도로295/건물 way130/시설 태그87, 원본 참조·typed crosswalk·공간 후보 검증12/12. relation91/104의 member 누락·건물 형태/시설 맥락 정보 공백; 현재 지도/다중 공급원 결합·권리/실제 region package 미완료. raw/개별 주소·좌표·ID 미커밋, © OpenStreetMap contributors ODbL. 제품/DB/의존성/CI 변경 없음, T/CAT/R00·D24/D25/D26/U87/U21 유지.
