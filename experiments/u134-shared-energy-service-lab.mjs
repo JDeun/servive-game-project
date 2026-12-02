@@ -69,7 +69,7 @@ function run134(own,mods,graphFiles){
  ext=patch(ext,'cell:{slots:1,part:"cell"}}','cell:{slots:1,part:"cell"},facility:{slots:1,fixed:true}}');
  ext=patch(ext,'spare:["cell","lane",0]}','spare:["cell","lane",0],sitePower:["facility","lane",0],coldStore:["facility","lane",0],waterUnit:["facility","lane",0],txUnit:["facility","lane",0],lightUnit:["facility","lane",0]}');
  ext=patch(ext,'["box","book","cloth","jacket","bottle","abstract","lamp","radio1","radio2","cell1","cell2","spare"];','["box","book","cloth","jacket","bottle","abstract","lamp","radio1","radio2","cell1","cell2","spare","sitePower","coldStore","waterUnit","txUnit","lightUnit"];');
- ext=patch(ext,'listener:null}:{}),...(def==="cell"?{charge:0}:{})','listener:null,powerMode:"cell"}:{}),...(def==="cell"?{charge:0}:{}),...(def==="facility"?{on:false}:{})');
+ ext=patch(ext,'listener:null}:{}),...(def==="cell"?{charge:0}:{})','listener:null,powerMode:"cell",gridConnected:false}:{}),...(def==="cell"?{charge:0}:{}),...(def==="facility"?{on:false}:{})');
  ext=patch(ext,'eventSeq:0,tx:{A:true,B:true}','eventSeq:0,tx:{A:true,B:true},site:{remaining:12,used:0,charged:{cell1:0,cell2:0,spare:0},priority:"communications",alloc:[],at:0,raw:4,ready:0,delivered:0,foodAge:0,maintenance:2,maintUsed:0,chargeTarget:null,chargeBy:null,txManaged:false}');
  ext=patch(ext,'receipts:[],attentive:true,viewRev:0','receipts:[],attentive:true,waterCollected:0,siteObservation:null,viewRev:0');
  ext=patch(ext,'receipts:clone(p.receipts),attentive:p.attentive,routes:','receipts:clone(p.receipts),attentive:p.attentive,waterCollected:p.waterCollected,siteObservation:clone(p.siteObservation),routes:');
@@ -86,16 +86,19 @@ function run134(own,mods,graphFiles){
  ext=patch(ext,' const effects={',` const effects={
   configureFacility(s,j){let a=accessible(s,j,j.args.target);guard(a.def==="facility","facility");a.on=j.args.mode==="on";if(j.args.target==="txUnit")s.site.txManaged=true;touch(a);},
   setPriority(s,j){accessible(s,j,j.args.target);guard(j.args.target==="sitePower","operator");s.site.priority=j.args.policy;},
-  gridLink(s,j){let a=accessible(s,j,j.args.target);guard(a.def==="radio"&&(j.args.mode==="cell"||path(s,j.args.target).room==="lane"),"link");a.powerMode=j.args.mode;touch(a);},
+  gridLink(s,j){let a=accessible(s,j,j.args.target);guard(a.def==="radio"&&(j.args.mode==="cell"||path(s,j.args.target).room==="lane"),"link");a.powerMode=j.args.mode;a.gridConnected=j.args.mode==="grid";touch(a);},
   chargeRequest(s,j){let c=accessible(s,j,j.args.target);accessible(s,j,j.args.host);guard(j.args.host==="sitePower"&&c.def==="cell"&&c.rel==="placed"&&c.loc==="lane"&&(!s.site.chargeTarget||s.site.chargeTarget===j.args.target),"charge request");s.site.chargeTarget=j.args.target;s.site.chargeBy=j.actor;},
   stopCharge(s,j){accessible(s,j,j.args.target);guard(j.args.target==="sitePower","operator");s.site.chargeTarget=null;s.site.chargeBy=null;},
   collectWater(s,j){accessible(s,j,j.args.target);guard(j.args.target==="waterUnit"&&s.site.ready>0,"no output");s.site.ready--;s.site.delivered++;s.actors[j.actor].waterCollected++;},
   repairFacility(s,j){let a=accessible(s,j,j.args.target);accessible(s,j,j.args.source);guard(a.def==="facility"&&a.damaged&&j.args.source==="sitePower"&&s.site.maintenance>0&&s.actors[j.actor].tool,"repair");s.site.maintenance--;s.site.maintUsed++;a.damaged=false;touch(a);},
   inspectSite(s,j){accessible(s,j,j.args.target);guard(j.args.target==="sitePower","site");let z=s.site;s.actors[j.actor].siteObservation={at:s.t,remaining:z.remaining,ready:z.ready,allocation:clone(z.alloc),allocationAt:z.at,foodAge:z.foodAge};},`);
  ext=patch(ext,'guard(a.rel==="placed"&&a.loc!==j.args.dest,"placement")','guard(a.rel==="placed"&&a.loc!==j.args.dest&&!defs[a.def].fixed,"placement")');
+ ext=patch(ext,'capacity(s,j.args.dest,a.slots);a.loc=j.args.dest;touch(a);},','capacity(s,j.args.dest,a.slots);disconnectSite(s,j.args.target);a.loc=j.args.dest;touch(a);},');
+ ext=patch(ext,'unassigned(a);a.loc=j.args.host;a.rel="attached";touch(a);touch(h);','unassigned(a);disconnectSite(s,j.args.target);a.loc=j.args.host;a.rel="attached";touch(a);touch(h);');
  ext=patch(ext,'if(c.action==="configureRadio"&&',`if(c.action==="configureFacility"&&!["on","off"].includes(c.args.mode))return false;if(c.action==="gridLink"&&!["grid","cell"].includes(c.args.mode))return false;if(c.action==="setPriority"&&!["communications","preservation","water"].includes(c.args.policy))return false;if(c.action==="configureRadio"&&`);
  ext=patch(ext,'  if(c.op==="broadcast"){','  if(c.op==="facilityDamage"){assert(["sitePower","coldStore","waterUnit","txUnit","lightUnit"].includes(c.target)&&typeof c.damaged==="boolean","facility damage");s.assets[c.target].damaged=c.damaged;touch(s.assets[c.target]);return{accepted:true};}\n  if(c.op==="broadcast"){');
  ext=patch(ext,' function radioPhase(s,due){',` const cellCaps={cell1:3,cell2:2,spare:2};
+ function disconnectSite(s,id){let a=s.assets[id];if(a.def==="radio")a.gridConnected=false;if(s.site.chargeTarget===id){s.site.chargeTarget=null;s.site.chargeBy=null;}}
  function servicePhase(s){
   let z=s.site;z.alloc=[];z.at=s.t;
   const requested=(id)=>s.assets[id].on,healthy=(id)=>!s.assets[id].damaged;
@@ -112,19 +115,19 @@ function run134(own,mods,graphFiles){
    else if(load==="waterUnit"&&possible.has("pump")&&allocate(load,2,"produce")){z.raw--;z.ready++;}
    else if(load==="txUnit"&&z.txManaged&&possible.has("tx"))allocate(load,1,"transmit");
    else if(load==="lightUnit"&&possible.has("light"))allocate(load,1,"light");
-   else if(radioIds.includes(load)){let r=s.assets[load];if(r.on&&!r.damaged&&r.powerMode==="grid"&&path(s,load).room==="lane")allocate(load,1,"radio");}
+   else if(radioIds.includes(load)){let r=s.assets[load];if(r.on&&!r.damaged&&r.powerMode==="grid"&&r.gridConnected&&path(s,load).room==="lane")allocate(load,1,"radio");}
    else if(load==="charge"&&z.chargeTarget){let id=z.chargeTarget,c=s.assets[id];if(c.def==="cell"&&c.rel==="placed"&&c.loc==="lane"&&c.charge<cellCaps[id]&&(c.owner==="shared"||c.owner===z.chargeBy)&&(s.assets.sitePower.owner==="shared"||s.assets.sitePower.owner===z.chargeBy)&&allocate("charge:"+id,1,"charge",true)){c.charge++;z.charged[id]++;touch(c);}}
   }
   z.foodAge+=cold==="full"?0:cold==="limited"?1:2;
  }
  function radioPhase(s,due){`);
  const before='let cellId=children(s,id).find(k=>s.assets[k].rel==="attached"&&s.assets[k].def==="cell");if(!cellId)continue;\n   let cell=s.assets[cellId];if(cell.charge<=0)continue;\n   cell.charge--;s.energyUsed[cellId]++;touch(cell);';
- ext=patch(ext,before,`if(radio.powerMode==="grid"){if(path(s,id).room!=="lane"||!s.site.alloc.some(x=>x.load===id&&x.mode==="radio"))continue;}
+ ext=patch(ext,before,`if(radio.powerMode==="grid"){if(!radio.gridConnected||path(s,id).room!=="lane"||!s.site.alloc.some(x=>x.load===id&&x.mode==="radio"))continue;}
    else {let cellId=children(s,id).find(k=>s.assets[k].rel==="attached"&&s.assets[k].def==="cell");if(!cellId)continue;let cell=s.assets[cellId];if(cell.charge<=0)continue;cell.charge--;s.energyUsed[cellId]++;touch(cell);}`);
  ext=patch(ext,'if(!s.tx[e.channel]||e.channel!==radio.channel)continue;','if(!s.tx[e.channel]||(s.site.txManaged&&!s.site.alloc.some(x=>x.load==="txUnit"&&x.mode==="transmit"))||e.channel!==radio.channel)continue;');
  ext=patch(ext,'}}radioPhase(s,due);}','}}servicePhase(s);radioPhase(s,due);}');
  ext=patch(ext,'c.charge+s.energyUsed[id]===budget','c.charge<=cellCaps[id]&&c.charge+s.energyUsed[id]===budget+s.site.charged[id]');
- ext=patch(ext,'r.def==="radio"&&typeof r.on==="boolean"','r.def==="radio"&&["cell","grid"].includes(r.powerMode)&&typeof r.on==="boolean"');
+ ext=patch(ext,'r.def==="radio"&&typeof r.on==="boolean"','r.def==="radio"&&["cell","grid"].includes(r.powerMode)&&typeof r.gridConnected==="boolean"&&(!r.gridConnected||r.powerMode==="grid"&&path(s,id).room==="lane")&&typeof r.on==="boolean"');
  ext=patch(ext,'  assert(s.binding===binding&&',`  let z=s.site,ints=[z.remaining,z.used,z.raw,z.ready,z.delivered,z.foodAge,z.maintenance,z.maintUsed,z.at,...Object.values(z.charged)];
   assert(ints.every(x=>Number.isSafeInteger(x)&&x>=0)&&eq(Object.keys(z.charged).sort(),["cell1","cell2","spare"]),"site state");
   assert(z.remaining+z.used+Object.values(z.charged).reduce((a,b)=>a+b,0)===12,"site energy conservation");
@@ -180,6 +183,9 @@ function run134(own,mods,graphFiles){
  test("S24 balanced energy forgery and water receipt forgery rejected by replay",()=>{let f=fixture();f.at("P");f.config("waterUnit");f.config("sitePower");let v=copy(f.s);v.site.remaining++;v.site.used--;reject(()=>api.restore(JSON.stringify(v)));v=copy(f.s);v.site.ready--;v.site.delivered++;v.actors.N.waterCollected++;reject(()=>api.restore(JSON.stringify(v)));});
  test("S25 closure stops consumption and supply",()=>{let f=fixture();prepare(f);f.config("sitePower");f.trust("close");let b=copy(f.s);reject(()=>f.tick());check(api.eq(b,f.s));});
  test("S26 source enabled, failed, priority combinations conserve",()=>{for(let on of [false,true])for(let damage of [false,true])for(let policy of ["communications","water","preservation"]){let f=fixture();prepare(f,policy);f.trust("facilityDamage",{target:"sitePower",damaged:damage});f.config("sitePower",on?"on":"off");check((f.s.site.alloc.length>0)===(on&&!damage)&&f.s.site.alloc.reduce((a,x)=>a+x.units,0)<=3&&f.s.site.remaining+f.s.site.used===12);combos++;}});
+ test("S27 returning a relocated grid radio requires explicit reconnection",()=>{let f=fixture();f.job("P","move",{target:"radio1",dest:"lane"});f.at("P");f.job("P","gridLink",{target:"radio1",mode:"grid"});f.job("P","configureRadio",{target:"radio1",power:"on",channel:"A",output:"speaker"});f.config("sitePower");f.job("P","move",{target:"radio1",dest:"room"});f.at("P","room");let b=f.s.site.remaining;f.job("P","move",{target:"radio1",dest:"lane"});check(!f.alloc().radio1&&f.s.site.remaining===b&&f.s.energyUsed.cell1===0);f.at("P");f.job("P","gridLink",{target:"radio1",mode:"grid"});check(f.alloc().radio1.units===1);});
+ test("S28 returning a moved charging cell does not revive a past request",()=>{let f=fixture();f.at("P","room");f.job("P","configureRadio",{target:"radio1",power:"on",channel:"A",output:"speaker"});f.tick();f.job("P","detach",{target:"cell1"});f.job("P","move",{target:"cell1",dest:"lane"});f.at("P");f.config("sitePower");f.job("P","chargeRequest",{target:"cell1",host:"sitePower"});check(f.s.assets.cell1.charge===2);f.job("P","move",{target:"cell1",dest:"room"});f.at("P","room");let b=f.s.site.remaining;f.job("P","move",{target:"cell1",dest:"lane"});check(f.s.site.chargeTarget===null&&f.s.assets.cell1.charge===2&&f.s.site.remaining===b);f.at("P");f.job("P","chargeRequest",{target:"cell1",host:"sitePower"});check(f.s.assets.cell1.charge===3);});
+ test("S29 rollback preserves pending transmission and both energy sources",()=>{let f=fixture();f.at("P");f.config("txUnit");f.config("coldStore");f.at("P","room");f.job("P","configureRadio",{target:"radio1",power:"on",channel:"A",output:"headphones"});f.at("N");f.send("notice");f.start("N","configureFacility",{target:"sitePower",mode:"on"});let b=copy(f.s);reject(()=>f.trust("tick",{}, {fault:"before-publish"}));check(api.eq(b,f.s)&&f.s.broadcasts.length===1);f.tick();check(f.s.site.remaining===9&&f.s.energyUsed.cell1===2&&f.view("P").receipts.length===1&&!f.s.broadcasts.length);});
  return{study:"U134",execution:"isolated JS; actual pinned U133/U132/U130 and Graphlib bundle",graphlib:{bundleVersion:gl.version,manifestVersion:"4.0.9-pre",structure:structural(rules)},prior:{passed:prior.passed,named:prior.named},extended:{passed:regression.passed,named:regression.named,fixtureAdjustedAssertions:2},named:rows.length,passed:rows.filter(r=>r.pass).length,failed:rows.filter(r=>!r.pass).length,replayBoundaries:boundaries,conditionCombinations:combos,results:rows};
 }
 const result=run134(own,mods,graphFiles);console.log(JSON.stringify(result,null,2));if(result.failed)process.exitCode=1;
