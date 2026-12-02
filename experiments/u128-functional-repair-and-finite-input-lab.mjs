@@ -82,6 +82,32 @@ function lab(){
    const w=s.units.material.filter(u=>u.status==="wip"&&u.work===j.id);
    if(r.cost&&j.index===1&&["active","paused"].includes(j.status))must(w.length===r.cost,"wip funding");
   }
+  // Cross-check the authored finite-input allocation against the committed stage effects.
+  const claims=new Map();
+  function claim(id,source,job,status){
+   const u=s.units[source].find(x=>x.id===id);
+   must(u&&!claims.has(id)&&u.work===job&&u.status===status,"effect allocation");
+   claims.set(id,{source,job,status})
+  }
+  for(const j of s.jobs){
+   const r=recipes[j.recipe],effects=s.history.filter(h=>h.type==="effect"&&h.job===j.id);
+   if(r.cost){
+    const a=effects.filter(h=>h.op==="allocate"),b=effects.filter(h=>h.op==="repair");
+    must(a.length===(j.index>=1?1:0)&&b.length===(j.index>=2?1:0),"repair stage history");
+    if(a.length){
+     must(Array.isArray(a[0].units)&&a[0].units.length===r.cost,"allocation history");
+     if(b.length)must(eq(a[0].units,b[0].units)&&b[0].target===j.target,"repair source history");
+     const st=j.status==="completed"?"spent":["active","paused"].includes(j.status)?"wip":"lost";
+     for(const id of a[0].units)claim(id,"material",j.id,st)
+    }
+   }else if(["lampCharge","cellCharge"].includes(j.recipe)){
+    const c=effects.filter(h=>h.op==="charge");must(c.length===(j.index===1?1:0),"charge history");
+    if(c.length){must(c[0].target===j.target&&Array.isArray(c[0].units)&&c[0].units.length>0,"charge source history");for(const id of c[0].units)claim(id,"energy",j.id,"spent")}
+   }else if(j.recipe==="kit"){
+    const a=effects.filter(h=>h.op==="restock");must(a.length===(j.index===1?1:0),"restock history");if(a.length)claim(a[0].unit,"supply",j.id,"spent")
+   }
+  }
+  for(const us of Object.values(s.units))for(const u of us)must((u.status==="available")===!claims.has(u.id),"unrecorded input allocation");
   must(new Set(s.applied).size===s.applied.length,"events");
   if(s.terminal)must(s.jobs.every(j=>!["active","paused"].includes(j.status))&&!s.units.material.some(u=>u.status==="wip"),"terminal");
   return s
@@ -211,6 +237,14 @@ function lab(){
   let s=start(start(init(),"a",first),"b",other,"N");if(loseTool)s=schedule(s,2,"support",{actor:"P",patch:{tool:false}});if(closeBench)s=schedule(s,2,"bench",{open:false});s=advance(s,2);matrix++;
   if(qty(s,"material","spent")+qty(s,"material","wip")!==recipes[first].cost+recipes[other].cost||status(s,"a")!==(!loseTool&&!closeBench?"completed":"paused")||status(s,"b","N")!==(!closeBench?"completed":"paused"))return false;
  }return true});
+ test("R32_completed_repair_cannot_refund_spent_material_in_snapshot",()=>{
+ let s=advance(start(init(),"a","jacket"),2),u=s.units.material.find(u=>u.status==="spent");u.status="available";u.work=null;
+ try{restore(JSON.stringify(s));return false}catch{return true}
+ });
+ test("R33_energy_consumption_must_reference_actual_charge_work",()=>{
+ let s=advance(start(init(),"a","lampCharge"),1);s=advance(start(s,"b","jacket"),3);s.units.energy.find(u=>u.status==="spent").work="P:b";
+ try{restore(JSON.stringify(s));return false}catch{return true}
+ });
  return {research:"U128",scope:"isolated authored functional repair, finite input and component-state contract; all quantities abstract, no physical procedures or product integration",checks,passed:checks.filter(x=>x.pass).length,total:checks.length,restoreBoundaries:boundaries,conditionMatrix:matrix};
 }
 const report=lab();
