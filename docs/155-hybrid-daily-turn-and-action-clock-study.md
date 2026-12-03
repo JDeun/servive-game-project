@@ -52,3 +52,5 @@ C의 일일 턴은 **별도 시간 예산이나 또 하나의 세계 시계가 �
 ## 5. 다음 및 완료 게이트
 
 [P1 종료 장부 v0.6](research-data/p1-research-closure-register-v0.6-2026-12-03.json)에 U170을 제한 독립 검증으로 연결. R5 부분, R6 미완료, M13 미실행 및 M03/M08 부분 유지. P1-C3에서 일일 주기/행동 clock을 전제로 개인별 관측과 UI 독립 가변 행동 후보를 통합하고, C4에서 U167 통합 clock과 달력/일일 경계를 연결해 다회차 검증한다. 이후 기존 C5/C6 및 사용자 승인·사람 관찰/밸런스. 별도 엔진/라이브러리/제품 코드/카탈로그 변경·신규 브랜치/PR 없음.
+
+**후속 U171:** [개인별 관측·조건부 상황 및 선택지 연구156](156-actor-observation-and-conditional-choice-generation-study.md) · [종료 장부 v0.7](research-data/p1-research-closure-register-v0.7-2026-12-03.json). M13 제한 통과. 일일 집계·달력의 실제 통합은 C4.
