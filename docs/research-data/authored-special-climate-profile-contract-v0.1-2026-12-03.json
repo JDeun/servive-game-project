@@ -1,0 +1,570 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "3054de44dbb2669c0d825c5343a0a8c7c25ac906",
+  "status": "authored_numerical_research_candidates_not_approved",
+  "pins": {
+    "analogue": {
+      "path": "docs/research-data/special-climate-empirical-results-v0.1-2026-12-03.json",
+      "blob": "938e1360570027e3c8101eb5307aa897c5c59b61"
+    },
+    "worldviews": {
+      "path": "docs/research-data/endless-mode-contract-v0.3-2026-12-03.json",
+      "blob": "04b6029f687d36394266eafe7a5ab0aee6560fb8"
+    }
+  },
+  "source": {
+    "name": "NASA POWER / MERRA-2 grid reanalysis",
+    "rights": "CC BY 4.0 per registry; research summaries attributed; actual game package review pending",
+    "url": "https://registry.opendata.aws/nasa-power/",
+    "methodology": "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+    "dailyApi": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+    "stationIndependentValidation": false,
+    "training": "2011-2018 UTC",
+    "historicalHoldout": "2019-2020 UTC (already observed in U194)",
+    "newIndependentEvidence": false,
+    "sourceStatisticsNotStationObservations": true
+  },
+  "profiles": [
+    {
+      "id": "SC-COLD-v0.1",
+      "site": "CL-UTQ-grid",
+      "offsetC": -6,
+      "role": "proposed_primary",
+      "label": "지속 한랭형",
+      "worldviews": [
+        "END-LONG-COLD",
+        "END-DARK-WINTER"
+      ],
+      "season": "북반구 월 위상 유지; 여름 완화와 겨울 심화, 개별 영상 기온 허용",
+      "axes": [
+        "thermal_shelter",
+        "clothing_condition",
+        "finite_fuel",
+        "rest_and_time",
+        "ground_state"
+      ],
+      "comparators": [
+        "CL-FAI-grid",
+        "CL-YAK-grid"
+      ],
+      "approved": false,
+      "active": false,
+      "phasePolicy": "persistent_without_automatic_recovery",
+      "monthMapping": "source_month_equals_fictional_civil_month",
+      "distribution": {
+        "method": "block_14_provisional_reference_not_special_validated",
+        "transform": "add_constant_to_both_daily_temperature_extrema; preserve same-block precip/rh/wind; no resampling individual variables",
+        "rawDailyInput": "not_retained_reacquire_pinned_normalized_series_before_execution",
+        "physicalValidity": "not_established",
+        "precipitationPhase": null,
+        "solarRadiation": null,
+        "groundState": null,
+        "intraday": null
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "sourceMidpointC": -19.3,
+          "authoredMidpointC": -25.3,
+          "sourcePrecipMmDay": 0.5,
+          "sourceRhPct": 97.8,
+          "sourceWindMps": 6.8
+        },
+        {
+          "month": 2,
+          "sourceMidpointC": -19.3,
+          "authoredMidpointC": -25.3,
+          "sourcePrecipMmDay": 0.6,
+          "sourceRhPct": 97.1,
+          "sourceWindMps": 6.7
+        },
+        {
+          "month": 3,
+          "sourceMidpointC": -18.9,
+          "authoredMidpointC": -24.9,
+          "sourcePrecipMmDay": 0.5,
+          "sourceRhPct": 97,
+          "sourceWindMps": 6.1
+        },
+        {
+          "month": 4,
+          "sourceMidpointC": -13.3,
+          "authoredMidpointC": -19.3,
+          "sourcePrecipMmDay": 0.4,
+          "sourceRhPct": 94.9,
+          "sourceWindMps": 6.3
+        },
+        {
+          "month": 5,
+          "sourceMidpointC": -4.1,
+          "authoredMidpointC": -10.1,
+          "sourcePrecipMmDay": 0.9,
+          "sourceRhPct": 93.8,
+          "sourceWindMps": 5.3
+        },
+        {
+          "month": 6,
+          "sourceMidpointC": 0.5,
+          "authoredMidpointC": -5.5,
+          "sourcePrecipMmDay": 1.1,
+          "sourceRhPct": 93.9,
+          "sourceWindMps": 5.4
+        },
+        {
+          "month": 7,
+          "sourceMidpointC": 3.2,
+          "authoredMidpointC": -2.8,
+          "sourcePrecipMmDay": 1.6,
+          "sourceRhPct": 95,
+          "sourceWindMps": 5.2
+        },
+        {
+          "month": 8,
+          "sourceMidpointC": 3.4,
+          "authoredMidpointC": -2.6,
+          "sourcePrecipMmDay": 1.5,
+          "sourceRhPct": 91.8,
+          "sourceWindMps": 5.6
+        },
+        {
+          "month": 9,
+          "sourceMidpointC": 1.6,
+          "authoredMidpointC": -4.4,
+          "sourcePrecipMmDay": 1.5,
+          "sourceRhPct": 88.3,
+          "sourceWindMps": 6.3
+        },
+        {
+          "month": 10,
+          "sourceMidpointC": -2,
+          "authoredMidpointC": -8,
+          "sourcePrecipMmDay": 1.1,
+          "sourceRhPct": 87.5,
+          "sourceWindMps": 7.2
+        },
+        {
+          "month": 11,
+          "sourceMidpointC": -11.2,
+          "authoredMidpointC": -17.2,
+          "sourcePrecipMmDay": 0.7,
+          "sourceRhPct": 92.9,
+          "sourceWindMps": 6.5
+        },
+        {
+          "month": 12,
+          "sourceMidpointC": -18.8,
+          "authoredMidpointC": -24.8,
+          "sourcePrecipMmDay": 0.6,
+          "sourceRhPct": 96.9,
+          "sourceWindMps": 6.4
+        }
+      ]
+    },
+    {
+      "id": "SC-HEAT-HUMID-v0.1",
+      "site": "CL-SIN-grid",
+      "offsetC": 3,
+      "role": "proposed_primary",
+      "label": "고온다습형",
+      "worldviews": [
+        "END-LONG-HEAT"
+      ],
+      "season": "기온 연교차 작음; 자료의 월별 강수 계절성은 창작 위상 후보로 유지, 한국 실제 장마와 동일하지 않음",
+      "axes": [
+        "thermal_shelter",
+        "water_supply",
+        "ventilation",
+        "wet_storage",
+        "rest_and_time"
+      ],
+      "comparators": [],
+      "approved": false,
+      "active": false,
+      "phasePolicy": "persistent_without_automatic_recovery",
+      "monthMapping": "source_month_equals_fictional_civil_month",
+      "distribution": {
+        "method": "block_14_provisional_reference_not_special_validated",
+        "transform": "add_constant_to_both_daily_temperature_extrema; preserve same-block precip/rh/wind; no resampling individual variables",
+        "rawDailyInput": "not_retained_reacquire_pinned_normalized_series_before_execution",
+        "physicalValidity": "not_established",
+        "precipitationPhase": null,
+        "solarRadiation": null,
+        "groundState": null,
+        "intraday": null
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "sourceMidpointC": 26.2,
+          "authoredMidpointC": 29.2,
+          "sourcePrecipMmDay": 7.4,
+          "sourceRhPct": 87.9,
+          "sourceWindMps": 3.4
+        },
+        {
+          "month": 2,
+          "sourceMidpointC": 26.5,
+          "authoredMidpointC": 29.5,
+          "sourcePrecipMmDay": 4.3,
+          "sourceRhPct": 86.3,
+          "sourceWindMps": 3.7
+        },
+        {
+          "month": 3,
+          "sourceMidpointC": 27.4,
+          "authoredMidpointC": 30.4,
+          "sourcePrecipMmDay": 4.6,
+          "sourceRhPct": 83.8,
+          "sourceWindMps": 2.8
+        },
+        {
+          "month": 4,
+          "sourceMidpointC": 28.2,
+          "authoredMidpointC": 31.2,
+          "sourcePrecipMmDay": 6.8,
+          "sourceRhPct": 81.5,
+          "sourceWindMps": 2.1
+        },
+        {
+          "month": 5,
+          "sourceMidpointC": 28.5,
+          "authoredMidpointC": 31.5,
+          "sourcePrecipMmDay": 6.8,
+          "sourceRhPct": 81.9,
+          "sourceWindMps": 2.1
+        },
+        {
+          "month": 6,
+          "sourceMidpointC": 28,
+          "authoredMidpointC": 31,
+          "sourcePrecipMmDay": 5.1,
+          "sourceRhPct": 82.9,
+          "sourceWindMps": 2.6
+        },
+        {
+          "month": 7,
+          "sourceMidpointC": 27.6,
+          "authoredMidpointC": 30.6,
+          "sourcePrecipMmDay": 4.9,
+          "sourceRhPct": 84.2,
+          "sourceWindMps": 3
+        },
+        {
+          "month": 8,
+          "sourceMidpointC": 27.5,
+          "authoredMidpointC": 30.5,
+          "sourcePrecipMmDay": 5.6,
+          "sourceRhPct": 84.1,
+          "sourceWindMps": 3
+        },
+        {
+          "month": 9,
+          "sourceMidpointC": 27.6,
+          "authoredMidpointC": 30.6,
+          "sourcePrecipMmDay": 5.4,
+          "sourceRhPct": 82.5,
+          "sourceWindMps": 2.7
+        },
+        {
+          "month": 10,
+          "sourceMidpointC": 27.7,
+          "authoredMidpointC": 30.7,
+          "sourcePrecipMmDay": 6.6,
+          "sourceRhPct": 81.6,
+          "sourceWindMps": 2.2
+        },
+        {
+          "month": 11,
+          "sourceMidpointC": 27.4,
+          "authoredMidpointC": 30.4,
+          "sourcePrecipMmDay": 10.7,
+          "sourceRhPct": 84.1,
+          "sourceWindMps": 2.1
+        },
+        {
+          "month": 12,
+          "sourceMidpointC": 26.8,
+          "authoredMidpointC": 29.8,
+          "sourcePrecipMmDay": 9.5,
+          "sourceRhPct": 87.4,
+          "sourceWindMps": 2.8
+        }
+      ]
+    },
+    {
+      "id": "SC-HEAT-DRY-v0.1",
+      "site": "CL-KWT-grid",
+      "offsetC": 6,
+      "role": "unselected_comparison_alternative",
+      "label": "고온건조형",
+      "worldviews": [
+        "END-LONG-HEAT"
+      ],
+      "season": "북반구 위상 유지; 상대적으로 온화한 겨울과 매우 더운 여름, 비 오는 날 가능",
+      "axes": [
+        "thermal_shelter",
+        "water_supply",
+        "shade",
+        "dry_storage",
+        "rest_and_time"
+      ],
+      "comparators": [
+        "CL-ASP-grid"
+      ],
+      "approved": false,
+      "active": false,
+      "phasePolicy": "persistent_without_automatic_recovery",
+      "monthMapping": "source_month_equals_fictional_civil_month",
+      "distribution": {
+        "method": "block_14_provisional_reference_not_special_validated",
+        "transform": "add_constant_to_both_daily_temperature_extrema; preserve same-block precip/rh/wind; no resampling individual variables",
+        "rawDailyInput": "not_retained_reacquire_pinned_normalized_series_before_execution",
+        "physicalValidity": "not_established",
+        "precipitationPhase": null,
+        "solarRadiation": null,
+        "groundState": null,
+        "intraday": null
+      },
+      "monthly": [
+        {
+          "month": 1,
+          "sourceMidpointC": 13.9,
+          "authoredMidpointC": 19.9,
+          "sourcePrecipMmDay": 0.2,
+          "sourceRhPct": 61,
+          "sourceWindMps": 4.7
+        },
+        {
+          "month": 2,
+          "sourceMidpointC": 15.4,
+          "authoredMidpointC": 21.4,
+          "sourcePrecipMmDay": 0.5,
+          "sourceRhPct": 57.5,
+          "sourceWindMps": 4.8
+        },
+        {
+          "month": 3,
+          "sourceMidpointC": 20.1,
+          "authoredMidpointC": 26.1,
+          "sourcePrecipMmDay": 0,
+          "sourceRhPct": 51.9,
+          "sourceWindMps": 4.6
+        },
+        {
+          "month": 4,
+          "sourceMidpointC": 25.3,
+          "authoredMidpointC": 31.3,
+          "sourcePrecipMmDay": 0.2,
+          "sourceRhPct": 44.6,
+          "sourceWindMps": 4.4
+        },
+        {
+          "month": 5,
+          "sourceMidpointC": 31.3,
+          "authoredMidpointC": 37.3,
+          "sourcePrecipMmDay": 0,
+          "sourceRhPct": 38.1,
+          "sourceWindMps": 4.5
+        },
+        {
+          "month": 6,
+          "sourceMidpointC": 35.2,
+          "authoredMidpointC": 41.2,
+          "sourcePrecipMmDay": 0,
+          "sourceRhPct": 28.7,
+          "sourceWindMps": 6.5
+        },
+        {
+          "month": 7,
+          "sourceMidpointC": 37.3,
+          "authoredMidpointC": 43.3,
+          "sourcePrecipMmDay": 0,
+          "sourceRhPct": 29.2,
+          "sourceWindMps": 5.8
+        },
+        {
+          "month": 8,
+          "sourceMidpointC": 37.3,
+          "authoredMidpointC": 43.3,
+          "sourcePrecipMmDay": 0,
+          "sourceRhPct": 30.8,
+          "sourceWindMps": 5
+        },
+        {
+          "month": 9,
+          "sourceMidpointC": 34.3,
+          "authoredMidpointC": 40.3,
+          "sourcePrecipMmDay": 0,
+          "sourceRhPct": 33.4,
+          "sourceWindMps": 4.8
+        },
+        {
+          "month": 10,
+          "sourceMidpointC": 28.9,
+          "authoredMidpointC": 34.9,
+          "sourcePrecipMmDay": 0.1,
+          "sourceRhPct": 44.2,
+          "sourceWindMps": 4.2
+        },
+        {
+          "month": 11,
+          "sourceMidpointC": 21.1,
+          "authoredMidpointC": 27.1,
+          "sourcePrecipMmDay": 0.2,
+          "sourceRhPct": 55.9,
+          "sourceWindMps": 4.4
+        },
+        {
+          "month": 12,
+          "sourceMidpointC": 15.6,
+          "authoredMidpointC": 21.6,
+          "sourcePrecipMmDay": 0.1,
+          "sourceRhPct": 60.1,
+          "sourceWindMps": 4.8
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "worldviewId": "END-WAR-AFTERMATH",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-PUBLIC-HEALTH",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-NUCLEAR-AFTERMATH",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-LONG-COLD",
+      "primaryProfileId": "SC-COLD-v0.1",
+      "alternateProfileIds": [],
+      "regime": "authored_special_candidate",
+      "active": false
+    },
+    {
+      "worldviewId": "END-LONG-BLACKOUT",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-WATER-SCARCITY",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-FLOOD-AFTERMATH",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-LONG-HEAT",
+      "primaryProfileId": "SC-HEAT-HUMID-v0.1",
+      "alternateProfileIds": [
+        "SC-HEAT-DRY-v0.1"
+      ],
+      "regime": "authored_special_candidate",
+      "active": false
+    },
+    {
+      "worldviewId": "END-DISPLACEMENT",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-ENV-RESTRICTED",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-SUPPLY-ISOLATION",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-FRAGMENTED-SOCIETY",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-CARE-SHORTFALL",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-RECOVERY",
+      "primaryProfileId": null,
+      "alternateProfileIds": [],
+      "regime": "ordinary_baseline_requested",
+      "active": false
+    },
+    {
+      "worldviewId": "END-DARK-WINTER",
+      "primaryProfileId": "SC-COLD-v0.1",
+      "alternateProfileIds": [],
+      "regime": "authored_special_candidate",
+      "active": false
+    }
+  ],
+  "policies": {
+    "noNewWorldviews": true,
+    "noNewUnlockClauses": true,
+    "fixedRegionCalendarHistory": true,
+    "defaultPersistence": "persistent_without_automatic_recovery",
+    "phaseTransitions": "Only authored immutable exogenous timeline with explicit effective day, profile version, target, duration and permitted endpoint; no transition in these candidates; any future cross-regime blend requires separate review; actor actions cannot change macro climate.",
+    "recovery": "Mild spells not regime recovery. Explicit authored recovery phase only; climate recovery never restores service, stock or environmental access automatically.",
+    "blockSampling": "One joint five-variable block stream; constant shifts to both extrema preserve order and within-day span; no clipping or redraw of individual variables; transformation is not a physical weather model. Actual block admission and held-out joint metrics pending. Keep UTC source semantics; calendar assignment is authored fiction, not KST reanalysis conversion.",
+    "calendar": "Korean civil dates/latitude/daylight/geography independent; no polar night/day, imported soil, sea ice, desert terrain or local risk inferred; Singapore phase remains explicit creative comparison; Alice Springs only comparison, no silent hemisphere remapping.",
+    "authority": "P2 emits daily reference only when accepted. effectiveWeather=null for all special profiles until admission/approval. No direct service/asset/actor/stock/health changes. P3-P6 remain deferred. No new gameplay coefficients.",
+    "unknown": "Daily precip amount does not establish rain/snow phase, duration, snow depth, irradiance, flood depth, quality, safe water, or temperature inside buildings; absent data remain null. No hazard, actual contamination or medical thresholds.",
+    "observation": "World truth distinct from player observations; weather forecast and current observations not automatically shared; stable runId/streamId/civilDate and phase/version receipts in future coordinator.",
+    "resources": "Climate does not create or replenish usable stock, remove contamination, restore infrastructure or assign NPC knowledge; water source/lot, service, storage, road/shelter and exposure independently authored, assessed and reduced by future domains."
+  },
+  "gates": {
+    "P2A": "blocked",
+    "P2B": "blocked",
+    "P2C": "blocked",
+    "P2D": "partial_authoring_review_required",
+    "P2E": "blocked",
+    "P3": "blocked",
+    "P1R6": "blocked",
+    "productFreeze": true,
+    "playable": false,
+    "effectiveWeather": null,
+    "approval": false
+  },
+  "references": [
+    "https://www.weather.gov.sg/climate-climate-of-singapore/",
+    "https://11bitstudios.com/games/frostpunk/",
+    "https://cinema.cornell.edu/mad-max-fury-road",
+    "https://www.hinterland.com/creations/the-long-dark-survival-mode"
+  ]
+}
