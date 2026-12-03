@@ -2,6 +2,7 @@
 No raw geometry/individual properties, actual facility analysis or world packages published.
 """
 import hashlib
+import http.client
 import json
 import math
 import urllib.request
@@ -33,7 +34,7 @@ def get(url,r,cap):
     return b
 def failure(r,e):
     if isinstance(e,urllib.error.HTTPError): r.update(status="http_blocked",http_status=e.code)
-    elif isinstance(e,(urllib.error.URLError,TimeoutError)): r.update(status="network_blocked",error_type=type(e).__name__)
+    elif isinstance(e,(urllib.error.URLError,TimeoutError,ConnectionError,http.client.HTTPException)): r.update(status="network_blocked",error_type=type(e).__name__)
     else: r.update(status="schema_or_quality_unverified",error_type=type(e).__name__,reason=str(e)[:120])
 def summary(obj):
     if obj.get("type")!="FeatureCollection" or not isinstance(obj.get("features"),list): raise ValueError("feature collection")
@@ -83,7 +84,7 @@ def provider(src):
         r.update(status="provider_landing_received_only",form_count=p.forms,anchor_count=p.links,html_download_attribute_count=p.download_attrs,
                  mentions_download="다운로드" in t,mentions_title_ledger="표제부" in t,mentions_building_integrated="GIS건물통합정보" in t,
                  note="GET only; no form/purpose submission, no session/hidden fields printed, no exact file or terms acceptance")
-    except (urllib.error.URLError,TimeoutError,ValueError,TypeError,KeyError) as e:failure(r,e)
+    except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.HTTPException,ValueError,TypeError,KeyError) as e:failure(r,e)
     return r
 def run():
     r={"id":"KOR-ADM2-91817680","url":URL,"expected_sha256":EXPECTED_SHA,"raw_published":False}
@@ -93,13 +94,15 @@ def run():
             r["status"]="source_bytes_changed";return r
         s=summary(json.loads(raw,object_pairs_hook=unique))
         r.update(status="same_pinned_bytes_count_diagnostic_only",geometry=s,admission="blocked_historical_source_count_or_rights_unresolved")
-    except (urllib.error.URLError,TimeoutError,ValueError,TypeError,KeyError,AttributeError,shapely.errors.GEOSException) as e:failure(r,e)
+    except (urllib.error.URLError,TimeoutError,ConnectionError,http.client.HTTPException,ValueError,TypeError,KeyError,AttributeError,shapely.errors.GEOSException) as e:failure(r,e)
     return r
 def selftest():
     f={"type":"Feature","properties":{"shapeID":"x","shapeName":"same"},"geometry":{"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1],[0,0]]]}}
     o=summary({"type":"FeatureCollection","features":[f,f]})
     assert o["actual_features"]==2 and o["duplicate_shapeID_extras"]==1 and o["duplicate_normalized_geometry_extras"]==1
     assert o["valid_nonempty_positive_planar_area"]==2
+    error={};failure(error,http.client.RemoteDisconnected("fixture"))
+    assert error["status"]=="network_blocked" and error["error_type"]=="RemoteDisconnected"
 if __name__=="__main__":
     selftest()
     print(json.dumps({"study":"U193-route","selftest":"passed","adm2":run(),"providers":[provider(p) for p in PROVIDERS],"shapely":shapely.__version__,"geos":shapely.geos_version_string,"original_official_archives":0,"actual_region_packages":0},ensure_ascii=False,sort_keys=True))
