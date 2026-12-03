@@ -75,3 +75,5 @@ B01 terminal 불가역, B02/B03 final receipt의 소유자 귀속/유일성, B04
 | R6 | **blocked, 동결 금지** |
 
 [종료 장부 v0.11](research-data/p1-research-closure-register-v0.11-2026-12-03.json). 다음 C6-R: B01~04 공통 정본/receipt/semantic identity 수정, 동일 반례 및 기존 회귀 재실행, native 재현 및 범위/승인 audit. 새 독립 모형의 무한 확대는 중단. 기존 제품 코드/카탈로그/이슈 상태 유지, 신규 브랜치/PR 없음.
+
+**후속 U176:** [P1-C6-R 종료 차단 결함 수정161](161-p1-closure-remediation-study.md) · [종료 장부 v0.12](research-data/p1-research-closure-register-v0.12-2026-12-03.json). U175 원본 7개 반례 통과, 4개 차단 결함 제한 수정; native/승인 미결, R6 blocked 유지.
