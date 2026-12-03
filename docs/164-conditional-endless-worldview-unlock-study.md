@@ -47,3 +47,5 @@ R09의 ProfileProgress와 PreparationBudget 및 RunAssets를 구분하는 원칙
 | P7 | 해금 조건 안내/선택/기록, UI 미정 |
 
 [종료 장부 v0.16](research-data/p1-research-closure-register-v0.16-2026-12-03.json). 기존 제품·실험·카탈로그 원본 변경 없음. 새로운 모델/브랜치/PR/이슈 없음. 사용자 결정에 따른 설계 범위 추가만 반영하며, 실제 무한 모드/해금 구현/출시와 최종 세계관 승인 아님.
+
+**U180 무한 세계관 후보 확장:** [연구165](165-endless-worldview-catalogue-and-unlock-predicate-study.md) · [계약 v0.3](research-data/endless-mode-contract-v0.3-2026-12-03.json). 기존4+신규11=15개 비활성 후보, 16개 조건절, 합성 predicate 355/355. 실제 승인·해금/저장 통합·Native 검증 전. 기존 카탈로그/고정 역사 불변. [종료 장부 v0.17](research-data/p1-research-closure-register-v0.17-2026-12-03.json).

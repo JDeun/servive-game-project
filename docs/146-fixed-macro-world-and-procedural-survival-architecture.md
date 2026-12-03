@@ -98,3 +98,5 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 **U178 무한 모드 연구 추가 (2026-12-03):** [연구163](163-endless-mode-and-shared-world-contract-study.md) · [모드 계약](research-data/endless-mode-contract-v0.1-2026-12-03.json). D27 고정 역사는 시나리오 계약 유지. 별도 no-deadline 개인 생존/같은 역사 이후 지속 또는 독립 open-ended 초기 콘텐츠는 연구 후보. D24·D26·U168·U21 유지. 무한 모드 구현 없음. [P1 장부 v0.15](research-data/p1-research-closure-register-v0.15-2026-12-03.json).
 
 **U179 사용자 결정 (2026-12-03):** 무한 모드는 특정 세계 상황이 성립한 시나리오의 생존 성공을 통해 해금되는 별도 세계관 후보로 연구한다. [세계관·조건부 해금 연구164](164-conditional-endless-worldview-unlock-study.md) · [모드 계약 v0.2](research-data/endless-mode-contract-v0.2-2026-12-03.json). U178의 기본 연장 모드 권고는 이 해금 방향에 종속된 연구 후보로 수정한다. 실제 조건/프리셋/승계·종료·UI/출시 미확정, context 비실행 유지. [종료 장부 v0.16](research-data/p1-research-closure-register-v0.16-2026-12-03.json).
+
+**U180 무한 세계관 후보 확장:** [연구165](165-endless-worldview-catalogue-and-unlock-predicate-study.md) · [계약 v0.3](research-data/endless-mode-contract-v0.3-2026-12-03.json). 기존4+신규11=15개 비활성 후보, 16개 조건절, 합성 predicate 355/355. 실제 승인·해금/저장 통합·Native 검증 전. 기존 카탈로그/고정 역사 불변. [종료 장부 v0.17](research-data/p1-research-closure-register-v0.17-2026-12-03.json).
