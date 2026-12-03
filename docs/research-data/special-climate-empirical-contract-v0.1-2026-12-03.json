@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "7cc812a13a9b66058b8223b588825e1111eb1a5d",
+  "status": "bounded_actual_analogue_comparison_prepared",
+  "source": {
+    "provider": "NASA POWER",
+    "kind": "ordinary gridded reanalysis; not station observations",
+    "registry": "https://registry.opendata.aws/nasa-power/",
+    "license": "CC BY 4.0 registry; attribution/change indication; actual package review pending",
+    "api": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+    "methodology": "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+    "citation": "NASA Prediction of Worldwide Energy Resources (POWER), accessed 2026-12-03; https://registry.opendata.aws/nasa-power/",
+    "period": "2011-01-01/2020-12-31 UTC",
+    "variables": {
+      "T2M_MIN": "C",
+      "T2M_MAX": "C",
+      "PRECTOTCORR": "mm/day",
+      "RH2M": "%",
+      "WS10M": "m/s"
+    },
+    "sites": [
+      {
+        "id": "CL-FAI-grid",
+        "ref": "CL-FAI",
+        "lat": 64.85,
+        "lon": -147.72,
+        "family": "cold_continental",
+        "label": "Fairbanks",
+        "locationReference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589199/"
+      },
+      {
+        "id": "CL-UTQ-grid",
+        "ref": "CL-UTQ",
+        "lat": 71.28,
+        "lon": -156.78,
+        "family": "arctic_coastal",
+        "label": "Utqiagvik",
+        "locationReference": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10589199/"
+      },
+      {
+        "id": "CL-YAK-grid",
+        "ref": "CL-YAK",
+        "lat": 62,
+        "lon": 129.7,
+        "family": "cold_continental",
+        "label": "Yakutsk",
+        "locationReference": "https://nsidc.org/data/g02189/versions/1"
+      },
+      {
+        "id": "CL-KWT-grid",
+        "ref": "CL-KWT",
+        "lat": 29.4,
+        "lon": 48,
+        "family": "hot_arid",
+        "label": "Kuwait City",
+        "locationReference": "https://worldweather.wmo.int/en/city.html?cityId=1498"
+      },
+      {
+        "id": "CL-ASP-grid",
+        "ref": "CL-ASP",
+        "lat": -23.8,
+        "lon": 133.89,
+        "family": "hot_arid",
+        "label": "Alice Springs",
+        "locationReference": "https://www.bom.gov.au/climate/averages/tables/cw_015590.shtml"
+      },
+      {
+        "id": "CL-SIN-grid",
+        "ref": "CL-SIN",
+        "lat": 1.35,
+        "lon": 103.994,
+        "family": "hot_humid",
+        "label": "Singapore Changi",
+        "locationReference": "https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3ASNM00048698/detail"
+      }
+    ],
+    "locationMeaning": "rounded public city or climate station neighbourhood grid query points, not station identities or precise site readings. No inference about hazards, infrastructure, people, or military effects.",
+    "hemisphere": "Keep source calendar months. Alice Springs has southern hemisphere seasonality. No phase transfer to Korea, no actual climate regime assigned.",
+    "rawHandling": "only temp job input, no artifact/raw publication; aggregate summaries, source SHA-256 and provenance preserved; no claim byte reproduction of changing service."
+  },
+  "comparison": {
+    "training": "2011–2018",
+    "holdout": "2019–2020",
+    "methods": [
+      "block_7",
+      "conditional_knn"
+    ],
+    "seeds": 4,
+    "expectedSites": 6,
+    "maxSeries": 48,
+    "maxGeneratedDays": 35088,
+    "thresholdsMm": [
+      0,
+      0.2,
+      1
+    ],
+    "thresholdPolicy": "0 = >0 (original U183), others >= threshold. Comparative descriptors, not health, warning, or game outcome thresholds.",
+    "metrics": [
+      "monthly joint means and quantiles",
+      "mean/annual range of daily midpoint of extrema (not actual daily mean)",
+      "precipitation threshold sensitivity and run lengths",
+      "heldout wet/dry spell errors, temperature autocorrelation, rain-humidity correlation, monthly temperature error",
+      "partition/replay, invalid vectors"
+    ],
+    "status": "pending_native_actual",
+    "pins": {
+      "generator": {
+        "path": "experiments/u183-weather-generator-comparison-study.mjs",
+        "blob": "3b7144782d48e8e6f512168a9f3158a670a8782c"
+      },
+      "fetcher": {
+        "path": "experiments/u190-power-reanalysis-input.py",
+        "blob": "be9f505b5d3544fcc1fcba4e2a6fd9f743d9ee2b"
+      }
+    },
+    "adapterFixture": {
+      "status": "isolated_js_pass",
+      "sequences": 8,
+      "generatedDays": 5848,
+      "nativePending": true
+    }
+  },
+  "worldviewPolicy": "ordinary real climate analogues only; no post-conflict climate derivation, no physical hazard or human response, no fictional numerical profile approval or activation. All prior effectiveWeather/overlay settings unchanged. Actual P2-A/B/C/D/E gates and P3 hold remain.",
+  "repoAudit": {
+    "base": "7cc812a13a9b66058b8223b588825e1111eb1a5d",
+    "numberedDocs": 175,
+    "experimentFiles": 158,
+    "openPullRequests": 0,
+    "branches": [
+      {
+        "name": "main",
+        "ahead": 0
+      },
+      {
+        "name": "prototype/playable-v0.1",
+        "ahead": 0,
+        "behind": 268
+      },
+      {
+        "name": "research/u97-action-outcomes",
+        "ahead": 0,
+        "behind": 63
+      }
+    ],
+    "scope": "actual tree and branch compare at baseline; all U182–U193 recent artifacts on main; not a semantic exhaustive audit of all prior chats; original ephemeral source bytes not retained; old branch refs kept intentionally, no deletion."
+  }
+}

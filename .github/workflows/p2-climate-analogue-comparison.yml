@@ -1,0 +1,30 @@
+name: P2 special climate analogue comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u194-climate-analogue-input.py'
+      - 'experiments/u194-climate-analogue-comparison.mjs'
+      - '.github/workflows/p2-climate-analogue-comparison.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compare bounded ordinary climate reanalysis references
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 "experiments/u194-climate-analogue-input.py" "$tmp/series.json"
+          node "experiments/u194-climate-analogue-comparison.mjs" "$tmp/series.json"

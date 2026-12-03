@@ -33,3 +33,5 @@
 ## 3. 연구 진행 결정
 
 공식 파일의 확보가 현재 구체적 외부 의존성. [공식 원본 수신 계약](research-data/p2-geographic-intake-contract-v0.1-2026-12-03.json)의 경로 및 필요한 archive/codebook/조건을 기준으로 제공기관의 정상 다운로드 또는 사용자 제공 원본을 받는다. 우선 동일한 연구 범위로 건물도형·상가·SGIS 경계의 원본을 검수하고, 표제부 및 DEM/관측 원본과 권리도 선행 완료 조건 유지. 실제 범위 및 판본은 미승인, 특정 지역으로 임의 확정하지 않는다. 동일 페이지 접속 검사 반복만으로 완료 처리 금지. HUB 상업 및 재배포에 관한 서면 확인 및 실제 결합물 이용권리 게이트 유지. **원본을 확보하지 못한 동안에는 P2-D의 실제 극한 기후 유사 자료 시계열 및 별도 창작 설정 연구를 병행**하는 것을 다음 작업으로 기록한다. 특수 기후 설정/수치의 최종 승인이나 기후 재난 물리 예측이 아니다. P2-A/B/C/D/E 및 P1 R6 미결, P3 보류. 신규 제품 코드·브랜치·PR·이슈 없음. [장부 v0.34](research-data/p1-research-closure-register-v0.34-2026-12-03.json).
+
+**U194 P2-D:** [연구183](183-climate-analogue-series-and-generator-comparison-study.md), [계약](research-data/special-climate-empirical-contract-v0.1-2026-12-03.json). 6개 실제 기후 격자 비교 준비, P2-A/B/C 원본 및 D/E 미결, P3 보류.
