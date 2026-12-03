@@ -108,3 +108,5 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 **U185 복합 상태 연구:** [연구170](170-compound-state-interaction-contract-and-use-constraint-study.md) · [CSI 계약](research-data/compound-state-interaction-contract-v0.1-2026-12-03.json) · [장부 v0.22](research-data/p1-research-closure-register-v0.22-2026-12-03.json). U130 실제 대상 행동에 generic use constraint adapter 59/59 제한 검증, U176 연결 및 실제 도메인 효과는 후속. NOAA 미러 수신/후보 coverage 부족, U184 native 검증 확인.
 
 **U188 P2-05 후속:** [특수 기후 참고·P2 인수 감사173](173-special-climate-analogues-and-p2-handoff-audit.md) · [참고 장부](research-data/special-climate-analogue-register-v0.1-2026-12-03.json) · [종료 장부 v0.25](research-data/p1-research-closure-register-v0.25-2026-12-03.json). U187 native 19/19 확인. 실제 기후 참조6곳/4군, 특수 기후 수치·자료 권리 미확정. L0 연구 인수 가능, 실제 기후/지역/제품 gate 및 P1 R6 미결.
+
+**U189 사용자 연구 순서 정정:** [P2 데이터·권리·특수 기후 선행 게이트174](174-p2-data-rights-and-special-climate-priority-gates.md) · [장부 v0.26](research-data/p1-research-closure-register-v0.26-2026-12-03.json). U188의 L0 기술 인수 판단은 보존하되 P3 실제 연구 착수 보류. 실제 P2-A~E 선행 승인 필요.

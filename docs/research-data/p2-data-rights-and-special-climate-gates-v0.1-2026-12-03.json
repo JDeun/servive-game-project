@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "ac8e35647557fefea0033f105df0bf84861e0ae9",
+  "status": "user_directed_P2_priority_no_P3_advancement",
+  "userDecision": "Complete actual climate/region data quality and rights and detailed special climate settings before progressing to P3.",
+  "scopePolicy": "Do not require unbounded nationwide or all future content coverage; agree explicit initial supported scope and all mandatory input gates; no silent reduction or substitute for observations. Source/rights work may run in parallel. No P3 new research until P2 accepted or user explicitly revises order. D18/D24/D25/D26/U21 unchanged.",
+  "pins": {
+    "reg": {
+      "path": "docs/research-data/p1-research-closure-register-v0.25-2026-12-03.json",
+      "blob": "ad2d9efe1f474d056d5feefc4f49f013df1ecb20"
+    },
+    "weather": {
+      "path": "docs/research-data/weather-source-and-generator-contract-v0.3-2026-12-03.json",
+      "blob": "b311794d2010d498dd60023869c32acf8c386efe"
+    },
+    "geo": {
+      "path": "docs/research-data/u152-geodata-source-readiness-2026-12-02.json",
+      "blob": "fdfe4660cbb49886c72974a1afb4eab70be22f8f"
+    },
+    "special": {
+      "path": "docs/research-data/special-climate-analogue-register-v0.1-2026-12-03.json",
+      "blob": "1672907e8b48f122960093449e5a581f38890e21"
+    }
+  },
+  "previousEvidence": "U182–U187 native exact JSON, U188 reference audit retained as bounded technical evidence, not actual P2 completion",
+  "sources": [
+    {
+      "id": "KMA-ASOS",
+      "kind": "station_observation",
+      "url": "https://data.kma.go.kr/data/grnd/selectAsosList.do?pgmNo=34",
+      "termsUrl": "https://www.data.go.kr/data/15059093/openapi.do",
+      "finding": "ASOS annual CSV ZIP listing and official daily API. API catalogue states KOGL1 and third-party rights. Raw annual files not acquired; exact file access and rights review remain.",
+      "disposition": "primary_Korean_observation_required",
+      "rawStatus": "blocked_or_unobtained",
+      "rights": "conditional_file_and_third_party_review"
+    },
+    {
+      "id": "NIER-KMA-SAMPLE",
+      "kind": "processed_station_sample",
+      "url": "https://www.data.go.kr/data/15150439/fileData.do",
+      "finding": "2024 sample of reformatted KMA ASOS/AWS, portal indicates no license restrictions. Descriptions and visible field listing differ in variables; complete raw climate dataset not demonstrated.",
+      "disposition": "schema_sample_only",
+      "rawStatus": "not_acquired",
+      "rights": "portal_no_restriction_metadata_verify_file"
+    },
+    {
+      "id": "NOAA-GHCND",
+      "kind": "station_observation_archive",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "finding": "U185 source mirror received; conservative filter 10/3653 complete triplets and 1 adjacent pair. Do not widen flags simply to manufacture coverage; source/time and observation meaning must be verified.",
+      "disposition": "secondary_station_crosscheck",
+      "rawStatus": "historic_mirror_retrieved_not_retained",
+      "rights": "source_specific_unresolved"
+    },
+    {
+      "id": "NASA-POWER",
+      "kind": "gridded_reanalysis",
+      "url": "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+      "termsUrl": "https://registry.opendata.aws/nasa-power/",
+      "api": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/",
+      "finding": "MERRA-2/GEOS-IT weather; native 0.5 degree latitude by 0.625 degree longitude grid. Daily UTC or LST, neither automatically equals KST civil-day observations. AWS registry explicitly displays CC BY 4.0 and citation request. No station-level equivalence, specific source attribution/packaging review required.",
+      "disposition": "alternate_coherent_multivariable_reference",
+      "rawStatus": "hosted_bounded_probe_prepared",
+      "rights": "CC_BY_4_0_registry_evidence_not_final_distribution_audit"
+    },
+    {
+      "id": "ERA5-LAND",
+      "kind": "gridded_reanalysis",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=download",
+      "termsUrl": "https://cds.climate.copernicus.eu/stac-browser/collections/reanalysis-era5-land-timeseries",
+      "finding": "ECMWF global hourly land reanalysis, 0.1-degree grid, CC BY 4.0 display, point time series CSV/NetCDF. Login and license acceptance required for direct CDS request; no login or terms acceptance performed.",
+      "disposition": "higher_resolution_crosscheck_candidate",
+      "rawStatus": "credentials_and_terms_acceptance_not_available",
+      "rights": "license_label_verified_access_and_attribution_pending"
+    },
+    {
+      "id": "OSM",
+      "kind": "civil_geographic_reference",
+      "url": "https://www.openstreetmap.org/copyright",
+      "termsUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "finding": "ODbL 1.0, attribution and applicable share-alike/database availability obligations; historical full dated PBF acquisition/hash and 20 point sample preserved. No approved regional graph/package; raw bytes not retained here. Derived database vs collective database vs produced work must be classified for actual artifact.",
+      "disposition": "base_geometry_candidate",
+      "rawStatus": "historic_U152_full_pbf_only",
+      "rights": "ODbL_conditions_and_actual_packaging_review"
+    },
+    {
+      "id": "GIS-BUILDING",
+      "kind": "civil_building_geometry",
+      "url": "https://www.data.go.kr/data/15083092/fileData.do",
+      "termsUrl": "https://www.data.go.kr/catalog/15083092/fileData.json",
+      "finding": "Current catalogue SHP, dataset metadata 20260809, updated 2026-08-31, KOGL1. Official raw archive/CRS/fields and actual joined dataset rights not inspected.",
+      "disposition": "primary_building_geometry_candidate",
+      "rawStatus": "not_acquired",
+      "rights": "KOGL1_metadata_verified_file_join_pending"
+    },
+    {
+      "id": "BUILDING-REGISTER",
+      "kind": "civil_building_attributes",
+      "url": "https://www.data.go.kr/catalog/15044720/fileData.json",
+      "termsUrl": "https://www.hub.go.kr/portal/psg/idx-policy.do",
+      "finding": "Portal building-register title page file catalogue says no restriction; HUB website terms have separate use restrictions. Determine permitted specific download/API route and applicable conditions before redistributing; no authorization inferred.",
+      "disposition": "attribute_enrichment_candidate",
+      "rawStatus": "not_acquired",
+      "rights": "route_terms_conflict_unresolved"
+    },
+    {
+      "id": "BUSINESS-CSV",
+      "kind": "civil_business_category",
+      "url": "https://www.data.go.kr/data/15083033/fileData.do",
+      "termsUrl": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+      "finding": "Quarterly CSV, 2026-10-30 metadata, no restriction display; actual archive/header/current completeness, independent sample joins and third-party rights need verification. Minimize to category and abstract facility mapping; do not import private names, contacts, live stock or occupancy.",
+      "disposition": "facility_classification_candidate",
+      "rawStatus": "not_acquired",
+      "rights": "portal_no_restriction_metadata_file_and_join_pending"
+    },
+    {
+      "id": "TERRAIN-BOUNDARY",
+      "kind": "civil_terrain_and_boundary",
+      "url": null,
+      "finding": "Select a dated official elevation/land-cover and administrative boundary source with explicit rights; prior geography research exists but final source and package not approved.",
+      "disposition": "source_selection_and_quality_required",
+      "rawStatus": "unselected",
+      "rights": "unresolved"
+    }
+  ],
+  "gates": [
+    {
+      "id": "P2-A",
+      "status": "blocked",
+      "deliverable": "Actual climate source admission and empirical generation comparison",
+      "acceptance": [
+        "acquire dated ordinary Korean weather observations for explicitly approved representative coverage; record actual station, observation interval, flags, units, missingness, raw hash, rights",
+        "separate station observations from grid reanalysis; align day boundaries before comparing; never fill unknowns with zero",
+        "fit and compare existing joint/block/Markov/kNN on admitted actual train/holdout sources; quantify distributions, dependence, spell lengths and coverage; validate selected method for ordinary weather"
+      ],
+      "blocker": "KMA raw unavailable; GHCN filtered insufficient; POWER probe pending; no empirical method selected"
+    },
+    {
+      "id": "P2-B",
+      "status": "blocked",
+      "deliverable": "Approved actual civilian geographic RegionPackage",
+      "acceptance": [
+        "select explicit supported representative region boundaries and versions; do not silently claim nationwide coverage",
+        "obtain original OSM, official geometry, building/business source and chosen terrain/boundary data or record missing optional source and user-approved alternate",
+        "validate CRS, identifiers, dates/coverage, geometry/topology and common-area joins with independent reference sample; report ambiguous/unmatched/duplicate and unknown",
+        "freeze source provenance and package version; no actual inventory, occupancy, disaster effect or risk derived from civilian geography"
+      ],
+      "blocker": "U152 OSM historical acquisition only, L1/L2 blocked; official building/business/terrain source gates open"
+    },
+    {
+      "id": "P2-C",
+      "status": "blocked",
+      "deliverable": "Per-source and actual-package commercial use and redistribution decision",
+      "acceptance": [
+        "record license, exact acquisition route, date, attribution/notice, third-party and redistribution/offline conditions before use; separate research access from release permissions",
+        "evaluate actual derived/collective DB and produced-work structure for ODbL; KOGL1/CC BY attribution and third-party rights; do not assert file separation resolves terms",
+        "exclude unresolved fields or sources only under explicit scope decision; get clarification from provider or qualified review if needed; final rights register and notices"
+      ],
+      "blocker": "metadata evidence partial; HUB route and combined distribution unresolved"
+    },
+    {
+      "id": "P2-D",
+      "status": "blocked",
+      "deliverable": "Versioned authored special climate profiles for existing worlds",
+      "acceptance": [
+        "use actual admitted daily/subdaily analogue series for cold continental, polar, hot dry, hot humid reference; record periods/quality/units/rights, not simple averages or physical disaster predictions",
+        "author fictional seasonal pattern and transition/recovery, ordinary-vs-special regime, explicit climate variable joint distribution/constraints, calendar and Korea geography preserved",
+        "separate climate from facilities, water availability, health and resource effects; specify qualitative domain requirements for P3-P6; explicit independent review and approval of authored gameplay values",
+        "review special profile choices with Frostpunk/Mad Max/TLD references; compare held-out analogue series and paired synthetic world behavior; no automatic world activation or new unlock rule"
+      ],
+      "blocker": "6 sources two-month summaries only; no approved numerical special profiles"
+    },
+    {
+      "id": "P2-E",
+      "status": "blocked",
+      "deliverable": "P2 closure approval",
+      "acceptance": [
+        "A–D met within explicitly agreed scope; native reproducible evidence and provenance for accepted inputs; unresolved items remain blockers unless user explicitly approves scope reduction",
+        "no P3 advancement until P2 accepted; L0/native work retained, product freeze unchanged; runtime implementation and human playtests stay downstream"
+      ],
+      "blocker": "A–D open; P1 R6 separate pending"
+    }
+  ],
+  "probe": {
+    "script": "experiments/u189-power-reanalysis-coverage-probe.py",
+    "workflow": ".github/workflows/p2-power-reanalysis-probe.yml",
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MIN,T2M_MAX,PRECTOTCORR,RH2M,WS10M&community=RE&longitude=127&latitude=37.5&start=20110101&end=20201231&format=JSON&time-standard=UTC",
+    "scope": "one ordinary representative Korean grid, 2011–2020, five variables, UTC, bounded 4 MiB and 45s; metadata and coverage only; no raw retained, calibration or authorization",
+    "status": "prepared_not_executed_at_commit",
+    "priorWebApiAttempt": "public API URL inaccessible through web retrieval; this is not proof provider outage"
+  },
+  "specialScope": {
+    "currentReferences": "4 analogue families and 15 inactive worldviews preserved",
+    "approvedNumericalProfiles": 0,
+    "authoring": "explicit game-design choices; no actual military/environment hazard inference; compare genuine extreme climates as analogues and use fictional settings",
+    "finalApprovalRequired": true
+  }
+}

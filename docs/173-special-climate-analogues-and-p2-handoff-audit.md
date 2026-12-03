@@ -54,3 +54,5 @@
 | P2-G07 | handoff_required | run/stream namespaced durable archive and receipts — U187 direct probe: same local date ID/region preset across different bindings; no global archive |
 
 **결론:** L0 공통 프로필/지역 역할/합성 일별 참조는 제한 연구 인수 가능, 실제 P2 전체 종료·자료/권리·특수 기후 수치 승인·제품 준비 완료 아님. P1 R6 미결 유지. P3의 기존 유한 원천/시설/차량/물품/인물 연구를 연결하는 준비는 가능. 실제 기상 자료 검증과 현실 지도/권리 및 콘텐츠 승인 병행 과제로 유지. 사용자의 계속 요청을 56일/특수 기후 수치/출시 승인으로 해석하지 않음. 신규 제품 코드·브랜치·PR·이슈·외부 의존성 없음. [장부 v0.25](research-data/p1-research-closure-register-v0.25-2026-12-03.json).
+
+**U189 사용자 연구 순서 정정:** [P2 데이터·권리·특수 기후 선행 게이트174](174-p2-data-rights-and-special-climate-priority-gates.md) · [장부 v0.26](research-data/p1-research-closure-register-v0.26-2026-12-03.json). U188의 L0 기술 인수 판단은 보존하되 P3 실제 연구 착수 보류. 실제 P2-A~E 선행 승인 필요.
