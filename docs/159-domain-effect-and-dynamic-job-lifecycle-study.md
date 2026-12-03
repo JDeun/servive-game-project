@@ -34,3 +34,5 @@ U173의 실제 코드 blob `755ea22c6eaede6204142205fa9999108eeddd76`에서 20�
 ## 5. 종료 게이트
 
 [종료 장부 v0.10](research-data/p1-research-closure-register-v0.10-2026-12-03.json) R3/R5 부분, R6 미완료. C5b의 제한 실행/범위 감사 결과를 C6 종료 감사 입력으로 전달. 43개 handler는 실제 도메인 구현 완료가 아니며, 나머지 8개를 억지로 실행하지 않음. C6에서 실제 연구 종료의 인수 기준, 기존 선행 연구 및 native 재현, 콘텐츠·기간·혼합형 시간의 승인, 실제 profile/자산/행동/확률 등 후속 P2~P5의 의존 및 제품·사람·권리 게이트를 분리해 판정. 추가 연구가 필요한 결함은 명시하고 완료라고 쓰지 않는다. 제품·카탈로그 원본/기존 issue 유지, 신규 브랜치/PR 없음.
+
+**후속 U175:** [P1-C6 종료 감사160](160-p1-closure-audit-and-handoff-study.md). 정본/receipt/semantic identity 반례 확인, P1 동결하지 않음.
