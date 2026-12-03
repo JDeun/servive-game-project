@@ -1,0 +1,40 @@
+name: P1 research reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p1-research-reproduction.yml'
+      - 'experiments/u175-p1-native-reproduction.mjs'
+      - 'experiments/u176-p1-closure-remediation-*.mjs'
+      - 'experiments/u176-p1-closure-remediation-*.json'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce twelve pinned research reports
+        run: node experiments/u175-p1-native-reproduction.mjs
+      - name: Reproduce U176 remediation and compare full JSON
+        shell: bash
+        run: |
+          node experiments/u176-p1-closure-remediation-study.mjs > "$RUNNER_TEMP/u176-result.json"
+          node --input-type=module - "$RUNNER_TEMP/u176-result.json" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const actual=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          const expected=JSON.parse(readFileSync('experiments/u176-p1-closure-remediation-results.json','utf8'));
+          assert.deepStrictEqual(actual,expected);
+          assert.equal(actual.passed,actual.total);
+          assert.equal(actual.c6Remediation.originalProbes.length,7);
+          assert.ok(actual.c6Remediation.originalProbes.every(x=>x.pass));
+          console.log(JSON.stringify({node:process.version,passed:actual.passed,total:actual.total,originalProbes:7,fullJsonEqual:true}));
+          JS

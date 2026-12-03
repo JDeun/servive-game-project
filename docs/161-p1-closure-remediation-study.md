@@ -30,3 +30,5 @@
 ## 4. 종료 상태
 
 [수정 장부](research-data/p1-closure-remediation-v0.1-2026-12-03.json) · [P1 종료 장부 v0.12](research-data/p1-research-closure-register-v0.12-2026-12-03.json). 네 가지 알려진 P0 반례는 **제한 모델에서 수정**. R5 부분, R6 blocked 유지: native 재현 및 미승인 56일·혼합형 시간·context 범위 결정이 남음. P2~P5 이관의 명시 기준 유지; 실제 지역/계절·유한 자산·행동/예약·확률/개인 정보·자원 상태 적용 등 도메인 구현은 아직 아님. 다른 모든 결함 부재/제품 완성 선언 아님. 다음에는 새 toy-model 확대보다 native 검증·잔여 결정/범위 인수 감사를 우선한다. 기존 제품 코드 및 원본 연구 보존, 신규 브랜치/PR 없음.
+
+**Native 재현 경로 추가:** [전용 P1 연구 검증 workflow](../.github/workflows/p1-research-reproduction.yml)는 제품 CI와 분리하여 Node 22에서 12개 고정 보고서와 U176 전체 JSON 대조를 수행한다. 경로 한정 push/manual trigger, contents:read, 기존 제품 workflow 변경 없음. 결과를 확인하기 전 성공 판정 금지. [종료 장부 v0.13](research-data/p1-research-closure-register-v0.13-2026-12-03.json).
