@@ -30,3 +30,5 @@
 
 ## 5. 다음
 P2-05 종료 감사: 구조/합성·native 근거, 실제 관측 자료 및 배포 권리/지역 패키지, 미승인 창작 profile·기간/해금/UI, 실제 P3~P6 이관 분리. [기상 계약 v0.3](research-data/weather-source-and-generator-contract-v0.3-2026-12-03.json) 관측 coverage 부족 그대로. 새 외부 자료 취득 없음. 제품 개발 동결, P1 R6 미결, 실제 기상/지리 승인 없음. [장부 v0.24](research-data/p1-research-closure-register-v0.24-2026-12-03.json). 신규 브랜치/PR/이슈/의존성·제품 코드 변경 없음.
+
+**U188 P2-05 후속:** [특수 기후 참고·P2 인수 감사173](173-special-climate-analogues-and-p2-handoff-audit.md) · [참고 장부](research-data/special-climate-analogue-register-v0.1-2026-12-03.json) · [종료 장부 v0.25](research-data/p1-research-closure-register-v0.25-2026-12-03.json). U187 native 19/19 확인. 실제 기후 참조6곳/4군, 특수 기후 수치·자료 권리 미확정. L0 연구 인수 가능, 실제 기후/지역/제품 gate 및 P1 R6 미결.
