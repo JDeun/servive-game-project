@@ -27,3 +27,5 @@
 [계약](research-data/p2-geographic-intake-contract-v0.1-2026-12-03.json)과 [장부 v0.33](research-data/p1-research-closure-register-v0.33-2026-12-03.json). P2-A 공식 관측 원본, B/C 공식 지리 원본·권리, D 실제 참고 및 창작 기후, E 최종 승인 모두 개방. L1/L2와 P1 R6 및 P3 보류 유지. 공식 원본 접근 한계를 우회하지 않으며 권리나 범위 변경을 자동 승인하지 않음. 신규 브랜치·PR·이슈·제품 코드·제품 의존성 없음.
 
 **U193 첫 실행 오류:** [CI 47056131830](https://github.com/JDeun/servive-game-project/actions/runs/47056131830)에서 archive fixture 4/4 통과, 제공기관 RemoteDisconnected를 이전 오류 분류에서 누락해 전체 probe JSON 출력 전 중단. 원천별 ConnectionError/HTTPException을 network_blocked로 분류하는 수정 및 fixture 추가. ADM2 결과 미확인, 원본 보존/취득 주장 없음.
+
+**U193 실제 결과:** [연구182](182-adm2-count-discrepancy-and-official-file-blockers.md), [집계](research-data/p2-geographic-intake-results-v0.1-2026-12-03.json). 동일 SHA256 ADM2 228/229, 228 valid, 원본 수신검사 4/4, VWorld502/HUB200 landing. 공식 파일/권리 gate 미결, P3 보류.
