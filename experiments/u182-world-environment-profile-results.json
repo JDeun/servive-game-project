@@ -1,0 +1,166 @@
+{
+  "scope": "P2-01 research-only profile reference compiler and reuse of U176 civil calendar functions; no geographic generation, weather sampling, actual gameplay or unlock grants",
+  "passed": 27,
+  "total": 27,
+  "tests": {
+    "seven_reused_region_ids": true,
+    "fifteen_candidate_ids_match": true,
+    "all_used_axes_typed": true,
+    "no_worldview_activations": true,
+    "climate_sample_summary_only": true,
+    "profile_matrix_expected_scope": true,
+    "worldview_changes_do_not_modify_region_or_ordinary_climate": true,
+    "calendar_season_independent_of_worldview": true,
+    "scenario_reference_invariant": true,
+    "endless_candidate_not_fixed_history_or_grant": true,
+    "no_generated_domain_state_or_weather": true,
+    "canonical_reordering_and_serialization": true,
+    "cold_regime_does_not_rename_summer": true,
+    "hot_cold_distinct_but_not_real_temperatures": true,
+    "compound_profile_explicit_not_cartesian": true,
+    "coast_can_coexist_with_metropolitan": true,
+    "region_change_preserves_fixed_history": true,
+    "seed_binding_not_world_state_generation": true,
+    "reject_actual_launch_and_gps": true,
+    "reject_missing_region_and_real_package": true,
+    "reject_wrong_mode_mixed_inputs": true,
+    "reject_invalid_local_tags_and_duplicates": true,
+    "reject_bad_date_offset_and_elapsed": true,
+    "midnight_leap_day_elapsed_distinction": true,
+    "year_rollover_without_run_reset": true,
+    "two_year_calendar_across_leap_year": true,
+    "binding_change_detectable_by_canonical_compare": true
+  },
+  "referenceCounts": {
+    "regionalPresets": 7,
+    "worldviewCandidates": 15,
+    "usedAxes": 26,
+    "climateSummarySamples": 3
+  },
+  "matrix": {
+    "cases": 448,
+    "scenario": 28,
+    "endless": 420,
+    "distinctSeasonDates": 4
+  },
+  "example": {
+    "ordinary": {
+      "calendar": {
+        "civilDay": 0,
+        "date": "2030-07-15",
+        "season": "summer",
+        "elapsedDay": 0,
+        "climateRegime": "ordinary_baseline_requested",
+        "weather": null
+      },
+      "requirements": []
+    },
+    "cold": {
+      "calendar": {
+        "civilDay": 0,
+        "date": "2030-07-15",
+        "season": "summer",
+        "elapsedDay": 0,
+        "climateRegime": "authored_persistent_cold_candidate",
+        "weather": null
+      },
+      "requirements": [
+        {
+          "axis": "climate",
+          "domain": "environment",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        },
+        {
+          "axis": "finite_stock",
+          "domain": "asset",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        },
+        {
+          "axis": "shelter_function",
+          "domain": "space",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        },
+        {
+          "axis": "thermal_service",
+          "domain": "service",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        }
+      ]
+    },
+    "compound": {
+      "calendar": {
+        "civilDay": 0,
+        "date": "2030-07-15",
+        "season": "summer",
+        "elapsedDay": 0,
+        "climateRegime": "authored_persistent_cold_candidate",
+        "weather": null
+      },
+      "requirements": [
+        {
+          "axis": "climate",
+          "domain": "environment",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        },
+        {
+          "axis": "communication_access",
+          "domain": "service",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        },
+        {
+          "axis": "power_access",
+          "domain": "service",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        },
+        {
+          "axis": "shelter_function",
+          "domain": "space",
+          "status": "requires_authored_domain_profile",
+          "value": null
+        }
+      ]
+    }
+  },
+  "calendarCases": {
+    "leapDay": {
+      "civilDay": 1,
+      "date": "2032-02-29",
+      "season": "winter",
+      "elapsedDay": 0,
+      "climateRegime": "ordinary_baseline_requested",
+      "weather": null
+    },
+    "spring": {
+      "civilDay": 2,
+      "date": "2032-03-01",
+      "season": "spring",
+      "elapsedDay": 1,
+      "climateRegime": "ordinary_baseline_requested",
+      "weather": null
+    },
+    "newYear": {
+      "civilDay": 1,
+      "date": "2031-01-01",
+      "season": "winter",
+      "elapsedDay": 0,
+      "climateRegime": "ordinary_baseline_requested",
+      "weather": null
+    },
+    "twoYear": {
+      "civilDay": 731,
+      "date": "2033-03-01",
+      "season": "spring",
+      "elapsedDay": 731,
+      "climateRegime": "ordinary_baseline_requested",
+      "weather": null
+    }
+  },
+  "playableProfiles": 0
+}

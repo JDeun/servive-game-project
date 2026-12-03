@@ -102,3 +102,5 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 **U180 무한 세계관 후보 확장:** [연구165](165-endless-worldview-catalogue-and-unlock-predicate-study.md) · [계약 v0.3](research-data/endless-mode-contract-v0.3-2026-12-03.json). 기존4+신규11=15개 비활성 후보, 16개 조건절, 합성 predicate 355/355. 실제 승인·해금/저장 통합·Native 검증 전. 기존 카탈로그/고정 역사 불변. [종료 장부 v0.17](research-data/p1-research-closure-register-v0.17-2026-12-03.json).
 
 **U181 참고작 보완:** [세계관별 작품 조사166](166-endless-worldview-media-reference-and-distinctness-study.md) · [참고작·P2 인수 장부](research-data/endless-worldview-media-reference-register-v0.1-2026-12-03.json). 공개 작품 23개와 기존 15개 후보 매핑. 독립 세계관/공통 제약/복합 후보 차별성은 후속 검증, 기존 15종·16절 해금 및 제품/원본 그대로. [종료 장부 v0.18](research-data/p1-research-closure-register-v0.18-2026-12-03.json).
+
+**U182 P2-01:** [세계 환경 프로필·지역/달력 연구167](167-world-environment-profile-and-regional-calendar-study.md) · [환경 계약 v0.1](research-data/world-environment-profile-contract-v0.1-2026-12-03.json). 기존7개 region·15개 비활성 세계관을 같은 clock 입력으로 연결한 제한 연구 compiler. 27/27, 448 입력 조합; 실제 월드/날씨/지역 패키지 미생성. P1 승인 및 R6 보류 유지. [연구 장부 v0.19](research-data/p1-research-closure-register-v0.19-2026-12-03.json).

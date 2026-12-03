@@ -197,3 +197,5 @@
 - **S06 — 한국천문연구원, 일출일몰시각계산.** https://astro.kasi.re.kr/kor/life/pageView/9 · 게시일 미표시. 날짜·위치·KST 입력, 낮의 길이와 박명/일출몰 항목 및 기준 좌표에 따른 차이 설명을 확인. 페이지의 검색 예시를 이번 회차의 계산 결과로 사용하지 않음.
 - **S07 — 기상청, 도로기상정보시스템.** https://rwis.kma.go.kr/ops/gis/mapRoad.do · 게시일 미표시. 노면 상태 분류와 노면 온도·기온·습도·시정·강수·적설의 독립 관측 항목을 확인. 실제 특정 도로 상태·시계열 취득은 하지 않음. 페이지의 공공누리 2유형 표시는 데이터/지도 자산의 상업적 재사용 승인이 아님.
 - **S08 — American Red Cross, Power Outage Safety.** https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/power-outage.html · 게시일 미표시. 정전에 연결되는 물·통신·교통·냉난방·냉장 등의 기능과 실내 열원/공기 위험 설명을 확인. 실제 식품 안전 시간·현장 대피/기기 운용 절차는 시나리오 수치로 채택하지 않음.
+
+**U182 P2-01:** [세계 환경 프로필·지역/달력 연구167](167-world-environment-profile-and-regional-calendar-study.md) · [환경 계약 v0.1](research-data/world-environment-profile-contract-v0.1-2026-12-03.json). 기존7개 region·15개 비활성 세계관을 같은 clock 입력으로 연결한 제한 연구 compiler. 27/27, 448 입력 조합; 실제 월드/날씨/지역 패키지 미생성. P1 승인 및 R6 보류 유지. [연구 장부 v0.19](research-data/p1-research-closure-register-v0.19-2026-12-03.json).
