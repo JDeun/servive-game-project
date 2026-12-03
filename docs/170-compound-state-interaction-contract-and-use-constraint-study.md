@@ -65,3 +65,5 @@ Rule descriptor: ruleId/version / reads (typed field and time) / writes (typed t
 ## 6. 이관 및 종료
 
 P2는 ordinary weather·지역/특수 창작 profile과 시간 계약, P3는 유한 실제 자산/기능·상태·원천, P4는 typed action/result·예약/부분·임계점 및 실제 대상, P5는 조건부 결과·관측·관계·외생 일정, P6는 t-way와 sequence/property-based/replay 및 사람/장기 균형. 다음은 기존 지역 연구 P2-03 및 공통 contract의 typed adapter·결합 결과 검증을 해당 단계에서 수행. CSI 전체 완료 아님. P1 R6 승인 미결 및 제품 동결 유지. [장부 v0.22](research-data/p1-research-closure-register-v0.22-2026-12-03.json). 신규 제품 코드/외부 패키지/브랜치/PR/이슈 없음.
+
+**U186 P2-03:** [국지 생활권·시설 역할 연구171](171-local-functional-profile-and-region-role-binding-study.md) · [계약](research-data/local-functional-profile-contract-v0.1-2026-12-03.json) · [장부 v0.23](research-data/p1-research-closure-register-v0.23-2026-12-03.json). 실제 U182/U145 함수 재사용, 14 tag/9 L0 layout·1152 입력 비교·26/26 격리 검증. 실제 지역/서비스/월드 생성 없음, U185 native 59/59 확인.
