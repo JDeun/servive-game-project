@@ -606,7 +606,8 @@ function study(inputs,pins){
  check("daily_projection_does_not_expose_unseen_truth",eq(actorView(c4(25),"P"),actorView(runTo(c4base,schedule(basePlan,[...fixture(),...c4fixture().map(e=>e.id==="private-change-c4"?{...e,payload:{blocked:false}}:e)]),25),"P")));
  check("midnight_restore_equivalence",eq(c4end,runTo(clone(s25),c4events,finish)));
  check("paused_restore_equivalence",eq(c4end,runTo(clone(s27),c4events,finish)));
- check("date_rollover_does_not_reset_stock",eq(s25.stock,c4(24).stock)||s25.stock.source===2);
+ const sameNoMidnight=runTo(initial(binding(0,"warm",{...cal,dayOffset:0})),c4events,25);
+ check("date_rollover_does_not_reset_stock",eq(c4(24).stock,{source:5,site:0,person:0})&&eq(s25.stock,{source:2,site:3,person:0})&&eq(s25.stock,sameNoMidnight.stock)&&s25.journal.filter(x=>x.id==="arrive").length===1);
  const props=[{id:"late",at:12,region:"A",eligible:true},{id:"early",at:10,region:"B",eligible:true},{id:"none",at:8,region:"A",eligible:false}];
  const once=selectOptionalOnce(props),onceState=runTo(baseState,schedule([],once),finish);
  check("global_once_selects_one_across_scopes",once.length===1&&once[0].scope==="B"&&onceState.supportPlan==="announced"&&onceState.journal.filter(x=>x.id.startsWith("optional-aid:")).length===1);
