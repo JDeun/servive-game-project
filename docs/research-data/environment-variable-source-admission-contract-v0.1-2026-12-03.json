@@ -1,0 +1,184 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "186ad4773e932b104e08bd269065ff1c01170ec3",
+  "status": "bounded_actual_source_probe_prepared_native_result_pending",
+  "pins": [
+    {
+      "path": "docs/research-data/surface-light-indoor-environment-contract-v0.1-2026-12-03.json",
+      "blob": "2a76ca4f1a95724d9c8a12d9058cb4247f0ad56e"
+    },
+    {
+      "path": "docs/research-data/special-climate-empirical-contract-v0.1-2026-12-03.json",
+      "blob": "c344456bb6b3da092b865f043be38b0a762ca8f0"
+    },
+    {
+      "path": "docs/research-data/authored-special-climate-profile-contract-v0.1-2026-12-03.json",
+      "blob": "3ae8c91f8f953d956a8759252334a8b7ad0bb4ea"
+    },
+    {
+      "path": "experiments/u184-weather-source-mirror-probe.py",
+      "blob": "e043c40323dfe5ed56d8b01ca63287e0d7f46c70"
+    }
+  ],
+  "sourceRegistry": [
+    {
+      "id": "POWER-HY",
+      "url": "https://power.larc.nasa.gov/docs/methodology/data/sources_hydrology/",
+      "license": "CC BY 4.0 registry https://registry.opendata.aws/nasa-power/ ; actual response source/redistribution review pending",
+      "limits": "Do not conflate MERRA-2, CERES, SMAP or different native grids. No exact station or road measurements."
+    },
+    {
+      "id": "GHCND-NODD",
+      "url": "https://registry.opendata.aws/noaa-ghcn/",
+      "schema": "https://github.com/awslabs/open-data-docs/blob/main/docs/noaa/noaa-ghcn/README.md",
+      "route": "https://github.com/NOAA-Big-Data-Program/nodd-data-docs/blob/main/GHCN-D/Readme.md",
+      "license": "registry CC0; credit NOAA and identify modifications; specific source lineage and any restrictions independently reviewed before package",
+      "limits": "station-day label not automatically midnight-to-midnight UTC/KST; flags and time matter. SNOW and SNWD are lengths, not SWE."
+    },
+    {
+      "id": "ERA5-LAND-HOURLY",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=download",
+      "status": "CDS account and terms acceptance; not acquired; no action without authorization"
+    },
+    {
+      "id": "ERA5-LAND-POINT",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview",
+      "status": "subset lacks SWE/density/melt; not acquired; no substitute semantics"
+    },
+    {
+      "id": "KMA-RWIS",
+      "url": "https://www.data.go.kr/data/15159045/openapi.do",
+      "status": "official 366 highway sites; portal says no restriction, free, live; archive access/field code/QC not verified. No API key or raw."
+    }
+  ],
+  "power": {
+    "sites": [
+      {
+        "id": "KR-CENTRAL-GRID",
+        "lat": 37.5,
+        "lon": 127
+      },
+      {
+        "id": "CL-UTQ-grid",
+        "lat": 71.28,
+        "lon": -156.78
+      },
+      {
+        "id": "CL-KWT-grid",
+        "lat": 29.4,
+        "lon": 48
+      },
+      {
+        "id": "CL-SIN-grid",
+        "lat": 1.35,
+        "lon": 103.994
+      }
+    ],
+    "period": "20200101–20201231 UTC",
+    "expectedDays": 366,
+    "community": "HY",
+    "fields": [
+      "T2M",
+      "TS",
+      "ALLSKY_SFC_SW_DWN",
+      "GWETTOP",
+      "SFMC"
+    ],
+    "hourly": {
+      "site": {
+        "id": "KR-CENTRAL-GRID",
+        "lat": 37.5,
+        "lon": 127
+      },
+      "period": "20191231–20200102 UTC",
+      "expectedHours": 72,
+      "fields": [
+        "T2M",
+        "TS",
+        "ALLSKY_SFC_SW_DWN"
+      ],
+      "targetKSTDays": [
+        "2020-01-01",
+        "2020-01-02"
+      ],
+      "note": "no soil hourly in HY metadata; no fabricated disaggregation"
+    },
+    "units": {
+      "T2M": [
+        "C"
+      ],
+      "TS": [
+        "C"
+      ],
+      "ALLSKY_SFC_SW_DWN_daily": [
+        "MJ/m^2/day",
+        "MJ/m2/day",
+        "MJ/m^2/d"
+      ],
+      "ALLSKY_SFC_SW_DWN_hourly": [
+        "W/m^2",
+        "W/m2"
+      ],
+      "GWETTOP": [
+        "1",
+        "fraction",
+        "dimensionless",
+        "unitless"
+      ],
+      "SFMC": [
+        "m^3/m^3",
+        "m3/m3",
+        "m^3 m^-3",
+        "m^3 m-3"
+      ]
+    },
+    "unitPolicy": "Exact metadata captured. Only explicitly listed compatible textual spellings accepted for candidate counts. Unknown or mismatch recorded; not auto-converted. HY daily solar energy differs from RE kWh/m²/day; soil wetness and volumetric moisture are separate. Nonnegative radiation; normalized wetness and volumetric fraction bounded [0,1]. Missing/negative/sentinel not zero.",
+    "diagnostics": "complete joint date/hour vectors and per-field coverage, adjacent pairs, simple range and summary correlation only on valid joint rows, month and KST label coverage; no source calibration. Check requested schema no alias. Independent validation pending."
+  },
+  "station": {
+    "ids": [
+      "KSM00047108",
+      "USW00026411",
+      "USW00027502"
+    ],
+    "period": "2011-01-01–2020-12-31 station date labels",
+    "fields": [
+      "SNOW",
+      "SNWD",
+      "TMIN",
+      "TMAX",
+      "PRCP"
+    ],
+    "days": 3653,
+    "selection": "existing Seoul and two previously referenced Alaska airport station IDs; not actual region coverage. No substitute station search.",
+    "strict": "quality flag blank, measurement flag blank, source present, numeric, physically admissible; trace T tracked separately, not zero; multi-day and presumed-zero flags excluded; observation-time missing counted independently; time alignment not established even for present flags",
+    "metrics": "per-field records and candidate/missing/flag counts, positive/zero and adjacent snow-depth pairs, depth presence transitions, overlapping snow/temperature/precip pairs, source/obstime counts, no interpolation, no claim of melt from declining depth",
+    "units": {
+      "SNOW": "mm fresh snowfall depth",
+      "SNWD": "mm observed depth",
+      "TMIN": "0.1 C",
+      "TMAX": "0.1 C",
+      "PRCP": "0.1 mm liquid-equivalent precipitation"
+    }
+  },
+  "limits": {
+    "requests": 8,
+    "timeoutSeconds": 30,
+    "rawCapBytes": 4194304,
+    "expandedStationCapBytes": 33554432,
+    "retries": 0,
+    "rawRetained": false,
+    "rawPublished": false,
+    "onlySummary": true
+  },
+  "scope": {
+    "existingProfilesUnchanged": true,
+    "noClimateTuning": true,
+    "noActualHazardModel": true,
+    "approval": false,
+    "P2E": "blocked",
+    "P3": "blocked",
+    "productFreeze": true
+  },
+  "next": "Evaluate actual returned metadata/units/coverage first, then determine fixed profile input variables and independent comparable intervals. No data source, profile, environment transition, game coefficient or release approval from coverage alone."
+}

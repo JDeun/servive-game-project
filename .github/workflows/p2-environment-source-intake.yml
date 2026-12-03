@@ -1,0 +1,21 @@
+name: P2 environment source intake
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u199-environment-source-intake.py'
+      - 'docs/research-data/environment-variable-source-admission-contract-v0.1-2026-12-03.json'
+      - '.github/workflows/p2-environment-source-intake.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Bounded environment source admission
+        run: python3 'experiments/u199-environment-source-intake.py'
