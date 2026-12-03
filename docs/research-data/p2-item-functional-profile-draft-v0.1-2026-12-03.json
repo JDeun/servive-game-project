@@ -1,0 +1,4732 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "4aa31704614bc529037f212b1c6ba12e7b606019",
+  "status": "CAT02_functional_profiles_and_authored_core_values_candidate_not_final",
+  "pins": [
+    {
+      "path": "docs/research-data/p2-catalogue-scope-audit-v0.1-2026-12-03.json",
+      "blob": "fa318209f0d875dfb6f785e6f784af3724bdbf00"
+    },
+    {
+      "path": "docs/research-data/catalogue-functional-abstraction-v0.1-2026-12-01.json",
+      "blob": "8c7a522403af6fa8917158c1305e40422a6e95e5"
+    },
+    {
+      "path": "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.json",
+      "blob": "c5c151bb1f112fa7deb93573e46066eef5d757ec"
+    },
+    {
+      "path": "scenarios/winter-demo.json",
+      "blob": "92b7090521100f0b73f389bba15ee586fcf16a83"
+    }
+  ],
+  "sources": [
+    {
+      "id": "U203-S01",
+      "url": "https://safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=preparationEmcSuply&menuSn=4",
+      "title": "국민안전24 비상대비 물자",
+      "finding": "식수/식량, 취사, 침구/의류, 라디오·전지/배낭/조명, 양초·성냥, 일반 구급물품의 범주",
+      "accessed": "2026-12-03",
+      "limit": "공개 HTML의 분류/필드 의미 참고; 법령 전체·실제 사양/성능·권장량/의학·재고·원자료 배포 승인 아님"
+    },
+    {
+      "id": "U203-S02",
+      "url": "https://old.safekorea.go.kr/idsiSFK/neo/main_m/chk/emergencySupplies.html",
+      "title": "국민재난안전포털 구 홈페이지",
+      "finding": "대피용 물품/개인 위생·의류·문서·가방·점화용품의 범주",
+      "accessed": "2026-12-03",
+      "limit": "공개 HTML의 분류/필드 의미 참고; 법령 전체·실제 사양/성능·권장량/의학·재고·원자료 배포 승인 아님"
+    },
+    {
+      "id": "U203-S03",
+      "url": "https://www.safekorea.go.kr/safekorea-kor/em/emergency/emergency_er5.html",
+      "title": "국민안전24 화산재 안내",
+      "finding": "일반 난방·조명과 청소 도구의 물품 범주",
+      "accessed": "2026-12-03",
+      "limit": "공개 HTML의 분류/필드 의미 참고; 법령 전체·실제 사양/성능·권장량/의학·재고·원자료 배포 승인 아님"
+    },
+    {
+      "id": "U203-S04",
+      "url": "https://www.mfds.go.kr/law/board/boardDetail.do?brdId=data0008&menuKey=28&seq=15066",
+      "title": "식약처 고시 2025-27 개정 설명",
+      "finding": "영양표시와 혼합 조리세트의 표시 구별",
+      "accessed": "2026-12-03",
+      "limit": "공개 HTML의 분류/필드 의미 참고; 법령 전체·실제 사양/성능·권장량/의학·재고·원자료 배포 승인 아님"
+    },
+    {
+      "id": "U203-S05",
+      "url": "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&menu_no=3120&ntctxt_no=1153020",
+      "title": "식품안전나라 품목제조보고 안내",
+      "finding": "소비기한·보존/유통·보관·포장 단위/재질의 구분",
+      "accessed": "2026-12-03",
+      "limit": "공개 HTML의 분류/필드 의미 참고; 법령 전체·실제 사양/성능·권장량/의학·재고·원자료 배포 승인 아님"
+    }
+  ],
+  "policy": {
+    "D25": true,
+    "D24": true,
+    "productFreeze": true,
+    "P3": "blocked",
+    "scopeApproved": false,
+    "values": "작성 게임 초안 H. 101 core packed grid/mass basis, 숫자 mass99 및 조립/연료2 null. 실물 공시/측정 또는 최종 밸런스 아님. 조건부 63/출력2는 template만. Required field names are draft, mapping to exact schema in DB-01; unresolved or not applicable distinguished from zero. No effect/medical/compatibility authorization.",
+    "units": {
+      "mass": "g",
+      "grid": "packed integer cells, not physical dimensions",
+      "liquid": "ml, separate capacity and amount",
+      "food": "g per authored pack",
+      "energy": "typed abstract units, not Wh"
+    },
+    "packing": "actual contents and container identity separate; aggregate mass must never also count constituent mass; no implicit merging, stack only truly homogeneous finite lot; bag internal/external grid and material capacity independent of actor carry; installed fixtures not portable grid items by default",
+    "legacy": "winter-demo unchanged; 500mL legacy water 550g vs new 520g draft separate; no silent migration",
+    "excluded": "actual weapon/medical/real-world safety, detailed physical equipment or hazard instructions; D24 production excluded"
+  },
+  "templates": [
+    {
+      "id": "water-pack",
+      "representation": "packaged_liquid",
+      "requiredFieldKeys": [
+        "capacityMl",
+        "nominalContentMl",
+        "emptyMassG",
+        "contentMassBasis",
+        "grid",
+        "contentStateSchema"
+      ],
+      "guard": "container and contents separate",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "container",
+      "representation": "container_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "capacityKind",
+        "capacity",
+        "closure",
+        "contentsRef"
+      ],
+      "guard": "external and internal capacity distinct",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "water-treatment",
+      "representation": "equipment_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "capabilityRef",
+        "compatibleInput",
+        "requiredResource"
+      ],
+      "guard": "no actual purification efficacy",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "food-pack",
+      "representation": "food_lot_and_package",
+      "requiredFieldKeys": [
+        "nominalContentG",
+        "packagingMassG",
+        "grid",
+        "foodValueClass",
+        "preparationClass",
+        "storageClass",
+        "qualitySchema"
+      ],
+      "guard": "food effect separate; no actual nutritional advice",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "food-bundle",
+      "representation": "assembly",
+      "requiredFieldKeys": [
+        "componentRefs",
+        "preparationClass",
+        "storageClass",
+        "computedMass",
+        "grid"
+      ],
+      "guard": "no double-count of set and contents",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "assembly",
+      "representation": "assembly",
+      "requiredFieldKeys": [
+        "componentRefs",
+        "computedMass",
+        "grid",
+        "assemblyRole"
+      ],
+      "guard": "explicit physical contents only",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "wearable",
+      "representation": "wearable_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "wearSlot",
+        "layer",
+        "fitClass",
+        "thermalClass",
+        "weatherCover"
+      ],
+      "guard": "packed/worn location, worn mass stays",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "carry",
+      "representation": "container_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "internalGrid",
+        "nominalCapacityG",
+        "handling",
+        "closure"
+      ],
+      "guard": "bag capacity != character capacity",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "rest",
+      "representation": "deployable_or_instance",
+      "requiredFieldKeys": [
+        "massBasis",
+        "massG",
+        "grid",
+        "restRole",
+        "deployedSpaceClass",
+        "componentRefs"
+      ],
+      "guard": "same object, no automatic safe shelter",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "energy-store",
+      "representation": "energy_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "resourceType",
+        "capacityUnits",
+        "chargeable",
+        "portGroup"
+      ],
+      "guard": "abstract resource group only",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "energy-interface",
+      "representation": "equipment_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "inputPortGroup",
+        "outputPortGroup",
+        "role"
+      ],
+      "guard": "not an energy source",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "device",
+      "representation": "equipment_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "role",
+        "requiredPowerGroup",
+        "consumptionClass"
+      ],
+      "guard": "operation and reception separate",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "cooking-resource",
+      "representation": "resource_container_or_lot",
+      "requiredFieldKeys": [
+        "massBasis",
+        "grid",
+        "resourceType",
+        "capacityUnits",
+        "compatibleGroup"
+      ],
+      "guard": "no automatic propulsion compatibility",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "tool",
+      "representation": "equipment_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "capabilityRef",
+        "taskRequirements"
+      ],
+      "guard": "explicit task prerequisites",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "consumable",
+      "representation": "count_or_quantity_lot",
+      "requiredFieldKeys": [
+        "unit",
+        "nominalAmount",
+        "massBasis",
+        "grid",
+        "role"
+      ],
+      "guard": "no dosage or treatment effect",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "material",
+      "representation": "count_or_mass_lot",
+      "requiredFieldKeys": [
+        "unit",
+        "nominalAmount",
+        "massBasis",
+        "grid",
+        "compatibleTaskRefs",
+        "originRef"
+      ],
+      "guard": "not universal repair currency",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "personal-care",
+      "representation": "personal_asset_or_lot",
+      "requiredFieldKeys": [
+        "representation",
+        "unit",
+        "massBasis",
+        "grid",
+        "personalCompatibility",
+        "conditionStorage"
+      ],
+      "guard": "no treatment efficacy or dosage",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "media",
+      "representation": "unique_instance_or_lot",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "contentRef",
+        "personalContextRef",
+        "role"
+      ],
+      "guard": "possession != knowledge",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "permission",
+      "representation": "token_or_credential",
+      "requiredFieldKeys": [
+        "unit",
+        "role",
+        "scopeRef",
+        "issuerOrSource"
+      ],
+      "guard": "token != actual access",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "cold-storage",
+      "representation": "installed_or_large_asset",
+      "requiredFieldKeys": [
+        "handlingClass",
+        "capacityClass",
+        "powerGroup",
+        "storageMode",
+        "contentsRef"
+      ],
+      "guard": "active storage, D25",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "passive-storage",
+      "representation": "container_instance",
+      "requiredFieldKeys": [
+        "massG",
+        "grid",
+        "capacityKind",
+        "capacity",
+        "storageMode"
+      ],
+      "guard": "passive, no power by default",
+      "commonConditionSchemaRequired": true
+    },
+    {
+      "id": "reference",
+      "representation": "non_spawn_reference",
+      "requiredFieldKeys": [
+        "typedRef",
+        "scopeReason"
+      ],
+      "guard": "legacy/excluded reference only",
+      "commonConditionSchemaRequired": false
+    }
+  ],
+  "profiles": [
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "abstract-defense.placeholder"
+      },
+      "familyId": "abstract-defense",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "access.credential"
+      },
+      "familyId": "access",
+      "tier": "conditional_candidate",
+      "templateId": "permission",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "accessory.gloves"
+      },
+      "familyId": "accessory",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "hands",
+        "layer": "accessory",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "accessory.hat"
+      },
+      "familyId": "accessory",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 120,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "head",
+        "layer": "accessory",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "accessory.socks"
+      },
+      "familyId": "accessory",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 60,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "feet",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "accessory.underwear"
+      },
+      "familyId": "accessory",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "lower_body",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "aid-kit.basic"
+      },
+      "familyId": "aid-kit",
+      "tier": "core_candidate",
+      "templateId": "assembly",
+      "draft": {
+        "massG": null,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "assembly_components_and_shell_pending",
+        "unit": "explicit_assembly",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "componentRefs": null,
+        "computedMass": null,
+        "assemblyRole": "first_aid_kit",
+        "nominalUseCount": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "assistive.aid"
+      },
+      "familyId": "assistive",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "assistive.cane"
+      },
+      "familyId": "assistive",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "assistive.glasses"
+      },
+      "familyId": "assistive",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "assistive.hearing-aid"
+      },
+      "familyId": "assistive",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "assistive.walker"
+      },
+      "familyId": "assistive",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "assistive.wheelchair"
+      },
+      "familyId": "assistive",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "battery.a"
+      },
+      "familyId": "battery",
+      "tier": "core_candidate",
+      "templateId": "energy-store",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "resourceType": "electric_A",
+        "capacityUnits": 4,
+        "chargeable": null,
+        "portGroup": null,
+        "powerCompatibilityApproved": false
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "battery.b"
+      },
+      "familyId": "battery",
+      "tier": "core_candidate",
+      "templateId": "energy-store",
+      "draft": {
+        "massG": 60,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "resourceType": "electric_B",
+        "capacityUnits": 8,
+        "chargeable": null,
+        "portGroup": null,
+        "powerCompatibilityApproved": false
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bedding.blanket"
+      },
+      "familyId": "bedding",
+      "tier": "core_candidate",
+      "templateId": "rest",
+      "draft": {
+        "massG": 600,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "restRole": "warmth_or_rest_cover",
+        "deployedSpaceClass": null,
+        "componentRefs": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bedding.mat"
+      },
+      "familyId": "bedding",
+      "tier": "core_candidate",
+      "templateId": "rest",
+      "draft": {
+        "massG": 800,
+        "grid": [
+          2,
+          3
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "restRole": "rest_surface",
+        "deployedSpaceClass": null,
+        "componentRefs": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bedding.sleeping-bag"
+      },
+      "familyId": "bedding",
+      "tier": "core_candidate",
+      "templateId": "rest",
+      "draft": {
+        "massG": 1200,
+        "grid": [
+          2,
+          3
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "restRole": "sleep_cover",
+        "deployedSpaceClass": null,
+        "componentRefs": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bedding.tent"
+      },
+      "familyId": "bedding",
+      "tier": "core_candidate",
+      "templateId": "rest",
+      "draft": {
+        "massG": 3000,
+        "grid": [
+          3,
+          4
+        ],
+        "massBasis": "packed_assembly_total_reference",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "restRole": "deployable_shelter",
+        "deployedSpaceClass": null,
+        "componentRefs": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bottled-water.1l"
+      },
+      "familyId": "bottled-water",
+      "tier": "core_candidate",
+      "templateId": "water-pack",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "empty_container_plus_contents",
+        "unit": "instance_plus_ml_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityMl": 1000,
+        "nominalContentMl": 1000,
+        "emptyMassG": 30,
+        "contentMassBasis": "illustrative_water_1g_per_ml",
+        "contentStateSchema": "separate_lot_quality_and_amount",
+        "totalPackedMassG": 1030
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bottled-water.200ml"
+      },
+      "familyId": "bottled-water",
+      "tier": "core_candidate",
+      "templateId": "water-pack",
+      "draft": {
+        "massG": 15,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "empty_container_plus_contents",
+        "unit": "instance_plus_ml_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityMl": 200,
+        "nominalContentMl": 200,
+        "emptyMassG": 15,
+        "contentMassBasis": "illustrative_water_1g_per_ml",
+        "contentStateSchema": "separate_lot_quality_and_amount",
+        "totalPackedMassG": 215
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bottled-water.2l"
+      },
+      "familyId": "bottled-water",
+      "tier": "core_candidate",
+      "templateId": "water-pack",
+      "draft": {
+        "massG": 45,
+        "grid": [
+          2,
+          3
+        ],
+        "massBasis": "empty_container_plus_contents",
+        "unit": "instance_plus_ml_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityMl": 2000,
+        "nominalContentMl": 2000,
+        "emptyMassG": 45,
+        "contentMassBasis": "illustrative_water_1g_per_ml",
+        "contentStateSchema": "separate_lot_quality_and_amount",
+        "totalPackedMassG": 2045
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "bottled-water.500ml"
+      },
+      "familyId": "bottled-water",
+      "tier": "core_candidate",
+      "templateId": "water-pack",
+      "draft": {
+        "massG": 20,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "empty_container_plus_contents",
+        "unit": "instance_plus_ml_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityMl": 500,
+        "nominalContentMl": 500,
+        "emptyMassG": 20,
+        "contentMassBasis": "illustrative_water_1g_per_ml",
+        "contentStateSchema": "separate_lot_quality_and_amount",
+        "totalPackedMassG": 520
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "care-supply.m"
+      },
+      "familyId": "care-supply",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "care-supply.personal"
+      },
+      "familyId": "care-supply",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "carry-bag.daypack"
+      },
+      "familyId": "carry-bag",
+      "tier": "core_candidate",
+      "templateId": "carry",
+      "draft": {
+        "massG": 650,
+        "grid": [
+          2,
+          3
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "internalGrid": [
+          6,
+          4
+        ],
+        "nominalCapacityG": 8000,
+        "handling": "worn_or_carried",
+        "closure": "profile_required",
+        "actorCarryLimit": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "carry-bag.duffel"
+      },
+      "familyId": "carry-bag",
+      "tier": "core_candidate",
+      "templateId": "carry",
+      "draft": {
+        "massG": 950,
+        "grid": [
+          3,
+          3
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "internalGrid": [
+          8,
+          5
+        ],
+        "nominalCapacityG": 18000,
+        "handling": "carried",
+        "closure": "profile_required",
+        "actorCarryLimit": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "carry-bag.field-pack"
+      },
+      "familyId": "carry-bag",
+      "tier": "conditional_candidate",
+      "templateId": "carry",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "carry-bag.hiking"
+      },
+      "familyId": "carry-bag",
+      "tier": "core_candidate",
+      "templateId": "carry",
+      "draft": {
+        "massG": 1300,
+        "grid": [
+          3,
+          4
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "internalGrid": [
+          7,
+          5
+        ],
+        "nominalCapacityG": 14000,
+        "handling": "worn_or_carried",
+        "closure": "profile_required",
+        "actorCarryLimit": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "carry-bag.suitcase"
+      },
+      "familyId": "carry-bag",
+      "tier": "core_candidate",
+      "templateId": "carry",
+      "draft": {
+        "massG": 2500,
+        "grid": [
+          4,
+          4
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "internalGrid": [
+          8,
+          6
+        ],
+        "nominalCapacityG": 18000,
+        "handling": "carried_or_rolled_if_conditions",
+        "closure": "profile_required",
+        "actorCarryLimit": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "carry-bag.tote"
+      },
+      "familyId": "carry-bag",
+      "tier": "core_candidate",
+      "templateId": "carry",
+      "draft": {
+        "massG": 250,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "internalGrid": [
+          4,
+          3
+        ],
+        "nominalCapacityG": 5000,
+        "handling": "carried",
+        "closure": "profile_required",
+        "actorCarryLimit": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "charging.cable"
+      },
+      "familyId": "charging",
+      "tier": "core_candidate",
+      "templateId": "energy-interface",
+      "draft": {
+        "massG": 40,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "connector",
+        "inputPortGroup": null,
+        "outputPortGroup": null,
+        "powerCompatibilityApproved": false
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "charging.charger"
+      },
+      "familyId": "charging",
+      "tier": "core_candidate",
+      "templateId": "energy-interface",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "charging_interface",
+        "inputPortGroup": null,
+        "outputPortGroup": null,
+        "powerCompatibilityApproved": false
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "charging.power-bank"
+      },
+      "familyId": "charging",
+      "tier": "core_candidate",
+      "templateId": "energy-store",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "resourceType": "portable_electric",
+        "capacityUnits": 12,
+        "chargeable": true,
+        "portGroup": null,
+        "powerCompatibilityApproved": false
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "communication.phone"
+      },
+      "familyId": "communication",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "digital_communication",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "communication.radio"
+      },
+      "familyId": "communication",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 350,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "send_receive_information",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cook-food.dry"
+      },
+      "familyId": "cook-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 450,
+        "packagingMassG": 50,
+        "preparationClass": "required",
+        "storageClass": "ambient_dry",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cook-food.fresh"
+      },
+      "familyId": "cook-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 350,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 320,
+        "packagingMassG": 30,
+        "preparationClass": "required",
+        "storageClass": "perishable",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cook-food.noodle"
+      },
+      "familyId": "cook-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 120,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 100,
+        "packagingMassG": 20,
+        "preparationClass": "required",
+        "storageClass": "ambient_dry",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cook-food.rice"
+      },
+      "familyId": "cook-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 1000,
+        "grid": [
+          2,
+          3
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 980,
+        "packagingMassG": 20,
+        "preparationClass": "required",
+        "storageClass": "ambient_dry",
+        "foodValueClass": "high",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cooking-energy.fuel"
+      },
+      "familyId": "cooking-energy",
+      "tier": "core_candidate",
+      "templateId": "cooking-resource",
+      "draft": {
+        "massG": null,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "container_plus_resource_mass_pending",
+        "unit": "container_plus_resource_units",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "resourceType": "cooking_fuel_group",
+        "capacityUnits": null,
+        "compatibleGroup": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cooking-energy.stove"
+      },
+      "familyId": "cooking-energy",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "prepare_food",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cookware.utensil"
+      },
+      "familyId": "cookware",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 80,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "food_handling",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "cookware.vessel"
+      },
+      "familyId": "cookware",
+      "tier": "core_candidate",
+      "templateId": "container",
+      "draft": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityKind": "ml",
+        "capacity": null,
+        "role": "food_preparation_container"
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "digital-device.laptop"
+      },
+      "familyId": "digital-device",
+      "tier": "conditional_candidate",
+      "templateId": "device",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "digital-device.storage"
+      },
+      "familyId": "digital-device",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "dressing.adhesive"
+      },
+      "familyId": "dressing",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 10,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "dressing.compress"
+      },
+      "familyId": "dressing",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "dressing.elastic"
+      },
+      "familyId": "dressing",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 50,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "dressing.gauze"
+      },
+      "familyId": "dressing",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 20,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "dressing.roll"
+      },
+      "familyId": "dressing",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "dressing.tape"
+      },
+      "familyId": "dressing",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "field-meal.heating-set"
+      },
+      "familyId": "field-meal",
+      "tier": "conditional_candidate",
+      "templateId": "food-bundle",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "field-meal.ready-set"
+      },
+      "familyId": "field-meal",
+      "tier": "conditional_candidate",
+      "templateId": "food-bundle",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "field-meal.reconstitution-set"
+      },
+      "familyId": "field-meal",
+      "tier": "conditional_candidate",
+      "templateId": "food-bundle",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "first-aid-tool.barrier"
+      },
+      "familyId": "first-aid-tool",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "first-aid-tool.cold-pack"
+      },
+      "familyId": "first-aid-tool",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 150,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "first-aid-tool.shears"
+      },
+      "familyId": "first-aid-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "authored_care_tool",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "first-aid-tool.splint"
+      },
+      "familyId": "first-aid-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 180,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "authored_care_tool",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "first-aid-tool.tweezers"
+      },
+      "familyId": "first-aid-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 20,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "authored_care_tool",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "grow-tool.hand"
+      },
+      "familyId": "grow-tool",
+      "tier": "excluded_D24",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hand-tool.can-opener"
+      },
+      "familyId": "hand-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 80,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "compatible_package_open",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hand-tool.cut"
+      },
+      "familyId": "hand-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 150,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "generic_cutting_task",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hand-tool.driver"
+      },
+      "familyId": "hand-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 120,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "compatible_fastener_task",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hand-tool.general"
+      },
+      "familyId": "hand-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "specified_general_task",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hand-tool.multi"
+      },
+      "familyId": "hand-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "explicit_supported_tool_roles",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hand-tool.plier"
+      },
+      "familyId": "hand-tool",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "compatible_gripping_task",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "household-supply.detergent"
+      },
+      "familyId": "household-supply",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 400,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "household-supply.towel"
+      },
+      "familyId": "household-supply",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 250,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "drying_or_cleaning",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "household-supply.waste-bag"
+      },
+      "familyId": "household-supply",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.clean"
+      },
+      "familyId": "hygiene",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.diaper"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 40,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.menstrual"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 20,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.personal"
+      },
+      "familyId": "hygiene",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.soap"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.toilet-paper"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 150,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.toothbrush"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "tool",
+      "draft": {
+        "massG": 25,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "personal_hygiene",
+        "taskRequirements": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.toothpaste"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "hygiene.wipes"
+      },
+      "familyId": "hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "sanitation_household",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "keepsake.letter"
+      },
+      "familyId": "keepsake",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "keepsake.memento"
+      },
+      "familyId": "keepsake",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "keepsake.photo"
+      },
+      "familyId": "keepsake",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "leisure.book"
+      },
+      "familyId": "leisure",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "leisure.game"
+      },
+      "familyId": "leisure",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "light.flashlight"
+      },
+      "familyId": "light",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "directional_light",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "light.headlamp"
+      },
+      "familyId": "light",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 110,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "hands_free_light",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "light.lantern"
+      },
+      "familyId": "light",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 350,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "area_light",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "maintenance.repair-tape"
+      },
+      "familyId": "maintenance",
+      "tier": "core_candidate",
+      "templateId": "material",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "tool_repair",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "maintenance.sewing"
+      },
+      "familyId": "maintenance",
+      "tier": "core_candidate",
+      "templateId": "assembly",
+      "draft": {
+        "massG": 120,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_assembly_total_reference",
+        "unit": "explicit_assembly",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "componentRefs": null,
+        "computedMass": null,
+        "assemblyRole": "textile_maintenance_kit",
+        "nominalUseCount": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "maintenance.supplies"
+      },
+      "familyId": "maintenance",
+      "tier": "core_candidate",
+      "templateId": "material",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "tool_repair",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "medical-hygiene.antiseptic"
+      },
+      "familyId": "medical-hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "medical-hygiene.exam-gloves"
+      },
+      "familyId": "medical-hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 10,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "medical-hygiene.hand-sanitizer"
+      },
+      "familyId": "medical-hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "medical-hygiene.saline"
+      },
+      "familyId": "medical-hygiene",
+      "tier": "core_candidate",
+      "templateId": "consumable",
+      "draft": {
+        "massG": 120,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "first_aid",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "midlayer.detachable-liner"
+      },
+      "familyId": "midlayer",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "midlayer.fleece"
+      },
+      "familyId": "midlayer",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 400,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "mid",
+        "thermalClass": "high",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "midlayer.knit"
+      },
+      "familyId": "midlayer",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 450,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "mid",
+        "thermalClass": "medium",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "monitor-device.bp"
+      },
+      "familyId": "monitor-device",
+      "tier": "conditional_candidate",
+      "templateId": "device",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "monitor-device.glucose"
+      },
+      "familyId": "monitor-device",
+      "tier": "conditional_candidate",
+      "templateId": "device",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "monitor-device.pulse-ox"
+      },
+      "familyId": "monitor-device",
+      "tier": "conditional_candidate",
+      "templateId": "device",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "monitor-device.thermometer"
+      },
+      "familyId": "monitor-device",
+      "tier": "conditional_candidate",
+      "templateId": "device",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "monitor-supply.accessory"
+      },
+      "familyId": "monitor-supply",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "monitor-supply.test-strip"
+      },
+      "familyId": "monitor-supply",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "otc-medicine.allergy"
+      },
+      "familyId": "otc-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "otc-medicine.cold"
+      },
+      "familyId": "otc-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "otc-medicine.digestive"
+      },
+      "familyId": "otc-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "otc-medicine.fever-pain"
+      },
+      "familyId": "otc-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "otc-medicine.topical-pain"
+      },
+      "familyId": "otc-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "outerwear.field-shell"
+      },
+      "familyId": "outerwear",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "outerwear.formal"
+      },
+      "familyId": "outerwear",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "outerwear.insulated"
+      },
+      "familyId": "outerwear",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 850,
+        "grid": [
+          3,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "outer",
+        "thermalClass": "high",
+        "weatherCover": "profile_required",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "outerwear.rain"
+      },
+      "familyId": "outerwear",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 300,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "outer",
+        "thermalClass": "low",
+        "weatherCover": "rain_cover",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "outerwear.work"
+      },
+      "familyId": "outerwear",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 650,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "outer",
+        "thermalClass": "medium",
+        "weatherCover": "profile_required",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "paper-record.manual"
+      },
+      "familyId": "paper-record",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "paper-record.map"
+      },
+      "familyId": "paper-record",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "paper-record.note"
+      },
+      "familyId": "paper-record",
+      "tier": "conditional_candidate",
+      "templateId": "media",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "parts.common"
+      },
+      "familyId": "parts",
+      "tier": "core_candidate",
+      "templateId": "material",
+      "draft": {
+        "massG": 150,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "tool_repair",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "parts.specific"
+      },
+      "familyId": "parts",
+      "tier": "core_candidate",
+      "templateId": "material",
+      "draft": {
+        "massG": 250,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "one_authored_package_or_unit",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalAmount": 1,
+        "role": "tool_repair",
+        "compatibleTaskRefs": null,
+        "actualEffect": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "payment.cash"
+      },
+      "familyId": "payment",
+      "tier": "conditional_candidate",
+      "templateId": "permission",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "payment.voucher"
+      },
+      "familyId": "payment",
+      "tier": "conditional_candidate",
+      "templateId": "permission",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "perishable-food.chilled"
+      },
+      "familyId": "perishable-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 300,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 260,
+        "packagingMassG": 40,
+        "preparationClass": "specific_profile_required",
+        "storageClass": "chilled",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "perishable-food.frozen"
+      },
+      "familyId": "perishable-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 450,
+        "packagingMassG": 50,
+        "preparationClass": "specific_profile_required",
+        "storageClass": "frozen",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "perishable-food.produce"
+      },
+      "familyId": "perishable-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 300,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 280,
+        "packagingMassG": 20,
+        "preparationClass": "specific_profile_required",
+        "storageClass": "perishable",
+        "foodValueClass": "low",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "powered-storage.refrigerator"
+      },
+      "familyId": "powered-storage",
+      "tier": "conditional_candidate",
+      "templateId": "cold-storage",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prepared-food.meal"
+      },
+      "familyId": "prepared-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 400,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 360,
+        "packagingMassG": 40,
+        "preparationClass": "prepared",
+        "storageClass": "perishable",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prescription-medicine.antimicrobial"
+      },
+      "familyId": "prescription-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prescription-medicine.cardiac"
+      },
+      "familyId": "prescription-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prescription-medicine.continuity"
+      },
+      "familyId": "prescription-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prescription-medicine.diabetes"
+      },
+      "familyId": "prescription-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prescription-medicine.insulin"
+      },
+      "familyId": "prescription-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "prescription-medicine.respiratory"
+      },
+      "familyId": "prescription-medicine",
+      "tier": "conditional_candidate",
+      "templateId": "personal-care",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "preservation.container"
+      },
+      "familyId": "preservation",
+      "tier": "conditional_candidate",
+      "templateId": "container",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "preservation.input"
+      },
+      "familyId": "preservation",
+      "tier": "conditional_candidate",
+      "templateId": "material",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.ballistic-vest"
+      },
+      "familyId": "protection",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.eye"
+      },
+      "familyId": "protection",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.face-shield-industrial"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.footwear-industrial"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.goggles-industrial"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.head"
+      },
+      "familyId": "protection",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.heat-garment"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.helmet-industrial"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.helmet-riding"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.resp"
+      },
+      "familyId": "protection",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "protection.stab-vest"
+      },
+      "familyId": "protection",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "ready-food.can"
+      },
+      "familyId": "ready-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 400,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 340,
+        "packagingMassG": 60,
+        "preparationClass": "ready_if_profile_allows",
+        "storageClass": "ambient_sealed",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "ready-food.dry-ration"
+      },
+      "familyId": "ready-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 300,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 280,
+        "packagingMassG": 20,
+        "preparationClass": "ready_if_profile_allows",
+        "storageClass": "ambient_dry",
+        "foodValueClass": "high",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "ready-food.pouch"
+      },
+      "familyId": "ready-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 250,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 230,
+        "packagingMassG": 20,
+        "preparationClass": "ready_if_profile_allows",
+        "storageClass": "ambient_sealed",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "ready-food.retort"
+      },
+      "familyId": "ready-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 300,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 270,
+        "packagingMassG": 30,
+        "preparationClass": "ready_if_profile_allows",
+        "storageClass": "ambient_sealed",
+        "foodValueClass": "medium",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "ready-food.snack"
+      },
+      "familyId": "ready-food",
+      "tier": "core_candidate",
+      "templateId": "food-pack",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "packed_lot_total",
+        "unit": "pack_plus_g_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "nominalContentG": 90,
+        "packagingMassG": 10,
+        "preparationClass": "ready_if_profile_allows",
+        "storageClass": "ambient_sealed",
+        "foodValueClass": "low",
+        "foodValueMeaning": "qualitative authored game satiation class, not nutrition data",
+        "actualFoodEffect": null,
+        "qualitySchema": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "receiver.radio"
+      },
+      "familyId": "receiver",
+      "tier": "core_candidate",
+      "templateId": "device",
+      "draft": {
+        "massG": 250,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "role": "receive_information",
+        "requiredPowerGroup": null,
+        "consumptionClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "recovered-material.paper-fragment"
+      },
+      "familyId": "recovered-material",
+      "tier": "output_only_candidate",
+      "templateId": "material",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "recovered-material.textile-fragment"
+      },
+      "familyId": "recovered-material",
+      "tier": "output_only_candidate",
+      "templateId": "material",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "regulated-equipment.controlled-blade"
+      },
+      "familyId": "regulated-equipment",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "regulated-equipment.crossbow"
+      },
+      "familyId": "regulated-equipment",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "regulated-equipment.electric-shock"
+      },
+      "familyId": "regulated-equipment",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "regulated-equipment.firearm"
+      },
+      "familyId": "regulated-equipment",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "regulated-equipment.spray"
+      },
+      "familyId": "regulated-equipment",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "seed.crop"
+      },
+      "familyId": "seed",
+      "tier": "excluded_D24",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "seed.garden"
+      },
+      "familyId": "seed",
+      "tier": "excluded_D24",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "shoes.casual"
+      },
+      "familyId": "shoes",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 650,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "pair",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "feet",
+        "layer": "footwear",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "shoes.formal"
+      },
+      "familyId": "shoes",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "shoes.hike"
+      },
+      "familyId": "shoes",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 1100,
+        "grid": [
+          2,
+          3
+        ],
+        "massBasis": "pair",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "feet",
+        "layer": "footwear",
+        "thermalClass": "medium",
+        "weatherCover": "profile_required",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "shoes.sport"
+      },
+      "familyId": "shoes",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 600,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "pair",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "feet",
+        "layer": "footwear",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "shoes.work"
+      },
+      "familyId": "shoes",
+      "tier": "reference_only",
+      "templateId": "reference",
+      "draft": null,
+      "status": "reference_or_scope_excluded",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "signal.signal"
+      },
+      "familyId": "signal",
+      "tier": "conditional_candidate",
+      "templateId": "device",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "special-food.diet-specific"
+      },
+      "familyId": "special-food",
+      "tier": "conditional_candidate",
+      "templateId": "food-pack",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "special-food.infant-formula"
+      },
+      "familyId": "special-food",
+      "tier": "conditional_candidate",
+      "templateId": "food-pack",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "special-food.ready-infant"
+      },
+      "familyId": "special-food",
+      "tier": "conditional_candidate",
+      "templateId": "food-pack",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "storage-box.box"
+      },
+      "familyId": "storage-box",
+      "tier": "core_candidate",
+      "templateId": "container",
+      "draft": {
+        "massG": 350,
+        "grid": [
+          3,
+          2
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityKind": "grid",
+        "capacity": [
+          4,
+          3
+        ],
+        "closure": "profile_required"
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "storage-box.cooler"
+      },
+      "familyId": "storage-box",
+      "tier": "core_candidate",
+      "templateId": "passive-storage",
+      "draft": {
+        "massG": 900,
+        "grid": [
+          3,
+          3
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityKind": "grid",
+        "capacity": [
+          4,
+          3
+        ],
+        "storageMode": "passive_cold",
+        "requiredPowerGroup": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "storage-box.food-box"
+      },
+      "familyId": "storage-box",
+      "tier": "core_candidate",
+      "templateId": "container",
+      "draft": {
+        "massG": 150,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityKind": "grid",
+        "capacity": [
+          2,
+          2
+        ],
+        "closure": "profile_required"
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "top.casual"
+      },
+      "familyId": "top",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 200,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "top.field-shirt"
+      },
+      "familyId": "top",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "top.formal"
+      },
+      "familyId": "top",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "top.sport"
+      },
+      "familyId": "top",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 180,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "trousers.casual"
+      },
+      "familyId": "trousers",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "legs",
+        "layer": "base",
+        "thermalClass": "medium",
+        "weatherCover": "none",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "trousers.field-cargo"
+      },
+      "familyId": "trousers",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "trousers.formal"
+      },
+      "familyId": "trousers",
+      "tier": "conditional_candidate",
+      "templateId": "wearable",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "trousers.hike"
+      },
+      "familyId": "trousers",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 400,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "legs",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "profile_required",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "trousers.work"
+      },
+      "familyId": "trousers",
+      "tier": "core_candidate",
+      "templateId": "wearable",
+      "draft": {
+        "massG": 650,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "legs",
+        "layer": "base",
+        "thermalClass": "medium",
+        "weatherCover": "profile_required",
+        "fitClass": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "water-container.bottle"
+      },
+      "familyId": "water-container",
+      "tier": "core_candidate",
+      "templateId": "container",
+      "draft": {
+        "massG": 100,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance_plus_ml_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityMl": 750,
+        "nominalContentMl": 0,
+        "emptyMassG": 100,
+        "contentMassBasis": "actual_content_profile_required",
+        "contentStateSchema": "separate_lot_quality_and_amount"
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "water-container.collapsible"
+      },
+      "familyId": "water-container",
+      "tier": "core_candidate",
+      "templateId": "container",
+      "draft": {
+        "massG": 80,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance_plus_ml_contents",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityMl": 1000,
+        "nominalContentMl": 0,
+        "emptyMassG": 80,
+        "contentMassBasis": "actual_content_profile_required",
+        "contentStateSchema": "separate_lot_quality_and_amount"
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "water-container.tank"
+      },
+      "familyId": "water-container",
+      "tier": "conditional_candidate",
+      "templateId": "container",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "water-treatment.personal"
+      },
+      "familyId": "water-treatment",
+      "tier": "core_candidate",
+      "templateId": "water-treatment",
+      "draft": {
+        "massG": 120,
+        "grid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capabilityRef": "authored_water_processing",
+        "compatibleInput": null,
+        "requiredResource": null
+      },
+      "status": "core_authored_property_draft",
+      "approved": false,
+      "spawnEnabled": false
+    },
+    {
+      "definition": {
+        "kind": "item_variant",
+        "id": "water-treatment.station"
+      },
+      "familyId": "water-treatment",
+      "tier": "conditional_candidate",
+      "templateId": "water-treatment",
+      "draft": null,
+      "status": "template_bound_values_pending",
+      "approved": false,
+      "spawnEnabled": false
+    }
+  ],
+  "supplements": [
+    {
+      "kind": "item_variant",
+      "id": "light.non-electric",
+      "label": "비전기 조명 소모품",
+      "role": "finite_lighting_alternative",
+      "gap": "G06",
+      "reason": "현재 기능/선택 공백을 기존 profile과 비교; 기존 기능으로 충분하면 추가하지 않음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "item_variant",
+      "id": "ignition.general",
+      "label": "일반 점화용품",
+      "role": "finite_task_input",
+      "gap": "G06",
+      "reason": "현재 기능/선택 공백을 기존 profile과 비교; 기존 기능으로 충분하면 추가하지 않음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "item_variant",
+      "id": "maintenance.binding",
+      "label": "일반 결속 재료",
+      "role": "finite_material",
+      "gap": "G05",
+      "reason": "현재 기능/선택 공백을 기존 profile과 비교; 기존 기능으로 충분하면 추가하지 않음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "item_variant",
+      "id": "power-source.portable",
+      "label": "휴대형 전력 공급 장비",
+      "role": "finite_power_supply",
+      "gap": "G02",
+      "reason": "현재 기능/선택 공백을 기존 profile과 비교; 기존 기능으로 충분하면 추가하지 않음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "item_variant",
+      "id": "hand-tool.cleaning",
+      "label": "일반 청소 도구",
+      "role": "space_cleanup",
+      "gap": "G04",
+      "reason": "현재 기능/선택 공백을 기존 profile과 비교; 기존 기능으로 충분하면 추가하지 않음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "item_variant",
+      "id": "thermal-device.portable",
+      "label": "휴대형 온열·공기흐름 장비",
+      "role": "explicit_thermal_or_airflow_role",
+      "gap": "G03",
+      "reason": "현재 기능/선택 공백을 기존 profile과 비교; 기존 기능으로 충분하면 추가하지 않음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.sleep-surface",
+      "label": "침대·소파",
+      "role": "rest_surface",
+      "gap": "G04",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.work-surface",
+      "label": "책상·작업대",
+      "role": "work_surface",
+      "gap": "G04",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.storage",
+      "label": "선반·장롱·서랍",
+      "role": "storage",
+      "gap": "G04",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.door",
+      "label": "문·출입 설비",
+      "role": "access_boundary",
+      "gap": "G04",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.window",
+      "label": "창·차폐 설비",
+      "role": "enclosure",
+      "gap": "G04",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.heating",
+      "label": "설치형 난방",
+      "role": "heating",
+      "gap": "G03",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.cooling",
+      "label": "설치형 냉방",
+      "role": "cooling",
+      "gap": "G03",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.ventilation",
+      "label": "환기·공기흐름",
+      "role": "airflow",
+      "gap": "G03",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.cooking",
+      "label": "조리 공간 설비",
+      "role": "food_preparation",
+      "gap": "G06",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    },
+    {
+      "kind": "fixture_template",
+      "id": "fixture.sanitation",
+      "label": "세면·화장실 설비",
+      "role": "sanitation_service",
+      "gap": "G04",
+      "reason": "가상 공간의 기능/점유/접근·상태 및 설비/서비스 연결. 실제 내부/시설 존재 추정 없음",
+      "status": "proposed_unregistered_candidate",
+      "approved": false,
+      "spawnEnabled": false,
+      "actualSpecs": null
+    }
+  ],
+  "resources": [
+    {
+      "id": "electric_A",
+      "unit": "abstract_energy_unit",
+      "accepted": false,
+      "conversionRules": null,
+      "compatibleEndpoints": null
+    },
+    {
+      "id": "electric_B",
+      "unit": "abstract_energy_unit",
+      "accepted": false,
+      "conversionRules": null,
+      "compatibleEndpoints": null
+    },
+    {
+      "id": "portable_electric",
+      "unit": "abstract_energy_unit",
+      "accepted": false,
+      "conversionRules": null,
+      "compatibleEndpoints": null
+    },
+    {
+      "id": "site_electric",
+      "unit": "abstract_energy_unit",
+      "accepted": false,
+      "conversionRules": null,
+      "compatibleEndpoints": null
+    },
+    {
+      "id": "cooking_fuel_group",
+      "unit": "abstract_fuel_unit",
+      "accepted": false,
+      "conversionRules": null,
+      "compatibleEndpoints": null
+    }
+  ],
+  "gapDisposition": [
+    {
+      "id": "G01",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-02 profile review"
+    },
+    {
+      "id": "G02",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-03 compatibility/energy"
+    },
+    {
+      "id": "G03",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-04 fixture and facility binding"
+    },
+    {
+      "id": "G04",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-04 fixture and facility binding"
+    },
+    {
+      "id": "G05",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-05 explicit task/outputs"
+    },
+    {
+      "id": "G06",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-02 profile review"
+    },
+    {
+      "id": "G07",
+      "status": "partial_draft_not_closed",
+      "next": "CAT-02 profile review"
+    }
+  ],
+  "remaining": "Explicit assembly/fuel mass, all required-field semantics/types, compatibility endpoints, value/scope approval, actual quantity and condition/effect rules, facility binding/distribution, canonical additions and DB validation remain; no final values/actual specs.",
+  "audit": {
+    "passed": 21,
+    "total": 21,
+    "checks": [
+      {
+        "id": "185_exact_typed_identity",
+        "passed": true
+      },
+      {
+        "id": "all_templates_valid_inactive",
+        "passed": true
+      },
+      {
+        "id": "101_core_and_other_no_draft",
+        "passed": true
+      },
+      {
+        "id": "63_conditional_2_output",
+        "passed": true
+      },
+      {
+        "id": "16_reference_3_excluded",
+        "passed": true
+      },
+      {
+        "id": "positive_grid_and_mass_basis",
+        "passed": true
+      },
+      {
+        "id": "two_explicit_missing_masses",
+        "passed": true
+      },
+      {
+        "id": "four_bottle_mass_splits",
+        "passed": true
+      },
+      {
+        "id": "empty_reusable_containers",
+        "passed": true
+      },
+      {
+        "id": "food_packaging_conserved",
+        "passed": true
+      },
+      {
+        "id": "bag_capacity_separate_from_actor",
+        "passed": true
+      },
+      {
+        "id": "wearable_slots_mass",
+        "passed": true
+      },
+      {
+        "id": "no_inferred_power_compatibility",
+        "passed": true
+      },
+      {
+        "id": "fuel_not_electric",
+        "passed": true
+      },
+      {
+        "id": "aid_kit_not_food_or_free_uses",
+        "passed": true
+      },
+      {
+        "id": "passive_active_storage_distinct",
+        "passed": true
+      },
+      {
+        "id": "16_unregistered_supplements",
+        "passed": true
+      },
+      {
+        "id": "6_item_10_fixture_separate",
+        "passed": true
+      },
+      {
+        "id": "legacy_values_unchanged",
+        "passed": true
+      },
+      {
+        "id": "historical_443_31_1119_retained",
+        "passed": true
+      },
+      {
+        "id": "gap_status_and_freeze",
+        "passed": true
+      }
+    ],
+    "execution": "isolated JS actual pinned JSON and authored draft; native Node and SQLite not executed",
+    "runner": "experiments/u203-item-functional-profile-audit.mjs",
+    "newCanonicalDefinitions": 0,
+    "worldInstances": 0
+  }
+}
