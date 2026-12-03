@@ -1,0 +1,137 @@
+{
+  "schemaVersion": "0.1",
+  "scenarioId": "WAR-KR-01",
+  "contentVersion": "0.2-timed-research-draft",
+  "status": "timed-authoring-candidate-not-approved",
+  "setting": "Fictional modern Korea, civilian survival perspective",
+  "durationDays": 56,
+  "timeUnit": "simulated-minute",
+  "timePolicy": {
+    "origin": "outbreak",
+    "originMinute": 0,
+    "unresolved": "null is not zero, a random draw, or executable schedule",
+    "publishGate": "fixed minutes and validated authoring content; actual approval and integrated validation separately required",
+    "calendar": "relative offsets mapped to frozen fictional run calendar; elapsed time is independent of real wall clock"
+  },
+  "initialFacts": {
+    "conflict": "not_started",
+    "nationalPolicy": "ordinary",
+    "supportFramework": "not_announced",
+    "terminationAgreement": "none"
+  },
+  "anchors": [
+    {
+      "id": "W01",
+      "order": 0,
+      "relativeMinute": 0,
+      "requires": {
+        "conflict": "not_started"
+      },
+      "sets": {
+        "conflict": "active"
+      },
+      "fact": "가상 한반도 무력 분쟁이 전쟁 상태로 전환된다. 조직적인 무력 충돌이 시작된다."
+    },
+    {
+      "id": "W02",
+      "order": 1,
+      "relativeMinute": 360,
+      "requires": {
+        "conflict": "active",
+        "nationalPolicy": "ordinary"
+      },
+      "sets": {
+        "nationalPolicy": "emergency"
+      },
+      "fact": "중앙의 국가 비상대응 체제가 공식적으로 시행된다. 지역별 실제 집행은 별도다."
+    },
+    {
+      "id": "W03",
+      "order": 2,
+      "relativeMinute": 10080,
+      "requires": {
+        "conflict": "active",
+        "nationalPolicy": "emergency"
+      },
+      "sets": {
+        "nationalPolicy": "sustained_emergency"
+      },
+      "fact": "단기 비상대응에서 지속적인 비상행정으로 국가 대응 방침이 전환된다."
+    },
+    {
+      "id": "W04",
+      "order": 3,
+      "relativeMinute": 20160,
+      "requires": {
+        "conflict": "active",
+        "nationalPolicy": "sustained_emergency",
+        "supportFramework": "not_announced"
+      },
+      "sets": {
+        "supportFramework": "announced"
+      },
+      "fact": "국가 차원의 민간 생활지원·구호 및 피란민 지원 조정 방침이 공표된다. 도착·수령은 보장하지 않는다."
+    },
+    {
+      "id": "W05",
+      "order": 4,
+      "relativeMinute": 76320,
+      "requires": {
+        "conflict": "active",
+        "terminationAgreement": "none"
+      },
+      "sets": {
+        "terminationAgreement": "announced"
+      },
+      "fact": "분쟁 당사자의 조직적 무력 충돌 종료 합의가 공식 발표된다. 아직 효력이 발생하지 않았다."
+    },
+    {
+      "id": "W06",
+      "order": 5,
+      "relativeMinute": 80640,
+      "requires": {
+        "conflict": "active",
+        "terminationAgreement": "announced"
+      },
+      "sets": {
+        "conflict": "ended",
+        "terminationAgreement": "effective",
+        "nationalPolicy": "recovery_transition"
+      },
+      "fact": "합의 효력이 발생하여 조직적인 전쟁이 종료되고 국가 차원의 복구 전환이 개시된다. 잔류 피해와 개별 생활은 계속된다."
+    }
+  ],
+  "authoringAssumptions": [
+    "중앙 차원의 공식 결정·합의 이행 주체가 존재한다. 중앙 국가의 완전 소멸은 이 단일 역사에서 발생하지 않는다. 지역 행정 공백과 기능 상실은 가능하다.",
+    "공식 발표와 정책의 존재는 실제 집행, 전 국민의 수신, 공급 보장과 다르다.",
+    "종전은 조직적 전쟁 종료를 뜻하며 완전한 평화·안전·복구 보장 아님.",
+    "56일과 정책 이정표 날짜는 플레이 밀도 비교를 위한 단일 창작 연구안이며 실제 전쟁 예측/사용자 확정/출시 기준이 아니다. 기존 논리 이력은 보존한다."
+  ],
+  "variableDomains": [
+    "외생 군사 관련 가상 민간 영향",
+    "지역 통제 및 행정 집행",
+    "전력·급수·통신·물류",
+    "시설·주거·차량·자산 상태",
+    "피란·사회·치안·지원·복구",
+    "기상·계절·환경",
+    "개인 지식·건강·행동·결과"
+  ],
+  "overlayPolicy": {
+    "fixedFactWrite": "deny",
+    "newOrganizedWarAfterEnd": "deny",
+    "residualEffectsAfterEnd": "allow",
+    "ordinaryLocalEventsAfterEnd": "allow",
+    "optionalEventFamiliesZeroAllowed": true,
+    "worldSeedExcludesFixedAnchors": true
+  },
+  "personalTerminationPolicy": "separate from world termination; exact success condition remains unresolved",
+  "researchBudget": {
+    "targetHours": [
+      2,
+      4
+    ],
+    "scope": "illustrative completed-run input-time budget, not user-approved or measured play duration",
+    "selectedDays": 56,
+    "reason": "central assumed 3.5 input minutes per in-game day gives 196 minutes; eight weeks allows repeated shortages and possible seasonal change without forcing all seasons; candidate only"
+  }
+}

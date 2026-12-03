@@ -1,4 +1,5 @@
 # 참고 게임 심층 비교 — 1차 문헌 분석 v0.1
+**U163 추가 핵심 참고작 Reigns (2026-12-03):** [연구150](150-reigns-decision-density-and-world-time-study.md). 개발자 공개 기고/공식 소개에 근거해 상태별 카드 후보·가중치·노출 이력, 간결한 선택 및 확률적 서사를 조사했다. 거시 세계의 외생 사건과 개인별 표현을 분리하며 이지선다·게이지·연 단위 카드를 일괄 채택하지 않는다. 기존 7+3 작품 연구 기록은 아래에 보존한다.
 
 - 기준일 2026-11-30 / Asia/Seoul. [R02 #4](https://github.com/JDeun/servive-game-project/issues/4), [R03 #5](https://github.com/JDeun/servive-game-project/issues/5).
 - 핵심 7작품과 인접 3작품의 공식 공개자료 검토. 직접 게임 실행/체계적 플레이영상 관찰/내부 코드 역설계는 하지 않았다. 평균 회차 길이·난이도·플레이 빈도·시장성과 정서적 효과는 미검증.

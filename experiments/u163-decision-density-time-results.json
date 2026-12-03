@@ -1,0 +1,131 @@
+{
+  "scope": "authored schedule draft, arithmetic input budget, independent toy event-clock and presentation tests; not actual game runtime or empirical play duration",
+  "passed": 20,
+  "total": 20,
+  "tests": {
+    "single_fixed_clock": true,
+    "one_conflict_end": true,
+    "selected_central_budget": true,
+    "same_relative_anchor_bytes_512": true,
+    "calendar_mapping_512": true,
+    "anchor_guards_512": true,
+    "future_prefix_and_end_512": true,
+    "tick_and_event_jump_same": true,
+    "long_action_stops_at_actual_boundary": true,
+    "future_event_not_consumed": true,
+    "unobserved_event_not_knowledge": true,
+    "partition_same": true,
+    "save_restore_same": true,
+    "read_view_no_clock_or_effect": true,
+    "condition_filters_and_cooldown": true,
+    "unseen_truth_not_card": true,
+    "required_observed_not_suppressed": true,
+    "stable_opportunity_reopen": true,
+    "presentation_does_not_mutate": true,
+    "empty_candidate_pool_allowed": true
+  },
+  "profiles": [
+    {
+      "id": "light",
+      "choicesPerDay": 3,
+      "secondsPerChoice": 15,
+      "reviewSecondsPerDay": 30
+    },
+    {
+      "id": "central",
+      "choicesPerDay": 6,
+      "secondsPerChoice": 25,
+      "reviewSecondsPerDay": 60
+    },
+    {
+      "id": "dense",
+      "choicesPerDay": 12,
+      "secondsPerChoice": 40,
+      "reviewSecondsPerDay": 90
+    }
+  ],
+  "budgets": [
+    {
+      "days": 28,
+      "minutes": {
+        "light": 35,
+        "central": 98,
+        "dense": 266
+      },
+      "choices": {
+        "light": 84,
+        "central": 168,
+        "dense": 336
+      }
+    },
+    {
+      "days": 56,
+      "minutes": {
+        "light": 70,
+        "central": 196,
+        "dense": 532
+      },
+      "choices": {
+        "light": 168,
+        "central": 336,
+        "dense": 672
+      }
+    },
+    {
+      "days": 84,
+      "minutes": {
+        "light": 105,
+        "central": 294,
+        "dense": 798
+      },
+      "choices": {
+        "light": 252,
+        "central": 504,
+        "dense": 1008
+      }
+    },
+    {
+      "days": 112,
+      "minutes": {
+        "light": 140,
+        "central": 392,
+        "dense": 1064
+      },
+      "choices": {
+        "light": 336,
+        "central": 672,
+        "dense": 1344
+      }
+    },
+    {
+      "days": 168,
+      "minutes": {
+        "light": 210,
+        "central": 588,
+        "dense": 1596
+      },
+      "choices": {
+        "light": 504,
+        "central": 1008,
+        "dense": 2016
+      }
+    }
+  ],
+  "projectionCases": 512,
+  "selectedDays": 56,
+  "interruptionFixture": {
+    "now": 9,
+    "tokens": 29,
+    "progress": 9,
+    "seen": [
+      "unobserved",
+      "notice",
+      "job-stop"
+    ],
+    "knowledge": [
+      "notice",
+      "job-stop"
+    ],
+    "stopped": true
+  }
+}
