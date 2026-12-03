@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "0.2",
+  "status": "bounded_research_coverage_not_production",
+  "basisCommit": "b5d29478e627ae1000725e65139c457c697d6742",
+  "pins": {
+    "history": {
+      "path": "docs/research-data/war-kr-01-timed-history-v0.2-2026-12-03.json",
+      "blob": "63feb0c9ccbb2c608f352acc78f4805edf04fe1d"
+    },
+    "catalogue": {
+      "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
+      "blob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576"
+    },
+    "policy": {
+      "path": "docs/research-data/world-event-generation-policy-v0.1-2026-12-03.json",
+      "blob": "a7649c166b0360302e98553a7456f290d3bb2cad"
+    }
+  },
+  "definitions": [
+    {
+      "id": "CON.air_conflict_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "CON.shelling_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "CON.ground_force_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "CON.nuclear_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "CON.biological_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "CON.chemical_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "CON.emp_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "authored_context",
+      "guard": "명시 작성된 가상 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "ENV.heavy_rain",
+      "effectRef": "weather_episode",
+      "scope": "region",
+      "origin": "environment_schedule",
+      "guard": "가상 달력과 기상 상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "ENV.snow",
+      "effectRef": "weather_episode",
+      "scope": "region",
+      "origin": "environment_schedule",
+      "guard": "가상 달력과 기상 상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "ENV.heat",
+      "effectRef": "weather_episode",
+      "scope": "region",
+      "origin": "environment_schedule",
+      "guard": "가상 기상 상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "ENV.cold",
+      "effectRef": "weather_episode",
+      "scope": "region",
+      "origin": "environment_schedule",
+      "guard": "가상 기상 상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "ENV.strong_wind",
+      "effectRef": "weather_episode",
+      "scope": "region",
+      "origin": "environment_schedule",
+      "guard": "가상 기상 상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "ENV.dry_period",
+      "effectRef": "weather_episode",
+      "scope": "region",
+      "origin": "environment_schedule",
+      "guard": "가상 기상 상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "ENV.earthquake_context",
+      "effectRef": "context_only",
+      "scope": "fictional_zone",
+      "origin": "environment_schedule",
+      "guard": "명시 작성된 가상 자연 사건",
+      "status": "deferred_content",
+      "reason": "authored fictional context only; no independent military probability or real risk model; no direct effect"
+    },
+    {
+      "id": "PHY.fire",
+      "effectRef": "hazard_episode",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "별도 작성된 발생 사실 또는 유효한 원인 전이",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "PHY.inundation",
+      "effectRef": "hazard_episode",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "별도 작성된 환경 상태 변화",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "PHY.structural_damage",
+      "effectRef": "asset_condition",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "권위 손상 사실·대상 revision",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "PHY.passage_blocked",
+      "effectRef": "access_constraint",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "실제 가상 접근 조건 변화",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "PHY.vehicle_damage",
+      "effectRef": "asset_condition",
+      "scope": "asset",
+      "origin": "state_transition",
+      "guard": "권위 자산 상태 변경",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "PHY.stock_quality_loss",
+      "effectRef": "asset_condition",
+      "scope": "asset",
+      "origin": "state_transition",
+      "guard": "보관·상태 이력과 원천 검수",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "SVC.power_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "실제 게임 기능 상태·가용 자원",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "SVC.water_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "실제 게임 기능 상태·가용 자원",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SVC.communication_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "실제 게임 기능 상태·가용 자원",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SVC.transport_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "실제 운영·접근 상태",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SVC.thermal_service_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "실제 게임 설비 기능·가용 자원",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SVC.sanitation_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "실제 운영 상태·가용 자원",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SVC.supply_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "유한 공급 장부·운영 상태",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SVC.medical_interruption",
+      "effectRef": "service_constraint",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "인력·물자·공간·실제 기능 상태",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "SOC.departure",
+      "effectRef": "population_transfer",
+      "scope": "region",
+      "origin": "actor_result",
+      "guard": "실제 인물 또는 cohort의 이동 승인·원래 위치",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "SOC.arrival",
+      "effectRef": "population_transfer",
+      "scope": "region",
+      "origin": "actor_result",
+      "guard": "실제 transit 원천·수용 조건",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "SOC.cooperation",
+      "effectRef": "social_episode",
+      "scope": "group",
+      "origin": "actor_result",
+      "guard": "참여자 의도·동의·실제 활동",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "SOC.coercion_loss",
+      "effectRef": "asset_transfer",
+      "scope": "group",
+      "origin": "actor_result",
+      "guard": "권위 행동 결과·실제 소유/손실 장부",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "SOC.group_conflict",
+      "effectRef": "social_episode",
+      "scope": "group",
+      "origin": "actor_result",
+      "guard": "실제 상호작용·관계 상태",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "SOC.household_separation",
+      "effectRef": "social_episode",
+      "scope": "group",
+      "origin": "actor_result",
+      "guard": "실제 인물 위치 및 관계",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "SOC.household_reunion",
+      "effectRef": "social_episode",
+      "scope": "group",
+      "origin": "actor_result",
+      "guard": "실제 인물 위치·연결·동의",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "HLT.environment_assessment",
+      "effectRef": "assessment",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "가상 환경 평가 기록·별도 확인",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "HLT.use_hold",
+      "effectRef": "use_hold",
+      "scope": "asset",
+      "origin": "state_transition",
+      "guard": "명시된 평가/이용 제한 사실",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "HLT.health_burden",
+      "effectRef": "health_burden",
+      "scope": "region",
+      "origin": "state_transition",
+      "guard": "가상 보건 상태 또는 실제 수요 장부",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "HLT.illness_context",
+      "effectRef": "health_burden",
+      "scope": "region",
+      "origin": "state_transition",
+      "guard": "작성된 보건 상황·원인 미확정 허용",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "HLT.hygiene_deterioration",
+      "effectRef": "hazard_episode",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "실제 가상 생활환경 상태",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "GOV.local_control_change",
+      "effectRef": "exclusive_control",
+      "scope": "fictional_zone",
+      "origin": "state_transition",
+      "guard": "권위 있는 가상 영역 상태 변경 승인",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "GOV.access_restriction",
+      "effectRef": "access_constraint",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "명시된 권한·접근 정책",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "GOV.local_admin_change",
+      "effectRef": "admin_mode",
+      "scope": "region",
+      "origin": "state_transition",
+      "guard": "권위 지역 행정 상태 변경",
+      "status": "domain_contract_limited",
+      "reason": "explicit authorized synthetic civilian transition; real catalogue/domain rules and source verification deferred"
+    },
+    {
+      "id": "GOV.shelter_access_change",
+      "effectRef": "access_constraint",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "현재 운영·권한·공간/수용 조건",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "REC.aid_plan",
+      "effectRef": "support_plan",
+      "scope": "region",
+      "origin": "state_transition",
+      "guard": "명시 계획 및 출처·상태",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "REC.aid_arrival",
+      "effectRef": "stock_transfer",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "유한 출처·운송 완료·인수 검수",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "REC.aid_distribution",
+      "effectRef": "stock_transfer",
+      "scope": "site",
+      "origin": "actor_result",
+      "guard": "현장 실제 잔량·권한·수령 대상",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "REC.partial_restoration",
+      "effectRef": "repair",
+      "scope": "service",
+      "origin": "state_transition",
+      "guard": "현재 revision·실제 완료/원천·활성 원인 확인",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    },
+    {
+      "id": "REC.restriction_release",
+      "effectRef": "release",
+      "scope": "site",
+      "origin": "state_transition",
+      "guard": "정확한 제한 episode 및 권한/평가 확인",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "REC.assessment_clearance",
+      "effectRef": "release",
+      "scope": "asset",
+      "origin": "state_transition",
+      "guard": "현재 대상 평가·보류 원인 확인",
+      "status": "common_contract_limited",
+      "reason": "explicit synthetic authority evidence and scoped lifecycle/assessment/release; actual domain conditions remain"
+    },
+    {
+      "id": "REC.support_cancellation",
+      "effectRef": "plan_update",
+      "scope": "region",
+      "origin": "state_transition",
+      "guard": "실제 계획 상태와 원천 참조",
+      "status": "legacy_limited",
+      "reason": "existing integrated synthetic handler; full guards and production data remain"
+    }
+  ],
+  "effects": [
+    {
+      "effectRef": "context_only",
+      "definitions": 8,
+      "limitedHandlerDefinitions": 0,
+      "status": "not_executable",
+      "definitionIds": [
+        "CON.air_conflict_context",
+        "CON.shelling_context",
+        "CON.ground_force_context",
+        "CON.nuclear_context",
+        "CON.biological_context",
+        "CON.chemical_context",
+        "CON.emp_context",
+        "ENV.earthquake_context"
+      ]
+    },
+    {
+      "effectRef": "weather_episode",
+      "definitions": 6,
+      "limitedHandlerDefinitions": 6,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "ENV.heavy_rain",
+        "ENV.snow",
+        "ENV.heat",
+        "ENV.cold",
+        "ENV.strong_wind",
+        "ENV.dry_period"
+      ]
+    },
+    {
+      "effectRef": "hazard_episode",
+      "definitions": 3,
+      "limitedHandlerDefinitions": 3,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "PHY.fire",
+        "PHY.inundation",
+        "HLT.hygiene_deterioration"
+      ]
+    },
+    {
+      "effectRef": "asset_condition",
+      "definitions": 3,
+      "limitedHandlerDefinitions": 3,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "PHY.structural_damage",
+        "PHY.vehicle_damage",
+        "PHY.stock_quality_loss"
+      ]
+    },
+    {
+      "effectRef": "access_constraint",
+      "definitions": 3,
+      "limitedHandlerDefinitions": 3,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "PHY.passage_blocked",
+        "GOV.access_restriction",
+        "GOV.shelter_access_change"
+      ]
+    },
+    {
+      "effectRef": "service_constraint",
+      "definitions": 8,
+      "limitedHandlerDefinitions": 8,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "SVC.power_interruption",
+        "SVC.water_interruption",
+        "SVC.communication_interruption",
+        "SVC.transport_interruption",
+        "SVC.thermal_service_interruption",
+        "SVC.sanitation_interruption",
+        "SVC.supply_interruption",
+        "SVC.medical_interruption"
+      ]
+    },
+    {
+      "effectRef": "population_transfer",
+      "definitions": 2,
+      "limitedHandlerDefinitions": 2,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "SOC.departure",
+        "SOC.arrival"
+      ]
+    },
+    {
+      "effectRef": "social_episode",
+      "definitions": 4,
+      "limitedHandlerDefinitions": 4,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "SOC.cooperation",
+        "SOC.group_conflict",
+        "SOC.household_separation",
+        "SOC.household_reunion"
+      ]
+    },
+    {
+      "effectRef": "asset_transfer",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "SOC.coercion_loss"
+      ]
+    },
+    {
+      "effectRef": "assessment",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "HLT.environment_assessment"
+      ]
+    },
+    {
+      "effectRef": "use_hold",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "HLT.use_hold"
+      ]
+    },
+    {
+      "effectRef": "health_burden",
+      "definitions": 2,
+      "limitedHandlerDefinitions": 2,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "HLT.health_burden",
+        "HLT.illness_context"
+      ]
+    },
+    {
+      "effectRef": "exclusive_control",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "GOV.local_control_change"
+      ]
+    },
+    {
+      "effectRef": "admin_mode",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "GOV.local_admin_change"
+      ]
+    },
+    {
+      "effectRef": "support_plan",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "REC.aid_plan"
+      ]
+    },
+    {
+      "effectRef": "stock_transfer",
+      "definitions": 2,
+      "limitedHandlerDefinitions": 2,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "REC.aid_arrival",
+        "REC.aid_distribution"
+      ]
+    },
+    {
+      "effectRef": "repair",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "REC.partial_restoration"
+      ]
+    },
+    {
+      "effectRef": "release",
+      "definitions": 2,
+      "limitedHandlerDefinitions": 2,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "REC.restriction_release",
+        "REC.assessment_clearance"
+      ]
+    },
+    {
+      "effectRef": "plan_update",
+      "definitions": 1,
+      "limitedHandlerDefinitions": 1,
+      "status": "limited_handler_all_definitions",
+      "definitionIds": [
+        "REC.support_cancellation"
+      ]
+    }
+  ],
+  "counts": {
+    "deferred_content": 8,
+    "legacy_limited": 15,
+    "common_contract_limited": 17,
+    "domain_contract_limited": 11
+  },
+  "effectCounts": {
+    "not_executable": 1,
+    "limited_handler_all_definitions": 18
+  },
+  "contextDisposition": {
+    "count": 8,
+    "status": "authored_content_not_executable",
+    "next": "P1 closure audit and explicit fictional-content authoring decision; no real military occurrence rates, attack schedules, locations, or effects",
+    "contract": "context-only immutable fact/author reference; no direct state writes; optional zero allowed; fixed history unchanged"
+  },
+  "remaining": [
+    "actual catalogue and domain guards; P2 region/season profiles, P3 assets, P4 actions/health, P5 actors/probability",
+    "generic authorized fixture evidence is not actual source verification",
+    "dynamic reservations, partial effects, actor-specific view revision and durable replay",
+    "local admin concurrent resolver and causal/domain integration",
+    "native reproducibility and explicit approval; R6 closure audit"
+  ]
+}

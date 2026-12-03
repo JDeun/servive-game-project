@@ -39,3 +39,5 @@ U171/U172는 같은 집 창문의 상태를 actor마다 보관했다. 새 판본
 ## 6. 다음 / 종료 장부
 
 [종료 장부 v0.9](research-data/p1-research-closure-register-v0.9-2026-12-03.json) R3/R5 부분, R6 미완료. C5b에서 미지원19의 공통 domain/이관 판정, 동적 pause/cancel/resume 및 pending/revision 반례, 실제 도메인 자산/actor 권위와 격리된 합성 fixture의 간극을 우선 감사. 연구 모델의 검증된 한계와 실제 제품 개발에 넘길 사양을 분리하여 C6 종료 감사 전 승인/근거를 마련. 사용자 승인 전 56일/창작 가정/시간 해상도/실제 지역 및 확률/플레이 밸런스 미정. 기존 제품/이슈 및 연구 원본 유지. 신규 브랜치/PR 없음.
+
+**후속 U174:** [도메인 전이·동적 작업 수명159](159-domain-effect-and-dynamic-job-lifecycle-study.md) · [종료 장부 v0.10](research-data/p1-research-closure-register-v0.10-2026-12-03.json). 43개 제한 handler, context 8개 미실행, R6 미완료.
