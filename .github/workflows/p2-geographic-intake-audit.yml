@@ -1,0 +1,28 @@
+name: P2 official geodata intake and ADM2 audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u193-geodata-route-and-adm2-audit.py'
+      - 'experiments/u193-official-archive-intake.py'
+      - '.github/workflows/p2-geographic-intake-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded research geometry checker
+        run: python -m pip install --disable-pip-version-check 'numpy==2.2.6' 'shapely==2.1.2'
+      - name: Exercise original archive preflight fixtures
+        run: python 'experiments/u193-official-archive-intake.py' --self-test
+      - name: Check exact historical bytes and public provider pages
+        run: python 'experiments/u193-geodata-route-and-adm2-audit.py'

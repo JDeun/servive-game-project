@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "e91b9145a6773d7b147795585804c0eb5a12d1e1",
+  "status": "official_route_instructions_and_archive_preflight_prepared_adm2_diagnostic_pending",
+  "sourcePins": {
+    "reg": {
+      "path": "docs/research-data/p1-research-closure-register-v0.32-2026-12-03.json",
+      "blob": "b6b2279c7a56e93c34cefc0d6f7aaaf36ec38277"
+    },
+    "prior": {
+      "path": "docs/180-geographic-source-access-and-boundary-quality-results.md",
+      "blob": "d808dc397ca0304e25da5d08ad88163f9d542a32"
+    },
+    "evidence": {
+      "path": "docs/research-data/p2-geographic-source-admission-results-v0.1-2026-12-03.json",
+      "blob": "6d663c82c326e74dac4439b552a23f830f6228b5"
+    },
+    "contract": {
+      "path": "docs/research-data/p2-geographic-source-admission-v0.1-2026-12-03.json",
+      "blob": "cca75a8b1efd30350ce8be7508b24dc37493d30c"
+    }
+  },
+  "sources": [
+    {
+      "id": "KR-BUILDINGS",
+      "portal": "https://www.data.go.kr/data/15083092/fileData.do",
+      "provider": "https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18",
+      "routeEvidence": "Official national standard dataset 15029175 describes VWorld and regional ZIP geometry. VWorld candidate landing link cross-referenced from public education metadata; direct web retrieval failed, no provider file confirmed.",
+      "format": "regional ZIP with SHP/SHX/DBF/PRJ and encoding/field documentation",
+      "rights": "KOGL1 from primary portal, not secondary mirror's CC0 label; specific file notices and provider route terms pending"
+    },
+    {
+      "id": "KR-REGISTER",
+      "portal": "https://www.data.go.kr/data/15044720/fileData.do",
+      "provider": "https://www.hub.go.kr/portal/opn/lps/idx-lgcpt-pvsn-srvc-list.do?opnLgcptTaskSeCd=03",
+      "routeEvidence": "Provider's current list includes active 건축물대장 표제부, data month 2026-10 and provision month 2026-11. Distinguish closed/deregistered ledger and total cover sheet. No download/purpose form submitted.",
+      "format": "original title-ledger archive plus column/PK mapping and version document; actual format not yet verified",
+      "rights": "Portal unrestricted label, HUB articles 15(2),(3),16(2) effective 2024-05-01 have use restrictions; explicit provider clarification and exact route needed"
+    },
+    {
+      "id": "KR-BUSINESS",
+      "portal": "https://www.data.go.kr/data/15083033/fileData.do",
+      "provider": null,
+      "routeEvidence": "Quarterly CSV official portal; direct archive href not found U192. Portal policy generally permits file downloads without login, specific link route may differ. Use official download UI; no hidden endpoint guesses.",
+      "format": "original regional CSV or ZIP, industry classification codes/codebook and reference period",
+      "rights": "Portal unrestricted label; file notices/third-party and combined release review pending; minimize names/contact data"
+    },
+    {
+      "id": "KR-SGIS",
+      "portal": "https://www.data.go.kr/data/15129688/fileData.do",
+      "provider": "https://sgis.mods.go.kr/view/newhelp/us_help_30_1",
+      "routeEvidence": "Ordinary administrative file description includes 2024 statistics and 2025 boundaries. Finer geography via SGIS data application/login and approval per official help; not required for initial general file unless explicitly selected. Do not automatically infer ordinary portal file needs login.",
+      "format": "general official boundary SHP/SHX/DBF/PRJ, codebook and source year; aggregate CSV only if necessary",
+      "rights": "Portal unrestricted label; distinct SGIS requested-data route has conditions, no application/terms acceptance. Suppressed counts stay unknown."
+    },
+    {
+      "id": "KR-DEM",
+      "portal": "https://www.data.go.kr/data/15059920/fileData.do",
+      "provider": null,
+      "routeEvidence": "Official portal instructs National Geographic Information Platform large-file transfer software. No installation or direct bulk download in CI. Actual tile version/type, datum and notices needed.",
+      "format": "original IMG/TIF and associated coordinate/vertical datum documentation and license",
+      "rights": "Portal unrestricted label; specific actual file terms unresolved"
+    }
+  ],
+  "rights": {
+    "portal": "https://www.data.go.kr/ugs/selectPortalPolicyView.do",
+    "hub": "https://www.hub.go.kr/portal/psg/idx-policy.do",
+    "hubEffective": "2024-05-01",
+    "hubQuestions": [
+      "Does the unrestricted dataset label apply to the actual title-ledger file acquired through HUB?",
+      "Is commercial modification, combination with ODbL-derived geometry and offline redistribution permitted, and what attribution/file notices are required?"
+    ],
+    "scope": "Request clarification from provider if specific route conditions conflict. No email sent, no assent or account action performed. Legal and combined actual artifact review pending.",
+    "metadataConflict": "Education mirror marks the same portal dataset cc-zero while primary portal marks KOGL1; do not rely on rehost metadata to relax the official primary terms.",
+    "provenance": "Per actual file, retain provider, canonical acquisition URL, dataset ID, filename, acquisition time, source snapshot and scope, SHA-256, exact license/notice and codebook. Never infer current geometry from metadata modification date."
+  },
+  "intake": {
+    "script": "experiments/u193-official-archive-intake.py",
+    "status": "prepared_native_fixture_pending",
+    "scope": "original file byte hash and safe bounded ZIP central-directory/sidecar inspection only; standalone file type preflight. No raw names, records, extracted members or actual GIS package; CRC and semantic schema/CRS/encoding/identity follow only after appropriate file receipt.",
+    "caps": {
+      "compressedBytes": 8589934592,
+      "declaredUncompressedBytes": 34359738368,
+      "entries": 20000
+    },
+    "requiredUserInput": "Official archive(s) and applicable codebook/conditions, not credentials. Select common civilian study scope and matching versions; no silent scope substitution."
+  },
+  "diagnostic": {
+    "script": "experiments/u193-geodata-route-and-adm2-audit.py",
+    "workflow": ".github/workflows/p2-geographic-intake-audit.yml",
+    "adm2": {
+      "url": "https://www.geoboundaries.org/data/snapshots/1c423398df24ddf6e730b116567d2181c9782778d0459c3f3b76ca2f9f12b6bc/gbOpen/KOR/ADM2/geoBoundaries-KOR-ADM2.geojson",
+      "sha256": "97f9064d72bc6a047d61eab951ba80036e22850b53dc6fc817ee21cff0f52a4f",
+      "metadataCount": 229
+    },
+    "scope": "Re-fetch pinned historical bytes and count even if metadata mismatches; aggregate valid geometry, IDs/names and normalized duplicate geometry. One source GET and two known public landing GETs, 30s each, 12MiB geometry/2MiB page cap; no download forms or provider bulk files.",
+    "status": "not_run_at_commit"
+  },
+  "remaining": [
+    "official file acquisition via authorized user-facing channels, exact source rights and supported common scope",
+    "ADM2 actual count/dedup diagnostic; no auto merge or source replacement",
+    "L1/L2 real region, same-area joins and independent quality; no real package",
+    "P2-A KMA original and full climate validation, P2-D special climate, P2-E; P3 blocked"
+  ]
+}

@@ -28,3 +28,5 @@
 
 ## 4. 진행 상태 및 다음
 실제 접근/구조 증거로 P2-B 부분 진전, 권리 원천 검토로 P2-C 부분 진전. **두 단계의 실제 완료 gate는 여전히 blocked.** 국내 공식 파일과 실제 동일 범위/시점/CRS/정답 결합·최종 권리 미완료. 사용자 제공 공식 archive 후보: [GIS건물통합정보](https://www.data.go.kr/data/15083092/fileData.do), [상가정보](https://www.data.go.kr/data/15083033/fileData.do), [표제부](https://www.data.go.kr/data/15044720/fileData.do), [SGIS 통계 및 경계](https://www.data.go.kr/data/15129688/fileData.do), [NGII DEM](https://www.data.go.kr/data/15059920/fileData.do). 실제 선택 지역 범위 및 판본/원본 권리 기록 필요. 파일/계정/키를 공개 저장소에 업로드하도록 요구하지 않음. 실제 geographic region package 0. P2-A/D/E 미완료 및 P1 R6/P3 보류. 연구 CI 전용 라이브러리 외 제품 의존성/코드 변경 없음. [장부 v0.32](research-data/p1-research-closure-register-v0.32-2026-12-03.json).
+
+**U193 후속:** [연구181](181-official-geodata-intake-and-adm2-count-audit.md) · [수신 계약](research-data/p2-geographic-intake-contract-v0.1-2026-12-03.json). 공식 원본 경로·부속권리 및 safe ZIP preflight, ADM2 같은 hash의 count 진단 준비. 실제 공식 원본 및 게이트/P3 미결.
