@@ -92,3 +92,5 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 **U169 현행 P1 종료 장부:** [v0.5](research-data/p1-research-closure-register-v0.5-2026-12-03.json). 선택지 가변 수/자발적 행동 범위 명확화이며 신규 실행 검증 없음.
 
 **U175 P1-C6 종료 감사:** [연구160](160-p1-closure-audit-and-handoff-study.md) · [종료 장부 v0.11](research-data/p1-research-closure-register-v0.11-2026-12-03.json). 종료 blocked; 반례 보완/native 재현/승인 전 동결 금지.
+
+**U177 Native 재현 및 기준선 검토:** [연구162](162-p1-native-validation-and-design-decision-study.md) · [종료 장부 v0.14](research-data/p1-research-closure-register-v0.14-2026-12-03.json). [CI #47037212750](https://github.com/JDeun/servive-game-project/actions/runs/47037212750) 성공, 12개 기존 연구 및 U176 175/175 실제 Node 재현. R4 제한 통과, R6 범위 승인 전 보류. 56일/혼합형 시간/8개 작성형 맥락은 연구 기준선 권고, 최종 확정 아님.
