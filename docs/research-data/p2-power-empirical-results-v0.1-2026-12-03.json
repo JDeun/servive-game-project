@@ -1,0 +1,409 @@
+{
+  "schemaVersion": "0.1",
+  "status": "actual_two_grid_UTC_comparison_pass_hourly_schema_unverified",
+  "basisCommit": "c3688e7109dd72464826ed3435b64e2f14b3752f",
+  "run": {
+    "id": 47052614067,
+    "jobId": 144068027046,
+    "url": "https://github.com/JDeun/servive-game-project/actions/runs/47052614067",
+    "conclusion": "success"
+  },
+  "sourceContract": {
+    "path": "docs/research-data/p2-power-empirical-study-contract-v0.1-2026-12-03.json",
+    "blob": "471142925a83f1e14d7ec044f71a3e9871406e00"
+  },
+  "acquisition": {
+    "eligible_daily_sites": 2,
+    "parser_fixture_selftest": "passed",
+    "raw_retained_or_published": false,
+    "source_records": [
+      {
+        "adjacent_pairs": 3652,
+        "bytes": 299767,
+        "days": 3653,
+        "header": {
+          "api": {
+            "name": "POWER Daily API",
+            "version": "v2.10.5"
+          },
+          "end": "20201231",
+          "fill_value": -999,
+          "sources": [
+            "MERRA2",
+            "POWER"
+          ],
+          "start": "20110101",
+          "time_standard": "UTC"
+        },
+        "http_status": 200,
+        "level": "daily",
+        "raw_published": false,
+        "sha256": "77b1c32535999cd71cf0ad6b594c5dcc34152a9324330ece1ac14adc0ae53e4d",
+        "site": "KR-CENTRAL-GRID",
+        "status": "candidate_complete_UTC_daily_series",
+        "units": {
+          "PRECTOTCORR": "mm/day",
+          "RH2M": "%",
+          "T2M_MAX": "C",
+          "T2M_MIN": "C",
+          "WS10M": "m/s"
+        },
+        "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MIN,T2M_MAX,PRECTOTCORR,RH2M,WS10M&community=RE&longitude=127&latitude=37.5&start=20110101&end=20201231&format=JSON&time-standard=UTC"
+      },
+      {
+        "adjacent_pairs": 3652,
+        "bytes": 299577,
+        "days": 3653,
+        "header": {
+          "api": {
+            "name": "POWER Daily API",
+            "version": "v2.10.5"
+          },
+          "end": "20201231",
+          "fill_value": -999,
+          "sources": [
+            "MERRA2",
+            "POWER"
+          ],
+          "start": "20110101",
+          "time_standard": "UTC"
+        },
+        "http_status": 200,
+        "level": "daily",
+        "raw_published": false,
+        "sha256": "eb872a78bc412f7a7f84710b4fce5d63fe0b87771dd97cda96fa1e54151383e2",
+        "site": "KR-SOUTH-GRID",
+        "status": "candidate_complete_UTC_daily_series",
+        "units": {
+          "PRECTOTCORR": "mm/day",
+          "RH2M": "%",
+          "T2M_MAX": "C",
+          "T2M_MIN": "C",
+          "WS10M": "m/s"
+        },
+        "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MIN,T2M_MAX,PRECTOTCORR,RH2M,WS10M&community=RE&longitude=129&latitude=35.5&start=20110101&end=20201231&format=JSON&time-standard=UTC"
+      },
+      {
+        "error_type": "KeyError",
+        "level": "hourly",
+        "reason": "'PRECTOT'",
+        "site": "KR-CENTRAL-GRID",
+        "status": "schema_unverified"
+      }
+    ],
+    "study": "U190"
+  },
+  "comparison": {
+    "status": "preliminary_UTC_grid_heldout_comparison",
+    "reports": [
+      {
+        "site": "KR-CENTRAL-GRID",
+        "trainingDays": 2922,
+        "holdoutDays": 731,
+        "reference": {
+          "wetFraction": 0.6936,
+          "wetSpell": 5.0198,
+          "drySpell": 2.24,
+          "wetLag1": 0.3559,
+          "tempAnomalyLag1": 0.7107,
+          "rainHumidityCorr": 0.3882,
+          "tempDailyChange": 1.7162,
+          "meanPrecip": 3.4428
+        },
+        "methods": [
+          {
+            "method": "independent",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0171,
+              "wetSpell": 1.6778,
+              "drySpell": 0.6437,
+              "wetLag1": 0.2812,
+              "tempAnomalyLag1": 0.7089,
+              "rainHumidityCorr": 0.2748,
+              "tempDailyChange": 0.8018,
+              "meanPrecip": 0.4234
+            },
+            "monthlyTempMaeC": 0.9623,
+            "invalidRows": 150,
+            "partitionReplay": true
+          },
+          {
+            "method": "joint_day",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.013,
+              "wetSpell": 1.441,
+              "drySpell": 0.6178,
+              "wetLag1": 0.2534,
+              "tempAnomalyLag1": 0.6936,
+              "rainHumidityCorr": 0.0343,
+              "tempDailyChange": 1.7227,
+              "meanPrecip": 0.2479
+            },
+            "monthlyTempMaeC": 1.0619,
+            "invalidRows": 0,
+            "partitionReplay": true
+          },
+          {
+            "method": "block_7",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0205,
+              "wetSpell": 0.5389,
+              "drySpell": 0.1307,
+              "wetLag1": 0.0539,
+              "tempAnomalyLag1": 0.052,
+              "rainHumidityCorr": 0.0328,
+              "tempDailyChange": 0.1671,
+              "meanPrecip": 0.5491
+            },
+            "monthlyTempMaeC": 1.1222,
+            "invalidRows": 0,
+            "partitionReplay": true
+          },
+          {
+            "method": "wet_dry_markov",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0325,
+              "wetSpell": 0.4606,
+              "drySpell": 0.2564,
+              "wetLag1": 0.0486,
+              "tempAnomalyLag1": 0.711,
+              "rainHumidityCorr": 0.0387,
+              "tempDailyChange": 1.8235,
+              "meanPrecip": 0.5198
+            },
+            "monthlyTempMaeC": 1.1221,
+            "invalidRows": 0,
+            "partitionReplay": true
+          },
+          {
+            "method": "conditional_knn",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0219,
+              "wetSpell": 0.7305,
+              "drySpell": 0.1545,
+              "wetLag1": 0.0698,
+              "tempAnomalyLag1": 0.07,
+              "rainHumidityCorr": 0.0458,
+              "tempDailyChange": 0.103,
+              "meanPrecip": 0.6169
+            },
+            "monthlyTempMaeC": 1.2567,
+            "invalidRows": 0,
+            "partitionReplay": true
+          }
+        ]
+      },
+      {
+        "site": "KR-SOUTH-GRID",
+        "trainingDays": 2922,
+        "holdoutDays": 731,
+        "reference": {
+          "wetFraction": 0.5869,
+          "wetSpell": 4.3333,
+          "drySpell": 3.0505,
+          "wetLag1": 0.4434,
+          "tempAnomalyLag1": 0.6922,
+          "rainHumidityCorr": 0.3668,
+          "tempDailyChange": 1.9219,
+          "meanPrecip": 4.0112
+        },
+        "methods": [
+          {
+            "method": "independent",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0342,
+              "wetSpell": 1.4078,
+              "drySpell": 1.2693,
+              "wetLag1": 0.3455,
+              "tempAnomalyLag1": 0.7165,
+              "rainHumidityCorr": 0.3037,
+              "tempDailyChange": 1.0604,
+              "meanPrecip": 0.7273
+            },
+            "monthlyTempMaeC": 1.132,
+            "invalidRows": 81,
+            "partitionReplay": true
+          },
+          {
+            "method": "joint_day",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0291,
+              "wetSpell": 1.4854,
+              "drySpell": 1.2715,
+              "wetLag1": 0.3569,
+              "tempAnomalyLag1": 0.7067,
+              "rainHumidityCorr": 0.0195,
+              "tempDailyChange": 1.8212,
+              "meanPrecip": 0.5078
+            },
+            "monthlyTempMaeC": 1.1825,
+            "invalidRows": 0,
+            "partitionReplay": true
+          },
+          {
+            "method": "block_7",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0226,
+              "wetSpell": 0.3226,
+              "drySpell": 0.3907,
+              "wetLag1": 0.0622,
+              "tempAnomalyLag1": 0.0548,
+              "rainHumidityCorr": 0.0281,
+              "tempDailyChange": 0.3117,
+              "meanPrecip": 0.801
+            },
+            "monthlyTempMaeC": 1.1958,
+            "invalidRows": 0,
+            "partitionReplay": true
+          },
+          {
+            "method": "wet_dry_markov",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.026,
+              "wetSpell": 0.2488,
+              "drySpell": 0.1912,
+              "wetLag1": 0.0158,
+              "tempAnomalyLag1": 0.6939,
+              "rainHumidityCorr": 0.0148,
+              "tempDailyChange": 1.7154,
+              "meanPrecip": 0.3598
+            },
+            "monthlyTempMaeC": 1.0764,
+            "invalidRows": 0,
+            "partitionReplay": true
+          },
+          {
+            "method": "conditional_knn",
+            "sequences": 4,
+            "errors": {
+              "wetFraction": 0.0315,
+              "wetSpell": 0.3051,
+              "drySpell": 0.557,
+              "wetLag1": 0.0921,
+              "tempAnomalyLag1": 0.0347,
+              "rainHumidityCorr": 0.0152,
+              "tempDailyChange": 0.1769,
+              "meanPrecip": 0.7145
+            },
+            "monthlyTempMaeC": 1.1747,
+            "invalidRows": 0,
+            "partitionReplay": true
+          }
+        ]
+      }
+    ],
+    "generatedSequences": 40,
+    "generatedDays": 29240,
+    "scope": "actual gridded reanalysis when supplied; UTC; not station observation or selected model; no raw data output"
+  },
+  "aggregate": [
+    {
+      "method": "independent",
+      "sequences": 8,
+      "errors": {
+        "wetFraction": 0.0257,
+        "wetSpell": 1.5428,
+        "drySpell": 0.9565,
+        "wetLag1": 0.3134,
+        "tempAnomalyLag1": 0.7127,
+        "rainHumidityCorr": 0.2893,
+        "tempDailyChange": 0.9311,
+        "meanPrecip": 0.5754
+      },
+      "monthlyTempMaeC": 1.0472,
+      "invalidRows": 231,
+      "allPartitionReplay": true
+    },
+    {
+      "method": "joint_day",
+      "sequences": 8,
+      "errors": {
+        "wetFraction": 0.0211,
+        "wetSpell": 1.4632,
+        "drySpell": 0.9447,
+        "wetLag1": 0.3052,
+        "tempAnomalyLag1": 0.7002,
+        "rainHumidityCorr": 0.0269,
+        "tempDailyChange": 1.772,
+        "meanPrecip": 0.3779
+      },
+      "monthlyTempMaeC": 1.1222,
+      "invalidRows": 0,
+      "allPartitionReplay": true
+    },
+    {
+      "method": "block_7",
+      "sequences": 8,
+      "errors": {
+        "wetFraction": 0.0216,
+        "wetSpell": 0.4308,
+        "drySpell": 0.2607,
+        "wetLag1": 0.0581,
+        "tempAnomalyLag1": 0.0534,
+        "rainHumidityCorr": 0.0305,
+        "tempDailyChange": 0.2394,
+        "meanPrecip": 0.6751
+      },
+      "monthlyTempMaeC": 1.159,
+      "invalidRows": 0,
+      "allPartitionReplay": true
+    },
+    {
+      "method": "wet_dry_markov",
+      "sequences": 8,
+      "errors": {
+        "wetFraction": 0.0293,
+        "wetSpell": 0.3547,
+        "drySpell": 0.2238,
+        "wetLag1": 0.0322,
+        "tempAnomalyLag1": 0.7025,
+        "rainHumidityCorr": 0.0268,
+        "tempDailyChange": 1.7695,
+        "meanPrecip": 0.4398
+      },
+      "monthlyTempMaeC": 1.0993,
+      "invalidRows": 0,
+      "allPartitionReplay": true
+    },
+    {
+      "method": "conditional_knn",
+      "sequences": 8,
+      "errors": {
+        "wetFraction": 0.0267,
+        "wetSpell": 0.5178,
+        "drySpell": 0.3558,
+        "wetLag1": 0.0809,
+        "tempAnomalyLag1": 0.0524,
+        "rainHumidityCorr": 0.0305,
+        "tempDailyChange": 0.14,
+        "meanPrecip": 0.6657
+      },
+      "monthlyTempMaeC": 1.2157,
+      "invalidRows": 0,
+      "allPartitionReplay": true
+    }
+  ],
+  "limits": [
+    "Positive precipitation threshold >0 inherited from U183 and may count drizzle; threshold sensitivity pending.",
+    "Two grids and two heldout years, 4 seeds per site/method, no spatial dependence assessment or independent station validation.",
+    "Mean of per-site seed-averaged absolute errors; not confidence intervals, actual forecast skill or nationwide representativeness.",
+    "Raw response not retained; exact response hashes differ between separate central requests; no claim the observations changed or byte-identical source reproduction.",
+    "Hourly request returned KeyError PRECTOT; prior handler did not preserve header/returned keys on schema failure. Cause unknown; no successful hourly source or KST grouping verified.",
+    "No actual disaster or physiological effects or special climate profile calibration."
+  ],
+  "recommendation": "Block_7 remains transparent baseline and conditional_knn contender; wet/dry Markov preserves wet spells but loses temperature autocorrelation. No final selection. Check full distribution, thresholds, multiple heldouts, KST and observations.",
+  "next": {
+    "primary": "Inspect actual hourly returned fields/units/source metadata with bounded one-request diagnostic, then build KST local-day inputs only after interval semantics and source support verified.",
+    "station": "Acquire official ASOS daily/hourly station archives and station histories via documented portal/API, no key or raw file available in current work. Retain original quality flags; request user-supplied official archives if direct permitted path fails.",
+    "parallel": "P2-B real geography/quality and P2-C rights remain required; P2-D special climate not activated; no P3."
+  }
+}

@@ -16,3 +16,5 @@
 
 ## 4. 다음 게이트
 기상청 관측소 일자료와 품질/지점 이력·원천 권리 확보, POWER 실제 통계 비교 및 KST day semantics, 별도 실제 지역 P2-B/P2-C, 특수 기후 P2-D 및 최종 P2-E. P2-A는 부분 진전, 완료 아님. 신규 세계관/제품 코드/의존성/브랜치/PR/이슈 없음. [장부 v0.27](research-data/p1-research-closure-register-v0.27-2026-12-03.json).
+
+**실제 U190 결과:** [연구176](176-power-empirical-comparison-results-and-hourly-schema-gap.md) · [집계 장부](research-data/p2-power-empirical-results-v0.1-2026-12-03.json). 실제 UTC 2격자 7306일, 40계열·29240 생성일, 복원 일치. Hourly PRECTOT schema 미확인, KMA 및 P2 게이트 보류.
