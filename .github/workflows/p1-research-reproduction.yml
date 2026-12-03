@@ -18,6 +18,9 @@ on:
       - 'experiments/u185-compound-item-use-constraint-*.json'
       - 'experiments/u186-local-functional-profile-binding-*.mjs'
       - 'experiments/u186-local-functional-profile-binding-*.json'
+      - 'experiments/u187-rolling-weather-worldview-*.mjs'
+      - 'experiments/u187-rolling-weather-worldview-*.json'
+      - 'docs/research-data/rolling-weather-worldview-contract-v0.1-2026-12-03.json'
       - 'docs/research-data/local-functional-profile-contract-v0.1-2026-12-03.json'
       - 'docs/research-data/world-environment-profile-contract-v0.1-2026-12-03.json'
 permissions:
@@ -64,7 +67,7 @@ jobs:
       - name: Reproduce pinned P2 profile and synthetic weather reports
         shell: bash
         run: |
-          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results' 'u184-civil-weather-water-state-audit:u184-civil-weather-water-state-results' 'u185-compound-item-use-constraint-study:u185-compound-item-use-constraint-results' 'u186-local-functional-profile-binding-study:u186-local-functional-profile-binding-results'; do
+          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results' 'u184-civil-weather-water-state-audit:u184-civil-weather-water-state-results' 'u185-compound-item-use-constraint-study:u185-compound-item-use-constraint-results' 'u186-local-functional-profile-binding-study:u186-local-functional-profile-binding-results' 'u187-rolling-weather-worldview-study:u187-rolling-weather-worldview-results'; do
             code="${pair%%:*}"
             expected="${pair#*:}"
             node "experiments/$code.mjs" > "$RUNNER_TEMP/$expected.json"

@@ -66,3 +66,5 @@ P2-01의 mode/worldview/region/calendar 참조 compiler와 U145의 graph, bindRo
 ## 5. 다음 단계
 
 P2-04: 고정 달력·외생 일반 기상과 rolling 생성 경계, 특수 창작 profile의 명시적인 입력 및 unknown/admissibility. 실제 기후 원천 보정/권리와 L1/L2는 별도 차단. P3에서 실제 유한 자산/시설/역할/인물 배정 및 기능 ledger, P4/P5에서 CSI typed effects·행동/예약/관측 연결, P6 실제 선택 차별성. [장부 v0.23](research-data/p1-research-closure-register-v0.23-2026-12-03.json). 신규 브랜치/PR/이슈/제품 코드/외부 의존성 없음. 최종 세계관·지역·기간·제품 승인 미결.
+
+**U187 P2-04:** [장기 기상·세계관 입력 연구172](172-rolling-weather-calendar-and-worldview-admission-study.md) · [계약](research-data/rolling-weather-worldview-contract-v0.1-2026-12-03.json) · [장부 v0.24](research-data/p1-research-closure-register-v0.24-2026-12-03.json). 기존 실제 함수 재사용, 19/19 격리 검증, 4개 장기 계열/15개 비활성 후보 비교. 실제 기상/특수 기후/월드 미생성, U186 native 26/26 확인.
