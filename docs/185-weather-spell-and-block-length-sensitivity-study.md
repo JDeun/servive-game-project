@@ -10,3 +10,5 @@
 
 ## 3. 종료 경계
 실증 결과에서 후보의 장단점 및 remaining gaps 평가. 특수 기후 입력의 명시적 저작 및 관측 원천/권리 검수는 별도. 실제 KMA, 국내 GIS 원본 및 combined distribution, P2-E 및 P1 R6 미결. P3 보류, 신규 제품 코드·외부 의존성·브랜치·PR·이슈 없음. [장부 v0.37](research-data/p1-research-closure-register-v0.37-2026-12-03.json).
+
+**U195 실제 결과:** [연구186](186-weather-spell-block-comparison-results-and-selection-boundary.md) · [결과](research-data/weather-spell-comparison-results-v0.1-2026-12-03.json). 6격자×2기간 240계열/175,320일, 7/7, 비유효0/복원일치. 1mm 비교 기준 및 14일 잠정 후보, 외부 기간/독립 관측과 특수 기후 값 승인 및 P2 데이터/권리 게이트 미결.
