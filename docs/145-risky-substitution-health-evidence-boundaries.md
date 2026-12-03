@@ -1,6 +1,8 @@
 # U158 — 위험한 대체 섭취와 건강 경과의 근거·적용 범위
 
-2026-12-03 KST. 사용자 요청의 목적은 생존게임에서 자원 부족에 대한 행동과 결과의 가능성을 넓히는 것이다. 이 문서는 [공통 정책144](144-general-survival-possibility-and-choice-contract.md)와 [잔류·대체 섭취 원고](scenarios/u158-shelter-endurance-and-risky-substitution-scenes.md)의 좁은 사실 구분을 확인한다. 현실의 섭취 방법·안전 판정·치료 지침을 만드는 작업은 아니다.
+**U159 적용:** 고정 잔류 원고는 폐기하고 좁은 사실 근거와 게임 추상화의 한계만 보존한다.
+
+2026-12-03 KST. 사용자 요청의 목적은 생존게임에서 자원 부족에 대한 행동과 결과의 가능성을 넓히는 것이다. 이 문서는 [공통 정책144](144-general-survival-possibility-and-choice-contract.md)와 [D27 설계](146-fixed-macro-world-and-procedural-survival-architecture.md)의 좁은 사실 구분을 확인한다. 현실의 섭취 방법·안전 판정·치료 지침을 만드는 작업은 아니다.
 
 F는 공식 자료에서 확인한 내용, I는 설계에 대한 해석, H는 게임의 작성안이다. 자료가 게임의 발병 확률·생존 가능 시간·특정 원천의 안전성을 검증했다는 뜻으로 사용하지 않는다. 기존 [53 건강/기능](53-health-injury-illness-hygiene-and-recovery-study.md), [47 보관/품질](47-food-decay-tools-and-faction-governance-study.md), [54 환경](54-cbrn-environmental-hazards-and-outbreak-response-study.md)의 경계를 유지한다.
 

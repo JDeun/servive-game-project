@@ -1,27 +1,10 @@
-# U158 — 모든 생존 요소의 가능성, 정보 사용 방식과 남아서 버티는 선택
+# U158 / U159 — 모든 생존 요소의 가능성과 행동 생성 계약
 
-2026-12-03 KST. 기준 main `5cee9c8230cb1653c84636fdf83f04d0a7af1d57`. 싱글플레이 턴제 기획·시나리오 개정이며 제품 코드 변경은 없다.
-
-## 1. 사용자 교정과 현재 읽기 기준
-
-사용자는 배터리와 물이 **전체 생존 요소에 적용해야 할 가능성의 예시**라고 정정했다. 라디오 같은 정보 수단도 상시 켜기, 원할 때 불규칙하게 켜기, 정한 상황·주기에만 켜기를 선택할 수 있으며, 그 기준의 근거와 정보량·누락·왜곡까지 고려해야 한다. 자원이 없다는 이유로 외출을 강제해서는 안 된다. 남아서 버티기·대안 탐색·도움 요청·위험한 대체 섭취 등이 가능하고, 질병이 생기지 않거나 아픈 채 버티다 실제 구조를 받아 살아남는 경로도 있어야 한다.
-
-U157은 전원과 물 다툼의 결과를 구체화했지만, 그 대표 예를 전체 행동에 적용한 것처럼 설명하고 부족의 후속을 외출에 치우쳐 보여 주었다. **현재 원고는 U155의 기본 생존 장면 + [142 통합 순서](142-integrated-survival-scenario-composition.md) + U156 모듈 + [143 확률·전원](143-energy-opportunity-cost-and-probabilistic-consequences.md)에 이 문서와 U158 두 원고를 적용한 판본이다.** 적용 범위·잔류 선택·정보 정책이 좁게 읽히는 부분에는 U158이 우선한다. 기존 U152~U157 파일은 당시 입력과 해시를 보존한다.
-
-| 현재 문서 | 역할 |
-|---|---|
-| **144, 이 문서** | 모든 주제에 공통 적용할 가능성·행동·확률·지속 결과, 정보 정책의 근거, 부족 시 잔류와 대안, 정확한 본편 연결 |
-| [정보 사용 원고](scenarios/u158-information-use-policy-scenes.md) | INF-S01~03: 사용 정책 선택, 정보량/누락/왜곡의 다른 결과, 상황 변화 뒤 재평가 |
-| [잔류·대체 섭취 원고](scenarios/u158-shelter-endurance-and-risky-substitution-scenes.md) | END-S01~03: 외출 없이 버티는 행동, 실제 위험 원천의 사용, 증상/후속 도움/대피·기간 생존 |
-| [좁은 근거 확인145](145-risky-substitution-health-evidence-boundaries.md) | 물의 원천·식품 상태·관측 증상·발병/경과를 구분할 공식 근거와 설계 해석의 경계 |
-| [U158 작성 장부](research-data/u158-general-possibility-authoring-manifest-2026-12-03.json) | 28주제 적용표, 새 원고와 앵커, 정보 정책·근거·경과 경로의 구조화 기록 |
-| [정적 검수](research-data/u158-general-possibility-review-2026-12-03.json) | 참조/보존/선택행/경로의 대조와 미실행 범위 |
-
-이 개정은 새 D-ID·플랫폼·엔진·제품 개발 재개를 정하지 않는다. U21 동결, D24 농어업/축산 생산 제외, D25 기능 추상화, D26 회차 지역 고정, U87 돌봄 편중 방지와 [16 종료 정책](16-termination-policies.md)을 유지한다.
+**[D27](146-fixed-macro-world-and-procedural-survival-architecture.md) 적용:** 고정 원고·장면 삽입 순서·작성 manifest를 폐기하고 사용자 교정의 공통 행동·확률·정보 정책·잔류와 대안 원칙을 상태 기반 Action/Outcome Registry의 입력으로 보존한다. [이전 U158 판본](https://github.com/JDeun/servive-game-project/blob/41aa3d7681a651dc8c907c940fb54043614f9465/docs/144-general-survival-possibility-and-choice-contract.md) · [이전 28영역 감사](https://github.com/JDeun/servive-game-project/blob/41aa3d7681a651dc8c907c940fb54043614f9465/docs/141-prior-research-to-scenario-coverage-audit.md). 수치 및 실제 구현 미완료.
 
 ## 2. 모든 요소에 같은 질문을 적용한다
 
-대상별 규칙은 **공통 행동 계약 → 기능군/상황별 기본값 → 실제 개체/인물의 예외 → 현재 세계와 개인 지식**으로 연결한다. 이는 [77 전체 카탈로그 행동](77-catalogue-wide-action-coverage-study.md)의 상속·위임·미정 구조를 생존 장면 전체에 적용하는 방식이다. 공통 적용은 모든 물건에 모든 기능을 주거나 각 요소마다 독립 주사위를 한 번씩 굴린다는 뜻이 아니다.
+대상별 규칙은 **공통 행동 계약 → 기능군/상황별 기본값 → 실제 개체/인물의 예외 → 현재 세계와 개인 지식**으로 연결한다. 이는 [77 전체 카탈로그 행동](77-catalogue-wide-action-coverage-study.md)의 상속·위임·미정 구조를 상태 기반 전체 행동 생성에 적용하는 방식이다. 공통 적용은 모든 물건에 모든 기능을 주거나 각 요소마다 독립 주사위를 한 번씩 굴린다는 뜻이 아니다.
 
 | 작성할 질문 | 원고에 필요한 내용 |
 |---|---|
@@ -37,7 +20,7 @@ U157은 전원과 물 다툼의 결과를 구체화했지만, 그 대표 예를 
 
 ### 2.1 확률이 들어가는 지점
 
-1. **세계와 실제 상태:** 회차 초기 배분·외생 분기는 해당 작성 계약에서 정한다. 일단 존재하는 물건/오염·파손·관계 이력은 관찰할 때마다 다시 생성하지 않는다.
+1. **세계와 실제 상태:** 거시 연표는 D27에 따라 불변이며 지역 조건·초기 배분·국지 사건 기회만 변주한다. 일단 존재하는 물건/오염·파손·관계 이력은 관찰할 때마다 다시 생성하지 않는다.
 2. **사건 기회:** 실제 시간·장소·행위자가 만든 기회에서 발생 여부와 유형을 선택한다. 아무 일 없이 지나는 결과도 가능하다. 집에 있어도 세계와 다른 인물은 진행한다.
 3. **행동 결과:** 선택한 행동과 현재 상태에 맞는 결과 묶음을 고른다. 부분 성공, 새로운 부담 없이 완료, 일부 손실, 심각한 피해 등이 가능하며 유효 후보가 상황마다 다르다.
 4. **후속 경과:** 원래 사건의 결과가 나중에 드러나거나 새로운 상황·지원·행동에 따라 경과가 바뀐다. 이미 뽑은 발병 결과를 매 턴 취소/재발시키는 방식은 쓰지 않는다.
@@ -60,10 +43,10 @@ U157은 전원과 물 다툼의 결과를 구체화했지만, 그 대표 예를 
 | **현재 장소의 대안 찾기** | 이미 접근 가능한 물건/공간을 확인·전용·수리하거나 다른 기능을 사용. 별도 외출 없이도 실제 시간·재료·불확실성이 있음 |
 | **타인에게 요청·교환·전달 받기** | 접촉·통신·시간·상대 동의/여력·실제 물류를 사용. 플레이어가 나가지 않아도 상대의 비용은 발생. 부탁=수락=전달로 합치지 않음 |
 | **위험한 대체 사용·섭취** | 실제 원천의 사용량과 남은 몫, 기능/영양·수분 관련 작성 효과, 새로운 노출·지연 경과를 구별. 위험 원천의 존재와 사용 가능성이 전제 |
-| **무단 확보·강압 등 기존 극단 행동** | 해당 장면에서 실제 실행 가능한 의도와 상대 피해·반응·관계 이력으로 처리. 사회적 금지를 물리 불가능으로 일괄 바꾸거나 성공 보상을 보장하지 않음 |
+| **무단 확보·강압 등 기존 극단 행동** | 현재 상태에서 실제 실행 가능한 의도와 상대 피해·반응·관계 이력으로 처리. 사회적 금지를 물리 불가능으로 일괄 바꾸거나 성공 보상을 보장하지 않음 |
 | **외출·이주·대피 시도** | 실제 경로·이동·짐·현재 노출·귀환/인계 비용을 쓰는 대안. 부족의 자동 후속이 아니며 실패/부분 성공/새 기회도 가능 |
 
-위 계열을 모든 장면에 항상 일곱 버튼으로 표시하지 않는다. 현재 알려진 대안과 불확실한 확인 시도는 제공하되 숨은 자산을 메뉴로 누설하지 않는다. 할 수 있는 행동이 적거나 생존 가능한 경로가 없는 상태도 존재할 수 있다. 그때도 엔진이 플레이어 대신 위험한 섭취·공격·외출을 선택하지 않는다.
+위 계열을 모든 상태에 항상 일곱 버튼으로 표시하지 않는다. 현재 알려진 대안과 불확실한 확인 시도는 제공하되 숨은 자산을 메뉴로 누설하지 않는다. 할 수 있는 행동이 적거나 생존 가능한 경로가 없는 상태도 존재할 수 있다. 그때도 엔진이 플레이어 대신 위험한 섭취·공격·외출을 선택하지 않는다.
 
 **버티기에는 작중 시간과 재평가 지점이 있다.** 사용자가 선택한 대기 구간이 끝나거나 실제 관측 가능한 중요한 변화가 생기면 현재 선택을 다시 판단한다. 규칙을 정했다는 이유로 체력이 낮아졌을 때 먹지 않기로 한 음식을 자동으로 먹거나 외출하지 않는다. 반대로 메뉴를 오래 읽는 현실 시간을 굶주림이나 방전으로 바꾸지 않는다.
 
@@ -140,79 +123,41 @@ IP-PERIODIC과 IP-TRIGGERED는 사용자가 말한 ‘정해진 상황이나 주
 
 먹지 않고 계속 버티는 경로도 같은 공통 시계를 쓴다. 섭취를 했다는 이유로 항상 나쁜 결과를 주거나, 거절했다는 이유로 구조를 보상하지 않는다. 아픈 사람이 실제 인계·대피를 완료했다면 생존 종료가 가능하며, 대피 후의 완치나 평생 안전까지 의미하지 않는다. 한 사람이 살아남았다고 동행자·아이·동물의 결과를 복사하지 않는다. 마감에 실제 이동 중이며 살아 있으면 기존 `SURVIVED_IN_TRANSIT`이고, 일반 마감 생존은 `SURVIVED`, 유효 대피 완료는 `EVACUATED`, 건강0은 `DEAD`, 명시적 회차 중단은 `ABANDONED`다.
 
-## 7. 기존 28주제 전체의 적용 위치
 
-주제 ID는 [141](141-prior-research-to-scenario-coverage-audit.md)의 분모를 그대로 쓴다. 141의 U155 당시 ‘없음/일부’ 평가는 당시 이력이며 현재 상태로 재인용하지 않는다. 아래 CAH/COM/EME는 142가 연결한 U156 원고, INF/END는 이번 원고다. 각 행의 확률 대상은 현재 실제 기회에서만 적용하며 구체 계수는 H다.
+## 7. 28개 주제의 상태 기반 커버리지
 
-| ID·주제 | 가능한 행동·보류 | 확률을 적용할 대상 | 확정해 남길 변화 | 후속·대표 원고 |
+기존 U158 행동/결과/상태와 U156의 선행 연구 참조를 결합한다. 28개 주제의 규칙 후보이며 실제 전체 구현/확률 확정이 아니다. 미정31규칙/1119칸 유지.
+
+| 주제 | 행동 후보 | 불확실한 결과 | 상태·비용 보존 | 선행 근거 |
 |---|---|---|---|---|
-| **COV01 인물·시작·기능** | 현재 물건으로 이탈, 일부 회수, 남겨두기, 도움 요청 | 회수의 발견·지연·도움·손상, 실제 지원 반응 | 시작 기능·소유·위치와 실제 회수·시간 | 이후 운반·작업·동행. EME-S01, CAH-S01 |
-| **COV02 준비·예산·다회차** | 준비형 구성 선택·일부 구매 포기, 채택한 무예고 시작 | 채택된 초기 배분과 본편의 유효 기회·결과 | 이미 확정한 지출·공간·무게·초기 실물은 재추첨하지 않음 | 실제 사용/부재의 복기. 142 §3.3, [29](29-progression-economy-and-replay-study.md) |
-| **COV03 가방·하중** | 재배치·분담·짐 축소·잔류·다른 가방 사용 | 실제 운반의 지연·손상·부상, 분담 수락/거절 | 같은 물건의 위치·형상·무게·현재 손/이동 기능 | 이동과 다음 작업. EME-S01/S04/S06, U155-DC-S02 |
-| **COV04 탐색·안개·지식** | 직접 확인·전언·기존 지식 사용·확인 보류 | 미확인 대상 발견/놓침, 새 보고 도달/누락 | 실제 재고와 개인의 확인 시각/범위 분리 | 과거에 본 길의 현재 상태 재판단. COM-S01, INF-S02, U155-W03-S01 |
-| **COV05 도로·지형·접근** | 통과·우회·이동 방식 변경·대기·현재 장소 잔류 | 실제 새 경로 사건의 지연·중단·피해 | 현재 연결·차단·진행 거리·위치·소모 | 귀환/다음 시간창·재계획. EME-S04, U155-W01-S06/S13 |
-| **COV06 차량·연료·서비스** | 운행·정차/대기·하역·차량을 두고 보행 | 실제 고장·경로 사건·탑승 협의 | 연료/전원·좌석·화물·각자의 현재 위치 | 다음 운행·회수·보행/잔류. EME-S04 |
-| **COV07 거처·수용·이주** | 현재 거처 유지·기능 축소·보수·다른 자리 요청·이동 | 배정/협의·현재 공간의 손상·접근 변화 | 자리·사용권·기능·재고·미완료 작업 | 수면·보관·동물 수용. CAH-S02, END-S01/S03, U155-W01-S02/S08/S14 |
-| **COV08 물·용기·용도** | 배분·절약·섭취 연기·요청·현재 대안·위험 섭취·외출 | 확보/이전/유출의 결합 결과, 노출 뒤 미발병/질환 등 | 원천·용기·실제 사용/이전/유출·노출 이력 | 몸·생활용수·잔류/도움. END-S01, COM-S04, 143 §4 |
-| **COV09 음식·부패·냉장** | 현재 음식 사용·보류·배분·폐기·사료/손상 식품 사용·요청 | 실제 식품 사용과 이후 건강/관측, 운반·작업 결과 | 같은 lot의 보관·소비·남은 양과 원래 배분 대상 | 허기·기능·동물 몫·다음 끼니. END-S02, EME-S03 |
-| **COV10 부상·질환·기능** | 휴식·제한된 활동·지원/대리 요청·외출 없이 버팀 | 작성된 발병·호전·지속·악화와 실제 지원 | episode·현재 증상/기능·사용품·지원·시간 | 아픈 채 생존/실제 대피/건강 변화. END-S03, CAH-S03, [53](53-health-injury-illness-hygiene-and-recovery-study.md) |
-| **COV11 위생·폐기물·잔해** | 정리·분리·이송·작업 연기·자리 변경·요청 | 실제 작업/처리 접근·노출의 후속 결과 | 쓴 물/시간, 폐기물·물건·잔해의 위치 | 수면 공간·다른 작업·몸. CAH-S04. 미실행 즉시 전원 발병 금지 |
-| **COV12 사계절·피복·젖음** | 피복 배분·건조·장소/작업 시각 변경·그대로 버팀 | 작성된 기상 변화와 실제 노출/작업의 결과 | 이미 젖은 상태·피복·거처 기능·노출 시간 | 다음 수면·이동·보관·몸. [139](139-korean-seasons-and-survival-pressure-contract.md), U155-W01-S11 |
-| **COV13 수면·휴식·경계** | 잠·짧은 휴식·경계·교대 요청·청취 중단 | 수면 중 실제 사건·각성·교대 수락/미이행 | 실제 수면·담당자·가동 구간 | 피로·놓친 정보·다음 활동. INF-S01, U155-W01-S07/S15/S16. 잠=도난 고정 금지 |
-| **COV14 정신 상태·기억·표현** | 받은 정보 재검토·새 확인·휴식·계획 유지/변경 | 새 실제 관측/대화에서 해석·반응·기억 차이 | 실제 겪은 사건·받은 기록·선택의 이력 | 의심·질문·판단의 변화. INF-S02, [24](24-psychological-state-and-adaptive-presentation.md). 불안으로 강제 폭력/섭취 실행 금지 |
-| **COV15 아이·가족·돌봄** | 직접 담당·인계 요청·동반·역할 재배분·외출 연기 | 실제 지원 수락·도착 지연·부분 수행·필요 변화 | 각자의 위치·기능·동의·시간·사용품 | 담당 공백·놓친 수령·이후 이동. CAH-S01/S03, END-S03 |
-| **COV16 동물·유대·지원** | 동반 잔류·실제 위탁·먹이 배분·통로 대기/우회 | 동물 반응·수용·도움·접근 결과 | 같은 개체·위치·보호 관계·먹이·지원 기능 | 이동·거처·돌봄·유대. CAH-S02/S05, END-S02. 자동 공격/감동 보상 금지 |
-| **COV17 기기·전원·연락** | 상시/수동/주기/상황 사용·끄기·충전/대여 요청·버팀 | 실제 연결·수신·응답·확보 기회 | 기기별 가동·전원·호환·송수신 시각 | 후일 조명/연락·다른 수단·잔류/외출. INF-S01/S03, COM-S01~04 |
-| **COV18 방송·소문·왜곡** | 청취·원문 대조·되묻기·정정/전언·확인 보류 | 수신 누락·전언 변형·해석·정정 도달 | 원문/원출처·실제 받은 조각·전달 시각 | 다른 믿음·계획·이동·손실. INF-S02, [44](44-communications-radio-and-rumor-study.md). 반복≠독립 확증 |
-| **COV19 무기·도구·보호구** | 휴대·사용·넘김·보관 제안·회피/저항·사용 보류 | 행위별 이탈·부상·이전·손상/유출의 결합 결과 | 실제 소유·사용량·손상·위치·피해 | 이후 작업/수리/보호와 관계. EME-S02/S05/S06, 143 |
-| **COV20 자율 NPC·강압·세력** | 요청·거절·거래·회피·협박·약탈·반환·협력 | 실제 목적·필요·기억·관계에 따른 반응/행동 | 실제 이전·피해·목격·약속·각자의 지식 | 도움·이탈·경계·다른 사람의 부족. COM-S05, EME-S02, [41](41-coercion-betrayal-and-cost-of-survival-study.md) |
-| **COV21 선택적 직접 대화** | 고정 선택·질문·재확인·제안·중단 | 상대 답변·거절·오해·협의의 실제 결과 | 말과 실제 동의/이행 분리 | 새 정보·계획 변경·변화 없음. COM-S05, INF-S02. LLM이 물자/권한 생성 금지 |
-| **COV22 환경·복합 위험·유행** | 일부 공간 이용 중단·기능 축소·확인/지원 요청·이동 | 실제 노출·질환·관측·지원의 작성 결과 | 위험 상태·노출·episode·제한 공간·개인 지식 | 몸·남은 자리·수면·잔류/이동. EME-S05, END-S03, [54](54-cbrn-environmental-hazards-and-outbreak-response-study.md) |
-| **COV23 수리·전용·회수** | 검사·수리·다른 용도·해체·작업 중단·그대로 유지 | 정의된 작업의 부분 회복·완료·중단·손실 | 원본·입력·산출·손실·중간 상태·시간 | 가방·피복·공간·다음 기능. EME-S06, [75](75-item-repurposing-and-opportunity-cost-study.md)~[80](80-material-component-resource-lineage-study.md) |
-| **COV24 유한 자연 획득** | 실제 후보 확인/시도·포기·기존 재고·요청 | 유한 대상의 발견/미발견·접근·확보/운반 | 대상 잔량·위치·소모·진행 | 끼니·시간·몸·다음 선택. EME-S07. 수렵 세부는 후보이며 D24 생산 제외 유지 |
-| **COV25 유한 공급·배분·가치** | 배급 대기·현재 재고로 버팀·분배·거래·요청·무단 확보 | 실제 배분/협의/운반의 좋은·중립·나쁜 결과 | 같은 packet/재고의 인수·이전·잔량 | 각자의 다음 필요·관계·가용량. END-S02, EME-S03. 확정 거시 분기 재추첨 금지 |
-| **COV26 서비스·접근·권한** | 요청·담당/시간 협의·기다림·현재 기능으로 버팀 | 실제 제공자 수락·지연·부분 제공·중단 | 예약·담당·접근·실제 제공·소모 | 기다린 비용과 실제 지원만 반영. CAH-S03, COM-S05, END-S03 |
-| **COV27 거시 세계·시계·종료** | 잔류·휴식·도움받아 이동·실제 대피·계속 생존·명시적 중단 | 현재 국지 기회와 실제 행동 결과 | 같은 시계·거시 분기·마감·건강·실제 대피 완료 | [16](16-termination-policies.md)의 종료. 결말 코드를 별도 추첨하지 않음. END-S03 |
-| **COV28 감정·작은 목표·복기** | 약속 이행·반환·함께 있음·목표 변경/포기 | 실제 후속 접촉과 반응의 변주 | 살아남은 과정·피해·놓친 일·당시 알던 것 | 같은 생존에도 다른 비용/기억. 142 §6~7, U155 결말. 감동 보상 추첨·작은 목표 실패=생존 실패 금지 |
+| **COV01 인물·시작·기능** | 현재 물건으로 이탈, 일부 회수, 남겨두기, 도움 요청 | 회수의 발견·지연·도움·손상, 실제 지원 반응 | 시작 기능·소유·위치와 실제 회수·시간 | U30/U31 사용자 제안; 구체 프로필은 H. [30 §2](30-character-background-and-container-study.md)의 배경/실제 기능/필요/소유 분리, [64 DL01](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md)·[66 DL02~05](66-domestic-support-seasonal-access-and-start-context-study.md)의 준비 A·경보 B·일상 C·진행 중 세계 D, [73 C06](73-concept-coverage-and-research-closure-audit.md) |
+| **COV02 준비·예산·다회차** | 준비형 구성 선택·일부 구매 포기, 채택한 무예고 시작 | 채택된 초기 배분과 본편의 유효 기회·결과 | 이미 확정한 지출·공간·무게·초기 실물은 재추첨하지 않음 | D03/D05/D14/D16/D19 사용자 방향; D06 재추첨은 검토안. [01 §3.2·§4](01-concept-baseline.md), [02 §2·§3](02-systems-design.md), [29 §2·§3·U74](29-progression-economy-and-replay-study.md). [10 §9](10-game-mechanics.md)의 고정 예산은 이전 실험값 |
+| **COV03 가방·하중** | 재배치·분담·짐 축소·잔류·다른 가방 사용 | 실제 운반의 지연·손상·부상, 분담 수락/거절 | 같은 물건의 위치·형상·무게·현재 손/이동 기능 | D03/D14/D19 사용자 방향, 개인별 한계와 가방별 차이는 U30/U31/U61의 구체화 H. [02 §3.1~3.4](02-systems-design.md), [30 §3](30-character-background-and-container-study.md), [32 §3·U61](32-condition-dependent-load-study.md) |
+| **COV04 탐색·안개·지식** | 직접 확인·전언·기존 지식 사용·확인 보류 | 미확인 대상 발견/놓침, 새 보고 도달/누락 | 실제 재고와 개인의 확인 시각/범위 분리 | D02/D11 사용자 방향, U14 생활권 안개 검토안, D26 회차 지역 고정. [27 §2·§4·U103](27-location-data-and-exploration-study.md), [10 §7](10-game-mechanics.md), [121 §1~2](121-first-scenario-catalogue-scope-and-finite-manifest-study.md) |
+| **COV05 도로·지형·접근** | 통과·우회·이동 방식 변경·대기·현재 장소 잔류 | 실제 새 경로 사건의 지연·중단·피해 | 현재 연결·차단·진행 거리·위치·소모 | D04/D08 사용자 방향. [57 §1~4](57-road-terrain-and-environment-catalogue-study.md)의 유형/현재 노면/모드 분리, [61](61-fictional-interior-space-abstraction-study.md)의 가상 내부 연결, [139 §5](139-korean-seasons-and-survival-pressure-contract.md) |
+| **COV06 차량·연료·서비스** | 운행·정차/대기·하역·차량을 두고 보행 | 실제 고장·경로 사건·탑승 협의 | 연료/전원·좌석·화물·각자의 현재 위치 | 이동수단은 D04의 구체화 후보 H. [51 §4](51-shelter-mobility-and-relocation-study.md), [56 §4](56-building-facility-and-vehicle-catalogue-study.md), [74 OP04~06](74-facility-vehicle-state-and-catalogue-binding-study.md)의 상태·접근·연료/전원·실제 사용 |
+| **COV07 거처·수용·이주** | 현재 거처 유지·기능 축소·보수·다른 자리 요청·이동 | 배정/협의·현재 공간의 손상·접근 변화 | 자리·사용권·기능·재고·미완료 작업 | D04/D15 사용자 방향. [51 §3·§5](51-shelter-mobility-and-relocation-study.md), [56 §2~3](56-building-facility-and-vehicle-catalogue-study.md), [65 §4](65-care-conflict-shelter-access-and-compound-disaster-study.md), [71 RP01~06](71-regional-recovery-relocation-and-finite-goals-study.md) |
+| **COV08 물·용기·용도** | 배분·절약·섭취 연기·요청·현재 대안·위험 섭취·외출 | 확보/이전/유출의 결합 결과, 노출 뒤 미발병/질환 등 | 원천·용기·실제 사용/이전/유출·노출 이력 | D03/D15/D17 사용자 방향의 구체화. [23 §3~4](23-survival-character-and-items-study.md), [49 §4](49-item-taxonomy-and-abstraction-study.md), [139 §6.1](139-korean-seasons-and-survival-pressure-contract.md) |
+| **COV09 음식·부패·냉장** | 현재 음식 사용·보류·배분·폐기·사료/손상 식품 사용·요청 | 실제 식품 사용과 이후 건강/관측, 운반·작업 결과 | 같은 lot의 보관·소비·남은 양과 원래 배분 대상 | U43/U44 사용자 연구 방향, D25 냉장 기능 추상화. [46](46-context-dependent-resource-value-study.md), [47 §1](47-food-decay-tools-and-faction-governance-study.md), [70](70-functional-equipment-abstraction-and-improvised-protection-study.md) |
+| **COV10 부상·질환·기능** | 휴식·제한된 활동·지원/대리 요청·외출 없이 버팀 | 작성된 발병·호전·지속·악화와 실제 지원 | episode·현재 증상/기능·사용품·지원·시간 | D23 피해/사망 방향, U50 건강 연구 후보. [53 §2~6](53-health-injury-illness-hygiene-and-recovery-study.md), [50](50-item-distribution-medical-and-supply-study.md)의 현재 재고·서비스/접근 분리 |
+| **COV11 위생·폐기물·잔해** | 정리·분리·이송·작업 연기·자리 변경·요청 | 실제 작업/처리 접근·노출의 후속 결과 | 쓴 물/시간, 폐기물·물건·잔해의 위치 | C02 최소 연구안 H. [63 §3](63-concept-coverage-and-household-daily-life-study.md), [66 §3](66-domestic-support-seasonal-access-and-start-context-study.md), [67 §4/P02~04](67-minimum-care-and-household-sanitation-scope-study.md), [73 CV01~03](73-concept-coverage-and-research-closure-audit.md) |
+| **COV12 사계절·피복·젖음** | 피복 배분·건조·장소/작업 시각 변경·그대로 버팀 | 작성된 기상 변화와 실제 노출/작업의 결과 | 이미 젖은 상태·피복·거처 기능·노출 시간 | U03 및 U155 사용자 요구, D08/D17·D25의 최소 기능. [52](52-world-time-weather-sleep-and-field-supplies-study.md), [64 U83](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md), [139](139-korean-seasons-and-survival-pressure-contract.md) |
+| **COV13 수면·휴식·경계** | 잠·짧은 휴식·경계·교대 요청·청취 중단 | 수면 중 실제 사건·각성·교대 수락/미이행 | 실제 수면·담당자·가동 구간 | D17의 생존 방향, 구체 수면은 연구 H. [21](21-survivalism-duration-and-shelter-study.md), [52](52-world-time-weather-sleep-and-field-supplies-study.md), [139 §5](139-korean-seasons-and-survival-pressure-contract.md) |
+| **COV14 정신 상태·기억·표현** | 받은 정보 재검토·새 확인·휴식·계획 유지/변경 | 새 실제 관측/대화에서 해석·반응·기억 차이 | 실제 겪은 사건·받은 기록·선택의 이력 | U25 사용자 제안; 계수·실제 타이머·선택 제한은 미확정 H. [24 §2~4](24-psychological-state-and-adaptive-presentation.md), [26](26-companion-conflict-and-loss.md) |
+| **COV15 아이·가족·돌봄** | 직접 담당·인계 요청·동반·역할 재배분·외출 연기 | 실제 지원 수락·도착 지연·부분 수행·필요 변화 | 각자의 위치·기능·동의·시간·사용품 | U84 연구 요청과 C01 최소안 H; 아동 직접 조작/상세 발달·피해 표현은 미정. [63 §2](63-concept-coverage-and-household-daily-life-study.md), [65 §3/CF-P01~03](65-care-conflict-shelter-access-and-compound-disaster-study.md), [67 §3/P01](67-minimum-care-and-household-sanitation-scope-study.md), [73 CV01/CV03](73-concept-coverage-and-research-closure-audit.md) |
+| **COV16 동물·유대·지원** | 동반 잔류·실제 위탁·먹이 배분·통로 대기/우회 | 동물 반응·수용·도움·접근 결과 | 같은 개체·위치·보호 관계·먹이·지원 기능 | U84/C01 연구 후보; D24 축산/번식/생산 제외. [63 §2·U83](63-concept-coverage-and-household-daily-life-study.md), [65 CF-P03](65-care-conflict-shelter-access-and-compound-disaster-study.md), [67 F03~04](67-minimum-care-and-household-sanitation-scope-study.md), [64](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md) |
+| **COV17 기기·전원·연락** | 상시/수동/주기/상황 사용·끄기·충전/대여 요청·버팀 | 실제 연결·수신·응답·확보 기회 | 기기별 가동·전원·호환·송수신 시각 | U40/U41/U121 사용자 연구 방향; 매체별 상세 H. [44 §3~6](44-communications-radio-and-rumor-study.md), [103 §1~2](103-conditional-channel-reception-and-personal-knowledge-study.md), [115](115-conditional-broadcast-shared-energy-and-routing-study.md), [116](116-shared-energy-facility-dependency-and-service-study.md) |
+| **COV18 방송·소문·왜곡** | 청취·원문 대조·되묻기·정정/전언·확인 보류 | 수신 누락·전언 변형·해석·정정 도달 | 원문/원출처·실제 받은 조각·전달 시각 | U40/U41/U121 사용자 요구의 구체화 H. [44 COM01~07](44-communications-radio-and-rumor-study.md), [102](102-observation-authority-and-actor-revision-study.md), [103](103-conditional-channel-reception-and-personal-knowledge-study.md), [115](115-conditional-broadcast-shared-energy-and-routing-study.md) |
+| **COV19 무기·도구·보호구** | 휴대·사용·넘김·보관 제안·회피/저항·사용 보류 | 행위별 이탈·부상·이전·손상/유출의 결합 결과 | 실제 소유·사용량·손상·위치·피해 | U44/U88/U90의 연구 방향, D23 양방향 위해·D25 최소 기능. [47 §2~5](47-food-decay-tools-and-faction-governance-study.md), [68 §6](68-catalogue-database-and-korean-equipment-study.md), [70 AB01~06](70-functional-equipment-abstraction-and-improvised-protection-study.md) |
+| **COV20 자율 NPC·강압·세력** | 요청·거절·거래·회피·협박·약탈·반환·협력 | 실제 목적·필요·기억·관계에 따른 반응/행동 | 실제 이전·피해·목격·약속·각자의 지식 | D10/D21/D23 사용자 방향. [25](25-social-agents-and-information-study.md), [41](41-coercion-betrayal-and-cost-of-survival-study.md), [47 §3~5](47-food-decay-tools-and-faction-governance-study.md), [55](55-autonomous-characters-beliefs-goals-and-decision-study.md) |
+| **COV21 선택적 직접 대화** | 고정 선택·질문·재확인·제안·중단 | 상대 답변·거절·오해·협의의 실제 결과 | 말과 실제 동의/이행 분리 | 대화 방식은 [98](98-integrated-technical-contracts-and-optional-dialogue-study.md)·[99](99-direct-npc-dialogue-feasibility-and-evaluation-study.md)·[100](100-contextual-dialogue-content-policy-and-contact-mock-study.md)의 선택형 H. [131 T08/G09](131-technical-research-convergence-and-handoff-audit.md)는 모델 채택·실측 전 보류 |
+| **COV22 환경·복합 위험·유행** | 일부 공간 이용 중단·기능 축소·확인/지원 요청·이동 | 실제 노출·질환·관측·지원의 작성 결과 | 위험 상태·노출·episode·제한 공간·개인 지식 | U51 사용자 연구 제안; [54 §2~5/PH01~02](54-cbrn-environmental-hazards-and-outbreak-response-study.md)의 제한된 민간 생존 H. 전용 확산/방역 엔진은 채택하지 않음 |
+| **COV23 수리·전용·회수** | 검사·수리·다른 용도·해체·작업 중단·그대로 유지 | 정의된 작업의 부분 회복·완료·중단·손실 | 원본·입력·산출·손실·중간 상태·시간 | U94/U96 사용자 연구 방향, 구체 작업 H; D25 최소 기능. [75](75-item-repurposing-and-opportunity-cost-study.md), [76](76-salvage-materials-and-interrupted-action-study.md), [77](77-catalogue-wide-action-coverage-study.md), [79](79-repair-maintenance-functional-recovery-study.md), [80](80-material-component-resource-lineage-study.md), [110](110-functional-repair-component-replacement-and-finite-input-study.md)·[111](111-repurposing-salvage-residue-and-space-action-study.md) |
+| **COV24 유한 자연 획득** | 실제 후보 확인/시도·포기·기존 재고·요청 | 유한 대상의 발견/미발견·접근·확보/운반 | 대상 잔량·위치·소모·진행 | D24는 생산 제외와 허용 후보의 경계. [64 U83](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md), [72 §4/U92-N01~06](72-finite-natural-resources-and-seasonal-acquisition-study.md), [73 CV02/CV06](73-concept-coverage-and-research-closure-audit.md) |
+| **COV25 유한 공급·배분·가치** | 배급 대기·현재 재고로 버팀·분배·거래·요청·무단 확보 | 실제 배분/협의/운반의 좋은·중립·나쁜 결과 | 같은 packet/재고의 인수·이전·잔량 | D16/D23 사용자 방향, D24 생산 제외. [40](40-facility-economy-and-need-driven-expeditions-study.md), [46](46-context-dependent-resource-value-study.md), [50](50-item-distribution-medical-and-supply-study.md), [96](96-long-term-social-economy-and-finite-resource-survey.md), [117](117-long-horizon-finite-economy-and-shelter-study.md) |
+| **COV26 서비스·접근·권한** | 요청·담당/시간 협의·기다림·현재 기능으로 버팀 | 실제 제공자 수락·지연·부분 제공·중단 | 예약·담당·접근·실제 제공·소모 | C04 연구안 H; 별도 행정/공동체 경영은 최소안 밖. [65 §4](65-care-conflict-shelter-access-and-compound-disaster-study.md), [66 §3](66-domestic-support-seasonal-access-and-start-context-study.md), [73 CV04](73-concept-coverage-and-research-closure-audit.md), [94](94-service-dependency-and-shared-resource-algorithm-survey.md)·[116](116-shared-energy-facility-dependency-and-service-study.md) |
+| **COV27 거시 세계·시계·종료** | 잔류·휴식·도움받아 이동·실제 대피·계속 생존·명시적 중단 | 현재 국지 기회와 실제 행동 결과 | 같은 시계·불변 거시 연표·마감·건강·실제 대피 완료 | D08/D10/D12/D15/D18/D26 사용자 방향; 정확한 가상 일정은 H. [28](28-scenarios-events-and-long-term-world-study.md), [16](16-termination-policies.md), [134](https://github.com/JDeun/servive-game-project/blob/41aa3d7681a651dc8c907c940fb54043614f9465/docs/134-macro-world-scenario-contract-study.md), [138 §7](https://github.com/JDeun/servive-game-project/blob/41aa3d7681a651dc8c907c940fb54043614f9465/docs/138-survival-first-scenario-revision.md) |
+| **COV28 감정·작은 목표·복기** | 약속 이행·반환·함께 있음·목표 변경/포기 | 실제 후속 접촉과 반응의 변주 | 살아남은 과정·피해·놓친 일·당시 알던 것 | D21 사용자 톤, U25 연출 제안, C07 최소 목표 H. [12](12-narrative-tone.md), [24 §4](24-psychological-state-and-adaptive-presentation.md), [33](33-art-audio-and-narrative-direction-study.md), [71 G01/G02](71-regional-recovery-relocation-and-finite-goals-study.md), [73 CV05/CV06](73-concept-coverage-and-research-closure-audit.md) |
 
-이 표의 완료 범위는 **현재 28주제 모두에 선택·확률 대상·확정 변화·후속·근거를 연결한 것**이다. 모든 조합의 개별 원고·계수·실행 코드·현실 사양을 완성한 수가 아니다. 새 대상도 같은 적용표를 상속/검토하고 미작성 경계를 기록해야 한다. 실제 변화가 없는 UI 열람에 무작위 손실을 붙여 빈칸을 채우지 않는다.
-
-## 8. 현재 본편에 적용하는 위치
-
-| 원래 위치 | U158의 연결 | 중복하지 않을 것 |
-|---|---|---|
-| W01-S03 물 부족, COM-S01 정보 판단 | END-S01의 잔류·대안·요청·위험 사용·외출을 현재 상황에 적용. 실제 정보 판단을 택하면 INF-S02의 확인/전언 구조 사용 | 물 부족을 이유로 COM 갈등이나 외출을 필수 생성하지 않음. 같은 확인/이동/사용량은 한 번 |
-| W01-S05 식품·지원 대기, EME-S03 | END-S02의 보관/섭취 원천과 이후 경과를 실제 자산에 바인딩 | 원래 같은 음식·동물 몫·지원 packet을 새 식량으로 복제하지 않음 |
-| W01-S07 및 COM-S02 | INF-S01의 상시/수동/주기/상황/끄기 정책을 실제 청취·수면 선택에 연결 | 정책 선택 자체가 새 전지나 두 번째 청취 과제가 되지 않음. 실제 켜진 구간만 비용 |
-| W01-S09 및 CAH-S03 | END-S01/S02에서 이어진 현재 기능·잔류·도움 요청을 기존 역할/인계 판단에 입력 | 이 슬롯에 END-S03을 중복 삽입하지 않음. 질병이라는 이유로 새 보호자·의료품·구조자를 생성하지 않음 |
-| W01-S13 | END-S03으로 조건부 교체해 현재 몸·지원·짐·실제 대피와 잔류를 판단 | 새 안내는 실제 보고/관측 뒤에만 제공. 이미 안 안내에 따른 문의·이동 시도는 미확인 폐쇄 때문에 숨기지 않음. 성공은 실제 창/exitSite/완료 조건에 따르고 원본과 중복 실행하지 않음 |
-| W01-S15, S16 | END-S03 이후 대피 미완료/잔류 경로의 아픈 채 기간 생존을 회수 | 지원 발표·도착·개인 구조·대피 완료·완치를 합치지 않음. 16의 종료 조건 유지 |
-| DL-S04/COM-S03, COM-S01 | INF-S02의 원문/전언/늦은 정보 비교와 사용 정책 변경 | 같은 출처의 반복을 독립 근거로 세지 않음. 미수신 정정은 숨김 |
-| A03-S03 및 COM-S04 | INF-S03의 청취/펌프/조명과 정책 재평가, 잔류·수동 대안 | 기존 팩2와 물의 현재 잔량, 원래 송신 시각, 같은 작업 비용 유지 |
-| 나머지 U155/U156 장면 | 이 문서 §2~7의 공통 질문과 현재 행동 후보를 적용 | 모든 장소에 세 위험 원천이나 새 정보 장비를 지급하지 않음 |
-
-새 원고의 세부 앵커·시간창이 이 표보다 구체적이다. 다른 세계로 옮길 때는 실제 현지 인물·역할·시간·자산·보고를 다시 바인딩한다. W01의 분 숫자·수송 창을 모든 세계에 복사하지 않는다. `focusModule`은 한 슬롯의 주요 표현을 고르는 용도이며 그 회차의 다른 실제 상태나 앞으로의 재선택을 삭제하지 않는다.
-
-### 잔류를 선택한 전쟁편의 연결 예 H
-
-현재 거처에서 물과 일반 식량이 부족하다. 플레이어는 첫 외출을 미루고 활동을 줄이며 실제로 남은 원천을 확인한다. 라디오는 현재 받은 편성 안내 또는 자신이 세운 불확실한 주기에 맞춰 쓰거나 필요할 때 직접 켠다. 이 동안 밖의 공급·휴전·다른 인물의 행동은 계속 진행한다.
-
-위험한 대체 섭취를 선택한 경로에서는 실제 원천의 양이 줄고, 같은 물품을 동물이나 다른 사람이 다시 먹을 수 없다. 아무 질환 없이 지나갈 수도 있고, 뒤늦게 증상이 생길 수도 있다. 증상 때문에 외출을 더 줄여 머무는 동안 실제 접근 가능한 인물에게 요청할 수 있으며, 요청이 성립하지 않아도 현재 조건에서 버티기를 계속할 수 있다.
-
-기존 휴전/지역 연결 창과 수송 역할이 실제 성립했고 접촉·운반 도움을 얻었다면, **처음에는 나가지 않고 버팀 → 아픈 상태에서 실제 도움을 받음 → 기존 대피 지점까지 이동/인계 완료**가 가능하다. 끝까지 거처에 남아 살아 있으면 기간 생존으로 끝날 수 있다. 이 두 경로 모두 병이 낫거나 비축이 충분해야만 성공하는 새 조건을 만들지 않는다. 반대로 지원이 오지 않거나 상태가 악화되는 경로도 실제 결과로 남는다.
-
-이 예는 고정 성공 이야기나 실제 생존 기간의 예측이 아니다. 기존 W01의 지원/휴전 분기와 [U152 거시 원고](research-data/u152-macro-world-scenarios-v0.1-2026-12-02.json)는 그대로이며, 같은 거시 입력에서도 개인이 무엇을 하고 무엇을 알고 어떤 상태로 끝나는지가 달라진다.
-
-## 9. 작가용 결과와 플레이어에게 보이는 정보
-
-작가용 장부에는 입력 상태·행동·원천·발생/해결의 의미 있는 판정 단계·관측 시점·후속 경로를 기록한다. 플레이어에게는 실제 관측·기록·자기 행동에 필요한 내용만 보여 준다. 보이지 않는 병원체·다른 사람의 내부 재고·미발행 방송을 확률 메뉴의 정답으로 공개하지 않는다.
-
-불확실한 행동을 제시할 때는 인물이 알고 있는 위험 단서와 어떤 이득을 기대하는지를 표현한다. 가능한 결과를 전부 수치로 예고하거나 항상 경고·안전한 대안을 보장하는 규칙은 없다. 동시에 저장 오류·설명 불일치·원천 누락을 ‘무작위’로 감추지 않는다. 선행/악행 점수로 무관한 재난을 보상/징벌하지 않고, 실제 당사자의 기억과 현재 목적은 그 사람의 반응을 바꿀 수 있다.
-
-같은 결과가 반복되더라도 한 회차의 상황·기억·잔량이 누적되면 다음 선택은 달라질 수 있다. 새 회차는 다른 난수 흐름을 허용하지만 모든 사건이 반드시 달라지는 것은 아니다. 다회차 재미는 이 설계가 실제로 이해 가능한 선택과 변화로 느껴지는지 플레이로 확인해야 한다.
-
-## 10. 작성·검수의 완료 범위
-
-이번에는 공통 정책, 28주제 적용표, 정보 정책과 그 근거, 부족/위험 섭취/후속 생존 원고를 작성한다. 원문 핀·장면 앵커·원보고·선택행·자산/시간 경계·기존 종료와 원고 연결을 정적으로 대조한다. 새 발병률·현실 생리 한계·정보 왜곡률·최적 청취 주기를 산출하지 않는다.
-
-새 게임 실행·확률 시뮬레이션·제품 코드·실제 LLM 실행·사람 관찰은0이다. 기존 제품 CI 성공도 U158의 재미·현실성·의학적 정확성 검증으로 합산하지 않는다. 후속 구현에서 필요한 확인은 강제 외출 없음, 수동/주기/상황 정책의 실제 비용과 개인 지식 경계, 같은 원천/사건 보존, 지연된 경과와 현재 선택, 아픈 채 생존·실제 대피의 기존 종료 유지다.
+## 8. 적용 순서
+D27의 P1~P7 순서에 따른다. 모든 장면을 방문하는 방식 대신 현재 상태/기능/개인 지식에 따라 유효 행동과 결과를 구성한다. 실제 확률 수치/제품 실행/사람 관찰 미완료.
