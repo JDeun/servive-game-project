@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "e272cfb41048d39cdbe4b0b61a812b481aa0dd8f",
+  "status": "actual_prior_coverage_verified_empirical_runner_prepared",
+  "source": {
+    "provider": "NASA POWER",
+    "type": "gridded_reanalysis",
+    "citation": "NASA Prediction Of Worldwide Energy Resources (POWER), NASA Langley Research Center; accessed 2026-12-03. https://power.larc.nasa.gov/",
+    "license": "CC BY 4.0 displayed in AWS Registry; retain attribution, link, changes and source/API provenance; no endorsement",
+    "licenseEvidence": "https://registry.opendata.aws/nasa-power/",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "timeStandardDocs": "https://power.larc.nasa.gov/docs/services/api/temporal/hourly/",
+    "dailyProcessingDocs": "https://power.larc.nasa.gov/docs/methodology/data/processing/",
+    "status": "published_source_permission_basis_confirmed; actual game bundle/source lineage and combined distribution review pending",
+    "not": "KMA station observation or actual local building conditions"
+  },
+  "priorCoverage": {
+    "runId": 47051972834,
+    "jobId": 144065886914,
+    "head": "e272cfb41048d39cdbe4b0b61a812b481aa0dd8f",
+    "report": {
+      "byte_count": 299767,
+      "content_type": "application/json",
+      "coverage": {
+        "candidate_adjacent_pairs": 3652,
+        "candidate_complete_vectors": 3653,
+        "elements": {
+          "PRECTOTCORR": {
+            "finite_not_fill": 3653,
+            "missing_or_fill": 0,
+            "present": 3653
+          },
+          "RH2M": {
+            "finite_not_fill": 3653,
+            "missing_or_fill": 0,
+            "present": 3653
+          },
+          "T2M_MAX": {
+            "finite_not_fill": 3653,
+            "missing_or_fill": 0,
+            "present": 3653
+          },
+          "T2M_MIN": {
+            "finite_not_fill": 3653,
+            "missing_or_fill": 0,
+            "present": 3653
+          },
+          "WS10M": {
+            "finite_not_fill": 3653,
+            "missing_or_fill": 0,
+            "present": 3653
+          }
+        },
+        "invalid_complete_vectors": 0,
+        "note": "UTC request, reanalysis grid only; returned time standard and units must be checked; no KST station validation, full quality or distribution approval",
+        "per_year": {
+          "2011": 365,
+          "2012": 366,
+          "2013": 365,
+          "2014": 365,
+          "2015": 365,
+          "2016": 366,
+          "2017": 365,
+          "2018": 365,
+          "2019": 365,
+          "2020": 366
+        },
+        "requested_days": 3653,
+        "returned_header": {
+          "api": {
+            "name": "POWER Daily API",
+            "version": "v2.10.5"
+          },
+          "end": "20201231",
+          "fill_value": -999,
+          "sources": [
+            "MERRA2",
+            "POWER"
+          ],
+          "start": "20110101",
+          "time_standard": "UTC",
+          "title": "NASA/POWER Source Native Resolution Daily Data"
+        },
+        "returned_units": {
+          "PRECTOTCORR": "mm/day",
+          "RH2M": "%",
+          "T2M_MAX": "C",
+          "T2M_MIN": "C",
+          "WS10M": "m/s"
+        }
+      },
+      "http_status": 200,
+      "kind": "gridded_reanalysis",
+      "parser_fixture_selftest": "passed",
+      "provider": "NASA POWER",
+      "raw_saved_or_redistributed": false,
+      "rights": "CC BY 4.0 registry label; exact response attribution/release review pending",
+      "sha256": "fc60436d7ddc91e5f373f5aedaab8c1be410c158572a56381144f13fe479d755",
+      "status": "coverage_received_only",
+      "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M_MIN,T2M_MAX,PRECTOTCORR,RH2M,WS10M&community=RE&longitude=127&latitude=37.5&start=20110101&end=20201231&format=JSON&time-standard=UTC"
+    }
+  },
+  "experiment": {
+    "sites": [
+      {
+        "id": "KR-CENTRAL-GRID",
+        "lat": 37.5,
+        "lon": 127
+      },
+      {
+        "id": "KR-SOUTH-GRID",
+        "lat": 35.5,
+        "lon": 129
+      }
+    ],
+    "period": "2011-01-01/2020-12-31 UTC",
+    "train": "2011-2018",
+    "holdout": "2019-2020",
+    "methods": [
+      "independent",
+      "joint_day",
+      "block_7",
+      "wet_dry_markov",
+      "conditional_knn"
+    ],
+    "seedsPerSite": 4,
+    "threshold": "positive precipitation per original U183 baseline; trace threshold not a final weather definition",
+    "generatorPin": {
+      "path": "experiments/u183-weather-generator-comparison-study.mjs",
+      "blob": "3b7144782d48e8e6f512168a9f3158a670a8782c"
+    },
+    "dailyFields": [
+      "T2M_MIN",
+      "T2M_MAX",
+      "PRECTOTCORR",
+      "RH2M",
+      "WS10M"
+    ],
+    "hourlyPilot": {
+      "site": "KR-CENTRAL-GRID",
+      "request": "2019-12-31/2020-01-02 UTC",
+      "fields": [
+        "T2M",
+        "PRECTOT",
+        "RH2M",
+        "WS10M"
+      ],
+      "targetKstDays": [
+        "2020-01-01",
+        "2020-01-02"
+      ],
+      "rule": "strict 24 hourly labeled records per KST day; UTC+09:00; do not claim daily product equal or resolve interval timestamp semantics; PRECTOT and PRECTOTCORR distinct"
+    },
+    "rawHandling": "ephemeral runner temp only, no raw files/logs/artifacts/commits, aggregate summaries/hash and units only",
+    "bounds": "2 daily and 1 hourly GET, 45s/request, 4MiB per response; no retry; separate status on source failure",
+    "status": "not_run_at_commit",
+    "runner": "experiments/u190-power-weather-empirical-comparison.mjs",
+    "fetcher": "experiments/u190-power-reanalysis-input.py",
+    "workflow": ".github/workflows/p2-power-empirical-comparison.yml",
+    "adapterCheck": {
+      "status": "isolated_synthetic_fixture_pass",
+      "sequences": 20,
+      "generatedDays": 14620,
+      "allReplay": true,
+      "native": "pending"
+    }
+  },
+  "remaining": [
+    "KMA direct observations, station metadata and rights; no replacement without user approval",
+    "empirical results from actual POWER records, multiple periods and station comparison before selecting final algorithm",
+    "hourly aggregation day-boundary and parameter equivalence; full KST training data later",
+    "actual P2-B geometry and P2-C combined distribution, P2-D special climate profiles, P2-E closure; P3 remains blocked"
+  ]
+}

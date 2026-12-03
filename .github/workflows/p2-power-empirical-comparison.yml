@@ -1,0 +1,30 @@
+name: P2 POWER empirical comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u190-power-reanalysis-input.py'
+      - 'experiments/u190-power-weather-empirical-comparison.mjs'
+      - '.github/workflows/p2-power-empirical-comparison.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Acquire bounded real reanalysis and compare exact pinned generator
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 "experiments/u190-power-reanalysis-input.py" "$tmp/series.json"
+          node "experiments/u190-power-weather-empirical-comparison.mjs" "$tmp/series.json"
