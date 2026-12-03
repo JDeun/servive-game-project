@@ -24,3 +24,5 @@
 ## 3. 남은 연구
 
 이번 평가로 실제 일반 기후 후보 비교의 범위를 닫을 수 있는지 판단. 독립 관측소, 실제 KST/시간별 및 데이터 권리, 국내 공식 GIS 원본과 결합물, 명시 창작 프로필과 P2-E 최종 확인은 별도 필수. 특수 세계관 활성화 또는 재난의 기후 효과를 수치로 추론하지 않는다. P3 보류, 제품 코드/브랜치/PR/이슈/제품 의존성 없음. [장부 v0.39](research-data/p1-research-closure-register-v0.39-2026-12-03.json).
+
+**U196 실제 결과:** [연구188](188-weather-external-period-results-and-reference-selection.md) · [결과](research-data/weather-external-period-validation-results-v0.1-2026-12-03.json). 6/6 normalized training SHA256 일치, 2021–2024 외부기간 96계열/140,256일, 7/7 native, Pareto dominance 0. 사전 규칙대로 14일 잠정 기준, 해당 범위 후보 비교 종료. 독립 관측/권리 및 특수 기후 설정·P2 완료/P3 보류.
