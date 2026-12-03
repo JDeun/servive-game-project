@@ -35,3 +35,5 @@ U171 원본 blob `3535e31b4fe2da5bda7967d8eb52725b8fd85ed0`를 읽어 17개 구�
 [종료 장부 v0.8](research-data/p1-research-closure-register-v0.8-2026-12-03.json) R5 partial, R6 not_complete 유지. U170을 제한 통합으로 갱신. C5에서 남은 36개 미지원 사건과 19개 효과 계약을 전수 대조하고 실제 구현이 필요한 공통 handler·권위/동적 일정/공개 관측 경계를 좁혀 보완. 지원해야 하는 범위와 명시적인 이관/제외를 구분하고 미정 실행을 금지. R4 native 재현, R2 사용자 미승인 56일 및 창작 가정, P2 지역/계절 프로필, 제품·권리·사람 평가 게이트 유지. C6 동결 이전 결함/범위 감사. 원본 코드·카탈로그·제품·기존 issue 유지, 신규 브랜치/PR 없음.
 
 **동일 시각 반례 보강:** 자정과 합성 지원 인수가 같은 시각일 때 이전 잔량(5/0/0), 실제 인수 후(2/3/0), 자정이 아닌 동일 사건 일정에서의 잔량 및 인수 receipt 1회를 모두 확인하도록 기존 단언을 강화해 전체 suite를 재실행했다. 단언 개수는 그대로다.
+
+**후속 U173:** [전수 효과 감사·동적 의도 연구158](158-event-effect-coverage-and-dynamic-job-admission-study.md) · [종료 장부 v0.9](research-data/p1-research-closure-register-v0.9-2026-12-03.json). 32/51 제한 handler, C5b/R6 미완료.
