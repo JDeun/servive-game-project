@@ -44,3 +44,5 @@ P2-A 취득 결과 확인 및 원천·권리 검사, 실제 P2-B/P2-C 자료와 
 **U190 후속:** [POWER 실제 취득 및 실증 비교175](175-power-actual-reanalysis-and-empirical-comparison-study.md) · [계약](research-data/p2-power-empirical-study-contract-v0.1-2026-12-03.json). 이전 CI actual UTC 3653/3653 완전벡터, 별도 2격자·hourly pilot 실증 CI 준비. KMA 관측·권리·실제 지역 및 특수 기후 게이트/P3 보류 유지.
 
 **U192 P2-B/C:** [지리 원천·권리 연구179](179-geographic-source-selection-and-rights-admission-study.md) · [계약](research-data/p2-geographic-source-admission-v0.1-2026-12-03.json). SGIS/국내 DEM 우선 후보, KOGL4 제외 권고, coarse 공개 경계/원천 접근·GLO90 listing 제한 검사 준비. 실제 원본/권리·RegionPackage 게이트 및 P3 보류 유지.
+
+**U200 연구 범위 정정 (2026-12-03):** [생존 중심 환경 연구193](193-survival-first-environment-scope-correction.md) · [축소 게이트 v0.2](research-data/p2-data-rights-and-special-climate-gates-v0.2-2026-12-03.json) · [장부 v0.45](research-data/p1-research-closure-register-v0.45-2026-12-03.json). 기상예측 수준의 추가 자료·물리 보정 작업은 중지하고 최소 배경 환경 계약으로 축소 권고. 과거 검증/미해결 기록은 보존, P2-A/D 세부 축소 승인 미결, P2-B/C와 P2-E/P3 보류 유지.

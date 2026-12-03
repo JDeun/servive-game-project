@@ -41,3 +41,5 @@ SFMC 반환 표기 `m3 m-3`은 사전 allowlist에 없었고, 단위와 별도�
 ## 5. 결함/다음 조치
 
 U199 계약에는 summary correlation이 언급되어 있으나 현재 코드/로그는 marginal summary 및 joint coverage만 계산. 실제 상관관계 미계산. 다음에 필요한 변수의 동일 날짜/구간과 native source, unit/quality/time/flags를 확정한 후 적절한 동시 기록에서만 분석. 특히 SFMC invalid/sentinel 원인 분리 및 hourly solar unit normalization을 최소 요청/고정 fixture로 확인하고, 독립 관측 station metadata/시간 정의 검수. ERA5-Land full/point 구분, KMA RWIS/KMA 공식 원본·과거 자료/권리 및 실내 관측은 여전히 미취득. U197 특수 기후 설정값 수정/승인 없음. P2-A/D 부분 진전, P2-B/C/E와 P1 R6 보류. P3 신규 연구 금지, 제품 동결. [장부 v0.44](research-data/p1-research-closure-register-v0.44-2026-12-03.json).
+
+**U200 연구 범위 정정 (2026-12-03):** [생존 중심 환경 연구193](193-survival-first-environment-scope-correction.md) · [축소 게이트 v0.2](research-data/p2-data-rights-and-special-climate-gates-v0.2-2026-12-03.json) · [장부 v0.45](research-data/p1-research-closure-register-v0.45-2026-12-03.json). 기상예측 수준의 추가 자료·물리 보정 작업은 중지하고 최소 배경 환경 계약으로 축소 권고. 과거 검증/미해결 기록은 보존, P2-A/D 세부 축소 승인 미결, P2-B/C와 P2-E/P3 보류 유지.

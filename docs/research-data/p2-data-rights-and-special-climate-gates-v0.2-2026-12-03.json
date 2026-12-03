@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "0.2",
+  "basisCommit": "cf0693bd7a84494c834d972dd1c94f9d63d814d5",
+  "status": "survival_first_research_direction_revised_minimum_scope_proposed_pending_specific_approval",
+  "supersedes": {
+    "path": "docs/research-data/p2-data-rights-and-special-climate-gates-v0.1-2026-12-03.json",
+    "blob": "abb8d72185ca3c5dc861161b48e20b40ec325186",
+    "scope": "proposed reduced P2-A and P2-D evidence requirements only; old evidence preserved; no closure by implication"
+  },
+  "userDirection": {
+    "quote": "이 정도로 정밀한 시뮬레이션이 필요할까? 우리는 기상예측 시뮬레이션이 아니라 생존 시뮬레이션인데? 날씨나 기후는 배경의 하나일뿐이고.",
+    "interpretation": "stop expanding meteorological precision; retain meaningful environmental differences for survival choices",
+    "specificGateReductionApproved": false
+  },
+  "scopePolicy": "No more precision-only acquisition or new toy experiments unless a concrete gameplay decision or reproducibility defect requires it. Use existing evidence for plausible fictional game backgrounds. No implied final numerical profile, source license, geographic scope, P2 or P3 approval. Previous P2 priority, fixed history, fixed run region, single-player turn-based design, D18/D24/D25/D26/U21 and P1 R6 preserved.",
+  "principle": "A new state or finer resolution is justified only if it changes a feasible survival action, expected time/resource cost, conditional outcome, or information available to an actor, and that difference cannot be represented by an existing state. Prefer simple state transitions; precision is not realism by itself.",
+  "minimumEnvironment": {
+    "status": "research_design_candidate_not_runtime",
+    "clock": "Daily base context with a small authored/seeded number of weather change intervals only when game-relevant. Advance the existing single game clock; no per-minute weather loop; split on actual relevant changes/action boundaries; same seed and elapsed game time reproduce same environmental event stream; no redraw on opening menu or changing turn partition. Start region/date/version fixed; no live weather dependency.",
+    "weather": [
+      {
+        "id": "temperature",
+        "representation": "temperature scalar or authored band: very_cold/cold/mild/hot/very_hot; final UI/unit/thresholds undecided",
+        "decision": "clothing, shelter, rest, exposure"
+      },
+      {
+        "id": "precipitation",
+        "representation": "none/rain/snow/mixed, plus low/moderate/high intensity and start/end when present",
+        "decision": "wetness, snow accumulation, movement, shelter"
+      },
+      {
+        "id": "wind",
+        "representation": "low/moderate/high",
+        "decision": "exposure, selected activities"
+      },
+      {
+        "id": "humidity",
+        "representation": "dry/normal/humid",
+        "decision": "drying and storage conditions"
+      },
+      {
+        "id": "sky",
+        "representation": "clear/cloudy/heavily_overcast",
+        "decision": "scene light/selected outdoor activities; independent fictional attenuation if needed"
+      },
+      {
+        "id": "daylight",
+        "representation": "day/twilight/night using date/region seasonal reference, independent of sky/lighting",
+        "decision": "visibility and time budget"
+      }
+    ],
+    "localStates": [
+      {
+        "id": "ground",
+        "representation": "independent wetness (dry/damp/wet), snow (none/light/deep/very_deep), ice (absent/present), mud (absent/present when material supports it), explicitly authored residual flooding/access state separate",
+        "decision": "movement, route and carrying constraints; no automatic closures or actual road safety"
+      },
+      {
+        "id": "shelter",
+        "representation": "actual fictional enclosure/insulation band, existing heating/cooling/ventilation functionality, interior thermal band or simple bounded lag; water ingress and local lighting independent",
+        "decision": "rest, gear drying, storage, energy cost"
+      },
+      {
+        "id": "light",
+        "representation": "bright/dim/dark from daytime and authored obstruction/sky; artificial light service/device availability independent",
+        "decision": "observation and task eligibility; no lux or solar-generation calculation"
+      },
+      {
+        "id": "item_actor_service",
+        "representation": "retain existing independently owned condition/quality/finite amount/knowledge and available service states, not new P2 domain implementation",
+        "decision": "actual action registry and outcome authority downstream"
+      }
+    ],
+    "persistence": "Retain wetness, snow and ice separately; explicit finite authored transitions and elapsed game time. Rain stops != instant dry; warming != instant ice disappearance; cold without water does not create ice. Snow may coexist with wetness or ice; unknown != absent, authored fixture initial state explicit. Preserve actual stock/lot conservation and authoritative consumption in existing domains; no numerical environmental mass/energy balance required. Heating/lighting require available compatible function and finite resources; weather does not restore services, clear use holds, create potable water or directly impose health outcomes.",
+    "generation": "Reuse U196 block_14 as a bounded research reference for ordinary weather, not mandatory product algorithm. Choose a simple seasonal, correlated, seeded schedule using authored bands or blocks without further model competition. Ordinary climate plus explicitly authored special profiles and overlays only. No independent random rolls for each symptom or duplicate penalties. Exogenous weather independent of actor choices; local consequences can change by actions. World facts and actor knowledge separated.",
+    "specialProfiles": {
+      "existingProfileIds": [
+        "SC-COLD-v0.1",
+        "SC-HEAT-HUMID-v0.1",
+        "SC-HEAT-DRY-v0.1"
+      ],
+      "worldviews": 15,
+      "unlockClauses": 16,
+      "active": 0,
+      "approved": false,
+      "minimumAuthoring": [
+        "seasonal pressure and broad temperature band/variation",
+        "relative precipitation/wind/humidity patterns and duration variation",
+        "persistent versus explicitly authored recovery; no forced recovery",
+        "distinct choices and constraints with existing gear, shelter, time, finite resources and services",
+        "same cold profile for END-LONG-COLD and END-DARK-WINTER; difference is independent power/communication state",
+        "humid vs dry heat alternatives remain comparison candidates for existing END-LONG-HEAT; no new grant; nuclear aftermath and water scarcity do not automatically imply extreme climate"
+      ],
+      "numericOffsets": "U197 offsets and monthly targets preserved as unapproved reference drafts; not necessary to fit to observations or use as final gameplay values",
+      "fixedCalendar": "Korean date/region/daylight retained; no imported polar night or desert geography"
+    },
+    "testsProposed": [
+      "same history/date/region/seed and time replay stable across partition/save; no new RNG on inspection",
+      "ordinary summer/winter and special cold/hot comparison yields meaningful differences in available shelter/clothing/rest/movement/resource decisions; no exact actual human effects",
+      "rain then dry interval with residual wetness; cold dry ground does not become ice; simultaneous snow/ice handled without duplicate outcomes",
+      "same cold climate plus blackout vs available service yields different feasible choices, same climate; ordinary water scarcity and rain not a potable water guarantee",
+      "mild intervals, no-event cases and recovery opportunities allowed; no constant forced penalties; hidden truth does not leak via choice generation"
+    ],
+    "notProductImplemented": true
+  },
+  "gates": [
+    {
+      "id": "P2-A",
+      "status": "proposed_reduced_scope_review_pending",
+      "deliverable": "Plausible ordinary seasonal background, not a weather forecasting/reanalysis model",
+      "acceptance": [
+        "Select and document the small supported region/season reference scope using existing official KMA published climate summaries and NASA POWER bounded evidence where appropriate; distinguish summary, station and reanalysis, UTC and KST; record provenance/rights for actual selected inputs.",
+        "Author ordinary temperature/precipitation/wind/humidity variation and coarse daylight/day progression; use existing bounded U182–U196 checks; justify any additional data only if a material gameplay decision is unresolved.",
+        "No claims of real-site/day prediction; no independent station fit, full ASOS archive, extended hourly variable acquisition or additional generator ranking required under this proposed reduced background-only scope; if a selected input is actually used, its quality and rights remain required."
+      ],
+      "blocker": "specific reduced scope and selected reference/authoring/actual use rights still pending; prior exact-source limitations preserved as deferred, not passed."
+    },
+    {
+      "id": "P2-B",
+      "status": "blocked",
+      "deliverable": "Approved actual civilian geographic RegionPackage",
+      "acceptance": [
+        "select explicit supported representative region boundaries and versions; do not silently claim nationwide coverage",
+        "obtain original OSM, official geometry, building/business source and chosen terrain/boundary data or record missing optional source and user-approved alternate",
+        "validate CRS, identifiers, dates/coverage, geometry/topology and common-area joins with independent reference sample; report ambiguous/unmatched/duplicate and unknown",
+        "freeze source provenance and package version; no actual inventory, occupancy, disaster effect or risk derived from civilian geography"
+      ],
+      "blocker": "U152 OSM historical acquisition only, L1/L2 blocked; official building/business/terrain source gates open"
+    },
+    {
+      "id": "P2-C",
+      "status": "blocked",
+      "deliverable": "Per-source and actual-package commercial use and redistribution decision",
+      "acceptance": [
+        "record license, exact acquisition route, date, attribution/notice, third-party and redistribution/offline conditions before use; separate research access from release permissions",
+        "evaluate actual derived/collective DB and produced-work structure for ODbL; KOGL1/CC BY attribution and third-party rights; do not assert file separation resolves terms",
+        "exclude unresolved fields or sources only under explicit scope decision; get clarification from provider or qualified review if needed; final rights register and notices"
+      ],
+      "blocker": "metadata evidence partial; HUB route and combined distribution unresolved"
+    },
+    {
+      "id": "P2-D",
+      "status": "proposed_reduced_scope_review_pending",
+      "deliverable": "Minimum authored playable-background requirements and choices for existing special worldview candidates",
+      "acceptance": [
+        "Document broad seasonal pattern, intensity/persistence, authored recovery/absence, compatible coarse local conditions and domain handoff for existing special profiles; existing real extreme-climate and game references sufficient as qualitative support unless concrete gap.",
+        "Review existing U197 profiles and U198 residual state semantics against a small set of choice contrasts and consistency checks, without numerical climate/heat/soil calibration or expanded source collection. Do not count past static/isolated tests as actual gameplay validation.",
+        "Explicitly accept the minimal scope and authored gameplay profile requirements; runtime integration, probability/cost balancing and paired playable-world validation remain P3–P6. No new unlock rules, exact real hazards or activation."
+      ],
+      "blocker": "minimum background contract/profile scope not yet approved; actual domain binding and human balance downstream."
+    },
+    {
+      "id": "P2-E",
+      "status": "blocked",
+      "deliverable": "P2 scope-aware closure audit",
+      "acceptance": [
+        "Explicitly accept revised P2-A/D scope and actual selected inputs; P2-B/C remain unchanged, pass all agreed A–D gates or record explicit user-approved exclusions.",
+        "Reuse existing evidence, document what remains unverified/out of scope, no inflated completion, no extra algorithm work without concrete decision; maintain P1 R6 and product freeze.",
+        "No P3 advancement until P2 accepted or explicit user revision of order."
+      ],
+      "blocker": "scope acceptance and geography/rights unresolved; no closure"
+    }
+  ],
+  "deferredPrecision": [
+    {
+      "topic": "SFMC failure, unit diagnostics, expanded HY, ERA5-Land full, RWIS archives, hourly irradiation and precise UTC/KST station alignment",
+      "disposition": "stop active work; optional only for future decision that requires it or selected actual source input; U199 limitations not solved",
+      "evidence": "docs/192-environment-source-intake-results-and-admission-boundaries.md"
+    },
+    {
+      "topic": "snow density/SWE/energy balance, real snowmelt coefficients, road/soil hydrology and calibrated 1RC parameters, real radiation/lux",
+      "disposition": "reference-only; no mandatory product models",
+      "evidence": "docs/190-surface-light-and-indoor-environment-state-study.md"
+    },
+    {
+      "topic": "additional block/bootstrap/Markov/kNN tuning or independent weather forecasting evaluation",
+      "disposition": "closed bounded comparison; no further tuning",
+      "evidence": "docs/188-weather-external-period-results-and-reference-selection.md"
+    }
+  ],
+  "preservedEvidence": {
+    "previousGateContract": "docs/research-data/p2-data-rights-and-special-climate-gates-v0.1-2026-12-03.json",
+    "previousLedger": "docs/research-data/p1-research-closure-register-v0.44-2026-12-03.json",
+    "authoredProfile": "docs/research-data/authored-special-climate-profile-contract-v0.1-2026-12-03.json",
+    "priorResearch": "U182–U199 original results, logs, failure evidence, models and provenance remain in repository; none relabeled passed or deleted",
+    "geo": "P2-B/C old criteria exactly retained; climate use rights and geographic scope unresolved"
+  },
+  "next": "Audit the smallest existing P2-A/D evidence/profile contract against revised survival-choice requirements without new weather experiments. Prioritize actual geographic package scope, data quality and redistribution rights. Complete P2-E only after explicit acceptance and blockers cleared."
+}

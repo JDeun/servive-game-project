@@ -110,3 +110,5 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 **U188 P2-05 후속:** [특수 기후 참고·P2 인수 감사173](173-special-climate-analogues-and-p2-handoff-audit.md) · [참고 장부](research-data/special-climate-analogue-register-v0.1-2026-12-03.json) · [종료 장부 v0.25](research-data/p1-research-closure-register-v0.25-2026-12-03.json). U187 native 19/19 확인. 실제 기후 참조6곳/4군, 특수 기후 수치·자료 권리 미확정. L0 연구 인수 가능, 실제 기후/지역/제품 gate 및 P1 R6 미결.
 
 **U189 사용자 연구 순서 정정:** [P2 데이터·권리·특수 기후 선행 게이트174](174-p2-data-rights-and-special-climate-priority-gates.md) · [장부 v0.26](research-data/p1-research-closure-register-v0.26-2026-12-03.json). U188의 L0 기술 인수 판단은 보존하되 P3 실제 연구 착수 보류. 실제 P2-A~E 선행 승인 필요.
+
+**U200 연구 범위 정정 (2026-12-03):** [생존 중심 환경 연구193](193-survival-first-environment-scope-correction.md) · [축소 게이트 v0.2](research-data/p2-data-rights-and-special-climate-gates-v0.2-2026-12-03.json) · [장부 v0.45](research-data/p1-research-closure-register-v0.45-2026-12-03.json). 기상예측 수준의 추가 자료·물리 보정 작업은 중지하고 최소 배경 환경 계약으로 축소 권고. 과거 검증/미해결 기록은 보존, P2-A/D 세부 축소 승인 미결, P2-B/C와 P2-E/P3 보류 유지.
