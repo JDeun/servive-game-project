@@ -8,6 +8,11 @@ on:
       - 'experiments/u175-p1-native-reproduction.mjs'
       - 'experiments/u176-p1-closure-remediation-*.mjs'
       - 'experiments/u176-p1-closure-remediation-*.json'
+      - 'experiments/u182-world-environment-profile-*.mjs'
+      - 'experiments/u183-weather-generator-*.mjs'
+      - 'experiments/u183-weather-generator-*.json'
+      - 'experiments/u183-public-weather-source-probe.py'
+      - 'docs/research-data/world-environment-profile-contract-v0.1-2026-12-03.json'
 permissions:
   contents: read
 jobs:
@@ -38,3 +43,33 @@ jobs:
           assert.ok(actual.c6Remediation.originalProbes.every(x=>x.pass));
           console.log(JSON.stringify({node:process.version,passed:actual.passed,total:actual.total,originalProbes:7,fullJsonEqual:true}));
           JS
+
+  p2-weather:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce pinned P2 profile and synthetic weather reports
+        shell: bash
+        run: |
+          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results'; do
+            code="${pair%%:*}"
+            expected="${pair#*:}"
+            node "experiments/$code.mjs" > "$RUNNER_TEMP/$expected.json"
+            node --input-type=module - "$RUNNER_TEMP/$expected.json" "experiments/$expected.json" <<'JS'
+          import {readFileSync} from 'node:fs';
+          import assert from 'node:assert/strict';
+          const actual=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          const expected=JSON.parse(readFileSync(process.argv[3],'utf8'));
+          assert.deepStrictEqual(actual,expected);
+          assert.equal(actual.passed,actual.total);
+          console.log(JSON.stringify({file:process.argv[3],node:process.version,passed:actual.passed,total:actual.total,fullJsonEqual:true}));
+          JS
+          done
+      - name: Inspect public ordinary weather source (metadata only)
+        run: python3 experiments/u183-public-weather-source-probe.py

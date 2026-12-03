@@ -1,0 +1,431 @@
+{
+  "scope": "synthetic correlated weather vectors, no Korean station calibration, forecast, actual risk, physiological or military model; not full Richardson or published kNN implementation",
+  "passed": 16,
+  "total": 16,
+  "tests": {
+    "L0-climate-A_training_separate": true,
+    "L0-climate-A_reject_holdout_in_fit": true,
+    "L0-climate-A_missing_or_invalid_not_zero_filled": true,
+    "L0-climate-A_reject_changed_training_binding": true,
+    "L0-climate-B_training_separate": true,
+    "L0-climate-B_reject_holdout_in_fit": true,
+    "L0-climate-B_missing_or_invalid_not_zero_filled": true,
+    "L0-climate-B_reject_changed_training_binding": true,
+    "all_methods_partition_save_restore": true,
+    "all_methods_same_seed_same_sequence": true,
+    "all_methods_no_input_mutation": true,
+    "calendar_leap_day_and_sequence": true,
+    "train_only_contiguous_pairs_and_blocks": true,
+    "joint_methods_preserve_valid_vectors": true,
+    "all_five_methods_evaluated": true,
+    "independent_physical_constraint_counterexample": true
+  },
+  "design": {
+    "train": "2011-2018 (synthetic)",
+    "holdout": "2019-2020 (synthetic)",
+    "stations": [
+      "L0-climate-A",
+      "L0-climate-B"
+    ],
+    "seedsPerStation": 8,
+    "daysPerSequence": 731,
+    "generatedSequences": 80,
+    "generatedDays": 58480,
+    "fields": [
+      "tmin",
+      "tmax",
+      "prcp",
+      "rh",
+      "wind"
+    ],
+    "threshold": "prcp>0 only in synthetic fixture",
+    "blockLength": 7,
+    "k": 8
+  },
+  "reference": [
+    {
+      "station": "L0-climate-A",
+      "trainingDays": 2922,
+      "holdoutDays": 731,
+      "metrics": {
+        "wetFraction": 0.3776,
+        "wetSpell": 3.1724,
+        "drySpell": 5.2299,
+        "wetLag1": 0.4957,
+        "tempAnomalyLag1": 0.746,
+        "rainHumidityCorr": 0.6062,
+        "tempDailyChange": 1.7098,
+        "meanPrecip": 2.3941
+      }
+    },
+    {
+      "station": "L0-climate-B",
+      "trainingDays": 2922,
+      "holdoutDays": 731,
+      "metrics": {
+        "wetFraction": 0.4542,
+        "wetSpell": 4.2564,
+        "drySpell": 5.0506,
+        "wetLag1": 0.5691,
+        "tempAnomalyLag1": 0.7373,
+        "rainHumidityCorr": 0.5872,
+        "tempDailyChange": 1.7191,
+        "meanPrecip": 2.7786
+      }
+    }
+  ],
+  "overview": [
+    {
+      "method": "independent",
+      "generatedSequences": 16,
+      "averageAbsError": {
+        "wetFraction": 0.0405,
+        "wetSpell": 1.8669,
+        "drySpell": 2.7079,
+        "wetLag1": 0.4847,
+        "tempAnomalyLag1": 0.7562,
+        "rainHumidityCorr": 0.5461,
+        "tempDailyChange": 0.7248,
+        "meanPrecip": 0.2293
+      },
+      "monthlyTempMaeC": 0.8054,
+      "invalidRows": 114
+    },
+    {
+      "method": "joint_day",
+      "generatedSequences": 16,
+      "averageAbsError": {
+        "wetFraction": 0.0436,
+        "wetSpell": 1.8773,
+        "drySpell": 2.663,
+        "wetLag1": 0.4804,
+        "tempAnomalyLag1": 0.7325,
+        "rainHumidityCorr": 0.0184,
+        "tempDailyChange": 1.5348,
+        "meanPrecip": 0.2084
+      },
+      "monthlyTempMaeC": 0.867,
+      "invalidRows": 0
+    },
+    {
+      "method": "block_7",
+      "generatedSequences": 16,
+      "averageAbsError": {
+        "wetFraction": 0.0428,
+        "wetSpell": 0.5129,
+        "drySpell": 0.9396,
+        "wetLag1": 0.0753,
+        "tempAnomalyLag1": 0.1075,
+        "rainHumidityCorr": 0.016,
+        "tempDailyChange": 0.1782,
+        "meanPrecip": 0.2388
+      },
+      "monthlyTempMaeC": 0.9753,
+      "invalidRows": 0
+    },
+    {
+      "method": "wet_dry_markov",
+      "generatedSequences": 16,
+      "averageAbsError": {
+        "wetFraction": 0.0293,
+        "wetSpell": 0.3081,
+        "drySpell": 0.5472,
+        "wetLag1": 0.0293,
+        "tempAnomalyLag1": 0.7179,
+        "rainHumidityCorr": 0.0158,
+        "tempDailyChange": 1.4762,
+        "meanPrecip": 0.1765
+      },
+      "monthlyTempMaeC": 0.7934,
+      "invalidRows": 0
+    },
+    {
+      "method": "conditional_knn",
+      "generatedSequences": 16,
+      "averageAbsError": {
+        "wetFraction": 0.0509,
+        "wetSpell": 0.5334,
+        "drySpell": 0.4422,
+        "wetLag1": 0.0324,
+        "tempAnomalyLag1": 0.091,
+        "rainHumidityCorr": 0.0221,
+        "tempDailyChange": 0.0704,
+        "meanPrecip": 0.2565
+      },
+      "monthlyTempMaeC": 0.9604,
+      "invalidRows": 0
+    }
+  ],
+  "perStation": [
+    {
+      "station": "L0-climate-A",
+      "method": "independent",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.433,
+        "wetSpell": 1.8491,
+        "drySpell": 2.4137,
+        "wetLag1": 0.0446,
+        "tempAnomalyLag1": -0.0288,
+        "rainHumidityCorr": 0.0527,
+        "tempDailyChange": 2.4562,
+        "meanPrecip": 2.7691
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0554,
+        "wetSpell": 1.3233,
+        "drySpell": 2.8161,
+        "wetLag1": 0.4511,
+        "tempAnomalyLag1": 0.7748,
+        "rainHumidityCorr": 0.5536,
+        "tempDailyChange": 0.7464,
+        "meanPrecip": 0.375
+      },
+      "monthlyTempMaeC": 0.7793,
+      "invalidRows": 58
+    },
+    {
+      "station": "L0-climate-A",
+      "method": "joint_day",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4302,
+        "wetSpell": 1.8688,
+        "drySpell": 2.4673,
+        "wetLag1": 0.0597,
+        "tempAnomalyLag1": 0.0127,
+        "rainHumidityCorr": 0.5888,
+        "tempDailyChange": 3.2854,
+        "meanPrecip": 2.6552
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0527,
+        "wetSpell": 1.3036,
+        "drySpell": 2.7625,
+        "wetLag1": 0.436,
+        "tempAnomalyLag1": 0.7333,
+        "rainHumidityCorr": 0.0246,
+        "tempDailyChange": 1.5756,
+        "meanPrecip": 0.2785
+      },
+      "monthlyTempMaeC": 0.841,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-A",
+      "method": "block_7",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4338,
+        "wetSpell": 3.1835,
+        "drySpell": 4.1389,
+        "wetLag1": 0.443,
+        "tempAnomalyLag1": 0.6376,
+        "rainHumidityCorr": 0.5914,
+        "tempDailyChange": 1.9049,
+        "meanPrecip": 2.6329
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0563,
+        "wetSpell": 0.1547,
+        "drySpell": 1.0909,
+        "wetLag1": 0.0527,
+        "tempAnomalyLag1": 0.1084,
+        "rainHumidityCorr": 0.0202,
+        "tempDailyChange": 0.1951,
+        "meanPrecip": 0.2511
+      },
+      "monthlyTempMaeC": 0.943,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-A",
+      "method": "wet_dry_markov",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.3981,
+        "wetSpell": 3.2112,
+        "drySpell": 4.8508,
+        "wetLag1": 0.4824,
+        "tempAnomalyLag1": 0.014,
+        "rainHumidityCorr": 0.6037,
+        "tempDailyChange": 3.2522,
+        "meanPrecip": 2.4752
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0256,
+        "wetSpell": 0.1203,
+        "drySpell": 0.4705,
+        "wetLag1": 0.0157,
+        "tempAnomalyLag1": 0.732,
+        "rainHumidityCorr": 0.0134,
+        "tempDailyChange": 1.5424,
+        "meanPrecip": 0.1846
+      },
+      "monthlyTempMaeC": 0.7635,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-A",
+      "method": "conditional_knn",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4287,
+        "wetSpell": 3.5564,
+        "drySpell": 4.7059,
+        "wetLag1": 0.505,
+        "tempAnomalyLag1": 0.6711,
+        "rainHumidityCorr": 0.5905,
+        "tempDailyChange": 1.7723,
+        "meanPrecip": 2.6931
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0522,
+        "wetSpell": 0.4352,
+        "drySpell": 0.524,
+        "wetLag1": 0.0288,
+        "tempAnomalyLag1": 0.0749,
+        "rainHumidityCorr": 0.0157,
+        "tempDailyChange": 0.0625,
+        "meanPrecip": 0.299
+      },
+      "monthlyTempMaeC": 0.9716,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-B",
+      "method": "independent",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4287,
+        "wetSpell": 1.8459,
+        "drySpell": 2.4509,
+        "wetLag1": 0.0508,
+        "tempAnomalyLag1": -0.0002,
+        "rainHumidityCorr": 0.0486,
+        "tempDailyChange": 2.4223,
+        "meanPrecip": 2.6953
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0255,
+        "wetSpell": 2.4105,
+        "drySpell": 2.5997,
+        "wetLag1": 0.5183,
+        "tempAnomalyLag1": 0.7375,
+        "rainHumidityCorr": 0.5386,
+        "tempDailyChange": 0.7031,
+        "meanPrecip": 0.0836
+      },
+      "monthlyTempMaeC": 0.8315,
+      "invalidRows": 56
+    },
+    {
+      "station": "L0-climate-B",
+      "method": "joint_day",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4198,
+        "wetSpell": 1.8054,
+        "drySpell": 2.4872,
+        "wetLag1": 0.0444,
+        "tempAnomalyLag1": 0.0056,
+        "rainHumidityCorr": 0.5957,
+        "tempDailyChange": 3.2131,
+        "meanPrecip": 2.6442
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0344,
+        "wetSpell": 2.451,
+        "drySpell": 2.5634,
+        "wetLag1": 0.5247,
+        "tempAnomalyLag1": 0.7317,
+        "rainHumidityCorr": 0.0122,
+        "tempDailyChange": 1.494,
+        "meanPrecip": 0.1383
+      },
+      "monthlyTempMaeC": 0.893,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-B",
+      "method": "block_7",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4366,
+        "wetSpell": 3.3854,
+        "drySpell": 4.3654,
+        "wetLag1": 0.4713,
+        "tempAnomalyLag1": 0.6307,
+        "rainHumidityCorr": 0.5883,
+        "tempDailyChange": 1.8803,
+        "meanPrecip": 2.6875
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0292,
+        "wetSpell": 0.871,
+        "drySpell": 0.7882,
+        "wetLag1": 0.0978,
+        "tempAnomalyLag1": 0.1066,
+        "rainHumidityCorr": 0.0117,
+        "tempDailyChange": 0.1612,
+        "meanPrecip": 0.2265
+      },
+      "monthlyTempMaeC": 1.0076,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-B",
+      "method": "wet_dry_markov",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4212,
+        "wetSpell": 3.9796,
+        "drySpell": 5.4267,
+        "wetLag1": 0.5593,
+        "tempAnomalyLag1": 0.0335,
+        "rainHumidityCorr": 0.6017,
+        "tempDailyChange": 3.129,
+        "meanPrecip": 2.6822
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.033,
+        "wetSpell": 0.4958,
+        "drySpell": 0.6238,
+        "wetLag1": 0.0429,
+        "tempAnomalyLag1": 0.7038,
+        "rainHumidityCorr": 0.0182,
+        "tempDailyChange": 1.4099,
+        "meanPrecip": 0.1684
+      },
+      "monthlyTempMaeC": 0.8232,
+      "invalidRows": 0
+    },
+    {
+      "station": "L0-climate-B",
+      "method": "conditional_knn",
+      "runs": 8,
+      "means": {
+        "wetFraction": 0.4046,
+        "wetSpell": 3.6248,
+        "drySpell": 5.294,
+        "wetLag1": 0.534,
+        "tempAnomalyLag1": 0.6301,
+        "rainHumidityCorr": 0.6008,
+        "tempDailyChange": 1.7973,
+        "meanPrecip": 2.6028
+      },
+      "meanAbsoluteErrors": {
+        "wetFraction": 0.0496,
+        "wetSpell": 0.6316,
+        "drySpell": 0.3603,
+        "wetLag1": 0.036,
+        "tempAnomalyLag1": 0.1072,
+        "rainHumidityCorr": 0.0284,
+        "tempDailyChange": 0.0782,
+        "meanPrecip": 0.2139
+      },
+      "monthlyTempMaeC": 0.9491,
+      "invalidRows": 0
+    }
+  ]
+}
