@@ -94,3 +94,5 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 **U175 P1-C6 종료 감사:** [연구160](160-p1-closure-audit-and-handoff-study.md) · [종료 장부 v0.11](research-data/p1-research-closure-register-v0.11-2026-12-03.json). 종료 blocked; 반례 보완/native 재현/승인 전 동결 금지.
 
 **U177 Native 재현 및 기준선 검토:** [연구162](162-p1-native-validation-and-design-decision-study.md) · [종료 장부 v0.14](research-data/p1-research-closure-register-v0.14-2026-12-03.json). [CI #47037212750](https://github.com/JDeun/servive-game-project/actions/runs/47037212750) 성공, 12개 기존 연구 및 U176 175/175 실제 Node 재현. R4 제한 통과, R6 범위 승인 전 보류. 56일/혼합형 시간/8개 작성형 맥락은 연구 기준선 권고, 최종 확정 아님.
+
+**U178 무한 모드 연구 추가 (2026-12-03):** [연구163](163-endless-mode-and-shared-world-contract-study.md) · [모드 계약](research-data/endless-mode-contract-v0.1-2026-12-03.json). D27 고정 역사는 시나리오 계약 유지. 별도 no-deadline 개인 생존/같은 역사 이후 지속 또는 독립 open-ended 초기 콘텐츠는 연구 후보. D24·D26·U168·U21 유지. 무한 모드 구현 없음. [P1 장부 v0.15](research-data/p1-research-closure-register-v0.15-2026-12-03.json).

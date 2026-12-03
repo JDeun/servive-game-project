@@ -663,3 +663,5 @@ U91-G01의 한 방 기능 회복과 U91-G02의 기록 전달은 유한한 비용
 ## U103 / D26 — 회차 시작 지역의 유지 (2026-12-02 KST)
 
 사용자는 시작 시 확정한 배경 지역을 생존 성공·게임오버 등 회차 종료까지 유지하도록 지정했다. [연구84](84-npc-policy-and-run-region-binding-study.md)의 RunBinding H와 RunState를 구별한다. 현실 GPS 이동/지도 갱신/권한 변화/재접속은 새 월드·재고·NPC 생성을 일으키지 않는다. 작중 이동·시설 변화·소진·시계·관측은 진행. 새 회차는 새 지역 선택 가능. 정확한 경계/작중 이주·인접 패키지 확장, 지도 권리·위치정보 삭제/저장 호환은 미정. GPS 조회/수집, 실제 GIS·제품 구현 없음. #9/#15/#2 및 U21 유지.
+
+**U178 무한 모드 연구 추가 (2026-12-03):** [연구163](163-endless-mode-and-shared-world-contract-study.md) · [모드 계약](research-data/endless-mode-contract-v0.1-2026-12-03.json). D27 고정 역사는 시나리오 계약 유지. 별도 no-deadline 개인 생존/같은 역사 이후 지속 또는 독립 open-ended 초기 콘텐츠는 연구 후보. D24·D26·U168·U21 유지. 무한 모드 구현 없음. [P1 장부 v0.15](research-data/p1-research-closure-register-v0.15-2026-12-03.json).

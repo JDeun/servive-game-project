@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "0.1",
+  "status": "research_candidate_not_user_approved_final_mode",
+  "basisCommit": "f920af5a4c6478b974754a334e03b9f37db7d80f",
+  "request": "consider endless mode in addition to the fixed scenario mode",
+  "modes": {
+    "scenario": {
+      "status": "existing_direction",
+      "history": "one fixed authored timeline version; optional environmental/local variations; 56 days research baseline only",
+      "personalEnd": "mode-specific survival goal/deadline/evacuation/death/explicit abandonment; final conditions pending"
+    },
+    "endless": {
+      "status": "requested_for_research",
+      "recommended": "separately selected run using the same initial authored history, then persistent civilian life/recovery beyond world end; no preselected personal success deadline",
+      "alternative": "independent open-ended fictional initial situation without fixed overall story end, later content decision; never infer indefinite war",
+      "personalEnd": "death or explicit end/abandon; retirement/achievement rules pending; save/quit is not ending",
+      "binding": "modeId and policy version frozen at start; no silent conversion of finite saves; optional continuation requires explicit migration"
+    }
+  },
+  "shared": [
+    "D26 fixed starting-region/data binding; same world clock, seasonal calendar, actors, assets, observation and action/outcome registries",
+    "hybrid daily cycle/variable action time research candidate; no compulsory daily choices",
+    "same resource and state consequences, receipt/replay guards",
+    "authored contexts separated from civilian effects"
+  ],
+  "rollingWorld": {
+    "status": "design_only",
+    "policy": "future-only append-authorized civilian event windows; immutable generated prefix and stable absolute opportunity/episode IDs; keyed versioned selection, no redraw on read/reload/visit",
+    "invariants": [
+      "committed history and prior outcomes immutable",
+      "cross-window active episodes/jobs and finite source ledgers persist",
+      "player actions do not change exogenous plan identity",
+      "coverage horizon separate from actual time and personal ending",
+      "validate append, duplicate, conflict, late event, restore and time-partition equivalence"
+    ],
+    "parameters": {
+      "chunkLength": null,
+      "lookahead": null,
+      "environmentDistributions": null
+    },
+    "limits": "windows are computation units, not forced chapters; no military occurrence/target/timing/effect model"
+  },
+  "resources": {
+    "formula": "remaining = initial + received authorized inflow + permitted actual renewable acquisition - consumption - losses - outgoing transfers",
+    "rules": [
+      "D26 fixed area, no respawn by visiting",
+      "finite stock, finite per-delivery actual source, recovery not automatic replenishment",
+      "D24: limited gathering/hunting, no agriculture/fishery production/aquaculture/livestock or production/management expansion",
+      "no guaranteed sustainable equilibrium; shortage/death possible",
+      "quiet periods, recovery, maintenance, exchange and optional goals; no unconditional difficulty escalation or forced daily clicks"
+    ]
+  },
+  "termination": {
+    "existingVersion": 1,
+    "proposed": "explicit versioned endless kind with no deadline, not a huge deadline or Infinity; preserve legacy finite policy",
+    "rules": [
+      "death irreversible, voluntary ending separate from save/quit",
+      "world recovery/evacuation/milestone not automatically personal victory by default",
+      "legacy finite parity and mode/version binding",
+      "ordinary actions after macro end allowed by mode"
+    ]
+  },
+  "longRun": {
+    "status": "design_only",
+    "requirements": [
+      "persistent calendar and repeated seasons, no resets",
+      "bounded hot event queue, checkpoint and immutable archive; preserve semantic receipts and important actor IDs",
+      "time compression respects action, observation and threshold boundaries",
+      "30/90/365/730 day tests are diagnostic horizons, not deadlines; test exhausted stocks/failed actions, seed/replay, actual storage/runtime and human pacing"
+    ],
+    "deferred": [
+      "aging/birth/generation model, production/settlement expansion and UI"
+    ]
+  },
+  "audit": {
+    "runner": "experiments/u178-endless-mode-compatibility-audit.mjs",
+    "resultPath": "experiments/u178-endless-mode-compatibility-results.json",
+    "passed": 8,
+    "total": 8,
+    "productTermination": {
+      "finiteDeadline": 1440,
+      "finiteOutcome": "SURVIVED",
+      "rejectsEndless": true,
+      "rejectsMissingDeadline": true,
+      "interpretation": "current product policy is finite; a versioned new termination mode is required, not a giant deadline"
+    },
+    "native": "not_run"
+  },
+  "references": [
+    {
+      "name": "The Long Dark: Survival Mode",
+      "url": "https://www.hinterland.com/creations/the-long-dark-survival-mode",
+      "take": "free-form survival versus goal-oriented challenges; survival and finite costs; no original numerical rules or save deletion"
+    },
+    {
+      "name": "Frostpunk",
+      "url": "https://store.steampowered.com/app/323190/Frostpunk/infinite?l=english",
+      "take": "Endurance/Builders/Serenity, differing pressure; no city management"
+    },
+    {
+      "name": "Project Zomboid",
+      "url": "https://projectzomboid.com/blog/keys/",
+      "take": "open-ended survival, persistent world; no zombies or production expansion"
+    },
+    {
+      "name": "Papers, Please",
+      "url": "https://papersplea.se/presskit/",
+      "take": "prior study20, reuse interaction system with different mode objective; no score/UI transplant"
+    }
+  ],
+  "handoff": [
+    {
+      "phase": "P2",
+      "scope": "shared region/calendar and repeated seasons; approved civilian profiles",
+      "accept": "same fixed binding; multi-year calendar boundaries"
+    },
+    {
+      "phase": "P3",
+      "scope": "finite sources, explicit supply/renewal and functions",
+      "accept": "conservation, depletion, no respawn, actual source receipts"
+    },
+    {
+      "phase": "P4",
+      "scope": "needs, costs, maintenance, interruption and personal termination",
+      "accept": "legacy parity, no free waiting/guaranteed survival, mode-scoped actions"
+    },
+    {
+      "phase": "P5",
+      "scope": "rolling civilian opportunities, actors, relations, knowledge",
+      "accept": "immutable deterministic prefixes, no information leak, finite resources"
+    },
+    {
+      "phase": "P6",
+      "scope": "long-run stress and human balance",
+      "accept": "multi-horizon failure/replay/storage/runtime/meaningful-choice evidence"
+    },
+    {
+      "phase": "P7",
+      "scope": "mode choice, save/quit/end UX",
+      "accept": "no involuntary mode switch; UI not fixed"
+    }
+  ]
+}
