@@ -53,3 +53,5 @@ limited_pass는 이 연구 범위의 단언 통과이며 M01~14 제품 수준 �
 ## 4. 종료 장부와 다음
 
 [P1 종료 장부 v0.2](research-data/p1-research-closure-register-v0.2-2026-12-03.json)의 R5를 부분 통합으로 변경했다. R1~R4 기존 증거 및 제한, R6 미완료, 원본 v0.1 보존. P1-C2에서 공통 원인의 중복 효과·명시 원인/파생 DAG·동시 배타 상태 충돌·revision 및 유한 복구를 연결하고 M06/M14를 직접 검증한다. 이후 P1-C3는 개인별 정보/카드 및 M13, C4 반복·회차/원인/범위 검증, C5 결함 보완, C6 종료 감사. 승인되지 않은 창작 시간축·실제 환경 profile 및 실행 scope/나머지 typed handlers·native 재현/통합 성능·사람 검증 등은 남아 있다. 제품 코드/기존 카탈로그 및 이슈 상태 보존. 새 브랜치/PR 없음.
+
+**후속 U167:** [P1-C2 인과 이력·배타 상태 연구154](154-causal-event-lineage-and-exclusive-batch-study.md) · [종료 장부 v0.3](research-data/p1-research-closure-register-v0.3-2026-12-03.json). U166 수정본 재실행, M06/M14 제한 통과. P1 미완료.
