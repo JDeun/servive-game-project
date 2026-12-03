@@ -1,0 +1,4055 @@
+{
+  "schemaVersion": "0.1",
+  "researchId": "U208",
+  "date": "2026-12-03",
+  "timezone": "Asia/Seoul",
+  "basisCommit": "bab0f1af8ddab32000b714d0413e5bf1d31d5fd5",
+  "status": "DB01_DB02_logical_dictionary_and_DB03_review_projection_unapproved",
+  "scope": {
+    "physicalDDL": false,
+    "runtimeImplemented": false,
+    "approved": false,
+    "P3": "blocked",
+    "newCanonicalDefinitions": 0,
+    "actualWorldRecords": 0,
+    "productFreeze": "U21"
+  },
+  "epistemics": {
+    "F": "고정 저장소 원본/기존 외부 근거의 사실 서술",
+    "I": "근거에서 도출한 추론",
+    "H": "논리 필드·형식·namespace·선택 의미 제안",
+    "V": "미작성/미검증; 실행한 검사는 integrity/verification에 별도 기록"
+  },
+  "sourcePins": [
+    {
+      "sourceId": "readiness",
+      "path": "docs/research-data/p2-catalogue-and-logical-schema-readiness-v0.1-2026-12-03.json",
+      "gitBlobSha": "914ecce01d258b116edb5200fc774611889b07d9",
+      "sha256": "8e2b5cdb9846f37f3d09a4c9139625ebcd538d95bc77563a18dafba71ba722a3",
+      "byteLength": 14414,
+      "format": "json"
+    },
+    {
+      "sourceId": "coverage",
+      "path": "docs/research-data/catalogue-action-coverage-v0.1-2026-12-02.json",
+      "gitBlobSha": "c5c151bb1f112fa7deb93573e46066eef5d757ec",
+      "sha256": "8969bacc844ea0236db13f4446edf841bb5a57fe9b87ff37da43f2ea29697e76",
+      "byteLength": 431720,
+      "format": "json"
+    },
+    {
+      "sourceId": "scope",
+      "path": "docs/research-data/p2-catalogue-scope-audit-v0.1-2026-12-03.json",
+      "gitBlobSha": "fa318209f0d875dfb6f785e6f784af3724bdbf00",
+      "sha256": "7c6a24fee88e1fefd9ab22f19bdf10550b38fec32944393d9be8be3a49d84a64",
+      "byteLength": 314108,
+      "format": "json"
+    },
+    {
+      "sourceId": "items",
+      "path": "docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json",
+      "gitBlobSha": "b2025658f58b519b277145a89f60c0e3670bc894",
+      "sha256": "9ea717c69457f7ce5fba7e6fa466359f5421b9ad0418eeb1e7e9b762ebed096d",
+      "byteLength": 133991,
+      "format": "json"
+    },
+    {
+      "sourceId": "itemFields",
+      "path": "docs/research-data/p2-item-field-and-shared-resource-contract-v0.1-2026-12-03.json",
+      "gitBlobSha": "02edce5c622601f1a107f1eb4c76c5eb0c0cddb8",
+      "sha256": "f2f559f147a86429dc8f2d91c2981f66591622ae8a96adf48895bae8457704f1",
+      "byteLength": 89967,
+      "format": "json"
+    },
+    {
+      "sourceId": "vehicles",
+      "path": "docs/research-data/p2-vehicle-functional-profile-draft-v0.1-2026-12-03.json",
+      "gitBlobSha": "4757cc06e3d314ce1a587901c3d7178f5c9dbe2f",
+      "sha256": "bfcd24ff147c71dc98c2b7932cfac069c73163d2c9c52554b34bea915b91b5f0",
+      "byteLength": 103210,
+      "format": "json"
+    },
+    {
+      "sourceId": "facilities",
+      "path": "docs/research-data/p2-facility-fixture-and-distribution-draft-v0.1-2026-12-03.json",
+      "gitBlobSha": "ba1284f1cbf167b9ba534e428e3a72044903ffc5",
+      "sha256": "d968528e9c57c8efd2d614dde53dc9390b05f76b9587d99103a7cc85ee385f94",
+      "byteLength": 243211,
+      "format": "json"
+    },
+    {
+      "sourceId": "tasks",
+      "path": "docs/research-data/p2-action-task-and-outcome-bindings-draft-v0.1-2026-12-03.json",
+      "gitBlobSha": "500bee7b8ad2f7c2ce2f2446e2a14031012c6369",
+      "sha256": "b0180b6e20131859c471081e2dbdbddd1c1ebb4a4c230d693ebce6b7b2acd3b5",
+      "byteLength": 524270,
+      "format": "json"
+    },
+    {
+      "sourceId": "world",
+      "path": "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json",
+      "gitBlobSha": "b9bef684a7db906fa608d12571d5a4ae4d040837",
+      "sha256": "7ef59dafea0fab568d257c295004f27f3e6e15d62e1220d5bdcf2051ee2c6b1b",
+      "byteLength": 19193,
+      "format": "json"
+    },
+    {
+      "sourceId": "legacyDB",
+      "path": "docs/research-data/catalogue-research-v0.3-2026-12-02.sqlite",
+      "gitBlobSha": "a03c8851416efc9590b11ce9938b8db23984d144",
+      "sha256": "5add37495f6d8a85b2ddd836616570a20f936ce5aa267872dd1c64bbdd795f8e",
+      "byteLength": 1437696,
+      "format": "sqlite"
+    },
+    {
+      "sourceId": "sqlBase",
+      "path": "docs/research-data/catalogue-research-schema.sql",
+      "gitBlobSha": "8f03fb34583fafa2d98777497617b50b4236ca80",
+      "sha256": "7d919b623ee8a738fb61d6f206f47f5da7cdc5880823bb42f1fe5a61554a2a85",
+      "byteLength": 11337,
+      "format": "sql"
+    },
+    {
+      "sourceId": "sqlProfiles",
+      "path": "docs/research-data/catalogue-research-profiles-schema.sql",
+      "gitBlobSha": "d44bf3cf8dfbac774d677d09d359fe1508daa592",
+      "sha256": "3a5397e4e8ed54fdac4b39c8e73e5a085e2e3444559586cf47f0e6db1ee71d08",
+      "byteLength": 4792,
+      "format": "sql"
+    },
+    {
+      "sourceId": "sqlContexts",
+      "path": "docs/research-data/catalogue-research-context-schema.sql",
+      "gitBlobSha": "a60c66366ecda588a2e9a02c52fa96cda3b3166a",
+      "sha256": "5f35afd90b03a2596987881a4a7df2f9524ee56596bab14aecbd48660f775178",
+      "byteLength": 4168,
+      "format": "sql"
+    },
+    {
+      "sourceId": "sqlCoverage",
+      "path": "docs/research-data/catalogue-action-coverage-schema.sql",
+      "gitBlobSha": "e54ceca8adb7b846bad26f8bf206fbaa043fe863",
+      "sha256": "82ece1ccc78c25db1dab44b6ddb60ae648bdeb95523bbfb98353679af63d4e13",
+      "byteLength": 5925,
+      "format": "sql"
+    },
+    {
+      "sourceId": "worldDoc",
+      "path": "docs/120-canonical-world-interface-and-transition-contract.md",
+      "gitBlobSha": "bfeb4c4161384e4930174f3603155ecf3fd1d412",
+      "sha256": "6ac05ecf7042c2d006fac9bafe4702ad9077f60d4f9c87c54a53a309bf569ba3",
+      "byteLength": 21449,
+      "format": "md"
+    },
+    {
+      "sourceId": "repositoryDoc",
+      "path": "docs/108-asset-repository-api-transaction-and-replay-study.md",
+      "gitBlobSha": "1dc2859afaf612cdc0919303387876a1e638c406",
+      "sha256": "fd53cc0a64263a80d1443f0636456dd718bd29ac897097f00a9dc9f03b0d7760",
+      "byteLength": 14567,
+      "format": "md"
+    },
+    {
+      "sourceId": "readinessDoc",
+      "path": "docs/194-p2-catalogue-freeze-and-logical-data-schema-study.md",
+      "gitBlobSha": "5b8e02a5b85e4054a332dcf056d6ba75838f9d0a",
+      "sha256": "c70c038d345aca65057782d1707f5cba5ad112eae9388384133dd024918e6f79",
+      "byteLength": 8603,
+      "format": "md"
+    },
+    {
+      "sourceId": "taskDoc",
+      "path": "docs/200-action-task-bindings-and-partial-outcome-study.md",
+      "gitBlobSha": "d0104ff3c66e914d7554104ac910bfa33b749efd",
+      "sha256": "717abf2b2c1d9fa967409ebb34b97f9ae166b93b5aef617bf9299308e5ad0fd3",
+      "byteLength": 26404,
+      "format": "md"
+    }
+  ],
+  "referenceTypes": {
+    "DefinitionRef": {
+      "shape": {
+        "kind": "one of inherited14 kinds",
+        "id": "string"
+      },
+      "uniqueness": "kind+id in the443 inventory",
+      "versionScope": "review package; future runtime additionally binds accepted version/hash"
+    },
+    "CandidateRef": {
+      "shape": "namespace/id within review table mappings",
+      "guard": "unregistered and research namespaces do not register canonical definitions"
+    },
+    "SourcePointer": {
+      "shape": {
+        "sourceId": "SourcePin.sourceId",
+        "jsonPointer": "RFC6901 pointer into that pinned JSON"
+      },
+      "guard": "not a live external URL"
+    },
+    "SourceValue": {
+      "shape": {
+        "source": "SourcePointer",
+        "value": "exact source JSON value"
+      }
+    },
+    "LocationRef": {
+      "shape": "run-scoped tagged actual place/zone/asset/actor/transit reference",
+      "status": "H proposal; final union schema pending"
+    },
+    "RequestKey": {
+      "shape": [
+        "runId",
+        "actorId",
+        "requestId"
+      ],
+      "guard": "fingerprint conflict has no new effects"
+    }
+  },
+  "presenceSemantics": [
+    {
+      "id": "present_candidate",
+      "meaning": "원본 비null 값. 0/false/빈 정적 목록도 있을 수 있으나 실제값/승인 아님."
+    },
+    {
+      "id": "explicit_null",
+      "meaning": "원본에 키가 있고 null. 0/false/[]/없음으로 변환하지 않는다."
+    },
+    {
+      "id": "absent",
+      "meaning": "키가 원본에 없음. 명시 null과 이력을 구분."
+    },
+    {
+      "id": "not_applicable",
+      "meaning": "선택 범위·이유·출처가 명시된 경우만. 예: 인력 동력의 연료 없음."
+    },
+    {
+      "id": "unsupported",
+      "meaning": "명시 지원 제외 결정. missing 값에서 추론하지 않음."
+    },
+    {
+      "id": "unmaterialized",
+      "meaning": "실제 세계를 아직 생성하지 않음. record0과 null은 빈 세계/품절을 뜻하지 않음."
+    }
+  ],
+  "unitPolicy": {
+    "sourceStringsPreserved": true,
+    "implicitConversions": false,
+    "defaultQuantity": null,
+    "defaultDuration": null,
+    "knownUnitNames": [
+      "g",
+      "kg",
+      "ml",
+      "L",
+      "person",
+      "authored_grid_cell",
+      "fictional_minute",
+      "abstract_energy_unit",
+      "abstract_fuel_unit",
+      "abstract_propulsion_unit",
+      "abstract_traction_unit"
+    ],
+    "boundary": "knownUnitNames는 논리 필드 의미를 설명하며 원본 모든 unit 문자열의 대체 enum이 아니다. instance/unit labels는 단위 확정 필요. 차원·기준·변환 관계를 함께 선택."
+  },
+  "tableMappings": [
+    {
+      "table": "definitions",
+      "sourceId": "scope",
+      "jsonPointer": "/rows",
+      "keyFields": [
+        "kind",
+        "id"
+      ],
+      "namespace": "canonical",
+      "expectedRows": 443,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "전체 typed 정의의 연구 범위; 실제 개체 또는 지원 승인 아님"
+    },
+    {
+      "table": "itemTemplates",
+      "sourceId": "items",
+      "jsonPointer": "/templates",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "item-template",
+      "expectedRows": 22,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원본 requiredFieldKeys 유지; 후속 소유권 판정을 함께 적용"
+    },
+    {
+      "table": "itemProfiles",
+      "sourceId": "items",
+      "jsonPointer": "/profiles",
+      "keyFields": [
+        "definition.kind",
+        "definition.id"
+      ],
+      "namespace": "item-profile",
+      "expectedRows": 185,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "정적 작성 후보와 원본 null을 그대로 보존"
+    },
+    {
+      "table": "itemFieldDecisions",
+      "sourceId": "itemFields",
+      "jsonPointer": "/fieldCells",
+      "keyFields": [
+        "itemId",
+        "field"
+      ],
+      "namespace": "field-decision",
+      "expectedRows": 102,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원래 102개 필드 검토 모집단"
+    },
+    {
+      "table": "itemCandidateOverlays",
+      "sourceId": "itemFields",
+      "jsonPointer": "/overlays",
+      "keyFields": [
+        "itemId",
+        "field"
+      ],
+      "namespace": "field-overlay",
+      "expectedRows": 58,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원본을 덮어쓰지 않는 후보값"
+    },
+    {
+      "table": "assemblyModes",
+      "sourceId": "itemFields",
+      "jsonPointer": "/assemblyRules/modes",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "assembly-mode",
+      "expectedRows": 2,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "표현 방식 후보"
+    },
+    {
+      "table": "relationTypes",
+      "sourceId": "itemFields",
+      "jsonPointer": "/assemblyRules/relationTypes",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "relation-kind",
+      "expectedRows": 4,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "물리 관계와 비물리 의존을 분리"
+    },
+    {
+      "table": "assemblyCases",
+      "sourceId": "itemFields",
+      "jsonPointer": "/assemblyRules/cases",
+      "keyFields": [
+        "ref"
+      ],
+      "namespace": "assembly-case",
+      "expectedRows": 5,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "키트/텐트/물/보관의 명시 사례; 실제 BOM 아님"
+    },
+    {
+      "table": "resourceTypes",
+      "sourceId": "itemFields",
+      "jsonPointer": "/resourceContract/resources",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "resource-type",
+      "expectedRows": 11,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "물/인력 활동을 제외한 기존 자원 후보"
+    },
+    {
+      "table": "portGroups",
+      "sourceId": "itemFields",
+      "jsonPointer": "/resourceContract/ports",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "port-group",
+      "expectedRows": 11,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "동일 단위만으로 호환 판정 금지"
+    },
+    {
+      "table": "resourcePowertrains",
+      "sourceId": "itemFields",
+      "jsonPointer": "/resourceContract/powertrainProfiles",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "resource-powertrain",
+      "expectedRows": 9,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원천/모드/포트 분리"
+    },
+    {
+      "table": "endpointCandidates",
+      "sourceId": "itemFields",
+      "jsonPointer": "/resourceContract/endpointChoices",
+      "keyFields": [
+        "definitionRef.kind",
+        "definitionRef.id",
+        "role",
+        "port"
+      ],
+      "namespace": "endpoint-candidate",
+      "expectedRows": 11,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "실제 연결이나 승인된 호환 관계 아님"
+    },
+    {
+      "table": "interfaceCandidates",
+      "sourceId": "itemFields",
+      "jsonPointer": "/resourceContract/interfaceCandidates",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "interface-candidate",
+      "expectedRows": 2,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "미정 입출력 유지; wildcard 금지"
+    },
+    {
+      "table": "vehicleBodies",
+      "sourceId": "vehicles",
+      "jsonPointer": "/bodyProfiles",
+      "keyFields": [
+        "bodyId"
+      ],
+      "namespace": "vehicle-body-profile",
+      "expectedRows": 19,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "차체 기능 후보"
+    },
+    {
+      "table": "vehiclePowers",
+      "sourceId": "vehicles",
+      "jsonPointer": "/powerProfiles",
+      "keyFields": [
+        "powertrainId"
+      ],
+      "namespace": "vehicle-power-profile",
+      "expectedRows": 9,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "동력 기능 후보"
+    },
+    {
+      "table": "vehicleProfiles",
+      "sourceId": "vehicles",
+      "jsonPointer": "/vehicleProfiles",
+      "keyFields": [
+        "vehicleId"
+      ],
+      "namespace": "vehicle-profile",
+      "expectedRows": 39,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원래 명시 변형만 포함"
+    },
+    {
+      "table": "representativeConfigurations",
+      "sourceId": "vehicles",
+      "jsonPointer": "/representativeConfigurations",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "vehicle-reference-configuration",
+      "expectedRows": 11,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "구성별 공개 제원; 게임 수치로 자동 이식하지 않음"
+    },
+    {
+      "table": "vehicleSourceConflicts",
+      "sourceId": "vehicles",
+      "jsonPointer": "/sourceBoundaryNotes",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "vehicle-source-boundary",
+      "expectedRows": 4,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "출처 차이와 상충 보존"
+    },
+    {
+      "table": "vehicleFieldOwnership",
+      "sourceId": "vehicles",
+      "jsonPointer": "/fieldOwnership",
+      "keyFields": [
+        "field"
+      ],
+      "namespace": "vehicle-field-owner",
+      "expectedRows": 17,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "정적/배치/실제 상태의 소유권"
+    },
+    {
+      "table": "serviceRequirements",
+      "sourceId": "facilities",
+      "jsonPointer": "/serviceRequirementProfiles",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "service-requirement",
+      "expectedRows": 16,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "연구 서비스 요구 프로필; 실제 서비스 아님"
+    },
+    {
+      "table": "fixtureProposals",
+      "sourceId": "facilities",
+      "jsonPointer": "/fixtureProposals",
+      "keyFields": [
+        "proposalRef.kind",
+        "proposalRef.id"
+      ],
+      "namespace": "unregistered-proposal",
+      "expectedRows": 10,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "미등록 설비 후보"
+    },
+    {
+      "table": "portableProposals",
+      "sourceId": "facilities",
+      "jsonPointer": "/portableSupplementReview",
+      "keyFields": [
+        "proposalRef.kind",
+        "proposalRef.id"
+      ],
+      "namespace": "unregistered-proposal",
+      "expectedRows": 6,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "동일 U203 보완 집합의 휴대품 검토"
+    },
+    {
+      "table": "familyDispositions",
+      "sourceId": "facilities",
+      "jsonPointer": "/familyGapDispositions",
+      "keyFields": [
+        "familyRef.kind",
+        "familyRef.id"
+      ],
+      "namespace": "family-disposition",
+      "expectedRows": 11,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원래 직접 연결 공백의 후속 판정"
+    },
+    {
+      "table": "facilityProfiles",
+      "sourceId": "facilities",
+      "jsonPointer": "/facilityProfiles",
+      "keyFields": [
+        "facilityRef.kind",
+        "facilityRef.id"
+      ],
+      "namespace": "facility-profile",
+      "expectedRows": 55,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "후보 역할·분포·설비·서비스; 실제 재고 null 유지"
+    },
+    {
+      "table": "supplyBridges",
+      "sourceId": "facilities",
+      "jsonPointer": "/supplyBridges",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "supply-bridge",
+      "expectedRows": 3,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "유한 원천/장비/서비스 연결 조건"
+    },
+    {
+      "table": "vehicleInterfaces",
+      "sourceId": "facilities",
+      "jsonPointer": "/vehicleInterfaces",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "vehicle-interface",
+      "expectedRows": 5,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "차량 공급/공간/서비스 맥락"
+    },
+    {
+      "table": "facilityFieldOwnership",
+      "sourceId": "facilities",
+      "jsonPointer": "/fieldOwnership",
+      "keyFields": [
+        "field"
+      ],
+      "namespace": "facility-field-owner",
+      "expectedRows": 15,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "공간/실제 공급/관측 필드 구분"
+    },
+    {
+      "table": "actionProfiles",
+      "sourceId": "tasks",
+      "jsonPointer": "/actionProfiles",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "research-action-profile",
+      "expectedRows": 27,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "정본 ActionRegistry와 별도 이름공간"
+    },
+    {
+      "table": "timeProfiles",
+      "sourceId": "tasks",
+      "jsonPointer": "/timeProfiles",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "time-profile",
+      "expectedRows": 5,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "시간 처리 후보; 수치 없음"
+    },
+    {
+      "table": "itemRoleGroups",
+      "sourceId": "tasks",
+      "jsonPointer": "/itemRoleGroups",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "item-role-group",
+      "expectedRows": 54,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "아이템별 선택 과제 역할 조건"
+    },
+    {
+      "table": "itemActionRoutes",
+      "sourceId": "tasks",
+      "jsonPointer": "/itemRoutes",
+      "keyFields": [
+        "definitionRef.kind",
+        "definitionRef.id"
+      ],
+      "namespace": "item-action-route",
+      "expectedRows": 185,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "모든 아이템의 분류"
+    },
+    {
+      "table": "vehicleActionRoutes",
+      "sourceId": "tasks",
+      "jsonPointer": "/vehicleRoutes",
+      "keyFields": [
+        "definitionRef.kind",
+        "definitionRef.id"
+      ],
+      "namespace": "vehicle-action-route",
+      "expectedRows": 39,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "차량의 조건부 참여 역할"
+    },
+    {
+      "table": "serviceActionRoutes",
+      "sourceId": "tasks",
+      "jsonPointer": "/serviceRoutes",
+      "keyFields": [
+        "sourceServiceRequirementRef"
+      ],
+      "namespace": "service-action-route",
+      "expectedRows": 16,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "서비스 요구와 연구 행동 연결"
+    },
+    {
+      "table": "facilityActionRoutes",
+      "sourceId": "tasks",
+      "jsonPointer": "/facilityRoutes",
+      "keyFields": [
+        "definitionRef.kind",
+        "definitionRef.id"
+      ],
+      "namespace": "facility-action-route",
+      "expectedRows": 55,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "시설 맥락; 분포 조건을 자동 action gate로 만들지 않음"
+    },
+    {
+      "table": "spatialActionRoutes",
+      "sourceId": "tasks",
+      "jsonPointer": "/spatialRoutes",
+      "keyFields": [
+        "definitionRef.kind",
+        "definitionRef.id"
+      ],
+      "namespace": "spatial-action-route",
+      "expectedRows": 35,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "형상/구역 정의는 실제 이동/철거 대상이 아님"
+    },
+    {
+      "table": "fixtureActionRoutes",
+      "sourceId": "tasks",
+      "jsonPointer": "/fixtureRoutes",
+      "keyFields": [
+        "proposalRef.kind",
+        "proposalRef.id"
+      ],
+      "namespace": "fixture-action-route",
+      "expectedRows": 10,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "미등록 후보의 조건부 역할"
+    },
+    {
+      "table": "taskCards",
+      "sourceId": "tasks",
+      "jsonPointer": "/taskCards",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "research-task-card",
+      "expectedRows": 12,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "범위/단계/결과 제안; 실제 시간·양·호환 미정"
+    },
+    {
+      "table": "itemTaskBindings",
+      "sourceId": "tasks",
+      "jsonPointer": "/fieldBindings",
+      "keyFields": [
+        "definitionRef.kind",
+        "definitionRef.id",
+        "field"
+      ],
+      "namespace": "item-task-binding",
+      "expectedRows": 16,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원본 null을 유지한21개 과제 참조"
+    },
+    {
+      "table": "legacyActionReconciliation",
+      "sourceId": "tasks",
+      "jsonPointer": "/legacyReconciliation",
+      "keyFields": [
+        "legacyRuleId"
+      ],
+      "namespace": "legacy-rule-followup",
+      "expectedRows": 31,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "31규칙/1119 판정칸의 상태 보존"
+    },
+    {
+      "table": "itemEvidenceSources",
+      "sourceId": "items",
+      "jsonPointer": "/sources",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "evidence-U203",
+      "expectedRows": 5,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "기존 근거 요약; 권리 승인 아님"
+    },
+    {
+      "table": "vehicleEvidenceSources",
+      "sourceId": "vehicles",
+      "jsonPointer": "/sources",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "evidence-U205",
+      "expectedRows": 10,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "대표 구성의 출처"
+    },
+    {
+      "table": "facilityEvidenceSources",
+      "sourceId": "facilities",
+      "jsonPointer": "/sources",
+      "keyFields": [
+        "id"
+      ],
+      "namespace": "evidence-U206",
+      "expectedRows": 6,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "메타데이터만; 실제 장소 행0"
+    },
+    {
+      "table": "runtimeInterfaceOwners",
+      "sourceId": "world",
+      "jsonPointer": "/components",
+      "keyFields": [
+        "name"
+      ],
+      "namespace": "runtime-contract-proposal",
+      "expectedRows": 14,
+      "copyMode": "exact_source_array_rows",
+      "meaning": "원래14개 계약의 필드 문자열과 소유권 원문"
+    }
+  ],
+  "contextMappings": [
+    {
+      "name": "itemPolicy",
+      "sourceId": "items",
+      "jsonPointer": "/policy"
+    },
+    {
+      "name": "assemblyGuards",
+      "sourceId": "itemFields",
+      "jsonPointer": "/assemblyRules/guards"
+    },
+    {
+      "name": "resourceCompatibilityPolicy",
+      "sourceId": "itemFields",
+      "jsonPointer": "/resourceContract/compatibilityPolicy"
+    },
+    {
+      "name": "vehiclePolicy",
+      "sourceId": "vehicles",
+      "jsonPointer": "/policy"
+    },
+    {
+      "name": "vehicleContractRules",
+      "sourceId": "vehicles",
+      "jsonPointer": "/contractRules"
+    },
+    {
+      "name": "vehicleLayoutProposal",
+      "sourceId": "vehicles",
+      "jsonPointer": "/layoutProposal"
+    },
+    {
+      "name": "facilityPolicy",
+      "sourceId": "facilities",
+      "jsonPointer": "/policy"
+    },
+    {
+      "name": "facilityRoleRules",
+      "sourceId": "facilities",
+      "jsonPointer": "/roleRules"
+    },
+    {
+      "name": "facilityBindingRules",
+      "sourceId": "facilities",
+      "jsonPointer": "/bindingRules"
+    },
+    {
+      "name": "facilityReferenceBoundary",
+      "sourceId": "facilities",
+      "jsonPointer": "/referenceBoundary"
+    },
+    {
+      "name": "taskPolicy",
+      "sourceId": "tasks",
+      "jsonPointer": "/policy"
+    },
+    {
+      "name": "roleDefinitions",
+      "sourceId": "tasks",
+      "jsonPointer": "/roleDefinitions"
+    },
+    {
+      "name": "taskCrossCuttingRules",
+      "sourceId": "tasks",
+      "jsonPointer": "/crossCuttingRules"
+    },
+    {
+      "name": "taskLifecycle",
+      "sourceId": "tasks",
+      "jsonPointer": "/lifecycleContract"
+    },
+    {
+      "name": "failureClasses",
+      "sourceId": "tasks",
+      "jsonPointer": "/failureClasses"
+    },
+    {
+      "name": "timePolicy",
+      "sourceId": "tasks",
+      "jsonPointer": "/timePolicy"
+    },
+    {
+      "name": "commonPhysicalItemBindings",
+      "sourceId": "tasks",
+      "jsonPointer": "/commonPhysicalItemBindings"
+    },
+    {
+      "name": "taskCardBoundaries",
+      "sourceId": "tasks",
+      "jsonPointer": "/taskCardBoundaries"
+    },
+    {
+      "name": "taskRoleVocabulary",
+      "sourceId": "tasks",
+      "jsonPointer": "/taskCardRoleVocabulary"
+    },
+    {
+      "name": "worldPhases",
+      "sourceId": "world",
+      "jsonPointer": "/phases"
+    },
+    {
+      "name": "worldStatuses",
+      "sourceId": "world",
+      "jsonPointer": "/statuses"
+    },
+    {
+      "name": "worldInterfaces",
+      "sourceId": "world",
+      "jsonPointer": "/interfaces"
+    }
+  ],
+  "selectedFieldReview": {
+    "selection": "all30 unique task-card participant item refs plus8 identity/contents/resource/assembly boundary items",
+    "additionalItemIds": [
+      "aid-kit.basic",
+      "battery.a",
+      "bedding.tent",
+      "bottled-water.500ml",
+      "maintenance.sewing",
+      "storage-box.cooler",
+      "powered-storage.refrigerator",
+      "water-container.bottle"
+    ],
+    "fields": "union of source template requiredFieldKeys and original draft keys; preserve source key presence, attach matching U204 decisions/overlays and U207 task bindings",
+    "approval": false,
+    "meaning": "상세 검토 대상 선택이며 출시/생성/지원 선택 아님"
+  },
+  "logicalObjects": [
+    {
+      "name": "ReviewPackage",
+      "layer": "review",
+      "writeOwner": "ResearchPackageBuilder",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "readiness:/tasks/5",
+        "readiness:/tasks/7"
+      ],
+      "fields": [
+        {
+          "field": "schemaVersion",
+          "type": "string",
+          "meaning": "검토 projection 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "packageId",
+          "type": "string",
+          "meaning": "이 검토 묶음의 식별자",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "basisCommit",
+          "type": "git_sha1",
+          "meaning": "원본 저장소 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "dictionarySha256",
+          "type": "sha256",
+          "meaning": "동일 필드 사전 바이트의 고정값",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourcePins",
+          "type": "SourcePin[]",
+          "meaning": "정확한 원본 바이트",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "tables",
+          "type": "map<string,ReviewRecord[]>",
+          "meaning": "정적 원본 행의 실제 수록",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "contextContracts",
+          "type": "map<string,SourceValue>",
+          "meaning": "행을 해석할 원본 정책과 경계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "selectedFieldReview",
+          "type": "FieldReview[]",
+          "meaning": "선택 항목의 원본/후보/소유권 비교",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "readiness",
+          "type": "object",
+          "meaning": "검토 성공과 동결 차단 사유",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "integrity",
+          "type": "object",
+          "meaning": "내용 다이제스트와 실제 정적 검증",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "draft hash는 승인된 RunBinding.catalogueHash가 아니다.",
+      "extensionToU138": false
+    },
+    {
+      "name": "SourcePin",
+      "layer": "review",
+      "writeOwner": "ResearchPackageBuilder",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "sqlBase:source_document"
+      ],
+      "fields": [
+        {
+          "field": "sourceId",
+          "type": "string",
+          "meaning": "패키지 내부 원본 별칭",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "path",
+          "type": "repository_path",
+          "meaning": "입력 파일 경로",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "gitBlobSha",
+          "type": "git_sha1",
+          "meaning": "Git blob 식별",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sha256",
+          "type": "sha256",
+          "meaning": "원본 파일 전체 바이트 해시",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "byteLength",
+          "type": "integer_nonnegative",
+          "meaning": "바이트 수",
+          "unit": "byte",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "format",
+          "type": "enum_json_sql_sqlite_md",
+          "meaning": "읽기 형식",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "공개 URL이나 제목만으로 원본 바이트를 대체하지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "ReviewRecord",
+      "layer": "review",
+      "writeOwner": "ResearchPackageBuilder",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "U208:tableMappings"
+      ],
+      "fields": [
+        {
+          "field": "key",
+          "type": "namespaced_string",
+          "meaning": "테이블별 이름공간+원래 키",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "source",
+          "type": "SourcePointer",
+          "meaning": "sourceId와 원본 JSON pointer",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "value",
+          "type": "exact_source_json_value",
+          "meaning": "원본 행을 변형 없이 복사",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "JSON 객체 키 순서만 다를 수 있으며 값·null·배열 순서는 동일. 값의 객체형은 해당 원본 계약과 아래 논리 매핑이 정의.",
+      "extensionToU138": false
+    },
+    {
+      "name": "FieldReview",
+      "layer": "review",
+      "writeOwner": "ResearchPackageBuilder",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "items:/templates",
+        "items:/profiles",
+        "itemFields:/fieldCells",
+        "itemFields:/overlays",
+        "tasks:/fieldBindings"
+      ],
+      "fields": [
+        {
+          "field": "cellId",
+          "type": "string",
+          "meaning": "typed definition+원래 필드명",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "definitionRef",
+          "type": "DefinitionRef",
+          "meaning": "종류와 ID",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "templateId",
+          "type": "candidate_ref",
+          "meaning": "U203 템플릿",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "field",
+          "type": "string",
+          "meaning": "원본 필드명",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourcePresence",
+          "type": "enum",
+          "meaning": "present_candidate/explicit_null/absent로 키 존재와 null 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate",
+          "allowedValues": [
+            "present_candidate",
+            "explicit_null",
+            "absent"
+          ]
+        },
+        {
+          "field": "sourceValue",
+          "type": "json_or_null",
+          "meaning": "원본 값; 미기재 여부는 sourcePresence로 보존",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "source",
+          "type": "SourcePointer",
+          "meaning": "키가 있으면 그 키, 없으면 부모 draft 위치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "ownershipDecision",
+          "type": "json_or_null",
+          "meaning": "U204의 원래 분류/소유권",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "candidateOverlays",
+          "type": "SourceValue[]",
+          "meaning": "후속 후보값; 원본을 덮어쓰지 않음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "taskBinding",
+          "type": "SourceValue_or_null",
+          "meaning": "후보 과제 참조와 미정 호환",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "reviewState",
+          "type": "string",
+          "meaning": "후속 작성 위치; 승인/실행 상태와 별도",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ResearchPackageBuilder",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "sourcePresence=absent일 때 sourceValue:null은 원본에 null을 새로 썼다는 뜻이 아니다.",
+      "extensionToU138": false
+    },
+    {
+      "name": "Definition",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "scope:/rows",
+        "coverage:/definitionInventory"
+      ],
+      "fields": [
+        {
+          "field": "kind",
+          "type": "definition_kind",
+          "meaning": "14개 원래 종류",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "id",
+          "type": "string",
+          "meaning": "종류 안에서 유일",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "name",
+          "type": "string",
+          "meaning": "작성 이름",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "origin",
+          "type": "enum_base_u95",
+          "meaning": "440+3 출처",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceDisposition",
+          "type": "string",
+          "meaning": "기존 표현 범위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "previousU139Scope",
+          "type": "string",
+          "meaning": "예전 좁은 수직 범위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "proposedTier",
+          "type": "string",
+          "meaning": "현재 지원 검토 우선순위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "representation",
+          "type": "string",
+          "meaning": "정적 표현 종류",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "adopted",
+          "type": "boolean_false",
+          "meaning": "채택 아님",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "spawnEnabled",
+          "type": "boolean_false",
+          "meaning": "생성 아님",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "kind+id가 identity. production처럼 다른 종류의 같은 ID를 합치지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "ItemProfile",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "items:/profiles",
+        "items:/templates"
+      ],
+      "fields": [
+        {
+          "field": "definition",
+          "type": "DefinitionRef",
+          "meaning": "item_variant",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "familyId",
+          "type": "item_family_ref",
+          "meaning": "정적 family",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "templateId",
+          "type": "item_template_ref",
+          "meaning": "요구 필드 후보",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "tier",
+          "type": "string",
+          "meaning": "검토 우선순위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "draft",
+          "type": "object_or_null",
+          "meaning": "작성된 후보 필드",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "status",
+          "type": "string",
+          "meaning": "작성 상태",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "approved",
+          "type": "boolean_false",
+          "meaning": "승인 아님",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "spawnEnabled",
+          "type": "boolean_false",
+          "meaning": "실제 존재 아님",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "requiredFieldKeys는 U204의 동적 이동11개와 표현 재검토를 함께 해석.",
+      "extensionToU138": false
+    },
+    {
+      "name": "QuantityAndMassProfile",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "items:/profiles/*/draft",
+        "itemFields:/assemblyRules/cases"
+      ],
+      "fields": [
+        {
+          "field": "unit",
+          "type": "string_or_null",
+          "meaning": "수량의 의미; instance와 ml 등 혼용 금지",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "massG",
+          "type": "number_nonnegative_or_null",
+          "meaning": "명시 massBasis의 후보 질량",
+          "unit": "g",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "massBasis",
+          "type": "string_or_null",
+          "meaning": "외피/포장 전체/조립 계산 경계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "grid",
+          "type": "integer_positive_pair_or_null",
+          "meaning": "게임 격자 점유 후보",
+          "unit": "authored_grid_cell",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "nominalAmount",
+          "type": "number_nonnegative_or_null",
+          "meaning": "작성 기준 수량; 실제 잔량 아님",
+          "unit": "declared_unit_required",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "capacityMl",
+          "type": "number_nonnegative_or_null",
+          "meaning": "용기의 명목 한도",
+          "unit": "ml",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "nominalContentMl",
+          "type": "number_nonnegative_or_null",
+          "meaning": "명목 내용물",
+          "unit": "ml",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "emptyMassG",
+          "type": "number_nonnegative_or_null",
+          "meaning": "비어 있는 외피",
+          "unit": "g",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "totalPackedMassG",
+          "type": "number_nonnegative_or_null",
+          "meaning": "명목 내용물 포함 비교값",
+          "unit": "g",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "capacityUnits",
+          "type": "number_nonnegative_or_null",
+          "meaning": "명시 resourceType의 작성 한도",
+          "unit": "resource_type_unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "20g 외피와 520g 명목 총량을 더하지 않음. 측정·실제 잔량·공식 변환 아님.",
+      "extensionToU138": false
+    },
+    {
+      "name": "AssemblyRepresentation",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "itemFields:/assemblyRules"
+      ],
+      "fields": [
+        {
+          "field": "proposedMode",
+          "type": "string",
+          "meaning": "indivisible_aggregate/explicit_assembly/내용물 용기 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "shellMassG",
+          "type": "number_nonnegative_or_null",
+          "meaning": "명시 외피",
+          "unit": "g",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "requiredComponents",
+          "type": "array_or_null",
+          "meaning": "선택된 정적 BOM; 실제 자식 아님",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "packedMassReferenceG",
+          "type": "number_nonnegative_or_null",
+          "meaning": "불가분 aggregate 비교값",
+          "unit": "g",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "relationType",
+          "type": "enum_contains_attached_installed_depends_on",
+          "meaning": "contains/attached/installed는 실제 관계, depends_on은 기능 의존",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "maintenance.sewing의 원본 unit=explicit_assembly와 후속 aggregate 제안을 함께 남기며, 버전 판정 전 자동 합치지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "ResourcePortAndEndpoint",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "itemFields:/resourceContract"
+      ],
+      "fields": [
+        {
+          "field": "resourceType",
+          "type": "resource_type_ref",
+          "meaning": "11개 후보 중 명시된 유형",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unit",
+          "type": "string",
+          "meaning": "자원 유형에 붙은 단위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "portGroup",
+          "type": "port_group_ref",
+          "meaning": "명시 resourceType 연결",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "definitionRef",
+          "type": "DefinitionRef",
+          "meaning": "공급/수용/연결 장비 후보",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "role",
+          "type": "string",
+          "meaning": "source/sink/interface 등 원본 역할",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "chargeable",
+          "type": "boolean_or_null",
+          "meaning": "false와 미정은 다름",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "rate",
+          "type": "number_nonnegative_or_null",
+          "meaning": "별도 단위·기간·조건 필요",
+          "unit": "selected_rate_unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "conversionPolicy",
+          "type": "string",
+          "meaning": "기본 변환 없음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "단위 일치만으로 호환하지 않음. 물 lot와 사람 활동은11개 자원 종류에 추가하지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "CompatibilityRelation",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "itemFields:/resourceContract/compatibilityPolicy",
+        "tasks:/taskCards"
+      ],
+      "fields": [
+        {
+          "field": "relationId",
+          "type": "versioned_candidate_ref",
+          "meaning": "선택 호환 관계 ID",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "fromEndpoint",
+          "type": "typed_endpoint_ref",
+          "meaning": "공급/도구/참여 구성",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "toEndpoint",
+          "type": "typed_endpoint_ref",
+          "meaning": "수용/대상 구성",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "configurationRefs",
+          "type": "versioned_ref_array",
+          "meaning": "각 구성 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "functionRef",
+          "type": "candidate_ref",
+          "meaning": "구체 기능",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "resourceType",
+          "type": "resource_type_ref_or_null",
+          "meaning": "해당하는 경우만",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unitContract",
+          "type": "object_or_null",
+          "meaning": "입출량·보존·손실·단위 규칙",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "selected",
+          "type": "boolean",
+          "meaning": "검토 구성 선택과 승인 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "approved",
+          "type": "boolean",
+          "meaning": "명시 승인",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "새 관계0; logical type만 제안. null/같은 family는 호환 wildcard가 아님.",
+      "extensionToU138": true
+    },
+    {
+      "name": "VehicleConfigurationAndLayout",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "vehicles:/vehicleProfiles",
+        "vehicles:/representativeConfigurations",
+        "vehicles:/layoutProposal"
+      ],
+      "fields": [
+        {
+          "field": "vehicleId",
+          "type": "vehicle_variant_ref",
+          "meaning": "명시39 변형",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "bodyId",
+          "type": "vehicle_body_ref",
+          "meaning": "19 차체",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "propulsionId",
+          "type": "powertrain_ref",
+          "meaning": "9 동력",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "representativeConfigurationRefs",
+          "type": "candidate_ref_array",
+          "meaning": "구성별 출처 비교",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "configurationRef",
+          "type": "versioned_ref_or_null",
+          "meaning": "고정 캡/트림/장착 구성",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "layoutState",
+          "type": "candidate_ref_or_null",
+          "meaning": "같은 구성 안의 지원 배치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "seatCount",
+          "type": "integer_nonnegative_or_null",
+          "meaning": "선택 배치의 좌석 한도",
+          "unit": "person",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "cargoMassKg",
+          "type": "number_nonnegative_or_null",
+          "meaning": "선택 구성 한도",
+          "unit": "kg",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "cargoVolumeL",
+          "type": "number_nonnegative_or_null",
+          "meaning": "선택 구성 한도",
+          "unit": "L",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "resourceCapacityUnits",
+          "type": "number_nonnegative_or_null",
+          "meaning": "명시 자원 한도",
+          "unit": "resource_type_unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "대표 제조사 수치를 generic profile에 복사하지 않음. 현재 사람/짐/잔량은 별도.",
+      "extensionToU138": false
+    },
+    {
+      "name": "FacilityAndServiceTemplate",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "facilities:/facilityProfiles",
+        "facilities:/serviceRequirementProfiles",
+        "facilities:/fixtureProposals"
+      ],
+      "fields": [
+        {
+          "field": "facilityRef",
+          "type": "DefinitionRef",
+          "meaning": "시설 후보",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "mainZoneCandidateRef",
+          "type": "DefinitionRef_or_null",
+          "meaning": "구역 후보",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "roleLinks",
+          "type": "typed_candidate_edge_array",
+          "meaning": "물품·차량·장비의 맥락",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "fixtureProposalRefs",
+          "type": "unregistered_proposal_ref_array",
+          "meaning": "정본으로 등록하지 않음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "serviceRequirementRefs",
+          "type": "research_service_ref_array",
+          "meaning": "요구 프로필",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "childFunctionRefs",
+          "type": "DefinitionRef_array",
+          "meaning": "복합 시설의 기능 위임",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "finiteInputs",
+          "type": "requirement_text_array",
+          "meaning": "실제 입력 조건을 나중에 선택",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "capacity",
+          "type": "number_or_null",
+          "meaning": "수치와 단위 미정",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "rate",
+          "type": "number_or_null",
+          "meaning": "수치와 단위 미정",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "actualWorldState",
+          "type": "null",
+          "meaning": "세계 생성이 이루어지지 않음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "분포 profile의 전체 limit는 각 family 행동 gate가 아니다. 한 건물의 공간/원천을 여러 서비스가 중복 소유하지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "TaskProposal",
+      "layer": "static",
+      "writeOwner": "CatalogueAuthor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "tasks:/actionProfiles",
+        "tasks:/taskCards",
+        "tasks:/fieldBindings"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "research_candidate_ref",
+          "meaning": "U207 연구 프로필/과제 namespace",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "canonicalParticipants",
+          "type": "typed_participant_array",
+          "meaning": "조건부 사례, 전부 필수 준비물 아님",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "participationRole",
+          "type": "string",
+          "meaning": "target/tool/finite_input/container/output_candidate",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "selectedTaskConfigurationRef",
+          "type": "candidate_ref_or_null",
+          "meaning": "선택 과제 구성",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "selectedCompatibilityRelationRef",
+          "type": "candidate_ref_or_null",
+          "meaning": "선택 호환 관계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "quantityUnitRequirement",
+          "type": "object",
+          "meaning": "양/단위 null 유지",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "resourceRequirements",
+          "type": "object",
+          "meaning": "실제 원천/입력 선택 null 유지",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "stages",
+          "type": "ordered_stage_array",
+          "meaning": "준비/작업/확인",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "durationParameters.values",
+          "type": "map<string,integer_or_null>",
+          "meaning": "36개 미정값",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "completionBoundary",
+          "type": "string",
+          "meaning": "선택 과제의 완료 단위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "partialBoundary",
+          "type": "string",
+          "meaning": "이미 발생한 시간/소모/변경 보존",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "failureBoundary",
+          "type": "string",
+          "meaning": "세계 실패와 시스템 오류 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "CatalogueAuthor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "출력 후보는 아직 재고가 아니고, 부품 입력은 같은 자산의 설치일 수 있다. 연구 ID를 정본 행동 ID로 승격하지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "EvidenceClaimAndReuse",
+      "layer": "static",
+      "writeOwner": "EvidenceCurator",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "sqlBase:evidence_source",
+        "sqlProfiles:profile_assertion",
+        "items:/sources",
+        "vehicles:/sources",
+        "facilities:/sources"
+      ],
+      "fields": [
+        {
+          "field": "sourceNamespace",
+          "type": "string",
+          "meaning": "기존DB/U203/U205/U206 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceId",
+          "type": "string",
+          "meaning": "해당 출처 집합의 ID",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "url",
+          "type": "string_or_null",
+          "meaning": "외부 근거 위치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "accessedDate",
+          "type": "date_or_null",
+          "meaning": "실제 확인한 과거 날짜",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "claimValue",
+          "type": "json_or_null",
+          "meaning": "구성/조건별 출처 주장",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unit",
+          "type": "string_or_null",
+          "meaning": "주장의 원래 단위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "measurementBasis",
+          "type": "string",
+          "meaning": "제조사/등록/독립 측정/미정 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "epistemic",
+          "type": "enum_F_I_H_V",
+          "meaning": "사실/추론/작성 가정/미검증",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "rightsStatus",
+          "type": "string_or_null",
+          "meaning": "출처 이용 범위의 현재 판정",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "allowedUseScope",
+          "type": "object_or_null",
+          "meaning": "원자료/요약/배포/브랜드 등 구분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "conflictRef",
+          "type": "candidate_ref_or_null",
+          "meaning": "상충을 null 대표값과 함께 보존",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "EvidenceCurator",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "출처 재사용 권리는 게임 안 소유권/접근권과 다른 record. 기존DB21개 권리 상태를 최신 출처 전체로 확대하지 않음.",
+      "extensionToU138": false
+    },
+    {
+      "name": "RunBinding",
+      "layer": "runtime_or_binding",
+      "writeOwner": "RunFactory",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/0"
+      ],
+      "fields": [
+        {
+          "field": "runId",
+          "type": "run_id",
+          "meaning": "한 run identity",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "contractVersion",
+          "type": "version",
+          "meaning": "계약 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "rulesVersion",
+          "type": "version",
+          "meaning": "규칙 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "scenarioId",
+          "type": "string",
+          "meaning": "고정 시나리오",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "scenarioVersion",
+          "type": "version",
+          "meaning": "scenarioId/version의 분리 제안",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "regionId",
+          "type": "string",
+          "meaning": "시작 지역",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "regionPackageHash",
+          "type": "hash",
+          "meaning": "선정 지리 바이트",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "catalogueHash",
+          "type": "hash",
+          "meaning": "승인된 카탈로그만",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "generatorVersion",
+          "type": "version",
+          "meaning": "생성기 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "seed",
+          "type": "string_or_integer",
+          "meaning": "판본이 타입을 고정",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "initialManifestHash",
+          "type": "hash",
+          "meaning": "유한 초기 배분 바이트",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "immutable after begin; hashes over pinned canonical bytes; region package does not follow real GPS",
+      "extensionToU138": false,
+      "originalFieldString": "runId, contractVersion, rulesVersion, scenarioId/version, regionId, regionPackageHash, catalogueHash, generatorVersion, seed, initialManifestHash",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Clock",
+      "layer": "runtime_or_binding",
+      "writeOwner": "WorldCoordinator",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/1"
+      ],
+      "fields": [
+        {
+          "field": "nowMinute",
+          "type": "integer_nonnegative",
+          "meaning": "유일한 세계 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "phase",
+          "type": "versioned_enum",
+          "meaning": "동시 이벤트 순서",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "nextEventSeq",
+          "type": "integer_nonnegative",
+          "meaning": "안정적 순번",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "internalRevision",
+          "type": "integer_nonnegative",
+          "meaning": "내부 상태 revision; 개인 viewRev와 다름",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "integer simulated minute; transaction has stable phase/seq order, no wall-clock input",
+      "extensionToU138": false,
+      "originalFieldString": "nowMinute, phase, nextEventSeq, internalRevision",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Actor",
+      "layer": "runtime_or_binding",
+      "writeOwner": "ActorState",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/2"
+      ],
+      "fields": [
+        {
+          "field": "actorId",
+          "type": "run_scoped_id",
+          "meaning": "한 인물",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "lifecycle",
+          "type": "versioned_enum",
+          "meaning": "생존/종료 상태",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "locationRef",
+          "type": "LocationRef_or_Transit",
+          "meaning": "하나의 실제 위치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "body",
+          "type": "typed_state",
+          "meaning": "실제 신체 상태",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "needs",
+          "type": "typed_state",
+          "meaning": "필요/활동 부담",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "profileRefs",
+          "type": "versioned_ref_array",
+          "meaning": "선택된 프로필",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "packRef",
+          "type": "asset_ref_or_null",
+          "meaning": "실제 보유 container",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "knowledgeRef",
+          "type": "actor_knowledge_ref",
+          "meaning": "관측 분리",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "groupRefs",
+          "type": "run_scoped_ref_array",
+          "meaning": "사회 관계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActorState",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "one actor ID, one location; important identified actor is never anonymized; initial/explicit spawn only",
+      "extensionToU138": false,
+      "originalFieldString": "actorId, lifecycle, locationRef or Transit, body, needs, skill/profile refs, packRef, knowledgeRef, groupRefs",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "AssetInstance",
+      "layer": "runtime_or_binding",
+      "writeOwner": "AssetRepository",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/3"
+      ],
+      "fields": [
+        {
+          "field": "assetId",
+          "type": "run_scoped_id",
+          "meaning": "같은 물리 자산의 지속 ID",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "definitionRef",
+          "type": "versioned_DefinitionRef",
+          "meaning": "종류/ID/선정 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "originRef",
+          "type": "finite_origin_ref_or_explicit_unknown",
+          "meaning": "실제 계보, legacy 미정 보존",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "ownerRef",
+          "type": "actor_or_group_ref_or_explicit_unknown",
+          "meaning": "소유 주장/기록",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "placement",
+          "type": "exclusive_tagged_union",
+          "meaning": "세계/구역/수납/부착/설치/보유 중 한 물리 위치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "functionalState",
+          "type": "typed_state",
+          "meaning": "실제 작동 상태",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "condition",
+          "type": "typed_state",
+          "meaning": "실제 손상·오염 등",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "resourceRefs",
+          "type": "run_scoped_ref_array",
+          "meaning": "공유 lot/장부 참조",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "revision",
+          "type": "integer_nonnegative",
+          "meaning": "변경 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "tombstone",
+          "type": "typed_tombstone_or_null",
+          "meaning": "소비/상실 후 identity 이력",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "actual object identity; exactly one placement; parent acyclic; quantity/owner/permission separate; consumed/lost tombstone",
+      "extensionToU138": false,
+      "originalFieldString": "assetId, definitionId/version, originRef, ownerRef, placement tagged union, functionalState, condition, component refs via placement, units/charge refs, revision",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Lot",
+      "layer": "runtime_or_binding",
+      "writeOwner": "AssetRepository",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/4"
+      ],
+      "fields": [
+        {
+          "field": "lotId",
+          "type": "run_scoped_id",
+          "meaning": "동질적 유한 양",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "definitionRef",
+          "type": "versioned_DefinitionRef_or_typed_content_ref",
+          "meaning": "정의 또는 명시 내용물 계약",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceId",
+          "type": "run_scoped_source_ref",
+          "meaning": "유한 원천",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unitKind",
+          "type": "versioned_unit",
+          "meaning": "수량 단위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "balance",
+          "type": "number_nonnegative",
+          "meaning": "현재 실제 양",
+          "unit": "unitKind",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "locationRef",
+          "type": "LocationRef",
+          "meaning": "실제 위치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "ownerRef",
+          "type": "actor_or_group_ref_or_explicit_unknown",
+          "meaning": "양과 별도 소유",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "qualityBin",
+          "type": "typed_state_or_explicit_unknown",
+          "meaning": "품질",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "revision",
+          "type": "integer_nonnegative",
+          "meaning": "판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "homogeneous finite quantities; materialization debits exactly once; legacy unknown origin explicit",
+      "extensionToU138": false,
+      "originalFieldString": "lotId, definitionId/version, sourceId, unitKind, balance, locationRef, ownerRef, qualityBin/revision",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "ResourceLedger",
+      "layer": "runtime_or_binding",
+      "writeOwner": "AssetRepository",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/5"
+      ],
+      "fields": [
+        {
+          "field": "sourceId",
+          "type": "run_scoped_source_ref",
+          "meaning": "원천/단위별 한 계정",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "resourceKind",
+          "type": "versioned_resource_ref",
+          "meaning": "자원 종류",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unit",
+          "type": "versioned_unit",
+          "meaning": "보존 단위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "available",
+          "type": "number_nonnegative",
+          "meaning": "보유량 중 reserve 포함의 총 잔량이라는 H 의미 제안",
+          "unit": "unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "reserved",
+          "type": "number_nonnegative",
+          "meaning": "available의 부분집합",
+          "unit": "unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "transferred",
+          "type": "number_nonnegative",
+          "meaning": "해당 계정에서 외부로 인계한 누적량",
+          "unit": "unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "consumed",
+          "type": "number_nonnegative",
+          "meaning": "누적 소비",
+          "unit": "unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "lost",
+          "type": "number_nonnegative",
+          "meaning": "명시 손실",
+          "unit": "unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "authorizedInflow",
+          "type": "number_nonnegative",
+          "meaning": "원천이 있는 인입",
+          "unit": "unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "per source/unit account; reservations subset, not extra stock; energy transfer and destination credit atomic; no incompatible-unit sum",
+      "extensionToU138": false,
+      "originalFieldString": "sourceId, resourceKind, unit, available, reserved, transferred, consumed, lost, authorizedInflow",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "ActionDefinition",
+      "layer": "runtime_or_binding",
+      "writeOwner": "ActionRegistry",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/6"
+      ],
+      "fields": [
+        {
+          "field": "actionId",
+          "type": "versioned_action_id",
+          "meaning": "향후 승인된 정본 registry",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "argSchema",
+          "type": "versioned_schema_ref",
+          "meaning": "명시 인자",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "capabilityRefs",
+          "type": "versioned_ref_array",
+          "meaning": "선택 기능",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "publicAdmission",
+          "type": "versioned_rule_ref",
+          "meaning": "세션/known refs/view/fingerprint만",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "durationRule",
+          "type": "versioned_rule_ref",
+          "meaning": "선정 시간 규칙",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "stagePlan",
+          "type": "ordered_stage_array",
+          "meaning": "실제 실행 단계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "lockScope",
+          "type": "typed_lock_spec",
+          "meaning": "변경 자원 범위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "guards",
+          "type": "typed_guard_array",
+          "meaning": "실제 세계 재검사",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "typedEffects",
+          "type": "effect_spec_array",
+          "meaning": "신뢰된 처리기",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "outcomePolicies",
+          "type": "versioned_policy_refs",
+          "meaning": "실패/중단/취소",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "observedResult",
+          "type": "observation_contract_ref",
+          "meaning": "개인에게 보이는 결과",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionRegistry",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "data-only registry; trusted handlers selected by ID; no user text or LLM code execution",
+      "extensionToU138": false,
+      "originalFieldString": "actionId/version, argSchema, capabilityRefs, publicAdmission, durationRule, stagePlan, lockScope, guards, typedEffects, failure/interrupt/cancel policy, observedResult",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Job",
+      "layer": "runtime_or_binding",
+      "writeOwner": "ActionExecutor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/7"
+      ],
+      "fields": [
+        {
+          "field": "jobId",
+          "type": "run_scoped_id",
+          "meaning": "실제 수행",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "actorId",
+          "type": "run_scoped_actor_ref",
+          "meaning": "행위자",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "requestKey",
+          "type": "RequestKey",
+          "meaning": "멱등 요청",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "definitionRef",
+          "type": "versioned_action_ref",
+          "meaning": "선택된 정본 행동",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "params",
+          "type": "schema_bound_object",
+          "meaning": "실제 인자",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "status",
+          "type": "versioned_enum",
+          "meaning": "U138의 선택 lifecycle; partial은 committedEffects와 잔여 계획으로 표현",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "stageIndex",
+          "type": "integer_nonnegative",
+          "meaning": "다음 단계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "startMinute",
+          "type": "integer_nonnegative",
+          "meaning": "시작",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "nextDueMinute",
+          "type": "integer_or_null",
+          "meaning": "다음 예정",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "reservations",
+          "type": "ReservationRef_array",
+          "meaning": "소유 중인 예약",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "committedEffects",
+          "type": "effect_ref_array",
+          "meaning": "이미 commit된 변경",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "ownOutcome",
+          "type": "actor_scoped_result",
+          "meaning": "본인 결과",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "one active intent per actor default; stage effects remain on gameplay interruption; revalidate relevant asset versions/rights",
+      "extensionToU138": false,
+      "originalFieldString": "jobId, actorId, requestKey, definition/version, params, status, stageIndex, start/nextDue, reservations, committedEffects, own outcome",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Event",
+      "layer": "runtime_or_binding",
+      "writeOwner": "Scheduler",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/8"
+      ],
+      "fields": [
+        {
+          "field": "eventId",
+          "type": "run_scoped_id",
+          "meaning": "실제 사건",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "kind",
+          "type": "versioned_event_ref",
+          "meaning": "사건 종류/판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "atMinute",
+          "type": "integer_nonnegative",
+          "meaning": "세계 발생 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "phase",
+          "type": "versioned_enum",
+          "meaning": "동시 순서",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "stableSeq",
+          "type": "integer_nonnegative",
+          "meaning": "안정적 순번",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "payload",
+          "type": "schema_bound_object",
+          "meaning": "검증된 내용",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "status",
+          "type": "versioned_enum",
+          "meaning": "대기/적용/취소",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "preconditionRef",
+          "type": "revision_ref_or_null",
+          "meaning": "취소/변경 토큰",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Scheduler",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "queue derived from pending canonical events; tie by authored phase then seq; cancel/reschedule with version token",
+      "extensionToU138": false,
+      "originalFieldString": "eventId, kind/version, atMinute, phase, stableSeq, payload, status, revision/preconditionRef",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Knowledge",
+      "layer": "runtime_or_binding",
+      "writeOwner": "ObservationStore",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/9"
+      ],
+      "fields": [
+        {
+          "field": "actorId",
+          "type": "run_scoped_actor_ref",
+          "meaning": "누가 아는가",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "publicRef",
+          "type": "actor_scoped_public_ref",
+          "meaning": "허용된 관측 대상",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "observationId",
+          "type": "run_scoped_id",
+          "meaning": "개인 관측 ID",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceRef",
+          "type": "known_source_ref_or_null",
+          "meaning": "알려진 출처만",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "issuedAt",
+          "type": "integer_or_null",
+          "meaning": "보고 작성 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "receivedAt",
+          "type": "integer_nonnegative",
+          "meaning": "수신 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "kind",
+          "type": "versioned_enum",
+          "meaning": "관측/전언/정정",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "scope",
+          "type": "typed_scope",
+          "meaning": "보고 범위",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "claim",
+          "type": "typed_claim",
+          "meaning": "세계 truth와 별도",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "supersedes",
+          "type": "observation_ref_or_null",
+          "meaning": "정정 관계",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ObservationStore",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "claims ≠ actual truth; private receipts, provenance dedup, correction/uncertainty, unknown ≠ empty",
+      "extensionToU138": false,
+      "originalFieldString": "actorId, publicRef, observationId, source/originRef when actually known, issuedAt nullable, receivedAt, kind, scope, claim, supersedes nullable",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "RequestReceipt",
+      "layer": "runtime_or_binding",
+      "writeOwner": "RequestLedger",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/10"
+      ],
+      "fields": [
+        {
+          "field": "runId",
+          "type": "run_id",
+          "meaning": "요청 namespace",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "actorId",
+          "type": "run_scoped_actor_ref",
+          "meaning": "개인 namespace",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "requestId",
+          "type": "string",
+          "meaning": "클라이언트 요청 ID",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "fingerprint",
+          "type": "hash",
+          "meaning": "정규화한 인자",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "admissionStatus",
+          "type": "versioned_enum",
+          "meaning": "공개 접수 결과",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "jobId",
+          "type": "run_scoped_job_ref_or_null",
+          "meaning": "거절이면 없을 수 있음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "latestOwnVisibleOutcome",
+          "type": "actor_scoped_result",
+          "meaning": "재시도는 최신 본인 결과를 반환",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RequestLedger",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "same request returns current pending/final result; conflict no effect; rejected valid requests logged separately from world/time",
+      "extensionToU138": false,
+      "originalFieldString": "runId, actorId, requestId, fingerprint, admissionStatus, jobId nullable, latest own visible outcome",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "CommitJournal",
+      "layer": "runtime_or_binding",
+      "writeOwner": "WorldCoordinator",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/11"
+      ],
+      "fields": [
+        {
+          "field": "commitSeq",
+          "type": "integer_nonnegative",
+          "meaning": "commit 순서",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "internalRevision",
+          "type": "integer_nonnegative",
+          "meaning": "내부 revision",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "triggerRef",
+          "type": "request_or_event_ref",
+          "meaning": "원인",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "fromMinute",
+          "type": "integer_nonnegative",
+          "meaning": "시작 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "toMinute",
+          "type": "integer_nonnegative",
+          "meaning": "종료 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "orderedActualEventsAndEffects",
+          "type": "tagged_event_or_effect_ref_array",
+          "meaning": "실제 사건과 효과의 전체 순서",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "outcome",
+          "type": "typed_result",
+          "meaning": "실제 결과",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "schemaVersion",
+          "type": "version",
+          "meaning": "저널 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldCoordinator",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "world changes + journal atomic; public logs derived, journal never exposed; replay trusted binding, no model rerun",
+      "extensionToU138": false,
+      "originalFieldString": "commitSeq, internalRevision, triggerRef, from/to minute, ordered actual event/effect IDs, outcome, schemaVersion",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "Cohort",
+      "layer": "runtime_or_binding",
+      "writeOwner": "PopulationState",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/12"
+      ],
+      "fields": [
+        {
+          "field": "cohortId",
+          "type": "run_scoped_id",
+          "meaning": "익명 집단",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "regionRef",
+          "type": "run_scoped_region_ref",
+          "meaning": "지역",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "binSchemaVersion",
+          "type": "version",
+          "meaning": "집계 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "counts",
+          "type": "map<string,integer_nonnegative>",
+          "meaning": "익명 인원",
+          "unit": "person",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unassignedSourceRefs",
+          "type": "finite_source_ref_array",
+          "meaning": "물자와 인원 예산",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "lastUpdate",
+          "type": "integer_nonnegative",
+          "meaning": "갱신 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "aggregateHistory",
+          "type": "typed_history",
+          "meaning": "개인 과거 기억을 만들지 않음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "PopulationState",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "anonymous only; subtract count and associated actual budget when materializing; do not create past personal memories",
+      "extensionToU138": false,
+      "originalFieldString": "cohortId, regionRef, binSchemaVersion, counts, unassigned source refs, lastUpdate, aggregate history",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "SaveEnvelope",
+      "layer": "runtime_or_binding",
+      "writeOwner": "Persistence",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/13"
+      ],
+      "fields": [
+        {
+          "field": "saveVersion",
+          "type": "version",
+          "meaning": "레거시와 구별",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "binding",
+          "type": "RunBinding",
+          "meaning": "신뢰된 immutable binding",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "snapshot",
+          "type": "private_world_snapshot",
+          "meaning": "전체 실제 상태",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "pendingEvents",
+          "type": "Event_array",
+          "meaning": "대기 사건",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "requestLedger",
+          "type": "RequestReceipt_array",
+          "meaning": "멱등 이력",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "journalOrCheckpoint",
+          "type": "versioned_checkpoint",
+          "meaning": "commit 이력",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "integrityMetadata",
+          "type": "object",
+          "meaning": "스키마/해시/원자 저장 계약",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "Persistence",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "new format distinct from legacy; validation and durable atomic write required; no fabricated history",
+      "extensionToU138": false,
+      "originalFieldString": "saveVersion, binding, snapshot, pending events, request ledger, commit journal/checkpoint, integrity metadata",
+      "normalizationBoundary": "원문의 복합 필드 문자열을 분리/형식화한 U208 H 제안; 구현·최종 wire schema 아님."
+    },
+    {
+      "name": "InitialManifest",
+      "layer": "binding",
+      "writeOwner": "RunFactory",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "readiness:/logicalSchema/objects/8",
+        "world:/components/0"
+      ],
+      "fields": [
+        {
+          "field": "manifestId",
+          "type": "run_scoped_id",
+          "meaning": "승인된 생성 결과 식별",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "bindingRef",
+          "type": "RunBinding_ref",
+          "meaning": "고정 출처/지역/seed",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "entries",
+          "type": "typed_finite_entry_array",
+          "meaning": "자산/lot/공간/인물/원천 배분",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceAllocations",
+          "type": "finite_allocation_array",
+          "meaning": "원천 차감 계보",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "contentHash",
+          "type": "hash",
+          "meaning": "정확한 직렬화 바이트",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "RunFactory",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "현재 manifest record0은 생성 전 상태이며 빈 세계 선언이 아니다. P3 생성 후속.",
+      "extensionToU138": true
+    },
+    {
+      "name": "PlaceZoneServiceState",
+      "layer": "runtime",
+      "writeOwner": "WorldRepository_and_ServiceState",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "readiness:/tasks/6",
+        "facilities:/fieldOwnership"
+      ],
+      "fields": [
+        {
+          "field": "placeId",
+          "type": "run_scoped_id",
+          "meaning": "실제 장소",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "zoneId",
+          "type": "run_scoped_id",
+          "meaning": "실제 구획",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "templateRefs",
+          "type": "versioned_DefinitionRef_array",
+          "meaning": "형상/구역/시설 후보 적용",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "spatialParentRef",
+          "type": "run_scoped_place_ref_or_null",
+          "meaning": "외부 시설은 건물 parent가 없을 수 있음",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "serviceId",
+          "type": "run_scoped_id_or_null",
+          "meaning": "운영 서비스",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "operatorRef",
+          "type": "actor_or_group_ref_or_unknown",
+          "meaning": "실제 운영자",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "operationState",
+          "type": "typed_state_or_unknown",
+          "meaning": "작동/운영",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "spacePoolRef",
+          "type": "run_scoped_pool_ref",
+          "meaning": "공유 면적/자리 단일 원천",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "equipmentRefs",
+          "type": "asset_ref_array_or_unknown",
+          "meaning": "실제 설비",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceLedgerRefs",
+          "type": "ledger_ref_array_or_unknown",
+          "meaning": "실제 유한 입력",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "revision",
+          "type": "integer_nonnegative",
+          "meaning": "상태 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "WorldRepository_and_ServiceState",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "별도 Place/Zone/Service 완성 스키마가 없는 U138을 보완하는 논리 확장. 생성/운영 값 미작성.",
+      "extensionToU138": true
+    },
+    {
+      "name": "AccessAuthority",
+      "layer": "runtime",
+      "writeOwner": "AuthorityState",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "repositoryDoc:authority",
+        "tasks:/lifecycleContract",
+        "facilities:/fieldOwnership"
+      ],
+      "fields": [
+        {
+          "field": "authorityId",
+          "type": "run_scoped_id",
+          "meaning": "범위별 권한/동의 기록",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "subjectRef",
+          "type": "actor_or_group_ref",
+          "meaning": "주체",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "targetRef",
+          "type": "actual_target_ref",
+          "meaning": "대상",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "permissionScope",
+          "type": "versioned_permission_set",
+          "meaning": "접근/사용/이전/수리 등",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "issuerRef",
+          "type": "known_authority_ref_or_unknown",
+          "meaning": "권한 출처",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "validInterval",
+          "type": "world_time_interval_or_unknown",
+          "meaning": "유효 범위",
+          "unit": "fictional_minute",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "physicalAccessState",
+          "type": "typed_state",
+          "meaning": "물리 가능성과 사회 권리 분리",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "revision",
+          "type": "integer_nonnegative",
+          "meaning": "재검사 판본",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "AuthorityState",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "자격증 소유, 소유권, 타인의 동의, 물리 접근, 개인 보고는 서로 대체하지 않는다.",
+      "extensionToU138": true
+    },
+    {
+      "name": "ReservationAndTransferReceipt",
+      "layer": "runtime",
+      "writeOwner": "AssetRepository",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "world:/components/5",
+        "world:/components/7",
+        "tasks:/lifecycleContract"
+      ],
+      "fields": [
+        {
+          "field": "recordKind",
+          "type": "enum",
+          "meaning": "reservation 또는 transfer_receipt",
+          "unit": null,
+          "presenceRule": "두 recordKind에 공통으로 필수",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate",
+          "allowedValues": [
+            "reservation",
+            "transfer_receipt"
+          ]
+        },
+        {
+          "field": "reservationId",
+          "type": "run_scoped_id",
+          "meaning": "job의 특정 양/공간 예약",
+          "unit": null,
+          "presenceRule": "recordKind=reservation일 때 필수; transfer_receipt의 필수 필드가 아님",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "jobRef",
+          "type": "run_scoped_job_ref",
+          "meaning": "예약 주체",
+          "unit": null,
+          "presenceRule": "recordKind=reservation일 때 필수; transfer_receipt의 필수 필드가 아님",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceRef",
+          "type": "ledger_lot_or_space_pool_ref",
+          "meaning": "실제 단일 원천",
+          "unit": null,
+          "presenceRule": "두 recordKind에 공통으로 필수",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "unit",
+          "type": "versioned_unit",
+          "meaning": "같은 차원만 계산",
+          "unit": null,
+          "presenceRule": "두 recordKind에 공통으로 필수",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "reservedAmount",
+          "type": "number_nonnegative",
+          "meaning": "기존 잔량의 부분집합",
+          "unit": "unit",
+          "presenceRule": "recordKind=reservation일 때 필수; transfer_receipt의 필수 필드가 아님",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "receiptId",
+          "type": "run_scoped_id",
+          "meaning": "원자 인계 결과",
+          "unit": null,
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "triggerRef",
+          "type": "job_or_event_ref",
+          "meaning": "인계를 일으킨 실제 수행/사건",
+          "unit": null,
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "destinationRef",
+          "type": "ledger_lot_or_space_pool_ref",
+          "meaning": "실제 수신 계정/lot/공간",
+          "unit": null,
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "sourceDebit",
+          "type": "number_nonnegative",
+          "meaning": "실제 차감",
+          "unit": "unit",
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "destinationCredit",
+          "type": "number_nonnegative",
+          "meaning": "실제 수신",
+          "unit": "unit",
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "lossAmount",
+          "type": "number_nonnegative",
+          "meaning": "선정 규칙의 손실",
+          "unit": "unit",
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "committedAt",
+          "type": "integer_nonnegative",
+          "meaning": "commit 시각",
+          "unit": "fictional_minute",
+          "presenceRule": "recordKind=transfer_receipt일 때 필수; reservation에는 요구하지 않음",
+          "writeOwner": "AssetRepository",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "소스·대상·loss를 원자 기록. 공간은 다른 단위 pool이다. 실제 환산/손실률은 미정.",
+      "extensionToU138": true
+    },
+    {
+      "name": "PartialOutputAndWIP",
+      "layer": "runtime",
+      "writeOwner": "ActionExecutor",
+      "status": "proposal_not_physical_DDL_or_implemented",
+      "sourceBindings": [
+        "tasks:/taskCards",
+        "tasks:/lifecycleContract"
+      ],
+      "fields": [
+        {
+          "field": "outputPlanRef",
+          "type": "versioned_task_output_ref",
+          "meaning": "아직 생성되지 않은 후보",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "actualOriginRefs",
+          "type": "finite_source_ref_array",
+          "meaning": "실제 입력/원천",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "materializedOutputRefs",
+          "type": "tagged_asset_or_lot_ref_array",
+          "meaning": "commit된 실제 자산 또는 lot 산출만",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "committedQuantity",
+          "type": "number_nonnegative",
+          "meaning": "선택 단위의 실제 결과",
+          "unit": "selected_unit",
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "remainingWIPRef",
+          "type": "run_scoped_ref_or_null",
+          "meaning": "진행 중 자산/위치",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "dispositionPolicyRef",
+          "type": "versioned_policy_ref_or_null",
+          "meaning": "취소/보관/손실 정책",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        },
+        {
+          "field": "stageReceiptRefs",
+          "type": "receipt_ref_array",
+          "meaning": "부분 결과 이력",
+          "unit": null,
+          "presenceRule": "명시 null/미기재/NA/미지원 구분; 선택 범위에 필요한 값은 채택 전에 확정",
+          "writeOwner": "ActionExecutor",
+          "epistemic": "H_logical_normalization_candidate"
+        }
+      ],
+      "guard": "미사용 입력/WIP는 암묵 환불/삭제하지 않음. 입력 부품은 같은 asset으로 설치될 수 있음.",
+      "extensionToU138": true
+    }
+  ],
+  "logicalMappingLocatorConvention": "logicalObjects.sourceBindings는 SQL 테이블명/와일드카드/문서 절을 포함한 사람이 읽는 매핑 위치이다. 정확한 RFC6901 SourcePointer가 아니다. tableMappings/contextMappings와 패키지 source.jsonPointer만 고정 JSON에서 해석한다.",
+  "runtimeHandoff": {
+    "materializedRecords": 0,
+    "exactInheritedComponents": 14,
+    "extensions": [
+      "CompatibilityRelation",
+      "InitialManifest",
+      "PlaceZoneServiceState",
+      "AccessAuthority",
+      "ReservationAndTransferReceipt",
+      "PartialOutputAndWIP"
+    ],
+    "clock": "one fictional clock, no read/save cost or midnight refill",
+    "publicAdmission": "known refs/schema/session/view revision/time/request identity; hidden actual state checked in-world without a public oracle",
+    "resourceAvailableProposal": "U138 reserved is a subset. U208 proposes available=remaining inclusive of reserved, spendable=available-reserved, not available+reserved. Exact final wire naming/semantics approval pending.",
+    "durability": "no new runner, persistence, migrations or P3 generator",
+    "staticAcceptanceBoundary": "future initial manifest validates against selected approved contracts; constructing its actual instances is a P3 task, not a prerequisite to invent now"
+  },
+  "freezeCriteria": [
+    {
+      "id": "DB-01",
+      "status": "minimum_logical_dictionary_and_input_mapping_draft",
+      "gate": "scope/version/typed field and unit/compatibility/evidence/reuse review remains"
+    },
+    {
+      "id": "DB-02",
+      "status": "14_inherited_owners_and_explicit_extensions_mapped_not_implemented",
+      "gate": "final type unions, authority and transaction/save contracts need selection; implementation remains P4/P5"
+    },
+    {
+      "id": "DB-03",
+      "status": "materialized_review_package_with_reproducible_load_not_frozen",
+      "gate": "selected required values/units/configuration/compatibility, permitted source use, legacy representation decisions and explicit approval remain; physical engine separate"
+    }
+  ],
+  "legacyBoundaries": [
+    "440 definitions in old SQLite plus3 U95 supplements equal443 inventory;16 unregistered proposals not added.",
+    "U203 unit explicit_assembly for maintenance.sewing conflicts with later aggregate proposal; preserve both and select one representation in an approved revision.",
+    "16 U207 field links preserve original null.36 duration parameters remain null; U138 old command timings are not imported.",
+    "102 U204 field decisions and1119 target/action cells are different universes;31 unresolved rules remain unchanged.",
+    "Old source rights licensed/restricted/unknown cover only21 old DB records. New21 source summaries have separate scoped limits and no collective approval."
+  ]
+}
