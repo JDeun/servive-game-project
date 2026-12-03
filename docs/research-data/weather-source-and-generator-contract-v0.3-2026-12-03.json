@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "0.3",
+  "basisCommit": "b5380170a442bf193ae80ff8b1a7e13da7fda4ef",
+  "status": "native_synthetic_pass_mirror_retrieved_insufficient_candidate_coverage",
+  "profileReference": {
+    "path": "docs/research-data/world-environment-profile-contract-v0.1-2026-12-03.json",
+    "blob": "34ad11b3ec882ab4e3e403b8157299d98b15bc3e"
+  },
+  "sources": [
+    {
+      "id": "KMA-ASOS",
+      "url": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36&tabNo=1",
+      "finding": "actual daily/other time resolution file-set listings and observation variables; direct local GET DNS blocked; no CSV obtained"
+    },
+    {
+      "id": "KMA-API",
+      "url": "https://www.data.go.kr/catalog/15059093/openapi.json",
+      "finding": "daily ASOS service metadata: free, KOGL type 1 plus third-party rights; service application/key route, no credentials used"
+    },
+    {
+      "id": "KMA-RIGHTS",
+      "url": "https://data.kma.go.kr/cmmn/static/staticPage.do?page=pageCr",
+      "finding": "check specific KOGL marking, attribution and other third-party restrictions; actual file/reuse/derived-data distribution not cleared"
+    },
+    {
+      "id": "KMA-STATIONS",
+      "url": "https://www.data.go.kr/data/15139439/openapi.do",
+      "finding": "station identifiers, relocation and environment history endpoint; original metadata dataset not obtained"
+    },
+    {
+      "id": "NOAA-GHCND",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "finding": "international daily observations, source flags and revisions; day boundary varies across contributing sources; access migration notice"
+    },
+    {
+      "id": "NOAA-API",
+      "url": "https://www.ncei.noaa.gov/support/access-data-service-api-user-documentation",
+      "finding": "documented daily summaries GET parameters"
+    },
+    {
+      "id": "NOAA-SEOUL",
+      "url": "https://www.ncdc.noaa.gov/cdo-web/datasets/GHCND/stations/GHCND%3AKSM00047108/detail",
+      "finding": "public ordinary weather station identity verified; not a region classification or hazard model"
+    },
+    {
+      "id": "NOAA-DISTRIBUTION",
+      "url": "https://registry.opendata.aws/noaa-ghcn/",
+      "finding": "NODD distribution indicates CC0; NOAA international archive includes source-specific data. Do not generalize this marking across source routes; specific non-US and derived-data conditions still unresolved."
+    },
+    {
+      "id": "RICHARDSON",
+      "url": "https://doi.org/10.1029/WR017i001p00182",
+      "finding": "first-order precipitation occurrence and multivariate conditional weather model; simplified comparison not implementation of full WGEN"
+    },
+    {
+      "id": "KNN",
+      "url": "https://doi.org/10.1029/1999WR900028",
+      "finding": "resample daily vectors conditioned on preceding state; current rank-neighbour candidate not exact published reproduction"
+    }
+  ],
+  "acquisition": {
+    "localAttempts": [
+      {
+        "provider": "KMA",
+        "route": "ASOS file-set listing",
+        "status": "dns_failed",
+        "rawBytes": 0
+      },
+      {
+        "provider": "NOAA",
+        "route": "daily summaries request 2011–2020",
+        "status": "dns_failed",
+        "rawBytes": 0
+      },
+      {
+        "provider": "NOAA",
+        "route": "GHCN readme text",
+        "status": "dns_failed",
+        "rawBytes": 0
+      }
+    ],
+    "webApiAttempt": {
+      "provider": "NOAA",
+      "route": "2020-07 daily summaries JSON",
+      "status": "not_accessible_in_web_tool"
+    },
+    "actualRawDataObtained": true,
+    "publicProbe": {
+      "script": "experiments/u183-public-weather-source-probe.py",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=KSM00047108&startDate=2020-01-01&endDate=2020-12-31&dataTypes=TMAX%2CTMIN%2CPRCP&format=json&units=metric&includeAttributes=true",
+      "scope": "one small station-year metadata-only acquisition; no raw data retained; no calibration",
+      "status": "ci_timeout",
+      "nativeRunId": 47044177006
+    },
+    "rights": "KMA specific source terms/third-party and NOAA source/distribution route rights unresolved; no raw or calibrated model bundled",
+    "alternateMirror": {
+      "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/KSM00047108.csv.gz",
+      "localStatus": "dns_failed",
+      "rawBytes": 0,
+      "hostedProbe": "experiments/u184-weather-source-mirror-probe.py",
+      "status": "metadata_received_only_insufficient_coverage",
+      "sourceSpec": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme-by_station.txt",
+      "registry": "https://registry.opendata.aws/noaa-ghcn/",
+      "prefixSpec": "https://github.com/NOAA-Big-Data-Program/nodd-data-docs/blob/main/GHCN-D/Readme.md",
+      "limits": "one station, metadata only; no full observations retained or actual calibration; access migration not proven cause of this failure",
+      "nativeRunId": 47045256628,
+      "jobId": 144043325555,
+      "runUrl": "https://github.com/JDeun/servive-game-project/actions/runs/47045256628",
+      "observed": {
+        "compressed_bytes": 285754,
+        "coverage": {
+          "candidate_by_year": {
+            "2011": 0,
+            "2012": 0,
+            "2013": 1,
+            "2014": 6,
+            "2015": 2,
+            "2016": 0,
+            "2017": 0,
+            "2018": 1,
+            "2019": 0,
+            "2020": 0
+          },
+          "candidate_complete_triplets": 10,
+          "candidate_contiguous_pairs": 1,
+          "elements": {
+            "PRCP": {
+              "candidate": 647,
+              "measurement_flagged": 582,
+              "missing": 0,
+              "obs_time_missing": 647,
+              "quality_flagged": 0,
+              "records": 1229,
+              "source_missing": 0
+            },
+            "TMAX": {
+              "candidate": 2131,
+              "measurement_flagged": 0,
+              "missing": 0,
+              "obs_time_missing": 2131,
+              "quality_flagged": 0,
+              "records": 2131,
+              "source_missing": 0
+            },
+            "TMIN": {
+              "candidate": 2150,
+              "measurement_flagged": 0,
+              "missing": 0,
+              "obs_time_missing": 2150,
+              "quality_flagged": 0,
+              "records": 2150,
+              "source_missing": 0
+            }
+          },
+          "note": "not local-day aligned, station history/homogeneity and specific source/reuse policy unresolved; no humidity/wind",
+          "requested_days": 3653
+        },
+        "http_status": 200,
+        "parser_fixture_selftest": "passed",
+        "provider": "NOAA NODD station mirror",
+        "raw_saved_or_redistributed": false,
+        "rights": "NODD registry indicates CC0, verify actual source lineage and release terms before distribution",
+        "sha256": "ba18444614d0a311d7835cd4a5ddcfd0330c3459286558c1606ef48909a17408",
+        "station": "KSM00047108",
+        "status": "metadata_received_only",
+        "url": "https://noaa-ghcn-pds.s3.amazonaws.com/csv.gz/by_station/KSM00047108.csv.gz"
+      }
+    },
+    "actualRawDataRetained": false
+  },
+  "admissibility": {
+    "required": [
+      "source dataset/version/hash and station ID/history",
+      "actual local observation interval/day boundary and units",
+      "missing vs trace vs true zero; source and QC flags; duplicated rows, gaps, consistent variable range",
+      "station/year holdout and seasonal/joint/temporal evaluation",
+      "source-specific rights before commercial redistribution"
+    ],
+    "unknownPolicy": "never fill missing precipitation with zero or normalize to unverified station/day",
+    "ordinaryClimateValues": null,
+    "fictionalOverlay": "not a weather forecast or physically derived special-world climate; separate authored candidate; no actual risk or military model"
+  },
+  "comparison": {
+    "source": "experiments/u183-weather-generator-comparison-study.mjs",
+    "result": "experiments/u183-weather-generator-comparison-results.json",
+    "passed": 16,
+    "total": 16,
+    "design": {
+      "train": "2011-2018 (synthetic)",
+      "holdout": "2019-2020 (synthetic)",
+      "stations": [
+        "L0-climate-A",
+        "L0-climate-B"
+      ],
+      "seedsPerStation": 8,
+      "daysPerSequence": 731,
+      "generatedSequences": 80,
+      "generatedDays": 58480,
+      "fields": [
+        "tmin",
+        "tmax",
+        "prcp",
+        "rh",
+        "wind"
+      ],
+      "threshold": "prcp>0 only in synthetic fixture",
+      "blockLength": 7,
+      "k": 8
+    },
+    "metrics": [
+      {
+        "method": "independent",
+        "generatedSequences": 16,
+        "averageAbsError": {
+          "wetFraction": 0.0405,
+          "wetSpell": 1.8669,
+          "drySpell": 2.7079,
+          "wetLag1": 0.4847,
+          "tempAnomalyLag1": 0.7562,
+          "rainHumidityCorr": 0.5461,
+          "tempDailyChange": 0.7248,
+          "meanPrecip": 0.2293
+        },
+        "monthlyTempMaeC": 0.8054,
+        "invalidRows": 114
+      },
+      {
+        "method": "joint_day",
+        "generatedSequences": 16,
+        "averageAbsError": {
+          "wetFraction": 0.0436,
+          "wetSpell": 1.8773,
+          "drySpell": 2.663,
+          "wetLag1": 0.4804,
+          "tempAnomalyLag1": 0.7325,
+          "rainHumidityCorr": 0.0184,
+          "tempDailyChange": 1.5348,
+          "meanPrecip": 0.2084
+        },
+        "monthlyTempMaeC": 0.867,
+        "invalidRows": 0
+      },
+      {
+        "method": "block_7",
+        "generatedSequences": 16,
+        "averageAbsError": {
+          "wetFraction": 0.0428,
+          "wetSpell": 0.5129,
+          "drySpell": 0.9396,
+          "wetLag1": 0.0753,
+          "tempAnomalyLag1": 0.1075,
+          "rainHumidityCorr": 0.016,
+          "tempDailyChange": 0.1782,
+          "meanPrecip": 0.2388
+        },
+        "monthlyTempMaeC": 0.9753,
+        "invalidRows": 0
+      },
+      {
+        "method": "wet_dry_markov",
+        "generatedSequences": 16,
+        "averageAbsError": {
+          "wetFraction": 0.0293,
+          "wetSpell": 0.3081,
+          "drySpell": 0.5472,
+          "wetLag1": 0.0293,
+          "tempAnomalyLag1": 0.7179,
+          "rainHumidityCorr": 0.0158,
+          "tempDailyChange": 1.4762,
+          "meanPrecip": 0.1765
+        },
+        "monthlyTempMaeC": 0.7934,
+        "invalidRows": 0
+      },
+      {
+        "method": "conditional_knn",
+        "generatedSequences": 16,
+        "averageAbsError": {
+          "wetFraction": 0.0509,
+          "wetSpell": 0.5334,
+          "drySpell": 0.4422,
+          "wetLag1": 0.0324,
+          "tempAnomalyLag1": 0.091,
+          "rainHumidityCorr": 0.0221,
+          "tempDailyChange": 0.0704,
+          "meanPrecip": 0.2565
+        },
+        "monthlyTempMaeC": 0.9604,
+        "invalidRows": 0
+      }
+    ],
+    "decision": "retain daily joint/block/conditional Markov/kNN for empirical comparison; independent baseline is a negative control; synthetic ranking not final algorithm choice",
+    "limits": [
+      "two artificial station vectors",
+      "one seed family and one heldout period",
+      "no observed weather dataset, humidity/wind real coverage, subdaily interpolation, spatial correlation or product integration",
+      "bounded research suite, native result not yet confirmed"
+    ],
+    "native": "verified full JSON match, Node v22.23.5, CI 47044177006"
+  },
+  "remaining": [
+    "actual KMA/approved ordinary weather observations and release rights",
+    "empirical train/holdout across stations/years, multi-variable and multi-site weather continuity, actual source flags/day interval",
+    "P2-03 local and regional baseline mapping, P2-04 clock/rolling benign weather integration; fictional profile authorship, P3–P6 domain effects",
+    "P1 final decisions and product freeze remain",
+    "Mirror candidate complete triplets 10/3653, contiguous pairs 1; conservative filtered coverage only, not all raw missingness. No empirical method selection; actual station/day boundary, flags, rights and humidity/wind remain unresolved."
+  ],
+  "native": {
+    "runId": 47044177006,
+    "jobId": 144039726741,
+    "runUrl": "https://github.com/JDeun/servive-game-project/actions/runs/47044177006",
+    "conclusion": "success",
+    "reports": [
+      {
+        "file": "experiments/u182-world-environment-profile-results.json",
+        "node": "v22.23.5",
+        "passed": 27,
+        "total": 27,
+        "fullJsonEqual": true
+      },
+      {
+        "file": "experiments/u183-weather-generator-comparison-results.json",
+        "node": "v22.23.5",
+        "passed": 16,
+        "total": 16,
+        "fullJsonEqual": true
+      }
+    ],
+    "sourceProbe": {
+      "error_type": "TimeoutError",
+      "parser_fixture_selftest": "passed",
+      "provider": "NOAA NCEI daily summaries",
+      "raw_saved_or_redistributed": false,
+      "requested_period": "2020-01-01/2020-12-31",
+      "rights": "unresolved; non-US data and derivatives not published",
+      "station": "KSM00047108",
+      "status": "network_blocked",
+      "url": "https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=KSM00047108&startDate=2020-01-01&endDate=2020-12-31&dataTypes=TMAX%2CTMIN%2CPRCP&format=json&units=metric&includeAttributes=true"
+    }
+  },
+  "nativeAdditional": {
+    "runId": 47045256627,
+    "jobId": 144043325662,
+    "runUrl": "https://github.com/JDeun/servive-game-project/actions/runs/47045256627",
+    "reports": [
+      {
+        "file": "experiments/u182-world-environment-profile-results.json",
+        "node": "v22.23.5",
+        "passed": 27,
+        "total": 27,
+        "fullJsonEqual": true
+      },
+      {
+        "file": "experiments/u183-weather-generator-comparison-results.json",
+        "node": "v22.23.5",
+        "passed": 16,
+        "total": 16,
+        "fullJsonEqual": true
+      },
+      {
+        "file": "experiments/u184-civil-weather-water-state-results.json",
+        "node": "v22.23.5",
+        "passed": 13,
+        "total": 13,
+        "fullJsonEqual": true
+      }
+    ]
+  }
+}

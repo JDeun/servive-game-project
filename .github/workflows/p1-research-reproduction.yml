@@ -14,6 +14,8 @@ on:
       - 'experiments/u183-public-weather-source-probe.py'
       - 'experiments/u184-civil-weather-water-state-*.mjs'
       - 'experiments/u184-civil-weather-water-state-*.json'
+      - 'experiments/u185-compound-item-use-constraint-*.mjs'
+      - 'experiments/u185-compound-item-use-constraint-*.json'
       - 'docs/research-data/world-environment-profile-contract-v0.1-2026-12-03.json'
 permissions:
   contents: read
@@ -59,7 +61,7 @@ jobs:
       - name: Reproduce pinned P2 profile and synthetic weather reports
         shell: bash
         run: |
-          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results' 'u184-civil-weather-water-state-audit:u184-civil-weather-water-state-results'; do
+          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results' 'u184-civil-weather-water-state-audit:u184-civil-weather-water-state-results' 'u185-compound-item-use-constraint-study:u185-compound-item-use-constraint-results'; do
             code="${pair%%:*}"
             expected="${pair#*:}"
             node "experiments/$code.mjs" > "$RUNNER_TEMP/$expected.json"
@@ -69,8 +71,8 @@ jobs:
           const actual=JSON.parse(readFileSync(process.argv[2],'utf8'));
           const expected=JSON.parse(readFileSync(process.argv[3],'utf8'));
           assert.deepStrictEqual(actual,expected);
-          assert.equal(actual.passed,actual.total);
-          console.log(JSON.stringify({file:process.argv[3],node:process.version,passed:actual.passed,total:actual.total,fullJsonEqual:true}));
+          assert.equal(actual.passed,actual.total??actual.named);
+          console.log(JSON.stringify({file:process.argv[3],node:process.version,passed:actual.passed,total:actual.total??actual.named,fullJsonEqual:true}));
           JS
           done
       - name: Inspect original public ordinary weather source (manual only)

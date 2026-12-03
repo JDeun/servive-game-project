@@ -34,3 +34,5 @@
 
 ## 4. 다음
 P2-02b 실제 원천과 관측 품질/권리 승인·실증 비교는 blocked, 대체 취득 결과 확인 필요. P2-03 L0 지역/생활권 계약 연구는 실제 지리 승인과 별도로 진행 가능. P2-04 ordinary weather/rolling clock, P3/P4 물품·행동 연동. P1 R6 및 최종 세계관 승인/제품 동결 유지. [장부 v0.21](research-data/p1-research-closure-register-v0.21-2026-12-03.json). 기존 원본·제품 코드 변경 없음. 브랜치/PR/이슈 추가 없음.
+
+**U185 복합 상태 연구:** [연구170](170-compound-state-interaction-contract-and-use-constraint-study.md) · [CSI 계약](research-data/compound-state-interaction-contract-v0.1-2026-12-03.json) · [장부 v0.22](research-data/p1-research-closure-register-v0.22-2026-12-03.json). U130 실제 대상 행동에 generic use constraint adapter 59/59 제한 검증, U176 연결 및 실제 도메인 효과는 후속. NOAA 미러 수신/후보 coverage 부족, U184 native 검증 확인.
