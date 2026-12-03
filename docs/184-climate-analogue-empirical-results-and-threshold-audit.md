@@ -50,3 +50,5 @@ NASA POWER Daily v2.10.5 MERRA2/POWER, UTC 2011–2020. 6개 근접 대표 격�
 ## 5. 연구 상태
 
 U194의 실제 참조 시계열 확보와 비교까지 완료, P2-D 부분 진전. P2-A 기상청 실제 원본 및 지역 검증, P2-B/C 국내 공간 원본/권리, P2-D 명시 창작 프로필 승인, P2-E 감사 미완료. 특수 세계관 활성화 없음. P3 보류. 신규 제품 코드·브랜치·PR·이슈 없음. [장부 v0.36](research-data/p1-research-closure-register-v0.36-2026-12-03.json).
+
+**U195 후속:** [연구185](185-weather-spell-and-block-length-sensitivity-study.md) · [계약](research-data/weather-spell-comparison-contract-v0.1-2026-12-03.json). 4 block 길이+kNN, 두 기간/세 threshold 민감도. 합성 adapter 검증 완료, 실제 CI 미확인, 승인 및 P3 보류.

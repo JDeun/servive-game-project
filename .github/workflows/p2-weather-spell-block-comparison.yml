@@ -1,0 +1,36 @@
+name: P2 weather spell and block length comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u195-weather-spell-block-comparison.mjs'
+      - '.github/workflows/p2-weather-spell-block-comparison.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch ordinary reference series and compare block lengths
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('experiments/u194-climate-analogue-input.py')
+          b=p.read_bytes()
+          assert hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()=="b358bbe9b9c10e441fa50853ad63a7e4cd17c28f"
+          PY
+          python3 'experiments/u194-climate-analogue-input.py' "$tmp/series.json"
+          node 'experiments/u195-weather-spell-block-comparison.mjs' "$tmp/series.json"

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "3c35caff64ab835cae6063f98592636762bb6805",
+  "status": "bounded_reference_weather_sensitivity_prepared",
+  "pins": {
+    "generator": {
+      "path": "experiments/u183-weather-generator-comparison-study.mjs",
+      "blob": "3b7144782d48e8e6f512168a9f3158a670a8782c"
+    },
+    "fetcher": {
+      "path": "experiments/u194-climate-analogue-input.py",
+      "blob": "b358bbe9b9c10e441fa50853ad63a7e4cd17c28f"
+    },
+    "evidence": {
+      "path": "docs/research-data/special-climate-empirical-results-v0.1-2026-12-03.json",
+      "blob": "938e1360570027e3c8101eb5307aa897c5c59b61"
+    }
+  },
+  "references": [
+    {
+      "url": "https://climpact.app/help/indices/",
+      "finding": "ET-SCI/ETCCDI wet-day PR>=1 mm, CDD/CWD definitions. Use 1mm for comparison only; our contiguous two-year runs are not the exact annual indices or game impacts."
+    },
+    {
+      "url": "https://climpact.app/help/about-the-indices/",
+      "finding": "Missing data and cross-year spell treatment differ from simple bounded-window metrics. Our complete data windows include boundary-truncated spells."
+    },
+    {
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2018wr024446",
+      "finding": "Published weather-regime-conditioned block resampling uses historical multivariate sequences, seasonal window and previous-day conditions. We compare simpler existing fixed blocks, do not reproduce weather regime paper."
+    }
+  ],
+  "design": {
+    "source": "same six U194 ordinary global reanalysis grid references 2011–2020 UTC; source metadata and raw response hashes on each fetch; normalized parsed series SHA-256 separate",
+    "methods": [
+      "block_7",
+      "block_14",
+      "block_28",
+      "block_56",
+      "conditional_knn"
+    ],
+    "implementation": "extract pinned U183; parameterize 7-day block fit/advance/binding and train split only; baseline block7/kNN unchanged on F19",
+    "folds": [
+      {
+        "id": "F17",
+        "train": "2011–2016",
+        "evaluate": "2017–2018",
+        "days": 730
+      },
+      {
+        "id": "F19",
+        "train": "2011–2018",
+        "evaluate": "2019–2020",
+        "days": 731
+      }
+    ],
+    "foldWarning": "Both diagnostic windows from already used U194 corpus. F19 previously inspected, F17 previously training. Neither independent untouched external validation. No automatic selection or tuning with heldout outcomes.",
+    "seedsPerSiteFoldMethod": 4,
+    "maxSites": 6,
+    "maxSeries": 240,
+    "maxGeneratedDays": 175320,
+    "thresholds": [
+      0,
+      0.2,
+      1
+    ],
+    "thresholdMeaning": "0 => positive; other >= threshold. Evaluation of same vectors, not clipping precipitation or changing generator. No physical, health or weather warning thresholds.",
+    "metrics": [
+      "wet frequency, mean/max/p95 spell lengths, binary lag1/7/14",
+      "monthly midpoint mean error, temperature anomaly lag1/7/14, mean day change",
+      "precip mean/p95/p99 and precip-RH correlation",
+      "valid vectors, fold separation, exact partition restore, cross-block-length restore rejection"
+    ],
+    "undefinedPolicy": "No run of a class => mean/p95 null; max 0 represents no run; zero-variance correlation null; mean error only defined pairs, denominator recorded. Aggregates equal weight site/fold means, not pooled independent samples.",
+    "windowPolicy": "spells clipped to evaluation window including boundary segments, no annual reset; not exact CDD/CWD annual indices. No data from evaluation used to fit."
+  },
+  "sourceHandling": "U194 fetcher reused, six bounded requests; temporary rows deleted, no raw record publication; re-fetch not guaranteed same source bytes or values",
+  "selftest": {
+    "kind": "isolated JS exact stored function body",
+    "passed": 7,
+    "total": 7,
+    "sequences": 40,
+    "days": 29220
+  },
+  "ci": {
+    "workflow": ".github/workflows/p2-weather-spell-block-comparison.yml",
+    "runner": "experiments/u195-weather-spell-block-comparison.mjs",
+    "status": "pending_actual_native"
+  },
+  "remaining": [
+    "independent KMA and analogue observations, KST full data/rights and cross-grid dependence",
+    "no final model or special climate numerical profiles; evaluate reference fidelity, then separately author game climate with user review",
+    "P2-B/C actual Korean geographic original files and rights, P2-E remain; P3 blocked"
+  ]
+}
