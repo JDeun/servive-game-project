@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "28931e6d4fac5fd74fa5ceee72545684fbde6f18",
+  "status": "bounded_hourly_and_station_probe_prepared",
+  "priorResult": {
+    "path": "docs/research-data/p2-power-empirical-results-v0.1-2026-12-03.json",
+    "blob": "a8071a5dfb231255f5b9989a4b5f477027b6cc13"
+  },
+  "sources": [
+    {
+      "id": "POWER-HOURLY",
+      "url": "https://power.larc.nasa.gov/docs/services/api/temporal/hourly/",
+      "faq": "https://power.larc.nasa.gov/docs/faqs/other/",
+      "meteorology": "https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/",
+      "facts": [
+        "hourly averaged data, precipitation mm/hour, UTC or LST",
+        "FAQ explicitly says start-of-hour timestamp",
+        "PRECTOT and PRECTOTCORR are different precipitation definitions; actual response keys not inferred from documentation"
+      ],
+      "policy": "inspect exact response key/metadata before using; no implicit alias. Use corrected field only if explicitly requested and validated. Hourly mean extremes differ in meaning from instantaneous extremes."
+    },
+    {
+      "id": "KMA-ASOS",
+      "url": "https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36&tabNo=1",
+      "fileSet": "https://data.kma.go.kr/data/grnd/selectAsosList.do?pgmNo=34",
+      "api": "https://www.data.go.kr/data/15057210/openapi.do",
+      "facts": [
+        "annual files listed, documented hourly and daily sources, 105 sites with period/element variation",
+        "hour/minute QC flags 0/1/9 for documented variables, 3h precipitation reporting in Nov–Mar",
+        "hourly API ServiceKey required, KOGL1 and third-party rights metadata"
+      ],
+      "status": "no credential or official file available; no authentication bypass or unverified bulk route",
+      "acquisition": "user may download official ASOS daily 2011–2020 for representative stations (initial Seoul 108, Busan 159 subject to station metadata verification), hourly 2020 for pilot; keep original ZIP/CSV and applicable conditions. Full regional coverage still requires later scope approval.",
+      "policy": "do not replace blank precipitation by 0; preserve reported interval, trace and QC; distinguish day extrema from hourly samples; actual archive format and field meanings reviewed only after receipt"
+    },
+    {
+      "id": "NOAA-ISD",
+      "url": "https://registry.opendata.aws/noaa-isd/",
+      "facts": [
+        "NODD lists global hourly station observation archive and anonymous CSV bucket",
+        "open use with NOAA attribution/non-endorsement and modified-data distinction; international source lineage review remains"
+      ],
+      "status": "bounded public station archive inspection prepared; not official KMA file",
+      "policy": "station prefix candidate derived from prior Seoul WMO reference, exact S3 key discovery and returned station ID/name/history verification before admission. Quality flag distribution and reporting intervals preserved; provisional exact-hour temperature pairs only, no precipitation accumulation or RH derivation."
+    }
+  ],
+  "probe": {
+    "script": "experiments/u191-hourly-station-admission-probe.py",
+    "workflow": ".github/workflows/p2-hourly-station-admission.yml",
+    "requests": [
+      "https://power.larc.nasa.gov/api/temporal/hourly/point?community=SB&longitude=127&latitude=37.5&start=20191231&end=20200102&format=JSON&time-standard=UTC&parameters=T2M,PRECTOT,RH2M,WS10M",
+      "https://power.larc.nasa.gov/api/temporal/hourly/point?community=SB&longitude=127&latitude=37.5&start=20191231&end=20200102&format=JSON&time-standard=UTC&parameters=T2M,PRECTOTCORR,RH2M,WS10M",
+      "https://noaa-global-hourly-pds.s3.amazonaws.com/?list-type=2&prefix=2020%2F471080&max-keys=20",
+      "at most one unique discovered 2020 station CSV"
+    ],
+    "bounds": "4 requests maximum; 40s each; 8MiB response cap, 256KiB listing; no retries; no raw retention or artifacts",
+    "status": "not_run_at_commit"
+  },
+  "remaining": [
+    "verify actual hourly schemas and KST grouping",
+    "obtain KMA direct archives or documented authorized access; no substitution without approval",
+    "review NOAA ISD station history, source lineage, flag and time semantics; one partial pilot not final model",
+    "actual geodata/rights, special climate authoring and P2-E remain blocked; P3 deferred"
+  ]
+}

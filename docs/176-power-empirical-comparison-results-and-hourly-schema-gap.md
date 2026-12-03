@@ -27,3 +27,5 @@
 ## 4. P2 상태
 
 P2-A 실제 재분석 비교 부분 완료. 독립 ASOS 관측, 관측소 이력/기간·결측 QC·권리, KST hour source 및 다기간 비교 필요. P2-B/C 실제 지리 원천/결합·권리, P2-D 특수 기후 입력 승인, P2-E 감사 미결. P3 보류. 신규 제품 코드·외부 의존성·브랜치·PR·이슈 없음. [장부 v0.28](research-data/p1-research-closure-register-v0.28-2026-12-03.json).
+
+**U191 후속:** [시간별·관측소 원천177](177-power-hourly-schema-and-station-observation-readiness-study.md) · [승인 계약](research-data/p2-hourly-station-admission-contract-v0.1-2026-12-03.json). PRECTOT/명시 PRECTOTCORR 및 NOAA public station metadata probe 준비. KMA API 인증 및 실제 원본/권리 보류.

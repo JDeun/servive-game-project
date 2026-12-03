@@ -1,0 +1,20 @@
+name: P2 hourly schema and station admission probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u191-hourly-station-admission-probe.py'
+      - '.github/workflows/p2-hourly-station-admission.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect public hourly series and station coverage
+        run: python3 experiments/u191-hourly-station-admission-probe.py
