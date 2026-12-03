@@ -22,3 +22,5 @@ NOAA NODD 2020년 Seoul WMO 47108에서 파생한 **미확인 ISD prefix 471080*
 ## 3. KMA 자료 취득 조건
 
 현 ASOS 공식 파일셋의 장기 자료 취득 경로와 필수 서비스키를 확인했으나 직접 승인된 자료 다운로드/키가 없다. 사용자 제공 공식 ZIP/CSV의 경우 우선 서울108, 부산159(지점 이력으로 확인) 2011~2020 일자료와 2020 시간자료 pilot을 검수 후보로 한다. 원본·관측지점 이력·출처/파일별 조건을 함께 제공하면 실제 관측 검증 가능. 계정 정보나 인증키를 공개 저장소·대화에 올리도록 요구하지 않는다. 대표 관측소 확대와 전국/지역별 지원 범위는 별도 승인. P2-B/C/D/E 및 P1 R6 보류. P3 신규 작업 없음. [장부 v0.29](research-data/p1-research-closure-register-v0.29-2026-12-03.json).
+
+**U191 실제 결과:** [연구178](178-power-hourly-schema-resolution-and-isd-observation-pilot.md) · [JSON](research-data/p2-hourly-station-admission-results-v0.1-2026-12-03.json). 명시 PRECTOTCORR 72h/2 KST일, NOAA 서울 2,919건 및 16개 제한 대조. KMA와 장기 실제 검증/권리 미완료.

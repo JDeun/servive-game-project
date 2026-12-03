@@ -1,0 +1,250 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "b29120cb6eca96a35a8865c2a85a974ef5b14206",
+  "status": "actual_hourly_schema_resolved_KST_two_day_pilot_station_archive_partial",
+  "run": {
+    "id": 47053712991,
+    "jobId": 144071749430,
+    "url": "https://github.com/JDeun/servive-game-project/actions/runs/47053712991",
+    "conclusion": "success"
+  },
+  "sourceContract": {
+    "path": "docs/research-data/p2-hourly-station-admission-contract-v0.1-2026-12-03.json",
+    "blob": "0ba19d64fa2a02426501676d9212ca25d9e06a2f"
+  },
+  "report": {
+    "exact_utc_label_overlap": 16,
+    "matched_temperature_diagnostic": {
+      "count": 16,
+      "mae_c": 1.2369,
+      "mean_bias_c": 0.0081,
+      "note": "preliminary comparison of hourly mean versus exact-label station observation; no approved station identity/interval/homogeneity, no annual or precipitation validation"
+    },
+    "raw_retained_or_published": false,
+    "selftest": "passed",
+    "sources": [
+      {
+        "bytes": 5929,
+        "content_type": "application/json",
+        "error_type": "ValueError",
+        "header": {
+          "api": {
+            "name": "POWER Hourly API",
+            "version": "v2.10.5"
+          },
+          "end": "20200102",
+          "fill_value": -999,
+          "sources": [
+            "MERRA2",
+            "POWER"
+          ],
+          "start": "20191231",
+          "time_standard": "UTC"
+        },
+        "http_status": 200,
+        "kind": "reanalysis",
+        "missing_requested_fields": [
+          "PRECTOT"
+        ],
+        "precipitation_metadata": {
+          "PRECTOTCORR": {
+            "longname": "Precipitation Corrected",
+            "units": "mm/hour"
+          }
+        },
+        "provider": "NASA POWER",
+        "raw_published": false,
+        "reason": "missing requested series or metadata (no alias)",
+        "requested_precipitation": "PRECTOT",
+        "returned_metadata_keys": [
+          "PRECTOTCORR",
+          "RH2M",
+          "T2M",
+          "WS10M"
+        ],
+        "returned_series": [
+          "PRECTOTCORR",
+          "RH2M",
+          "T2M",
+          "WS10M"
+        ],
+        "sha256": "ec50a4f780078b8305ad2e9f7ac1b325c2548417141bff9d65d883d4d672830c",
+        "status": "schema_or_quality_unverified",
+        "units": {
+          "PRECTOTCORR": "mm/hour",
+          "RH2M": "%",
+          "T2M": "C",
+          "WS10M": "m/s"
+        },
+        "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?community=SB&longitude=127&latitude=37.5&start=20191231&end=20200102&format=JSON&time-standard=UTC&parameters=T2M,PRECTOT,RH2M,WS10M"
+      },
+      {
+        "bytes": 5929,
+        "content_type": "application/json",
+        "header": {
+          "api": {
+            "name": "POWER Hourly API",
+            "version": "v2.10.5"
+          },
+          "end": "20200102",
+          "fill_value": -999,
+          "sources": [
+            "MERRA2",
+            "POWER"
+          ],
+          "start": "20191231",
+          "time_standard": "UTC"
+        },
+        "hours": 72,
+        "http_status": 200,
+        "kind": "reanalysis",
+        "kst_aggregate": {
+          "complete_day_vectors": 2,
+          "day_boundary": "start-of-hour UTC +09:00 per POWER FAQ",
+          "days": 2,
+          "hours_per_day": {
+            "2020-01-01": 24,
+            "2020-01-02": 24
+          },
+          "precipitation_definition": "sum of 24 hourly rates times one hour, exact requested parameter only",
+          "temperature_definition": "min/max of 24 hourly mean temperatures; not daily instantaneous extrema"
+        },
+        "precipitation_metadata": {
+          "PRECTOTCORR": {
+            "longname": "Precipitation Corrected",
+            "units": "mm/hour"
+          }
+        },
+        "provider": "NASA POWER",
+        "raw_published": false,
+        "requested_precipitation": "PRECTOTCORR",
+        "returned_metadata_keys": [
+          "PRECTOTCORR",
+          "RH2M",
+          "T2M",
+          "WS10M"
+        ],
+        "returned_series": [
+          "PRECTOTCORR",
+          "RH2M",
+          "T2M",
+          "WS10M"
+        ],
+        "sha256": "e5dc25a43d0081f4cbcccc77d82bc8f37e211b8caec5c8d2ee09ec5c23e241e2",
+        "status": "complete_requested_hourly_series",
+        "units": {
+          "PRECTOTCORR": "mm/hour",
+          "RH2M": "%",
+          "T2M": "C",
+          "WS10M": "m/s"
+        },
+        "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?community=SB&longitude=127&latitude=37.5&start=20191231&end=20200102&format=JSON&time-standard=UTC&parameters=T2M,PRECTOTCORR,RH2M,WS10M"
+      },
+      {
+        "bytes": 1005174,
+        "columns": [
+          "STATION",
+          "DATE",
+          "SOURCE",
+          "LATITUDE",
+          "LONGITUDE",
+          "ELEVATION",
+          "NAME",
+          "REPORT_TYPE",
+          "CALL_SIGN",
+          "QUALITY_CONTROL",
+          "WND",
+          "CIG",
+          "VIS",
+          "TMP",
+          "DEW",
+          "SLP",
+          "AA1",
+          "AA2",
+          "AY1",
+          "AY2",
+          "GA1",
+          "GA2",
+          "GA3",
+          "GE1",
+          "GF1",
+          "KA1",
+          "MA1",
+          "MD1",
+          "MW1",
+          "REM",
+          "EQD"
+        ],
+        "conflicting_hours_excluded": 0,
+        "content_type": "application/octet-stream",
+        "coordinate_elevation_tuple_count": 1,
+        "duplicate_candidate_reports": 0,
+        "http_status": 200,
+        "kind": "station_observations_compiled",
+        "listing": {
+          "bytes": 569,
+          "candidate_keys": [
+            "2020/47108099999.csv"
+          ],
+          "content_type": "application/xml",
+          "http_status": 200,
+          "sha256": "41d8a0293b3c58a00b6308d1989389d9d8239551c834de6d6fa49af31fc45349",
+          "truncated": "false",
+          "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/?list-type=2&prefix=2020%2F471080&max-keys=20"
+        },
+        "names": [
+          "SEOUL CITY, KS"
+        ],
+        "note": "CSV identity/coverage audit only; station history, ISD quality codes 1/5, input-source rights, station timestamp and hourly-mean vs point sample require independent review. No actual KMA file obtained.",
+        "outside_year_rows": 0,
+        "provider": "NOAA NODD Global Hourly",
+        "provisional_exact_hour_temp_candidates": 2919,
+        "quality_code_counts": {
+          "DEW": {
+            "1": 2916,
+            "2": 2,
+            "9": 1
+          },
+          "TMP": {
+            "1": 2919
+          },
+          "WND": {
+            "1": 2919
+          }
+        },
+        "raw_published": false,
+        "reported_precip_period_code_counts": {
+          "12": 313,
+          "24": 180,
+          "06": 282
+        },
+        "reported_precip_quality_code_counts": {
+          "1": 326,
+          "2": 36,
+          "9": 413
+        },
+        "rows": 2919,
+        "sha256": "4d54f116ced6189519b0cd514e9ad167956324ddfeb0e56d15957e6b3f0293af",
+        "station": "47108099999",
+        "station_prefix_candidate": "471080",
+        "status": "station_archive_coverage_only",
+        "url": "https://noaa-global-hourly-pds.s3.amazonaws.com/2020/47108099999.csv",
+        "year": 2020
+      }
+    ],
+    "study": "U191"
+  },
+  "findings": {
+    "schema": "Observed both requests returned PRECTOTCORR, not PRECTOT; reject implicit alias, use exact requested corrected field and explicit units. No proof all communities/periods behave identically; original and corrected response bytes differ.",
+    "hourly": "72 valid UTC hourly mean/rate vectors; two complete 24-hour KST days, 2020-01-01/02; no long-term KST training corpus or actual station extrema equivalence.",
+    "station": "Anonymous NODD listed unique 2020/47108099999.csv, returned SEOUL CITY, KS. 2919 reports and candidate exact-hour TMP points; 366*24=8784 nominal hours; 2919/8784=33.23% before further station/time/quality approval. No missing-hour interpolation. AA1/AA2 reported 6/12/24-hour period codes, not continuous 1h rain; no daily precipitation or RH reconstruction.",
+    "comparison": "16 matching UTC labels, preliminary MAE 1.2369C and mean bias 0.0081C. Observed point vs reanalysis hourly mean, not same measurement interval or annual accuracy. No final empirical selection.",
+    "rights": "NOAA NODD public use basis, attribution and modified-data distinction, international source terms and actual distribution unresolved. KMA direct archive/rights not obtained."
+  },
+  "remaining": [
+    "full KST multi-year hourly grid input and independent station validation across regions, periods and variables",
+    "actual KMA official archive/metadata, precise trace and reporting intervals, source rights; no substitute without user approval",
+    "P2-B/C actual geography, rights and combined package; P2-D special climate and P2-E final audit; P3 deferred"
+  ],
+  "next": "Acquire KMA official daily and hourly ZIP/CSV through authorized portal or user-supplied original files; continue P2-B/C actual geographic source and rights while waiting on KMA. Long-duration POWER corrected hourly source only after bounded data coverage/interval/rights review."
+}
