@@ -8,6 +8,8 @@
 
 **후속 P1-A 연구안 U162/U163:** [논리 역사149](149-single-war-logical-history-study.md) · [Reigns 및 시간축150](150-reigns-decision-density-and-world-time-study.md). 단일 56일 시간축을 검토용으로 작성했으며 실제 실행·사용자 승인·밸런스 검증 전이다. 아래 본문은 U159 확정 당시 기록이다.
 
+**U165 연구 종료 게이트:** [연구152](152-world-event-generation-and-research-closure-study.md) · [P1 종료 장부](research-data/p1-research-closure-register-v0.1-2026-12-03.json). P1-A/B는 연구 초안 및 제한 검증 상태. P1-C 통합과 명시적 동결 판정 전 완료 처리하지 않는다.
+
 **장르: 정해진 가상 역사를 배경으로 각자의 생존 이야기가 만들어지는 싱글플레이 턴제 시뮬레이션.** 최우선은 생존이다. 60 Seconds!의 준비·돌발 사건·선택 변주, Papers, Please의 정보 수집/판단과 누적 결과, The Long Dark의 환경/상태/장비/시간 및 행동 실패, Frostpunk의 예정된 거시 흐름과 서로 다른 생존 경로를 참고한다. 원작의 세부 규칙을 모두 채택하거나 모든 행동이 확률적이고 원작의 거시 역사가 불변이라고 주장하지 않는다. [기존 참고작 연구20](20-reference-game-study.md).
 
 ## 1. 고정된 세 책임
