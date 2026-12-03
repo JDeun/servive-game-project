@@ -48,3 +48,5 @@ UI 턴 횟수·카드 열람은 난수 키에 포함하지 않는다. 반복되�
 ## 5. 다음
 
 P1-B2 생성 정책 및 합성 비교 확보. 다음 P1-C는 고정 시간축 v0.2, 원본 카탈로그, 생성 policy 및 실제 U161/U164 계열 계약을 한 제한적 research harness로 결합한다. 고정 앵커 불변, 상태/원인·시간의 일관성, 중첩 종료, payload conflict/유한 원천·stale 복구, 개인별 관측 및 카드 비누출을 M01~14에 직접 대응시키고 미검증 항목을 명시. native 재현/승인·P2 의존 및 임시 계수는 완료 판정과 분리한다. 원본 연구 데이터·제품 코드·기존 issue/PR 상태 보존. 연구 동결 전 P1-R6 종료 감사 필수.
+
+**후속 U166:** [P1-C1 통합 연구 실행기153](153-integrated-macro-world-research-harness-study.md) · [P1 종료 장부 v0.2](research-data/p1-research-closure-register-v0.2-2026-12-03.json). 3개 고정 입력/제한 typed handler 13종, R5 부분·R6 미완료.

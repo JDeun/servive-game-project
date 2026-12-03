@@ -10,6 +10,8 @@
 
 **U165 연구 종료 게이트:** [연구152](152-world-event-generation-and-research-closure-study.md) · [P1 종료 장부](research-data/p1-research-closure-register-v0.1-2026-12-03.json). P1-A/B는 연구 초안 및 제한 검증 상태. P1-C 통합과 명시적 동결 판정 전 완료 처리하지 않는다.
 
+**U166 P1-C1:** [통합 연구 실행기153](153-integrated-macro-world-research-harness-study.md) · [P1 종료 장부 v0.2](research-data/p1-research-closure-register-v0.2-2026-12-03.json). 제한 통합, R5 부분·R6 미완료.
+
 **장르: 정해진 가상 역사를 배경으로 각자의 생존 이야기가 만들어지는 싱글플레이 턴제 시뮬레이션.** 최우선은 생존이다. 60 Seconds!의 준비·돌발 사건·선택 변주, Papers, Please의 정보 수집/판단과 누적 결과, The Long Dark의 환경/상태/장비/시간 및 행동 실패, Frostpunk의 예정된 거시 흐름과 서로 다른 생존 경로를 참고한다. 원작의 세부 규칙을 모두 채택하거나 모든 행동이 확률적이고 원작의 거시 역사가 불변이라고 주장하지 않는다. [기존 참고작 연구20](20-reference-game-study.md).
 
 ## 1. 고정된 세 책임

@@ -1,0 +1,181 @@
+{
+  "scope": "P1-C1 integrated research harness; pinned existing data, synthetic environment and civil service/asset/aid transactions only; no military event generation or real geography",
+  "passed": 30,
+  "total": 30,
+  "tests": {
+    "pinned_input_crossrefs_and_all_51_routes": true,
+    "mismatched_route_input_rejected": true,
+    "unresolved_recipe_rejected": true,
+    "anchor_at_zero_before_environment": true,
+    "overlap_end_keeps_other_blocker": true,
+    "episode_end_not_full_restoration": true,
+    "stale_restore_rejected_no_effect": true,
+    "partial_restore_debits_finite_budget": true,
+    "finite_support_plan_and_transfer": true,
+    "overdraw_rejected_atomically": true,
+    "termination_announcement_is_not_end": true,
+    "one_end_and_residual_damage": true,
+    "receipt_replay_no_double_transfer": true,
+    "receipt_payload_conflict": true,
+    "unknown_authority_rejected": true,
+    "unsupported_definition_fails_closed": true,
+    "overlay_cannot_force_anchor": true,
+    "zero_optional_world_valid": true,
+    "parallel_environment_groups": true,
+    "reversed_iteration_same_plan_128": true,
+    "one_clock_partition_equal_128": true,
+    "serialized_restore_equal_128": true,
+    "fixed_anchors_same_128": true,
+    "scope_projection_no_shared_budget_128": true,
+    "two_actor_outcome_variants_same_external_log_128": true,
+    "finite_ledgers_128": true,
+    "exclusive_environment_group_128": true,
+    "journal_unique_and_expected_rejections_128": true,
+    "all_six_environment_definitions_exercised": true,
+    "environment_can_remain_after_end": true
+  },
+  "pins": {
+    "history": {
+      "path": "docs/research-data/war-kr-01-timed-history-v0.2-2026-12-03.json",
+      "blob": "63feb0c9ccbb2c608f352acc78f4805edf04fe1d"
+    },
+    "catalogue": {
+      "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
+      "blob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576"
+    },
+    "policy": {
+      "path": "docs/research-data/world-event-generation-policy-v0.1-2026-12-03.json",
+      "blob": "a7649c166b0360302e98553a7456f290d3bb2cad"
+    }
+  },
+  "sourceDefinitions": 51,
+  "sourceEffectContracts": 19,
+  "typedSupportedDefinitions": 13,
+  "unsupportedDefinitions": 38,
+  "environmentDefinitionsExercised": [
+    "ENV.cold",
+    "ENV.dry_period",
+    "ENV.heat",
+    "ENV.heavy_rain",
+    "ENV.snow",
+    "ENV.strong_wind"
+  ],
+  "plans": 128,
+  "environmentEpisodes": 1084,
+  "range": [
+    2,
+    15
+  ],
+  "plansWithEnvironmentResidualAfterEnd": 69,
+  "coverage": [
+    {
+      "id": "M01",
+      "status": "limited_pass",
+      "evidence": "fixed_anchors_same_128"
+    },
+    {
+      "id": "M02",
+      "status": "limited_pass",
+      "evidence": "zero_optional_world_valid"
+    },
+    {
+      "id": "M03",
+      "status": "partial",
+      "evidence": "environment repeat via U165 planner; global optional single-occurrence constraint not integrated"
+    },
+    {
+      "id": "M04",
+      "status": "limited_pass",
+      "evidence": "parallel_environment_groups"
+    },
+    {
+      "id": "M05",
+      "status": "limited_pass",
+      "evidence": "overlap_end_keeps_other_blocker"
+    },
+    {
+      "id": "M06",
+      "status": "not_run",
+      "evidence": "shared-cause effect identity and derived dependency rules not implemented"
+    },
+    {
+      "id": "M07",
+      "status": "limited_pass",
+      "evidence": "stale_restore_rejected_no_effect"
+    },
+    {
+      "id": "M08",
+      "status": "partial",
+      "evidence": "environment profiles differ; no season-to-service/asset effect integration"
+    },
+    {
+      "id": "M09",
+      "status": "limited_pass",
+      "evidence": "two_actor_outcome_variants_same_external_log_128"
+    },
+    {
+      "id": "M10",
+      "status": "limited_pass",
+      "evidence": "scope_projection_no_shared_budget_128"
+    },
+    {
+      "id": "M11",
+      "status": "limited_pass",
+      "evidence": "one_clock_partition_equal_128; serialized_restore_equal_128"
+    },
+    {
+      "id": "M12",
+      "status": "limited_pass",
+      "evidence": "one_end_and_residual_damage; environment_can_remain_after_end"
+    },
+    {
+      "id": "M13",
+      "status": "not_run",
+      "evidence": "actual per-actor observation and card projection next"
+    },
+    {
+      "id": "M14",
+      "status": "not_run",
+      "evidence": "same-time exclusive authority proposals need deterministic rejection/resolution"
+    }
+  ],
+  "closure": "open",
+  "fixture": {
+    "after": {
+      "stock": {
+        "source": 2,
+        "site": 1,
+        "person": 2
+      },
+      "service": {
+        "active": {},
+        "revision": 5,
+        "level": 2,
+        "repairUnits": 0,
+        "usedRepairUnits": 1
+      },
+      "site": {
+        "damage": 2,
+        "revision": 1
+      },
+      "rejections": [
+        {
+          "id": "stale-repair",
+          "at": 21,
+          "reason": "stale_revision"
+        },
+        {
+          "id": "overdraw",
+          "at": 28,
+          "reason": "invalid_transfer"
+        }
+      ]
+    },
+    "finalFacts": {
+      "conflict": "ended",
+      "nationalPolicy": "recovery_transition",
+      "supportFramework": "announced",
+      "terminationAgreement": "effective"
+    }
+  }
+}
