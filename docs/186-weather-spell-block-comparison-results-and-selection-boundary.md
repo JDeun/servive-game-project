@@ -37,3 +37,5 @@ U194와 같은 6개 일반 기후 격자의 2011–2020 UTC 일자료 재취득.
 ## 4. 남은 조건 및 이관
 
 P2-D의 일반 기후 참조·통계 민감도 검증은 부분 완료, 실제 특수 기후의 명시 저작·입력/관측 검증·권리 및 사용자 승인 미완료. 자료의 지역 표준시·시간별 강수 상태/눈·적설·일광/일별 집계와 실제 기상 이벤트는 별개. 일반 기후의 연속 표본은 가상 재난에서 어떤 기후가 나타나는지 예측하지 않는다. P2-A 기상청 원본 및 실제 KST 학습 자료, P2-B/C 공식 지역 원본/권리, P2-E 최종 감사 여전히 미결. P1 R6 및 P3 보류 유지. 신규 브랜치·PR·이슈·제품 코드/의존성 없음. [장부 v0.38](research-data/p1-research-closure-register-v0.38-2026-12-03.json).
+
+**U196 후속:** [연구187](187-frozen-weather-candidates-external-period-validation-study.md) · [고정 프로토콜](research-data/weather-external-period-validation-contract-v0.1-2026-12-03.json). 2011–2020 exact training hash, 2021–2024 외부기간, 후보4개/평가 기준 고정. 실제 결과 미확인, P2/제품/세계관 승인 미결.

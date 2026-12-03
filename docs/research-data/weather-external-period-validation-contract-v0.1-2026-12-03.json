@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "b20d8b32bc46d37a72d20ddf3adb8c0874861e0f",
+  "status": "frozen_protocol_before_external_evaluation",
+  "pins": {
+    "previous": {
+      "path": "docs/research-data/weather-spell-comparison-results-v0.1-2026-12-03.json",
+      "blob": "c60e3927d8347a176edae31e53e8839f81c89745"
+    },
+    "u195": {
+      "path": "experiments/u195-weather-spell-block-comparison.mjs",
+      "blob": "8951544c5e60a3711050f16451cf0375e21d4751"
+    },
+    "u183": {
+      "path": "experiments/u183-weather-generator-comparison-study.mjs",
+      "blob": "3b7144782d48e8e6f512168a9f3158a670a8782c"
+    },
+    "u194": {
+      "path": "experiments/u194-climate-analogue-input.py",
+      "blob": "b358bbe9b9c10e441fa50853ad63a7e4cd17c28f"
+    }
+  },
+  "source": {
+    "provider": "NASA POWER Daily (MERRA2/POWER; ordinary climate reanalysis)",
+    "period": "2011–2024 UTC",
+    "training": "2011-01-01 to 2020-12-31 inclusive",
+    "evaluation": "2021-01-01 to 2024-12-31 inclusive",
+    "trainDays": 3653,
+    "evaluationDays": 1461,
+    "expectedSites": [
+      "CL-FAI-grid",
+      "CL-UTQ-grid",
+      "CL-YAK-grid",
+      "CL-KWT-grid",
+      "CL-ASP-grid",
+      "CL-SIN-grid"
+    ],
+    "expectedTrainingNormalizedSHA256": {
+      "CL-FAI-grid": "a67782957a0d3f5d29d9fdad4fe479af8d76d6e40b1003a1ccf60c87120377ec",
+      "CL-UTQ-grid": "d72a5d7634c5421f51566f919a1dfb53f19946e670db286c2fceae2108f7780a",
+      "CL-YAK-grid": "27fc5bfd3aa408b5d1d3d18cd2880a73ef75eb9ee746c27fbfd43750ca754605",
+      "CL-KWT-grid": "f78bcaad40ef3fb5a58649084d36c6240071baca2a986f116987ab5665f65210",
+      "CL-ASP-grid": "b4efd046b997e9dcc1c959740a9112d384505654c0fa0a24042cea916e1209c1",
+      "CL-SIN-grid": "8989ab4f0c774011fe14141ac1177e164751b973a6ee515b2fc41a3529b30634"
+    },
+    "admission": "strict previous training row hash exact match; otherwise exclude entire site from primary comparison and report why; no substituted grids, no imputation, no new tuning",
+    "rights": "NASA POWER public source permission basis and attribution in U190/U194; actual game package review pending",
+    "rawHandling": "job temp only; no raw rows or artifacts in public repository; provenance/normalized hashes and aggregates retained"
+  },
+  "frozen": {
+    "methods": [
+      "block_7",
+      "block_14",
+      "block_28",
+      "conditional_knn"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "thresholds": [
+      0,
+      0.2,
+      1
+    ],
+    "primaryThreshold": 1,
+    "primaryMetrics": [
+      [
+        "wetMean",
+        "threshold1"
+      ],
+      [
+        "dryMean",
+        "threshold1"
+      ],
+      [
+        "dryMax",
+        "threshold1"
+      ],
+      [
+        "tempLag1",
+        "other"
+      ],
+      [
+        "tempLag7",
+        "other"
+      ],
+      [
+        "monthlyMidpointMae",
+        "other"
+      ],
+      [
+        "prcpP95",
+        "other"
+      ]
+    ],
+    "blockSelection": "exact U195 seasonal window, fixed block length and sampling; kNN unchanged. Only calendar bounds and comparator accounting adapted.",
+    "evaluation": "same generated vectors under all thresholds; no clipping or new thresholds, no forecast or health metric",
+    "primaryComparison": "equal weight site averages of seed MAEs, not independent samples or uncertainty estimates. Seven predeclared primary metric axes, no weighted scalar score; retain missing denominator and report Pareto dominance only when every candidate/site/seed metric defined and all six exact training hashes match.",
+    "decisionRule": "If six sites pass and every method has zero invalid vectors, exact restore and full metric support, conclude bounded same-provider temporal comparison complete. Retain 14-day as provisional research baseline only if non-dominated on primary axes; otherwise record dominant candidate(s) for review without automatic product switch. No further tuning on this external evaluation; independent station/KST, source and authored profile approval remain.",
+    "maxSequences": 96,
+    "maxGeneratedDays": 140256
+  },
+  "remaining": [
+    "Independent observations and full KST source validation; external period uses the same provider/grids and is not independent station validation.",
+    "Actual Korean geographic archives/rights and P2-C release package.",
+    "Explicit fictional climate settings and separate authorization; no physical disaster climate or effects inferred, no profile activation. P2-E and P3 held."
+  ],
+  "adapterFixture": {
+    "execution": "isolated JavaScript, noncryptographic fixture digest only; actual runner SHA256",
+    "passed": 7,
+    "total": 7,
+    "sequences": 16,
+    "days": 23376,
+    "wrongDigestExcluded": true,
+    "native": "pending"
+  }
+}

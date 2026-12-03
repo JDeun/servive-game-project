@@ -1,0 +1,31 @@
+name: P2 frozen weather external period validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u196-external-period-validation.mjs'
+      - 'experiments/u196-external-period-input.py'
+      - 'docs/research-data/weather-external-period-validation-contract-v0.1-2026-12-03.json'
+      - '.github/workflows/p2-weather-external-period-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve fixed ordinary climate series and validate frozen candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 'experiments/u196-external-period-input.py' "$tmp/series.json"
+          node 'experiments/u196-external-period-validation.mjs' "$tmp/series.json"
