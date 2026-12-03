@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "0.1",
+  "status": "research_recommended_not_user_approved",
+  "timeModel": "daily macro cycle + variable-duration action decisions + one authority clock",
+  "clockUnit": "integer simulated minute candidate; finer resolution subject to comparison",
+  "dayBoundary": {
+    "calendar": "frozen fictional local calendar (Asia/Seoul); civil midnight",
+    "elapsed": "floor(elapsedMinutes/1440); D0 is conflict origin, not necessarily midnight",
+    "interval": "half-open [start,end); instantaneous records at event timestamp; final day partial",
+    "effects": "day rollover is bookkeeping unless separately authored scheduled daily rule; no reset, no automatic consumption or forced interruption"
+  },
+  "actions": {
+    "candidateCount": "variable, voluntary and situational",
+    "execution": "one foreground active intent per actor default; parallel actors share time, passive processes and compatible background activities separately studied",
+    "readOnly": "no simulated elapsed time, RNG or resource effects",
+    "longJob": "advance to event/threshold/phase boundary; interrupt only on valid cause; preserve elapsed cost and partial progress; midnight not an interrupt",
+    "dailyClose": "optional summary/reference, not mandatory action or skip command",
+    "ui": "not decided"
+  },
+  "sources": [
+    {
+      "name": "60 Seconds! Reatomized",
+      "url": "https://store.steampowered.com/app/1012880/60_Seconds_Reatomized/"
+    },
+    {
+      "name": "The Long Dark Survival",
+      "url": "https://www.hinterland.com/creations/the-long-dark-survival-mode"
+    },
+    {
+      "name": "This War of Mine",
+      "url": "https://store.steampowered.com/app/282070/this-war-of-mine/"
+    },
+    {
+      "name": "CDDA design",
+      "url": "https://docs.cataclysmdda.org/design-balance-lore/design-user-experience.html"
+    },
+    {
+      "name": "CDDA activities",
+      "url": "https://docs.cataclysmdda.org/PLAYER_ACTIVITY.html"
+    },
+    {
+      "name": "Caves of Qud quickness",
+      "url": "https://wiki.cavesofqud.com/wiki/Quickness"
+    },
+    {
+      "name": "Reigns developer",
+      "url": "https://www.gamedeveloper.com/design/game-design-deep-dive-creating-an-adaptive-narrative-in-i-reigns-i-"
+    },
+    {
+      "name": "SimPy scheduling",
+      "url": "https://simpy.readthedocs.io/en/latest/topical_guides/time_and_scheduling.html"
+    }
+  ],
+  "historyBlob": "63feb0c9ccbb2c608f352acc78f4805edf04fe1d",
+  "researchEvidence": {
+    "cases": 64,
+    "passed": 28,
+    "total": 28,
+    "resultPath": "experiments/u170-hybrid-daily-turn-results.json"
+  },
+  "remaining": [
+    "actual U167/U138 scheduler integration including same-time phase rules",
+    "actor projection/action candidate and report/reception integration M13",
+    "daily summary non-leak and dynamic calendar profiles",
+    "parallel/background action semantics and partial commit",
+    "timing resolution and native replay/performance",
+    "human gameplay/decision density; duration and UI approval"
+  ]
+}

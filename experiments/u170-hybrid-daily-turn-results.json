@@ -1,0 +1,83 @@
+{
+  "scope": "synthetic minute-clock/actor accounting/day aggregation reference experiment; not actual physiology, war, UI, product integration or user-play measurement",
+  "passed": 28,
+  "total": 28,
+  "tests": {
+    "reading_no_time_or_mutation": true,
+    "single_clock_parallel_actor_time": true,
+    "tick_vs_jump_before_interrupt": true,
+    "calendar_and_elapsed_day_distinct": true,
+    "midnight_does_not_cancel_job": true,
+    "hidden_event_no_interrupt_or_leak": true,
+    "observed_interrupt_stops_at_boundary": true,
+    "future_event_not_processed": true,
+    "paused_job_no_implicit_advance": true,
+    "resume_preserves_work_progress": true,
+    "elapsed_cost_once": true,
+    "daily_totals_partition": true,
+    "resume_tick_jump_equal": true,
+    "command_partition_same": true,
+    "save_restore_cross_midnight_equal": true,
+    "midnight_instant_event_in_new_day": true,
+    "terminal_precedes_completion": true,
+    "terminal_no_further_time": true,
+    "no_free_action_execution": true,
+    "overlapping_active_intent_rejected": true,
+    "invalid_clock_rejected": true,
+    "multi_day_action_no_forced_stop": true,
+    "archive_no_daily_double_debit": true,
+    "fixed_history_uses_elapsed_minute": true,
+    "tick_jump_and_restore_64": true,
+    "daily_ledger_conservation_64": true,
+    "calendar_archive_boundaries_64": true,
+    "hidden_truth_paired_view_64": true
+  },
+  "cases": 64,
+  "steps": {
+    "minuteTick": 87392,
+    "boundaryJump": 252
+  },
+  "fixture": {
+    "interrupted": {
+      "now": 60,
+      "job": {
+        "id": "work",
+        "remaining": 60,
+        "progress": 60,
+        "interruptible": true,
+        "paused": true
+      },
+      "calendarDay": 1,
+      "elapsedDays": 0
+    },
+    "completed": [
+      {
+        "id": "work",
+        "at": 120,
+        "progress": 120
+      }
+    ],
+    "dayRecords": {
+      "0": {
+        "minutes": 30,
+        "playerActive": 30,
+        "npcMinutes": 30,
+        "completed": [],
+        "known": []
+      },
+      "1": {
+        "minutes": 90,
+        "playerActive": 90,
+        "npcMinutes": 90,
+        "completed": [
+          "work"
+        ],
+        "known": [
+          "heard",
+          "after"
+        ]
+      }
+    }
+  },
+  "durationCandidateDays": 56
+}
