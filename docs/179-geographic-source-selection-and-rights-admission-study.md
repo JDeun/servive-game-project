@@ -37,3 +37,5 @@
 ## 5. 남은 선행 완료 조건
 
 P2-B/C blocked: 공식 건물/대장/상가/행정경계/표고 원본 취득과 파일 조건, 동일 범위·시점·CRS·독립 identity 정답과 실제 combined database 권리 판정 미완료. U152 원본 OSM 취득 역사 및 실제 L1/L2 blocked 유지. coarse 대체 자료가 확보되어도 공식 파일 또는 사용자 승인 없이 범위를 줄이지 않는다. P2-A 실제 기상 원본, P2-D 상세 기후 설정 및 P2-E 모두 선행 조건, P3 보류. 제품 코드/외부 제품 의존성/브랜치/PR/이슈 없음. [장부 v0.31](research-data/p1-research-closure-register-v0.31-2026-12-03.json).
+
+**U192 실제 결과:** [연구180](180-geographic-source-access-and-boundary-quality-results.md) · [집계](research-data/p2-geographic-source-admission-results-v0.1-2026-12-03.json). 5개 공식 page HTTP200/원본0, ADM1 17/17 valid, ADM2 metadata count 불일치 거절, DEM truncated listing만. L1/L2 및 결합 권리/실제 P2 선행 게이트 유지.
