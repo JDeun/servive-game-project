@@ -50,3 +50,5 @@ Richardson형 wet/dry 상태전이 및 Rajagopalan/Lall의 조건부 다변량 �
 ## 4. 인수 기준
 
 일별 기상 벡터에 대한 joint/block/Markov/kNN 후보 유지. 실제 원본이 확보되면 관측소/연도별 held-out 평가 및 월별 분포·변수 간 상관·습윤/건조 spell·계절/연말 연결·극값의 차이를 검증. 시간대별 정보와 실제 지역 station binding, 장기 rolling plan/저장 복원은 후속. 세계관 특수 기후는 실제 평년값에 물리적 재난 모델을 덧씌우는 방식이 아님. 실제 값/발생 분포 및 지역 권리는 미정. P2-03 지역·생활권, P2-04 시간/환경 연결, P2-05 종료 감사. P1 R6 및 제품 개발 동결 유지. [종료 장부 v0.20](research-data/p1-research-closure-register-v0.20-2026-12-03.json). Native CI 구성 후 결과 미확인, 신규 브랜치/PR/이슈·제품 코드 없음.
+
+**U184 후속:** [복합 기상·민간 물품169](169-compound-civil-weather-and-water-state-study.md) · [장부 v0.21](research-data/p1-research-closure-register-v0.21-2026-12-03.json). U182/U183 native JSON 일치, 실제 NOAA API timeout; 대체 mirror 조회 후보. 13/13 제한 복합 상태 audit 및 물품별 소비 binding 미지원 확인. 실제 오염/피해/건강 모델 아님.

@@ -1,0 +1,91 @@
+{
+  "scope": "Read-only U176 fixture probe; ordinary weather plus independently authored generic civil use-hold; not physical contamination or ingestion/health simulation",
+  "passed": 13,
+  "total": 13,
+  "tests": {
+    "summer_weather_and_active_fixed_history_coexist": true,
+    "weather_does_not_imply_asset_restriction": true,
+    "separate_authored_constraint_without_rain": true,
+    "overlap_preserves_both_independent_states": true,
+    "no_write_to_fixed_history": true,
+    "hold_is_not_stock_loss": true,
+    "no_automatic_personal_health_or_consumption": true,
+    "unobserved_hold_not_in_actor_projection": true,
+    "rain_end_not_clearance": true,
+    "explicit_reassessment_releases_only_hold": true,
+    "independent_schedule_partition_restore": true,
+    "context_only_remains_non_executable": true,
+    "audit_identifies_unbound_own_water_token_and_generic_lot": true
+  },
+  "states": [
+    {
+      "name": "none",
+      "rain": false,
+      "held": false,
+      "stock": {
+        "source": 5,
+        "site": 0,
+        "person": 0
+      },
+      "macro": [
+        "W01"
+      ]
+    },
+    {
+      "name": "rain",
+      "rain": true,
+      "held": false,
+      "stock": {
+        "source": 5,
+        "site": 0,
+        "person": 0
+      },
+      "macro": [
+        "W01"
+      ]
+    },
+    {
+      "name": "hold",
+      "rain": false,
+      "held": true,
+      "stock": {
+        "source": 5,
+        "site": 0,
+        "person": 0
+      },
+      "macro": [
+        "W01"
+      ]
+    },
+    {
+      "name": "both",
+      "rain": true,
+      "held": true,
+      "stock": {
+        "source": 5,
+        "site": 0,
+        "person": 0
+      },
+      "macro": [
+        "W01"
+      ]
+    }
+  ],
+  "afterRain": {
+    "rain": false,
+    "held": true
+  },
+  "afterExplicitClearance": {
+    "held": false,
+    "stock": {
+      "source": 5,
+      "site": 0,
+      "person": 0
+    }
+  },
+  "gap": {
+    "id": "P3-P4-WATER-LOT-BINDING",
+    "observed": true,
+    "detail": "own-water is a separate personal token, not the held lot-X. No item-specific drink/contamination/health integration exists. This is a missing binding, not evidence of drinking the held lot."
+  }
+}

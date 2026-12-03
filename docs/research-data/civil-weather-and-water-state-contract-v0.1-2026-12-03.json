@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "0.1",
+  "status": "civilian_state_interface_research_not_physical_or_product_model",
+  "basisCommit": "15372dec39b35c29f8a85c5903b07af2d624c91b",
+  "pins": {
+    "history": {
+      "path": "docs/research-data/war-kr-01-timed-history-v0.2-2026-12-03.json",
+      "blob": "63feb0c9ccbb2c608f352acc78f4805edf04fe1d"
+    },
+    "catalogue": {
+      "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
+      "blob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576"
+    },
+    "policy": {
+      "path": "docs/research-data/world-event-generation-policy-v0.1-2026-12-03.json",
+      "blob": "a7649c166b0360302e98553a7456f290d3bb2cad"
+    }
+  },
+  "existingEngine": {
+    "path": "experiments/u176-p1-closure-remediation-study.mjs",
+    "blob": "2c486f70beb542120fa27c1a89226b467c612abd"
+  },
+  "principles": [
+    "ordinary weather and fixed macro history are separate authority layers; concurrent ordinary seasonal weather is allowed",
+    "fictional background context is non-executable; no automatic inference of environmental contamination or health effects from it or from rain",
+    "generic environment assessment, actual water lot quality/use status, observed knowledge, stock quantity, actual ingestion and health state are independent; author facts and effects separately",
+    "rain ending is not a clearance or source replenishment; clearance applies to its identified cause and does not heal anyone",
+    "no actual dispersal, dose, exposure calculation, attack, real location risk, real water-safety or treatment model",
+    "do not implement boiling or generic purification as universal clearance of all hazard types; actual product compatibility requires separately reviewed evidence"
+  ],
+  "interfaces": [
+    {
+      "owner": "P2",
+      "id": "ordinary_weather",
+      "status": "bounded_fixture_pass",
+      "fields": [
+        "episode identity",
+        "civil time",
+        "region fixture",
+        "weather state"
+      ],
+      "not": [
+        "weapon context",
+        "hazard generation"
+      ]
+    },
+    {
+      "owner": "P3",
+      "id": "water_lot",
+      "status": "pending",
+      "fields": [
+        "stable lot identity",
+        "quantity",
+        "source lineage",
+        "actual quality/use state",
+        "independent assessment references"
+      ],
+      "not": [
+        "unverified automatically safe water",
+        "stock replenishment on weather change"
+      ]
+    },
+    {
+      "owner": "P4",
+      "id": "consume_intent",
+      "status": "pending",
+      "fields": [
+        "actor",
+        "target lot",
+        "amount",
+        "actual availability",
+        "observed knowledge",
+        "latest authority check",
+        "result receipt"
+      ],
+      "not": [
+        "universal unsafe-or-safe assertion",
+        "automatic health effect from weather or context"
+      ]
+    },
+    {
+      "owner": "P4/P5",
+      "id": "health_and_observation",
+      "status": "pending",
+      "fields": [
+        "separately authored health result",
+        "source receipt",
+        "actor-local observed state",
+        "correction"
+      ],
+      "not": [
+        "real biological/radiological calculation",
+        "immediate illness assumed from a background label"
+      ]
+    }
+  ],
+  "audit": {
+    "runner": "experiments/u184-civil-weather-water-state-audit.mjs",
+    "result": "experiments/u184-civil-weather-water-state-results.json",
+    "passed": 13,
+    "total": 13,
+    "native": "not_run_at_commit",
+    "gap": {
+      "id": "P3-P4-WATER-LOT-BINDING",
+      "observed": true,
+      "detail": "own-water is a separate personal token, not the held lot-X. No item-specific drink/contamination/health integration exists. This is a missing binding, not evidence of drinking the held lot."
+    }
+  },
+  "references": [
+    {
+      "url": "https://www.who.int/news-room/questions-and-answers/item/radioactivity-in-food-after-a-nuclear-emergency",
+      "finding": "water and food can carry radioactive material in a nuclear or radiological emergency; source used only for high-level distinction, not transport or dose model"
+    },
+    {
+      "url": "https://www.cdc.gov/radiation-emergencies/treatment/",
+      "finding": "ingestion of radioactively contaminated food or water can lead to internal contamination; no treatment or threshold rules copied"
+    },
+    {
+      "url": "https://www.cdc.gov/radiation-emergencies/safety/food-drinking-water-medicine-safety.html",
+      "finding": "boiling water does not remove radioactive material; separate water evaluation and approved use"
+    }
+  ],
+  "remaining": [
+    "actual regional ordinary weather calibration still blocked",
+    "P3 water-lot/source/quantity/quality integration",
+    "P4 current authority and item-specific intake outcome, personal health progression without real harm coefficients",
+    "P5 public assessment/report/receipt and no hidden state leakage",
+    "P2-04 rolling ordinary weather; no physical special-world hazard model"
+  ]
+}

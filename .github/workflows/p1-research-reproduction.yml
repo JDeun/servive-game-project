@@ -12,6 +12,8 @@ on:
       - 'experiments/u183-weather-generator-*.mjs'
       - 'experiments/u183-weather-generator-*.json'
       - 'experiments/u183-public-weather-source-probe.py'
+      - 'experiments/u184-civil-weather-water-state-*.mjs'
+      - 'experiments/u184-civil-weather-water-state-*.json'
       - 'docs/research-data/world-environment-profile-contract-v0.1-2026-12-03.json'
 permissions:
   contents: read
@@ -57,7 +59,7 @@ jobs:
       - name: Reproduce pinned P2 profile and synthetic weather reports
         shell: bash
         run: |
-          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results'; do
+          for pair in 'u182-world-environment-profile-audit:u182-world-environment-profile-results' 'u183-weather-generator-comparison-study:u183-weather-generator-comparison-results' 'u184-civil-weather-water-state-audit:u184-civil-weather-water-state-results'; do
             code="${pair%%:*}"
             expected="${pair#*:}"
             node "experiments/$code.mjs" > "$RUNNER_TEMP/$expected.json"
@@ -71,5 +73,6 @@ jobs:
           console.log(JSON.stringify({file:process.argv[3],node:process.version,passed:actual.passed,total:actual.total,fullJsonEqual:true}));
           JS
           done
-      - name: Inspect public ordinary weather source (metadata only)
+      - name: Inspect original public ordinary weather source (manual only)
+        if: github.event_name == 'workflow_dispatch'
         run: python3 experiments/u183-public-weather-source-probe.py
