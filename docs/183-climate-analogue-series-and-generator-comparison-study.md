@@ -26,3 +26,5 @@
 ## 4. 판정 경계
 
 기후 유사 자료는 일반 기후 작성 참고. 원천의 월별 계절·일장/위도·시설·물자·인구·지형을 국내에 복제하지 않는다. 물 부족이나 전력 중단, 질병·위험·실제 특수 기후 결과를 기후 통계에서 자동 추론하지 않는다. P2-D의 실제 수치·공식 원본 자료·관측 비교 및 세계관별 저작 승인 미완료. P2-A/B/C의 국내 원본 파일과 실제 권리 게이트, P2-E 보류. P3 신규 연구 금지. 신규 브랜치/PR/이슈·제품 코드 변경 없음. [장부 v0.35](research-data/p1-research-closure-register-v0.35-2026-12-03.json).
+
+**U194 실제 결과:** [연구184](184-climate-analogue-empirical-results-and-threshold-audit.md), [집계](research-data/special-climate-empirical-results-v0.1-2026-12-03.json). 6개 grid 21,918일, 48계열/35,088일, invalid 0/분할 복원 일치. 강수 threshold 민감도와 spell 오차, 특수 profile 및 실제 입력 권리/관측 검증 미완료.
