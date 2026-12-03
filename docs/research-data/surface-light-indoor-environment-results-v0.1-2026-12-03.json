@@ -1,0 +1,339 @@
+{
+  "study": "U198",
+  "status": "isolated_synthetic_conservation_ordering_thermal_and_light_audit_not_calibration",
+  "passed": 42,
+  "total": 42,
+  "checks": [
+    {
+      "id": "prior_three_candidates_unchanged_inactive",
+      "passed": true
+    },
+    {
+      "id": "scope_no_activation",
+      "passed": true
+    },
+    {
+      "id": "snowfall_addition",
+      "passed": true
+    },
+    {
+      "id": "no_event_no_implicit_melt",
+      "passed": true
+    },
+    {
+      "id": "melt_transfers_only",
+      "passed": true
+    },
+    {
+      "id": "freeze_does_not_add_water",
+      "passed": true
+    },
+    {
+      "id": "thaw_residual_ice",
+      "passed": true
+    },
+    {
+      "id": "rain_independent",
+      "passed": true
+    },
+    {
+      "id": "infiltration_is_transfer",
+      "passed": true
+    },
+    {
+      "id": "drain_removes_only_surface",
+      "passed": true
+    },
+    {
+      "id": "explicit_evaporation",
+      "passed": true
+    },
+    {
+      "id": "snow_removal_not_drinking_stock",
+      "passed": true
+    },
+    {
+      "id": "soil_residual",
+      "passed": true
+    },
+    {
+      "id": "balance_all_intermediate_states",
+      "passed": true
+    },
+    {
+      "id": "exact_replay_idempotent",
+      "passed": true
+    },
+    {
+      "id": "conflicting_replay_rejected",
+      "passed": true
+    },
+    {
+      "id": "out_of_order_rejected",
+      "passed": true
+    },
+    {
+      "id": "same_minute_explicit_order_rejected",
+      "passed": true
+    },
+    {
+      "id": "wrong_scope_rejected",
+      "passed": true
+    },
+    {
+      "id": "overdraw_rejected",
+      "passed": true
+    },
+    {
+      "id": "missing_pool_not_zero",
+      "passed": true
+    },
+    {
+      "id": "negative_amount_rejected",
+      "passed": true
+    },
+    {
+      "id": "unknown_weather_daily_not_transfer_evidence",
+      "passed": true
+    },
+    {
+      "id": "failed_event_no_mutation",
+      "passed": true
+    },
+    {
+      "id": "partition_and_restore_all_boundaries",
+      "passed": true
+    },
+    {
+      "id": "same_snow_different_explicit_local_transition",
+      "passed": true
+    },
+    {
+      "id": "scope_replay_identity_separate",
+      "passed": true
+    },
+    {
+      "id": "thermal_lag_not_equal_to_outside",
+      "passed": true
+    },
+    {
+      "id": "smaller_time_constant_faster_change",
+      "passed": true
+    },
+    {
+      "id": "thermal_partition_replay",
+      "passed": true
+    },
+    {
+      "id": "thermal_zero_duration",
+      "passed": true
+    },
+    {
+      "id": "thermal_unknown_state_rejected",
+      "passed": true
+    },
+    {
+      "id": "thermal_invalid_parameters_rejected",
+      "passed": true
+    },
+    {
+      "id": "thermal_no_equipment_without_service",
+      "passed": true
+    },
+    {
+      "id": "thermal_explicit_passive_gain_separate",
+      "passed": true
+    },
+    {
+      "id": "thermal_changed_inputs_split",
+      "passed": true
+    },
+    {
+      "id": "daylight_transmission_separate_from_duration",
+      "passed": true
+    },
+    {
+      "id": "night_lamp_independent",
+      "passed": true
+    },
+    {
+      "id": "missing_attenuation_not_assumed_clear",
+      "passed": true
+    },
+    {
+      "id": "artificial_unavailable_not_implied_by_daylight",
+      "passed": true
+    },
+    {
+      "id": "invalid_transmission_rejected",
+      "passed": true
+    },
+    {
+      "id": "no_energy_or_health_output",
+      "passed": true
+    }
+  ],
+  "fixture": {
+    "surface": {
+      "initial": {
+        "snow": 0,
+        "surfaceWater": 0,
+        "ice": 0,
+        "soilWater": 0
+      },
+      "input": 16,
+      "output": 7,
+      "final": {
+        "snow": 4,
+        "surfaceWater": 3,
+        "ice": 1,
+        "soilWater": 1
+      },
+      "totalRemaining": 9,
+      "intermediate": [
+        {
+          "event": "snowfall",
+          "pools": {
+            "snow": 12,
+            "surfaceWater": 0,
+            "ice": 0,
+            "soilWater": 0
+          },
+          "in": 12,
+          "out": 0
+        },
+        {
+          "event": "melt",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 5,
+            "ice": 0,
+            "soilWater": 0
+          },
+          "in": 12,
+          "out": 0
+        },
+        {
+          "event": "freeze",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 2,
+            "ice": 3,
+            "soilWater": 0
+          },
+          "in": 12,
+          "out": 0
+        },
+        {
+          "event": "thaw",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 4,
+            "ice": 1,
+            "soilWater": 0
+          },
+          "in": 12,
+          "out": 0
+        },
+        {
+          "event": "rain",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 8,
+            "ice": 1,
+            "soilWater": 0
+          },
+          "in": 16,
+          "out": 0
+        },
+        {
+          "event": "infiltrate",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 6,
+            "ice": 1,
+            "soilWater": 2
+          },
+          "in": 16,
+          "out": 0
+        },
+        {
+          "event": "drain",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 4,
+            "ice": 1,
+            "soilWater": 2
+          },
+          "in": 16,
+          "out": 2
+        },
+        {
+          "event": "evaporate",
+          "pools": {
+            "snow": 7,
+            "surfaceWater": 3,
+            "ice": 1,
+            "soilWater": 2
+          },
+          "in": 16,
+          "out": 3
+        },
+        {
+          "event": "removeSnow",
+          "pools": {
+            "snow": 4,
+            "surfaceWater": 3,
+            "ice": 1,
+            "soilWater": 2
+          },
+          "in": 16,
+          "out": 6
+        },
+        {
+          "event": "soilDrain",
+          "pools": {
+            "snow": 4,
+            "surfaceWater": 3,
+            "ice": 1,
+            "soilWater": 1
+          },
+          "in": 16,
+          "out": 7
+        }
+      ],
+      "partitionBoundaries": 11
+    },
+    "thermal": {
+      "initialC": 18,
+      "outsideC": -10,
+      "hours": 4,
+      "slowZoneTimeConstantHours": 8,
+      "fastZoneTimeConstantHours": 2,
+      "slowZoneEndC": 6.983,
+      "fastZoneEndC": -6.211,
+      "units": "illustrative only; not actual building parameters"
+    },
+    "light": {
+      "clear": {
+        "astronomicalDaylight": true,
+        "relativeDaylightPotential": 1,
+        "artificialAvailable": false
+      },
+      "dim": {
+        "astronomicalDaylight": true,
+        "relativeDaylightPotential": 0.2,
+        "artificialAvailable": false
+      },
+      "nightLamp": {
+        "astronomicalDaylight": false,
+        "relativeDaylightPotential": 0,
+        "artificialAvailable": true
+      }
+    }
+  },
+  "newObservationRows": 0,
+  "newGameWorlds": 0,
+  "nativeExecuted": false,
+  "approved": false
+}

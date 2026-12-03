@@ -1,0 +1,229 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "4d1cb3862a6f6303e6a7052eb9a8bbdedc904805",
+  "status": "P2_D_environment_state_research_contract_bounded_synthetic_audit_not_approved",
+  "pins": [
+    {
+      "path": "docs/research-data/authored-special-climate-profile-contract-v0.1-2026-12-03.json",
+      "blob": "3ae8c91f8f953d956a8759252334a8b7ad0bb4ea"
+    },
+    {
+      "path": "docs/research-data/compound-state-interaction-contract-v0.1-2026-12-03.json",
+      "blob": "bbf4a1db116e7542c0bd152101e655dfd8dff4bd"
+    },
+    {
+      "path": "docs/research-data/rolling-weather-worldview-contract-v0.1-2026-12-03.json",
+      "blob": "a4afabbf76e65742151eaa9ec1d65dd06f166c8a"
+    },
+    {
+      "path": "docs/139-korean-seasons-and-survival-pressure-contract.md",
+      "blob": "9ef246471bf676e35390f908915033738c57c284"
+    }
+  ],
+  "sources": [
+    {
+      "id": "NSIDC",
+      "url": "https://nsidc.org/learn/parts-cryosphere/snow/science-snow",
+      "fact": "Snow depth and snow-water equivalent are distinct; snow density and thermal effects vary.",
+      "admission": "public explanatory reference; not a numerical conversion or a bundled data license"
+    },
+    {
+      "id": "ERA5-LAND-HOURLY",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=download",
+      "fact": "Catalogue includes snow depth, density, water equivalent, snowfall, snowmelt, skin and soil temperatures, soil moisture and radiation.",
+      "admission": "CC BY catalogue; CDS authentication/terms required; actual raw and license route not admitted; grid not a road or indoor measurement"
+    },
+    {
+      "id": "ERA5-LAND-POINT",
+      "url": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=overview",
+      "fact": "Point time series includes de-accumulated precipitation, solar/thermal radiation, snow depth and snowfall, skin/soil variables; snow density and SWE are not listed in this point form.",
+      "admission": "CC BY catalogue; login and terms acceptance required, not performed. Use full product for fields absent from point subset; verify units and accumulation conventions."
+    },
+    {
+      "id": "KMA-RWIS",
+      "url": "https://rwis.kma.go.kr/ops/gis/mapRoad.do",
+      "fact": "Road surface temperature and condition categories differ from air temperature, rainfall and snow depth.",
+      "admission": "official description; no raw samples, no nationwide local road inference"
+    },
+    {
+      "id": "KMA-RWIS-API",
+      "url": "https://www.data.go.kr/data/15159045/openapi.do",
+      "fact": "Official metadata lists 366 highway sites, 14 elements, no fee, no stated use-permission restriction, real-time feed.",
+      "admission": "metadata only; historic coverage, actual fields/QC/access and package rights unresolved; not all roads"
+    },
+    {
+      "id": "GHCND",
+      "url": "https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily",
+      "fact": "Station daily records include snowfall and snow depth; availability and period vary by station.",
+      "admission": "candidate independent observation; verify source flags, dates, units and rights, no acquired new data"
+    },
+    {
+      "id": "POWER-HY",
+      "url": "https://power.larc.nasa.gov/docs/methodology/data/sources_hydrology/",
+      "fact": "Catalogue includes skin temperature, dewpoint, solar radiation, daily soil moisture/wetness; temporal/community availability differs.",
+      "admission": "candidate extension only, exact API fields/units and time standard not tested; no borrowing HY units into RE; POWER registry CC BY 4.0, actual release review pending"
+    },
+    {
+      "id": "POWER-RIGHTS",
+      "url": "https://registry.opendata.aws/nasa-power/",
+      "fact": "POWER registry identifies CC BY 4.0; attribution and package review remain.",
+      "admission": "metadata only"
+    },
+    {
+      "id": "KASI",
+      "url": "https://astro.kasi.re.kr/kor/life/pageView/9",
+      "fact": "Date and location based sunrise/sunset and twilight, astronomical geometry not actual light levels.",
+      "admission": "calculation reference; no file acquisition or distribution approval"
+    },
+    {
+      "id": "NOAA-SOLAR",
+      "url": "https://gml.noaa.gov/grad/solcalc/calcdetails.html",
+      "fact": "Astronomical calculation with approximate refraction; calculator no longer maintained.",
+      "admission": "reference only; use independent KASI comparison; no runtime dependency"
+    },
+    {
+      "id": "DOE-HEAT",
+      "url": "https://bsesc.energy.gov/energy-basics/heat-flow",
+      "fact": "Conduction, convection, radiation and envelope/air leakage affect heat transfer.",
+      "admission": "explanatory reference; no actual building parameters"
+    },
+    {
+      "id": "ENERGYPLUS",
+      "url": "https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/basis-for-the-zone-and-air-system-integration.html",
+      "fact": "Zone air heat balance includes surface heat transfer, infiltration, internal loads and system output.",
+      "admission": "reference to heat-balance structure; no software dependency, no copying model parameters, no actual building calibration"
+    }
+  ],
+  "scope": {
+    "unchangedProfiles": [
+      "SC-COLD-v0.1",
+      "SC-HEAT-HUMID-v0.1",
+      "SC-HEAT-DRY-v0.1"
+    ],
+    "worldviews": 15,
+    "unlockClauses": 16,
+    "ordinaryReference": "block_14 provisional only",
+    "profileApproval": false,
+    "activeProfiles": 0,
+    "effectiveWeather": null,
+    "productFreeze": true,
+    "P3": "blocked",
+    "P2E": "blocked"
+  },
+  "layers": [
+    {
+      "id": "L1",
+      "owner": "P2",
+      "data": "daily joint climate reference",
+      "resolution": "civil day",
+      "requires": "source and profile approval; no intra-day or surface inference"
+    },
+    {
+      "id": "L2",
+      "owner": "P2 design / P4-P5 authority",
+      "data": "authored weather interval",
+      "resolution": "[start,end) absolute game minutes, split at change/calendar boundaries",
+      "requires": "T, humidity, wind, rain/snow phase and rates if needed, solar input with units, source and uncertainty; unavailable=null; daily-only cannot fill subdaily fields"
+    },
+    {
+      "id": "L3",
+      "owner": "P3/P4",
+      "data": "surface state per fictional road/soil/space cell",
+      "resolution": "ordered explicit interval receipts",
+      "requires": "initial pool values, geometry, drainage, surface temperature and conditions; no automatic freezing or precipitation timing from L1"
+    },
+    {
+      "id": "L4",
+      "owner": "P3/P4",
+      "data": "local thermal/envelope/ventilation zone",
+      "resolution": "piecewise constant inputs or approved interval approximation",
+      "requires": "actual fictional zone state and thermal parameters, service/energy availability, independent moisture/air state"
+    },
+    {
+      "id": "L5",
+      "owner": "P2/P3/P4",
+      "data": "astronomical daylight, atmospheric/scene attenuation, local lighting",
+      "resolution": "civil minute or interval boundary",
+      "requires": "Korean fixed region/date geometry, explicit fictional solar/visibility parameters, local scene and actual light resource"
+    },
+    {
+      "id": "L6",
+      "owner": "P4/P5/P6",
+      "data": "action conditions/outcomes and actor observation",
+      "resolution": "authority result and observation time",
+      "requires": "no direct health, safe water, probability or passage inference; actual effect/observation authority downstream"
+    }
+  ],
+  "surface": {
+    "pools": [
+      "snow",
+      "surfaceWater",
+      "ice",
+      "soilWater"
+    ],
+    "units": "integer abstract fixture water-equivalent quantity on fixed-area scope, not actual depth or volume calibration; actual unit/basis must be approved",
+    "events": {
+      "snowfall": [
+        null,
+        "snow"
+      ],
+      "rain": [
+        null,
+        "surfaceWater"
+      ],
+      "melt": [
+        "snow",
+        "surfaceWater"
+      ],
+      "freeze": [
+        "surfaceWater",
+        "ice"
+      ],
+      "thaw": [
+        "ice",
+        "surfaceWater"
+      ],
+      "infiltrate": [
+        "surfaceWater",
+        "soilWater"
+      ],
+      "drain": [
+        "surfaceWater",
+        null
+      ],
+      "evaporate": [
+        "surfaceWater",
+        null
+      ],
+      "removeSnow": [
+        "snow",
+        null
+      ],
+      "soilDrain": [
+        "soilWater",
+        null
+      ]
+    },
+    "massBalance": "sum(end pools) = sum(initial pools) + admitted external input - explicit output; receiving external scope/outflow ledger needed for real transfers; snow removal not usable water",
+    "depth": "independent snow depth and density/coverage; unknown until known; no fixed depth ratio",
+    "order": "explicit timestamp, sequence, run/cell/source event identity, no implicit rate or transition threshold. Exact replay idempotent; conflicting replay or overdraw rejects atomically. Missing initial pool/transfer evidence blocks. No downstream stock, water quality, surface passage or actor health changes."
+  },
+  "indoor": {
+    "candidate": "single-zone 1RC exact constant-input solution, C*dT/dt=H*(Tout-T)+Qpassive+Qequipment; T_eq=Tout+(Qpassive+Qequipment)/H; T(t)=T_eq+(T0-T_eq)*exp(-H*dt/C). H>0,C>0; hours with consistent Wh/°C, W/°C, W units in fixture only",
+    "boundary": "old zone state must be known. Nonzero equipment power only with admitted service receipt and resource reservation in future integration; fixture service boolean is not actual service authority. No safety/health/air quality. Humidity/condensation/ventilation/flood and local lighting separate; outside RH not indoor RH; no actual shelter performance.",
+    "selection": "candidate reference reduced model vs immediate fixed delta; compare future independent thermal histories and authored intact/damaged zone classes; no actual buildings or adopted parameter values"
+  },
+  "light": {
+    "astronomy": "Korean civil date/latitude/longitude; KASI cross-check, no polar day imported",
+    "radiation": "shortwave energy/flux separate from daylight duration, visibility and lux; no cooling offsets imply dimness",
+    "ambient": "fixture normalized daylight potential = astronomical daylight flag × authored sky transmission × authored scene transmission; null for unknown factors; not physical irradiance, solar panel output, lux or player vision threshold",
+    "artificial": "independent lamp/service/energy state; daylight missing does not imply lights active; no direct sum of incompatible units"
+  },
+  "acceptance": [
+    "source admission: exact products, version, rights, units, QC, time-zone and accumulated variable alignment",
+    "separate independent station snow/no-snow and snow-depth coverage; paired RWIS categories only for corresponding samples; measure coverage and transitions, no real hazard mapping",
+    "reanalysis hourly coherent phase/energy/surface variables as ordinary climate analogue; explicit authored special transforms require joint review",
+    "holdout: snow persistence/melt/refreeze, wet/dry transitions, separately compare observed versus modeled fields, avoid fitting on holdout; validate local/zone thermal time series separately",
+    "P2-D approval of authored interval/season and parameter scope; P2-A/B/C and P2-E stay open; no P3 start"
+  ]
+}
