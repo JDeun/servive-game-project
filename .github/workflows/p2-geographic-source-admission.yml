@@ -1,0 +1,25 @@
+name: P2 geographic source admission probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/u192-geographic-source-admission-probe.py'
+      - '.github/workflows/p2-geographic-source-admission.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded research geometry checker
+        run: python -m pip install --disable-pip-version-check 'numpy==2.2.6' 'shapely==2.1.2'
+      - name: Inspect public source access and coarse boundary geometry
+        run: python 'experiments/u192-geographic-source-admission-probe.py'

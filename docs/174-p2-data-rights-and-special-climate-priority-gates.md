@@ -42,3 +42,5 @@ U188의 6지점/4참고군을 보존. 실제 참고 시계열과 권리, 계절 
 P2-A 취득 결과 확인 및 원천·권리 검사, 실제 P2-B/P2-C 자료와 결합/배포 검수, P2-D 저작, P2-E 감사. 실제 데이터가 인증/기관 확인 때문에 막힐 경우 정확한 경로와 필요 사용자 조치, 가능한 대체안 및 승인 여부를 기록. **P3 착수 보류**, P1 R6/제품 동결 그대로. [장부 v0.26](research-data/p1-research-closure-register-v0.26-2026-12-03.json). 신규 제품 코드/의존성/브랜치/PR/이슈 없음.
 
 **U190 후속:** [POWER 실제 취득 및 실증 비교175](175-power-actual-reanalysis-and-empirical-comparison-study.md) · [계약](research-data/p2-power-empirical-study-contract-v0.1-2026-12-03.json). 이전 CI actual UTC 3653/3653 완전벡터, 별도 2격자·hourly pilot 실증 CI 준비. KMA 관측·권리·실제 지역 및 특수 기후 게이트/P3 보류 유지.
+
+**U192 P2-B/C:** [지리 원천·권리 연구179](179-geographic-source-selection-and-rights-admission-study.md) · [계약](research-data/p2-geographic-source-admission-v0.1-2026-12-03.json). SGIS/국내 DEM 우선 후보, KOGL4 제외 권고, coarse 공개 경계/원천 접근·GLO90 listing 제한 검사 준비. 실제 원본/권리·RegionPackage 게이트 및 P3 보류 유지.

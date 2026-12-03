@@ -195,3 +195,5 @@ ogr2ogr -f GeoJSON /path/to/permitted/scratch/u152-public-points.geojson \
 점 출력 SHA-256은 `ef42194d1332262238e8f34ecedfd06ea6a1dd104db35ce2630af4134447a574`다. 이 20개는 **설치된 GDAL 설정이 선택하는 의미 있는 태그의 node 레코드**이며, 구역의 전체 OSM node·실제 시설 수·시설 운영 현황이 아니다. 출력은 RFC7946의 WGS84 경도/위도로 요청했고 수치 범위만 확인했으며 측량 정확도를 검증하지 않았다. `amenity`와 `tourism` 집합은 서로 독립이라고 가정하지 않는다. 개별 ID·상호·주소·좌표는 보고서에 내보내지 않는다.
 
 GDAL이 내부에서 다른 OSM primitive를 읽는 것과 이번 연구가 그 출력의 완전성을 검증하는 것은 별개다. 도로/건물/relation 출력, 현재 지역 topology, 다른 원천과의 point-in-polygon 또는 동일 실제 개체 정답은 검증하지 않았다. **OSM 원본 취득 하위 조건만 완료했으며 L1/L2 지역 패키지의 나머지 게이트는 유지한다.** 최초 취득 실패와 부분 전송 기록도 최종 성공으로 덮어쓰지 않는다.
+
+**U192 P2-B/C:** [지리 원천·권리 연구179](179-geographic-source-selection-and-rights-admission-study.md) · [계약](research-data/p2-geographic-source-admission-v0.1-2026-12-03.json). SGIS/국내 DEM 우선 후보, KOGL4 제외 권고, coarse 공개 경계/원천 접근·GLO90 listing 제한 검사 준비. 실제 원본/권리·RegionPackage 게이트 및 P3 보류 유지.
