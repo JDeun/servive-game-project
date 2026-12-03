@@ -249,3 +249,5 @@ Little City는 [U67](#u67--little-city-읽기-전용-기술-참고-감사-2026-1
 [연구65 §6](65-care-conflict-shelter-access-and-compound-disaster-study.md#6-참고작-교차-비교-f--h)의 공식 근거·판본·한계를 참조한다. The Little Ones의 놀이·대화/돌봄·유대, Frostpunk Console Edition 설명의 부족과 아동 노동/결정권, Sheltered의 가족 원정·잔류 및 반려동물, 60 Seconds! Reatomized의 가족 관계·짧은 사건을 교차 비교했다. 원작 설치·실행·화면/영상 분석은 하지 않았다.
 
 우리 게임에서는 개인별 필요·가능한 기여·돌봄·물품 적합성, 실제 시간·인계, 동의·약속과 정보에 연결하는 H 후보로 사용한다. 아동별 작업·성장/학습 수치, 동물별 소비/보너스·엔딩, Frostpunk 법률 가지·최적값은 이번 자료에서 확정하지 않는다. 기존 작품의 재조사를 신규 작품 수로 세지 않는다. Sheltered 가이드의 자동 자원 리스폰과 도시/벙커 생산 경영은 도입하지 않으며, 무한 모드 채택 자체는 별도 미결정이다. U83/D24 및 U21 동결 유지.
+
+**U181 참고작 보완:** [세계관별 작품 조사166](166-endless-worldview-media-reference-and-distinctness-study.md) · [참고작·P2 인수 장부](research-data/endless-worldview-media-reference-register-v0.1-2026-12-03.json). 공개 작품 23개와 기존 15개 후보 매핑. 독립 세계관/공통 제약/복합 후보 차별성은 후속 검증, 기존 15종·16절 해금 및 제품/원본 그대로. [종료 장부 v0.18](research-data/p1-research-closure-register-v0.18-2026-12-03.json).

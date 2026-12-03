@@ -41,3 +41,5 @@
 세계관별 dominance axes → 가상 지역/달력·환경 입력, P3 유한 원천·서비스/건물 기능, P4 실제 행동/결과, P5 승인된 일반 생활 사건·NPC, P6 해금 희소성/장기 생존 및 유의미한 선택 차이 검증. 태그는 profile 이름과 구분: P2가 실제 자료를 넣어도 가상 세계의 특수 조건·군사/환경 위험 계수를 역산하지 않는다. 모든 장기 상태의 정량 기준, 후보 시나리오의 단일 고정 역사, 지원 범위와 실제 종료 결과·승계/저장/활성화는 미작성. D24 생산 경영 제외·D26 회차 지역 고정. 실제 모드 출시/UI 미결.
 
 [종료 장부 v0.17](research-data/p1-research-closure-register-v0.17-2026-12-03.json). 해금 방식 자체의 방향은 사용자 확정, 15개 목록은 후보. P1-E의 후보 확장 및 predicate 연구는 제한 검증, R6 보류. 기존 P1 43/51 사건/18/19 효과/8 context-only 비실행 및 U177 native 근거 유지. 제품 코드·카탈로그/기존 연구 원본 변경 없음. 신규 브랜치/PR/이슈 없음.
+
+**U181 참고작 보완:** [세계관별 작품 조사166](166-endless-worldview-media-reference-and-distinctness-study.md) · [참고작·P2 인수 장부](research-data/endless-worldview-media-reference-register-v0.1-2026-12-03.json). 공개 작품 23개와 기존 15개 후보 매핑. 독립 세계관/공통 제약/복합 후보 차별성은 후속 검증, 기존 15종·16절 해금 및 제품/원본 그대로. [종료 장부 v0.18](research-data/p1-research-closure-register-v0.18-2026-12-03.json).
