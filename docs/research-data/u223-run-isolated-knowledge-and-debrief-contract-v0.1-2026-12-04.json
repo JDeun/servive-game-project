@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "0.1",
+  "researchId": "U223",
+  "basisCommit": "73f5df3ae5a8fe85093f0eaab30d1eb60b4c1a24",
+  "status": "user_direction_run_isolation_candidate",
+  "approved": false,
+  "enabled": false,
+  "pins": [
+    {
+      "key": "progress",
+      "path": "docs/29-progression-economy-and-replay-study.md",
+      "gitBlob": "190a556409e1530d0e5900810b9737205fd6ab10"
+    },
+    {
+      "key": "binding",
+      "path": "docs/84-npc-policy-and-run-region-binding-study.md",
+      "gitBlob": "40a63a8b940ddd238f5518050cc61e879dcaf815"
+    },
+    {
+      "key": "save",
+      "path": "docs/92-deterministic-world-generation-and-run-persistence-survey.md",
+      "gitBlob": "53a56998400e4f1104ea2a708f24b8a07e1548be"
+    },
+    {
+      "key": "knowledge",
+      "path": "docs/103-conditional-channel-reception-and-personal-knowledge-study.md",
+      "gitBlob": "0ddf4f21cfbd9bc80805535f448660da2e3b6a2f"
+    },
+    {
+      "key": "termination",
+      "path": "docs/16-termination-policies.md",
+      "gitBlob": "3a54406ea3dac22c7aa84f034e8ca47f1a6f0a5a"
+    },
+    {
+      "key": "u221",
+      "path": "docs/research-data/u221-general-survival-technique-review-v0.1-2026-12-04.json",
+      "gitBlob": "a3599edbd604fe486381ca498e36a1fba005cc6f"
+    },
+    {
+      "key": "u222",
+      "path": "docs/research-data/u222-cause-and-inquiry-hint-contract-v0.1-2026-12-04.json",
+      "gitBlob": "f7efdaf5e82c4091a30a2a1dcd26de19e7b90302"
+    },
+    {
+      "key": "register",
+      "path": "docs/research-data/p1-research-closure-register-v0.66-2026-12-04.json",
+      "gitBlob": "77c9bd2e1c2cec9e128882ea2199812246ac5736"
+    }
+  ],
+  "policy": {
+    "userDirection": "회차 종료 복기와 힌트는 다음 회차 데이터에 자동 반영하지 않음. 실제 플레이어만 기억/직접 메모/자발적 조사로 학습.",
+    "profile": "positive allowlist: profileId, explicit progression policy/version, points, unlock IDs, reward claim identities, minimum terminal receipt reference. Existing R09 reward rules and D05 direction unchanged; no new balance/reward criterion. Never embed cause, clue, action history, NPC memory, location discoveries, hints, inferred player competence or external notes in a profile.",
+    "debrief": "terminal view scoped to ended run only, read-only and ephemeral by default; after leaving or starting a new run no automatic hint history, searchable answer log, auto notebook, contextual reminder or persistent tutorial adaptation. No automatic export or capture. Optional manual notes outside game are player-controlled, not imported. Minimal reward receipt does not include causal content. Closed-run audit/save retention policy is not final; no claim of deletion of all underlying data; if retained for explicitly authorized maintenance or separate old-run inspection, isolate from next-run UI, initialization and actor context.",
+    "sameRun": "pause/continue same RunBinding and pinned save preserve own assets, observations, beliefs, jobs, skill and receipts. A completed run cannot be resumed as active gameplay. Revisit terminal screen while still in its session must not reapply rewards; no post-end time or effects.",
+    "newRun": "fresh unique runId even same seed, location, template and persona; new manifest, initial skills and authored starting knowledge from selected character and public briefing only. All mutable actor, NPC, world, hidden state/observation/relationship/action/terminal history, RNG and instance IDs run-scoped. Equal seed may reproduce facts but is not evidence or knowledge transfer.",
+    "context": "NPC dialogue/retrieval, choice generation, hints, caches, embeddings, analytics/adaptive difficulty and LLM requests read only authorized current-run actor view plus approved static reference/character baseline; no cross-run historical transcript, debrief, user note or learned answer. Run-scoped cache keys, stale async response reject. Outside real-world reference lookup does not update avatar skill/knowledge.",
+    "agency": "player may use remembered knowledge to select legal currently available actions; action execution still needs actual conditions, actor abilities, access and resources. Do not detect/punish player memory or secretly alter outcome; player cannot bypass observation or execution guards by quoting previous run.",
+    "scope": "research contract and synthetic boundary comparisons; no product profile/save/LLM implementation, persistence/security guarantees, UI or actual deletion policy. D24~D27/U21, P1 R6/P2-E last/P3 blocked preserved."
+  },
+  "partitions": [
+    {
+      "id": "static",
+      "lifetime": "versioned content",
+      "newRun": "selected allowed content baseline only"
+    },
+    {
+      "id": "profile",
+      "lifetime": "across runs",
+      "newRun": "explicit validated reward/unlock view only"
+    },
+    {
+      "id": "preparation",
+      "lifetime": "new run",
+      "newRun": "fresh validated loadout and budget according to R09"
+    },
+    {
+      "id": "world",
+      "lifetime": "one run",
+      "newRun": "fresh manifest; same seed may recreate equivalent facts"
+    },
+    {
+      "id": "actorKnowledge",
+      "lifetime": "one run and actor",
+      "newRun": "new authored initial observations only"
+    },
+    {
+      "id": "debrief",
+      "lifetime": "ended run session",
+      "newRun": "none"
+    },
+    {
+      "id": "externalPlayerNotes",
+      "lifetime": "outside game",
+      "newRun": "never imported automatically"
+    },
+    {
+      "id": "runtimeCache",
+      "lifetime": "run and actor revision",
+      "newRun": "fresh namespace"
+    }
+  ],
+  "gates": {
+    "G05": "partial; U223 boundary additional user direction recorded, representative technique contracts and reference game comparison next",
+    "G06": "blocking",
+    "G07": "blocking",
+    "P1R6": "blocked",
+    "P3": "blocked",
+    "U21": "frozen",
+    "canonicalDefinitions": 443,
+    "legacyRules": 31,
+    "legacyCells": 1119
+  },
+  "validation": {
+    "checks": 40,
+    "passed": 40,
+    "environment": "connector JavaScript actual synthetic isolation/projection; not native disk or product integration",
+    "results": [
+      {
+        "id": "prior_reward_policy",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "prior_save_binding",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "prior_actor_observation",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "prior_debrief",
+        "actual": "U222",
+        "expected": "U222",
+        "pass": true
+      },
+      {
+        "id": "prior_technique_routes",
+        "actual": 37,
+        "expected": 37,
+        "pass": true
+      },
+      {
+        "id": "same_run_resume",
+        "actual": {
+          "binding": {
+            "runId": "A",
+            "seed": "seed-1",
+            "region": "region-1",
+            "scenario": "scenario-1",
+            "persona": "persona-1"
+          },
+          "status": "active",
+          "clock": 20,
+          "world": {
+            "fixtureFact": "authored-seed-1",
+            "discovered": [
+              "warehouse"
+            ]
+          },
+          "actors": {
+            "hero": {
+              "id": "A/hero",
+              "skill": "learned-this-run",
+              "knowledge": [
+                "public-briefing",
+                "observed-water-hold"
+              ],
+              "revision": 1
+            },
+            "npc": {
+              "id": "A/npc",
+              "knowledge": [
+                "private-report"
+              ],
+              "relationship": "trusted",
+              "revision": 1
+            }
+          },
+          "assets": [
+            "A/initial-bag"
+          ],
+          "cache": {
+            "secret": "private-runtime-response"
+          },
+          "jobs": [
+            "unfinished-job"
+          ],
+          "debrief": null,
+          "profileView": {
+            "points": 4,
+            "unlockIds": [
+              "bag-A"
+            ]
+          }
+        },
+        "expected": {
+          "binding": {
+            "runId": "A",
+            "seed": "seed-1",
+            "region": "region-1",
+            "scenario": "scenario-1",
+            "persona": "persona-1"
+          },
+          "status": "active",
+          "clock": 20,
+          "world": {
+            "fixtureFact": "authored-seed-1",
+            "discovered": [
+              "warehouse"
+            ]
+          },
+          "actors": {
+            "hero": {
+              "id": "A/hero",
+              "skill": "learned-this-run",
+              "knowledge": [
+                "public-briefing",
+                "observed-water-hold"
+              ],
+              "revision": 1
+            },
+            "npc": {
+              "id": "A/npc",
+              "knowledge": [
+                "private-report"
+              ],
+              "relationship": "trusted",
+              "revision": 1
+            }
+          },
+          "assets": [
+            "A/initial-bag"
+          ],
+          "cache": {
+            "secret": "private-runtime-response"
+          },
+          "jobs": [
+            "unfinished-job"
+          ],
+          "debrief": null,
+          "profileView": {
+            "points": 4,
+            "unlockIds": [
+              "bag-A"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "id": "same_run_actor_knowledge",
+        "actual": [
+          "public-briefing",
+          "observed-water-hold"
+        ],
+        "expected": [
+          "public-briefing",
+          "observed-water-hold"
+        ],
+        "pass": true
+      },
+      {
+        "id": "terminal_debrief",
+        "actual": "fixture-terminal-question",
+        "expected": "fixture-terminal-question",
+        "pass": true
+      },
+      {
+        "id": "terminal_read_only",
+        "actual": {
+          "runId": "A",
+          "reason": "fixture-terminal-reason",
+          "hint": "fixture-terminal-question",
+          "cause": "fixture-hidden-cause"
+        },
+        "expected": {
+          "runId": "A",
+          "reason": "fixture-terminal-reason",
+          "hint": "fixture-terminal-question",
+          "cause": "fixture-hidden-cause"
+        },
+        "pass": true
+      },
+      {
+        "id": "separate_progress",
+        "actual": 6,
+        "expected": 6,
+        "pass": true
+      },
+      {
+        "id": "reward_repeat_noop",
+        "actual": {
+          "profileId": "P1",
+          "policyVersion": "fixture",
+          "points": 6,
+          "unlockIds": [
+            "bag-A"
+          ],
+          "claimIds": [
+            "preexisting-achievement-fixture"
+          ],
+          "terminalRefs": [
+            "receipt-A"
+          ]
+        },
+        "expected": {
+          "profileId": "P1",
+          "policyVersion": "fixture",
+          "points": 6,
+          "unlockIds": [
+            "bag-A"
+          ],
+          "claimIds": [
+            "preexisting-achievement-fixture"
+          ],
+          "terminalRefs": [
+            "receipt-A"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "id": "profile_has_no_debrief",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "exit_debrief_clears",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "same_seed_world_fact",
+        "actual": "authored-seed-1",
+        "expected": "authored-seed-1",
+        "pass": true
+      },
+      {
+        "id": "same_seed_no_discovery",
+        "actual": [],
+        "expected": [],
+        "pass": true
+      },
+      {
+        "id": "new_actor_id",
+        "actual": "B/hero",
+        "expected": "B/hero",
+        "pass": true
+      },
+      {
+        "id": "new_actor_baseline",
+        "actual": [
+          "public-briefing"
+        ],
+        "expected": [
+          "public-briefing"
+        ],
+        "pass": true
+      },
+      {
+        "id": "new_skill_baseline",
+        "actual": "baseline-persona-1",
+        "expected": "baseline-persona-1",
+        "pass": true
+      },
+      {
+        "id": "new_npc",
+        "actual": [
+          [],
+          "initial"
+        ],
+        "expected": [
+          [],
+          "initial"
+        ],
+        "pass": true
+      },
+      {
+        "id": "new_jobs_cache_clock",
+        "actual": [
+          [],
+          {},
+          0
+        ],
+        "expected": [
+          [],
+          {},
+          0
+        ],
+        "pass": true
+      },
+      {
+        "id": "new_debrief",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "new_assets",
+        "actual": [
+          "B/initial-bag"
+        ],
+        "expected": [
+          "B/initial-bag"
+        ],
+        "pass": true
+      },
+      {
+        "id": "new_progress_view",
+        "actual": {
+          "points": 6,
+          "unlockIds": [
+            "bag-A"
+          ]
+        },
+        "expected": {
+          "points": 6,
+          "unlockIds": [
+            "bag-A"
+          ]
+        },
+        "pass": true
+      },
+      {
+        "id": "new_run_independent_prior_truth",
+        "actual": {
+          "binding": {
+            "runId": "B",
+            "seed": "seed-1",
+            "region": "region-1",
+            "scenario": "scenario-1",
+            "persona": "persona-1"
+          },
+          "status": "active",
+          "clock": 0,
+          "world": {
+            "fixtureFact": "authored-seed-1",
+            "discovered": []
+          },
+          "actors": {
+            "hero": {
+              "id": "B/hero",
+              "skill": "baseline-persona-1",
+              "knowledge": [
+                "public-briefing"
+              ],
+              "revision": 0
+            },
+            "npc": {
+              "id": "B/npc",
+              "knowledge": [],
+              "relationship": "initial",
+              "revision": 0
+            }
+          },
+          "assets": [
+            "B/initial-bag"
+          ],
+          "cache": {},
+          "jobs": [],
+          "debrief": null,
+          "profileView": {
+            "points": 6,
+            "unlockIds": [
+              "bag-A"
+            ]
+          }
+        },
+        "expected": {
+          "binding": {
+            "runId": "B",
+            "seed": "seed-1",
+            "region": "region-1",
+            "scenario": "scenario-1",
+            "persona": "persona-1"
+          },
+          "status": "active",
+          "clock": 0,
+          "world": {
+            "fixtureFact": "authored-seed-1",
+            "discovered": []
+          },
+          "actors": {
+            "hero": {
+              "id": "B/hero",
+              "skill": "baseline-persona-1",
+              "knowledge": [
+                "public-briefing"
+              ],
+              "revision": 0
+            },
+            "npc": {
+              "id": "B/npc",
+              "knowledge": [],
+              "relationship": "initial",
+              "revision": 0
+            }
+          },
+          "assets": [
+            "B/initial-bag"
+          ],
+          "cache": {},
+          "jobs": [],
+          "debrief": null,
+          "profileView": {
+            "points": 6,
+            "unlockIds": [
+              "bag-A"
+            ]
+          }
+        },
+        "pass": true
+      },
+      {
+        "id": "reuse_run_id",
+        "actual": "run reused",
+        "expected": "run reused",
+        "pass": true
+      },
+      {
+        "id": "resume_foreign",
+        "actual": "binding mismatch",
+        "expected": "binding mismatch",
+        "pass": true
+      },
+      {
+        "id": "resume_terminal",
+        "actual": "terminal",
+        "expected": "terminal",
+        "pass": true
+      },
+      {
+        "id": "debrief_active",
+        "actual": "not terminal",
+        "expected": "not terminal",
+        "pass": true
+      },
+      {
+        "id": "debrief_after_exit",
+        "actual": "not terminal",
+        "expected": "not terminal",
+        "pass": true
+      },
+      {
+        "id": "terminal_context",
+        "actual": "terminal actor view",
+        "expected": "terminal actor view",
+        "pass": true
+      },
+      {
+        "id": "hint_profile_injection",
+        "actual": "profile shape",
+        "expected": "profile shape",
+        "pass": true
+      },
+      {
+        "id": "notes_start_injection",
+        "actual": "start input",
+        "expected": "start input",
+        "pass": true
+      },
+      {
+        "id": "old_reply",
+        "actual": "stale dialogue",
+        "expected": "stale dialogue",
+        "pass": true
+      },
+      {
+        "id": "stale_actor_reply",
+        "actual": "stale dialogue",
+        "expected": "stale dialogue",
+        "pass": true
+      },
+      {
+        "id": "current_reply",
+        "actual": "current authorized response",
+        "expected": "current authorized response",
+        "pass": true
+      },
+      {
+        "id": "foreign_action",
+        "actual": "foreign action",
+        "expected": "foreign action",
+        "pass": true
+      },
+      {
+        "id": "remembered_action_cannot_bypass",
+        "actual": "execution guards",
+        "expected": "execution guards",
+        "pass": true
+      },
+      {
+        "id": "legal_action_allowed",
+        "actual": "eligible",
+        "expected": "eligible",
+        "pass": true
+      },
+      {
+        "id": "claim_debrief_injection",
+        "actual": "claim fields",
+        "expected": "claim fields",
+        "pass": true
+      },
+      {
+        "id": "all_examples_research_only",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      }
+    ]
+  }
+}
