@@ -1,0 +1,191 @@
+{
+  "schemaVersion": "0.1",
+  "researchId": "U228",
+  "basisCommit": "2de0e4acc30dcedc196321177126d71e32544fd4",
+  "status": "exact_source_reproduced_selective_relation_and_geometry_comparison_prepared",
+  "approved": false,
+  "enabled": false,
+  "pins": [
+    {
+      "key": "u227",
+      "path": "docs/research-data/u227-geographic-release-and-source-reacquisition-v0.1-2026-12-04.json",
+      "gitBlob": "0abab57fe9abd2facd9f48440a9af25bd380e427"
+    },
+    {
+      "key": "priorRunner",
+      "path": "experiments/u227-geographic-source-reacquisition.py",
+      "gitBlob": "559feae003262f126c670a7b1925597a3ff91f35"
+    },
+    {
+      "key": "osm",
+      "path": "docs/research-data/u152-geodata-source-readiness-2026-12-02.json",
+      "gitBlob": "fdfe4660cbb49886c72974a1afb4eab70be22f8f"
+    },
+    {
+      "key": "intake",
+      "path": "docs/research-data/p2-geographic-intake-contract-v0.1-2026-12-03.json",
+      "gitBlob": "bd2a6dfcfc5092babbdcbde8262e9b7f8217dffe"
+    },
+    {
+      "key": "intakeResults",
+      "path": "docs/research-data/p2-geographic-intake-results-v0.1-2026-12-03.json",
+      "gitBlob": "df1da90a5a56c9ec4d697dd99b3acd7597864f27"
+    },
+    {
+      "key": "region",
+      "path": "docs/127-region-role-and-finite-capacity-manifest-study.md",
+      "gitBlob": "8e31e1471c3a5f573990078d5c410f9dd34a2dfb"
+    },
+    {
+      "key": "register",
+      "path": "docs/research-data/p1-research-closure-register-v0.71-2026-12-04.json",
+      "gitBlob": "25bf8992bf1a114944c38918af3586ace301144e"
+    }
+  ],
+  "priorNative": {
+    "workflowRun": 47284326522,
+    "jobId": 144877246505,
+    "commit": "2de0e4acc30dcedc196321177126d71e32544fd4",
+    "conclusion": "success",
+    "aggregate": {
+      "bytes": 293269819,
+      "counts": {
+        "building_closed_way_candidates": 3,
+        "building_relation_candidates": 2,
+        "building_way_candidates": 3,
+        "duplicate_ids": 0,
+        "missing_relation_members": 13728,
+        "missing_way_node_references": 0,
+        "nodes": 947,
+        "relations": 125,
+        "road_way_candidates": 34,
+        "unknown_relation_member_type": 0,
+        "ways": 67
+      },
+      "download_exit": 0,
+      "fixture_checks": 5,
+      "limitations": "complete_ways extract may retain outside-bbox nodes and omit relation members; closed building way is not validated polygon; no relation completeness, geometry truth, coverage, actual matching, rights or game readiness claim",
+      "md5": "b23bc2ac06625e859820c5b1f757c39d",
+      "new_region_packages": 0,
+      "official_korean_files": 0,
+      "parser_version": "osmium version 1.16.0",
+      "pins_verified": 7,
+      "raw_published": false,
+      "sha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+      "source_verified": true,
+      "status": "exact_source_structural_sample_only",
+      "study": "U227"
+    },
+    "source": "actual job log U227_AGGREGATE; no raw geometry published"
+  },
+  "references": [
+    {
+      "id": "R01",
+      "url": "https://docs.osmcode.org/osmium/latest/osmium-extract.html",
+      "finding": "complete_ways completes way nodes, not relation members; smart supports targeted type=multipolygon completion; extraction is not clipping",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "R02",
+      "url": "https://docs.osmcode.org/osmium/latest/osmium-check-refs.html",
+      "finding": "way and relation referential integrity checks are distinct; missing references may be normal in extracts",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "R03",
+      "url": "https://wiki.openstreetmap.org/wiki/Relation:multipolygon",
+      "finding": "outer and inner way rings define areas and holes; complete references alone are not valid geometry or a unique physical building",
+      "checked": "2026-12-04"
+    }
+  ],
+  "experiment": {
+    "input": {
+      "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+      "bytes": 293269819,
+      "md5": "b23bc2ac06625e859820c5b1f757c39d",
+      "sha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+      "sourceRef": {
+        "key": "osm",
+        "pointer": "/pbfMetadata"
+      },
+      "studyAreaRef": {
+        "key": "osm",
+        "pointer": "/publicStudyArea"
+      },
+      "bbox": [
+        126.977,
+        37.5655,
+        126.979,
+        37.567
+      ],
+      "scope": "same prior small public research box, complete_ways extract; aggregate node/way/relation IDs, missing refs, geometry closure candidates, general road/building tags only; no raw location output, no actual building/road risk, no quality truth or playable package",
+      "maxBytes": 300000000,
+      "timeoutSeconds": 600,
+      "rawRetention": "temporary runner directory only; no artifacts or raw publication; hash does not persist bytes",
+      "status": "native_attempt_workflow_written_not_yet_observed"
+    },
+    "strategies": [
+      {
+        "id": "baseline",
+        "strategy": "complete_ways",
+        "options": []
+      },
+      {
+        "id": "selected",
+        "strategy": "smart",
+        "options": [
+          "types=multipolygon"
+        ]
+      }
+    ],
+    "selection": "same historical baseline candidate IDs only; extra objects treated as dependency pool, not additional local candidates; baseline not a verified exhaustive local feature list",
+    "geometry": "Shapely2.1.2, valid positive planar area in lon/lat only (not measured area), strict simple closed building way and multipolygon outer/inner ring assembly; reject unknown role/type, missing nodes/members, ambiguous endpoint joins, invalid or overlapping polygons; no automatic repair or identity merge; aggregate only",
+    "maxXmlBytes": 67108864,
+    "rawRetention": "temporary runner only; no raw data, coords, individual ID or mapped location published",
+    "status": "new native comparison not yet observed"
+  },
+  "regionPackageProposal": {
+    "status": "unapproved",
+    "layers": [
+      {
+        "id": "base_transport",
+        "requirement": "typed node/way identity, complete node references, shared-node adjacency only; actual access, mode, direction and route safety separate"
+      },
+      {
+        "id": "base_building",
+        "requirement": "complete valid geometry with exact source ref, quarantine ambiguous/invalid; way and relation representation may overlap, no automatic physical building count"
+      },
+      {
+        "id": "boundary_terrain",
+        "requirement": "explicit supported bounds, version, CRS and broad terrain; historical ADM2 mismatch not admitted"
+      },
+      {
+        "id": "facility_semantics",
+        "requirement": "actual admitted official or OSM tags mapped to coarse fictional context, no inferred opening/access/stock/occupancy"
+      },
+      {
+        "id": "simulation_overlay",
+        "requirement": "fixed region and version, generated abstract zones, finite virtual sources/NPC state independently authored; no actual hazards or facility vulnerability"
+      }
+    ],
+    "L1": "OSM-only reduced scope requires explicit approval, independent quality, valid selected rights and actual versioned package",
+    "L2": "retain official building/business/SGIS acquisition, terrain and building register scope as existing gates; consider integrated building attribute sufficiency only after inspecting actual file",
+    "missingOfficialFiles": 0,
+    "actualPackages": 0
+  },
+  "gates": {
+    "G06": "blocked",
+    "P2B": "blocked",
+    "P2C": "blocked",
+    "L1": "blocked",
+    "L2": "blocked",
+    "G07": "blocking",
+    "P1R6": "blocked",
+    "P3": "blocked",
+    "U21": "frozen",
+    "canonicalDefinitions": 443,
+    "legacyRules": 31,
+    "legacyCells": 1119
+  },
+  "next": "Persist new native aggregate if available; avoid further broad map extraction research absent specific quality defect. Obtain actual official archives and permissions, select L1/L2 and minimum environment/scenario only with approval; P2-E last."
+}
