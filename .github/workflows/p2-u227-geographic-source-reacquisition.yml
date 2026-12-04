@@ -1,0 +1,27 @@
+name: U227 exact geographic source reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p2-u227-geographic-source-reacquisition.yml'
+      - 'experiments/u227-geographic-source-reacquisition.py'
+      - 'docs/research-data/u227-geographic-release-and-source-reacquisition-v0.1-2026-12-04.json'
+permissions:
+  contents: read
+jobs:
+  exact-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install research-only parser
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends osmium-tool
+      - name: Synthetic checks and exact source pins
+        run: python3 experiments/u227-geographic-source-reacquisition.py
+      - name: Bounded exact dated PBF reacquisition and structural sample
+        run: python3 experiments/u227-geographic-source-reacquisition.py --native

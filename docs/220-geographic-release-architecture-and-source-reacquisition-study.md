@@ -1,0 +1,53 @@
+# U227 — 실제 지리 원천 재취득 및 유료 배포 권리 구조
+
+2026-12-04 KST · U226 `bac07c612769941eab8d363528e5af393e8938a7` 기준. U226 연구/시제품 CI 성공 확인. [계약](research-data/u227-geographic-release-and-source-reacquisition-v0.1-2026-12-04.json) · [native 감사](../experiments/u227-geographic-source-reacquisition.py) · [전용 CI](../.github/workflows/p2-u227-geographic-source-reacquisition.yml). G06/P2-B/C 실제 미완료. 민간 일반 지도 품질 및 권리 연구; 실제 위험/공격·시설 취약성/운영·재고·인구·경로 안전 추론 없음. 신규 제품/정본 변경 없음.
+
+## 1. 이전 실제 증거 보존
+
+U152에서 날짜 고정 한국 PBF 전체 293269819 bytes, MD5 및 SHA256, GDAL 점20개를 실제 확보했다. 당시 원본은 임시 저장이며 현재 이 연구에 durable raw가 있다고 주장하지 않는다. U192/193의 국내 공식 원본0, ADM2 228/229 불일치, source rights 미해결을 보존한다. P2-B/C, L1/L2, P3 blocked. 신규 페이지 열람을 원본 파일 확보로 세지 않는다.
+
+## 2. 이번 공식 확인
+- R01 [OSMF](https://www.openstreetmap.org/copyright) — ODbL map data copy/adapt/distribute with attribution and applicable share-alike; not tile hosting entitlement. 2026-12-04 공개 HTML/메타데이터 확인.
+- R02 [Open Data Commons](https://opendatacommons.org/licenses/odbl/1-0/) — Sections 4.4–4.7: independent collective database vs derivative; public use of derivative or its produced work requires machine-readable derivative or alterations offer; internet offer free; restricted distribution requires qualifying unrestricted copy. 2026-12-04 공개 HTML/메타데이터 확인.
+- R03 [OSMF](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) — Computer games and simulations explicitly covered; readable splash/game view/credits/menu or suitable location plus detailed notice; revision oldid=14786. 2026-12-04 공개 HTML/메타데이터 확인.
+- R04 [OSMF](https://osmfoundation.org/wiki/Licence/Community_Guidelines) — Regional cuts, horizontal layers and collective database guidance; true independence matters, not simply separate filenames. 2026-12-04 공개 HTML/메타데이터 확인.
+- R05 [OSMF](https://operations.osmfoundation.org/policies/tiles/) — No bulk tile scraping or offline prefetch on standard public tile service; use original data and own render/authorized alternative. 2026-12-04 공개 HTML/메타데이터 확인.
+- R06 [Geofabrik](https://download.geofabrik.de/asia/south-korea/index.html) — Dated PBF 261201 and MD5 linked; latest PBF, GPKG and SHP, experimental MBTiles available; date and permissions per exact selected product; not a newly downloaded file. 2026-12-04 공개 HTML/메타데이터 확인.
+- R07 [국토교통부](https://www.data.go.kr/data/15083092/fileData.do) — GIS건물통합정보 SHP, KOGL1, incorporates building ledger attributes; catalog modified 2026-08-31, not actual record date. 2026-12-04 공개 HTML/메타데이터 확인.
+- R08 [공공누리](https://www.kogl.or.kr/info/licenseType1.do) — KOGL1 attribution, commercial use and adaptation; no implied endorsement. 2026-12-04 공개 HTML/메타데이터 확인.
+- R09 [소상공인시장진흥공단](https://www.data.go.kr/data/15083033/fileData.do) — CSV quarterly, listed unrestricted, metadata modified 2026-10-30; source businesses not live availability or stock. 2026-12-04 공개 HTML/메타데이터 확인.
+- R10 [국가데이터처](https://www.data.go.kr/data/15129688/fileData.do) — SGIS 2024 statistics, 2025 boundaries, file with codebook; listed unrestricted; separate application for finer geography. 2026-12-04 공개 HTML/메타데이터 확인.
+- R11 [공공데이터포털](https://www.data.go.kr/ugs/selectPortalPolicyView.do) — Third-party rights require permission; public listing not blanket clearance. 2026-12-04 공개 HTML/메타데이터 확인.
+- R12 [건축HUB](https://www.hub.go.kr/portal/psg/idx-policy.do) — Terms effective 2024-05-01, articles 15(2)(3),16(2): prior consent restrictions on commercial use, change and redistribution; file route clarification required. 2026-12-04 공개 HTML/메타데이터 확인.
+- R13 [행정안전부](https://www.data.go.kr/catalog/15050424/fileData.json) — Building address DB TXT metadata unrestricted; possible independent identity reference, not geometry, source file and rights unverified; no detailed household/unit data needed. 2026-12-04 공개 HTML/메타데이터 확인.
+- R14 [행정안전부](https://www.data.go.kr/catalog/15050416/fileData.json) — Address basic-zone geometries KOGL1 but application, identity verification and purpose review required; not a zero-friction boundary replacement. 2026-12-04 공개 HTML/메타데이터 확인.
+
+OSMF 게임 attribution: 게임 시작/뷰/크레딧/메뉴 등 읽을 수 있는 위치의 표시 및 상세 정보. 우리 게임에는 지도 화면 및 라이선스 메뉴 양쪽을 기본 후보로 둔다. ODbL 4.4–4.7에 따라 실제 derivative DB(또는 그 Produced Work) 공개 사용 시 해당 DB/변경분의 기계판독 가능 제공 의무, 인터넷 제공 무상, DRM/제한 조건 시 적절한 비제한 병행본 등을 검토. OSMF independent layer/collective guidance는 실제 독립성에 관한 것이므로 파일명을 나누는 것으로 면책되지 않는다. 게임 로직·창작 콘텐츠와 지도 DB의 권리를 별도로 설계하되 최종 결합물 검토 필요. 공식 타일의 bulk offline 캐싱 금지. GeoFabrik raw vector로 자체 렌더 후보만. 신규 데이터 법률 승인 아님.
+
+## 3. 실제 데이터 선택 경로의 개선
+
+| 원천 | 역할 | 처분 |
+|---|---|---|
+| OSM | primary base topology, building outline and general civilian land-use tags | historical complete source hash verified; bytes not retained in repository; exact reacquisition probe requested; ODbL1.0 conditional |
+| KR-BUILDINGS | official building geometry and already integrated broad building attributes | missing; KOGL1 listed; exact file/notice and combined rights pending |
+| KR-BUSINESS | coarse facility category mapping | missing; unrestricted listing; file/third-party review pending |
+| KR-SGIS | general region selection and coarse boundary | missing; unrestricted ordinary listing; exact file notices pending |
+| KR-REGISTER | additional attributes only if integrated geometry insufficient | missing; HUB route conflict; written clarification pending |
+| KR-DEM | broad elevation/terrain context | missing; metadata only, exact file and route pending |
+| KR-JUSO-BUILDING | alternative address identity reference only | missing; unrestricted metadata; exact provider route/rights pending |
+| KR-JUSO-BOUNDARY | alternative boundary source | missing; KOGL1 metadata plus application/purpose review |
+| ADM2-HISTORICAL | historical comparative reference only | 228 vs 229 confirmed; no substitution; upstream unresolved |
+
+**중복 의존성 축소안:** GIS건물통합정보가 이미 건축대장 속성을 통합한 원천이므로 실제 공식 파일에서 필요한 넓은 용도/형태/식별 속성이 충분한지 먼저 확인한다. 충분하고 이용 조건이 승인되면 별도 HUB 표제부가 불필요할 수 있다. 지금은 파일 없음, 필드/권리/사용자 승인 미확인; 기존 L2 필수 게이트를 자동 삭제하지 않는다. JUSO 건물DB는 독립적인 주소 식별 참고 후보이지 외곽선 대체물이 아니다. 주소 기본구역 도형은 이용목적 심사 필요; 우회 없음. 상세 동층호/개인 정보/사업체 연락처는 선택 목적에 불필요하며 제품 배포 입력으로 요구하지 않는다. 민간 일반 공간의 기능 유형과 작중 가상 자산/인물/피해는 독립.
+
+## 4. L1/L2와 유료 게임 배포 후보
+
+L1은 OSM 기반의 제한적 일반 지리 + 창작 세계 정보. 실제 도로/건물/태그 품질과 권리, 명시적 제한 범위 승인 필요. L2는 선택된 공식 건물/상가/경계/지형 등의 정확한 원본, 동일 범위/날짜/CRS, 독립 identity 검수 및 결합 권리. L1을 택해도 실제 한국 지도라는 요구의 축소 여부를 사용자 승인 없이 확정하지 않는다. 지도 원천/버전/해시/라이선스/출처·가공 기록 및 기계판독 가능한 공개 제공 방식을 버전 관리. 플랫폼 DRM/EULA와 ODbL 대상 데이터 권리 충돌 검토; 자체 게임 코드/창작 자료까지 자동 ODbL이라는 결론도, 모두 독립이라는 결론도 내리지 않는다. 기존 G06 권리와 실제 공간 근거가 충족되지 않음.
+
+## 5. 실제 원본 재현 시도
+
+Geofabrik 목록에 U152와 같은 dated PBF가 현재 연결되어 있어 무작정 최신 파일로 바꾸지 않고 고정 bytes/MD5/SHA256 대조 후 기존 소구역에서 `osmium extract --strategy=complete_ways` 및 OSM XML의 aggregate 구조 검사를 하도록 전용 CI를 구성. 원본 한 번 최대600s/300MB, 해시 불일치·다운로드 실패 시 실제 검사 중지. 기존 bbox를 참조하고 사용자의 현재 위치를 사용하지 않음. node/way/relation typed ID, 중복, way node 누락, relation member 누락, highway/building 태그 및 closed-way 후보만 집계. complete_ways는 일부 relation 누락을 보장하지 않으며 closed-way는 GEOS 유효 polygon 판정 아님. 실제 지역 전수성·현장 ground truth·공식 원천 결합 미검증. 원시 지도/주소/개별 좌표·ID를 저장소/로그/artifact에 내보내지 않는다. 원본 scratch 삭제 후 재현성은 exact reacquisition 의존. 5개 합성 비교와 7개 pin 검사를 native에서 실행하도록 작성. 이번 커밋 작성 시 아직 native run 결과 미확인. 기존 공식 원본 0 및 실제 RegionPackage0은 유지.
+
+## 6. 남은 작업
+
+정상 제공 경로에서 건물도형/상가/SGIS 원본과 부속 이용조건을 확보하고 동일 범위에서 품질을 대조. 필요 시 사용자가 승인된 파일을 제공하되 인증키/계정/민감한 원본 공개 업로드 요구 없음. HUB 추가 속성 필요성 및 권리 확인, DEM 실제 원본/대안 범위 선택, G07 및 P1 R6 별도. U21, D24~27, 정본443·31/1119 및 P2-E 마지막/P3 blocked 유지. 추가 메타데이터 접근 반복 대신 실제 취득/결합 근거를 다음 진전 기준으로 한다.
