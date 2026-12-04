@@ -1,0 +1,843 @@
+{
+  "schemaVersion": "0.1",
+  "researchId": "U219",
+  "basisCommit": "67027760513025c361a015a77a8ec2832ca642c9",
+  "approved": false,
+  "enabled": false,
+  "status": "bounded_unapproved_consequence_review",
+  "pins": [
+    {
+      "key": "catalogue",
+      "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
+      "gitBlob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576",
+      "format": "json"
+    },
+    {
+      "key": "coverage",
+      "path": "docs/research-data/world-event-execution-coverage-v0.2-2026-12-03.json",
+      "gitBlob": "ba7b705a3a4fb3b990e122b62fcb2691376b3847",
+      "format": "json"
+    },
+    {
+      "key": "u214",
+      "path": "docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json",
+      "gitBlob": "43508a3285627192c8d42cbc2fb0a228f02480a3",
+      "format": "json"
+    },
+    {
+      "key": "u216",
+      "path": "docs/research-data/u216-facility-service-and-emp-contract-review-v0.1-2026-12-04.json",
+      "gitBlob": "ab87723af31e3d687f0f802f77d8c24be56e7197",
+      "format": "json"
+    },
+    {
+      "key": "u218",
+      "path": "docs/research-data/u218-exact-component-quantity-and-occupancy-contract-v0.1-2026-12-04.json",
+      "gitBlob": "22c7f5b9e900c54481cf403ad7573f1ed1221d68",
+      "format": "json"
+    },
+    {
+      "key": "cbrn",
+      "path": "docs/54-cbrn-environmental-hazards-and-outbreak-response-study.md",
+      "gitBlob": "64ab1279c6bec5eb7a7d37dc6499cf0f134d5045",
+      "format": "text"
+    },
+    {
+      "key": "water",
+      "path": "docs/145-risky-substitution-health-evidence-boundaries.md",
+      "gitBlob": "6761f4138cd8e029a68db619befd17c16af93e50",
+      "format": "text"
+    },
+    {
+      "key": "register",
+      "path": "docs/research-data/p1-research-closure-register-v0.62-2026-12-04.json",
+      "gitBlob": "650776a0d7305d8f400ba3490d756fec63b1a1d8",
+      "format": "json"
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "publisher": "행정안전부 국민안전24",
+      "url": "https://www.safekorea.go.kr/safekorea-kor/acts/nacts/action-guide.do?category=stateOfEmergency&menuSn=4",
+      "scope": "비상시 대피·화생방 구분, 구조물 피해 및 공지",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "S2",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/infection-control/hcp/reopen-health-facilities/water-wind-damage.html",
+      "scope": "구조 안전, 오염, 설비 및 운영 재개 구분",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "S3",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/safety/food-drinking-water-medicine-safety.html",
+      "scope": "밀봉 내용물/외부 오염 구분, 식수 검사, 끓이기는 방사성 물질 제거 아님",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "S4",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/drinking-water/causes/chemicals-that-can-contaminate-tap-water.html",
+      "scope": "화학적 식수 오염과 끓이기 한계",
+      "checked": "2026-12-04"
+    },
+    {
+      "id": "S5",
+      "publisher": "CDC",
+      "url": "https://www.cdc.gov/global-water-sanitation-hygiene/about/about-household-water-treatment.html",
+      "scope": "원천 상태 및 처리 방법의 적용 범위",
+      "checked": "2026-12-04"
+    }
+  ],
+  "eventBindings": [
+    {
+      "id": "PHY.fire",
+      "originalEffect": "hazard_episode",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "PHY.inundation",
+      "originalEffect": "hazard_episode",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "PHY.structural_damage",
+      "originalEffect": "asset_condition",
+      "originalStatus": "legacy_limited",
+      "approved": false
+    },
+    {
+      "id": "PHY.passage_blocked",
+      "originalEffect": "access_constraint",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "PHY.stock_quality_loss",
+      "originalEffect": "asset_condition",
+      "originalStatus": "legacy_limited",
+      "approved": false
+    },
+    {
+      "id": "CON.emp_context",
+      "originalEffect": "context_only",
+      "originalStatus": "deferred_content",
+      "approved": false
+    },
+    {
+      "id": "CON.nuclear_context",
+      "originalEffect": "context_only",
+      "originalStatus": "deferred_content",
+      "approved": false
+    },
+    {
+      "id": "CON.biological_context",
+      "originalEffect": "context_only",
+      "originalStatus": "deferred_content",
+      "approved": false
+    },
+    {
+      "id": "CON.chemical_context",
+      "originalEffect": "context_only",
+      "originalStatus": "deferred_content",
+      "approved": false
+    },
+    {
+      "id": "HLT.environment_assessment",
+      "originalEffect": "assessment",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "HLT.use_hold",
+      "originalEffect": "use_hold",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "HLT.health_burden",
+      "originalEffect": "health_burden",
+      "originalStatus": "domain_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "HLT.hygiene_deterioration",
+      "originalEffect": "hazard_episode",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "SVC.power_interruption",
+      "originalEffect": "service_constraint",
+      "originalStatus": "legacy_limited",
+      "approved": false
+    },
+    {
+      "id": "SVC.water_interruption",
+      "originalEffect": "service_constraint",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "REC.partial_restoration",
+      "originalEffect": "repair",
+      "originalStatus": "legacy_limited",
+      "approved": false
+    },
+    {
+      "id": "REC.restriction_release",
+      "originalEffect": "release",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    },
+    {
+      "id": "REC.assessment_clearance",
+      "originalEffect": "release",
+      "originalStatus": "common_contract_limited",
+      "approved": false
+    }
+  ],
+  "policy": {
+    "granularity": "fictional site/zone/route; existing building18/zone17; no exact geometry",
+    "structure": [
+      "intact",
+      "damaged",
+      "collapsed",
+      "destroyed"
+    ],
+    "hazards": "fire and inundation active episodes independent of damage, access and assessment",
+    "environment": "independent authored radiological/biological/chemical/general environmental use holds; no agent, dose, dispersion, infection, contamination mechanism, target map or empirical probability",
+    "targets": [
+      "zone",
+      "water_source",
+      "water_lot",
+      "food_lot",
+      "object_surface"
+    ],
+    "quality": "source, quantity, content/surface, containment, current assessment and actor knowledge separate; no inference from source name, clear appearance, ending episode or generic treatment",
+    "sourceBinding": "existing lot retains origin and revision; no retroactive blanket loss, no new stock from assessment; per-target authorized changes only",
+    "recovery": "remove exact cause only with authored assessment; structural collapse not cleared by inspection; repair and supply separate; no automatic deaths, teleportation, cleanup or replenishment",
+    "receipt": "same request ID and canonical payload returns receipt; conflicting payload/stale revision rejects; replay pinned snapshot+log; not authenticated storage or transactional runtime",
+    "partial": "stable committed source region independent of output owner; interruption pauses remaining work",
+    "deferred": [
+      "actual world data and approvals",
+      "selected protection and treatment compatibility",
+      "medical outcome and time/probability",
+      "physical engineering, fire spread, rebuilding",
+      "actual actor UI and runtime authority"
+    ]
+  },
+  "initial": {
+    "version": 1,
+    "region": "synthetic-A",
+    "history": "fixed-A",
+    "revision": 0,
+    "zones": {
+      "outside": {
+        "structure": "intact",
+        "active": {},
+        "assessment": false,
+        "holds": {}
+      },
+      "shop": {
+        "structure": "intact",
+        "active": {},
+        "assessment": false,
+        "holds": {}
+      },
+      "shelter": {
+        "structure": "intact",
+        "active": {},
+        "assessment": false,
+        "holds": {}
+      }
+    },
+    "edges": {
+      "exit": {
+        "ends": [
+          "outside",
+          "shop"
+        ],
+        "holds": {}
+      },
+      "hall": {
+        "ends": [
+          "shop",
+          "shelter"
+        ],
+        "holds": {}
+      }
+    },
+    "actors": {
+      "a": {
+        "zone": "shop",
+        "condition": "normal"
+      },
+      "b": {
+        "zone": "shelter",
+        "condition": "normal"
+      }
+    },
+    "targets": {
+      "source": {
+        "type": "water_source",
+        "zone": "shelter",
+        "holds": {},
+        "quantity": 6,
+        "origin": "source-A",
+        "assessment": "unknown"
+      },
+      "bottle": {
+        "type": "water_lot",
+        "zone": "shelter",
+        "holds": {},
+        "quantity": 2,
+        "origin": "prior-stock-A",
+        "containment": "sealed",
+        "assessment": "assessed_candidate"
+      },
+      "openLot": {
+        "type": "water_lot",
+        "zone": "shop",
+        "holds": {},
+        "quantity": 1,
+        "origin": "prior-stock-B",
+        "containment": "open",
+        "assessment": "unknown"
+      },
+      "food": {
+        "type": "food_lot",
+        "zone": "shop",
+        "holds": {},
+        "quantity": 3,
+        "origin": "food-A",
+        "assessment": "assessed_candidate"
+      },
+      "surface": {
+        "type": "object_surface",
+        "zone": "shelter",
+        "holds": {},
+        "origin": "bottle-surface",
+        "assessment": "unknown"
+      }
+    },
+    "services": {
+      "power": {
+        "zone": "shop",
+        "causes": {},
+        "deps": []
+      },
+      "water": {
+        "zone": "shelter",
+        "causes": {},
+        "deps": [
+          "power"
+        ]
+      }
+    },
+    "devices": {
+      "receiver": {
+        "zone": "shelter",
+        "faults": {},
+        "balance": 4,
+        "supply": "power"
+      }
+    },
+    "work": {
+      "id": "W1",
+      "zone": "shop",
+      "actor": "a",
+      "remainingG": 20,
+      "regions": {
+        "A": {
+          "massG": 10,
+          "committed": false
+        },
+        "B": {
+          "massG": 10,
+          "committed": false
+        }
+      },
+      "outputs": {},
+      "information": "complete",
+      "status": "running"
+    },
+    "observations": {},
+    "receipts": {},
+    "log": []
+  },
+  "gates": {
+    "G04": "bounded candidate; production durability and actual domain binding pending",
+    "G05": "blocking",
+    "G06": "blocking",
+    "G07": "blocking",
+    "P1R6": "blocked",
+    "P3": "blocked",
+    "U21": "frozen",
+    "definitions": 443,
+    "unresolvedRules": 31,
+    "unresolvedCells": 1119
+  },
+  "validation": {
+    "checks": 41,
+    "passed": 41,
+    "results": [
+      {
+        "id": "W01_unknown_not_clear",
+        "actual": [
+          false,
+          true
+        ],
+        "expected": [
+          false,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "P01_partial",
+        "actual": [
+          10,
+          "incomplete"
+        ],
+        "expected": [
+          10,
+          "incomplete"
+        ],
+        "pass": true
+      },
+      {
+        "id": "H01_fire",
+        "actual": [
+          false,
+          "paused",
+          false,
+          "shop",
+          3
+        ],
+        "expected": [
+          false,
+          "paused",
+          false,
+          "shop",
+          3
+        ],
+        "pass": true
+      },
+      {
+        "id": "R01_duplicate",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "fire",
+        "actual": [
+          "conflict",
+          true
+        ],
+        "expected": [
+          "conflict",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "stale",
+        "actual": [
+          "stale",
+          true
+        ],
+        "expected": [
+          "stale",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "work-fire",
+        "actual": [
+          "work blocked",
+          true
+        ],
+        "expected": [
+          "work blocked",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "H02_scoped_impact",
+        "actual": [
+          "injured",
+          "normal",
+          3
+        ],
+        "expected": [
+          "injured",
+          "normal",
+          3
+        ],
+        "pass": true
+      },
+      {
+        "id": "H03_isolation",
+        "actual": [],
+        "expected": [],
+        "pass": true
+      },
+      {
+        "id": "blocked-move",
+        "actual": [
+          "route blocked",
+          true
+        ],
+        "expected": [
+          "route blocked",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "H04_explicit_move",
+        "actual": "outside",
+        "expected": "outside",
+        "pass": true
+      },
+      {
+        "id": "H05_overlap",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "H06_no_auto_clear",
+        "actual": [
+          false,
+          "damaged"
+        ],
+        "expected": [
+          false,
+          "damaged"
+        ],
+        "pass": true
+      },
+      {
+        "id": "H07_clear_not_food_restore",
+        "actual": [
+          true,
+          false,
+          "damaged"
+        ],
+        "expected": [
+          true,
+          false,
+          "damaged"
+        ],
+        "pass": true
+      },
+      {
+        "id": "E01_other_cause",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "E02_not_repair",
+        "actual": [
+          true,
+          false,
+          4
+        ],
+        "expected": [
+          true,
+          false,
+          4
+        ],
+        "pass": true
+      },
+      {
+        "id": "E03_repair",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "W02_source_not_all_lots",
+        "actual": [
+          false,
+          true,
+          2,
+          6
+        ],
+        "expected": [
+          false,
+          true,
+          2,
+          6
+        ],
+        "pass": true
+      },
+      {
+        "id": "W03_content_surface_distinct",
+        "actual": [
+          [],
+          "radiological"
+        ],
+        "expected": [
+          [],
+          "radiological"
+        ],
+        "pass": true
+      },
+      {
+        "id": "W04_no_implicit_health",
+        "actual": [
+          "injured",
+          "normal"
+        ],
+        "expected": [
+          "injured",
+          "normal"
+        ],
+        "pass": true
+      },
+      {
+        "id": "boil",
+        "actual": [
+          "unsupported operation",
+          true
+        ],
+        "expected": [
+          "unsupported operation",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "wrong-clear",
+        "actual": [
+          "assessment required",
+          true
+        ],
+        "expected": [
+          "assessment required",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "W05_other_contamination_remains",
+        "actual": [
+          [
+            "chem"
+          ],
+          false
+        ],
+        "expected": [
+          [
+            "chem"
+          ],
+          false
+        ],
+        "pass": true
+      },
+      {
+        "id": "premature-assess",
+        "actual": [
+          "assessment blocked",
+          true
+        ],
+        "expected": [
+          "assessment blocked",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "W06_release_not_assessment",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "W07_explicit_reassessment",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "W08_open_lot_separate",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "W09_zone_access_not_loss",
+        "actual": [
+          false,
+          false,
+          2,
+          true
+        ],
+        "expected": [
+          false,
+          false,
+          2,
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "W10_scope_release",
+        "actual": [
+          true,
+          true,
+          [
+            "surface-hold"
+          ]
+        ],
+        "expected": [
+          true,
+          true,
+          [
+            "surface-hold"
+          ]
+        ],
+        "pass": true
+      },
+      {
+        "id": "repeat-a",
+        "actual": [
+          "region exhausted",
+          true
+        ],
+        "expected": [
+          "region exhausted",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "after-give-repeat",
+        "actual": [
+          "region exhausted",
+          true
+        ],
+        "expected": [
+          "region exhausted",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "P02_output_identity",
+        "actual": [
+          0,
+          "b",
+          "complete"
+        ],
+        "expected": [
+          0,
+          "b",
+          "complete"
+        ],
+        "pass": true
+      },
+      {
+        "id": "R02_old_work_receipt",
+        "actual": [
+          true,
+          2
+        ],
+        "expected": [
+          true,
+          2
+        ],
+        "pass": true
+      },
+      {
+        "id": "H08_collapse_preserves_assets",
+        "actual": [
+          false,
+          "shop",
+          "shop",
+          3
+        ],
+        "expected": [
+          false,
+          "shop",
+          "shop",
+          3
+        ],
+        "pass": true
+      },
+      {
+        "id": "collapse-clear",
+        "actual": [
+          "clear blocked",
+          true
+        ],
+        "expected": [
+          "clear blocked",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "regress",
+        "actual": [
+          "damage order",
+          true
+        ],
+        "expected": [
+          "damage order",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "R03_replay",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "R04_tamper",
+        "actual": "save drift",
+        "expected": "save drift",
+        "pass": true
+      },
+      {
+        "id": "R05_log_duplicate",
+        "actual": "duplicate log",
+        "expected": "duplicate log",
+        "pass": true
+      },
+      {
+        "id": "R06_region",
+        "actual": "save binding",
+        "expected": "save binding",
+        "pass": true
+      },
+      {
+        "id": "R07_fixed_history",
+        "actual": [
+          "synthetic-A",
+          "fixed-A"
+        ],
+        "expected": [
+          "synthetic-A",
+          "fixed-A"
+        ],
+        "pass": true
+      }
+    ],
+    "environment": "connector JS actual; native CI pending at authoring"
+  }
+}
