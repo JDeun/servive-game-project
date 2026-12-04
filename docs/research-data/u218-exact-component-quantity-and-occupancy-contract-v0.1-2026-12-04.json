@@ -1,0 +1,1212 @@
+{
+  "schemaVersion": "0.1",
+  "researchId": "U218",
+  "basisCommit": "478567f81a5969783f345568ba3e1544698e1ef2",
+  "approved": false,
+  "enabled": false,
+  "status": "bounded_review_candidates_not_frozen",
+  "pins": [
+    {
+      "key": "parent",
+      "path": "docs/research-data/p2-catalogue-review-package-v0.4-2026-12-04.json",
+      "gitBlob": "543ed95fb7da0d65d4e711b47be27ff732b3b6f1"
+    },
+    {
+      "key": "u212",
+      "path": "docs/research-data/u212-power-mode-and-catalogue-coverage-v0.1-2026-12-04.json",
+      "gitBlob": "7b5242f03459f8221cc18ed594ba8fd4b9d287b4"
+    },
+    {
+      "key": "u214",
+      "path": "docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json",
+      "gitBlob": "43508a3285627192c8d42cbc2fb0a228f02480a3"
+    },
+    {
+      "key": "u215",
+      "path": "docs/research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json",
+      "gitBlob": "1930626df203ae5241c40982dcdd72ccd0abaa47"
+    },
+    {
+      "key": "u216",
+      "path": "docs/research-data/u216-facility-service-and-emp-contract-review-v0.1-2026-12-04.json",
+      "gitBlob": "ab87723af31e3d687f0f802f77d8c24be56e7197"
+    },
+    {
+      "key": "register",
+      "path": "docs/research-data/p1-research-closure-register-v0.61-2026-12-04.json",
+      "gitBlob": "ea3a1a69532bbcfa97bfe854a420dd8ee0106fd3"
+    }
+  ],
+  "components": [
+    {
+      "id": "U218.component.box-tab.A.v1",
+      "definition": "parts.specific",
+      "version": 1,
+      "host": "storage-box.box",
+      "slot": "closure_tab",
+      "massG": 30,
+      "source": {
+        "key": "u214",
+        "pointer": "/contracts/T03/part"
+      },
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "U218.component.flashlight-cover.A.v1",
+      "definition": "parts.specific",
+      "version": 1,
+      "host": "light.flashlight",
+      "slot": "external_cover",
+      "massG": 20,
+      "source": {
+        "key": "u214",
+        "pointer": "/contracts/T06/newPart"
+      },
+      "approved": false,
+      "enabled": false
+    }
+  ],
+  "componentPolicy": {
+    "genericPackageMassG": 250,
+    "genericPackageUnpacking": "deferred",
+    "actualAssetIds": null,
+    "exactVersionRequired": true,
+    "sourceIdentityPreserved": true
+  },
+  "modes": [
+    {
+      "id": "U212.lamp",
+      "quantity": {
+        "resource": "electric_A",
+        "unit": "abstract_portable_energy_unit",
+        "quantaPerUnit": 30,
+        "version": 1
+      },
+      "capacityQuanta": 120,
+      "costQuantaPerMinute": 1,
+      "source": {
+        "key": "u212",
+        "pointer": "/energy/modes/lamp"
+      }
+    },
+    {
+      "id": "U212.phone",
+      "quantity": {
+        "resource": "portable_electric",
+        "unit": "abstract_portable_energy_unit",
+        "quantaPerUnit": 30,
+        "version": 1
+      },
+      "capacityQuanta": 360,
+      "costQuantaPerMinute": 3,
+      "source": {
+        "key": "u212",
+        "pointer": "/energy/modes/phone"
+      }
+    },
+    {
+      "id": "U214-headlamp-B",
+      "quantity": {
+        "resource": "electric_B",
+        "unit": "abstract_portable_energy_unit",
+        "quantaPerUnit": 30,
+        "version": 1
+      },
+      "capacityQuanta": 240,
+      "costQuantaPerMinute": 1,
+      "source": {
+        "key": "u214",
+        "pointer": "/contracts/power/newModes/0"
+      }
+    },
+    {
+      "id": "U214-receiver-A",
+      "quantity": {
+        "resource": "electric_A",
+        "unit": "abstract_portable_energy_unit",
+        "quantaPerUnit": 30,
+        "version": 1
+      },
+      "capacityQuanta": 120,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u214",
+        "pointer": "/contracts/power/newModes/1"
+      }
+    },
+    {
+      "id": "U215.configuration.bicycle-assist.A",
+      "quantity": {
+        "resource": "vehicle_assist_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 12,
+      "costQuantaPerMinute": 1,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/0/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.microcar-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/4/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.microcar-gasoline.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/5/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.motorcycle-gasoline.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/6/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.mpv-gasoline.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/7/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.scooter-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/9/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.scooter-gasoline.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/10/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.sedan-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/11/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.sedan-gasoline.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/12/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.sedan-hev.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 1,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/13/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.sedan-lpg.A",
+      "quantity": {
+        "resource": "vehicle_lpg",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/14/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.suv-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/15/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.suv-diesel.A",
+      "quantity": {
+        "resource": "vehicle_diesel",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 36,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/16/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.suv-gasoline.A",
+      "quantity": {
+        "resource": "vehicle_gasoline",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/17/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.truck-light-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/19/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.truck-light-diesel.A",
+      "quantity": {
+        "resource": "vehicle_diesel",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 36,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/20/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.truck-light-lpg.A",
+      "quantity": {
+        "resource": "vehicle_lpg",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 30,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/21/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.van-cargo-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/22/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.van-cargo-diesel.A",
+      "quantity": {
+        "resource": "vehicle_diesel",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 36,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/23/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.van-passenger-bev.A",
+      "quantity": {
+        "resource": "vehicle_traction_electric",
+        "unit": "abstract_traction_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 40,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/24/propulsion"
+      }
+    },
+    {
+      "id": "U215.configuration.van-passenger-diesel.A",
+      "quantity": {
+        "resource": "vehicle_diesel",
+        "unit": "abstract_propulsion_unit",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 36,
+      "costQuantaPerMinute": 2,
+      "source": {
+        "key": "u215",
+        "pointer": "/configs/25/propulsion"
+      }
+    }
+  ],
+  "quantityPolicy": {
+    "integerQuanta": true,
+    "conversion": "none",
+    "modeIsSeparateFromLedgerType": true,
+    "physicalUnits": false,
+    "actualBalances": null,
+    "sourceModeBindingRequired": true
+  },
+  "layout": {
+    "kit": {
+      "grid": [
+        2,
+        1
+      ],
+      "allowed": [
+        "0,0",
+        "1,0"
+      ],
+      "children": [
+        {
+          "definition": "first-aid-tool.shears",
+          "position": [
+            0,
+            0
+          ],
+          "grid": [
+            1,
+            1
+          ],
+          "massG": 100
+        },
+        {
+          "definition": "dressing.roll",
+          "position": [
+            1,
+            0
+          ],
+          "grid": [
+            1,
+            1
+          ],
+          "massG": 30
+        }
+      ],
+      "shellMassG": 40
+    },
+    "vehicle": {
+      "configuration": "U215.configuration.microcar-bev.A",
+      "compartmentGrid": [
+        7,
+        2
+      ],
+      "states": {
+        "passenger": {
+          "cargo": [
+            "0,0",
+            "1,0",
+            "2,0",
+            "3,0",
+            "0,1",
+            "1,1",
+            "2,1",
+            "3,1"
+          ],
+          "rest": [],
+          "seats": {
+            "driver": [],
+            "front": [],
+            "rear1": [
+              "4,0",
+              "5,0",
+              "6,0"
+            ],
+            "rear2": [
+              "4,1",
+              "5,1",
+              "6,1"
+            ]
+          }
+        },
+        "rear_fold": {
+          "cargo": [
+            "0,0",
+            "1,0",
+            "2,0",
+            "3,0",
+            "0,1",
+            "1,1",
+            "2,1",
+            "3,1",
+            "4,0",
+            "5,0",
+            "6,0",
+            "4,1",
+            "5,1",
+            "6,1"
+          ],
+          "rest": [],
+          "seats": {
+            "driver": [],
+            "front": []
+          }
+        },
+        "parked_rest": {
+          "cargo": [
+            "0,0",
+            "1,0",
+            "2,0",
+            "3,0",
+            "0,1",
+            "1,1",
+            "2,1",
+            "3,1"
+          ],
+          "rest": [
+            "4,0",
+            "5,0",
+            "6,0",
+            "4,1",
+            "5,1",
+            "6,1"
+          ],
+          "seats": {}
+        }
+      },
+      "restFootprint": [
+        "4,0",
+        "5,0",
+        "6,0",
+        "4,1",
+        "5,1",
+        "6,1"
+      ],
+      "loadingAccess": "actual_open_access_required",
+      "massLimits": "U215 original independent cargo/payload checks retained; not tested by cell checker"
+    },
+    "facility": {
+      "source": "U216.rest-pool",
+      "grid": [
+        2,
+        2
+      ],
+      "storage": [
+        "0,0",
+        "1,0",
+        "0,1",
+        "1,1"
+      ],
+      "restSlots": {
+        "rest1": [
+          "0,0",
+          "1,0"
+        ],
+        "rest2": [
+          "0,1",
+          "1,1"
+        ]
+      },
+      "binding": "one selected fictional service pool only; not generic facility geometry or real site"
+    }
+  },
+  "layoutPolicy": {
+    "cellsAreAbstract": true,
+    "rotation": "explicit_only",
+    "spaceNamespace": "per actual container or compartment or pool",
+    "claims": "actual unique asset/actor ID and reservation; same space may not be allocated twice; layout switch validates all surviving placements without auto move/eviction",
+    "actualInstances": null,
+    "actualPlacement": "P3",
+    "runtimeAtomicity": "P4/P5"
+  },
+  "gaps": {
+    "G01": "selected component contracts authored; generic unpacking and actual instances deferred",
+    "G02": "selected exact typed scales authored; conversion, unsupported modes and runtime ledgers deferred",
+    "G03": "selected abstract occupancy authored; actual placement, mass/payload, entrances and persistence deferred",
+    "G04": "blocking",
+    "G05": "blocking",
+    "G06": "blocking",
+    "G07": "blocking"
+  },
+  "preservation": {
+    "canonicalDefinitions": 443,
+    "legacyRules": 31,
+    "legacyCells": 1119,
+    "productDevelopment": "frozen_U21",
+    "physicalDDL": "not_approved",
+    "P3": "blocked"
+  },
+  "validation": {
+    "environment": "connector JavaScript; native runner added, not yet executed",
+    "checks": 87,
+    "passed": 87,
+    "results": [
+      {
+        "id": "C01_exact_tab",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "C02_exact_cover",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "C03_cross_variant",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "C04_generic_package",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "C05_wrong_version",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "C06_wrong_mass",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "C07_missing_origin",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "C08_swap",
+        "actual": {
+          "ok": true,
+          "state": {
+            "attached": "new",
+            "free": null,
+            "destination": "old",
+            "originOld": "origin:old",
+            "originNew": "origin:new"
+          }
+        },
+        "expected": {
+          "ok": true,
+          "state": {
+            "attached": "new",
+            "free": null,
+            "destination": "old",
+            "originOld": "origin:old",
+            "originNew": "origin:new"
+          }
+        },
+        "pass": true
+      },
+      {
+        "id": "C09_block_no_destination",
+        "actual": {
+          "ok": false,
+          "state": {
+            "attached": "old",
+            "free": "new"
+          }
+        },
+        "expected": {
+          "ok": false,
+          "state": {
+            "attached": "old",
+            "free": "new"
+          }
+        },
+        "pass": true
+      },
+      {
+        "id": "C10_duplicate_asset",
+        "actual": {
+          "ok": false,
+          "state": {
+            "attached": "old",
+            "free": "new"
+          }
+        },
+        "expected": {
+          "ok": false,
+          "state": {
+            "attached": "old",
+            "free": "new"
+          }
+        },
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U212.lamp",
+        "actual": 119,
+        "expected": 119,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U212.lamp",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U212.phone",
+        "actual": 357,
+        "expected": 357,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U212.phone",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U214-headlamp-B",
+        "actual": 239,
+        "expected": 239,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U214-headlamp-B",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U214-receiver-A",
+        "actual": 118,
+        "expected": 118,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U214-receiver-A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.bicycle-assist.A",
+        "actual": 11,
+        "expected": 11,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.bicycle-assist.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.microcar-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.microcar-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.microcar-gasoline.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.microcar-gasoline.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.motorcycle-gasoline.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.motorcycle-gasoline.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.mpv-gasoline.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.mpv-gasoline.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.scooter-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.scooter-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.scooter-gasoline.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.scooter-gasoline.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.sedan-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.sedan-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.sedan-gasoline.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.sedan-gasoline.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.sedan-hev.A",
+        "actual": 29,
+        "expected": 29,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.sedan-hev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.sedan-lpg.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.sedan-lpg.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.suv-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.suv-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.suv-diesel.A",
+        "actual": 34,
+        "expected": 34,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.suv-diesel.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.suv-gasoline.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.suv-gasoline.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.truck-light-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.truck-light-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.truck-light-diesel.A",
+        "actual": 34,
+        "expected": 34,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.truck-light-diesel.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.truck-light-lpg.A",
+        "actual": 28,
+        "expected": 28,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.truck-light-lpg.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.van-cargo-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.van-cargo-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.van-cargo-diesel.A",
+        "actual": 34,
+        "expected": 34,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.van-cargo-diesel.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.van-passenger-bev.A",
+        "actual": 38,
+        "expected": 38,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.van-passenger-bev.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q_exact_U215.configuration.van-passenger-diesel.A",
+        "actual": 34,
+        "expected": 34,
+        "pass": true
+      },
+      {
+        "id": "Q_insufficient_U215.configuration.van-passenger-diesel.A",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q01_two_modes_one_type",
+        "actual": 117,
+        "expected": 117,
+        "pass": true
+      },
+      {
+        "id": "Q02_wrong_kind",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q03_scale_mismatch",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q04_unit_mismatch",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q05_fractional_time",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q06_unbound_mode",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q07_traction_not_assist",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q08_negative_balance",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q09_missing_mode",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "Q10_overflow",
+        "actual": null,
+        "expected": null,
+        "pass": true
+      },
+      {
+        "id": "S01_kit_two_children",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "S02_kit_collision",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S03_out_of_bounds",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S04_duplicate_asset",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S05_passenger",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "S06_fold_occupied_seat",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S07_fold_after_exit",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "S08_unfold_blocks_cargo",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S09_rest_requires_parked_layout",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S10_rest_cargo_collision",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S11_rest_clear",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "S12_actor_cannot_drive_and_rest",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S13_unreserved",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S14_facility_two_rest",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "S15_facility_rest_storage_collision",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "S16_facility_rest_and_storage",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "S17_no_double_reservation",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      }
+    ]
+  }
+}

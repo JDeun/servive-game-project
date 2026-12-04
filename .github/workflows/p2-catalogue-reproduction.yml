@@ -5,9 +5,9 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/p2-catalogue-reproduction.yml'
-      - 'experiments/u21[3-7]-*.mjs'
+      - 'experiments/u21[3-8]-*.mjs'
       - 'docs/research-data/p2-catalogue-review-package-*.json'
-      - 'docs/research-data/u21[2-6]-*.json'
+      - 'docs/research-data/u21[2-8]-*.json'
 permissions:
   contents: read
 jobs:
@@ -28,6 +28,7 @@ jobs:
           node experiments/u215-vehicle-configuration-contract-review-lab.mjs --check
           node experiments/u216-facility-service-and-emp-contract-review-lab.mjs --check
           node experiments/u217-catalogue-review-integration.mjs --check
+          node experiments/u218-exact-component-quantity-occupancy-lab.mjs --check
       - name: Inspect layered materialization
         run: |
           node experiments/u217-catalogue-review-integration.mjs --materialize > "$RUNNER_TEMP/catalogue-v04.json"
