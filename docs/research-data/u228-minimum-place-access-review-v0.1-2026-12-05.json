@@ -1,0 +1,484 @@
+{
+  "schemaVersion": "0.1",
+  "study": "U228",
+  "followup": "Minimum place-access admission review using existing contracts",
+  "date": "2026-12-05",
+  "timezone": "Asia/Seoul",
+  "basisCommit": "387a3b62f99ddd59c9220041e2e77a38650caeb9",
+  "status": "design_review_only_no_actual_place_binding_or_execution",
+  "report": "docs/221-geographic-quality-and-region-package-scope-study.md",
+  "section": "10",
+  "purpose": "Complete the handoff from observed OSM source-place candidates to existing authored movement, role, current-state and knowledge responsibilities. This review is not a new product schema, graph adapter, scenario scope or approval gate.",
+  "sources": [
+    {
+      "id": "observed",
+      "path": "experiments/u228-road-facility-connection-results.json",
+      "gitBlob": "9a2285909b30f7f7719694c84c61082df54b49c8",
+      "jsonPointers": [
+        "/basisCommit",
+        "/workflow",
+        "/attempts/0/aggregate/expanded_facility_sample/facility_input_audit/nodes_inside_or_on_bbox/candidate_role_references",
+        "/attempts/0/aggregate/expanded_facility_sample/structural_transport_audit",
+        "/boundaries"
+      ]
+    },
+    {
+      "id": "crosswalk",
+      "path": "docs/research-data/geodata-crosswalk-candidates-2026-12-01.json",
+      "gitBlob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+      "jsonPointers": [
+        "/shop",
+        "/amenity",
+        "/unknownPolicy"
+      ]
+    },
+    {
+      "id": "local",
+      "path": "docs/research-data/local-functional-profile-contract-v0.1-2026-12-03.json",
+      "gitBlob": "ada1f6f34187427dafcbc28575ab9310ac9ee539",
+      "jsonPointers": [
+        "/layouts/0/places",
+        "/layouts/0/edges",
+        "/layouts/0/roles",
+        "/roles",
+        "/functionalState",
+        "/handoff"
+      ]
+    },
+    {
+      "id": "road",
+      "path": "docs/research-data/road-and-route-catalogue-candidates-2026-12-01.json",
+      "gitBlob": "540988d4ceb2926064d0bce9f36f3a4f8551f2b8",
+      "jsonPointers": [
+        "/movementModes",
+        "/stateAxes",
+        "/rules"
+      ]
+    },
+    {
+      "id": "authority",
+      "path": "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json",
+      "gitBlob": "b9bef684a7db906fa608d12571d5a4ae4d040837",
+      "jsonPointers": [
+        "/components/0",
+        "/components/2",
+        "/components/4",
+        "/components/5",
+        "/components/6",
+        "/components/9",
+        "/interfaces/1",
+        "/interfaces/2"
+      ]
+    },
+    {
+      "id": "roles",
+      "path": "experiments/u145-region-role-capacity-manifest-lab.mjs",
+      "gitBlob": "7fe759bddff0cf026aad54c5fd52c725f0e94069",
+      "jsonPointers": [],
+      "anchors": [
+        "graph(nodes,edges,start)",
+        "bindRoles(world,seed)",
+        "compileSynthetic(w,stock,seats,seed)",
+        "fixture role retail -> facility.convenience"
+      ]
+    },
+    {
+      "id": "lifecycle",
+      "path": "docs/121-first-scenario-catalogue-scope-and-finite-manifest-study.md",
+      "gitBlob": "7183ae61baab4b8ddee02b90b1a30c90de1456fd",
+      "jsonPointers": [],
+      "anchors": [
+        "§1 RegionPackage / 초기 manifest 단계",
+        "§2 첫 검증용 시나리오와 역할"
+      ]
+    },
+    {
+      "id": "world",
+      "path": "docs/146-fixed-macro-world-and-procedural-survival-architecture.md",
+      "gitBlob": "02e46bd13fcf1d94f2b5c13975c084d9b2b57758",
+      "jsonPointers": [],
+      "anchors": [
+        "§3 LOCAL",
+        "§4 SIM",
+        "§5 조건부 확률과 재현"
+      ]
+    },
+    {
+      "id": "purpose",
+      "path": "docs/229-survival-action-abstraction-scope-correction.md",
+      "gitBlob": "b6b887f77fd36cf42a9f36a180edba64d55d09f2",
+      "jsonPointers": [],
+      "anchors": [
+        "§2 유지할 것과 축소할 것",
+        "§3 목적 행동으로 묶는 방식",
+        "§4 기존 증거의 지위와 다음 연구"
+      ]
+    },
+    {
+      "id": "ration",
+      "path": "docs/232-first-support-selection-and-ration-opportunity-review.md",
+      "gitBlob": "4a7186485a7a368a343c733a4b18d38eca8d9bb1",
+      "jsonPointers": [],
+      "anchors": [
+        "§3.1 방송·예약·수령·섭취",
+        "§3.3 작중 세계와 개인이 아는 범위",
+        "§4 실제 서비스 지원 범위"
+      ]
+    },
+    {
+      "id": "service",
+      "path": "docs/research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json",
+      "gitBlob": "3f8a86c6d083d74d14714eb45be141e2ff70d110",
+      "jsonPointers": [
+        "/services/2"
+      ]
+    }
+  ],
+  "reusedEvidence": {
+    "results": "experiments/u228-road-facility-connection-results.json",
+    "nativeHeadSha": "7410b1b8202219b3aa4e1d1904b47400b788745d",
+    "nativeRunId": 47355592561,
+    "mappedNodeCandidates": 1395,
+    "directSharedNodeContacts": 0,
+    "interpretation": "Same-ID contacts were not found; last access is unverified. Do not infer unreachable places or absent OSM entrances.",
+    "newSourceAcquisition": false,
+    "newGisRun": false,
+    "newRoleAllocationRun": false
+  },
+  "readinessJudgments": [
+    {
+      "question": "원천 장소 후보로 보존할 수 있는가",
+      "requires": "확인한 원천 판본·typed identity·위치·역할 태그를 보존한다. 건물 소속·출입구·현재 운영은 별도 미확인으로 남길 수 있다.",
+      "doesNotEstablish": "작중 장소의 생성, 접근 가능한 경로, 운영·재고·인물, 전국 전수성",
+      "sources": [
+        "observed",
+        "crosswalk",
+        "lifecycle"
+      ]
+    },
+    {
+      "question": "작중 장소와 접근을 작성했는가",
+      "requires": "필요한 목적에 대해 장소 identity와 명시된 접근 관계·이동 조건·현재 상태의 책임을 작성한다. 원천에서 확인한 것과 작중 저작을 구분한다.",
+      "doesNotEstablish": "지금 개방 또는 서비스 제공, 모든 인물의 접근 권한, 모든 다른 도로 사이의 통과 연결",
+      "sources": [
+        "roles",
+        "local",
+        "road",
+        "world"
+      ]
+    },
+    {
+      "question": "선정한 시나리오의 역할 요구를 충족하는가",
+      "requires": "그 역할의 정확한 typed ref·구조적 역할 용량·명시된 필수/선택 조건과 필요한 시점·행동을 검토한다. U145의 시작점 도달 판정은 해당 L0 비교 전제다.",
+      "doesNotEstablish": "모든 장소가 시작 시점에 열려 있어야 함, 모든 시작은 주거여야 함, 지도에 없는 기능·공급의 자동 생성",
+      "sources": [
+        "roles",
+        "local",
+        "lifecycle"
+      ]
+    }
+  ],
+  "minimumResponsibilities": [
+    {
+      "id": "place_identity",
+      "question": "어떤 장소인가",
+      "existingOwners": [
+        "Acquire/Compile/Bind/Freeze",
+        "RunBinding"
+      ],
+      "existingReferences": [
+        "lifecycle §1",
+        "authority /components/0",
+        "crosswalk /unknownPolicy"
+      ],
+      "minimum": "원천 판본·typed source ref와 작중 장소 identity를 구분하고, 선정 영역 및 연결 판본을 같은 회차에 고정한다. 집계의 익명 component_rank를 지속 place/road ID로 사용하지 않는다.",
+      "notRequiredByDefault": "정확한 실내 평면·건물 소속·모든 실제 출입구"
+    },
+    {
+      "id": "purpose_and_role",
+      "question": "어떤 생존 목적에 쓰는가",
+      "existingOwners": [
+        "Bind",
+        "typed role matching"
+      ],
+      "existingReferences": [
+        "local /layouts/0/roles",
+        "local /layouts/0/places",
+        "local /roles",
+        "roles bindRoles"
+      ],
+      "minimum": "기존 목적·정확한 시설 참조·역할 용량과 해당 범위의 필수/선택 조건을 연결한다. 역할 단위용량을 인원·물품·처리량으로 재해석하지 않는다.",
+      "notRequiredByDefault": "모든 미매핑 태그의 새 카탈로그화·모든 장소의 즉시 개방"
+    },
+    {
+      "id": "last_access",
+      "question": "어디에서 어떻게 접근하는가",
+      "existingOwners": [
+        "Compile/Bind",
+        "structuralConnection",
+        "ActionDefinition"
+      ],
+      "existingReferences": [
+        "roles graph/bindRoles",
+        "local /layouts/0/places",
+        "road /stateAxes",
+        "road /rules",
+        "authority /components/6"
+      ],
+      "minimum": "도로 쪽의 명시된 연결점과 목적지, 이동 방식·방향 등 필요한 의미 및 확인 원천/작중 저작의 구분을 남긴다. 보통의 접근은 목적지 이동에 포함하며 목적 행동의 비용·중단 책임을 따른다.",
+      "notRequiredByDefault": "문·계단·방별 상태나 보편 시간표. 생략은 0분·무료·장애 자동 해결을 뜻하지 않는다."
+    },
+    {
+      "id": "current_conditions",
+      "question": "현재 어떤 조건에서 이용하는가",
+      "existingOwners": [
+        "permission",
+        "physicalState",
+        "operatingService",
+        "functionalState"
+      ],
+      "existingReferences": [
+        "road /stateAxes",
+        "local /functionalState",
+        "world §4"
+      ],
+      "minimum": "권한·물리 가용성·운영을 구분하고 현재 작성된 조건에 따라 판단한다. 구조 역할이 배정돼도 기능은 기본 unresolved이며 별도 실제 기능 검수가 필요하다.",
+      "notRequiredByDefault": "OSM 태그 누락을 차단으로 바꾸기·source topology를 allowed로 자동 변환하기"
+    },
+    {
+      "id": "service_and_stock",
+      "question": "도착 뒤 무엇이 실제로 제공되는가",
+      "existingOwners": [
+        "Allocate",
+        "Lot",
+        "ResourceLedger"
+      ],
+      "existingReferences": [
+        "authority /components/4",
+        "authority /components/5",
+        "ration §3.1/§4",
+        "service /services/2"
+      ],
+      "minimum": "도착·조사·예약·인계·섭취를 구분하고 실제 운영 및 유한 원천을 사용한다. 장소·역할 태그만으로 재고·NPC·지원 기능을 생성하지 않는다.",
+      "notRequiredByDefault": "새 줄 시뮬레이터·원천 없는 인파 소진·별도 재고 장부"
+    },
+    {
+      "id": "actor_knowledge",
+      "question": "인물에게 무엇이 알려져 있는가",
+      "existingOwners": [
+        "Knowledge",
+        "getView",
+        "submitIntent"
+      ],
+      "existingReferences": [
+        "authority /components/9",
+        "authority /interfaces/1",
+        "authority /interfaces/2",
+        "road /stateAxes/observation",
+        "world §4"
+      ],
+      "minimum": "인물의 관측·전언·발행/수신 시점과 실제 세계 상태를 분리한다. 알려진 정보에 따른 이동·확인 의도와 실제 상태에 따른 수행·결과 검수를 구분한다.",
+      "notRequiredByDefault": "숨은 차단·잔량을 지도·메뉴·경로 제안에 노출하거나 미작성 연결을 숨겨진 장애로 표현하기"
+    }
+  ],
+  "roleCompatibilityReview": [
+    {
+      "existingExample": "U145 retail",
+      "requiredRef": {
+        "kind": "facility",
+        "id": "facility.convenience"
+      },
+      "observedMappedNodeRoleReferences": 58,
+      "relationToSource": "exact_typed_candidate",
+      "decision": "정확한 시설 참조 후보는 있다. 실제 장소별 접근·역할 용량·운영·재고는 미확인이고 이번에 배정하지 않았다.",
+      "sources": [
+        "roles",
+        "observed",
+        "crosswalk"
+      ]
+    },
+    {
+      "existingExample": "U186 daily-supply",
+      "requiredRef": {
+        "kind": "facility",
+        "id": "facility.grocery"
+      },
+      "observedMappedNodeRoleReferences": null,
+      "relationToSource": "not_covered_by_current_exact_crosswalk",
+      "decision": "기존 crosswalk의 편의점·슈퍼마켓을 grocery로 자동 동치화하지 않는다. 목적별로 다른 기존 역할을 명시적으로 선정하는 문제와 원천 태그 변경을 구분한다. 현실 식료품점 부재의 증거가 아니다.",
+      "sources": [
+        "local",
+        "observed",
+        "crosswalk"
+      ]
+    },
+    {
+      "existingExample": "U186 care",
+      "requiredRef": {
+        "kind": "facility",
+        "id": "facility.clinic"
+      },
+      "observedMappedNodeRoleReferences": 1,
+      "relationToSource": "exact_typed_candidate",
+      "decision": "의원 참조 후보만 정확히 대응한다. 약국21·병원2는 별도 시설 참조이며 자동으로 care 슬롯을 채우지 않는다. 의원 태그도 의료 인력·운영·치료 효과를 보장하지 않는다.",
+      "sources": [
+        "local",
+        "observed",
+        "crosswalk"
+      ]
+    },
+    {
+      "existingExample": "U186 start-space",
+      "requiredRef": {
+        "kind": "facility",
+        "id": "facility.home"
+      },
+      "observedMappedNodeRoleReferences": null,
+      "relationToSource": "outside_current_shop_amenity_role_measurement",
+      "decision": "이번 집계로 주거 역할의 충분성을 판정하지 않는다. 기존 건물·별도 명시 장소 작성 책임이며 home을 모든 게임의 시작 조건으로 올리지 않는다.",
+      "sources": [
+        "local",
+        "crosswalk",
+        "lifecycle"
+      ]
+    },
+    {
+      "existingExample": "U186 local-support",
+      "requiredRef": {
+        "kind": "facility",
+        "id": "facility.community"
+      },
+      "observedMappedNodeRoleReferences": null,
+      "relationToSource": "outside_current_exact_crosswalk",
+      "decision": "학교·도서관 등 다른 태그로 community나 shelter를 자동 배정하지 않는다. 필요한 작중 지원 역할은 원천의 확인된 시설 유형을 보존한 별도 명시 저작으로 검토한다.",
+      "sources": [
+        "local",
+        "crosswalk",
+        "lifecycle"
+      ]
+    }
+  ],
+  "bindingRules": [
+    "U145 graph/bindRoles/compileSynthetic are authored L0 research functions; do not label actual OSM inputs synthetic or translate the observed undirected shared-node graph directly to access=allowed to pass them.",
+    "A place connector identifies its explicit graph attachment. The raw POI itself and a component rank are not automatic attachment IDs. No nearest-line, same-coordinate or planar-intersection fallback.",
+    "An authored last-access link records its road-side anchor and destination with the needed travel semantics and provenance. It does not claim a verified real entrance.",
+    "Access to a destination does not establish passage through it. Two entrances or contacts must not silently join previously separate road components; passage needs its own explicit authored or source-verified basis.",
+    "Required-role failure applies to the selected authored requirement, not all source-place candidates. Keep candidate evidence; record optional omission. An explicit fictional alternative remains authored and versioned, never a silent automatic reroll.",
+    "A closed or conditionally available authored place can remain in the world. Lack of authored required inputs is a preparation gap, not a hidden in-game wall; actor unawareness of a written state is an observation issue.",
+    "Mode, direction, access and current conditions must have explicit meaning for the selected movement representation. Tag presence alone and absence of OSM attributes establish no permission; full traffic-law replication is not a prerequisite.",
+    "Ordinary access folds into movement without granting permission, hidden knowledge or stock. Meaningful obstacles may require a separate decision; no new universal time/probability/door-state rules are selected here.",
+    "RunBinding fixes source/place/connection content at begin while current world states can evolve. Revisit, map query, save/load or GPS movement never rebinds the place or rerolls finite contents."
+  ],
+  "authoredDesignCases": [
+    {
+      "id": "retail_point",
+      "existingContext": "C 소매",
+      "assumption": "원천 위치와 facility.convenience 태그가 확인됐지만 도로 node 직접 접점은 없다.",
+      "preparationDecision": "후보를 보존한다. 목적지로 사용할 때 필요한 도로 쪽 기준점과 작중 장소의 접근 관계를 명시적으로 작성한다. 작성 전에는 이동 가능한 목적지로 승격하지 않는다.",
+      "playMeaning": "통상 접근은 목적지 이동에 포함한다. 도착 후 물자 조사·인계는 별도 현재 상태와 유한 원천에 따른다.",
+      "avoids": "자료 미확인을 차단으로 표현하거나 주변 도로 자동 스냅으로 실제 접근을 꾸미기",
+      "executed": false,
+      "actualPlaceAssigned": false,
+      "sources": [
+        "observed",
+        "roles",
+        "purpose",
+        "authority"
+      ]
+    },
+    {
+      "id": "home_use",
+      "existingContext": "H 주거",
+      "assumption": "작중 장소까지의 접근은 작성됐지만 거처 사용 권한·점유·휴식 기능은 별도다.",
+      "preparationDecision": "주거 역할 또는 건물 형태를 빈집·플레이어 집·이용 가능 거처로 자동 변환하지 않는다.",
+      "playMeaning": "실제 작성된 권한·점유·장애에 따라 머물기나 다른 장소 선택을 검토한다. 평범한 문 동작을 전부 분리하지 않는다.",
+      "avoids": "도착 성공을 점유권·휴식 효과의 성공으로 간주하기",
+      "executed": false,
+      "actualPlaceAssigned": false,
+      "sources": [
+        "local",
+        "road",
+        "purpose",
+        "world"
+      ]
+    },
+    {
+      "id": "support_arrival",
+      "existingContext": "M/G 지역·임시 지원",
+      "assumption": "지원 장소의 접근은 작성됐고 인물은 안내를 들었지만, 운영·배분 조건과 실제 남은 물자는 별도다.",
+      "preparationDecision": "접근 연결과 서비스·유한 원천의 작성 책임을 분리한다. 식품 배급 operation의 기존 보류를 유지한다.",
+      "playMeaning": "도착만으로 예약·수령을 확정하지 않는다. 실제 지급 조건이 충족돼 결과가 정해졌다면 긴장감을 위한 추가 실패 추첨을 넣지 않는다.",
+      "avoids": "방문 시 재고 생성·원천 없는 군중 소비·서비스 보류의 조용한 활성화",
+      "executed": false,
+      "actualPlaceAssigned": false,
+      "sources": [
+        "ration",
+        "service",
+        "authority",
+        "local"
+      ]
+    },
+    {
+      "id": "old_route_report",
+      "existingContext": "R 교통 맥락",
+      "assumption": "작중 연결과 현재 장애는 작성돼 있지만 인물은 예전 접근 보고만 알고 있다.",
+      "preparationDecision": "작성된 세계 상태와 개인의 보고 이력을 분리한다. 연결 미작성은 이 사례의 장애로 대신하지 않는다.",
+      "playMeaning": "알려진 정보에 따라 이동·확인을 시도하고 실제 관측한 조건에서 우회·포기 등을 검토한다. 이미 쓴 시간·자원은 유지한다.",
+      "avoids": "숨은 장애를 경로/메뉴 필터로 미리 알려주기·같은 저장에서 장애 재추첨·새 세부 시간표 추가",
+      "executed": false,
+      "actualPlaceAssigned": false,
+      "sources": [
+        "road",
+        "authority",
+        "world",
+        "purpose"
+      ]
+    }
+  ],
+  "validation": {
+    "kind": "source_reference_and_document_consistency_only",
+    "sourceFiles": 11,
+    "jsonPointers": 26,
+    "responsibilityRows": 6,
+    "roleComparisonRows": 5,
+    "authoredCases": 4,
+    "executedDesignCases": 0,
+    "newAlgorithmTests": 0,
+    "newGisRuns": 0,
+    "newResearchWorkflows": 0,
+    "sourcePinsMatchBasisCommit": true,
+    "existingFoodServiceDisposition": {
+      "id": "service-requirements.food",
+      "source": {
+        "key": "u216",
+        "pointer": "/services/2"
+      },
+      "candidate": null,
+      "disposition": "context_only_function_deferred",
+      "limit": "context requirements only; no invented operation",
+      "approved": false,
+      "enabled": false
+    },
+    "note": "Existing 28 fixture/native-source checks are prior evidence from run47355592561, not newly executed or used to certify these authored cases."
+  },
+  "boundaries": {
+    "sourceChoiceApproved": true,
+    "actualPlaceBindingsCreated": 0,
+    "actualLastAccessLinksCreated": 0,
+    "actualRegionPackages": 0,
+    "newCatalogueEntries": 0,
+    "newProductSchemas": 0,
+    "newResearchId": null,
+    "newWorkflows": 0,
+    "productCodeChanged": false,
+    "productDatabaseChanged": false,
+    "actualTraversabilityValidated": false,
+    "foodDistributionOperationActivated": false,
+    "finalSupportRegionSelected": false,
+    "finalReleaseApproved": false,
+    "G06": "blocked",
+    "P3": "blocked",
+    "U21": "frozen"
+  },
+  "next": "Conclude the minimum access-responsibility review here. Return to selected OSM geographic-input preparation and actual package quality/rights checks using these criteria; preserve the existing climate/catalogue decisions and P1 R6/P2-E-last/P3/U21 boundaries. Do not start another door/entrance micro-model or repeat the same aggregate acquisition to restate the already-observed counts."
+}
