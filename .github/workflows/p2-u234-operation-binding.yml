@@ -1,0 +1,37 @@
+name: U234 operation binding and partial water audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p2-u234-operation-binding.yml'
+      - 'experiments/u234_operation_binding.py'
+      - 'experiments/u234-operation-binding-audit.py'
+      - 'docs/research-data/u234-*.json'
+      - 'experiments/u233_condition_access.py'
+      - 'docs/research-data/u233-minimum-condition-and-access-contract-v0.1-2026-12-04.json'
+      - 'docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json'
+      - 'docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json'
+      - 'experiments/u213-functional-contract-review-lab.mjs'
+      - 'docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json'
+      - 'docs/research-data/p2-selected-task-stage-contracts-draft-v0.1-2026-12-04.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce original condition and access candidates
+        run: python experiments/u233-condition-access-audit.py
+      - name: Reproduce operation bindings and partial water cases
+        run: python experiments/u234-operation-binding-audit.py
