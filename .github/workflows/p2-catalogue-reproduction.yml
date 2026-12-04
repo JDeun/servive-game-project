@@ -6,10 +6,10 @@ on:
     paths:
       - '.github/workflows/p2-catalogue-reproduction.yml'
       - 'experiments/u21[3-9]-*.mjs'
-      - 'experiments/u220-*.mjs'
+      - 'experiments/u22[0-2]-*.mjs'
       - 'docs/research-data/p2-catalogue-review-package-*.json'
       - 'docs/research-data/u21[2-9]-*.json'
-      - 'docs/research-data/u220-*.json'
+      - 'docs/research-data/u22[0-2]-*.json'
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,8 @@ jobs:
           node experiments/u218-exact-component-quantity-occupancy-lab.mjs --check
           node experiments/u219-building-contamination-consequence-lab.mjs --check
           node experiments/u220-water-treatment-invariants-lab.mjs --check
+          node experiments/u221-general-survival-technique-audit.mjs --check
+          node experiments/u222-cause-and-inquiry-hint-audit.mjs --check
       - name: Inspect layered materialization
         run: |
           node experiments/u217-catalogue-review-integration.mjs --materialize > "$RUNNER_TEMP/catalogue-v04.json"
