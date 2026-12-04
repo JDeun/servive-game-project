@@ -1,0 +1,2278 @@
+{
+  "schemaVersion": "0.1",
+  "researchId": "U226",
+  "basisCommit": "5a41611c67c5e086cb2d3d6e4eb8243f747ff3f7",
+  "status": "narrow_role_configuration_candidates_unapproved",
+  "approved": false,
+  "enabled": false,
+  "pins": [
+    {
+      "key": "scope",
+      "path": "docs/research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json",
+      "gitBlob": "3f8a86c6d083d74d14714eb45be141e2ff70d110"
+    },
+    {
+      "key": "profiles",
+      "path": "docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json",
+      "gitBlob": "b2025658f58b519b277145a89f60c0e3670bc894"
+    },
+    {
+      "key": "fields",
+      "path": "docs/research-data/p2-item-field-and-shared-resource-contract-v0.1-2026-12-03.json",
+      "gitBlob": "02edce5c622601f1a107f1eb4c76c5eb0c0cddb8"
+    },
+    {
+      "key": "facilities",
+      "path": "docs/research-data/p2-facility-fixture-and-distribution-draft-v0.1-2026-12-03.json",
+      "gitBlob": "ba1284f1cbf167b9ba534e428e3a72044903ffc5"
+    },
+    {
+      "key": "dictionary",
+      "path": "docs/research-data/p2-logical-field-dictionary-draft-v0.1-2026-12-03.json",
+      "gitBlob": "b73b4780f1d5e1c5a4f9732e4ce6db161804c583"
+    },
+    {
+      "key": "u213",
+      "path": "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json",
+      "gitBlob": "6b2944669cbd2c4b797299eff4ae95ce16c9ce25"
+    },
+    {
+      "key": "u218",
+      "path": "docs/research-data/u218-exact-component-quantity-and-occupancy-contract-v0.1-2026-12-04.json",
+      "gitBlob": "22c7f5b9e900c54481cf403ad7573f1ed1221d68"
+    },
+    {
+      "key": "u219",
+      "path": "docs/research-data/u219-building-and-contamination-consequence-contract-v0.1-2026-12-04.json",
+      "gitBlob": "00336ecd1ba3f25df6adbfcc610b798db6f71843"
+    },
+    {
+      "key": "u220",
+      "path": "docs/research-data/u220-water-treatment-capability-and-safety-invariants-v0.1-2026-12-04.json",
+      "gitBlob": "fb063d575cc066d74956d0b50f98eb2d74a1736e"
+    },
+    {
+      "key": "u224",
+      "path": "docs/research-data/u224-representative-survival-technique-contracts-v0.1-2026-12-04.json",
+      "gitBlob": "7dd8290f68b14e781f9643ca6941e1703a417845"
+    },
+    {
+      "key": "register",
+      "path": "docs/research-data/p1-research-closure-register-v0.69-2026-12-04.json",
+      "gitBlob": "9c06897f16749f45d73258b7295ecc20f16c9544"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ignition.general",
+      "scopeRef": {
+        "key": "scope",
+        "pointer": "/proposals/11"
+      },
+      "source": {
+        "key": "facilities",
+        "pointer": "/portableSupplementReview/1"
+      },
+      "registered": false,
+      "approved": false,
+      "enabled": false,
+      "decision": "narrow_unregistered_capability_candidate",
+      "mode": "U226.ignition.A.v1",
+      "rule": "finite abstract activation attempt bound to selected device; no autonomous fire, universal ignition, or actual technique"
+    },
+    {
+      "id": "fixture.heating",
+      "scopeRef": {
+        "key": "scope",
+        "pointer": "/proposals/5"
+      },
+      "source": {
+        "key": "facilities",
+        "pointer": "/fixtureProposals/5"
+      },
+      "registered": false,
+      "approved": false,
+      "enabled": false,
+      "decision": "dedicated_unregistered_configuration_candidate",
+      "mode": "U226.site-heat.A.v1",
+      "rule": "installed heat function with explicit actual supply and zone; no building-label equipment or automatic cooling"
+    },
+    {
+      "id": "fixture.cooking",
+      "scopeRef": {
+        "key": "scope",
+        "pointer": "/proposals/8"
+      },
+      "source": {
+        "key": "facilities",
+        "pointer": "/fixtureProposals/8"
+      },
+      "registered": false,
+      "approved": false,
+      "enabled": false,
+      "decision": "reuse_existing_asset_role_not_new_asset",
+      "mode": "U226.cook.A.v1",
+      "rule": "actual existing stove and vessel at a selected food-preparation zone; installed role is alias to the same asset and source"
+    },
+    {
+      "id": "thermal-device.portable",
+      "scopeRef": {
+        "key": "scope",
+        "pointer": "/proposals/15"
+      },
+      "source": {
+        "key": "facilities",
+        "pointer": "/portableSupplementReview/5"
+      },
+      "registered": false,
+      "approved": false,
+      "enabled": false,
+      "decision": "dedicated_unregistered_configuration_candidate",
+      "mode": "U226.personal-warmth.A.v1",
+      "rule": "personal warmth support only, separate explicit integrated reservoir; no space heating, cooking, ventilation or implied charging"
+    }
+  ],
+  "modes": [
+    {
+      "id": "U226.ignition.A.v1",
+      "role": "activation_attempt",
+      "definitionRef": null,
+      "proposalRef": "ignition.general",
+      "quantity": {
+        "resource": "local_attempt_count",
+        "sourceUnit": "attempt",
+        "quantaPerUnit": 1,
+        "version": 1
+      },
+      "capacityQuanta": 3,
+      "costQuantaPerAttempt": 1,
+      "physicalBodyMassG": null,
+      "actualSource": null,
+      "functions": [
+        "authorize_selected_activation"
+      ],
+      "status": "unapproved_fixture_only",
+      "approved": false,
+      "enabled": false,
+      "workDurationMinutes": null,
+      "actualBenefit": null,
+      "actualHazard": null
+    },
+    {
+      "id": "U226.cook.A.v1",
+      "role": "cooking_heat_support",
+      "definitionRef": "cooking-energy.stove",
+      "quantity": {
+        "resource": "cooking_fuel_group",
+        "sourceUnit": "abstract_fuel_unit",
+        "port": "port.cooking",
+        "quantaPerUnit": 1,
+        "version": 1,
+        "source": {
+          "key": "fields",
+          "pointer": "/resourceContract/resources/4"
+        },
+        "portSource": {
+          "key": "fields",
+          "pointer": "/resourceContract/ports/4"
+        }
+      },
+      "costQuantaPerWork": 1,
+      "actualSource": null,
+      "functions": [
+        "food_preparation_support"
+      ],
+      "status": "unapproved_fixture_only",
+      "activationMode": "U226.ignition.A.v1",
+      "otherModes": [
+        "boil_requires_separate_U220_contract",
+        "space_heat_unsupported",
+        "light_unsupported"
+      ],
+      "approved": false,
+      "enabled": false,
+      "workDurationMinutes": null,
+      "actualBenefit": null,
+      "actualHazard": null
+    },
+    {
+      "id": "U226.site-heat.A.v1",
+      "role": "zone_heat_support",
+      "definitionRef": null,
+      "proposalRef": "fixture.heating",
+      "quantity": {
+        "resource": "site_electric",
+        "sourceUnit": "abstract_energy_unit",
+        "port": "port.site",
+        "quantaPerUnit": 1,
+        "version": 1,
+        "source": {
+          "key": "fields",
+          "pointer": "/resourceContract/resources/3"
+        },
+        "portSource": {
+          "key": "fields",
+          "pointer": "/resourceContract/ports/3"
+        }
+      },
+      "costQuantaPerWork": 1,
+      "actualSource": null,
+      "functions": [
+        "zone_warmth_opportunity"
+      ],
+      "status": "unapproved_fixture_only",
+      "activationMode": null,
+      "approved": false,
+      "enabled": false,
+      "workDurationMinutes": null,
+      "actualBenefit": null,
+      "actualHazard": null
+    },
+    {
+      "id": "U226.personal-warmth.A.v1",
+      "role": "personal_heat_support",
+      "definitionRef": null,
+      "proposalRef": "thermal-device.portable",
+      "quantity": {
+        "resource": "portable_electric",
+        "sourceUnit": "abstract_energy_unit",
+        "port": "port.portable",
+        "quantaPerUnit": 30,
+        "version": 1,
+        "source": {
+          "key": "fields",
+          "pointer": "/resourceContract/resources/2"
+        },
+        "portSource": {
+          "key": "fields",
+          "pointer": "/resourceContract/ports/2"
+        }
+      },
+      "capacityQuanta": 60,
+      "costQuantaPerWork": 15,
+      "physicalBodyMassG": null,
+      "actualSource": null,
+      "functions": [
+        "personal_warmth_opportunity"
+      ],
+      "status": "unapproved_fixture_only",
+      "activationMode": null,
+      "charging": "deferred_no_implicit_bank_compatibility",
+      "approved": false,
+      "enabled": false,
+      "workDurationMinutes": null,
+      "actualBenefit": null,
+      "actualHazard": null
+    }
+  ],
+  "configuration": {
+    "fuel": {
+      "id": "U226.cooking-fuel-pack.A.v1",
+      "definitionRef": "cooking-energy.fuel",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/40"
+      },
+      "quantity": {
+        "resource": "cooking_fuel_group",
+        "sourceUnit": "abstract_fuel_unit",
+        "port": "port.cooking",
+        "quantaPerUnit": 1,
+        "version": 1,
+        "source": {
+          "key": "fields",
+          "pointer": "/resourceContract/resources/4"
+        },
+        "portSource": {
+          "key": "fields",
+          "pointer": "/resourceContract/ports/4"
+        }
+      },
+      "capacityQuanta": 4,
+      "shellMassG": 100,
+      "contentMassPerQuantumG": 50,
+      "fullMassG": 300,
+      "grid": [
+        1,
+        2
+      ],
+      "epistemic": "H game comparison; no physical fuel identity, capacity, efficiency or conversion",
+      "actualBalance": null
+    },
+    "stove": {
+      "id": "U226.stove.A.v1",
+      "definitionRef": "cooking-energy.stove",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/41"
+      },
+      "bodyMassG": 500,
+      "grid": [
+        2,
+        2
+      ],
+      "mode": "U226.cook.A.v1",
+      "contentsMassExcluded": true,
+      "actualConfiguration": null
+    },
+    "vessel": {
+      "id": "U226.vessel.food-prep-A.v1",
+      "definitionRef": "cookware.vessel",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/43"
+      },
+      "bodyMassG": 500,
+      "grid": [
+        2,
+        2
+      ],
+      "capacityKind": "ml",
+      "capacityMl": 1000,
+      "closure": "configuration_dependent",
+      "actualContentRef": null,
+      "capacitySource": {
+        "key": "fields",
+        "pointer": "/overlays/49"
+      },
+      "otherScope": {
+        "id": "U213-T02-prepared-portion-A",
+        "capacityMl": 600,
+        "source": {
+          "key": "u213",
+          "pointer": "/contracts/food"
+        },
+        "rule": "different task/configuration; no capacity override or implicit density conversion"
+      }
+    }
+  },
+  "fields": [
+    {
+      "definitionRef": "cooking-energy.fuel",
+      "field": "massG",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/40/draft"
+      },
+      "sourcePresence": "explicit_null",
+      "sourceValue": null,
+      "status": "specified_candidate",
+      "candidateValue": 300,
+      "reason": "full-pack comparison; shell plus remaining content mass, do not double count",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cooking-energy.fuel",
+      "field": "capacityUnits",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/40/draft"
+      },
+      "sourcePresence": "explicit_null",
+      "sourceValue": null,
+      "status": "specified_candidate",
+      "candidateValue": 4,
+      "reason": "exact abstract pack only",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cooking-energy.fuel",
+      "field": "compatibleGroup",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/40/draft"
+      },
+      "sourcePresence": "explicit_null",
+      "sourceValue": null,
+      "status": "narrow_candidate",
+      "candidateValue": "port.cooking",
+      "reason": "explicit exact configuration relation required",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cooking-energy.stove",
+      "field": "requiredPowerGroup",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/41/draft"
+      },
+      "sourcePresence": "explicit_null",
+      "sourceValue": null,
+      "status": "narrow_candidate",
+      "candidateValue": "port.cooking",
+      "reason": "exact chosen cooking mode only",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cooking-energy.stove",
+      "field": "consumptionClass",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/41/draft"
+      },
+      "sourcePresence": "explicit_null",
+      "sourceValue": null,
+      "status": "specified_candidate",
+      "candidateValue": "U226.cook.A.v1",
+      "reason": "one authored quantum/work; duration and real effect unknown",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cookware.vessel",
+      "field": "capacity",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/43/draft"
+      },
+      "sourcePresence": "explicit_null",
+      "sourceValue": null,
+      "status": "scoped_candidate",
+      "candidateValue": 1000,
+      "reason": "U204 overlay; distinct U213 600ml task remains",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cookware.vessel",
+      "field": "closure",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/43/draft"
+      },
+      "sourcePresence": "absent",
+      "sourceValue": null,
+      "status": "conditional_unselected",
+      "candidateValue": "configuration_dependent",
+      "reason": "actual lid/closure unknown",
+      "approved": false,
+      "sourceOverwritten": false
+    },
+    {
+      "definitionRef": "cookware.vessel",
+      "field": "contentsRef",
+      "source": {
+        "key": "profiles",
+        "pointer": "/profiles/43/draft"
+      },
+      "sourcePresence": "absent",
+      "sourceValue": null,
+      "status": "runtime_only",
+      "candidateValue": null,
+      "reason": "actual lot in P3/P4",
+      "approved": false,
+      "sourceOverwritten": false
+    }
+  ],
+  "relation": {
+    "id": "U226.cooking-path.A.v1",
+    "sourceConfiguration": "U226.cooking-fuel-pack.A.v1",
+    "consumerConfiguration": "U226.stove.A.v1",
+    "vesselConfiguration": "U226.vessel.food-prep-A.v1",
+    "mode": "U226.cook.A.v1",
+    "quantity": {
+      "resource": "cooking_fuel_group",
+      "sourceUnit": "abstract_fuel_unit",
+      "port": "port.cooking",
+      "quantaPerUnit": 1,
+      "version": 1,
+      "source": {
+        "key": "fields",
+        "pointer": "/resourceContract/resources/4"
+      },
+      "portSource": {
+        "key": "fields",
+        "pointer": "/resourceContract/ports/4"
+      }
+    },
+    "approved": false,
+    "enabled": false,
+    "sourceBinding": "actual one source ID, one asset ID; same port alone not compatibility"
+  },
+  "schemaOwners": [
+    "ItemProfile",
+    "QuantityAndMassProfile",
+    "ResourcePortAndEndpoint",
+    "CompatibilityRelation",
+    "FacilityAndServiceTemplate",
+    "TaskProposal",
+    "AssetInstance",
+    "ResourceLedger",
+    "PlaceZoneServiceState",
+    "Job",
+    "Event",
+    "RequestReceipt",
+    "PartialOutputAndWIP"
+  ],
+  "policy": {
+    "scope": "four priority U225 roles; three unregistered configuration/capability candidates and one reuse alias. No canonical registration, physical model, product activation or real technique.",
+    "quantity": "integer quanta on exact selected mode; local attempt count is asset-local discrete use, not a new shared resource type; no implicit conversion; synthetic costs per work unit not minutes or physical units",
+    "identity": "actual installed portable/stove role aliases same asset and source; no second resource balance. Source, device, zone and function must explicitly bind.",
+    "effects": "successful activation or heat support does not establish food preparation, potable water, room safety or health. Work duration and authored actual effect remain null. Fire, CO, contamination and other hazards independent U219 causes.",
+    "guard": "eligible fictional supported context, current access/zone/permission, exact resource/source and selected mode; unsupported operation no implied capability. Hidden hazard not modeled here. No real heating/ignition guidance.",
+    "partial": "each committed work consumes finite source once; interruption preserves consumed input and previous output; duplicate receipts idempotent; source failure stops further work; replay only synthetic",
+    "handoff": "U220 water method guard, U224 earlier heat participant list is reference only and does not approve stove as heater, U225 scope retained. Exact role adoption/remaining static data approval, G06 geography/rights and G07 minimal environment/scenario, P1 R6; P2-E last; P3 blocked"
+  },
+  "preservation": {
+    "canonicalDefinitions": 443,
+    "legacyRules": 31,
+    "legacyCells": 1119,
+    "originalDurationNulls": 36,
+    "logicalObjects": 33,
+    "logicalFields": 289,
+    "canonicalAdditions": 0,
+    "worldInstances": 0,
+    "physicalDDL": null,
+    "freeze": "blocked",
+    "P3": "blocked",
+    "P1R6": "blocked",
+    "U21": "frozen"
+  },
+  "validation": {
+    "environment": "actual connector JS; static references and synthetic finite work/receipt/replay comparison; not physical, survival or product efficacy",
+    "checks": 42,
+    "passed": 42,
+    "results": [
+      {
+        "id": "roles",
+        "actual": 4,
+        "expected": 4,
+        "pass": true
+      },
+      {
+        "id": "unregistered",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "reuse_alias",
+        "actual": [
+          "fixture.cooking"
+        ],
+        "expected": [
+          "fixture.cooking"
+        ],
+        "pass": true
+      },
+      {
+        "id": "mode_count",
+        "actual": 4,
+        "expected": 4,
+        "pass": true
+      },
+      {
+        "id": "source_fields",
+        "actual": 8,
+        "expected": 8,
+        "pass": true
+      },
+      {
+        "id": "no_source_overwrite",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "unknown_time_effect",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "original_nulls",
+        "actual": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "expected": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pass": true
+      },
+      {
+        "id": "distinct_capacity",
+        "actual": [
+          1000,
+          600
+        ],
+        "expected": [
+          1000,
+          600
+        ],
+        "pass": true
+      },
+      {
+        "id": "mass_basis",
+        "actual": 300,
+        "expected": 300,
+        "pass": true
+      },
+      {
+        "id": "no_real_effect",
+        "actual": true,
+        "expected": true,
+        "pass": true
+      },
+      {
+        "id": "water_guard",
+        "actual": [
+          "ordinary_microbial_A"
+        ],
+        "expected": [
+          "ordinary_microbial_A"
+        ],
+        "pass": true
+      },
+      {
+        "id": "resource_scope",
+        "actual": 11,
+        "expected": 11,
+        "pass": true
+      },
+      {
+        "id": "legacy",
+        "actual": [
+          443,
+          31,
+          1119,
+          36
+        ],
+        "expected": [
+          443,
+          31,
+          1119,
+          36
+        ],
+        "pass": true
+      },
+      {
+        "id": "stove_needs_activation",
+        "actual": [
+          "function unavailable",
+          true
+        ],
+        "expected": [
+          "function unavailable",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "failed_attempt_consumed",
+        "actual": [
+          2,
+          false,
+          4
+        ],
+        "expected": [
+          2,
+          false,
+          4
+        ],
+        "pass": true
+      },
+      {
+        "id": "activation_not_heat",
+        "actual": [
+          1,
+          0,
+          4
+        ],
+        "expected": [
+          1,
+          0,
+          4
+        ],
+        "pass": true
+      },
+      {
+        "id": "duplicate_activation",
+        "actual": {
+          "run": "fixture-R",
+          "revision": 2,
+          "zones": {
+            "cook": {
+              "usable": true
+            },
+            "room": {
+              "usable": true
+            }
+          },
+          "resources": {
+            "fuel": {
+              "config": "U226.cooking-fuel-pack.A.v1",
+              "quantity": {
+                "resource": "cooking_fuel_group",
+                "sourceUnit": "abstract_fuel_unit",
+                "port": "port.cooking",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/4"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/4"
+                }
+              },
+              "balance": 4
+            },
+            "site": {
+              "config": "fixture-site",
+              "quantity": {
+                "resource": "site_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.site",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/3"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/3"
+                }
+              },
+              "balance": 3
+            },
+            "personal": {
+              "config": "fixture-integrated",
+              "quantity": {
+                "resource": "portable_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.portable",
+                "quantaPerUnit": 30,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/2"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/2"
+                }
+              },
+              "balance": 60
+            }
+          },
+          "devices": {
+            "stove": {
+              "id": "stove",
+              "mode": "U226.cook.A.v1",
+              "source": "fuel",
+              "zone": "cook",
+              "ready": true,
+              "active": false
+            },
+            "installed": {
+              "id": "installed",
+              "mode": "U226.site-heat.A.v1",
+              "source": "site",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            },
+            "portable": {
+              "id": "portable",
+              "mode": "U226.personal-warmth.A.v1",
+              "source": "personal",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            }
+          },
+          "aliases": {
+            "cookingFixture": "stove",
+            "portableInstalled": "portable"
+          },
+          "attempts": 1,
+          "outputs": [],
+          "holds": [
+            "chemical",
+            "radiological"
+          ],
+          "food": {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          "actorHealth": "unchanged",
+          "receipts": {
+            "a1": {
+              "fingerprint": "{\"authoredResult\":false,\"authorized\":true,\"device\":\"stove\",\"id\":\"a1\",\"op\":\"activate\",\"rev\":0,\"run\":\"fixture-R\"}",
+              "outcome": "attempt_failed",
+              "revision": 1
+            },
+            "a2": {
+              "fingerprint": "{\"authoredResult\":true,\"authorized\":true,\"device\":\"stove\",\"id\":\"a2\",\"op\":\"activate\",\"rev\":1,\"run\":\"fixture-R\"}",
+              "outcome": "selected_activation",
+              "revision": 2
+            }
+          },
+          "log": [
+            {
+              "id": "a1",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 0,
+              "device": "stove",
+              "authoredResult": false,
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 1,
+              "device": "stove",
+              "authoredResult": true,
+              "authorized": true
+            }
+          ]
+        },
+        "expected": {
+          "run": "fixture-R",
+          "revision": 2,
+          "zones": {
+            "cook": {
+              "usable": true
+            },
+            "room": {
+              "usable": true
+            }
+          },
+          "resources": {
+            "fuel": {
+              "config": "U226.cooking-fuel-pack.A.v1",
+              "quantity": {
+                "resource": "cooking_fuel_group",
+                "sourceUnit": "abstract_fuel_unit",
+                "port": "port.cooking",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/4"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/4"
+                }
+              },
+              "balance": 4
+            },
+            "site": {
+              "config": "fixture-site",
+              "quantity": {
+                "resource": "site_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.site",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/3"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/3"
+                }
+              },
+              "balance": 3
+            },
+            "personal": {
+              "config": "fixture-integrated",
+              "quantity": {
+                "resource": "portable_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.portable",
+                "quantaPerUnit": 30,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/2"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/2"
+                }
+              },
+              "balance": 60
+            }
+          },
+          "devices": {
+            "stove": {
+              "id": "stove",
+              "mode": "U226.cook.A.v1",
+              "source": "fuel",
+              "zone": "cook",
+              "ready": true,
+              "active": false
+            },
+            "installed": {
+              "id": "installed",
+              "mode": "U226.site-heat.A.v1",
+              "source": "site",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            },
+            "portable": {
+              "id": "portable",
+              "mode": "U226.personal-warmth.A.v1",
+              "source": "personal",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            }
+          },
+          "aliases": {
+            "cookingFixture": "stove",
+            "portableInstalled": "portable"
+          },
+          "attempts": 1,
+          "outputs": [],
+          "holds": [
+            "chemical",
+            "radiological"
+          ],
+          "food": {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          "actorHealth": "unchanged",
+          "receipts": {
+            "a1": {
+              "fingerprint": "{\"authoredResult\":false,\"authorized\":true,\"device\":\"stove\",\"id\":\"a1\",\"op\":\"activate\",\"rev\":0,\"run\":\"fixture-R\"}",
+              "outcome": "attempt_failed",
+              "revision": 1
+            },
+            "a2": {
+              "fingerprint": "{\"authoredResult\":true,\"authorized\":true,\"device\":\"stove\",\"id\":\"a2\",\"op\":\"activate\",\"rev\":1,\"run\":\"fixture-R\"}",
+              "outcome": "selected_activation",
+              "revision": 2
+            }
+          },
+          "log": [
+            {
+              "id": "a1",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 0,
+              "device": "stove",
+              "authoredResult": false,
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 1,
+              "device": "stove",
+              "authoredResult": true,
+              "authorized": true
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "id": "stove_not_heater",
+        "actual": [
+          "function unavailable",
+          true
+        ],
+        "expected": [
+          "function unavailable",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "unsupported_context",
+        "actual": [
+          "context unavailable",
+          true
+        ],
+        "expected": [
+          "context unavailable",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "same_asset_alias",
+        "actual": 3,
+        "expected": 3,
+        "pass": true
+      },
+      {
+        "id": "duplicate_alias_start",
+        "actual": [
+          "function unavailable",
+          true
+        ],
+        "expected": [
+          "function unavailable",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "finite_fuel_mass",
+        "actual": [
+          3,
+          250
+        ],
+        "expected": [
+          3,
+          250
+        ],
+        "pass": true
+      },
+      {
+        "id": "output_same_asset",
+        "actual": "stove",
+        "expected": "stove",
+        "pass": true
+      },
+      {
+        "id": "duplicate_work",
+        "actual": {
+          "run": "fixture-R",
+          "revision": 4,
+          "zones": {
+            "cook": {
+              "usable": true
+            },
+            "room": {
+              "usable": true
+            }
+          },
+          "resources": {
+            "fuel": {
+              "config": "U226.cooking-fuel-pack.A.v1",
+              "quantity": {
+                "resource": "cooking_fuel_group",
+                "sourceUnit": "abstract_fuel_unit",
+                "port": "port.cooking",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/4"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/4"
+                }
+              },
+              "balance": 3
+            },
+            "site": {
+              "config": "fixture-site",
+              "quantity": {
+                "resource": "site_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.site",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/3"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/3"
+                }
+              },
+              "balance": 3
+            },
+            "personal": {
+              "config": "fixture-integrated",
+              "quantity": {
+                "resource": "portable_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.portable",
+                "quantaPerUnit": 30,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/2"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/2"
+                }
+              },
+              "balance": 60
+            }
+          },
+          "devices": {
+            "stove": {
+              "id": "stove",
+              "mode": "U226.cook.A.v1",
+              "source": "fuel",
+              "zone": "cook",
+              "ready": true,
+              "active": true
+            },
+            "installed": {
+              "id": "installed",
+              "mode": "U226.site-heat.A.v1",
+              "source": "site",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            },
+            "portable": {
+              "id": "portable",
+              "mode": "U226.personal-warmth.A.v1",
+              "source": "personal",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            }
+          },
+          "aliases": {
+            "cookingFixture": "stove",
+            "portableInstalled": "portable"
+          },
+          "attempts": 1,
+          "outputs": [
+            {
+              "device": "stove",
+              "source": "fuel",
+              "function": "food_preparation_support",
+              "receipt": "w1"
+            }
+          ],
+          "holds": [
+            "chemical",
+            "radiological"
+          ],
+          "food": {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          "actorHealth": "unchanged",
+          "receipts": {
+            "a1": {
+              "fingerprint": "{\"authoredResult\":false,\"authorized\":true,\"device\":\"stove\",\"id\":\"a1\",\"op\":\"activate\",\"rev\":0,\"run\":\"fixture-R\"}",
+              "outcome": "attempt_failed",
+              "revision": 1
+            },
+            "a2": {
+              "fingerprint": "{\"authoredResult\":true,\"authorized\":true,\"device\":\"stove\",\"id\":\"a2\",\"op\":\"activate\",\"rev\":1,\"run\":\"fixture-R\"}",
+              "outcome": "selected_activation",
+              "revision": 2
+            },
+            "s1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"s1\",\"op\":\"start\",\"rev\":2,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 3
+            },
+            "w1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"w1\",\"op\":\"work\",\"rev\":3,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 4
+            }
+          },
+          "log": [
+            {
+              "id": "a1",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 0,
+              "device": "stove",
+              "authoredResult": false,
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 1,
+              "device": "stove",
+              "authoredResult": true,
+              "authorized": true
+            },
+            {
+              "id": "s1",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 2,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            },
+            {
+              "id": "w1",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 3,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            }
+          ]
+        },
+        "expected": {
+          "run": "fixture-R",
+          "revision": 4,
+          "zones": {
+            "cook": {
+              "usable": true
+            },
+            "room": {
+              "usable": true
+            }
+          },
+          "resources": {
+            "fuel": {
+              "config": "U226.cooking-fuel-pack.A.v1",
+              "quantity": {
+                "resource": "cooking_fuel_group",
+                "sourceUnit": "abstract_fuel_unit",
+                "port": "port.cooking",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/4"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/4"
+                }
+              },
+              "balance": 3
+            },
+            "site": {
+              "config": "fixture-site",
+              "quantity": {
+                "resource": "site_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.site",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/3"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/3"
+                }
+              },
+              "balance": 3
+            },
+            "personal": {
+              "config": "fixture-integrated",
+              "quantity": {
+                "resource": "portable_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.portable",
+                "quantaPerUnit": 30,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/2"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/2"
+                }
+              },
+              "balance": 60
+            }
+          },
+          "devices": {
+            "stove": {
+              "id": "stove",
+              "mode": "U226.cook.A.v1",
+              "source": "fuel",
+              "zone": "cook",
+              "ready": true,
+              "active": true
+            },
+            "installed": {
+              "id": "installed",
+              "mode": "U226.site-heat.A.v1",
+              "source": "site",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            },
+            "portable": {
+              "id": "portable",
+              "mode": "U226.personal-warmth.A.v1",
+              "source": "personal",
+              "zone": "room",
+              "ready": true,
+              "active": false
+            }
+          },
+          "aliases": {
+            "cookingFixture": "stove",
+            "portableInstalled": "portable"
+          },
+          "attempts": 1,
+          "outputs": [
+            {
+              "device": "stove",
+              "source": "fuel",
+              "function": "food_preparation_support",
+              "receipt": "w1"
+            }
+          ],
+          "holds": [
+            "chemical",
+            "radiological"
+          ],
+          "food": {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          "actorHealth": "unchanged",
+          "receipts": {
+            "a1": {
+              "fingerprint": "{\"authoredResult\":false,\"authorized\":true,\"device\":\"stove\",\"id\":\"a1\",\"op\":\"activate\",\"rev\":0,\"run\":\"fixture-R\"}",
+              "outcome": "attempt_failed",
+              "revision": 1
+            },
+            "a2": {
+              "fingerprint": "{\"authoredResult\":true,\"authorized\":true,\"device\":\"stove\",\"id\":\"a2\",\"op\":\"activate\",\"rev\":1,\"run\":\"fixture-R\"}",
+              "outcome": "selected_activation",
+              "revision": 2
+            },
+            "s1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"s1\",\"op\":\"start\",\"rev\":2,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 3
+            },
+            "w1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"w1\",\"op\":\"work\",\"rev\":3,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 4
+            }
+          },
+          "log": [
+            {
+              "id": "a1",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 0,
+              "device": "stove",
+              "authoredResult": false,
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 1,
+              "device": "stove",
+              "authoredResult": true,
+              "authorized": true
+            },
+            {
+              "id": "s1",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 2,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            },
+            {
+              "id": "w1",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 3,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "id": "payload_conflict",
+        "actual": [
+          "conflict",
+          true
+        ],
+        "expected": [
+          "conflict",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "heat_no_automatic_food_water",
+        "actual": [
+          {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          [
+            "chemical",
+            "radiological"
+          ],
+          "unchanged"
+        ],
+        "expected": [
+          {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          [
+            "chemical",
+            "radiological"
+          ],
+          "unchanged"
+        ],
+        "pass": true
+      },
+      {
+        "id": "interrupt_preserves",
+        "actual": [
+          false,
+          3,
+          1
+        ],
+        "expected": [
+          false,
+          3,
+          1
+        ],
+        "pass": true
+      },
+      {
+        "id": "blocked_work",
+        "actual": [
+          "context unavailable",
+          true
+        ],
+        "expected": [
+          "context unavailable",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "clear_not_restart",
+        "actual": false,
+        "expected": false,
+        "pass": true
+      },
+      {
+        "id": "site_only",
+        "actual": [
+          2,
+          60,
+          3
+        ],
+        "expected": [
+          2,
+          60,
+          3
+        ],
+        "pass": true
+      },
+      {
+        "id": "site_not_cook",
+        "actual": [
+          "inactive",
+          true
+        ],
+        "expected": [
+          "inactive",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "portable_not_room_heat",
+        "actual": [
+          "function unavailable",
+          true
+        ],
+        "expected": [
+          "function unavailable",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "portable_depleted",
+        "actual": [
+          0,
+          2
+        ],
+        "expected": [
+          0,
+          2
+        ],
+        "pass": true
+      },
+      {
+        "id": "no_negative",
+        "actual": [
+          "empty source",
+          true
+        ],
+        "expected": [
+          "empty source",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "personal_not_health",
+        "actual": "unchanged",
+        "expected": "unchanged",
+        "pass": true
+      },
+      {
+        "id": "old_run",
+        "actual": [
+          "foreign run",
+          true
+        ],
+        "expected": [
+          "foreign run",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "stale",
+        "actual": [
+          "stale",
+          true
+        ],
+        "expected": [
+          "stale",
+          true
+        ],
+        "pass": true
+      },
+      {
+        "id": "same_numeric_balance_not_compatible",
+        "actual": "resource mismatch",
+        "expected": "resource mismatch",
+        "pass": true
+      },
+      {
+        "id": "replay",
+        "actual": {
+          "run": "fixture-R",
+          "revision": 13,
+          "zones": {
+            "cook": {
+              "usable": true
+            },
+            "room": {
+              "usable": true
+            }
+          },
+          "resources": {
+            "fuel": {
+              "config": "U226.cooking-fuel-pack.A.v1",
+              "quantity": {
+                "resource": "cooking_fuel_group",
+                "sourceUnit": "abstract_fuel_unit",
+                "port": "port.cooking",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/4"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/4"
+                }
+              },
+              "balance": 3
+            },
+            "site": {
+              "config": "fixture-site",
+              "quantity": {
+                "resource": "site_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.site",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/3"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/3"
+                }
+              },
+              "balance": 2
+            },
+            "personal": {
+              "config": "fixture-integrated",
+              "quantity": {
+                "resource": "portable_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.portable",
+                "quantaPerUnit": 30,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/2"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/2"
+                }
+              },
+              "balance": 0
+            }
+          },
+          "devices": {
+            "stove": {
+              "id": "stove",
+              "mode": "U226.cook.A.v1",
+              "source": "fuel",
+              "zone": "cook",
+              "ready": false,
+              "active": false
+            },
+            "installed": {
+              "id": "installed",
+              "mode": "U226.site-heat.A.v1",
+              "source": "site",
+              "zone": "room",
+              "ready": true,
+              "active": true
+            },
+            "portable": {
+              "id": "portable",
+              "mode": "U226.personal-warmth.A.v1",
+              "source": "personal",
+              "zone": "room",
+              "ready": true,
+              "active": true
+            }
+          },
+          "aliases": {
+            "cookingFixture": "stove",
+            "portableInstalled": "portable"
+          },
+          "attempts": 1,
+          "outputs": [
+            {
+              "device": "stove",
+              "source": "fuel",
+              "function": "food_preparation_support",
+              "receipt": "w1"
+            },
+            {
+              "device": "installed",
+              "source": "site",
+              "function": "zone_warmth_opportunity",
+              "receipt": "heatWork"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p0"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p1"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p2"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p3"
+            }
+          ],
+          "holds": [
+            "chemical",
+            "radiological"
+          ],
+          "food": {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          "actorHealth": "unchanged",
+          "receipts": {
+            "a1": {
+              "fingerprint": "{\"authoredResult\":false,\"authorized\":true,\"device\":\"stove\",\"id\":\"a1\",\"op\":\"activate\",\"rev\":0,\"run\":\"fixture-R\"}",
+              "outcome": "attempt_failed",
+              "revision": 1
+            },
+            "a2": {
+              "fingerprint": "{\"authoredResult\":true,\"authorized\":true,\"device\":\"stove\",\"id\":\"a2\",\"op\":\"activate\",\"rev\":1,\"run\":\"fixture-R\"}",
+              "outcome": "selected_activation",
+              "revision": 2
+            },
+            "s1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"s1\",\"op\":\"start\",\"rev\":2,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 3
+            },
+            "w1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"w1\",\"op\":\"work\",\"rev\":3,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 4
+            },
+            "hold": {
+              "fingerprint": "{\"id\":\"hold\",\"op\":\"zoneHold\",\"rev\":4,\"run\":\"fixture-R\",\"zone\":\"cook\"}",
+              "outcome": "committed",
+              "revision": 5
+            },
+            "clear": {
+              "fingerprint": "{\"authoredAssessment\":true,\"id\":\"clear\",\"op\":\"releaseZone\",\"rev\":5,\"run\":\"fixture-R\",\"zone\":\"cook\"}",
+              "outcome": "committed",
+              "revision": 6
+            },
+            "heatStart": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"installed\",\"function\":\"zone_warmth_opportunity\",\"id\":\"heatStart\",\"op\":\"start\",\"rev\":6,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 7
+            },
+            "heatWork": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"installed\",\"function\":\"zone_warmth_opportunity\",\"id\":\"heatWork\",\"op\":\"work\",\"rev\":7,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 8
+            },
+            "personalStart": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portableInstalled\",\"function\":\"personal_warmth_opportunity\",\"id\":\"personalStart\",\"op\":\"start\",\"rev\":8,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 9
+            },
+            "p0": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p0\",\"op\":\"work\",\"rev\":9,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 10
+            },
+            "p1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p1\",\"op\":\"work\",\"rev\":10,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 11
+            },
+            "p2": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p2\",\"op\":\"work\",\"rev\":11,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 12
+            },
+            "p3": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p3\",\"op\":\"work\",\"rev\":12,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 13
+            }
+          },
+          "log": [
+            {
+              "id": "a1",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 0,
+              "device": "stove",
+              "authoredResult": false,
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 1,
+              "device": "stove",
+              "authoredResult": true,
+              "authorized": true
+            },
+            {
+              "id": "s1",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 2,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            },
+            {
+              "id": "w1",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 3,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            },
+            {
+              "id": "hold",
+              "op": "zoneHold",
+              "run": "fixture-R",
+              "rev": 4,
+              "zone": "cook"
+            },
+            {
+              "id": "clear",
+              "op": "releaseZone",
+              "run": "fixture-R",
+              "rev": 5,
+              "zone": "cook",
+              "authoredAssessment": true
+            },
+            {
+              "id": "heatStart",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 6,
+              "device": "installed",
+              "function": "zone_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "heatWork",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 7,
+              "device": "installed",
+              "function": "zone_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "personalStart",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 8,
+              "device": "portableInstalled",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p0",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 9,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p1",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 10,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p2",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 11,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p3",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 12,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            }
+          ]
+        },
+        "expected": {
+          "run": "fixture-R",
+          "revision": 13,
+          "zones": {
+            "cook": {
+              "usable": true
+            },
+            "room": {
+              "usable": true
+            }
+          },
+          "resources": {
+            "fuel": {
+              "config": "U226.cooking-fuel-pack.A.v1",
+              "quantity": {
+                "resource": "cooking_fuel_group",
+                "sourceUnit": "abstract_fuel_unit",
+                "port": "port.cooking",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/4"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/4"
+                }
+              },
+              "balance": 3
+            },
+            "site": {
+              "config": "fixture-site",
+              "quantity": {
+                "resource": "site_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.site",
+                "quantaPerUnit": 1,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/3"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/3"
+                }
+              },
+              "balance": 2
+            },
+            "personal": {
+              "config": "fixture-integrated",
+              "quantity": {
+                "resource": "portable_electric",
+                "sourceUnit": "abstract_energy_unit",
+                "port": "port.portable",
+                "quantaPerUnit": 30,
+                "version": 1,
+                "source": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/resources/2"
+                },
+                "portSource": {
+                  "key": "fields",
+                  "pointer": "/resourceContract/ports/2"
+                }
+              },
+              "balance": 0
+            }
+          },
+          "devices": {
+            "stove": {
+              "id": "stove",
+              "mode": "U226.cook.A.v1",
+              "source": "fuel",
+              "zone": "cook",
+              "ready": false,
+              "active": false
+            },
+            "installed": {
+              "id": "installed",
+              "mode": "U226.site-heat.A.v1",
+              "source": "site",
+              "zone": "room",
+              "ready": true,
+              "active": true
+            },
+            "portable": {
+              "id": "portable",
+              "mode": "U226.personal-warmth.A.v1",
+              "source": "personal",
+              "zone": "room",
+              "ready": true,
+              "active": true
+            }
+          },
+          "aliases": {
+            "cookingFixture": "stove",
+            "portableInstalled": "portable"
+          },
+          "attempts": 1,
+          "outputs": [
+            {
+              "device": "stove",
+              "source": "fuel",
+              "function": "food_preparation_support",
+              "receipt": "w1"
+            },
+            {
+              "device": "installed",
+              "source": "site",
+              "function": "zone_warmth_opportunity",
+              "receipt": "heatWork"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p0"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p1"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p2"
+            },
+            {
+              "device": "portable",
+              "source": "personal",
+              "function": "personal_warmth_opportunity",
+              "receipt": "p3"
+            }
+          ],
+          "holds": [
+            "chemical",
+            "radiological"
+          ],
+          "food": {
+            "prep": "unchanged",
+            "quality": "unknown"
+          },
+          "actorHealth": "unchanged",
+          "receipts": {
+            "a1": {
+              "fingerprint": "{\"authoredResult\":false,\"authorized\":true,\"device\":\"stove\",\"id\":\"a1\",\"op\":\"activate\",\"rev\":0,\"run\":\"fixture-R\"}",
+              "outcome": "attempt_failed",
+              "revision": 1
+            },
+            "a2": {
+              "fingerprint": "{\"authoredResult\":true,\"authorized\":true,\"device\":\"stove\",\"id\":\"a2\",\"op\":\"activate\",\"rev\":1,\"run\":\"fixture-R\"}",
+              "outcome": "selected_activation",
+              "revision": 2
+            },
+            "s1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"s1\",\"op\":\"start\",\"rev\":2,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 3
+            },
+            "w1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"cookingFixture\",\"function\":\"food_preparation_support\",\"id\":\"w1\",\"op\":\"work\",\"rev\":3,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 4
+            },
+            "hold": {
+              "fingerprint": "{\"id\":\"hold\",\"op\":\"zoneHold\",\"rev\":4,\"run\":\"fixture-R\",\"zone\":\"cook\"}",
+              "outcome": "committed",
+              "revision": 5
+            },
+            "clear": {
+              "fingerprint": "{\"authoredAssessment\":true,\"id\":\"clear\",\"op\":\"releaseZone\",\"rev\":5,\"run\":\"fixture-R\",\"zone\":\"cook\"}",
+              "outcome": "committed",
+              "revision": 6
+            },
+            "heatStart": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"installed\",\"function\":\"zone_warmth_opportunity\",\"id\":\"heatStart\",\"op\":\"start\",\"rev\":6,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 7
+            },
+            "heatWork": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"installed\",\"function\":\"zone_warmth_opportunity\",\"id\":\"heatWork\",\"op\":\"work\",\"rev\":7,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 8
+            },
+            "personalStart": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portableInstalled\",\"function\":\"personal_warmth_opportunity\",\"id\":\"personalStart\",\"op\":\"start\",\"rev\":8,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 9
+            },
+            "p0": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p0\",\"op\":\"work\",\"rev\":9,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 10
+            },
+            "p1": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p1\",\"op\":\"work\",\"rev\":10,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 11
+            },
+            "p2": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p2\",\"op\":\"work\",\"rev\":11,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 12
+            },
+            "p3": {
+              "fingerprint": "{\"authorized\":true,\"device\":\"portable\",\"function\":\"personal_warmth_opportunity\",\"id\":\"p3\",\"op\":\"work\",\"rev\":12,\"run\":\"fixture-R\"}",
+              "outcome": "committed",
+              "revision": 13
+            }
+          },
+          "log": [
+            {
+              "id": "a1",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 0,
+              "device": "stove",
+              "authoredResult": false,
+              "authorized": true
+            },
+            {
+              "id": "a2",
+              "op": "activate",
+              "run": "fixture-R",
+              "rev": 1,
+              "device": "stove",
+              "authoredResult": true,
+              "authorized": true
+            },
+            {
+              "id": "s1",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 2,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            },
+            {
+              "id": "w1",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 3,
+              "device": "cookingFixture",
+              "function": "food_preparation_support",
+              "authorized": true
+            },
+            {
+              "id": "hold",
+              "op": "zoneHold",
+              "run": "fixture-R",
+              "rev": 4,
+              "zone": "cook"
+            },
+            {
+              "id": "clear",
+              "op": "releaseZone",
+              "run": "fixture-R",
+              "rev": 5,
+              "zone": "cook",
+              "authoredAssessment": true
+            },
+            {
+              "id": "heatStart",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 6,
+              "device": "installed",
+              "function": "zone_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "heatWork",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 7,
+              "device": "installed",
+              "function": "zone_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "personalStart",
+              "op": "start",
+              "run": "fixture-R",
+              "rev": 8,
+              "device": "portableInstalled",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p0",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 9,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p1",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 10,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p2",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 11,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            },
+            {
+              "id": "p3",
+              "op": "work",
+              "run": "fixture-R",
+              "rev": 12,
+              "device": "portable",
+              "function": "personal_warmth_opportunity",
+              "authorized": true
+            }
+          ]
+        },
+        "pass": true
+      },
+      {
+        "id": "no_new_definition",
+        "actual": [
+          0,
+          0,
+          null
+        ],
+        "expected": [
+          0,
+          0,
+          null
+        ],
+        "pass": true
+      },
+      {
+        "id": "freeze",
+        "actual": [
+          "blocked",
+          "blocked",
+          "blocked"
+        ],
+        "expected": [
+          "blocked",
+          "blocked",
+          "blocked"
+        ],
+        "pass": true
+      }
+    ]
+  }
+}
