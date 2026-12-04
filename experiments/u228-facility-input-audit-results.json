@@ -1,0 +1,552 @@
+{
+  "schemaVersion": "0.1",
+  "study": "U228",
+  "followup": "OSM base-source facility input audit",
+  "date": "2026-12-04",
+  "timezone": "Asia/Seoul",
+  "basisCommit": "4a083a3b06b66c391c4a711eae5a4737910d0db8",
+  "status": "bounded_facility_tag_audit_observed_not_region_admitted",
+  "report": "docs/221-geographic-quality-and-region-package-scope-study.md",
+  "section": "7",
+  "runner": {
+    "path": "experiments/u228-geographic-quality-comparison.py",
+    "gitBlob": "992d3e4baa2ee7233a339076dbeb4ba2c417472a"
+  },
+  "selectedSourceDecision": "docs/220-geographic-release-architecture-and-source-reacquisition-study.md",
+  "priorityContract": "docs/research-data/p2-data-rights-and-special-climate-gates-v0.4-2026-12-04.json",
+  "purpose": "Resolve the concrete omission of node amenity/shop tags in the earlier geometry-focused reader and observe existing catalogue-role candidates in the same source. This is not a new extraction-strategy study or regional coverage certification.",
+  "source": {
+    "provider": "Geofabrik",
+    "data": "OpenStreetMap",
+    "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+    "bytes": 293269819,
+    "md5": "b23bc2ac06625e859820c5b1f757c39d",
+    "sha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+    "attribution": "© OpenStreetMap contributors",
+    "attributionUrl": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "rawRetention": "temporary CI runner only; no durable raw artifact or source-data publication"
+  },
+  "researchSamples": {
+    "baselineBboxWgs84": [
+      126.977,
+      37.5655,
+      126.979,
+      37.567
+    ],
+    "expandedBboxWgs84": [
+      126.972,
+      37.5615,
+      126.984,
+      37.5715
+    ],
+    "relationship": "overlapping samples; report separately and do not sum",
+    "userLocation": false,
+    "launchOrSupportedRegionSelected": false
+  },
+  "preparation": {
+    "historicalScratchSourceRecovered": false,
+    "historicalScratchPointFileRecovered": false,
+    "localHeadAttempt": {
+      "status": "connection_timeout",
+      "curlExit": 28,
+      "connectTimeoutSeconds": 5,
+      "sourceBytesReceived": 0
+    }
+  },
+  "workflow": {
+    "name": "U228 geographic quality comparison",
+    "path": ".github/workflows/p2-u228-geographic-quality-comparison.yml",
+    "runId": 47350860752,
+    "latestAttempt": 2,
+    "latestJobId": 145103790334,
+    "url": "https://github.com/JDeun/servive-game-project/actions/runs/47350860752",
+    "conclusion": "success",
+    "newWorkflowAdded": false
+  },
+  "attempts": [
+    {
+      "runId": 47350860752,
+      "runAttempt": 1,
+      "jobId": 145102610903,
+      "headSha": "4a083a3b06b66c391c4a711eae5a4737910d0db8",
+      "workflowConclusion": "failure",
+      "reason": "curl exit 7; connection failed before any source bytes were received",
+      "checks": {
+        "facility_crosswalk_git_blob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+        "facility_fixture_checks": 10,
+        "fixture_checks": 11,
+        "native": false,
+        "pins_verified": 7,
+        "study": "U228"
+      },
+      "aggregate": {
+        "actual_region_packages": 0,
+        "bytes": 0,
+        "download_exit": 7,
+        "facility_crosswalk_git_blob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+        "facility_fixture_checks": 10,
+        "fixture_checks": 11,
+        "official_korean_files": 0,
+        "pins_verified": 7,
+        "raw_published": false,
+        "source_verified": false,
+        "status": "exact_source_acquisition_blocked",
+        "study": "U228"
+      }
+    },
+    {
+      "runId": 47350860752,
+      "runAttempt": 2,
+      "jobId": 145103790334,
+      "headSha": "4a083a3b06b66c391c4a711eae5a4737910d0db8",
+      "workflowConclusion": "success",
+      "checks": {
+        "facility_crosswalk_git_blob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+        "facility_fixture_checks": 10,
+        "fixture_checks": 11,
+        "native": false,
+        "pins_verified": 7,
+        "study": "U228"
+      },
+      "aggregate": {
+        "actual_region_packages": 0,
+        "baseline_candidate_counts": {
+          "relation": 2,
+          "road": 34,
+          "way": 3
+        },
+        "baseline_regression_equal": true,
+        "bytes": 293269819,
+        "comparison": {
+          "baseline": {
+            "additional_tagged_candidates_not_admitted": {
+              "relation": 0,
+              "road": 0,
+              "way": 0
+            },
+            "all_missing_way_nodes": 0,
+            "building_way_member_overlap_candidates": 0,
+            "objects": {
+              "duplicate_ids": 0,
+              "nodes": 947,
+              "relations": 125,
+              "ways": 67
+            },
+            "relation_incomplete_by_group": {
+              "building": 0,
+              "other": 114,
+              "other_multipolygon": 1
+            },
+            "relation_missing_members_by_group": {
+              "building": 0,
+              "other": 13727,
+              "other_multipolygon": 1
+            },
+            "same_baseline_candidates": {
+              "building_relation": {
+                "unsupported_type": 1,
+                "valid_geometry_candidate": 1
+              },
+              "building_way": {
+                "valid_geometry_candidate": 3
+              },
+              "road": {
+                "reference_complete": 34
+              }
+            }
+          },
+          "selected": {
+            "additional_tagged_candidates_not_admitted": {
+              "relation": 0,
+              "road": 0,
+              "way": 0
+            },
+            "all_missing_way_nodes": 0,
+            "building_way_member_overlap_candidates": 0,
+            "objects": {
+              "duplicate_ids": 0,
+              "nodes": 962,
+              "relations": 125,
+              "ways": 68
+            },
+            "relation_incomplete_by_group": {
+              "building": 0,
+              "other": 114,
+              "other_multipolygon": 0
+            },
+            "relation_missing_members_by_group": {
+              "building": 0,
+              "other": 13727,
+              "other_multipolygon": 0
+            },
+            "same_baseline_candidates": {
+              "building_relation": {
+                "unsupported_type": 1,
+                "valid_geometry_candidate": 1
+              },
+              "building_way": {
+                "valid_geometry_candidate": 3
+              },
+              "road": {
+                "reference_complete": 34
+              }
+            }
+          }
+        },
+        "download_exit": 0,
+        "expanded_facility_sample": {
+          "bboxWgs84": [
+            126.972,
+            37.5615,
+            126.984,
+            37.5715
+          ],
+          "facility_input_audit": {
+            "counting": "Separate typed source objects, tag occurrences and candidate role references; mapped/unmapped object counts may overlap. No node/way/relation physical deduplication or combined facility total.",
+            "crosswalk": {
+              "gitBlob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+              "path": "docs/research-data/geodata-crosswalk-candidates-2026-12-01.json",
+              "selected_rule_counts": {
+                "amenity": 7,
+                "shop": 6
+              },
+              "version": "U55-geodata-crosswalk-v0.1"
+            },
+            "excluded_tagged_nodes": {
+              "invalid_coordinates": 0,
+              "outside_bbox": 1
+            },
+            "limitations": [
+              "Node selection includes the bbox boundary. A way is only a candidate if it references an in-bbox node; this is not clipping or polygon containment and can miss crossing/enclosing ways with all vertices outside.",
+              "Ways without a confirmed in-bbox node are excluded from this candidate group, not proved geographically outside. All tagged relations remain location-unverified, even if they reference selected ways.",
+              "Building and facility tags on the same way do not prove indoor location, membership or a separate physical facility.",
+              "Exact existing amenity/shop mappings only; compound/generic/unmapped values are not split or inferred. Missing tags do not prove absence, closure, stock, access or operation.",
+              "Only tag values already in the pinned crosswalk are printed. Unmapped values are reported by key and empty/compound/unmapped/non_category counts, never their raw text.",
+              "These groups are not a complete facility inventory or runtime admission. No names, addresses, individual IDs, feature coordinates or raw files are emitted."
+            ],
+            "nodes_inside_or_on_bbox": {
+              "candidate_role_reference_count": 1395,
+              "candidate_role_references": {
+                "facility.bookshop": 7,
+                "facility.cafe": 160,
+                "facility.clinic": 1,
+                "facility.clothing": 62,
+                "facility.convenience": 58,
+                "facility.hardware": 1,
+                "facility.hospital": 2,
+                "facility.pharmacy": 21,
+                "facility.restaurant": 1080,
+                "facility.supermarket": 3
+              },
+              "mapped_tag_occurrences": 1395,
+              "mapped_tag_values": {
+                "amenity": {
+                  "cafe": 160,
+                  "clinic": 1,
+                  "hospital": 2,
+                  "pharmacy": 21,
+                  "restaurant": 1080
+                },
+                "shop": {
+                  "books": 7,
+                  "clothes": 62,
+                  "convenience": 58,
+                  "hardware": 1,
+                  "supermarket": 3
+                }
+              },
+              "object_count": 1855,
+              "objects_with_both_keys": 1,
+              "objects_with_mapped_tags": 1395,
+              "objects_with_unmapped_tags": 460,
+              "tag_occurrences": 1856,
+              "unmapped_tag_counts_by_form": {
+                "amenity": {
+                  "compound": 0,
+                  "empty": 0,
+                  "non_category": 0,
+                  "unmapped": 286
+                },
+                "shop": {
+                  "compound": 0,
+                  "empty": 0,
+                  "non_category": 1,
+                  "unmapped": 174
+                }
+              },
+              "unmapped_tag_occurrences": 461
+            },
+            "relations_location_unverified_not_admitted": {
+              "candidate_role_reference_count": 2,
+              "candidate_role_references": {
+                "facility.library": 1,
+                "facility.school": 1
+              },
+              "mapped_tag_occurrences": 2,
+              "mapped_tag_values": {
+                "amenity": {
+                  "library": 1,
+                  "school": 1
+                },
+                "shop": {}
+              },
+              "object_count": 3,
+              "objects_with_both_keys": 0,
+              "objects_with_mapped_tags": 2,
+              "objects_with_unmapped_tags": 1,
+              "tag_occurrences": 3,
+              "unmapped_tag_counts_by_form": {
+                "amenity": {
+                  "compound": 0,
+                  "empty": 0,
+                  "non_category": 0,
+                  "unmapped": 1
+                },
+                "shop": {
+                  "compound": 0,
+                  "empty": 0,
+                  "non_category": 0,
+                  "unmapped": 0
+                }
+              },
+              "unmapped_tag_occurrences": 1
+            },
+            "status": "aggregate_tag_candidates_only_not_admitted",
+            "way_scope": {
+              "candidate_ways_with_unresolved_node_coordinates": 0,
+              "no_confirmed_in_bbox_referenced_node": 0
+            },
+            "ways_with_in_bbox_referenced_node": {
+              "candidate_role_reference_count": 17,
+              "candidate_role_references": {
+                "facility.cafe": 2,
+                "facility.clothing": 1,
+                "facility.restaurant": 10,
+                "facility.school": 4
+              },
+              "mapped_tag_occurrences": 17,
+              "mapped_tag_values": {
+                "amenity": {
+                  "cafe": 2,
+                  "restaurant": 10,
+                  "school": 4
+                },
+                "shop": {
+                  "clothes": 1
+                }
+              },
+              "object_count": 110,
+              "objects_with_both_keys": 0,
+              "objects_with_mapped_tags": 17,
+              "objects_with_unmapped_tags": 93,
+              "tag_occurrences": 110,
+              "unmapped_tag_counts_by_form": {
+                "amenity": {
+                  "compound": 0,
+                  "empty": 0,
+                  "non_category": 0,
+                  "unmapped": 80
+                },
+                "shop": {
+                  "compound": 0,
+                  "empty": 0,
+                  "non_category": 0,
+                  "unmapped": 13
+                }
+              },
+              "unmapped_tag_occurrences": 93,
+              "way_objects_also_tagged_building": 57
+            }
+          },
+          "limitations": "Overlapping samples are reported separately and never summed. No expanded-region road/building quality validation, physical facility count, completeness, launch/support-region adoption or user-location inference.",
+          "selection_reason": "Public research comparison around Seoul City Hall, approximately 1 km scale; the original small square sample is too narrow to inspect facility-role variety.",
+          "source": "same verified dated PBF; no additional download",
+          "source_extract_objects": {
+            "duplicate_ids": 0,
+            "nodes": 18167,
+            "relations": 419,
+            "ways": 2819
+          },
+          "strategy": "complete_ways"
+        },
+        "facility_crosswalk_git_blob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+        "facility_fixture_checks": 10,
+        "facility_input_audit": {
+          "counting": "Separate typed source objects, tag occurrences and candidate role references; mapped/unmapped object counts may overlap. No node/way/relation physical deduplication or combined facility total.",
+          "crosswalk": {
+            "gitBlob": "6ee98b311bdc983b36f969a25b9ffbbf4b82cffc",
+            "path": "docs/research-data/geodata-crosswalk-candidates-2026-12-01.json",
+            "selected_rule_counts": {
+              "amenity": 7,
+              "shop": 6
+            },
+            "version": "U55-geodata-crosswalk-v0.1"
+          },
+          "excluded_tagged_nodes": {
+            "invalid_coordinates": 0,
+            "outside_bbox": 0
+          },
+          "limitations": [
+            "Node selection includes the bbox boundary. A way is only a candidate if it references an in-bbox node; this is not clipping or polygon containment and can miss crossing/enclosing ways with all vertices outside.",
+            "Ways without a confirmed in-bbox node are excluded from this candidate group, not proved geographically outside. All tagged relations remain location-unverified, even if they reference selected ways.",
+            "Building and facility tags on the same way do not prove indoor location, membership or a separate physical facility.",
+            "Exact existing amenity/shop mappings only; compound/generic/unmapped values are not split or inferred. Missing tags do not prove absence, closure, stock, access or operation.",
+            "Only tag values already in the pinned crosswalk are printed. Unmapped values are reported by key and empty/compound/unmapped/non_category counts, never their raw text.",
+            "These groups are not a complete facility inventory or runtime admission. No names, addresses, individual IDs, feature coordinates or raw files are emitted."
+          ],
+          "nodes_inside_or_on_bbox": {
+            "candidate_role_reference_count": 4,
+            "candidate_role_references": {
+              "facility.cafe": 2,
+              "facility.restaurant": 2
+            },
+            "mapped_tag_occurrences": 4,
+            "mapped_tag_values": {
+              "amenity": {
+                "cafe": 2,
+                "restaurant": 2
+              },
+              "shop": {}
+            },
+            "object_count": 8,
+            "objects_with_both_keys": 0,
+            "objects_with_mapped_tags": 4,
+            "objects_with_unmapped_tags": 4,
+            "tag_occurrences": 8,
+            "unmapped_tag_counts_by_form": {
+              "amenity": {
+                "compound": 0,
+                "empty": 0,
+                "non_category": 0,
+                "unmapped": 4
+              },
+              "shop": {
+                "compound": 0,
+                "empty": 0,
+                "non_category": 0,
+                "unmapped": 0
+              }
+            },
+            "unmapped_tag_occurrences": 4
+          },
+          "relations_location_unverified_not_admitted": {
+            "candidate_role_reference_count": 1,
+            "candidate_role_references": {
+              "facility.library": 1
+            },
+            "mapped_tag_occurrences": 1,
+            "mapped_tag_values": {
+              "amenity": {
+                "library": 1
+              },
+              "shop": {}
+            },
+            "object_count": 1,
+            "objects_with_both_keys": 0,
+            "objects_with_mapped_tags": 1,
+            "objects_with_unmapped_tags": 0,
+            "tag_occurrences": 1,
+            "unmapped_tag_counts_by_form": {
+              "amenity": {
+                "compound": 0,
+                "empty": 0,
+                "non_category": 0,
+                "unmapped": 0
+              },
+              "shop": {
+                "compound": 0,
+                "empty": 0,
+                "non_category": 0,
+                "unmapped": 0
+              }
+            },
+            "unmapped_tag_occurrences": 0
+          },
+          "status": "aggregate_tag_candidates_only_not_admitted",
+          "way_scope": {
+            "candidate_ways_with_unresolved_node_coordinates": 0,
+            "no_confirmed_in_bbox_referenced_node": 0
+          },
+          "ways_with_in_bbox_referenced_node": {
+            "candidate_role_reference_count": 0,
+            "candidate_role_references": {},
+            "mapped_tag_occurrences": 0,
+            "mapped_tag_values": {
+              "amenity": {},
+              "shop": {}
+            },
+            "object_count": 2,
+            "objects_with_both_keys": 0,
+            "objects_with_mapped_tags": 0,
+            "objects_with_unmapped_tags": 2,
+            "tag_occurrences": 2,
+            "unmapped_tag_counts_by_form": {
+              "amenity": {
+                "compound": 0,
+                "empty": 0,
+                "non_category": 0,
+                "unmapped": 1
+              },
+              "shop": {
+                "compound": 0,
+                "empty": 0,
+                "non_category": 0,
+                "unmapped": 1
+              }
+            },
+            "unmapped_tag_occurrences": 2,
+            "way_objects_also_tagged_building": 1
+          }
+        },
+        "fixture_checks": 11,
+        "geos": "3.13.1",
+        "limitations": "sample only; baseline candidates not verified in-bounds/exhaustive; dependency expansion is not local coverage; valid planar topology is not positional or physical identity accuracy; no real access, risk, official join, release rights or package approval",
+        "md5": "b23bc2ac06625e859820c5b1f757c39d",
+        "official_korean_files": 0,
+        "osmium": "osmium version 1.16.0",
+        "pins_verified": 7,
+        "raw_published": false,
+        "sha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+        "shapely": "2.1.2",
+        "source_verified": true,
+        "status": "exact_source_comparison_observed_not_admitted",
+        "study": "U228"
+      }
+    }
+  ],
+  "conclusions": [
+    "The concrete node-tag omission is corrected. Original 11 checks and 10 supplemental facility checks passed in the actual GitHub runner; the original 7 source pins and separate crosswalk blob were verified.",
+    "The same dated 293269819-byte PBF matched both recorded hashes; the old baseline aggregate is unchanged. A single download in the successful attempt served both existing extraction comparisons and the larger facility sample.",
+    "The expanded bbox contains 1855 amenity/shop-tagged point source objects, with 1856 tag occurrences. Existing mappings identify 1395 role references on 1395 objects across 10 role types; 461 tag occurrences on 460 objects remain unmapped. This is classification evidence, not accuracy or completeness.",
+    "The expanded way group has 110 tagged source-object candidates with an in-bbox referenced node, including 17 mapped role references. All 3 tagged relations remain location-unverified; their mapped roles do not enter local admitted-place counts.",
+    "OSM provides concrete convenience, pharmacy, supermarket, food, healthcare and other existing role candidates in this urban sample. No blanket official-source acquisition is justified by the earlier missing output or by unknown exact building footprints.",
+    "Point/way/relation representations are not deduplicated physical facilities. No current operation, access, stock, indoor layout, routing completeness or nationwide quality is established."
+  ],
+  "next": "Connect selected source-place candidates to the region transport graph and the existing authored role/finite-stock contracts. Resolve actual needed gaps only; do not expand catalogue or acquire all official sources solely to make every tag map. Reuse these observed counts without re-running the same acquisition/strategy audit.",
+  "boundaries": {
+    "sourceChoiceApproved": true,
+    "actualRegionPackages": 0,
+    "actualPlaceAdmissionComplete": false,
+    "expandedRoadBuildingGeometryValidated": false,
+    "physicalFacilityDeduplicationComplete": false,
+    "groundTruthCoverageValidated": false,
+    "officialKoreanFilesNew": 0,
+    "newResearchId": null,
+    "newWorkflowCount": 0,
+    "productCodeChanged": false,
+    "productDatabaseChanged": false,
+    "finalReleaseApproved": false,
+    "G06": "blocked",
+    "P3": "blocked",
+    "U21": "frozen"
+  },
+  "prototypeAtRunnerCommit": {
+    "runId": 47350860786,
+    "url": "https://github.com/JDeun/servive-game-project/actions/runs/47350860786",
+    "headSha": "4a083a3b06b66c391c4a711eae5a4737910d0db8",
+    "conclusion": "success"
+  },
+  "selectedSourceDecisionSection": "9"
+}
