@@ -160,7 +160,7 @@ def native(c):
         for q in c["experiment"]["strategies"]:
             ident=q["id"];cut=td/(ident+".pbf");xml=td/(ident+".xml");bbox=",".join(map(str,p["bbox"]))
             cmd=["osmium","extract","--strategy="+q["strategy"],"--bbox",bbox,"--output",str(cut)]
-            for opt in q["options"]:cmd+=["--strategy-option",opt]
+            for opt in q["options"]:cmd+=["-S",opt]
             cmd.append(str(src))
             for argv in (cmd,["osmium","cat","--output-format=osm","--output",str(xml),str(cut)]):
                 z=subprocess.run(argv,capture_output=True,timeout=180)
