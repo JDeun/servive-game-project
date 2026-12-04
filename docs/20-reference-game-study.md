@@ -1,4 +1,8 @@
 # 참고 게임 심층 비교 — 1차 문헌 분석 v0.1
+**U211 참고작 보완 (2026-12-04):** [Disco Elysium 인물 지각·내면·행동 결과](204-disco-elysium-character-perception-and-consequence-study.md). 공식 개발일지와 출시판 2차 자료, 관측/추정, 조건부 판정·재시도, 실패와 수정 가능한 신념의 H 연결. P5/P7 참고, 원작 능력/주사위/UI/수치·LLM 권위 미채택.
+
+**U212 The Long Dark 기능 원리 및 전수 카탈로그 경로:** [연구205](205-power-mode-and-catalogue-wide-review-study.md). 185개 정의/22 template 검토 경로, 두 전원 mode H, 원본 및 제품 보존.
+
 **U163 추가 핵심 참고작 Reigns (2026-12-03):** [연구150](150-reigns-decision-density-and-world-time-study.md). 개발자 공개 기고/공식 소개에 근거해 상태별 카드 후보·가중치·노출 이력, 간결한 선택 및 확률적 서사를 조사했다. 거시 세계의 외생 사건과 개인별 표현을 분리하며 이지선다·게이지·연 단위 카드를 일괄 채택하지 않는다. 기존 7+3 작품 연구 기록은 아래에 보존한다.
 
 **U170 기술 참고작 보완:** [혼합형 턴 연구155](155-hybrid-daily-turn-and-action-clock-study.md)에서 CDDA(혼합형 행동 비용/장시간 작업)와 Caves of Qud(AP/속도)를 조사하고 기존 60 Seconds!/TLD/TWoM/Reigns의 시간 구조를 대조했다. UI·AP·원작 시간 배율 미채택.
