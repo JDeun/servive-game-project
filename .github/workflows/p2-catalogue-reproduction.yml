@@ -1,0 +1,45 @@
+name: P2 catalogue reproduction
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p2-catalogue-reproduction.yml'
+      - 'experiments/u21[3-7]-*.mjs'
+      - 'docs/research-data/p2-catalogue-review-package-*.json'
+      - 'docs/research-data/u21[2-6]-*.json'
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce bounded research
+        run: |
+          node experiments/u213-functional-contract-review-lab.mjs --check
+          node experiments/u214-remaining-item-functional-contract-review-lab.mjs --check
+          node experiments/u215-vehicle-configuration-contract-review-lab.mjs --check
+          node experiments/u216-facility-service-and-emp-contract-review-lab.mjs --check
+          node experiments/u217-catalogue-review-integration.mjs --check
+      - name: Inspect layered materialization
+        run: |
+          node experiments/u217-catalogue-review-integration.mjs --materialize > "$RUNNER_TEMP/catalogue-v04.json"
+          node --input-type=module - "$RUNNER_TEMP/catalogue-v04.json" <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          const x=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
+          assert.equal(x.manifest.scope.typedReviewRecords,279);
+          assert.equal(x.manifest.scope.supportRecords,26);
+          assert.equal(x.parent.tables.definitions.length,443);
+          assert.equal(Object.keys(x.supplements).length,5);
+          assert.equal(x.manifest.approved,false);
+          assert.equal(x.manifest.readiness.freeze,'blocked');
+          console.log('Layered review materialization verified; not approved runtime input.');
+          JS
