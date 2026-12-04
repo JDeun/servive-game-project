@@ -1,0 +1,41 @@
+name: U233 minimum condition and access audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p2-u233-condition-access.yml'
+      - 'experiments/u233_condition_access.py'
+      - 'experiments/u233-condition-access-audit.py'
+      - 'docs/research-data/u233-*.json'
+      - 'experiments/u232_selected_static_package.py'
+      - 'experiments/u232-selected-static-load-audit.py'
+      - 'docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json'
+      - 'docs/research-data/p2-logical-field-dictionary-draft-v0.1-2026-12-03.json'
+      - 'docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json'
+      - 'docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json'
+      - 'docs/research-data/u220-water-treatment-capability-and-safety-invariants-v0.1-2026-12-04.json'
+      - 'docs/research-data/u222-cause-and-inquiry-hint-contract-v0.1-2026-12-04.json'
+      - 'docs/research-data/u223-run-isolated-knowledge-and-debrief-contract-v0.1-2026-12-04.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce original inactive catalogue inputs
+        run: |
+          node experiments/u231-first-catalogue-selection-audit.mjs
+          python experiments/u232-selected-static-load-audit.py
+      - name: Reproduce minimum condition and access review
+        run: python experiments/u233-condition-access-audit.py
