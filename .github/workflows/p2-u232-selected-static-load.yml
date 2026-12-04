@@ -1,0 +1,49 @@
+name: U232 selected static load audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p2-u232-selected-static-load.yml'
+      - 'experiments/u232_selected_static_package.py'
+      - 'experiments/u232-selected-static-load-audit.py'
+      - 'docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json'
+      - 'docs/research-data/u232-selected-static-load-audit-v0.1-2026-12-04.json'
+      - 'docs/research-data/p1-research-closure-register-v0.61-2026-12-04.json'
+      - 'docs/research-data/p1-research-closure-register-v0.74-2026-12-04.json'
+      - 'docs/research-data/p2-catalogue-and-logical-schema-readiness-v0.1-2026-12-03.json'
+      - 'docs/research-data/p2-catalogue-review-package-v0.3-2026-12-04.json'
+      - 'docs/research-data/p2-catalogue-review-package-v0.4-2026-12-04.json'
+      - 'docs/research-data/p2-item-field-and-shared-resource-contract-v0.1-2026-12-03.json'
+      - 'docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json'
+      - 'docs/research-data/p2-logical-field-dictionary-draft-v0.1-2026-12-03.json'
+      - 'docs/research-data/u212-power-mode-and-catalogue-coverage-v0.1-2026-12-04.json'
+      - 'docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json'
+      - 'docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json'
+      - 'docs/research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json'
+      - 'docs/research-data/u216-facility-service-and-emp-contract-review-v0.1-2026-12-04.json'
+      - 'docs/research-data/u218-exact-component-quantity-and-occupancy-contract-v0.1-2026-12-04.json'
+      - 'docs/research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json'
+      - 'docs/research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json'
+      - 'docs/research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json'
+      - 'scenarios/winter-demo.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce unchanged U231 selection
+        run: node experiments/u231-first-catalogue-selection-audit.mjs
+      - name: Rebuild and load the inactive static review package
+        run: python experiments/u232-selected-static-load-audit.py
