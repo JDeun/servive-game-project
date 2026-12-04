@@ -1,11 +1,23 @@
-"""U228: compare exact-source extracts; aggregate structural/geometry diagnostics only."""
-import argparse, hashlib, json, math, pathlib, runpy, subprocess, tempfile
+"""U228: exact-source geometry comparison and supplemental facility-tag aggregates."""
+import argparse, hashlib, json, math, pathlib, re, runpy, subprocess, tempfile
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from shapely.geometry import Polygon, MultiPolygon
 
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 CONTRACT=ROOT/"docs/research-data/u228-geographic-quality-and-region-scope-v0.1-2026-12-04.json"
+FACILITY_KEYS=("amenity","shop")
+CROSSWALK_PATH="docs/research-data/geodata-crosswalk-candidates-2026-12-01.json"
+CROSSWALK_BLOB="6ee98b311bdc983b36f969a25b9ffbbf4b82cffc"
+EXPANDED_FACILITY_BBOX=(126.972,37.5615,126.984,37.5715)
+
+def facility_crosswalk():
+    b=(ROOT/CROSSWALK_PATH).read_bytes()
+    if hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()!=CROSSWALK_BLOB:
+        raise ValueError("facility crosswalk pin mismatch")
+    source=json.loads(b)
+    return {"version":source["version"],"maps":{k:source[k] for k in FACILITY_KEYS}}
+
 def verify(c):
     for p in c["pins"]:
         b=(ROOT/p["path"]).read_bytes()
@@ -18,7 +30,7 @@ def verify(c):
     return len(c["pins"])
 
 def read(path):
-    nodes={};ways={};relations={};dup=0
+    nodes={};node_facility_tags={};ways={};relations={};dup=0
     for _,e in ET.iterparse(path,events=("end",)):
         typ=e.tag
         if typ not in ("node","way","relation"):continue
@@ -29,6 +41,7 @@ def read(path):
             dup+=ident in nodes
             xy=(float(e.get("lon","nan")),float(e.get("lat","nan")))
             nodes[ident]=xy
+            node_facility_tags[ident]={k:tags[k] for k in FACILITY_KEYS if k in tags}
         elif typ=="way":
             dup+=ident in ways
             ways[ident]=([x.get("ref") for x in e.findall("nd")],tags)
@@ -36,7 +49,84 @@ def read(path):
             dup+=ident in relations
             relations[ident]=([(x.get("type"),x.get("ref"),x.get("role")) for x in e.findall("member")],tags)
         e.clear()
-    return {"nodes":nodes,"ways":ways,"relations":relations,"duplicate_ids":dup}
+    return {"nodes":nodes,"node_facility_tags":node_facility_tags,"ways":ways,"relations":relations,"duplicate_ids":dup}
+
+def facility_tag_summary(tag_sets,crosswalk,ways=False):
+    """Count typed source objects and exact tag-to-role references, not facilities."""
+    out={"object_count":0,"tag_occurrences":0,"mapped_tag_occurrences":0,"unmapped_tag_occurrences":0,
+         "objects_with_mapped_tags":0,"objects_with_unmapped_tags":0,"objects_with_both_keys":0}
+    mapped={k:Counter() for k in FACILITY_KEYS}
+    unmapped={k:Counter({v:0 for v in ("empty","compound","unmapped","non_category")}) for k in FACILITY_KEYS};roles=Counter()
+    if ways:out["way_objects_also_tagged_building"]=0
+    for tags in tag_sets:
+        present=[k for k in FACILITY_KEYS if k in tags]
+        if not present:continue
+        out["object_count"]+=1;out["tag_occurrences"]+=len(present)
+        out["objects_with_both_keys"]+=int(len(present)==2)
+        if ways:out["way_objects_also_tagged_building"]+=int(building(tags))
+        hits=0
+        for key in present:
+            value=tags[key];role=crosswalk["maps"][key].get(value)
+            if role is not None:
+                mapped[key][value]+=1;roles[role]+=1;hits+=1
+            else:
+                # Unknown values can contain free text even when they resemble categories.
+                # Report their form/count only; the pinned crosswalk is the sole value allowlist.
+                if value=="":form="empty"
+                elif isinstance(value,str) and len(value)<=80 and re.fullmatch(r"[a-z][a-z0-9_]*(?:;[a-z][a-z0-9_]*)*",value):form="compound" if ";" in value else "unmapped"
+                else:form="non_category"
+                unmapped[key][form]+=1
+        out["mapped_tag_occurrences"]+=hits
+        out["unmapped_tag_occurrences"]+=len(present)-hits
+        out["objects_with_mapped_tags"]+=int(hits>0)
+        out["objects_with_unmapped_tags"]+=int(hits<len(present))
+    out["mapped_tag_values"]={k:dict(sorted(v.items())) for k,v in mapped.items()}
+    out["unmapped_tag_counts_by_form"]={k:dict(sorted(v.items())) for k,v in unmapped.items()}
+    out["candidate_role_reference_count"]=sum(roles.values())
+    out["candidate_role_references"]=dict(sorted(roles.items()))
+    return out
+
+def facility_input_audit(db,bbox,crosswalk):
+    west,south,east,north=bbox
+    if not (-180<=west<=east<=180 and -90<=south<=north<=90):raise ValueError("invalid facility bbox")
+    def location(xy):
+        x,y=xy
+        if not (math.isfinite(x) and math.isfinite(y) and -180<=x<=180 and -90<=y<=90):return "invalid"
+        return "inside" if west<=x<=east and south<=y<=north else "outside"
+    locations={k:location(xy) for k,xy in db["nodes"].items()}
+    inside_nodes={k for k,v in locations.items() if v=="inside"}
+    node_tags=[];way_tags=[];relation_tags=[]
+    excluded_nodes={"outside_bbox":0,"invalid_coordinates":0}
+    way_scope={"no_confirmed_in_bbox_referenced_node":0,"candidate_ways_with_unresolved_node_coordinates":0}
+    for ident,tags in db["node_facility_tags"].items():
+        if not tags:continue
+        if locations[ident]=="inside":node_tags.append(tags)
+        else:excluded_nodes["outside_bbox" if locations[ident]=="outside" else "invalid_coordinates"]+=1
+    for refs,tags in db["ways"].values():
+        if not any(k in tags for k in FACILITY_KEYS):continue
+        if any(k in inside_nodes for k in refs):
+            way_tags.append(tags)
+            way_scope["candidate_ways_with_unresolved_node_coordinates"]+=int(any(locations.get(k) in (None,"invalid") for k in refs))
+        else:way_scope["no_confirmed_in_bbox_referenced_node"]+=1
+    for _,tags in db["relations"].values():
+        if any(k in tags for k in FACILITY_KEYS):relation_tags.append(tags)
+    return {
+        "status":"aggregate_tag_candidates_only_not_admitted",
+        "crosswalk":{"path":CROSSWALK_PATH,"gitBlob":CROSSWALK_BLOB,"version":crosswalk["version"],"selected_rule_counts":{k:len(crosswalk["maps"][k]) for k in FACILITY_KEYS}},
+        "nodes_inside_or_on_bbox":facility_tag_summary(node_tags,crosswalk),
+        "ways_with_in_bbox_referenced_node":facility_tag_summary(way_tags,crosswalk,ways=True),
+        "relations_location_unverified_not_admitted":facility_tag_summary(relation_tags,crosswalk),
+        "excluded_tagged_nodes":excluded_nodes,"way_scope":way_scope,
+        "counting":"Separate typed source objects, tag occurrences and candidate role references; mapped/unmapped object counts may overlap. No node/way/relation physical deduplication or combined facility total.",
+        "limitations":[
+            "Node selection includes the bbox boundary. A way is only a candidate if it references an in-bbox node; this is not clipping or polygon containment and can miss crossing/enclosing ways with all vertices outside.",
+            "Ways without a confirmed in-bbox node are excluded from this candidate group, not proved geographically outside. All tagged relations remain location-unverified, even if they reference selected ways.",
+            "Building and facility tags on the same way do not prove indoor location, membership or a separate physical facility.",
+            "Exact existing amenity/shop mappings only; compound/generic/unmapped values are not split or inferred. Missing tags do not prove absence, closure, stock, access or operation.",
+            "Only tag values already in the pinned crosswalk are printed. Unmapped values are reported by key and empty/compound/unmapped/non_category counts, never their raw text.",
+            "These groups are not a complete facility inventory or runtime admission. No names, addresses, individual IDs, feature coordinates or raw files are emitted."
+        ]
+    }
 
 def building(tags):return "building" in tags and tags["building"]!="no"
 def candidates(db):
@@ -140,7 +230,43 @@ def selftest():
     ck(assess(x,sel)["same_baseline_candidates"]["building_way"],{"valid_geometry_candidate":1})
     return len(checks)
 
+def facility_selftest(crosswalk):
+    from io import StringIO
+    text='''<osm>
+      <node id="1" lon="0.5" lat="0.5"><tag k="amenity" v="clinic"/><tag k="shop" v="convenience"/><tag k="name" v="Private Person"/><tag k="addr:street" v="Private Address"/></node>
+      <node id="2" lon="1" lat="1"><tag k="amenity" v="school"/></node>
+      <node id="3" lon="2" lat="2"><tag k="amenity" v="pharmacy"/></node>
+      <node id="4" lon="0.25" lat="0.25"/>
+      <node id="5" lon="nan" lat="0.5"><tag k="amenity" v="cafe"/></node>
+      <node id="6" lon="0.6" lat="0.6"><tag k="amenity" v="restaurant"/><tag k="shop" v="unmapped_fixture_type"/></node>
+      <node id="7" lon="0.7" lat="0.7"><tag k="amenity" v="Private Person"/></node>
+      <node id="8" lon="-1" lat="0.5"/><node id="9" lon="2" lat="0.5"/>
+      <way id="1"><nd ref="4"/><nd ref="3"/><tag k="amenity" v="cafe"/><tag k="building" v="yes"/></way>
+      <way id="2"><nd ref="8"/><nd ref="9"/><tag k="amenity" v="pharmacy"/></way>
+      <way id="3"><nd ref="4"/><nd ref="999"/><tag k="shop" v="books"/></way>
+      <relation id="1"><member type="way" ref="1" role="outer"/><tag k="amenity" v="library"/></relation>
+    </osm>'''
+    db=read(StringIO(text));out=facility_input_audit(db,(0,0,1,1),crosswalk)
+    n=out["nodes_inside_or_on_bbox"];w=out["ways_with_in_bbox_referenced_node"];r=out["relations_location_unverified_not_admitted"]
+    checks=[]
+    def ck(actual,expected):
+        if actual!=expected:raise AssertionError("supplemental facility comparison failed")
+        checks.append(True)
+    ck((db["nodes"]["1"],db["node_facility_tags"]["1"]),((0.5,0.5),{"amenity":"clinic","shop":"convenience"}))
+    ck((n["object_count"],out["excluded_tagged_nodes"]),(4,{"outside_bbox":1,"invalid_coordinates":1}))
+    ck((n["tag_occurrences"],n["candidate_role_reference_count"],n["unmapped_tag_occurrences"],n["objects_with_both_keys"]),(6,4,2,2))
+    ck((n["objects_with_mapped_tags"],n["objects_with_unmapped_tags"]),(3,2))
+    ck(n["candidate_role_references"],{"facility.clinic":1,"facility.convenience":1,"facility.restaurant":1,"facility.school":1})
+    ck((w["object_count"],r["object_count"],w["candidate_role_references"],r["candidate_role_references"]),(2,1,{"facility.bookshop":1,"facility.cafe":1},{"facility.library":1}))
+    ck(out["way_scope"],{"no_confirmed_in_bbox_referenced_node":1,"candidate_ways_with_unresolved_node_coordinates":1})
+    ck(w["way_objects_also_tagged_building"],1)
+    ck((n["unmapped_tag_counts_by_form"],"Private Person" in json.dumps(out),"Private Address" in json.dumps(out),"unmapped_fixture_type" in json.dumps(out)),({"amenity":{"empty":0,"compound":0,"unmapped":0,"non_category":1},"shop":{"empty":0,"compound":0,"unmapped":1,"non_category":0}},False,False,False))
+    compound=facility_tag_summary([{"amenity":"clinic;hospital","shop":"yes"},{"amenity":"","shop":"Private Name"}],crosswalk)
+    ck((compound["object_count"],compound["tag_occurrences"],compound["unmapped_tag_occurrences"],compound["candidate_role_reference_count"],compound["unmapped_tag_counts_by_form"]),(2,4,4,0,{"amenity":{"empty":1,"compound":1,"unmapped":0,"non_category":0},"shop":{"empty":0,"compound":0,"unmapped":1,"non_category":1}}))
+    return len(checks)
+
 def native(c):
+    crosswalk=facility_crosswalk()
     p=c["experiment"]["input"];out={"study":"U228","status":"blocked","source_verified":False,"raw_published":False,"actual_region_packages":0,"official_korean_files":0}
     with tempfile.TemporaryDirectory() as td:
         td=pathlib.Path(td);src=td/"source.pbf"
@@ -174,18 +300,39 @@ def native(c):
         sel=candidates(dbs["baseline"])
         out["baseline_candidate_counts"]={k:len(v) for k,v in sel.items()}
         out["comparison"]={k:assess(v,sel) for k,v in dbs.items()}
+        out["facility_input_audit"]=facility_input_audit(dbs["baseline"],p["bbox"],crosswalk)
+        # Same already-verified source; this is one larger facility sample, not a new strategy comparison.
+        cut=td/"expanded-facility.pbf";xml=td/"expanded-facility.xml"
+        bbox=",".join(map(str,EXPANDED_FACILITY_BBOX))
+        for argv in (["osmium","extract","--strategy=complete_ways","--bbox",bbox,"--output",str(cut),str(src)],
+                     ["osmium","cat","--output-format=osm","--output",str(xml),str(cut)]):
+            z=subprocess.run(argv,capture_output=True,timeout=180)
+            if z.returncode:
+                out["status"]="expanded_facility_extract_or_parse_blocked";out["tool_exit"]=z.returncode;return out
+        if xml.stat().st_size>c["experiment"]["maxXmlBytes"]:
+            out["status"]="expanded_facility_xml_bound_exceeded";return out
+        expanded=read(xml)
+        out["expanded_facility_sample"]={
+            "bboxWgs84":list(EXPANDED_FACILITY_BBOX),"strategy":"complete_ways",
+            "selection_reason":"Public research comparison around Seoul City Hall, approximately 1 km scale; the original small square sample is too narrow to inspect facility-role variety.",
+            "source":"same verified dated PBF; no additional download",
+            "source_extract_objects":{"nodes":len(expanded["nodes"]),"ways":len(expanded["ways"]),"relations":len(expanded["relations"]),"duplicate_ids":expanded["duplicate_ids"]},
+            "facility_input_audit":facility_input_audit(expanded,EXPANDED_FACILITY_BBOX,crosswalk),
+            "limitations":"Overlapping samples are reported separately and never summed. No expanded-region road/building quality validation, physical facility count, completeness, launch/support-region adoption or user-location inference."
+        }
         out["status"]="exact_source_comparison_observed_not_admitted"
         out["limitations"]="sample only; baseline candidates not verified in-bounds/exhaustive; dependency expansion is not local coverage; valid planar topology is not positional or physical identity accuracy; no real access, risk, official join, release rights or package approval"
         return out
 
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--native",action="store_true");args=ap.parse_args()
-    c=json.loads(CONTRACT.read_text());pins=verify(c);checks=selftest()
-    if not args.native:print(json.dumps({"study":"U228","pins_verified":pins,"fixture_checks":checks,"native":False},sort_keys=True));return
+    c=json.loads(CONTRACT.read_text());pins=verify(c);crosswalk=facility_crosswalk();checks=selftest();facility_checks=facility_selftest(crosswalk)
+    if not args.native:print(json.dumps({"study":"U228","pins_verified":pins,"fixture_checks":checks,"facility_fixture_checks":facility_checks,"facility_crosswalk_git_blob":CROSSWALK_BLOB,"native":False},sort_keys=True));return
     try:out=native(c)
     except (subprocess.TimeoutExpired,OSError,ValueError,ET.ParseError) as exc:
         out={"study":"U228","status":"native_blocked","error_class":type(exc).__name__,"raw_published":False,"actual_region_packages":0}
     out["pins_verified"]=pins;out["fixture_checks"]=checks
+    out["facility_fixture_checks"]=facility_checks;out["facility_crosswalk_git_blob"]=CROSSWALK_BLOB
     print("U228_AGGREGATE "+json.dumps(out,sort_keys=True))
     if out["status"]!="exact_source_comparison_observed_not_admitted":raise SystemExit(1)
 if __name__=="__main__":main()
