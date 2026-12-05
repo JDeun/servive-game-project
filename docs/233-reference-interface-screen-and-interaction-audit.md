@@ -196,3 +196,80 @@ Iuliana U, [Learning and Improving upon: This War of Mine – a UX/UI Analysis (
 아직 우리 화면 목록, 공통 HUD 배치, 화면 모드·조작 방식을 선정하지 않는다. 마찰 사례 3건(모드 혼동 1, 접근 혼동 1, 미리보기 갱신 1)은 실제 공개 문의와 개발자 답변의 역사적 사례이며 우리 UI의 버그나 통계가 아니다.
 
 **진척:** 기존 3작품/9 이미지에 이번 2작품/15 이미지(8+7)를 추가하여 총 5작품/24개의 개별 이미지 관찰. 두 작품의 핵심 과제 단위 공개 근거를 보완했으나 전체 게임 직접 조작/검증 완료 0, 14작품 전체 감사 미완료. 60S의 전체 탭/날짜 마감·설정/저장·플랫폼 입력, NEO의 현행 수색/캠프/차량/지도 개관·실제 종료/세이브·기기 조작 등 남은 V를 유지한다. 역사적 자료를 무리하게 최신판의 근거로 확대하지 않고 다음으로 Frostpunk의 위기/자원·시간·정책·서비스 화면과 Reigns의 상황·선택·결과 및 Disco Elysium의 대화·관측/일지 화면을 조사한다. 기존 R10-1 조사 우선, R10-2 명세 추출/분류/배정/선정은 미완료. 새로운 화면 시안, 제품 코드/DB·서비스 활성화/연구 실행 검사·새 사용자 관찰 없음. #12/#13 및 OSM/P2와 기존 U21/P1/P3 게이트 유지.
+
+
+## 8. 3차 감사 — Frostpunk / Reigns / Disco Elysium (2026-12-05)
+
+기준 main `d21f3bc92962707f7d0b6162e3daac557a85b258`. §2의 F-img(실제 화면에서 보이는 요소), F-doc(개발사/공식 자료의 설명), F-third(제3자 관찰·설명), H(적용 질문), V(미확인)를 구분한다. 이번에는 Frostpunk 원작(2018), Reigns 원작(2016), Disco Elysium(2019 원작과 2021 The Final Cut 자료를 구분)의 공개 이미지 23개(11+5+7)를 실제 열람하고 관련 설명을 대조했다. 일부는 검색 결과의 정사각형 crop 또는 500px 축소본이며, 보이지 않는 영역/글자를 추정하지 않는다. Reigns의 복합 이미지 두 개는 각각 이미지 한 개로 집계하고 GIF 한 개는 표시된 정지 프레임만 관찰했다. 촬영 빌드가 명시되지 않은 경우 미확인. 현재판 전체 화면·연속 전이·실제 입력/사용성 검증은 하지 않았다. 원본 파일 반입·영상 재생·직접 원작 실행/참가자 관찰 0. 다른 작품/시리즈의 화면을 혼입하지 않고, 게임명/판본 근거가 없는 화면은 집계하지 않는다.
+
+### 8.1 Frostpunk — 전역 상태·공간 레이어·시설 운영·정책·위기
+
+**자료:** [공식 Steam 원작](https://store.steampowered.com/app/323190/Frostpunk/), [2018-04-25 Gamepressure 가이드](https://www.gamepressure.com/frostpunk/), [2018-04-24 조작표](https://www.gamepressure.com/frostpunk/controls/zfad8b), [Interface In Game 원작 화면 모음](https://interfaceingame.com/games/frostpunk/)의 제3자 캡처, [개발진 2019-10-10 PS4 이식 글](https://blog.playstation.com/?p=217487). 조작표는 시간 속도/정지, 건설·법률·기술·경제·온도 레이어 및 도움말의 접근 수단을 설명(F-third). 원작 실시간 경영·도시 전체 가시성이 우리 개인 중심 턴제와 다름을 전제로 한다.
+
+| ID/화면 | 공개 이미지 출처·판본 범위 | 실제 보이는 요소(F-img) | 조작·정보 책임의 확인과 남는 V |
+|---|---|---|---|
+| FP-01 도시 상황/HUD | [제3자 도시 캡처](https://interfaceingame.com/wp-content/uploads/frostpunk/frostpunk-dialogue-500x281.jpg), PC형 화면, 빌드 미상 | 중앙 도시, 상부 기온/작은 자원 아이콘·수량, 좌하 목표, 하부 희망/불만 막대와 경고·메뉴, 건물 위 상태 표시, 인물의 말 | 전역 상태와 시설별 표시가 공존. 가이드의 시간/메뉴 접근 설명과 대조. 작은 아이콘 의미 전수·알림 클릭/중단·정지 시각의 정확한 전이는 V |
+| FP-02 온도 레이어 | [개발사 Steam 스크린샷](https://cdn.cloudflare.steamstatic.com/steam/apps/323190/ss_9f89445fe1e07acc39d3537037f33eb90ad5834e.1920x1080.jpg?t=1689769654), 빌드 미상 crop | 같은 도시의 건물에 온도 범례와 색상, 선택 건물의 온도/상태 툴팁 일부, 날짜·시간/하부 공통 표시 | 조작표에서 온도 오버레이 호출 확인. 데이터 표시와 공간 정체성 분리. 색상 외 단서/키보드 접근, 온도 추정의 정확성 및 레이어 전환 중 시간 상태는 미검증 |
+| FP-03 시설 운영 상세 | [GOTY 유통 미러](https://steammachine.ru/gallery/5117357_13217453345062.jpg), [게시 페이지](https://steambuy.com/steam/frostpunk-game-of-the-year-edition/), 빌드 미상 crop | 선택된 시설 외곽, 우측 Industrial Hothouse 패널, 운영시간과 현재 폐쇄 이유, on/off, General/Workers, 자원/인력 할당·가용 수량 | 현재 폐쇄와 장소 존재가 분리됨. 원작 인력 할당을 우리 게임의 사용자 권한으로 이전하지 않음. 시간표/전원/선택 변경의 실제 효과·오류 V |
+| FP-04 시설 작동 중 비교 | [제3자 Coal Mine](https://interfaceingame.com/wp-content/uploads/frostpunk/frostpunk-coal-mine-500x281.jpg), 빌드 미상 | 동일 계열 우측 패널과 선택 시설, 작동 상태·자원·인력/자동기계 영역, 주변 시설 표시 | FP-03과 다른 운영 사례. 화면에서 보이는 소수 숫자로 실제 생산식/시간/재고를 확정하지 않음. 두 이미지가 같은 세션의 전후라는 증거 없음 |
+| FP-05 경제/소모 | [Steam 커뮤니티 가이드](https://steamcommunity.com/sharedfiles/filedetails/?id=1371450262), [이미지](https://images.steamusercontent.com/ugc/911293753052914817/28B377802694F8537A3167BBE35F72C9104F434A/), 빌드 미상 crop | Economy, 시설별 일일 유입/효율 열 일부, 석탄 유입과 소비의 비교, 원인별 소비 항목, 저장량/용량, 예상 지속 시간, 닫기 | 가이드 조작표의 경제 화면 접근. 현재 유한량과 기간당 변화량·추정치를 구분하는 참고. 예상량 계산 전제·갱신/오차는 V. 원작 수치/산업 생산 시스템 미채택 |
+| FP-06 원정 준비/현황 | [Beacon 화면](https://interfaceingame.com/wp-content/uploads/frostpunk/frostpunk-beacon-500x281.jpg), 빌드 미상 | 도시/시설 선택, Beacon 패널, 원정대 항목·비용으로 보이는 자원 아이콘과 새 팀 생성, 진행 표시 | 원정 관련 현황의 대상 연결. 정확한 비용/팀 편집·예약/출발·지도 전이는 이미지로 단정 못 함 |
+| FP-07 원정 사건 | [Lost expedition](https://interfaceingame.com/wp-content/uploads/frostpunk/frostpunk-lost-expedition-500x281.jpg), 빌드 미상 | 원정 배경, 발견 사건 제목/서술, 두 대응 버튼, 목적지/현황 패널 일부 | 동일 상황에서 다른 대응 선택 가능. 이동 결과 관측과 선택 후 실제 귀환/인계 구분의 질문. 정확한 확정 시점·부분 인계/뒤로가기 V |
+| FP-08 정책 목록/의존성 | [Book of Laws](https://interfaceingame.com/wp-content/uploads/frostpunk/frostpunk-book-of-laws-500x281.jpg), 빌드 미상 | Adaptation 정책의 연결된 노드, 채택/미채택처럼 보이는 시각 상태, 돌아가기·닫기 | 조작표에 법률 화면 접근. 노드 관계의 가시화 후보. 색/도장 의미 및 클릭/선행 조건 예외는 V |
+| FP-09 정책 상세/이력 | [2018 출시 이전 Steam 공지](https://store.steampowered.com/news/posts/?appids=323190&enddate=1519920119), [이미지](https://cdn.fastly.steamstatic.com/steamcommunity/public/images/clans/30442987/f9f31da7bb085e36c19d07a7059f1bf2c077d69c.jpg), 역사적 홍보 자료 crop | 정책 제목/서술, 서명 완료 표시, 다음 정책 대기 안내, 이점·비용·후속 의무의 글머리, 닫기 | 정책 선택과 실제 상태/후속 의무 및 이력 구분. 서명 전 상세/취소·대기 시간의 실제 전이 미확인. 출시 이전 자료를 현행판 확정 근거로 사용하지 않음 |
+| FP-10 위기 대응 | [Hardware Upgrade 당시 리뷰](https://gaming.hwupgrade.it/articoli/videogames/5367/frostpunk-il-miglior-gioco-di-strategia-e-gestione-per-pc-ha-un-messaggio-ecologista_index.html), [이미지](https://gaming.hwupgrade.it/articoli/videogames/5367/frostpunk4.jpg), crop | 추위에 노출된 인물 삽화, 서술/여러 선택 영역의 일부 | 원문 밖으로 잘린 선택지의 전체 내용·선택 가능 조건을 판정하지 않음. 긴급 요청과 다른 활동의 우선순위/취소·응답 기한은 V |
+| FP-11 종료 | [You are banished](https://interfaceingame.com/wp-content/uploads/frostpunk/frostpunk-you-are-banished-500x281.jpg), 빌드 미상 | 종료 유형 제목, 사건 결과의 서사 문단, 계속/닫기 성격의 버튼, 장면 삽화 | 실패의 유형과 상황을 설명하는 방식. 이 한 장면이 전체 종료/복기·사인·저장/다시 시작 계약을 증명하지 않음 |
+
+**흐름/기기 근거:** 2018 조작표의 도시 화면에서 경제·법률·기술·건설·온도 보기 등으로 접근하는 설명과 위 이미지를 대조. 2024-03-07 [공개 초보 가이드 영상의 챕터 설명](https://www.youtube.com/watch?v=vscoPoR7EeA)은 HUD·온도·시간·목표·법률·경제·인력의 설명 구간을 구분하나 실제 영상 프레임/조작은 재생하지 않았다. [PS4 이식 개발진 글](https://blog.playstation.com/?p=217487)은 화면·아이콘 재설계와 HUD 조정, 아날로그 입력용 원형 메뉴/하위 메뉴를 설명한다. PC 기능과 동일한 배치/작동이라고 가정하지 않고, 조작 장치별 표현과 공통 기능 책임을 별도 명세로 구분할 근거로 기록. 실제 원형 메뉴의 조작 수·우열·접근성 검증은 V.
+
+**후속 명세 질문(H, 배정 미정):** 장소 유형과 실제 접근/권한/물리/운영·유한 서비스/물자의 분리(221 §10, 232), 자기에게 관측된 환경 및 변화/추세와 현재 필요, 유한 원천 잔량/실제 유입·소모 및 추정 근거, 목표·약속·현재 기능·실제 완료의 구분, 시간 경과·진행/중단·경고·결과, 공간 관측과 상세 정보의 접근/복귀. 정밀 온도 지도/도시 경제 경영·전역 NPC 내면·법률 트리·원작 희망/불만/시간 속도·배치 복제 미채택. 지역 전체 위험을 숨은 정본에서 표시하지 않는다. V: 시설/지도/정책/이벤트의 실제 입출력·취소 및 끝까지 이어지는 흐름, 건설/연구 및 다른 종료·설정/저장, 동일 기능의 콘솔 실제 비교. 본 게임의 연구 과제에 필요한 범위가 아니라면 도시 경영 세부를 추가 조사 필수로 삼지 않는다.
+
+### 8.2 Reigns — 선택의 정보 밀도와 확정/결과·회차 연결
+
+**자료:** [2016 원작 Steam](https://store.steampowered.com/app/474750/), [François Alliot 개발자 기고 2016-10-26](https://www.gamedeveloper.com/design/game-design-deep-dive-creating-an-adaptive-narrative-in-i-reigns-i-), [2016 Gamespresso 리뷰](https://www.gamespresso.com/2016/08/reigns-review/), [2016 MacStories 리뷰 묶음](https://www.macstories.net/reviews/game-day-our-favorite-games-of-2016/), [원작 App Store 변경 이력](https://apps.apple.com/us/app/reigns/id1114127463). 개발자 설명(F-doc): 조건과 최근 노출에 따라 카드 후보를 거르고 가중 선택, 일부 국지 상황에서 후보군 제한, 좌우 두 응답의 결과가 서로 다른 상태 차원에 영향을 주는 기본 구조. 기존 150의 선택 밀도/세계 시계 연구 근거를 재사용한다. 후속작의 카드/시스템과 섞지 않는다.
+
+| ID/화면 | 공개 이미지 출처·판본 범위 | 실제 보이는 요소(F-img) | 확인한 조작·한계 |
+|---|---|---|---|
+| RG-01 기본 상황/연속 사례 | [개발자 기고의 3장 복합 이미지](https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blte6fdc1ae6ea68562/650e6b1e3c60b5bfa5b444c1/Reigns_201.jpg/?auto=webp&disable=upscale&quality=80&width=646), 2016 자료 | 상단 네 상태 아이콘, 상황 문장, 인물/대상 그림과 이름, 하단 이름/재위 경과와 연도·작은 지속 상태 아이콘. 서로 다른 연도의 3개 예시 | 기고가 설명하는 상황 후보/제안-결정 반복. 3개 화면의 개별 선택/실제 시간 간격 및 연속 조작은 확인 못 함. 복합 이미지 1개로 집계 |
+| RG-02 선택 미리보기 A | [비공식 가이드](https://www.reignsgames.com/blog/reigns-walkthrough-swipe-king), [이미지](https://www.reignsgames.com/assets/reigns-walkthrough-swipe-king/reigns-famine-refusal-supplies-protect-money-villager-loss.webp), crop/촬영 빌드 미상 | 네 상태 아이콘 일부 위에 작은 표시, 사건 문장과 기울어진 카드의 대응 문구 | 2016 리뷰의 상태 영향 표식과 대조. 표식이 영향 방향/정확한 양/결과를 알려준다고 가정하지 않음. 원작 카드 파일이 아니라 게시 이미지 관찰 |
+| RG-03 선택 미리보기 B | [동일 비공식 가이드의 별도 이미지](https://www.reignsgames.com/assets/reigns-walkthrough-swipe-king/reigns-lady-bell-ask-west-help-coin-stat-solution.webp), crop/빌드 미상 | 다른 사건 문장, 기울어진 카드와 짧은 응답, 상단 상태 표시 | 사건 설명과 선택 문구가 같은 결정 맥락. RG-02의 반대 응답/동일 카드 전후가 아니며 실제 스와이프 임계치·놓기 전 복귀/취소 V |
+| RG-04 사건의 표현 | [개발자 기고 GIF의 표시 정지 프레임](https://eu-images.contentstack.com/v3/assets/blt740a130ae3c5d529/blt1201026ef483e01c/650ebe5dce47f93aa5322c82/Reigns_202.gif/?auto=webp&disable=upscale&quality=80&width=1400), 2016 | 상황 텍스트, 인물 그림·이름의 작은 화면 일부 | 애니메이션 재생/전환 시간·입력은 미확인. 다른 GIF 두 링크는 도구 접근 실패. 정지 프레임만 관찰했다고 기록 |
+| RG-05 종료와 지속 효과 | [2016 MacStories 복합 이미지](https://cdn.macstories.net/001/2016-08-12-191154.jpeg), 모바일 리뷰, crop | 왼쪽 종료 제목·최고 기록·이전 왕 이름/기간의 일부, 오른쪽 지속 효과 안내 카드·연도·재위/상태 수치 | 같은 이미지 내 두 맥락의 일부를 관찰. 종료 후 다음 회차의 실제 이동/기록 재열람/효과 해금 규칙 전체는 V. 우측 수치 표시 예외를 모든 카드 기본값으로 보지 않음 |
+
+**조작 및 마찰 근거:** 개발자 기고의 좌우 선택·상태별 결과와 2016 리뷰의 영향 표식 설명을 구분한다. [2016 Guardian 리뷰](https://www.theguardian.com/technology/2016/sep/07/reigns-review-medieval-strategy-mobile-game-tinder)는 선택의 의미가 모호해지고 반복이 피곤하게 느껴진다는 당시 평가를 제공한다(F-third, 개인 비평/현행판 발생률 아님). 개발사의 [App Store v1.07(2017-06-28) 기록](https://apps.apple.com/us/app/reigns/id1114127463)은 콘텐츠 보강과 반복성 완화를 설명한다. 같은 페이지의 10주년 변경 설명은 저장 시스템 변경과 기존 데이터 초기화 가능성까지 고지하나 해당 업데이트가 언제/누구에게 적용됐는지 실기기 확인 없음. H: 조건이 달라지지 않은 사건의 반복과 맥락 누락/선택 의미 불명, 저장·회차 기록의 경계를 검수해야 함. 두 선택만 가능해야 한다거나 숨은 결과를 모두 공개해야 한다는 결론은 아님.
+
+**후속 명세 질문(H):** 사건 원문과 발화/정보 출처, 선택 의도의 구체성, 사용자에게 알려진 전제/비용/영향과 확정 결과의 구분, 실제로 새로운 상황이 생겼는지 및 선택 이후 계속 가능한 자발적 행동, 회차 종료 원인/이력·해금과 새 회차 데이터 격리(146/150/155~156/215~216). 원작의 이지선다·카드 덱 UI·스와이프·연도별 획일 시간·왕조/계승/메타 진행과 네 게이지를 채택하지 않는다. V: 중립 위치→미리보기→원위치 취소→확정→결과 전이를 실제 판본/입력별 검증, 목표/기록/설정/접근성 및 특수 상황의 진입/복귀. Reigns는 특화 선택지 참고이므로 관련 과제 외 모든 퍼즐을 필수화하지 않는다.
+
+### 8.3 Disco Elysium — 대화·관측·주관적 해석·인물/물품·기록
+
+**자료:** [공식 Steam](https://store.steampowered.com/app/632470/), [기존 Thought Cabinet 개발 공지 2019](https://steamcommunity.com/games/632470/announcements/detail/1602642945918075511), [Gamepressure UI 설명 2021-03-24](https://www.gamepressure.com/disco-elysium/user-interface/z5e3e8), [Neoseeker PC 가이드](https://www.neoseeker.com/disco-elysium/walkthrough/Tips_and_Tricks), [TrueAchievements Final Cut 컨트롤 설명](https://www.trueachievements.com/game/Disco-Elysium/walkthrough/2). UI 설명의 작성일은 Final Cut 출시 이전이며 최신판 전체의 증거가 아니다. 콘솔 리뷰/배포 이미지, 구작 PC 화면, 촬영 판본 불명의 커뮤니티 캡처를 구분. 204의 인물 지각·내면·결과 연구에 연결한다.
+
+| ID/화면 | 공개 이미지 출처·판본 범위 | 실제 보이는 요소(F-img) | 조작·정보 책임 및 남는 V |
+|---|---|---|---|
+| DE-01 대화/환경 | [Steam 커뮤니티 이미지](https://images.steamusercontent.com/ugc/10101345157798979671/12FCF66219EF75909D4B79313B928003BF1E84F4/?ima=fit&imcolor=%23000000&impolicy=Letterbox&imw=1024&letterbox=false), 러시아어 화면 crop/판본 미상 | 왼쪽 공간과 인물, 초상, 우측 세로 대화에서 발화자/내적 해석의 다른 텍스트 강조, 계속 버튼, 하단 메뉴 일부 | PC 가이드의 대상 상호작용/대화 입력·선택지, 별도 콘솔 컨트롤과 대조. 잘린 화면의 전체 선택지·스크롤/선택 조건·종료/시간 변화는 추정하지 않음 |
+| DE-02 인물/능력 상세 | [Final Cut PS5 리뷰](https://www.pushsquare.com/reviews/ps5/disco_elysium_the_final_cut), [이미지](https://images.pushsquare.com/screenshots/113945/large.jpg), crop | Character Sheet, 능력 초상/수치, 선택 능력의 설명과 기본/장비/생각 등 기여 요인, 경험·포인트, 강화/되돌리기 표식 | 기본 능력과 현재 보정/조건의 출처 구분에 참고. 화면의 되돌리기가 실제 확정 후에도 가능한지 V. 우리 게임에 포인트·능력치 트리·수치 상승 채택 아님 |
+| DE-03 물품/장착·목적 행동 | [Final Cut PS4 유통 페이지](https://www.ozone.bg/product/disco-elysium-ps4/), [이미지](https://cdn.ozone.bg/media/catalog/product/cache/1/image/a4e40ebdc3e371adff845072e1c73f37/d/i/0949da70918d05e2288c5765508e9755/disco-elysium--the-final-cut-ps4-34.jpg), 홍보 자료 crop/촬영 기기 미확인 | 인물의 장착 위치 일부, 물품 종류별 탭, 선택 대상 그림/설명, Interact 입력, 아이템 격자 목록 | 장착·소유·대상별 가능한 사용이 다름. 아이콘 목록의 격자와 D19의 실제 점유 기하를 동일시하지 않음. 정확한 장착/읽기 비용 및 실패/취소는 V |
+| DE-04 지도/기회 기록 | [2019-10 Shacknews 지도 가이드](https://www.shacknews.com/article/114689/where-to-get-a-map-in-disco-elysium), [이미지](https://d1lss44hh2trtw.cloudfront.net/assets/editorial/2019/10/disco-elysium-map.jpg), 원작 출시기 자료 crop | Journal의 Tasks/Map, 좌측 특정 시도와 능력·난이도, 우측 장소가 표시된 지도, 재시도 가능 여부의 설명 | UI 가이드/PC 가이드가 지도 확보와 재시도 가능한 체크를 설명. 알려진 장소·기회 기록과 실제 가능성/조건 변경을 구분하는 후보. 미관측 사실의 전지적 공개, 원작 체크/지도 해금과 무료 재시도 규칙은 미채택 |
+| DE-05 생각 목록 | [SteamDB 스토어 이미지 모음](https://steamdb.info/app/632470/screenshots/), [이미지](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/ss_fc6969799ebf19fd2a2c8a986c9419e053606a17.jpg), 촬영 빌드 미상 crop | Thought Cabinet, 현재 능력/건강/정신 상태 일부, 생각 슬롯/그림 및 관련 보정 목록 | 기존 2019 개발 공지의 시간과 인물 내적 변화 연결에 참고. 생각 배치·확정·시간/비용 및 해금 규칙 전체는 V. 정신 상태를 별도 강화 슬롯/임상 수치로 만들지 않음 |
+| DE-06 과제/기록 | [2021 콘솔 화면 커뮤니티 토론](https://www.resetera.com/threads/disco-elysium-the-final-cut-if-anyone-put-it-down-because-they-couldnt-read-anything-on-their-tv-they-fixed-it.502326/), [이미지](https://i.imgur.com/mwo1cPV.jpg), Final Cut으로 게시된 콘솔형 화면 crop | 날짜별 과제 목록, 선택 상세, 기록 시각, 진행/완료 구분, Tasks/Map 전환과 닫기 버튼 안내 | 기존 UI 설명의 과제/완료 기록과 지도. 진행 상태와 실제 달성/보고를 어떻게 보이는지 질문. 커뮤니티의 가독성 개선 주장을 독립 측정으로 세지 않음 |
+| DE-07 즉시 사건 피드백 | [현지화 과정 기사](https://80.lv/articles/the-delicate-process-of-localizing-disco-elysium), [이미지](https://cdn.80.lv/api/upload/meta/16379/images/60d54ecfac19c/contain_1200x630.jpeg), 빌드 미상 crop | 장면 위 과제 획득 알림, 대화창의 관련 문장/초상 및 선택 목록 일부 | 기록 생성과 실제 행동 성과를 구분할 단서. 알림의 지속·중복·클릭/재열람·선택지 전체 및 상태 전이는 V |
+
+**조작 및 시간 경계:** 2021-03-24 UI 가이드와 PC/콘솔 가이드에서 대상 하이라이트/선택, 메뉴·장비/기록 접근, 대화 입력에 대한 설명(F-third)을 확인. [2019-10-16 개발사 담당자 답변](https://steamcommunity.com/app/632470/discussions/0/1609400247622863108/)은 특정 상호작용·대화가 작중 시간을 진행시킨다고 안내했다. [커뮤니티 Time 설명](https://discoelysium.wiki.gg/wiki/Time)과 [2019-10-18 이용자 문의](https://steamcommunity.com/app/632470/discussions/0/1609400247629344010/)는 현실 숙고/일반 이동과 일부 작중 활동의 시간 차이를 설명한다. 원작의 정확한 초 단위·재열람/특수 사건의 시간 예외는 검증하지 않는다. 특히 **우리 게임의 실제 이동은 비용이 있는 목적 행동**이므로 원작의 무료 이동 규칙을 가져오지 않는다. 대화/대화 기록 열람과 실제 발화·탐색/확정의 시간 경계를 120/155~156에서 재검수할 필요.
+
+**마찰·수정 사례:** [ZA/UM 2021-10 패치 공지](https://store.steampowered.com/news/posts/?appids=632470&enddate=1637252126&feed=steam_community_announcements)는 글자/인터페이스 가독성 조정을 기록한다. [2023-09-22 커뮤니티 인벤토리 문의](https://www.reddit.com/r/DiscoElysium/comments/16p7sxy)는 물품 선택과 실제 Interact 입력을 구분하지 못해 문의한 개인 사례이며 다른 이용자의 안내로 해소됐다. 2019 작중 시간 문의도 위와 같이 존재했다. H: 텍스트 확대/좁은 화면의 가독성, 상호작용 가능한 대상과 실제 확정 방법, 실제 시간 소비와 읽기/숙고의 차이를 UI가 알려주는지 검증. 현재 동일 오류가 발생하는지/발생률 미확인. 구작의 해석·확률 표시를 복제하지 않고 권위가 있는 결과/개인 관측/발화·주관 해석을 분리. 자유대화 LLM은 99/120의 별도 조건부 후보로 남긴다.
+
+**후속 명세 질문(H):** 대화 발화자/주장/인물의 관측과 내적 생각 구분, 알려진 선택 조건/실제 동의·행동·결과, NPC와 주인공의 현재 상태·관계·기록, 대상의 소유/착용·사용 가능 목적, 조건부 기회의 발견·변경·종료, 작중 시간/이력·알림/저장 및 읽기 접근성. 기존 24/25/26/99/120/156/204/215~216과 대조. 원작 능력치·생각 슬롯·퀘스트 트리 및 직접 공개하는 주사위 성공률은 미채택. V: 실제 대화 진입/복귀·확정/오류·실패 및 재시도, 전체 화면/설정/저장·종료, 원작/Final Cut·입력 방식별 동작 차이. 사용자 확인 없는 실제 내면·숨은 미래·전지적 NPC 지식 표시 없음.
+
+### 8.4 교차 관찰 및 후속 감사 상태
+
+| 사용자 과제 | 비교 관찰 | 요구사항 추출 단계의 확인 질문(배치 미정) |
+|---|---|---|
+| 전역/개인 상태와 특정 상황 | FP의 공간 레이어/대상 상세, RG의 제한된 상태 표시, DE의 지속 요약/상세 | 현재 판단에 필요한 관측 가능한 요약·상세·변화 원인/시점, 숨은 사실과 미확인을 구분하는가 |
+| 선택과 결과 | FP 정책/위기/원정, RG의 선택 미리보기, DE의 대화/선택 조건 | 무엇을 하려는지·알려진 비용/전제·영향, 확정 전후, 취소/부분 결과 및 조건이 바뀐 재시도를 어떻게 표현하는가 |
+| 자산과 관계 | FP 시설 운영·공유량, DE 장착/개인 속성 및 대화, NEO의 실제 격자 | 소유/보유/접근·권한·인계·현황과 숨은 재고를 혼동하지 않는가 |
+| 시간·정보·복기 | FP 날짜/진행·실패 이유, RG 연도/종료 기록, DE 대화와 기록/시간 | 사용자의 숙고와 작중 진행, 실제 결과와 예정/기록, 이전 회차의 학습과 데이터 보상을 구별하는가 |
+| 기기/접근성 | FP 콘솔 재설계, RG 플랫폼/입력 수정 기록, DE 글자/조작 개선 | 플랫폼별 기능 동등성·대체 입력·글자 확대·색/음향 이외의 단서가 확보되는가 |
+
+이번 후속은 참고작 과제별 요소를 기존 설계와 연결할 **질문**을 작성한 것이다. 새로운 UI 기능·숫자·화면 분류/배정·메인 구조를 확정하지 않는다. 모든 상태를 계속 표시하거나 모든 사건에 같은 카드/패널을 강제하지 않는다. 정적 캡처에서 입력/출력/빈도를 실측하지 않았다.
+
+**진척:** 신규 실제 공개 이미지 Frostpunk 11, Reigns 5(복합 이미지 2개 및 GIF 정지 프레임 1개 포함), Disco Elysium 7, 합계23. 이전5작품/24 이미지와 합하여 8작품/47 이미지. 전체 게임 직접 감사 완료0, 원작 조작0, 참가자0. 이번에 관찰한 화면과 F-doc/F-third의 설명을 분리했고 정확한 촬영 버전 및 일부 GIF/페이지 접근 제한, 실제 연속 조작/화면 전환과 현행판 전체 확인의 공백을 유지한다. 다음은 Project Zomboid와 Infection Free Zone을 우선으로 맥락 행동/인벤토리/지도·건물의 표현 및 실제 조작 근거를 조사하고, Into the Breach/CDDA/Pokémon GO/Diablo 계열의 특화 과제를 정리한다. 이후 기존 작품의 중요한 화면/기능 누락만 재확인하고 참고작 조사의 범위 한정 종료를 검토한다. R10-2 전체 요구사항 추출·분류·배정·설계는 아직 미완료. 이전 A/B/C 및 탐색용 HTML 미채택, 제품 코드/DB·새 시안/알고리즘/실행 검증·참가자 없음. 기존 #12/#13, U21, OSM/P2 병행과 P1/P3 게이트 유지.
