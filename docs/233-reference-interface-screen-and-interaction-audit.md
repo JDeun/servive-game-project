@@ -1,6 +1,6 @@
 # R10 — 참고작 화면·인터랙션 정밀 감사와 요구사항 우선 연구
 
-**현행 상태 정정 (2026-12-05):** [§12 참고작 범위 감사 재개](#12-사용자-지적에-따른-참고작-범위-감사-재개-및-starcraft-전장의-안개-보완-2026-12-05). 기존 §11의 14작품 수렴 판정은 StarCraft 누락 및 기존 분야 참조 대조 미완료로 철회했다. 아래 §1~11의 조사 결과는 역사적 근거로 유지한다. R10-1 진행 중; 화면 설계/배정 보류.
+**현행 상태 정정 (2026-12-05):** [§12 참고작 범위 감사 재개](#12-사용자-지적에-따른-참고작-범위-감사-재개-및-starcraft-전장의-안개-보완-2026-12-05). 기존 §11의 14작품 수렴 판정은 StarCraft 누락 및 기존 분야 참조 대조 미완료로 철회했다. 아래 §1~11의 조사 결과는 역사적 근거로 유지한다. 이 상태는 역사적 기록이다. **현재 R10-1은 [237의 범위 한정 공개 자료 수렴](237-reference-corpus-convergence-and-requirements-handoff.md)으로 갱신하며 R10-2 전수 요구사항 명세는 착수 전이다.** 화면 설계/배정 보류.
 
 2026-12-05 KST · 기준 main `ac6ac7cbc4aa482fc3eb82bc97639830ad8bc01b`. 사용자 정정: 참고작 UI/UX·인터페이스를 면밀하게 조사 → 기존 게임 연구로 필요한 정보·기능 명세 작성 → 화면별 배치·분류 → 최종 결정 및 설계. [31의 기존 R10/U77 및 병행 후속](31-ux-onboarding-and-playtest-study.md)을 보존하되 **와이어프레임 우선 순서를 대체**한다. A/B/C 및 기존 여덟 책임은 검토 이력/요구사항 추출 참고이지 확정 화면 목록이나 후보 제한이 아니다. 직전 로컬 HTML과 대화에서 보고한 자동 검사120개는 탐색용 이력으로 남기며 이번에 실행·반입·재현하지 않는다. 실제 참가자 관찰이나 UI 우열의 근거가 아니다.
 
@@ -496,3 +496,7 @@ D20은 저장소상 사용자 검토안이며 정확한 생활권 기록/초기 
 ## 13. 전체 기획·연구 문서 기반 누락 재대조 (2026-12-05)
 
 [234](234-reference-coverage-reconciliation-and-missing-ui-study.md) 및 [R10 추적 장부](research-data/r10-reference-coverage-review-v0.1-2026-12-05.json). 고정 main의 docs/ 직하 Markdown 226개 모두 본문 조회/sha 확인 후 게임명·별칭·관련 링크 탐색 및 관련 구절 대조, 핵심 구조화 자료 선택 조회. 기존 15개 게임군 유지 + 추가 UI 관련 16개 + 기술/범위 한정 4개 = 발견 35개 게임군(UI 대상 31). 새 이미지 22개, 누적 92개, 실제 원작 플레이/참가자 0. Fallout/Plague/Green Hell/Sheltered/DR4/URW/Qud/RimWorld/Sims4/HWCT/Dead State/Hades/Against the Storm/DF/ONI/STALKER2의 관찰·문헌·적용/배제/공백을 기록. 기존 TWoM Last Broadcast 라디오 화면 1개 추가, The Little Ones 및 TLD의 세부 참조·StarCraft I/II 공백도 등록. 전체 research-data JSON 249개 중 선택 조회만 수행했으며 암묵적 별칭 완전성을 증명한 것은 아니다. DF native Legends, classic SC, TLD 및 돌봄 DLC의 시각·조작 공백 등 명시. R10-1 open; 이전 완료 철회 유지. R10-2 최종 요구사항/분류·화면 배정·신규 시안 없음. U21/OSM/P2 및 기존 게이트·#12/#13 유지.
+
+## 14. 구조화 자료 전수 대조와 공개 참고작 범위 수렴 (2026-12-05)
+
+[237](237-reference-corpus-convergence-and-requirements-handoff.md) · [R10 추적 장부 v0.2](research-data/r10-reference-coverage-review-v0.2-2026-12-05.json) · [P1 장부 v0.98](research-data/p1-research-closure-register-v0.98-2026-12-05.json). 기존 Markdown 226개 대조(234의 기준)와 별도로 기준 main `7294157`의 JSON 251개 본문 조회/파싱/SHA 일치(일반 및 최신 155, 역사 P1 96, 실패 0). 기존 게임군35/UI 대상31 유지, Frostpunk The Last Autumn 별도 판본/과제 공개 화면 2개 및 classic StarCraft 원문 텍스트 보완(페이지 렌더 실패). 235/236 및 237 이미지 추가 후보는 전역 중복 확인 전이므로 기존 92개 집계 유지. 31개 과제별 근거/제한·잔여 V 보존. R10-1 공개 자료 범위 한정 수렴, 원작 전체/직접 조작/실제 사람 검증 완료 아님. R10-2 ready_not_started, 이후 분류·배정·시안 미착수. #12/#13 및 P1/P2/P3/OSM·U21 유지.
