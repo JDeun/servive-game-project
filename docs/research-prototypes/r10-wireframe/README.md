@@ -20,6 +20,8 @@ A는 장소, B는 지도, C는 연구자가 지정한 L/M 비교 시작점입니
 - HTML 하나에 스타일/스크립트 포함. 합성 지리·고정 예시 시간/금액/질량·물품·작성형 응답. 실제 GPS, 네트워크, 외부 데이터, LLM, 저장 또는 제품 엔진 미연동.
 - 준비·활성·종료 phase와 공통 설정 복귀; 선택/취소/결과 조회 무효과, 실제 작성 결과만 상태 변경. 구체 정책/제품 기능 승인 아님.
 - 대표 시안이며 359개 요구사항 전체 위젯 구현 아님. 회수/수리·부분 작업물·전체 시설 서비스·세부 차량/돌봄 등은 정보/경계 예시 또는 미구현. A/B/C 비교는 기본 진입만, compact/specialized 상세 시안은 후속. 실제 음원 없음. 브라우저/사용자·보조기술 사용성 검증 별도.
-- 생성 시 동일 JS 상태 모델의 18개 작성형 실행 검사 통과: all 8 fixture initializations; setup nav and editing do not mutate world; prepared placement cancel leaves draft assets; start accepted enters A/B/C target with independent assets; no terminal or prep navigation from active; inventory overlap and cancel preserve world; inventory valid transfer one asset; reserved asset cannot move; settings preserves draft and world; route select read-only; actual staged interruption and arrival; radio policy no cost; listen once and read no replay; proposal acceptance separate from handover, no duplicate; expired contact blocks handover; ended phase cannot open active; retry creates setup with no prior record in display; explicit forfeit vs settings and cancel; error sample no time or asset mutation; no network or real device APIs; unique setup/setting parameter vs focus key. 이 검사는 브라우저 DOM/렌더/터치/실제 기기/사람 검증이 아님.
+- 원격에서 재조회한 실제 HTML의 내장 스크립트 문법 컴파일 및 22개 상태 모델/정적 검사 통과. 검사 목록은 [model-checks.json](model-checks.json). 실제 브라우저 DOM/렌더/터치/사람 검증은 아님.
 
 실제 브라우저 검증 여부와 이후 수정은 별도 검증 기록으로 관리합니다.
+
+추가 감사: 실제 접근 원천과 원격 보관품, 거래 상대 제안과 현장 원천, 실제 접촉/만료, 이미 관측한 경로 제한, 종료 원인의 미확인·전원 잔량 투영을 수정했습니다. 별도 브라우저 검증 환경은 원격 원본 다운로드 DNS 실패로 실제 브라우저 검증 및 동일 파일의 채팅 첨부를 완료하지 못했습니다. GitHub의 실제 HTML 파일을 내려받아 로컬 브라우저에서 열 수 있습니다.
