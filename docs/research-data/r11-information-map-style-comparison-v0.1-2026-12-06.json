@@ -1,0 +1,977 @@
+{
+  "schemaVersion": "0.1",
+  "id": "R11-3.3-VD03",
+  "title": "받은 정보·지도·관측 기록의 동일 상황 UI 스타일 비교",
+  "recordedDate": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "d14aee667463adb456043126210be477fe53937d",
+  "repository": "JDeun/servive-game-project",
+  "issues": {
+    "visualResearch": 13,
+    "functionalPrd": 12
+  },
+  "status": {
+    "authoring": "complete",
+    "sourceAndProjectionReview": "complete_with_scope_limits",
+    "browserAudit": "blocked",
+    "humanStudy": "not_started",
+    "finalStyleSelection": "not_selected"
+  },
+  "scope": {
+    "kind": "research_document_and_standalone_html",
+    "workspaces": [
+      "WF04 M 지도·이동·시설",
+      "WF05 N 라디오·정보"
+    ],
+    "functionalGrouping": "existing A + balanced",
+    "productCodeChanges": false,
+    "newProductFeatures": 0,
+    "newGameArtwork": false,
+    "preservedConstraints": [
+      "U21 제품 개발 동결",
+      "관측/주장/미확인/확인된 부재 구분",
+      "열람/선택/초안과 실제 행동 구분",
+      "수락과 실제 결과 구분",
+      "UI 스타일과 ART 스타일을 독립 축으로 유지"
+    ],
+    "originalRequirements": 359,
+    "displayCandidates": 268,
+    "guardOnly": 54,
+    "held": 37,
+    "requirementAcceptanceClaim": false,
+    "humanParticipants": 0,
+    "notCovered": [
+      "확인된 부재의 실제 fixture",
+      "수면 중 수신 공백",
+      "정기·상황 기반 자동 운용",
+      "차량·하중 기반 실제 경로 계산",
+      "실제 전달·송신",
+      "실제 지도·GPS·지리 정확성",
+      "숨은 세계 상태 비간섭의 제품 수준 검사",
+      "실기기·터치·스크린리더",
+      "사람의 이해·정서·선호",
+      "최종 미술 방향·자산 제작량·상용권리"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/information-map.html",
+      "bytes": 64341,
+      "sha256": "2b2c054a0e38be751af3dd90fa4f218683917e251fc911fc973921a3a51f1374",
+      "gitBlobSha1": "9821a76c2b782a442949d9020677e609b07a7fcb"
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/information-map-browser-audit.py",
+      "bytes": 23390,
+      "sha256": "c4973d6831e71d4d2c9608ca357d3a7c92874df44a3ecf18899a9957cf93a627",
+      "gitBlobSha1": "1dc7738d6ba8cbdbc6231a2080656d8a7c8e8fc8"
+    },
+    {
+      "path": "docs/266-r11-information-map-style-comparison.md",
+      "bytes": 15520,
+      "sha256": "27de39dc116cae126017e771747910600aef4bc287b6bcff71c2cccb15ce7ac0",
+      "gitBlobSha1": "7a000e67569743cff536a29d42fc2961fd152531"
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/README.md",
+      "bytes": 2205,
+      "sha256": "aafe39947f871138df579ec74ade41bb50d154106d3ba795a81e01d8c388fd64",
+      "gitBlobSha1": "99b395afb09489866c2c38334fc605e4f85ef54d"
+    },
+    {
+      "path": "docs/264-r11-inventory-style-comparison.md",
+      "bytes": 7155,
+      "sha256": "4d48669051921792e8228f91ebad571e2f26c6d8be8c3855bbff5652376d300a",
+      "gitBlobSha1": "f5fc81685af2f4d3a969e1dadb5b82f14c584bbc"
+    }
+  ],
+  "sourceIntegrity": {
+    "sourcePath": "docs/research-prototypes/r10-wireframe/index.html",
+    "sourceGitBlobSha1": "8a25b4ed07e60d4af5d044cc5476431ca4acd7cb",
+    "function": "wireframeModel",
+    "characters": 24093,
+    "sourceSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+    "authoredSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+    "exactStringMatch": true,
+    "countedAsUiCheck": false,
+    "method": "원본 함수와 HTML 내 함수의 전체 문자열을 추출하여 비교. 원본 상태 전이를 변경하지 않음."
+  },
+  "fixedInitialState": {
+    "minutes": 520,
+    "displayTime": "08:40",
+    "place": "임시 거처",
+    "journey": "idle",
+    "lastDirectObservation": {
+      "key": "임시 거처",
+      "at": "08:40",
+      "note": "시작 위치의 현장 관측"
+    },
+    "battery": 3,
+    "batteryDemoCapacity": 4,
+    "committedPolicy": "수동 확인",
+    "selectedDestination": "공동시설",
+    "selectedRoute": "북쪽 연결",
+    "draft": null,
+    "receipts": [],
+    "reports": [
+      {
+        "id": "r1",
+        "title": "시설 운영 안내",
+        "topic": "공동시설",
+        "source": "수신한 방송",
+        "origin": "07:20",
+        "received": "07:45",
+        "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+      },
+      {
+        "id": "r2",
+        "title": "이웃의 전언",
+        "topic": "공동시설",
+        "source": "직접 대화",
+        "origin": "시각 미상",
+        "received": "08:05",
+        "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+      }
+    ]
+  },
+  "styleComparison": {
+    "shared": [
+      "콘텐츠",
+      "배치",
+      "행동",
+      "기능 상태",
+      "문자 역할",
+      "정보 의미",
+      "공통 강조와 포커스 토큰"
+    ],
+    "tokensFrom": "docs/263-r11-style-tile-and-art02-comparison.md",
+    "styles": [
+      {
+        "id": "A",
+        "name": "절제된 디지털",
+        "hypothesis": "차콜 평면과 얇은 경계. 맥락보다 일반 앱처럼 보일 위험."
+      },
+      {
+        "id": "B",
+        "name": "생활 기록",
+        "hypothesis": "따뜻한 무광과 기록형 경계. 장식을 정보 신뢰도와 혼동할 위험."
+      },
+      {
+        "id": "C",
+        "name": "현장 매뉴얼",
+        "hypothesis": "중성 녹회색과 직각·선명한 외곽. 군사 관제 인상과 높은 경계 밀도의 위험."
+      }
+    ],
+    "effectSizesMeasured": false,
+    "independentVariableCaveat": "표면 토큰의 묶음 비교이므로 색·윤곽·서체 각각의 효과를 독립적으로 추론하지 않음.",
+    "styleSwitchPreservesState": "implemented; source reviewed; browser not executed",
+    "orderCandidates": [
+      "ABC",
+      "BCA",
+      "CAB",
+      "ACB",
+      "CBA",
+      "BAC"
+    ],
+    "actualUrlOrderTested": false
+  },
+  "semanticBoundaries": [
+    {
+      "id": "VD03-S01",
+      "boundary": "직접 대화라는 출처는 시설을 직접 관측한 사실이 아니다.",
+      "review": "r2는 받은 주장으로 유지."
+    },
+    {
+      "id": "VD03-S02",
+      "boundary": "이동 중·중단 시 거처를 현재 위치로 다시 찍지 않는다.",
+      "review": "knownRecord가 journey를 읽고 마지막 관측과 현재 위치를 구분."
+    },
+    {
+      "id": "VD03-S03",
+      "boundary": "새 정정 주장이 원문을 지우거나 누락된 이용 시간을 채우지 않는다.",
+      "review": "r13의 corrects 관계와 r1 원문 보존."
+    },
+    {
+      "id": "VD03-S04",
+      "boundary": "주제 미확인 수신 조각은 공동시설의 근거로 자동 연결하지 않는다.",
+      "review": "주제별 관련 기록 조건과 r12의 대상 미확인 유지."
+    },
+    {
+      "id": "VD03-S05",
+      "boundary": "선택 경로·기존 초안·이미 수락된 경로는 다를 수 있다.",
+      "review": "각 필드를 별도 표시. 다른 화면 확정 방지."
+    },
+    {
+      "id": "VD03-S06",
+      "boundary": "출발 수락은 시간 경과·도착·시설 이용 성공이 아니다.",
+      "review": "실제 구간 실행과 관측·결과 기록을 분리."
+    },
+    {
+      "id": "VD03-S07",
+      "boundary": "정책 변경은 청취·전원 소비·수신과 다르다.",
+      "review": "정책 후보·확정 정책·청취 초안·실제 청취의 필드와 전이 대조."
+    },
+    {
+      "id": "VD03-S08",
+      "boundary": "열람·비교·검토 표지·스타일 변경은 원문이나 작중 사실을 변경하지 않는다.",
+      "review": "표시 상태와 world 상태의 역할 대조. 실제 UI 실행은 미검증."
+    },
+    {
+      "id": "VD03-S09",
+      "boundary": "기존 관측 시각을 현재 시각으로 갱신하지 않는다.",
+      "review": "관측 레코드의 at 사용. 도착 이후 북쪽 제한은 08:50 기록."
+    },
+    {
+      "id": "VD03-S10",
+      "boundary": "확인된 부재와 미확인은 다른 의미다.",
+      "review": "이번 원본 fixture에 실제 부재 사례 없음. 검증 완료 주장 없음."
+    }
+  ],
+  "sourceExecution": {
+    "kind": "source_model_state_observations",
+    "browserOrDomExecution": false,
+    "sequenceCount": 3,
+    "checkpointCount": 6,
+    "independentTestCount": null,
+    "passRate": null,
+    "method": "원본 함수를 Node에서 실행하고 출력한 상태의 시각·전원·기록·이동·초안·관측을 대조. 자동 assertion suite 또는 6/6 UI 통과가 아님.",
+    "sequences": [
+      {
+        "fixture": 5,
+        "events": [
+          "nav N",
+          "listenDraft",
+          "confirm",
+          "listenDraft",
+          "confirm"
+        ],
+        "checkpoints": [
+          "WF05_two_listens"
+        ]
+      },
+      {
+        "fixture": 4,
+        "events": [
+          "nav M",
+          "travelDraft",
+          "route 남쪽 연결",
+          "confirm",
+          "travelStep",
+          "route 남쪽 연결",
+          "travelDraft",
+          "confirm",
+          "travelStep"
+        ],
+        "checkpoints": [
+          "north_draft_then_select_south_confirm",
+          "north_actual_interruption",
+          "south_arrival_after_interruption"
+        ]
+      },
+      {
+        "fixture": 5,
+        "events": [
+          "nav N",
+          "policy 미사용",
+          "nav M",
+          "confirm",
+          "nav N",
+          "confirm",
+          "listenDraft"
+        ],
+        "checkpoints": [
+          "wrong_screen_confirmation",
+          "policy_off_confirmation_then_listen_rejected"
+        ]
+      }
+    ],
+    "observedCheckpoints": [
+      {
+        "case": "WF05_two_listens",
+        "state": {
+          "screen": "N",
+          "fixture": 5,
+          "clock": "08:50",
+          "power": 1,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "origin": "07:20",
+              "received": "07:45",
+              "corrects": null
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "corrects": null
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "origin": "미상",
+              "received": "08:45",
+              "corrects": null
+            },
+            {
+              "id": "r13",
+              "title": "시설 안내 정정 조각",
+              "topic": "공동시설",
+              "origin": "미상",
+              "received": "08:50",
+              "corrects": "r1"
+            }
+          ],
+          "location": "임시 거처",
+          "journey": "idle",
+          "target": "공동시설",
+          "route": "북쪽 연결",
+          "committedDestination": null,
+          "committedRoute": "북쪽 연결",
+          "travelElapsed": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "receipts": [
+            {
+              "id": 1,
+              "kind": "실제 청취 예시",
+              "at": "08:45"
+            },
+            {
+              "id": 2,
+              "kind": "실제 청취 예시",
+              "at": "08:50"
+            }
+          ],
+          "draft": null
+        }
+      },
+      {
+        "case": "north_draft_then_select_south_confirm",
+        "state": {
+          "screen": "M",
+          "fixture": 4,
+          "clock": "08:40",
+          "power": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "origin": "07:20",
+              "received": "07:45",
+              "corrects": null
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "corrects": null
+            }
+          ],
+          "location": "임시 거처",
+          "journey": "moving",
+          "target": "공동시설",
+          "route": "남쪽 연결",
+          "committedDestination": "공동시설",
+          "committedRoute": "북쪽 연결",
+          "travelElapsed": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "receipts": [
+            {
+              "id": 1,
+              "kind": "출발 요청 수락 예시",
+              "at": "08:40"
+            }
+          ],
+          "draft": null
+        }
+      },
+      {
+        "case": "north_actual_interruption",
+        "state": {
+          "screen": "M",
+          "fixture": 4,
+          "clock": "08:50",
+          "power": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "origin": "07:20",
+              "received": "07:45",
+              "corrects": null
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "corrects": null
+            }
+          ],
+          "location": "이동 구간",
+          "journey": "interrupted",
+          "target": "공동시설",
+          "route": "남쪽 연결",
+          "committedDestination": "공동시설",
+          "committedRoute": "북쪽 연결",
+          "travelElapsed": 10,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            }
+          ],
+          "receipts": [
+            {
+              "id": 1,
+              "kind": "출발 요청 수락 예시",
+              "at": "08:40"
+            },
+            {
+              "id": 2,
+              "kind": "실제 중단 예시",
+              "at": "08:50"
+            }
+          ],
+          "draft": null
+        }
+      },
+      {
+        "case": "south_arrival_after_interruption",
+        "state": {
+          "screen": "M",
+          "fixture": 4,
+          "clock": "09:00",
+          "power": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "origin": "07:20",
+              "received": "07:45",
+              "corrects": null
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "corrects": null
+            }
+          ],
+          "location": "공동시설",
+          "journey": "arrived",
+          "target": "공동시설",
+          "route": "남쪽 연결",
+          "committedDestination": "공동시설",
+          "committedRoute": "남쪽 연결",
+          "travelElapsed": 10,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            },
+            {
+              "key": "공동시설",
+              "at": "09:00",
+              "note": "도착 확인 · 내부/이용 조건 미확인"
+            }
+          ],
+          "receipts": [
+            {
+              "id": 1,
+              "kind": "출발 요청 수락 예시",
+              "at": "08:40"
+            },
+            {
+              "id": 2,
+              "kind": "실제 중단 예시",
+              "at": "08:50"
+            },
+            {
+              "id": 3,
+              "kind": "출발 요청 수락 예시",
+              "at": "08:50"
+            },
+            {
+              "id": 4,
+              "kind": "실제 도착 예시",
+              "at": "09:00"
+            }
+          ],
+          "draft": null
+        }
+      },
+      {
+        "case": "wrong_screen_confirmation",
+        "state": {
+          "screen": "M",
+          "fixture": 5,
+          "clock": "08:40",
+          "power": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "origin": "07:20",
+              "received": "07:45",
+              "corrects": null
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "corrects": null
+            }
+          ],
+          "location": "임시 거처",
+          "journey": "idle",
+          "target": "공동시설",
+          "route": "북쪽 연결",
+          "committedDestination": null,
+          "committedRoute": "북쪽 연결",
+          "travelElapsed": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "receipts": [],
+          "draft": {
+            "kind": "policy",
+            "screen": "N",
+            "value": "미사용"
+          }
+        }
+      },
+      {
+        "case": "policy_off_confirmation_then_listen_rejected",
+        "state": {
+          "screen": "N",
+          "fixture": 5,
+          "clock": "08:40",
+          "power": 3,
+          "policy": "미사용",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "origin": "07:20",
+              "received": "07:45",
+              "corrects": null
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "corrects": null
+            }
+          ],
+          "location": "임시 거처",
+          "journey": "idle",
+          "target": "공동시설",
+          "route": "북쪽 연결",
+          "committedDestination": null,
+          "committedRoute": "북쪽 연결",
+          "travelElapsed": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "receipts": [
+            {
+              "id": 1,
+              "kind": "운용 정책 변경 예시",
+              "at": "08:40"
+            }
+          ],
+          "draft": null
+        }
+      }
+    ]
+  },
+  "staticReview": {
+    "javascriptSyntax": "passed_node_check",
+    "pythonSyntax": "passed_ast_parse",
+    "initialStaticDuplicateIds": 0,
+    "externalAssetUrlsFound": 0,
+    "networkOrStorageApiCallsFound": 0,
+    "independentProjectionCodeReview": "No substantive state/meaning mismatch found within stated WF04/05 projection scope.",
+    "notEstablished": [
+      "actual browser rendering",
+      "click or keyboard behavior",
+      "focus restoration",
+      "text clipping or horizontal overflow",
+      "pixel contrast",
+      "assistive technology",
+      "human comprehension or preference"
+    ]
+  },
+  "browserAuditActual": {
+    "status": "blocked",
+    "scope": "Audit plan for exact authored HTML with Playwright set_content and independent WF04/05 outcomes. Execution fields below record what actually ran; blocked startup is not a UI pass. Not product, real-device, screen-reader, or human testing.",
+    "plannedScope": {
+      "styles": [
+        "a",
+        "b",
+        "c"
+      ],
+      "workspaces": [
+        "map",
+        "reports"
+      ],
+      "viewportWidths": [
+        1440,
+        820,
+        390,
+        320
+      ],
+      "rootTextScales": [
+        1,
+        1.25,
+        2
+      ],
+      "layoutConditions": 72
+    },
+    "execution": {
+      "browserStarted": false,
+      "uiDocumentLoaded": false,
+      "executedUiChecks": 0,
+      "executedLayoutConditions": 0,
+      "screenshotsCaptured": 0
+    },
+    "sourceIntegrity": {
+      "kind": "source_integrity_only",
+      "exactModelReuse": true,
+      "sourceModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "authoredModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "countedAsUiCheck": false
+    },
+    "startupError": {
+      "phase": "browser_startup",
+      "type": "TargetClosedError",
+      "message": "BrowserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-4MZCYf --remote-debugging-pipe --no-startup-window\n<launched> pid=17\n[pid=17][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator\n[pid=17][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\nCall log:\n  - <launching> /usr/bin/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --no-sandbox --user-data-dir=/tmp/playwright_chromiumdev_profile-4MZCYf --remote-debugging-pipe --no-startup-window\n  - <launched> pid=17\n  - [pid=17][err] /usr/bin/chromium: 9: [: 5225697280: unexpected operator\n  - [pid=17][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found\n  - [pid=17] <gracefully close start>\n  - [pid=17] <kill>\n  - [pid=17] <will force kill>\n  - [pid=17] exception while trying to kill process: Error: kill ESRCH\n  - [pid=17] <process did exit: exitCode=127, signal=null>\n  - [pid=17] starting temporary directories cleanup\n  - [pid=17] finished temporary directories cleanup\n  - [pid=17] <gracefully close end>\n"
+    },
+    "auditScriptSha256": "c4973d6831e71d4d2c9608ca357d3a7c92874df44a3ecf18899a9957cf93a627",
+    "htmlGitBlob": "9821a76c2b782a442949d9020677e609b07a7fcb",
+    "htmlSha256": "2b2c054a0e38be751af3dd90fa4f218683917e251fc911fc973921a3a51f1374",
+    "bytes": 64341,
+    "browser": null,
+    "checks": [],
+    "layouts": [],
+    "captures": [],
+    "passed": 0,
+    "total": 0,
+    "humanParticipants": 0,
+    "pageErrors": [],
+    "externalRequests": [],
+    "fatalRunnerError": null,
+    "limitations": [
+      "Authored deterministic research model only; no actual game authority or route engine.",
+      "Root CSS text scaling at 100/125/200%, not browser zoom or physical mobile devices.",
+      "URL-order navigation, actual file navigation, touch, screen readers, and visual preference not validated.",
+      "Numeric layout checks do not establish contrast compliance, semantic accessibility, or emotional effect."
+    ]
+  },
+  "otherExecutionBlockers": [
+    {
+      "route": "official Playwright browser installation",
+      "status": "blocked",
+      "observed": "HTTP 403 Site Unavailable from the official distribution endpoint; install not completed."
+    },
+    {
+      "route": "connected browser plugin",
+      "status": "unavailable",
+      "observed": "Requires originating browser context; bootstrap did not supply connected browser access."
+    },
+    {
+      "route": "cloud browser authored HTML URL",
+      "status": "policy_rejected",
+      "observed": "URL protocol restricted to http/https; navigation rejected before rendering. Route stopped, no workaround, no screenshot."
+    }
+  ],
+  "requirementMapping": [
+    {
+      "component": "M.map",
+      "requirements": [
+        "MAP-002",
+        "MAP-003",
+        "MAP-004",
+        "MAP-005",
+        "MAP-006",
+        "MAP-008",
+        "PLC-003"
+      ],
+      "contract": "DC08",
+      "coverage": "partial authored display only; confirmed absence fixture absent"
+    },
+    {
+      "component": "M.route",
+      "requirements": [
+        "MAP-009",
+        "MOV-001",
+        "MOV-002",
+        "MOV-003",
+        "MOV-007",
+        "MOV-008",
+        "ENV-002"
+      ],
+      "contract": "DC09",
+      "coverage": "known authored route selection and draft distinction; not route engine"
+    },
+    {
+      "component": "M.travel",
+      "requirements": [
+        "LOAD-006",
+        "MOV-004",
+        "MOV-005",
+        "VEH-007"
+      ],
+      "coverage": "departure/step/interruption/arrival subset; load and vehicles not exercised"
+    },
+    {
+      "component": "N.report",
+      "requirements": [
+        "ENV-005",
+        "COM-007",
+        "COM-008",
+        "INF-001",
+        "INF-002",
+        "INF-003",
+        "INF-004",
+        "INF-006",
+        "INF-009",
+        "INF-011",
+        "INF-012"
+      ],
+      "coverage": "received record projection only"
+    },
+    {
+      "component": "N.device",
+      "requirements": [
+        "POWER-007",
+        "COM-001",
+        "COM-002",
+        "COM-003",
+        "COM-004",
+        "COM-005",
+        "COM-006",
+        "COM-009",
+        "COM-010"
+      ],
+      "contract": "DC15",
+      "coverage": "manual/off policy and explicit listening subset; scheduled/contextual operation absent"
+    },
+    {
+      "component": "N.compare",
+      "requirements": [
+        "INF-005",
+        "INF-008",
+        "INF-014"
+      ],
+      "coverage": "authored source and correction comparison only"
+    },
+    {
+      "component": "N.history",
+      "requirements": [
+        "NEED-006",
+        "INF-010"
+      ],
+      "contract": "DC16",
+      "coverage": "reference mapping only; sleep-related reception gaps not exercised"
+    },
+    {
+      "component": "A.intent",
+      "requirements": [
+        "ACT-001",
+        "ACT-002",
+        "ACT-003",
+        "ACT-004",
+        "TIME-002"
+      ],
+      "coverage": "supported travel/listen/policy drafts only"
+    },
+    {
+      "component": "A.progress",
+      "requirements": [
+        "ACT-007",
+        "TIME-003",
+        "TIME-004",
+        "ERR-006"
+      ],
+      "coverage": "supported route-step state only"
+    },
+    {
+      "component": "A.receipt",
+      "requirements": [
+        "ACT-005",
+        "ACT-006",
+        "NAV-004"
+      ],
+      "coverage": "supported authored receipts only"
+    },
+    {
+      "component": "T.nav",
+      "requirements": [
+        "NAV-001",
+        "NAV-002"
+      ],
+      "coverage": "map/report navigation subset"
+    },
+    {
+      "component": "T.compare",
+      "requirements": [
+        "NAV-003"
+      ],
+      "coverage": "report comparison and read-only navigation subset"
+    },
+    {
+      "component": "T.expression",
+      "requirements": [
+        "EXP-003",
+        "EXP-007"
+      ],
+      "coverage": "three style candidates; rendered/accessibility/human validation not executed"
+    },
+    {
+      "component": "H.status",
+      "requirements": [
+        "TIME-001"
+      ],
+      "coverage": "authored clock projection only"
+    }
+  ],
+  "existingReferenceConnections": [
+    {
+      "document": "docs/259-r11-reference-visual-design-review.md",
+      "observations": [
+        "V06",
+        "V07",
+        "V08"
+      ],
+      "reference": "Papers, Please",
+      "applicationHypothesis": "같은 판단에 필요한 기록을 함께 읽는 영역"
+    },
+    {
+      "document": "docs/260-r11-targeted-visual-reference-convergence.md",
+      "observations": [
+        "V27"
+      ],
+      "reference": "StarCraft II reference paper image",
+      "applicationHypothesis": "현재 위치·과거 관측·미발견의 구분. 원작 전체나 고전 StarCraft 검증으로 확대하지 않음."
+    },
+    {
+      "document": "docs/260-r11-targeted-visual-reference-convergence.md",
+      "observations": [
+        "V30"
+      ],
+      "reference": "Disaster Report 4",
+      "applicationHypothesis": "지도 매체와 장소 선택 설명의 관계"
+    },
+    {
+      "document": "docs/265-war-hospital-reference-and-character-art-study.md",
+      "observations": [
+        "WH-V10",
+        "WH-V16"
+      ],
+      "reference": "War Hospital",
+      "applicationHypothesis": "지도/기록의 매체성과 별도 판단 정보 영역"
+    },
+    {
+      "document": "docs/258-r11-design-direction-and-style-taxonomy-study.md",
+      "observations": [
+        "TM04",
+        "TM05",
+        "VG01",
+        "VG02",
+        "VG03",
+        "VG06"
+      ],
+      "reference": "existing project visual research criteria",
+      "applicationHypothesis": "관측 충실성·가독성·행동 단계·동일 조건 비교"
+    }
+  ],
+  "newOriginalGameObservations": 0,
+  "userStudy": {
+    "participants": 0,
+    "status": "planned_only",
+    "tasks": [
+      "직접 확인과 전언 구별",
+      "원시각과 수신시각 찾기",
+      "정정 후에도 모르는 내용 설명",
+      "현재 위치·선택 목적지·마지막 관측 구별",
+      "경로 선택 뒤 기존 초안 식별",
+      "수락·중단·도착 변화 설명",
+      "정책과 실제 청취의 시간·전원 소비 구별"
+    ],
+    "separateOutcomes": [
+      "정답",
+      "소요시간",
+      "오류",
+      "도움 필요",
+      "미술 선호",
+      "정서적 인상"
+    ]
+  },
+  "remainingWork": [
+    "VD03 실제 브라우저·작은 화면·글자 확대·키보드 검증",
+    "VD04 인물·접촉·제안·수락·실제 인계 비교",
+    "VD05 상태·행동·결과 비교",
+    "독립 ART-A/B/C 미술 비교",
+    "R11-4 사용자 방향 선정",
+    "R11-5 표현 기준",
+    "R11-6 사용자·접근성·제작량·권리 검증"
+  ]
+}

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko" data-style="a">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>R11-3.3 · 정보와 지도 스타일 비교</title>
+<style>
+html[data-style=a]{--bg:#171b20;--surface:#20262d;--detail:#283039;--text:#f0f2f3;--muted:#b8c2cc;--line:#76838e;--radius:8px;--border:1px}
+html[data-style=b]{--bg:#23211f;--surface:#302c28;--detail:#3a342d;--text:#f4eee4;--muted:#cfc2af;--line:#93836f;--radius:2px;--border:1px}
+html[data-style=c]{--bg:#1c2120;--surface:#282f2c;--detail:#323c37;--text:#eef2ed;--muted:#bfcbc3;--line:#84988d;--radius:0px;--border:2px}
+*{box-sizing:border-box}html{--accent:#a9d4d0;--focus:#f0d48a;font:100%/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:var(--text);background:var(--bg)}body{margin:0;overflow-wrap:anywhere}main{max-width:1360px;margin:auto;padding:clamp(.75rem,2vw,1.5rem)}h1,h2,h3,p{margin:0}h1{font-size:1.5rem;line-height:1.35}h2{font-size:1.125rem;line-height:1.4}h3{font-size:1rem;line-height:1.4}button,select{font:inherit;color:var(--text);background:var(--surface);border:var(--border) solid var(--line);border-radius:var(--radius);padding:.5rem .75rem;min-width:44px;min-height:44px;max-width:100%}button{cursor:pointer;overflow-wrap:anywhere;white-space:normal}select{width:100%}button[aria-pressed=true]{box-shadow:inset 0 -3px var(--accent);border-color:var(--accent);color:var(--accent);font-weight:700}button:disabled{cursor:not-allowed;color:var(--muted);border-style:dashed}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--focus);outline-offset:3px}button.primary{border-color:var(--accent)}a{color:var(--accent)}[hidden]{display:none!important}.muted,small{font-size:.875rem;color:var(--muted)}.eyebrow{font-size:.8125rem;letter-spacing:.06em;color:var(--muted)}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.row>*{min-width:0}.researchbar{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.9rem;align-items:center}.researchbar .controls{display:flex;flex-wrap:wrap;align-items:end;gap:.65rem;min-width:0}.researchbar label{display:block;font-size:.8125rem;color:var(--muted)}.fixture-control{max-width:20rem;flex:1 1 12rem}.styles{display:flex;gap:.35rem}.styles button{padding:.45rem .7rem;min-width:44px}.frame,.panel{background:var(--surface);border:var(--border) solid var(--line);border-radius:var(--radius);min-width:0}.hero{padding:1.1rem 1.25rem;border-bottom:var(--border) solid var(--line);display:flex;justify-content:space-between;gap:1rem;align-items:center;flex-wrap:wrap}.hero-title{display:grid;gap:.25rem}.summary{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;min-width:0}.summary div{max-width:23rem}.summary dt{font-size:.8125rem;color:var(--muted)}.summary dd{font-variant-numeric:tabular-nums;font-weight:650}.summary #clock{font-size:1.5rem;line-height:1.2}.summary dl,dl{margin:0}dd{margin:0;overflow-wrap:anywhere}.worknav{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid var(--line)}.worknav button{font-weight:600}.workspace{padding:1rem}.workspace-title{margin:0 0 .8rem}.columns{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:1rem;align-items:start}.stack{display:grid;gap:1rem;min-width:0}.panel{padding:1rem;background:var(--detail)}.panel-head{display:flex;justify-content:space-between;gap:.7rem;flex-wrap:wrap;align-items:baseline;padding-bottom:.65rem;margin-bottom:.75rem;border-bottom:1px solid var(--line)}.panel>p+*,.panel>dl+*,.panel>.row+*{margin-top:.75rem}.panel h3{margin-bottom:.5rem}.facts{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);gap:.45rem .8rem;font-size:.9375rem}.facts dt{color:var(--muted)}.facts dd{font-variant-numeric:tabular-nums}.facts dd strong{font-weight:650}.block-list{display:grid;gap:.6rem;margin:0;padding:0;list-style:none}.knowledge-card{padding:.75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);min-width:0}.knowledge-card p{margin-top:.4rem}.knowledge-card header{display:flex;flex-wrap:wrap;gap:.35rem .75rem;align-items:baseline;justify-content:space-between}.tag{display:inline-block;font-size:.8125rem;line-height:1.4;border:1px solid var(--line);padding:.2rem .45rem;border-radius:2px;color:var(--muted)}.tag.current{color:var(--text);border-width:2px}.tag.past{border-style:dashed}.tag.claim{border-style:double;border-width:3px}.tag.unknown{border-style:dotted}.tag.selected{color:var(--accent);border:2px solid var(--accent)}.legend{display:flex;flex-wrap:wrap;gap:.4rem .7rem;margin:.75rem 0}.legend>span{font-size:.8125rem}.map-plane{position:relative;padding:4.5rem .8rem 4rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);isolation:isolate;min-width:0}.map-plane svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:var(--line);pointer-events:none}.map-nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));gap:1.4rem;align-items:stretch}.map-node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.8rem .45rem;background:var(--surface);min-width:0}.map-node>strong{font-size:1rem}.map-node small{font-size:.8125rem;line-height:1.4}.map-node[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px;box-shadow:none}.map-node .tag{max-width:100%}.unknown-zone{margin:1.25rem auto 0;max-width:17rem;padding:.7rem;text-align:center;border:1px dashed var(--line);background:repeating-linear-gradient(135deg,transparent 0 10px,#a9d4d010 10px 13px);font-size:.875rem}.unknown-zone strong{display:block}.route-label{position:absolute;left:.75rem;right:.75rem;text-align:center;font-size:.8125rem;line-height:1.45}.route-label.north{top:.6rem}.route-label.south{bottom:.6rem}.route-label .route-name{display:inline-block;background:var(--bg);padding:0 .4rem}.route-label .tag{background:var(--bg)}.route-label.selected{color:var(--accent)}.map-zoom{display:grid;gap:.7rem;min-height:16rem;align-content:center;padding:1rem;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);text-align:center}.map-zoom .map-node{width:min(100%,20rem);justify-self:center;min-height:7rem}.map-caption{margin:.6rem 0 0;font-size:.8125rem;color:var(--muted)}.section-gap{margin-top:1rem}.route-options{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.destination-options{display:flex;flex-wrap:wrap;gap:.5rem}.selection{padding:.7rem;margin:.75rem 0;border-left:3px solid var(--accent);background:var(--surface)}.selection .facts{font-size:.875rem}.map-report-links{display:grid;gap:.5rem}.map-report-links button{text-align:left}.progress{border:1px solid var(--line);padding:.75rem;background:var(--surface)}.progress h3{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between}.reports-layout{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.6fr);gap:1rem;align-items:start}.report-list{display:grid;gap:.5rem}.report-list h3{margin-top:.4rem}.report-list button{display:flex;flex-direction:column;gap:.2rem;align-items:flex-start;text-align:left;min-width:0}.report-list button small{font-size:.8125rem}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.8rem;min-width:0}.report-card{padding:1rem;background:var(--surface);border:var(--border) solid var(--line);border-radius:var(--radius);min-width:0}.report-card header{display:grid;gap:.3rem;padding-bottom:.6rem;margin-bottom:.75rem;border-bottom:1px solid var(--line)}.report-card h3{font-size:1.0625rem}.report-card .record-body{padding:.8rem 0 .8rem .8rem;border-left:3px solid var(--line);margin-bottom:.85rem;line-height:1.7}.report-card .facts{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);font-size:.875rem}.report-card .truth{display:flex;justify-content:space-between;gap:.5rem;margin-top:.75rem;padding-top:.6rem;border-top:1px solid var(--line);font-size:.875rem}.report-card .truth strong{font-weight:600}.compare-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.85rem}.compare-actions button{font-size:.875rem;text-align:left}.review-block{padding-top:.85rem;margin-top:.85rem;border-top:1px solid var(--line)}.review-block>.row,.review-block>p{margin-top:.6rem}.device-stats{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.65rem 0}.device-stats div{min-width:0;flex:1 1 7rem}.device-stats dt{font-size:.8125rem;color:var(--muted)}.device-stats dd{font-size:1.0625rem;font-weight:650}.device-policy{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.device-policy button{font-size:.9375rem}.device-listen{width:100%;margin-top:.8rem}.draft-panel{margin:1rem 1rem 0;padding:1rem;border:2px dashed var(--focus);background:var(--detail);border-radius:var(--radius)}.draft-panel .draft-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1rem;align-items:center}.draft-panel h2{color:var(--focus);margin-bottom:.5rem}.draft-actions{display:flex;gap:.5rem;flex-wrap:wrap}.draft-actions button{flex:1 1 8rem}.draft-guard{margin-top:.6rem;font-size:.875rem;color:var(--muted)}.feedback{border-top:1px solid var(--line);padding:.8rem 1rem}.feedback p{font-size:.875rem}.result-area{padding:0 1rem 1rem}.result-card{border:1px solid var(--line);padding:.9rem;background:var(--detail);border-radius:var(--radius)}.result-card h2{font-size:1rem;margin-bottom:.5rem}.result-card ol{margin:.5rem 0 0;padding-left:1.4rem}.result-card li{padding:.45rem 0;font-size:.875rem}.result-card details{margin-top:.5rem}.result-card time{font-variant-numeric:tabular-nums;color:var(--muted)}.foot{padding:.75rem 1rem;border-top:1px solid var(--line);font-size:.8125rem;color:var(--muted)}details.reviewer{margin-top:1rem;border:1px solid var(--line);padding:0 .85rem;border-radius:var(--radius)}summary{cursor:pointer;min-height:44px;padding:.65rem 0}details.reviewer>div{padding:0 0 .85rem}details.reviewer p+p{margin-top:.65rem}html[data-style=b] .hero{border-bottom:3px double var(--line)}html[data-style=b] .panel-head{border-bottom-style:dotted}html[data-style=b] .knowledge-card{border-bottom-width:3px}html[data-style=b] .report-card header{border-bottom-style:double;border-bottom-width:3px}html[data-style=c] .panel-head{border-bottom-width:2px}html[data-style=c] .eyebrow{letter-spacing:.08em}html[data-style=c] .knowledge-card,html[data-style=c] .progress{border-width:2px}@media(max-width:1000px){.columns,.reports-layout{grid-template-columns:minmax(0,1fr)}.reports-layout>.stack:first-child{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}.draft-panel .draft-layout{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.hero{padding:.85rem}.hero-title{width:100%}.summary{width:100%;gap:.5rem 1rem}.summary div:first-child{min-width:4rem}.summary div:nth-child(2){flex:1 1 8rem}.summary div:last-child{flex:1 1 6rem}.summary #clock{font-size:1.25rem}.worknav{padding:.65rem}.workspace{padding:.65rem}.panel{padding:.75rem}.panel-head{margin-bottom:.65rem}.researchbar{align-items:start}.researchbar .controls{width:100%;align-items:end}.researchbar .fixture-control{flex:1 1 10rem}.researchbar #reset{flex:0 1 auto}.facts,.report-card .facts{grid-template-columns:minmax(0,1fr);gap:.15rem}.facts dd{padding-bottom:.4rem}.map-nodes{gap:.85rem}.map-plane{padding:5rem .6rem 4rem}.map-node{padding:.6rem .3rem}.route-label{left:.4rem;right:.4rem}.unknown-zone{max-width:100%}.report-card{padding:.8rem}.draft-panel{margin:.65rem .65rem 0;padding:.75rem}.result-area{padding:0 .65rem .65rem}.feedback{padding:.65rem}.route-options,.device-policy{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="researchbar">
+<div><p class="eyebrow">R11 · VD03</p><p class="muted">정보·지도 표현 비교 · 연구 모형</p></div>
+<div class="controls">
+<div><span class="muted">비교 시안</span><div class="styles" id="styles" aria-label="UI 스타일"><button type="button" data-style="a" aria-pressed="true">A</button><button type="button" data-style="b" aria-pressed="false">B</button><button type="button" data-style="c" aria-pressed="false">C</button></div></div>
+<div class="fixture-control"><label for="fixture-select">연구 상황</label><select id="fixture-select"><option value="4">WF04 · 지도와 이동</option><option value="5">WF05 · 라디오와 정보</option></select></div>
+<button id="reset" type="button">상황 재시작</button>
+</div>
+</header>
+<article class="frame">
+<header class="hero">
+<div class="hero-title"><p class="eyebrow">기억한 장소와 받은 기록</p><h1>지도와 받은 정보</h1></div>
+<dl class="summary"><div><dt>작중 시각</dt><dd id="clock">08:40</dd></div><div><dt>현재 위치 / 마지막 확인</dt><dd id="location"></dd></div><div><dt>개인 수신 기록</dt><dd id="report-count"></dd></div></dl>
+</header>
+<nav class="worknav" aria-label="작업 공간"><button id="nav-map" type="button" data-action="nav" data-screen="M" data-key="nav-map">지도 · 이동</button><button id="nav-reports" type="button" data-action="nav" data-screen="N" data-key="nav-reports">받은 정보 · 라디오</button></nav>
+<section id="draft" class="draft-panel" aria-labelledby="draft-heading" hidden></section>
+<div id="workspace" class="workspace"></div>
+<div class="feedback"><p id="message" role="status" aria-live="polite" aria-atomic="true"></p></div>
+<div id="receipts" class="result-area"></div>
+<footer class="foot">고정된 가상 상황을 비교하는 연구 화면입니다. 지도는 합성 개념도이며 실제 지리나 대피 경로가 아닙니다. 명시한 실행만 작성 결과를 재생합니다.</footer>
+</article>
+<details class="reviewer"><summary>검토자용 · 비교 기준과 범위</summary><div class="muted"><p>UI-A 절제된 디지털 · UI-B 생활 기록 · UI-C 현장 매뉴얼. 정보·기능·배치를 고정하고 표면과 윤곽을 비교합니다. 스타일 전환은 기존 초안과 작중 상태를 유지합니다. 독립 과제는 상황 재시작을 사용합니다.</p><p>지도 선택·확대, 기록 열람·비교·검토 표지는 새 관측이나 실제 청취가 아닙니다. 전언·정정 주장은 원문과 시각을 남기며 현재의 진위를 확정하지 않습니다. 미발견·미확인은 확인된 부재와 다릅니다.</p><p>WF04/05의 기존 작성 모형을 재사용합니다. 원작 플레이, 실제 경로 계산·라디오 송수신·자산 이전·자유 대화·자동 청취는 수행하지 않습니다. 참가자 응답을 저장하거나 전송하지 않습니다. ?order=BCA 등 여섯 노출 순서와 ?fixture=5를 사용할 수 있습니다.</p><p><a href="index.html">VD01 장소 비교</a> · <a href="inventory.html">VD02 인벤토리 비교</a> · <a href="../../266-r11-information-map-style-comparison.md">연구 명세</a></p></div></details>
+</main>
+<script>
+function wireframeModel(){
+  "use strict";
+  const names={E:"회차 선택",P:"초기 준비",L:"현재 장소",M:"지도·이동",K:"개인 상태",I:"소지품",N:"통신·정보",C:"인물·관계",W:"종료·복기",X:"설정"};
+  const fixtureNames=["새 회차·준비","현재 장소·상태","인벤토리·활용","지도·이동·시설","라디오·정보","NPC·거래","종료·재도전","설정·오류"];
+  const tasks=["지역과 가방을 선택하고 준비품 배치를 검토합니다. 시작 수락 전에 실제 회차는 없습니다.","현재 장소의 물품과 개인 상태, 사용 조건을 비교합니다. 지원 예시 휴식의 결과를 확인할 수 있습니다.","물품을 선택한 뒤 빈 칸을 지정하고 초안 확정/취소를 비교합니다. 예약 물품과 실제 자유량도 확인합니다.","오래된 시설 보고를 읽고 경로를 계획합니다. 출발·중단·대체 경로·도착의 실제 예시를 구분합니다.","가동 정책을 선택하고 별도의 수동 확인 요청을 보냅니다. 실제 소모와 받은 방송만 확인합니다.","작성형 대화와 거래 제안을 검토합니다. 합의만으로 자산이 바뀌지 않는지 확인합니다.","이미 종료된 회차의 원인과 질문형 힌트를 확인하고 독립 새 회차를 선택합니다.","배치 초안을 보존한 채 설정에 접근하고, 접수 거절/결과 조회를 확인합니다."];
+  const catalog={
+    water:{name:"물병",w:1,h:2,mass:.45,detail:"내용물 300mL / 용기 명목 500mL · 이용 조건 미평가"},
+    food:{name:"통조림",w:2,h:1,mass:.35,detail:"밀봉 · 보관 이력 일부 미확인"},
+    cloth:{name:"접은 천",w:2,h:1,mass:.2,detail:"건조 관측 · 현재 자유 사용 가능"},
+    radio:{name:"수신기",w:2,h:2,mass:.4,detail:"수신 전용 · 전원 3/4 (데모 단위)"},
+    book:{name:"수첩",w:1,h:2,mass:.15,detail:"기록 매체 · 이미 읽은 내용과 물리 소유 분리"},
+    tin:{name:"빈 용기",w:1,h:1,mass:.08,detail:"내용물 없음 · 용기 자체는 존재"},
+    spare:{name:"보조 전지",w:1,h:1,mass:.09,detail:"실제 작업 예약 상태 · 자유 사용 불가"}
+  };
+  const prepPrice={water:20,food:25,cloth:10,radio:35,book:10,tin:5,spare:10};
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const bagSpec={small:{name:"천 배낭",w:5,h:4,mass:.4,limit:2.0},large:{name:"여행용 배낭",w:6,h:4,mass:.7,limit:3.0}};
+  const newWorld=()=>({minutes:520,place:"임시 거처",waterNeed:"갈증",fatigue:"피로",bag:"large",items:[{id:"water",x:0,y:0},{id:"food",x:1,y:0},{id:"cloth",x:1,y:1},{id:"radio",x:3,y:0},{id:"book",x:0,y:2},{id:"spare",x:5,y:0,reserved:true}],shelf:["tin"],npcTin:false,northBlocked:false,observations:[{key:"임시 거처",at:"08:40",note:"시작 위치의 현장 관측"}],battery:3,policy:"수동 확인",reports:[{id:"r1",title:"시설 운영 안내",topic:"공동시설",source:"수신한 방송",origin:"07:20",received:"07:45",body:"공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."},{id:"r2",title:"이웃의 전언",topic:"공동시설",source:"직접 대화",origin:"시각 미상",received:"08:05",body:"공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."}],journey:"idle",destination:null,route:"북쪽 연결",travelElapsed:0,offer:"none",contact:true,lastContact:{at:"08:40",place:"임시 거처",note:"시작 시 작성 접촉 관측"},receipts:[],ended:false,runId:1});
+  const firstScreen=(layout,peer)=>layout==="B"?"M":layout==="C"?peer:"L";
+  function initial(fixture=1,layout="A",peer="L",grouping="balanced"){
+    const n=Math.max(1,Math.min(8,Number(fixture)||1)),w=newWorld();
+    const phase=n===1?"pre":n===7?"ended":"active";
+    if(n===6){w.shelf=[];w.npcTin=true;}
+    if(phase==="ended"){w.ended=true;w.place="임시 거처";w.receipts=[{kind:"종료",text:"작성된 실제 회차 종료 예시: 회차 종료가 확정됨. 세부 원인은 기록에서 확인되지 않음.",at:clock(w.minutes),id:1}];}
+    return {fixture:n,layout,peer,grouping:["balanced","compact","specialized"].includes(grouping)?grouping:"balanced",subView:{I:"base",C:"base"},gridFocus:{P:{x:0,y:0},I:{x:0,y:0}},phase,screen:phase==="pre"?"E":phase==="ended"?"W":firstScreen(layout,peer),world:w,setup:{region:"가상 주거지",season:"겨울",actor:"가상 민간인",bag:"large",items:[{id:"water",x:0,y:0},{id:"food",x:1,y:0},{id:"cloth",x:1,y:1}]},draft:null,selected:"water",report:"r1",compareReport:null,historyExpanded:false,detailViews:{},detailOpen:{},researchOpen:{},reportReturn:null,returnFocus:null,prepCompare:false,prepPolicy:"fixed",placeScope:"현장",mapScope:"전체",reportMode:"수신 순서",reportReview:{},shareReview:null,dialoguePreview:null,dialogueSeq:0,contactHistoryOpen:false,target:"공동시설",route:"북쪽 연결",policy:"수동 확인",settings:{large:false,mute:false},returnScreen:null,message:"연구용 고정 상황입니다. 화면을 열어도 작중 상태는 바뀌지 않습니다.",requestSeq:0};
+  }
+  const mass=(items,bag)=>items.reduce((n,i)=>n+catalog[i.id].mass,bagSpec[bag].mass);
+  const cost=items=>items.reduce((n,i)=>n+prepPrice[i.id],0);
+  const accessibleShelf=w=>w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted"?w.shelf:[];
+  const validContact=w=>w.contact&&w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted";
+  function validPlacement(items,bag,id,x,y){
+    const spec=bagSpec[bag],item=catalog[id];
+    if(!item||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+item.w>spec.w||y+item.h>spec.h)return false;
+    return !items.some(i=>i.id!==id&&x<i.x+catalog[i.id].w&&x+item.w>i.x&&y<i.y+catalog[i.id].h&&y+item.h>i.y);
+  }
+  const validBag=(items,bag)=>items.every(i=>validPlacement(items,bag,i.id,i.x,i.y))&&mass(items,bag)<=bagSpec[bag].limit+1e-9;
+  function findSpace(items,bag,id){
+    const b=bagSpec[bag];
+    for(let y=0;y<b.h;y++)for(let x=0;x<b.w;x++)if(validPlacement(items,bag,id,x,y))return {id,x,y};
+    return null;
+  }
+  function reduce(old,evt){
+    if(evt.type==="reset")return initial(evt.fixture??old.fixture,evt.layout??old.layout,evt.peer??old.peer,evt.grouping??old.grouping);
+    const s=clone(old),w=s.world;
+    const msg=t=>s.message=t;
+    const receipt=(kind,t)=>{s.requestSeq++;w.receipts.push({kind,text:t,at:clock(w.minutes),id:s.requestSeq});msg(kind+" — "+t);};
+    const isActive=()=>s.phase==="active";
+    const pre=()=>s.phase==="pre";
+    const allowed=()=>pre()?["E","P","X"]:s.phase==="ended"?["W","X"]:["L","M","K","I","N","C","X"];
+    const activeScreen=screen=>isActive()&&s.screen===screen;
+    const specialized=s.grouping==="specialized",special=owner=>specialized&&s.subView[owner]==="detail";
+    const contactWork=()=>!specialized||special("C"),inventoryGrid=()=>!special("I");
+    const activeGrid=()=>pre()&&s.screen==="P"||activeScreen("I")&&inventoryGrid();
+    const gridPoint=(x,y)=>{const b=bagSpec[pre()?s.setup.bag:w.bag];return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<b.w&&y<b.h;};
+    const researchCasesVisible=()=>!specialized||s.screen==="I"&&special("I")||s.screen==="C"&&!special("C")||!["I","C"].includes(s.screen);
+    const edit=(kind,detail={})=>{if(s.draft&&s.draft.kind!==kind){msg("기존 초안을 먼저 확정하거나 취소하세요. 기존 초안은 유지됩니다.");return false;}s.draft={kind,screen:s.screen,...detail};msg("미확정 초안 · 실제 상태는 그대로입니다.");return true;};
+    const blocked=()=>msg("현재 단계 또는 알려진 조건에서는 이 조작을 적용하지 않습니다.");
+    switch(evt.type){
+      case "specialView":
+        if(isActive()&&specialized&&["I","C"].includes(s.screen)&&["base","detail"].includes(evt.value)){s.subView[s.screen]=evt.value;if(s.screen==="I"&&evt.value==="detail")s.researchOpen.I=true;msg("세분 작업면 전환 · 실제 상태/대상/초안 불변");}else blocked();break;
+      case "draftReturn":
+        if(isActive()&&specialized&&s.draft&&["place","offer","handover"].includes(s.draft.kind)){
+          const owner=s.draft.kind==="place"?"I":"C";s.screen=owner;s.subView[owner]=owner==="I"?"base":"detail";s.reportReturn=null;s.returnScreen=null;s.returnFocus=null;msg("확정할 원래 작업면 복귀 · 실제 상태/초안 불변");
+        }else blocked();break;
+      case "nav":
+        if(!allowed().includes(evt.screen))return old;
+        if(evt.screen==="X"&&s.screen!=="X"){s.returnScreen=s.screen;s.returnFocus=evt.originKey||null;}
+        else if(s.screen==="X"&&evt.screen!=="X"){if(s.returnScreen==="N"&&evt.screen!=="N")s.reportReturn=null;s.returnScreen=null;s.returnFocus=null;}
+        if(s.screen==="N"&&!["N","X"].includes(evt.screen))s.reportReturn=null;
+        s.screen=evt.screen;msg("화면 조회 · 실제 상태와 기존 초안 유지");break;
+      case "back":
+        if(s.screen==="X"&&s.returnScreen&&allowed().includes(s.returnScreen)){s.screen=s.returnScreen;s.returnScreen=null;s.returnFocus=null;msg("호출한 작업 맥락으로 복귀");}
+        break;
+      case "setting":
+        if(s.screen!=="X")return old;
+        if(evt.key==="large"||evt.key==="mute"){s.settings[evt.key]=!s.settings[evt.key];msg("표현 설정만 변경되었습니다.");}break;
+      case "setup":
+        if(!pre()||s.screen!=="E")return old;
+        if(evt.key==="region"&&["가상 주거지","가상 읍면"].includes(evt.value)||evt.key==="season"&&["겨울","여름"].includes(evt.value)||evt.key==="actor"&&["가상 민간인","가상 기술직"].includes(evt.value))s.setup[evt.key]=evt.value;
+        msg("준비 조건 초안 · 아직 회차가 생성되지 않았습니다.");break;
+      case "bag":
+        if(!pre()||s.screen!=="P"||!bagSpec[evt.value])return old;
+        if(!validBag(s.setup.items,evt.value)){msg("가방 변경 불가: 현재 배치/질량 제약을 먼저 해결하세요.");break;}
+        s.setup.bag=evt.value;const b=bagSpec[evt.value],p=s.gridFocus.P;s.gridFocus.P={x:Math.min(p.x,b.w-1),y:Math.min(p.y,b.h-1)};msg("준비 가방 초안만 변경되었습니다.");break;
+      case "prepToggle":{
+        if(!pre()||s.screen!=="P"||!catalog[evt.id])return old;
+        const list=s.setup.items;
+        if(list.some(x=>x.id===evt.id)){s.setup.items=list.filter(x=>x.id!==evt.id);msg("준비 선택에서 제외했습니다.");break;}
+        const pos=findSpace(list,s.setup.bag,evt.id);
+        if(!pos||cost(list)+prepPrice[evt.id]>100||mass([...list,pos],s.setup.bag)>bagSpec[s.setup.bag].limit+1e-9){msg("준비 초안에 추가할 수 없습니다. 예산·공간·질량을 각각 확인하세요.");break;}
+        list.push(pos);msg("준비 후보를 배치했습니다. 실제 지급 전입니다.");break;}
+      case "select":
+        if(!((pre()&&s.screen==="P")||activeScreen("I")&&inventoryGrid()))return old;
+        if(catalog[evt.id]){s.selected=evt.id;msg("대상 조회 · 실제 위치와 기존 초안은 유지됩니다.");}break;
+      case "gridFocus":
+        if(activeGrid()&&gridPoint(evt.x,evt.y))s.gridFocus[s.screen]={x:evt.x,y:evt.y};
+        else return old;
+        break;
+      case "cell":{
+        if(!activeGrid()||!gridPoint(evt.x,evt.y))return old;
+        s.gridFocus[s.screen]={x:evt.x,y:evt.y};
+        const list=pre()?s.setup.items:w.items,bag=pre()?s.setup.bag:w.bag;
+        const item=list.find(i=>i.id===s.selected);
+        if(pre()&&!item||!pre()&&!item&&!accessibleShelf(w).includes(s.selected)||item?.reserved){msg("현재 선택 대상은 이 배치 작업의 자유 대상이 아닙니다.");break;}
+        const shapeOK=validPlacement(list,bag,s.selected,evt.x,evt.y), next=list.filter(i=>i.id!==s.selected).concat({id:s.selected,x:evt.x,y:evt.y});const massOK=mass(next,bag)<=bagSpec[bag].limit+1e-9;
+        if(edit(pre()?"prepPlace":"place",{id:s.selected,x:evt.x,y:evt.y,valid:shapeOK&&massOK,reason:!shapeOK?"경계 또는 기존 점유 충돌":!massOK?"가방 질량 한도 초과":"배치 후보 유효"})&&!(shapeOK&&massOK))msg("배치 초안 불가: "+s.draft.reason);break;}
+      case "cancel":
+        s.draft=null;s.policy=w.policy;msg("미확정 선택 취소 · 실제 위치·시간·자원 불변");break;
+      case "startDraft":if(pre()&&s.screen==="P")edit("start");else blocked();break;
+      case "restDraft":if(isActive()&&["L","K"].includes(s.screen)&&w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted")edit("rest");else blocked();break;
+      case "target":if(activeScreen("M")){if(!["공동시설","임시 거처"].includes(evt.value))return old;s.target=evt.value;msg("목적지 조회/선택 · 기존 확정 경로와 초안은 그대로입니다. 새 출발 초안으로 수정할 수 있습니다.");}break;
+      case "route":if(activeScreen("M")&&["북쪽 연결","남쪽 연결"].includes(evt.value)){s.route=evt.value;msg("경로 비교 · 기존 출발 초안은 명시적으로 수정할 때까지 유지됩니다.");}break;
+      case "travelDraft":
+        if(activeScreen("M")&&w.journey!=="moving"&&s.target!==w.place&&!(w.northBlocked&&s.route==="북쪽 연결"))edit("travel",{target:s.target,route:s.route});else blocked();break;
+      case "travelStep":
+        if(activeScreen("M")&&w.journey==="moving"){
+          w.minutes+=10;w.travelElapsed=(w.travelElapsed||0)+10;
+          if(w.route==="북쪽 연결"){w.northBlocked=true;w.place="이동 구간";w.journey="interrupted";w.observations.push({key:"북쪽 연결",at:clock(w.minutes),note:"현장에서 통행 제한 관측 · 도착하지 않음"});receipt("실제 중단 예시","10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.");}
+          else{w.place=w.destination;w.journey="arrived";w.observations.push({key:w.place,at:clock(w.minutes),note:"도착 확인 · 내부/이용 조건 미확인"});receipt("실제 도착 예시","10분 경과. "+w.place+" 도착. 시설 이용·자산 지급은 성립하지 않았습니다.");}
+        }else blocked();break;
+      case "report":
+        if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)){s.report=evt.id;if(s.compareReport===evt.id)s.compareReport=null;msg("기존 보고 열람 · 새 수신 없음");}break;
+      case "compareReport":if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)&&evt.id!==s.report){s.compareReport=s.compareReport===evt.id?null:evt.id;msg("이미 수신한 기록 비교 · 새 수신/작중 시간 없음");}break;
+      case "clearCompare":s.compareReport=null;msg("비교 닫기 · 기존 기록 유지");break;
+      case "mapScope":if(activeScreen("M")&&["전체","목적지 확대"].includes(evt.value)){s.mapScope=evt.value;msg("지도 조회 범위 변경 · 발견/위치/시간 불변");}break;
+      case "reportMode":if(activeScreen("N")&&["수신 순서","주제별"].includes(evt.value)){s.reportMode=evt.value;msg("기존 수신 기록의 분류만 변경");}break;
+      case "inspectReport":if(isActive()&&["L","M","N"].includes(s.screen)&&w.reports.some(r=>r.id===evt.id)){if(s.screen!=="N")s.reportReturn={screen:s.screen,key:evt.originKey||null};s.screen="N";s.report=evt.id;if(s.compareReport===evt.id)s.compareReport=null;msg("기존 보고 직접 열람 · 새 수신/작중 시간 없음");}break;
+      case "reportBack":if(activeScreen("N")&&s.reportReturn&&["L","M"].includes(s.reportReturn.screen)){s.screen=s.reportReturn.screen;s.reportReturn=null;msg("보고를 호출한 작업으로 복귀 · 실제 상태와 초안 불변");}break;
+      case "researchToggle":if(isActive()&&["L","M","K","I","N","C"].includes(s.screen)){s.researchOpen[s.screen]=!s.researchOpen[s.screen];msg("독립 연구 사례 표시만 변경 · 실제 회차 불변");}break;
+      case "reviewReport":if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)&&["보류","재검토","미표시"].includes(evt.value)){if(evt.value==="미표시")delete s.reportReview[evt.id];else s.reportReview[evt.id]=evt.value;msg("화면 검토 표지만 변경 · 실제 수신/믿음/작중 행동 불변");}break;
+      case "shareReview":if(activeScreen("N")&&validContact(w)&&w.reports.some(r=>r.id===evt.id)){s.shareReview={id:evt.id,target:"가상 이웃",channel:"직접 대화",status:"검토만"};msg("받은 기록의 전달 후보 검토 · 실제 발화/수신/이전 없음");}else blocked();break;
+      case "shareClose":if(activeScreen("N")){s.shareReview=null;msg("전달 검토 닫기 · 실제 발화 없음");}break;
+      case "dialogueSelect":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&["KD03","KD04","KD05","KD06","KD07","KD09","KD10","P-context"].includes(evt.id)){s.dialogueSeq++;s.dialoguePreview={id:evt.id,status:"selected",token:s.dialogueSeq};msg("작성 입력 사례 선택 · 실제 자연어 추론/발화 없음");}else blocked();break;
+      case "dialogueBegin":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&s.dialoguePreview?.status==="selected"){s.dialoguePreview.status="reviewing";msg("추론 대기 화면의 작성 모형 · 실제 작중 시간 없음");}else blocked();break;
+      case "dialogueResult":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&s.dialoguePreview?.status==="reviewing"&&String(s.dialoguePreview.token)===String(evt.token)){s.dialoguePreview.status="reviewed";msg("사전 작성 해석 결과 조회 · 실제 모델/발화/실행 없음");}else blocked();break;
+      case "dialogueFallback":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&["selected","reviewing","reviewed"].includes(s.dialoguePreview?.status)){s.dialoguePreview.status="fallback";msg("작성형 경로로 전환 · 미확정 해석의 실제 효과 없음");}else blocked();break;
+      case "dialogueCancel":if(activeScreen("C")){s.dialoguePreview=null;msg("미확정 대화 검토 취소 · 실제 시간/관계/자산 불변");}break;
+      case "contactHistory":if(activeScreen("C")){s.contactHistoryOpen=!s.contactHistoryOpen;msg("기존 접촉·교환 결과 조회 · 재실행 없음");}break;
+      case "prepCompare":if(pre()&&s.screen==="P"){s.prepCompare=!s.prepCompare;msg("초기 준비 정책 비교 · 실제 후보/예산/회차 불변");}break;
+      case "prepPolicy":if(pre()&&s.screen==="P"&&s.prepCompare&&["fixed","bounded"].includes(evt.value)){s.prepPolicy=evt.value;msg("과거 작성 비교 정책 조회 · 재추첨 미실행");}break;
+      case "placeScope":if(activeScreen("L")&&["현장","관측 이력"].includes(evt.value)){s.placeScope=evt.value;msg("실제 기존 관측의 조회 범위 선택 · 조사/자산 지급 없음");}break;
+      case "detailOpen":{const owners={"purpose":"I","work":"I","vehicle":"M","service":"L","people":"C","contents":"I","equipment":"I","health":"K","relations":"C","care":"C","society":"C","transferSocial":"C","comms":"N","infoSources":"N","shelter":"L","environment":"L","nature":"L","mobility":"M","loss":"I"};if(isActive()&&researchCasesVisible()&&s.researchOpen[s.screen]&&owners[evt.group]===s.screen){s.detailOpen[s.screen]=s.detailOpen[s.screen]===evt.group?null:evt.group;msg("독립 연구 사례 열람 · 현재 회차 상태 불변");}break;}
+      case "detailView":{
+        const groups={"purpose":["I",3],"work":["I",4],"vehicle":["M",4],"service":["L",3],"people":["C",4],"contents":["I",5],"equipment":["I",4],"health":["K",3],"relations":["C",4],"care":["C",4],"society":["C",6],"transferSocial":["C",3],"comms":["N",4],"infoSources":["N",3],"shelter":["L",4],"environment":["L",4],"nature":["L",4],"mobility":["M",4],"loss":["I",4]};const g=groups[evt.group],i=Number(evt.value);
+        if(isActive()&&researchCasesVisible()&&s.researchOpen[s.screen]&&g&&s.screen===g[0]&&s.detailOpen[s.screen]===evt.group&&Number.isInteger(i)&&i>=0&&i<g[1]){s.detailViews={...s.detailViews,[evt.group]:i};msg("독립 작성 사례 기록 비교 · 실제 회차 상태/초안/시각/재고 불변");}
+        break;}
+      case "toggleHistory":if(!pre()){s.historyExpanded=!s.historyExpanded;msg("확정 결과 이력 조회 · 재실행 없음");}break;
+      case "policy":if(activeScreen("N")&&["수동 확인","미사용"].includes(evt.value)&&w.items.some(i=>i.id==="radio")){if(edit("policy",{value:evt.value}))s.policy=evt.value;}break;
+      case "listenDraft":if(activeScreen("N")&&w.policy==="수동 확인"&&w.battery>0&&w.items.some(i=>i.id==="radio"))edit("listen");else blocked();break;
+      case "talk":if(activeScreen("C")&&contactWork()&&validContact(w)){msg("작성형 대화 미리보기 (실제 발화/비용 없음): “지금은 이야기할 수 있어요. 교환은 조건을 확인해야 합니다.” 실제 물품 이전 없음.");}else blocked();break;
+      case "offerDraft":if(activeScreen("C")&&contactWork()&&validContact(w)&&w.npcTin&&w.offer==="none"&&w.items.some(i=>i.id==="cloth"&&!i.reserved)&&!w.items.some(i=>i.id==="tin"))edit("offer");else blocked();break;
+      case "handoverDraft":if(activeScreen("C")&&contactWork()&&validContact(w)&&w.npcTin&&w.offer==="accepted")edit("handover");else blocked();break;
+      case "leaveContact":if(activeScreen("C")&&contactWork()&&validContact(w)){w.lastContact={at:clock(w.minutes),place:w.place,note:"상대가 자리를 떠나는 것을 관측"};w.contact=false;s.dialoguePreview=null;s.shareReview=null;if(w.offer==="accepted")w.offer="expired";receipt("접촉 종료 예시","상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.");}break;
+      case "retry":
+        if(s.phase!=="ended"||s.screen!=="W")return old;
+        {const next=initial(1,s.layout,s.peer,s.grouping);next.world.runId=w.runId+1;next.fixture=s.fixture;next.message="새 회차 준비입니다. 종료 회차의 지식·자산·기록을 이월하지 않습니다.";return next;}
+      case "forfeitDraft":if(activeScreen("X"))edit("forfeit");else blocked();break;
+      case "errorExample":
+        if(isActive()&&s.fixture===8&&s.screen==="X"){receipt("접수 거절 예시","관련 조건 재검수가 필요합니다. 실제 시간·자산은 변경되지 않았습니다.");}else blocked();break;
+      case "confirm":{
+        const d=s.draft;if(!d){blocked();break;}
+        const domain={prepPlace:["P","pre"],start:["P","pre"],place:["I","active"],rest:[s.screen,"active"],travel:["M","active"],policy:["N","active"],listen:["N","active"],offer:["C","active"],handover:["C","active"],forfeit:["X","active"]}[d.kind];
+        if(!domain||s.screen!==domain[0]||s.phase!==domain[1]||d.kind==="rest"&&!["L","K"].includes(s.screen)){blocked();break;}
+        if(d.kind==="place"&&!inventoryGrid()||["offer","handover"].includes(d.kind)&&!contactWork()){msg("확정할 원래 작업면으로 돌아가세요. 실제 상태는 불변입니다.");break;}
+        if(d.kind==="prepPlace"||d.kind==="place"){
+          const list=pre()?s.setup.items:w.items,bag=pre()?s.setup.bag:w.bag,item=list.find(i=>i.id===d.id);
+          if(!validPlacement(list,bag,d.id,d.x,d.y)||item?.reserved||!item&&(pre()||!accessibleShelf(w).includes(d.id))){msg("배치 거절 · 기존 물품은 유지됩니다.");break;}
+          const next=list.filter(i=>i.id!==d.id).concat({...item,id:d.id,x:d.x,y:d.y});
+          if(!validBag(next,bag)){msg("배치 거절 · 현재 공간/질량 제약 불충족");break;}
+          if(pre()){s.setup.items=next;msg("준비 초안 배치만 반영했습니다.");}
+          else{w.items=next;w.shelf=w.shelf.filter(id=>id!==d.id);receipt("실제 이전 예시",catalog[d.id].name+"의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.");}
+        }else if(d.kind==="start"){
+          if(!validBag(s.setup.items,s.setup.bag)||cost(s.setup.items)>100||s.setup.items.length===0){msg("시작 거절 예시: 유효한 준비 구성을 확인하세요. 실제 회차는 시작되지 않았습니다.");break;}
+          const id=w.runId,fresh=newWorld();fresh.runId=id;fresh.bag=s.setup.bag;fresh.items=clone(s.setup.items);fresh.shelf=fresh.items.some(i=>i.id==="tin")?[]:["tin"];fresh.reports=[];fresh.battery=fresh.items.some(i=>i.id==="radio")?3:0;fresh.region=s.setup.region;fresh.season=s.setup.season;fresh.actor=s.setup.actor;fresh.receipts=[{kind:"실제 시작 예시",text:"준비 초안에서 새 회차가 확정되었습니다.",at:clock(fresh.minutes),id:1}];s.requestSeq=1;s.compareReport=null;s.historyExpanded=false;
+          s.world=fresh;s.phase="active";s.screen=firstScreen(s.layout,s.peer);s.reportReturn=null;s.returnFocus=null;s.researchOpen={};s.selected=fresh.items[0]?.id??"water";msg("실제 시작 예시 · "+fresh.region+" / "+fresh.season+" (회차 중 고정)");
+        }else if(d.kind==="rest"){
+          if(w.place!=="임시 거처"||w.journey==="moving"||w.journey==="interrupted"){blocked();break;}w.minutes+=20;w.fatigue="부담 완화 관측";receipt("실제 휴식 예시","20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.");
+        }else if(d.kind==="travel"){
+          if(w.journey==="moving"||d.target===w.place||w.northBlocked&&d.route==="북쪽 연결"){blocked();break;}
+          w.journey="moving";w.destination=d.target;w.route=d.route;w.travelElapsed=0;if(w.contact)w.lastContact={at:clock(w.minutes),place:w.place,note:"출발 전 마지막 유효 접촉"};w.contact=false;s.dialoguePreview=null;s.shareReview=null;if(w.offer==="accepted")w.offer="expired";receipt("출발 요청 수락 예시","목적지 "+d.target+" · 아직 도착하지 않았습니다.");
+        }else if(d.kind==="policy"){
+          if(!w.items.some(i=>i.id==="radio")){blocked();break;}w.policy=d.value;s.policy=w.policy;receipt("운용 정책 변경 예시","정책: "+w.policy+". 아직 가동·소비·수신이 발생하지 않았습니다.");
+        }else if(d.kind==="listen"){
+          if(w.policy!=="수동 확인"||w.battery<=0||!w.items.some(i=>i.id==="radio")){blocked();break;}
+          w.minutes+=5;w.battery--;const id="r"+(w.reports.length+10);
+          const correction=s.fixture===5&&w.reports.some(r=>r.id==="r1")&&w.reports.some(r=>r.source==="실제 수신 예시")&&!w.reports.some(r=>r.corrects==="r1");
+          w.reports.push(correction?{id,title:"시설 안내 정정 조각",topic:"공동시설",source:"실제 수신 예시",origin:"미상",received:clock(w.minutes),body:"이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",corrects:"r1"}:{id,title:"추가 수신 조각",topic:"대상 미확인",source:"실제 수신 예시",origin:"미상",received:clock(w.minutes),body:"“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."});s.report=id;receipt("실제 청취 예시","5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.");
+        }else if(d.kind==="offer"){
+          if(!validContact(w)||!w.npcTin||w.offer!=="none"||!w.items.some(i=>i.id==="cloth"&&!i.reserved)||w.items.some(i=>i.id==="tin")){blocked();break;}w.offer="accepted";w.lastContact={at:clock(w.minutes),place:w.place,note:"실제 교환 응답을 관측"};receipt("상대 응답 예시","접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.");
+        }else if(d.kind==="handover"){
+          const cloth=w.items.find(i=>i.id==="cloth"&&!i.reserved),rest=w.items.filter(i=>i.id!=="cloth"),pos=findSpace(rest,w.bag,"tin");
+          if(!validContact(w)||!w.npcTin||w.offer!=="accepted"||!cloth||w.items.some(i=>i.id==="tin")||!pos||!validBag([...rest,pos],w.bag)){if(!validContact(w)){msg("유효 접촉 종료 · 실제 인계 요청을 실행하지 않았습니다.");break;}receipt("거래 불성립 예시","실제 양측 자산은 변경되지 않았습니다.");s.draft=null;break;}
+          w.items=[...rest,pos];w.npcTin=false;w.offer="done";w.lastContact={at:clock(w.minutes),place:w.place,note:"실제 교환 인계 확인"};receipt("실제 인계 예시","접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.");
+        }else if(d.kind==="forfeit"){
+          w.ended=true;s.phase="ended";s.screen="W";s.returnScreen=null;s.returnFocus=null;s.reportReturn=null;s.dialoguePreview=null;s.shareReview=null;receipt("실제 종료 예시","명시 포기 요청의 종료 결과입니다. 활성 회차 재개 없음.");
+        }
+        s.draft=null;break;}
+      case "readReceipt":if(!pre()&&w.receipts.length)s.historyExpanded=true;msg(w.receipts.length?"기존 결과 재조회 · 재실행하지 않습니다.":"아직 확정된 결과가 없습니다.");break;
+      default:return old;
+    }
+    return s;
+  }
+  function clock(minutes){return String(Math.floor(minutes/60)%24).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0");}
+  return {names,fixtureNames,tasks,catalog,prepPrice,bagSpec,initial,reduce,mass,cost,validPlacement,validBag,clock,accessibleShelf,validContact};
+}
+(function informationMapApp(){
+"use strict";
+const M=wireframeModel();
+const clone=x=>JSON.parse(JSON.stringify(x));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const order=/^(ABC|ACB|BAC|BCA|CAB|CBA)$/.test(params.get("order")||"")?params.get("order"):"ABC";
+let style=order[0].toLowerCase();
+let state;
+const workspace=$("workspace");
+function start(fixture){const f=Number(fixture)===5?5:4;return M.reduce(M.initial(f,"A","L","balanced"),{type:"nav",screen:f===5?"N":"M"});}
+function attr(name,value){return value==null?"":' '+name+'="'+esc(value)+'"';}
+function button(label,type,params={},opts={}){
+ const key=opts.key||[type,params.id||"",params.value||"",params.screen||""].join(":");
+ return '<button type="button" data-action="'+esc(type)+'" data-key="'+esc(key)+'"'+Object.entries(params).map(([k,v])=>attr("data-"+k,v)).join("")+attr("id",opts.id)+(opts.disabled?" disabled":"")+(opts.pressed!==undefined?' aria-pressed="'+Boolean(opts.pressed)+'"':"")+(opts.primary?' class="primary"':"")+'>'+label+'</button>';
+}
+function facts(rows){return '<dl class="facts">'+rows.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+v+'</dd>').join("")+'</dl>';}
+function options(type,values,current,prefix){return values.map((v,i)=>button(esc(v),type,{value:v},{pressed:current===v,key:prefix+"-"+i,id:prefix+"-"+i})).join("");}
+function latest(key){return [...state.world.observations].reverse().find(o=>o.key===key);}
+function atPlace(key){const w=state.world;return w.place===key&&w.journey!=="moving"&&w.journey!=="interrupted";}
+function locationText(){const w=state.world;return w.journey==="moving"?"이동 중 · 마지막 확인: "+w.place:w.place==="이동 구간"?"이동 구간 · 세부 위치 미확인":w.place;}
+function knownRecord(key){
+ const o=latest(key),now=atPlace(key);
+ return {tag:now?"현재 위치":o?"과거 관측":"직접 관측 없음",kind:now?"current":o?"past":"unknown",line:o?o.at+" · "+o.note:"현재 상태 미확인"};
+}
+function node(key,id){
+ const r=knownRecord(key),selected=state.target===key;
+ const label='<strong>'+esc(key)+'</strong><span class="tag '+r.kind+'">'+esc(r.tag)+'</span><small>'+esc(latest(key)?.at?latest(key).at+" 마지막 관측":"직접 관측 기록 없음")+'</small>'+(selected?'<span class="tag selected">선택 목적지</span>':"");
+ return button(label,"target",{value:key},{id,key:id,pressed:selected}).replace('<button ','<button class="map-node" ');
+}
+function routeLabel(name,cls){
+ const chosen=state.route===name,observed=name==="북쪽 연결"?latest("북쪽 연결"):null;
+ return '<div class="route-label '+cls+(chosen?" selected":"")+'"><span class="route-name">'+esc(name)+'</span> '+(chosen?'<span class="tag selected">선택</span>':"")+'<br><span class="route-name">'+esc(observed?observed.at+" 통행 제한 관측":"통행 상태 미확인")+'</span></div>';
+}
+function mapGraphic(){
+ if(state.mapScope==="목적지 확대"){
+  const r=knownRecord(state.target);
+  return '<div class="map-zoom" id="map-diagram" data-scope="목적지 확대"><p class="eyebrow">선택 목적지 확대</p>'+node(state.target,"map-target-zoom")+'<p class="muted">'+esc(r.line)+'</p><p class="muted">같은 관측 기록의 확대 보기</p></div>';
+ }
+ return '<div class="map-plane" id="map-diagram" data-scope="전체"><svg viewBox="0 0 640 440" preserveAspectRatio="none" aria-hidden="true"><path d="M145 170V56H495V170M145 170V382H495V170" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="8 8"/><path d="'+(state.route==="북쪽 연결"?"M145 170V56H495V170":"M145 170V382H495V170")+'" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="2 9"/></svg>'+routeLabel("북쪽 연결","north")+'<div class="map-nodes">'+node("임시 거처","map-target-home")+node("공동시설","map-target-facility")+'</div><div class="unknown-zone"><strong>미발견 영역</strong><span>지리·기능 미확인<br>확인된 부재 아님</span></div>'+routeLabel("남쪽 연결","south")+'</div>';
+}
+function knownPlaces(){
+ const w=state.world;
+ const cards=["임시 거처","공동시설"].map(key=>{const r=knownRecord(key);const related=key==="공동시설"?w.reports.filter(x=>x.topic===key):[];return '<li class="knowledge-card" data-place="'+esc(key)+'"><header><strong>'+esc(key)+'</strong><span class="tag '+r.kind+'">'+esc(r.tag)+'</span></header><p>'+esc(r.line)+'</p>'+(key==="공동시설"?'<p class="muted">'+(related.length?'관련 수신 기록 '+related.length+'건 · 운영·재고·이용권은 별도 미확인':'관련 수신 기록 없음 · 현재 상태 미확인')+'</p>':"")+'</li>';}).join("");
+ const n=latest("북쪽 연결");
+ return '<ul class="block-list" id="known-places">'+cards+'<li class="knowledge-card" data-place="북쪽 연결"><header><strong>북쪽 연결</strong><span class="tag '+(n?"past":"unknown")+'">'+(n?"제한 관측 기록":"통행 미확인")+'</span></header><p>'+esc(n?n.at+" · "+n.note:"실제 제한 관측 없음 · 안전 미확정")+'</p></li><li class="knowledge-card" data-place="미발견 영역"><header><strong>미발견 영역</strong><span class="tag unknown">미관측</span></header><p class="muted">지리·기능 미확인 · 확인된 부재 아님</p></li></ul>';
+}
+function renderMap(){
+ const w=state.world,committed=w.destination?w.destination+" / "+w.route:"아직 출발 요청 없음";
+ const progress={idle:"미출발",moving:"출발 요청 수락 · 이동 중",interrupted:"현장 중단 · 미도착",arrived:"도착 확인"}[w.journey]||w.journey;
+ const total=w.receipts.filter(r=>["실제 중단 예시","실제 도착 예시"].includes(r.kind)).length*10;
+ const links=w.reports.filter(r=>r.topic==="공동시설").map(r=>button('<strong>'+esc(r.title)+'</strong><br><span class="muted">'+esc(r.source)+" · 수신 "+esc(r.received)+'</span>',"inspectReport",{id:r.id},{id:"map-report-"+r.id,key:"map-report-"+r.id})).join("");
+ return '<section id="map-view" aria-labelledby="workspace-title"><h2 class="workspace-title" id="workspace-title" tabindex="-1">지도 · 이동</h2><div class="columns"><div class="stack"><section class="panel"><header class="panel-head"><h2>알려진 가상 지도</h2><span class="muted">선택과 현재 위치를 구분</span></header><div class="row">'+options("mapScope",["전체","목적지 확대"],state.mapScope,"map-scope")+'</div><div class="section-gap">'+mapGraphic()+'</div><p class="map-caption">합성 개념도 · 실제 거리·방향·대피 경로를 나타내지 않습니다.</p><div class="legend"><span class="tag current">현재 위치</span><span class="tag past">과거 관측</span><span class="tag claim">받은 주장</span><span class="tag unknown">미확인</span><span class="tag selected">UI 선택</span></div><div class="section-gap">'+knownPlaces()+'</div><p class="muted section-gap">지도 선택·확대는 관측 기록을 갱신하지 않습니다.</p></section><section class="panel"><header class="panel-head"><h2>공동시설 관련 수신 기록</h2><span class="tag claim">간접 정보</span></header><div class="map-report-links">'+(links||'<p class="muted">현재 관련 수신 기록 없음</p>')+'</div><p class="muted">목격에 대한 전언을 직접 들었어도 시설을 직접 확인한 것은 아닙니다.</p></section></div><div class="stack"><section class="panel"><header class="panel-head"><h2>목적지와 경로</h2><span class="muted">검토 중인 선택</span></header><h3>목적지</h3><div class="destination-options">'+options("target",["공동시설","임시 거처"],state.target,"target")+'</div><h3 class="section-gap">경로</h3><div class="route-options">'+options("route",["북쪽 연결","남쪽 연결"],state.route,"route")+'</div><div class="selection">'+facts([["선택 목적지",esc(state.target)],["선택 경로",esc(state.route)],["예상 구간","10분 예시 · 도착·통행 미확정"]])+'</div><p class="muted">현재 선택을 바꿔도 이미 만든 초안과 확정 요청은 유지됩니다.</p><div class="row">'+button("출발 요청 검토","travelDraft",{},{id:"travel-draft",key:"travel-draft",primary:true,disabled:w.journey==="moving"||state.target===w.place||w.northBlocked&&state.route==="북쪽 연결"})+'</div></section><section class="panel"><header class="panel-head"><h2>실제 이동 상태</h2><span class="muted">선택·예상과 별도</span></header><div class="progress" id="travel-progress"><h3>'+esc(progress)+'</h3>'+facts([["현재 / 마지막 확인",esc(locationText())],["확정 목적지 / 경로",esc(committed)],["이번 요청 경과",String(w.travelElapsed||0)+"분"],["이동 구간 누적",total+"분"],["도착 후 이용","내부·재고·이용권 미확인"]])+'</div><div class="row">'+button("다음 구간 실행 · 작성 결과","travelStep",{},{id:"travel-step",key:"travel-step",disabled:w.journey!=="moving",primary:true})+'</div><p class="muted">실행 버튼으로 기존 고정 구간 결과를 재생합니다. 동행·노면·차량 조건은 이 상황에서 평가하지 않았습니다.</p></section></div></div></section>';
+}
+function record(r,label){
+ return '<article class="report-card" data-report-id="'+esc(r.id)+'" aria-label="'+esc(label+" · "+r.title)+'"><header><span class="eyebrow">'+esc(label)+'</span><h3>'+esc(r.title)+'</h3><span class="tag claim">'+(r.corrects?"받은 정정 주장":"받은 기록")+'</span></header><p class="record-body">'+esc(r.body)+'</p>'+facts([["출처",esc(r.source)],["알려진 주제",esc(r.topic)],["원관측 / 작성",esc(r.origin)],["수신 시각",esc(r.received)],["기록 범위",r.corrects?"받은 정정 주장 · 원문과 별도":"받은 기록 · 실제 범위 밖 미확인"]])+'<div class="truth"><span>현재 진위</span><strong>미확인</strong></div></article>';
+}
+function reportList(){
+ const w=state.world;
+ const one=r=>button('<strong>'+esc(r.title)+'</strong><small>'+esc(r.source)+' · 수신 '+esc(r.received)+'</small>',"report",{id:r.id},{id:"report-"+r.id,key:"report-"+r.id,pressed:state.report===r.id});
+ if(state.reportMode==="주제별")return [...new Set(w.reports.map(r=>r.topic))].map(t=>'<h3>'+esc(t)+'</h3>'+w.reports.filter(r=>r.topic===t).map(one).join("")).join("");
+ return w.reports.map(one).join("");
+}
+function review(r){
+ if(!r)return "";
+ const w=state.world,tag=state.reportReview[r.id]||"미표시",previous=r.corrects?w.reports.find(x=>x.id===r.corrects):null,corrections=w.reports.filter(x=>x.corrects===r.id);
+ let relation=previous?esc(previous.title)+"을 수정한다는 받은 주장":corrections.length?"받은 정정 주장 "+corrections.length+"건":"현재 확인된 정정 연결 없음";
+ const links=(previous?button("정정 대상 원문: "+esc(previous.title),"report",{id:previous.id},{key:"correction-original"})+button("원문과 비교","compareReport",{id:previous.id},{key:"compare-original",pressed:state.compareReport===previous.id}):"")+corrections.map(x=>button("받은 정정: "+esc(x.title),"report",{id:x.id},{key:"correction-"+x.id})).join("");
+ return '<section class="review-block" id="report-review"><h3>원문과 정정 관계</h3><p>'+relation+'</p>'+(links?'<div class="row">'+links+'</div>':"")+'<p class="muted">정정은 실제 받은 주장으로 남습니다. 원문을 지우거나 새 이용 시간을 추정하지 않습니다.</p><h3 class="section-gap">나의 검토 표지</h3><div class="row">'+["보류","재검토","미표시"].map((v,i)=>button(esc(v),"reviewReport",{id:r.id,value:v},{id:"review-"+i,key:"review-"+i,pressed:tag===v})).join("")+'</div><p class="muted">화면 메모입니다. 기록의 진위·원문·수신 시각·인물의 믿음을 바꾸지 않습니다.</p></section>';
+}
+function renderReports(){
+ const w=state.world,r=w.reports.find(x=>x.id===state.report)||w.reports[0],other=w.reports.find(x=>x.id===state.compareReport),hasRadio=w.items.some(i=>i.id==="radio");
+ const selectedPolicy=state.draft?.kind==="policy"?state.draft.value:w.policy;
+ const comp=r?'<div class="compare-grid" id="report-cards">'+record(r,"선택 기록")+(other&&other.id!==r.id?record(other,"비교 기록"):"")+'</div><div class="compare-actions">'+w.reports.filter(x=>x.id!==r.id).map(x=>button("비교: "+esc(x.title),"compareReport",{id:x.id},{id:"compare-"+x.id,key:"compare-"+x.id,pressed:other?.id===x.id})).join("")+(other?button("비교 닫기","clearCompare",{},{id:"clear-compare",key:"clear-compare"}):"")+'</div>'+(other?'<p class="muted section-gap">시점·범위·출처가 다를 수 있습니다. 더 늦게 받은 기록도 현재 운영 상태의 확인은 아닙니다.</p>':"")+review(r):'<p class="muted">아직 실제 수신 기록 없음</p>';
+ return '<section id="reports-view" aria-labelledby="workspace-title"><h2 class="workspace-title" id="workspace-title" tabindex="-1">받은 정보 · 라디오</h2>'+(state.reportReturn?'<div class="row" style="margin-bottom:.8rem">'+button("지도 작업으로 복귀","reportBack",{},{id:"report-back",key:"report-back",primary:true})+'</div>':"")+'<div class="reports-layout"><div class="stack"><section class="panel"><header class="panel-head"><h2>내가 받은 기록</h2><span class="muted">'+w.reports.length+'건</span></header><div class="row">'+options("reportMode",["수신 순서","주제별"],state.reportMode,"report-mode")+'</div><div class="report-list section-gap" id="report-list">'+reportList()+'</div><p class="muted">열람·분류·비교는 새 수신이나 시간 경과를 만들지 않습니다.</p></section><section class="panel"><header class="panel-head"><h2>수신기 운용</h2><span class="tag">수신 전용</span></header><dl class="device-stats"><div><dt>실제 전원</dt><dd id="battery">'+(hasRadio?w.battery+" / 4":"보유 없음")+'<small> 데모 단위</small></dd></div><div><dt>확정 정책</dt><dd id="committed-policy">'+esc(w.policy)+'</dd></div></dl><h3>정책 후보</h3><div class="device-policy">'+button("수동 확인","policy",{value:"수동 확인"},{id:"policy-manual",key:"policy-manual",pressed:selectedPolicy==="수동 확인",disabled:!hasRadio})+button("미사용","policy",{value:"미사용"},{id:"policy-off",key:"policy-off",pressed:selectedPolicy==="미사용",disabled:!hasRadio})+'</div><p class="muted">정책을 확정해도 실제 청취와 전원 소모는 따로 실행합니다.</p>'+button("수동 청취 요청 검토","listenDraft",{},{id:"listen-draft",key:"listen-draft",primary:true,disabled:!hasRadio||w.policy!=="수동 확인"||w.battery<=0}).replace('class="primary"','class="primary device-listen"')+'<p class="muted section-gap">청취 예시: 5분 · 전원 1 데모 단위. 실제 받은 조각만 추가됩니다.</p></section></div><section class="panel"><header class="panel-head"><h2>원문과 근거 비교</h2><span class="muted">출처·시각·범위 유지</span></header>'+comp+'</section></div></section>';
+}
+function renderDraft(){
+ const d=state.draft,box=$("draft");
+ box.hidden=!d;
+ if(!d){box.innerHTML='<button id="confirm" type="button" disabled data-action="confirm" data-key="confirm">확정</button><button id="cancel" type="button" disabled data-action="cancel" data-key="cancel">초안 취소</button>';return;}
+ const owner=d.kind==="travel"?"M":"N",atHome=state.screen===owner;
+ const label={travel:"출발 요청",policy:"수신기 운용 정책",listen:"수동 청취 요청"}[d.kind]||"행동 요청";
+ const rows=d.kind==="travel"?[["초안 목적지",esc(d.target)],["초안 경로",esc(d.route)],["예상 경과","구간 10분 예시 · 요청 수락과 도착은 별도"]]:d.kind==="policy"?[["정책 초안",esc(d.value)],["실제 효과","정책 변경만 · 청취·소모·수신 없음"]]:[["예상 경과 / 소모","5분 · 전원 1 데모 단위"],["확정 전 검수","수신기 보유 · 확정 수동 정책 · 잔량"]];
+ box.innerHTML='<div class="draft-layout"><div><h2 id="draft-heading" tabindex="-1">미확정 초안 · '+label+'</h2>'+facts(rows)+'</div><div><div class="draft-actions">'+button(label+" 확정","confirm",{},{id:"confirm",key:"confirm",disabled:!atHome,primary:true})+button("초안 취소","cancel",{},{id:"cancel",key:"cancel"})+'</div>'+(!atHome?'<p class="draft-guard">다른 작업을 보고 있습니다. 초안의 원래 작업 공간에서 확정하세요.</p><div class="row section-gap">'+button("초안 작업으로 돌아가기","nav",{screen:owner},{id:"return-draft",key:"return-draft"})+'</div>':'<p class="draft-guard">확정 전에는 실제 위치·시간·전원·받은 기록이 유지됩니다.</p>')+'</div></div>';
+}
+function renderReceipts(){
+ const w=state.world,last=w.receipts.at(-1);
+ if(!last){$("receipts").innerHTML='<p class="muted">아직 확정된 실행 결과 없음</p>';return;}
+ $("receipts").innerHTML='<section class="result-card"><h2 id="result-heading" tabindex="-1">최근 실제 결과 · '+esc(last.kind)+'</h2><p><time>'+esc(last.at)+'</time> · '+esc(last.text)+'</p>'+(w.receipts.length>1?'<details><summary>이전 결과 '+(w.receipts.length-1)+'건</summary><ol>'+w.receipts.slice(0,-1).map(r=>'<li><time>'+esc(r.at)+'</time> · <strong>'+esc(r.kind)+'</strong><br>'+esc(r.text)+'</li>').join("")+'</ol></details>':"")+'</section>';
+}
+function render(focusKey){
+ $("clock").textContent=M.clock(state.world.minutes);$("location").textContent=locationText();$("report-count").textContent=state.world.reports.length+"건";
+ $("fixture-select").value=String(state.fixture);
+ $("nav-map").setAttribute("aria-pressed",state.screen==="M");$("nav-reports").setAttribute("aria-pressed",state.screen==="N");
+ renderDraft();workspace.innerHTML=state.screen==="M"?renderMap():renderReports();$("message").textContent=state.message;renderReceipts();
+ if(focusKey){const exact=document.querySelector('[data-key="'+CSS.escape(focusKey)+'"]:not(:disabled)')||$(focusKey);if(exact&&!exact.closest("[hidden]"))exact.focus();else $("workspace-title").focus();}
+}
+function dispatch(event,sourceKey){
+ const before=state;
+ const returnKey=event.type==="reportBack"?before.reportReturn?.key:null;
+ const evt={...event};if(evt.type==="inspectReport"&&!evt.originKey)evt.originKey=sourceKey||"map-report-"+evt.id;
+ state=M.reduce(state,evt);
+ let focus=returnKey||sourceKey;
+ if(state.world.receipts.length>before.world.receipts.length)focus="result-heading";
+ else if(!before.draft&&state.draft)focus="draft-heading";
+ else if(state.screen!==before.screen&&!returnKey)focus="workspace-title";
+ else if(event.type==="cancel")focus="workspace-title";
+ render(focus);return clone(state);
+}
+function setStyle(next){
+ if(!["a","b","c"].includes(String(next).toLowerCase()))return;
+ style=String(next).toLowerCase();document.documentElement.dataset.style=style;
+ document.querySelectorAll("#styles button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.style===style));
+}
+function reset(fixture=state?.fixture||4){state=start(fixture);render();return clone(state);}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-action]");if(!b||b.disabled)return;
+ const evt={type:b.dataset.action};for(const [k,v] of Object.entries(b.dataset))if(!["action","key"].includes(k))evt[k]=v;
+ dispatch(evt,b.dataset.key);
+});
+$("styles").addEventListener("click",e=>{const b=e.target.closest("button[data-style]");if(b)setStyle(b.dataset.style);});
+$("fixture-select").addEventListener("change",e=>{reset(Number(e.target.value));$("workspace-title").focus();});
+$("reset").addEventListener("click",()=>{reset();$("workspace-title").focus();});
+for(const ch of order.toLowerCase())$("styles").appendChild(document.querySelector('#styles [data-style="'+ch+'"]'));
+setStyle(style);reset(params.get("fixture"));
+window.vd03={snapshot:()=>clone(state),dispatch:evt=>dispatch(evt),model:M,reset,setStyle,style:()=>style,order,modelSource:wireframeModel.toString()};
+})();
+</script>
+</body>
+</html>
+
