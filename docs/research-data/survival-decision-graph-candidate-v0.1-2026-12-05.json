@@ -1,0 +1,240 @@
+{
+  "stage": "candidate_study_survival_decision_graph",
+  "basisCommit": "ef07d1b385f1989eed47e5eaf90967675204f1a3",
+  "request": "사용자 제안: Frostpunk의 선택 테크트리를 차용할 수 있는가?",
+  "status": "research_candidate_not_approved",
+  "sourcePins": [
+    {
+      "path": "docs/257-r10-functional-ui-prd.md",
+      "blobSha": "a7f7974437e49ea87c75b44e0d442b65b2e07269",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    },
+    {
+      "path": "docs/41-coercion-betrayal-and-cost-of-survival-study.md",
+      "blobSha": "80c447a64f9cfc564194f773005f629f1719293c",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    },
+    {
+      "path": "docs/144-general-survival-possibility-and-choice-contract.md",
+      "blobSha": "80533b3001c3b38ea585eb6e938b2a0c0ffe72fe",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    },
+    {
+      "path": "docs/146-fixed-macro-world-and-procedural-survival-architecture.md",
+      "blobSha": "02e46bd13fcf1d94f2b5c13975c084d9b2b57758",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    },
+    {
+      "path": "docs/156-actor-observation-and-conditional-choice-generation-study.md",
+      "blobSha": "3444ef1e65f71e70d30b99de7c74914e7d38d076",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    },
+    {
+      "path": "docs/216-run-isolated-knowledge-and-debrief-study.md",
+      "blobSha": "4d9958e7445b1d4846450a1f76c4f98c246543ce",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    },
+    {
+      "path": "docs/29-progression-economy-and-replay-study.md",
+      "blobSha": "190a556409e1530d0e5900810b9737205fd6ab10",
+      "ref": "ef07d1b385f1989eed47e5eaf90967675204f1a3"
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "FP-LAW",
+      "url": "https://frostpunk.fandom.com/wiki/Book_of_Laws",
+      "kind": "community wiki",
+      "claim": "법률 트리는 선행 선택 및 일부 상호 배타 경로를 표현. 기술 트리와 동일하지 않음."
+    },
+    {
+      "id": "FP-TECH",
+      "url": "https://frostpunk.fandom.com/wiki/Technology_Tree",
+      "kind": "community wiki",
+      "claim": "워크숍 기반 연구 선행 관계·계층과 설비/기술 개발을 표현."
+    },
+    {
+      "id": "FP-DEV",
+      "url": "https://store.steampowered.com/news/posts/?appgroupname=Frostpunk&appids=323190&enddate=1526498662&feed=pcgamer",
+      "kind": "2018 PC Gamer designer interview repost",
+      "claim": "제작진은 작은 법률적 결정의 연속/누적과 플레이어의 선택 권한을 강조했다. 원래 의도는 단일 법률의 도덕 평가를 강제하지 않는 것."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "SG01",
+      "name": "고정 테크트리",
+      "definition": "기술 연구/XP·계층을 소비해 행동 해금",
+      "disposition": "not_recommended",
+      "boundary": "도시 연구/성장 계층, 인위적인 선행 행동과 회차 독립 원칙 충돌 가능. 원래 실제 도구·지식/역량 전제만 표현 가능.",
+      "approved": false
+    },
+    {
+      "id": "SG02",
+      "name": "명시 생존 방침",
+      "definition": "자기 방침/상대와의 합의·공동체 규칙 제안",
+      "disposition": "candidate_requires_policy_approval",
+      "boundary": "개인 방침과 상대 동의·실제 이행을 구분. 이미 있는 관계/약속 계약으로 설명할 수 있으면 새 별도 상태 불필요. 사용자가 사회 전체의 법을 결정하지 않음.",
+      "approved": false
+    },
+    {
+      "id": "SG03",
+      "name": "조건부 생존 결정 그래프",
+      "definition": "현재 공개 조건·실제 선택/결과·알려진 후속 선택의 연결",
+      "disposition": "recommended_research_candidate",
+      "boundary": "기존 상태 기반 ActionCandidateGenerator 및 권위 receipt 투영. 실행·확률·저장 엔진을 대체하지 않음. 동적 관계/조건으로 재합류·재평가 가능.",
+      "approved": false
+    },
+    {
+      "id": "SG04",
+      "name": "과거 선택 이력 그래프",
+      "definition": "실제로 한 결정과 실제로 관측한 후속 결과의 읽기 전용 연결",
+      "disposition": "recommended_read_only_comparison",
+      "boundary": "N.history/W.debrief의 표현 후보; 현재 회차/공개 정보 제한. 사인+질문형 힌트, 다음 회차 자동 이월 금지.",
+      "approved": false
+    }
+  ],
+  "examples": [
+    {
+      "id": "SG-E1",
+      "case": "물자 공유",
+      "publicInitial": "자신의 식량 부족·자신의 실제 비축과 알려진 이웃의 요청",
+      "candidateChoices": [
+        "개인 비축 유지",
+        "공유 조건 제안",
+        "독립적인 확보 목적 검토"
+      ],
+      "conditionalBranches": [
+        "상대 거절 → 다른 대안 검토",
+        "상대 수락 → 조건부 합의, 아직 인계 없음",
+        "별도 실제 인계 → 알려진 자산 변화/약속 이행 결과",
+        "조건 변경/상대 이탈 → 재협의/미확인"
+      ],
+      "merge": "이후 실제 자산·동의·관측 조건에서 다시 유효 선택 생성",
+      "boundary": "공유 메뉴만으로 상대가 협력하거나 물품이 줄지 않음. 선택 이력은 실제 권위 결과만."
+    },
+    {
+      "id": "SG-E2",
+      "case": "거처와 동행",
+      "publicInitial": "현 거처 조건과 알려진 대안, 동행자의 표현된 의사",
+      "candidateChoices": [
+        "잔류",
+        "지원 목적 검토",
+        "이동 준비"
+      ],
+      "conditionalBranches": [
+        "제안/약속 → 실제 합류는 별도",
+        "도착 → 수용/권리 확인",
+        "사정 변화 → 새 조건 재검수"
+      ],
+      "merge": "새 실제 상태에서 잔류/귀환/다른 목적이 다시 가능할 수 있음",
+      "boundary": "개인 선택이 지역·거시 역사를 바꾸지 않음. 약속/도착만으로 수용/자산 지급 없음."
+    },
+    {
+      "id": "SG-E3",
+      "case": "정보·기술 전제",
+      "publicInitial": "자기 보유 물품과 이미 알고 있는 도구/조건, 실제 수신 보고",
+      "candidateChoices": [
+        "기존 정보 비교",
+        "실제 지원 확인",
+        "다른 대안 검토"
+      ],
+      "conditionalBranches": [
+        "조회 → 새 지식/시간 없음",
+        "실제 관측/수신/기술 지원 결과 → 기존 후보 조건 재평가"
+      ],
+      "merge": "새로 확인된 조건만 원래 유효 행동 집합에 반영",
+      "boundary": "별도 XP/기술 포인트/자동 해금이나 실물 도구·권리 생략 없음."
+    }
+  ],
+  "guardContracts": [
+    {
+      "id": "SG-G1",
+      "name": "D27 고정 역사·D26 지역/계절",
+      "rule": "개인 방침·선택 그래프 조작으로 MACRO 또는 run binding 변경 금지",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G2",
+      "name": "권위·조건",
+      "rule": "알려진 후보≠실제 가능≠성공. 원래 ActionCandidateGenerator/권위 요청·receipt만 실제 결과를 결정.",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G3",
+      "name": "자발적 행동",
+      "rule": "일반 행동 합집합을 고정 트리/두 선택으로 제한하지 않는다. 살아 있는 현재 조건에서 지원 행동은 원래 계약대로.",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G4",
+      "name": "관측 정보",
+      "rule": "같은 actorView/허용 이력에 다른 숨은 세계나 미래를 붙여도 그래프/잠금 사유/순서/아이콘 동일.",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G5",
+      "name": "선택과 이행",
+      "rule": "방침/제안/동의/실제 수행·인계·변화·만료를 구별. 미확정 조회·취소는 실제 상태·시간·난수 불변.",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G6",
+      "name": "되돌림과 재합류",
+      "rule": "현재 방침 변경/새 협의는 원래 조건에서 지원될 때만; 과거 실제 비용/피해/약속 이력은 삭제되지 않음. 되감기/정해진 선악 단계 금지.",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G7",
+      "name": "회차 독립과 복기",
+      "rule": "현재 회차의 인물/관측/기억/관계/과거 이력만. W는 종료 후 허용 기록/원인+힌트; 새 run 자동 지식/관계/경험치 이월 없음.",
+      "testStatus": "authored_acceptance_not_executed"
+    },
+    {
+      "id": "SG-G8",
+      "name": "범위와 UX",
+      "rule": "별도 대형 트리/메뉴·도덕 수치·상시 의무 선택/복합 정책 관리·도시 경영을 자동 추가하지 않는다. 접근 가능한 단순 목록 대안.",
+      "testStatus": "authored_acceptance_not_executed"
+    }
+  ],
+  "projectionProposal": {
+    "stateAuthority": "existing canonical world, actorView, authorized receipt and context",
+    "readOnlyFields": [
+      "known intent label",
+      "known subject/conditions",
+      "observed past event reference",
+      "actual received agreement/result/known expiry",
+      "known related current choice references"
+    ],
+    "forbiddenFields": [
+      "hidden cause",
+      "future event/locked branch hints",
+      "hidden NPC motive/score",
+      "exact secret result probability",
+      "automatic new run unlock",
+      "unapproved world mutations"
+    ],
+    "candidateHost": [
+      "A.intent",
+      "C.people",
+      "C.contact",
+      "C.trade",
+      "N.history",
+      "W.debrief",
+      "T.compare"
+    ],
+    "phase": "active authorized current actor; W only ended run",
+    "newScreen": "none proposed",
+    "newRuntimeState": "none in SG03/04; SG02 needs separate approval if not representable with existing contracts",
+    "newProductRequirements": 0
+  },
+  "nextGates": [
+    "#15 existing state/action/choice/receipt and actor knowledge contract coverage; explicit policy choice only if distinct value and approval",
+    "#12 if concept accepted, scope change impact/functional PRD mapping and graph vs list task comparison",
+    "#13 style tile only after decision graph need/roles selected; no current final graph component",
+    "#2 approval before any product activation"
+  ],
+  "actualSimulation": 0,
+  "participantCount": 0,
+  "activationApproved": false
+}
