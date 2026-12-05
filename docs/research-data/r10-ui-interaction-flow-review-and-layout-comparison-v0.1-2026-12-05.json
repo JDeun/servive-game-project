@@ -1,0 +1,5175 @@
+{
+  "schemaVersion": "0.1",
+  "date": "2026-12-05",
+  "stage": "R10-5.2",
+  "status": "bounded_paper_flow_review_and_logical_comparison_authored_not_executed",
+  "basisCommit": "5248b387b6c24db95bf9bce1570512b485c5a2e1",
+  "sourcePins": [
+    {
+      "path": "docs/research-data/r10-ui-interaction-flow-candidates-v0.1-2026-12-05.json",
+      "blobSha": "0d8f11a31d7a77076627b3b8cb0fd3cf3b135896"
+    },
+    {
+      "path": "docs/research-data/r10-ui-requirements-inventory-v0.7-2026-12-05.json",
+      "blobSha": "7b90f162e91f98db2f5a890f1a55042c17e3c576"
+    },
+    {
+      "path": "docs/research-data/r10-ui-screen-allocation-candidates-v0.1-2026-12-05.json",
+      "blobSha": "7dd7e8716f39c8570a662750ae9b5f0c3f0fd598"
+    }
+  ],
+  "precedence": "Overlay on 252 for candidate flow semantics only. Original v0.7 requirements, all applicable 25 shared contracts/66 clarifications and R10-4 support/ownership remain unchanged and prevail. Not implementation, actual support or complete per-requirement semantics certification.",
+  "method": "Read trigger, requiredBehavior, boundary, acceptance for 168 distinct direct step anchor/guard IDs; reviewed 66 clarification contracts, grouped nine supplements using selected anchors, linked clarification applicability via existing related IDs. Corrections are authored semantic review, static checks are structural only. Paper counterexamples are expected behavior, not executed test.",
+  "corrections": [
+    {
+      "id": "RV01",
+      "scope": "CO-01",
+      "requirementIds": [
+        "RUN-004",
+        "PREP-002",
+        "PREP-007",
+        "RUN-001"
+      ],
+      "correction": "시작 지역 후보의 선택은 초안 수정, 실제 지역 고정은 수락된 시작 결과. PREP-007은 제출 입력이 아니라 성공/거절 피드백. 결과 단계 RUN-004는 결과의 검증 조건으로만 참조. 준비 후보 재열람은 난수/지출을 만들지 않는다.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV02",
+      "scope": "CO-02",
+      "requirementIds": [
+        "NEED-005",
+        "NEED-001",
+        "NEED-003",
+        "ACT-004",
+        "ACT-006"
+      ],
+      "correction": "NEED-005의 자리/환경 비교는 읽기, 실제 휴식 의도는 별도 초안/확정. 섭취/휴식 사례는 지원 가정의 종이 비교; 구체 소비 효과 및 FOOD-003 실행 보류. 실제 수면과 시도·경과를 구별하고 부분 효과는 승인된 양만.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV03",
+      "scope": "CO-03",
+      "requirementIds": [
+        "INV-005",
+        "INV-006",
+        "MOVE-002",
+        "MOVE-005",
+        "ERR-001"
+      ],
+      "correction": "INV-005는 실제 상태 변화의 조회. INV-006은 결과 단계에서 별도 해결 후보로 이동하고 자동 재배치 금지. 전체 용기 이동과 자식 인출의 범위 명시. 원자적/부분 정책에 맞춰 원천/목적지 동시 일관성과 기존 초과 보존.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV04",
+      "scope": "CO-04",
+      "requirementIds": [
+        "MOV-003",
+        "ACT-009",
+        "MAP-007",
+        "ACT-005",
+        "MOV-004"
+      ],
+      "correction": "CO-04 마지막 단계의 guard 두 개는 실제 결과 근거가 아니다. 명시 공통 ACT-005 요청 응답 및 CO-05 MOV-004 진행 연결을 별도 교차 참조. 동일 원천의 복수 전언·오래된 정보, 관련 조건 변경만 재검수.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV05",
+      "scope": "CO-05",
+      "requirementIds": [
+        "ACT-005",
+        "ACT-007",
+        "ACT-006",
+        "MOV-004",
+        "TIME-004"
+      ],
+      "correction": "중단 단계는 실제 중단 receipt 조회와 지원된 중단 의도 제출을 나눈다. 요청 거절은 실제 시도 실패가 아니며 접수 거절은 비용 불변. 수락≠도착. 진행·중단 및 실제 완료 뒤의 새 행동은 별도.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV06",
+      "scope": "CO-06",
+      "requirementIds": [
+        "SVC-004",
+        "SHLT-003",
+        "SHLT-004",
+        "TRD-006",
+        "ACT-004",
+        "ACT-005"
+      ],
+      "correction": "SVC-004/SHLT-004는 결과 피드백이지 시설 실행 입력이 아니다. 거처 계획 입력 SHLT-003은 지원 목적에만. 시설 별도 명시 요청은 승인 계약이 있는 경우 공통 ACT-004를 사용하고 ACT-005/기존 receipt 확인. 미선정 배급·충전·대여를 개방하지 않는다.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV07",
+      "scope": "CO-07",
+      "requirementIds": [
+        "COM-003",
+        "COM-004",
+        "COM-005",
+        "COM-006",
+        "COM-007",
+        "POWER-004",
+        "POWER-005"
+      ],
+      "correction": "COM-005는 결과가 아니라 상황 기반 정책 검토/설정 입력; 초안·별도 확정 구간으로 연결. POWER-005/COM-007 비교는 기존 실제 비용/수신 기록 확인만. 설정으로 실제 가동을 보장하지 않고 수동 불규칙을 자동화하지 않음.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV08",
+      "scope": "CO-08",
+      "requirementIds": [
+        "CARE-002",
+        "COMP-003",
+        "DLG-002",
+        "TRD-003",
+        "TRD-004",
+        "DLG-006",
+        "TRD-005"
+      ],
+      "correction": "CARE-002는 협의 입력을 별도로 연결. TRD-003의 명시 제안 및 COMP-003/DLG-002를 제출 근거로, TRD-004/DLG-006은 실제 응답 조회만. 실제 인계/이전은 별도 검수된 해당 계약으로만; 상대 이탈·조건 변경 뒤 이전 접촉/합의 재사용 금지.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV09",
+      "scope": "CO-09",
+      "requirementIds": [
+        "USE-002",
+        "REP-003",
+        "SALV-001",
+        "SALV-005",
+        "MOVE-006",
+        "MAINT-004",
+        "SALV-003"
+      ],
+      "correction": "조회/비교에 붙은 input은 선택 후보/조건 비교만 하고 실행하지 않는다. MOVE-006을 결과뿐 아니라 확정 전 실제 자유량/예약·작업 귀속 비교로 연결. 비가역 확인과 실제 실행을 구분; 작업 중단 WIP·잔류 보존.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV10",
+      "scope": "CO-10",
+      "requirementIds": [
+        "ACT-002",
+        "ACT-003",
+        "ACT-004",
+        "ACT-005",
+        "FOOD-008",
+        "HAZ-006",
+        "HAZ-008"
+      ],
+      "correction": "ACT-002/003은 정보이지 확정 입력이 아니다. 공통 ACT-004 및 ACT-005를 교차 참조, 해당 기술 미선정이면 요청 없음. HAZ-006은 보건 보고 조회, HAZ-008은 실제 제한 변화 피드백, FOOD-008은 기존 처리 결과 의미만; 처리 성공/무증상으로 안전 확정 금지.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV11",
+      "scope": "CO-11",
+      "requirementIds": [
+        "END-001",
+        "END-002",
+        "END-003",
+        "END-009",
+        "RUN-001",
+        "SAVE-001",
+        "SAVE-002"
+      ],
+      "correction": "END-003 포기 의도를 종료 후 W에서 실행하지 않는다. 활성 맥락의 별도 명시 요청/비가역 확인 뒤 실제 종료 receipt로 W. END-001은 목표 조회이지 종료 발생이 아니다. 새 시작 입력과 활성 저장 복원 분리; SAVE-002 결과 읽기만. 저장/앱 종료가 포기가 되지 않음.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV12",
+      "scope": "CO-12",
+      "requirementIds": [
+        "SET-001",
+        "SET-002",
+        "SET-003",
+        "SET-004",
+        "NAV-004",
+        "ERR-002",
+        "ACC-009"
+      ],
+      "correction": "설정 조회와 변경 입력 분리. 사용자 음소거와 작중 라디오/전원 독립. NAV-004는 상태 표현 조회이지 제출 권한 아님. 설정/도움에서 실제 작업을 재시작/중단하지 않고 유효 맥락으로 복귀.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV13",
+      "scope": "common",
+      "requirementIds": [
+        "ACT-005",
+        "ACT-006",
+        "ACT-007",
+        "ERR-005",
+        "SAVE-003"
+      ],
+      "correction": "공통 pending_validation 분리: 제출 접수 거절은 작중 상태·비용·난수 불변; 실제 시도 뒤 불성립만 권위 비용 가능. 응답 유실은 동일 요청 receipt 조회, 새 의도는 명시 재검수. 결과 집합 누락·오류를 임의 실패/재추첨으로 대체하지 않음.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    },
+    {
+      "id": "RV14",
+      "scope": "common",
+      "requirementIds": [
+        "ACT-001",
+        "ACT-002",
+        "ACT-009",
+        "MAP-007",
+        "ACC-001",
+        "ACC-009"
+      ],
+      "correction": "후보 없음·미작성·진행 중·종료를 구별, 같은 공개 관측이면 숨은 세계 차이에 따른 추천/비활성 사유/경고/대체텍스트·의미상 타이밍 차이 금지. 표현 생략은 이미 수신한 중요 변화 접근을 없애지 않음.",
+      "disposition": "clarify_candidate_flow_only_no_requirement_change"
+    }
+  ],
+  "anchorRoles": [
+    {
+      "caseId": "CO-01",
+      "step": 0,
+      "id": "RUN-004",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV01"
+      ],
+      "sourcePointer": "/requirements/3"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 0,
+      "id": "RUN-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/5"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 0,
+      "id": "RUN-007",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/6"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 0,
+      "id": "RUN-009",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/8"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 1,
+      "id": "PREP-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/10"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 1,
+      "id": "PREP-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV01"
+      ],
+      "sourcePointer": "/requirements/11"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 1,
+      "id": "PREP-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/12"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 1,
+      "id": "PREP-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/13"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 1,
+      "id": "PREP-005",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/14"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 2,
+      "id": "RUN-001",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV01"
+      ],
+      "sourcePointer": "/requirements/0"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 2,
+      "id": "PREP-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV01"
+      ],
+      "sourcePointer": "/requirements/16"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 3,
+      "id": "PREP-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV01"
+      ],
+      "sourcePointer": "/requirements/16"
+    },
+    {
+      "caseId": "CO-01",
+      "step": 3,
+      "id": "RUN-004",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV01"
+      ],
+      "sourcePointer": "/requirements/3"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 0,
+      "id": "TIME-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/29"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 0,
+      "id": "CHAR-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/49"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 0,
+      "id": "NEED-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV02"
+      ],
+      "sourcePointer": "/requirements/54"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 0,
+      "id": "NEED-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/57"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 0,
+      "id": "SHLT-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/123"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 0,
+      "id": "SHLT-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/124"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 1,
+      "id": "FOOD-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/198"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 1,
+      "id": "NEED-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/55"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 1,
+      "id": "NEED-005",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV02"
+      ],
+      "sourcePointer": "/requirements/58"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 1,
+      "id": "NEED-007",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/60"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 2,
+      "id": "ACT-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/18"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 2,
+      "id": "ACT-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/19"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 2,
+      "id": "ACT-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/20"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 3,
+      "id": "ACT-004",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV02"
+      ],
+      "sourcePointer": "/requirements/21"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 4,
+      "id": "ACT-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV02",
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/23"
+    },
+    {
+      "caseId": "CO-02",
+      "step": 4,
+      "id": "NEED-003",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV02"
+      ],
+      "sourcePointer": "/requirements/56"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "ITEM-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/167"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "ITEM-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/170"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "ITEM-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/171"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "INV-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/175"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "INV-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/177"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "LOAD-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/69"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 0,
+      "id": "LOAD-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/70"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 1,
+      "id": "LOAD-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/71"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 1,
+      "id": "LOAD-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/72"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 1,
+      "id": "INV-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV03"
+      ],
+      "sourcePointer": "/requirements/179"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 2,
+      "id": "MOVE-001",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/185"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 2,
+      "id": "INV-004",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/178"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 2,
+      "id": "NAV-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/313"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 2,
+      "id": "ACC-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/320"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 3,
+      "id": "MOVE-002",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV03"
+      ],
+      "sourcePointer": "/requirements/186"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 3,
+      "id": "INV-004",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/178"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 4,
+      "id": "INV-006",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV03"
+      ],
+      "sourcePointer": "/requirements/180"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 4,
+      "id": "MOVE-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV03"
+      ],
+      "sourcePointer": "/requirements/189"
+    },
+    {
+      "caseId": "CO-03",
+      "step": 4,
+      "id": "ERR-001",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV03"
+      ],
+      "sourcePointer": "/requirements/345"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 0,
+      "id": "INF-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/254"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 0,
+      "id": "INF-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/255"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 0,
+      "id": "INF-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/256"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 0,
+      "id": "INF-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/257"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 0,
+      "id": "INF-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/258"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 1,
+      "id": "MAP-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/101"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 1,
+      "id": "MAP-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/102"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 1,
+      "id": "MAP-008",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/105"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 1,
+      "id": "MAP-009",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/106"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 1,
+      "id": "NAV-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/314"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 2,
+      "id": "MOV-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/115"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 2,
+      "id": "MOV-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/116"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 2,
+      "id": "ACT-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/19"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 2,
+      "id": "ACT-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/20"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 3,
+      "id": "MOV-003",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV04"
+      ],
+      "sourcePointer": "/requirements/117"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 4,
+      "id": "ACT-009",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [
+        "RV04",
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/26"
+    },
+    {
+      "caseId": "CO-04",
+      "step": 4,
+      "id": "MAP-007",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [
+        "RV04",
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/104"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 0,
+      "id": "MOV-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV05"
+      ],
+      "sourcePointer": "/requirements/118"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 0,
+      "id": "TIME-003",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/31"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 0,
+      "id": "ACT-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV05",
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/22"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 0,
+      "id": "VEH-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/136"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 1,
+      "id": "TIME-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV05"
+      ],
+      "sourcePointer": "/requirements/32"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 1,
+      "id": "MOV-005",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/119"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 1,
+      "id": "ACT-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV05",
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/23"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 1,
+      "id": "ACT-007",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV05",
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/24"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 2,
+      "id": "LOAD-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/74"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 2,
+      "id": "ERR-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/350"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 3,
+      "id": "ACT-007",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV05",
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/24"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 3,
+      "id": "MOV-005",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/119"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 4,
+      "id": "ACT-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV05",
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/23"
+    },
+    {
+      "caseId": "CO-05",
+      "step": 4,
+      "id": "MOV-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV05"
+      ],
+      "sourcePointer": "/requirements/118"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 0,
+      "id": "PLC-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/107"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 0,
+      "id": "PLC-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/110"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 0,
+      "id": "PLC-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/111"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 0,
+      "id": "PLC-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/112"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 0,
+      "id": "SVC-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/156"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 0,
+      "id": "SHLT-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/124"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 1,
+      "id": "SVC-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/157"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 1,
+      "id": "SVC-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/158"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 1,
+      "id": "SHLT-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/123"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 2,
+      "id": "SVC-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/159"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 2,
+      "id": "TRD-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/301"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 2,
+      "id": "SHLT-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/125"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 3,
+      "id": "SVC-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/159"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 3,
+      "id": "SHLT-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/126"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 4,
+      "id": "SVC-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/159"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 4,
+      "id": "SVC-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/160"
+    },
+    {
+      "caseId": "CO-06",
+      "step": 4,
+      "id": "SHLT-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV06"
+      ],
+      "sourcePointer": "/requirements/126"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 0,
+      "id": "POWER-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/211"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 0,
+      "id": "POWER-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/212"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 0,
+      "id": "COM-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/243"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 0,
+      "id": "COM-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/244"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 1,
+      "id": "POWER-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/215"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 1,
+      "id": "COM-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/245"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 1,
+      "id": "COM-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/249"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 2,
+      "id": "POWER-004",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/214"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 2,
+      "id": "COM-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/245"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 2,
+      "id": "COM-004",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/246"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 3,
+      "id": "POWER-004",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/214"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 3,
+      "id": "COM-003",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/245"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 4,
+      "id": "POWER-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/217"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 4,
+      "id": "COM-005",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/247"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 4,
+      "id": "COM-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/248"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 4,
+      "id": "COM-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV07"
+      ],
+      "sourcePointer": "/requirements/249"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 4,
+      "id": "COM-008",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/250"
+    },
+    {
+      "caseId": "CO-07",
+      "step": 4,
+      "id": "INF-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/259"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 0,
+      "id": "COMP-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/83"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 0,
+      "id": "NPC-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/268"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 0,
+      "id": "DLG-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/275"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 0,
+      "id": "CARE-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/89"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 0,
+      "id": "CARE-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/90"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 1,
+      "id": "CARE-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/93"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 1,
+      "id": "TRD-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/297"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 1,
+      "id": "TRD-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/298"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 2,
+      "id": "COMP-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/84"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 2,
+      "id": "DLG-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/274"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 2,
+      "id": "TRD-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/298"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 3,
+      "id": "TRD-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/299"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 3,
+      "id": "COMP-003",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/84"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 3,
+      "id": "DLG-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/278"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 4,
+      "id": "TRD-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/300"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 4,
+      "id": "MOVE-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/188"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 4,
+      "id": "CARE-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/92"
+    },
+    {
+      "caseId": "CO-08",
+      "step": 4,
+      "id": "DLG-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV08"
+      ],
+      "sourcePointer": "/requirements/278"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 0,
+      "id": "ITEM-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/169"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 0,
+      "id": "ITEM-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/172"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 0,
+      "id": "USE-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/194"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 1,
+      "id": "USE-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/195"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 1,
+      "id": "MAINT-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/221"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 1,
+      "id": "REP-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/227"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 1,
+      "id": "SALV-001",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/229"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 1,
+      "id": "SALV-005",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/233"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 2,
+      "id": "REP-001",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/225"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 2,
+      "id": "USE-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/194"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 2,
+      "id": "MAINT-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/221"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 3,
+      "id": "REP-003",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/227"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 3,
+      "id": "SALV-005",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/233"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 3,
+      "id": "ACT-010",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/27"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "USE-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/196"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "MAINT-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/222"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "MAINT-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/223"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "SALV-003",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/231"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "SALV-006",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/234"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "SALV-007",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/235"
+    },
+    {
+      "caseId": "CO-09",
+      "step": 4,
+      "id": "MOVE-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV09"
+      ],
+      "sourcePointer": "/requirements/190"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "ENV-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/140"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "ENV-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/142"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "HAZ-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/148"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "HAZ-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/149"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "HAZ-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/150"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "HAZ-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/151"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 0,
+      "id": "FOOD-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/202"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 1,
+      "id": "ENV-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/143"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 1,
+      "id": "ENV-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/144"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 1,
+      "id": "NEED-007",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/60"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 1,
+      "id": "HLTH-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/64"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 1,
+      "id": "FOOD-008",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV10"
+      ],
+      "sourcePointer": "/requirements/205"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 2,
+      "id": "ACT-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV10",
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/19"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 2,
+      "id": "ACT-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV10"
+      ],
+      "sourcePointer": "/requirements/20"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 3,
+      "id": "ACT-002",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV10",
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/19"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 3,
+      "id": "ACT-003",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV10"
+      ],
+      "sourcePointer": "/requirements/20"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 4,
+      "id": "HAZ-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV10"
+      ],
+      "sourcePointer": "/requirements/153"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 4,
+      "id": "HAZ-008",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV10"
+      ],
+      "sourcePointer": "/requirements/155"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 4,
+      "id": "ENV-008",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/147"
+    },
+    {
+      "caseId": "CO-10",
+      "step": 4,
+      "id": "ITEM-008",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/174"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 0,
+      "id": "END-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/34"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 0,
+      "id": "END-002",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/35"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 0,
+      "id": "END-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/36"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 1,
+      "id": "END-004",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/37"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 1,
+      "id": "END-005",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/38"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 1,
+      "id": "END-006",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/39"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 2,
+      "id": "END-007",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/40"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 2,
+      "id": "END-008",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/41"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 2,
+      "id": "END-009",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/42"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 3,
+      "id": "RUN-001",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/0"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 3,
+      "id": "SAVE-001",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/43"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 3,
+      "id": "SAVE-002",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/44"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 4,
+      "id": "RUN-001",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV11"
+      ],
+      "sourcePointer": "/requirements/0"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 4,
+      "id": "ERR-003",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/347"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 4,
+      "id": "ERR-005",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/349"
+    },
+    {
+      "caseId": "CO-11",
+      "step": 4,
+      "id": "SAVE-003",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [
+        "RV13"
+      ],
+      "sourcePointer": "/requirements/45"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 0,
+      "id": "NAV-001",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/312"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 0,
+      "id": "NAV-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/314"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 0,
+      "id": "SET-001",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/328"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 0,
+      "id": "SET-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/329"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 0,
+      "id": "SET-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/330"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 1,
+      "id": "ACC-003",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/320"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 1,
+      "id": "ACC-001",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/318"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 1,
+      "id": "ACC-002",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/319"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 1,
+      "id": "ACC-004",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/321"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 1,
+      "id": "ACC-005",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/322"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 2,
+      "id": "NAV-002",
+      "type": "input",
+      "role": "inspect_or_edit_draft_only_unless_separate_confirm",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/313"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 2,
+      "id": "NAV-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/315"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 3,
+      "id": "ERR-002",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/346"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 3,
+      "id": "SET-004",
+      "type": "input",
+      "role": "explicit_supported_input_if_applicable",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/331"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 4,
+      "id": "ERR-003",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/347"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 4,
+      "id": "ERR-006",
+      "type": "information",
+      "role": "authorized_information_only",
+      "reviewRefs": [],
+      "sourcePointer": "/requirements/350"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 4,
+      "id": "NAV-004",
+      "type": "feedback",
+      "role": "actual_receipt_projection_only",
+      "reviewRefs": [
+        "RV12"
+      ],
+      "sourcePointer": "/requirements/315"
+    },
+    {
+      "caseId": "CO-12",
+      "step": 4,
+      "id": "ACC-009",
+      "type": "constraint",
+      "role": "noninteractive_guard",
+      "reviewRefs": [
+        "RV12",
+        "RV14"
+      ],
+      "sourcePointer": "/requirements/326"
+    }
+  ],
+  "supplementReviews": [
+    {
+      "id": "SCX-01",
+      "review": "준비 후보 재열람과 명시 재추첨 분리; 실제 포인트/횟수는 미정, 현장 상점과 준비 경제/실제 결제 분리. GPS/생산 제외 우회 없음.",
+      "representativeIds": [
+        "PREP-006",
+        "PREP-008",
+        "TRD-001",
+        "SCOPE-001"
+      ],
+      "clarificationIds": [
+        "REF-13",
+        "REF-36"
+      ],
+      "allOriginalIds": [
+        "PREP-006",
+        "PREP-008",
+        "ONB-001",
+        "NAV-006",
+        "TRD-001",
+        "DEV-004",
+        "SCOPE-001"
+      ],
+      "heldIds": [
+        "NAV-006",
+        "DEV-004",
+        "SCOPE-001"
+      ]
+    },
+    {
+      "id": "SCX-02",
+      "review": "개인별 실제 필요·기능/episode, 수면 중 정보 공백. 동일 효과 중복 차감과 키트 보유만으로 실제 치료/회복 금지, 주관적 인지 표현과 접근성 비용 분리.",
+      "representativeIds": [
+        "CHAR-004",
+        "NEED-006",
+        "HLTH-006",
+        "PSY-003",
+        "CAREITEM-001",
+        "CAREITEM-002"
+      ],
+      "clarificationIds": [
+        "REF-31",
+        "REF-32",
+        "CAT-R04"
+      ],
+      "allOriginalIds": [
+        "CHAR-002",
+        "CHAR-003",
+        "CHAR-004",
+        "CHAR-005",
+        "NEED-006",
+        "HLTH-001",
+        "HLTH-002",
+        "HLTH-003",
+        "HLTH-005",
+        "HLTH-006",
+        "HLTH-007",
+        "PSY-001",
+        "PSY-002",
+        "PSY-003",
+        "PSY-004",
+        "PSY-005",
+        "PSY-006",
+        "PSY-007",
+        "TIME-002",
+        "CAREITEM-001",
+        "CAREITEM-002"
+      ],
+      "heldIds": [
+        "CHAR-005",
+        "PSY-004",
+        "CAREITEM-002"
+      ]
+    },
+    {
+      "id": "SCX-03",
+      "review": "인물 위치/약속/실제 수행·관계의 권위 분리; 재발견 시 ID·이력 보존, 동행자를 명령 자산으로 사용하지 않음. 반려동물 관계와 제한 자연 획득 별개.",
+      "representativeIds": [
+        "COMP-006",
+        "COMP-007",
+        "SOC-008",
+        "SOC-010",
+        "CARE-006",
+        "CARE-009"
+      ],
+      "clarificationIds": [
+        "GAP-09",
+        "REF-29",
+        "REF-33"
+      ],
+      "allOriginalIds": [
+        "COMP-001",
+        "COMP-005",
+        "COMP-006",
+        "COMP-007",
+        "CARE-003",
+        "CARE-006",
+        "CARE-007",
+        "CARE-008",
+        "CARE-009",
+        "NPC-004",
+        "NPC-005",
+        "SOC-001",
+        "SOC-002",
+        "SOC-003",
+        "SOC-004",
+        "SOC-005",
+        "SOC-006",
+        "SOC-007",
+        "SOC-008",
+        "SOC-009",
+        "SOC-010"
+      ],
+      "heldIds": [
+        "CARE-009"
+      ]
+    },
+    {
+      "id": "SCX-04",
+      "review": "출처·표시 buffer·지원/실제 접근·개인 관측을 분리. 현장 조사에 따른 발견만 갱신, 국지 사건 없음≠전쟁 없음. 유한 자연 원천의 실제 취득·소진 보존.",
+      "representativeIds": [
+        "MAP-002",
+        "MAP-006",
+        "PLC-007",
+        "NAT-001",
+        "NAT-004",
+        "EVT-003"
+      ],
+      "clarificationIds": [
+        "GAP-05",
+        "GAP-10",
+        "REF-06",
+        "REF-07",
+        "REF-25"
+      ],
+      "allOriginalIds": [
+        "MAP-002",
+        "MAP-003",
+        "MAP-006",
+        "PLC-002",
+        "PLC-007",
+        "PLC-008",
+        "NAT-001",
+        "NAT-002",
+        "NAT-003",
+        "NAT-004",
+        "ENV-002",
+        "EVT-001",
+        "EVT-002",
+        "EVT-003",
+        "DATA-005",
+        "EXP-002"
+      ],
+      "heldIds": [
+        "EVT-003"
+      ]
+    },
+    {
+      "id": "SCX-05",
+      "review": "정확 차량의 좌석/화물·질량·추진/부대 기능 분리. 배치 후보만 지원된 차량의 구동 미정은 운행 지원 아님; 실제 승하차/적하역만 동행 위치·짐 갱신.",
+      "representativeIds": [
+        "VEH-001",
+        "VEH-003",
+        "VEH-005",
+        "VEH-006",
+        "VEH-009",
+        "SHLT-005"
+      ],
+      "clarificationIds": [
+        "CONFLICT-02",
+        "CAT-R03",
+        "REF-21"
+      ],
+      "allOriginalIds": [
+        "MOV-007",
+        "MOV-008",
+        "VEH-001",
+        "VEH-002",
+        "VEH-003",
+        "VEH-004",
+        "VEH-005",
+        "VEH-006",
+        "VEH-009",
+        "VEH-010",
+        "LOAD-005",
+        "MOVE-008",
+        "SHLT-005"
+      ],
+      "heldIds": [
+        "VEH-004"
+      ]
+    },
+    {
+      "id": "SCX-06",
+      "review": "일반 개폐/꺼내기는 목적 행동에 흡수하되 실제 접근 제약·권리 보존. 내용물 인출 뒤 동일 빈 포장/부담 유지, 전지 장착/조명 출력/개인 관측 분리. 미정 조리/건조는 활성화하지 않음.",
+      "representativeIds": [
+        "INV-008",
+        "FOOD-002",
+        "FOOD-004",
+        "POWER-003",
+        "POWER-006",
+        "FOOD-006"
+      ],
+      "clarificationIds": [
+        "REF-18",
+        "REF-22",
+        "CAT-R02",
+        "CAT-R04"
+      ],
+      "allOriginalIds": [
+        "SHLT-006",
+        "SHLT-007",
+        "SVC-006",
+        "INV-008",
+        "INV-009",
+        "MOVE-003",
+        "FOOD-002",
+        "FOOD-004",
+        "FOOD-006",
+        "FOOD-007",
+        "WEAR-001",
+        "WEAR-002",
+        "WEAR-003",
+        "WEAR-004",
+        "POWER-003",
+        "POWER-006"
+      ],
+      "heldIds": [
+        "FOOD-006",
+        "FOOD-007",
+        "WEAR-004"
+      ]
+    },
+    {
+      "id": "SCX-07",
+      "review": "정확 부품·개체와 가역적 역할/재료 회수의 원천·적합성·출력 제한 유지. 물리 매체 소실과 개인 지식·이용권은 독립. 배경/산출 전용 품목에 새 직접 기능 없음.",
+      "representativeIds": [
+        "ITEM-002",
+        "MAINT-006",
+        "REP-002",
+        "SALV-002",
+        "SALV-004",
+        "MEDIA-001",
+        "MEDIA-002"
+      ],
+      "clarificationIds": [
+        "REF-19",
+        "REF-20",
+        "CAT-R01",
+        "CAT-R02"
+      ],
+      "allOriginalIds": [
+        "ITEM-002",
+        "ITEM-007",
+        "MAINT-006",
+        "REP-002",
+        "REP-004",
+        "SALV-002",
+        "SALV-004",
+        "MEDIA-001",
+        "MEDIA-002"
+      ],
+      "heldIds": [
+        "REP-004"
+      ]
+    },
+    {
+      "id": "SCX-08",
+      "review": "정정만 받은 인물에게 미수신 원문 역공개 금지. 실제 연락과 발화·수신·행동 비용 구분, 모델 검수 전 출력 미노출·구형 응답 실행 금지. 외부 모델/기록 정책 보류.",
+      "representativeIds": [
+        "INF-009",
+        "INF-013",
+        "DLG-004",
+        "DLG-005",
+        "DLG-010",
+        "DLG-011",
+        "DLG-013",
+        "DATA-004"
+      ],
+      "clarificationIds": [
+        "GAP-18",
+        "GAP-19",
+        "REF-28",
+        "REF-30",
+        "REF-39"
+      ],
+      "allOriginalIds": [
+        "COM-009",
+        "COM-010",
+        "INF-009",
+        "INF-010",
+        "INF-011",
+        "INF-012",
+        "INF-013",
+        "DLG-004",
+        "DLG-005",
+        "DLG-008",
+        "DLG-010",
+        "DLG-011",
+        "DLG-012",
+        "DLG-013",
+        "TRD-007",
+        "DATA-004"
+      ],
+      "heldIds": [
+        "DLG-013",
+        "DATA-004"
+      ]
+    },
+    {
+      "id": "SCX-09",
+      "review": "기기/언어·권한/저장 정책 미정과 실제 기술 오류 구분. 표현 설정이 작중 상태를 변경하지 않음. 실제 위치 기록 기본 비공개, 복귀는 해당 지원 범위에 한정.",
+      "representativeIds": [
+        "SET-007",
+        "DATA-002",
+        "DEV-003",
+        "ERR-004",
+        "EXP-003",
+        "EXP-008"
+      ],
+      "clarificationIds": [
+        "GAP-16",
+        "REF-26",
+        "REF-37",
+        "REF-38"
+      ],
+      "allOriginalIds": [
+        "SET-005",
+        "SET-007",
+        "EXP-003",
+        "EXP-004",
+        "EXP-006",
+        "EXP-007",
+        "EXP-008",
+        "DATA-002",
+        "DEV-003",
+        "ERR-004"
+      ],
+      "heldIds": [
+        "SET-005",
+        "EXP-008",
+        "DATA-002",
+        "DEV-003",
+        "ERR-004"
+      ]
+    }
+  ],
+  "clarificationTrace": [
+    {
+      "id": "CONFLICT-01",
+      "bundleIds": [
+        "SC06"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/0",
+      "caseIds": [
+        "CO-02",
+        "CO-05",
+        "CO-09"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX02"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "CONFLICT-02",
+      "bundleIds": [
+        "SC06"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/1",
+      "caseIds": [
+        "CO-02",
+        "CO-05",
+        "CO-06"
+      ],
+      "supplementalIds": [
+        "SCX-05"
+      ],
+      "explicitPaperRefs": [
+        "PX05",
+        "PX06"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-05"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "CONFLICT-03",
+      "bundleIds": [
+        "SC05"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/2",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-12"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-01",
+      "bundleIds": [
+        "SC01"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/3",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-10",
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-01"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-02",
+      "bundleIds": [
+        "SC11"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/4",
+      "caseIds": [
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04",
+        "SCX-09"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-03",
+      "bundleIds": [
+        "SC02"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/5",
+      "caseIds": [
+        "CO-01",
+        "CO-02",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-04",
+      "bundleIds": [
+        "SC04"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/6",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-10",
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-03"
+      ],
+      "explicitPaperRefs": [
+        "PX05"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-05",
+      "bundleIds": [
+        "SC03"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/7",
+      "caseIds": [
+        "CO-01",
+        "CO-04",
+        "CO-07"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-04"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-06",
+      "bundleIds": [
+        "SC03"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/8",
+      "caseIds": [
+        "CO-01",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-07",
+      "bundleIds": [
+        "SC07"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/9",
+      "caseIds": [
+        "CO-05",
+        "CO-06",
+        "CO-08",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX01"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-08",
+      "bundleIds": [
+        "SC08"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/10",
+      "caseIds": [
+        "CO-03",
+        "CO-05",
+        "CO-06",
+        "CO-08",
+        "CO-09"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX04"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-09",
+      "bundleIds": [
+        "SC09"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/11",
+      "caseIds": [
+        "CO-04",
+        "CO-05",
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-03"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-03"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-10",
+      "bundleIds": [
+        "SC10"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/12",
+      "caseIds": [
+        "CO-01",
+        "CO-04"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-04"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-11",
+      "bundleIds": [
+        "SC11"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/13",
+      "caseIds": [
+        "CO-01",
+        "CO-02",
+        "CO-05",
+        "CO-06",
+        "CO-10"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-12",
+      "bundleIds": [
+        "SC12"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/14",
+      "caseIds": [
+        "CO-02",
+        "CO-06",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX02"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-13",
+      "bundleIds": [
+        "SC13"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/15",
+      "caseIds": [
+        "CO-02",
+        "CO-03",
+        "CO-04",
+        "CO-07",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX11"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-14",
+      "bundleIds": [
+        "SC04"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/16",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-06",
+        "CO-08",
+        "CO-09",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX13"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-15",
+      "bundleIds": [
+        "SC04"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/17",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-05",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX13"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-16",
+      "bundleIds": [
+        "SC14"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/18",
+      "caseIds": [
+        "CO-01",
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-09"
+      ],
+      "explicitPaperRefs": [
+        "PX14"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-09"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-17",
+      "bundleIds": [
+        "SC04"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/19",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-05",
+        "CO-08",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX13"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-18",
+      "bundleIds": [
+        "SC15"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/20",
+      "caseIds": [
+        "CO-08"
+      ],
+      "supplementalIds": [
+        "SCX-08"
+      ],
+      "explicitPaperRefs": [
+        "PX08"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-08"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-19",
+      "bundleIds": [
+        "SC16"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/21",
+      "caseIds": [
+        "CO-04",
+        "CO-05",
+        "CO-07"
+      ],
+      "supplementalIds": [
+        "SCX-08"
+      ],
+      "explicitPaperRefs": [
+        "PX07"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-08"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "GAP-20",
+      "bundleIds": [
+        "SC05"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/22",
+      "caseIds": [
+        "CO-05",
+        "CO-12"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX12"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-01",
+      "bundleIds": [
+        "SC16"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/23",
+      "caseIds": [
+        "CO-03",
+        "CO-04",
+        "CO-06",
+        "CO-07",
+        "CO-10"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX04"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-02",
+      "bundleIds": [
+        "SC17"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/24",
+      "caseIds": [
+        "CO-05",
+        "CO-06",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX10"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-03",
+      "bundleIds": [
+        "SC07"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/25",
+      "caseIds": [
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-09"
+      ],
+      "explicitPaperRefs": [
+        "PX11"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-04",
+      "bundleIds": [
+        "SC02"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/26",
+      "caseIds": [
+        "CO-02",
+        "CO-03",
+        "CO-04",
+        "CO-05",
+        "CO-07",
+        "CO-08",
+        "CO-12"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX12"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-05",
+      "bundleIds": [
+        "SC06"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/27",
+      "caseIds": [
+        "CO-01",
+        "CO-02",
+        "CO-05",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX11"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-06",
+      "bundleIds": [
+        "SC10"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/28",
+      "caseIds": [
+        "CO-04",
+        "CO-06"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-04"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-07",
+      "bundleIds": [
+        "SC10"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/29",
+      "caseIds": [
+        "CO-04",
+        "CO-06"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-04"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-08",
+      "bundleIds": [
+        "SC11"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/30",
+      "caseIds": [
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04",
+        "SCX-09"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-09",
+      "bundleIds": [
+        "SC10"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/31",
+      "caseIds": [
+        "CO-01"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-10",
+      "bundleIds": [
+        "SC01"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/32",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-01"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-11",
+      "bundleIds": [
+        "SC05"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/33",
+      "caseIds": [
+        "CO-01",
+        "CO-02",
+        "CO-05",
+        "CO-08"
+      ],
+      "supplementalIds": [
+        "SCX-02"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-12",
+      "bundleIds": [
+        "SC06"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/34",
+      "caseIds": [
+        "CO-02",
+        "CO-04",
+        "CO-05",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX05",
+        "PX08",
+        "PX13"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-13",
+      "bundleIds": [
+        "SC18"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/35",
+      "caseIds": [
+        "CO-09"
+      ],
+      "supplementalIds": [
+        "SCX-01",
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-01"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-14",
+      "bundleIds": [
+        "SC19"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/36",
+      "caseIds": [
+        "CO-09",
+        "CO-10"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-15",
+      "bundleIds": [
+        "SC07"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/37",
+      "caseIds": [
+        "CO-05",
+        "CO-11"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX01",
+        "PX13"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-16",
+      "bundleIds": [
+        "SC20"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/38",
+      "caseIds": [
+        "CO-03"
+      ],
+      "supplementalIds": [
+        "SCX-06"
+      ],
+      "explicitPaperRefs": [
+        "PX03"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-17",
+      "bundleIds": [
+        "SC19"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/39",
+      "caseIds": [
+        "CO-09",
+        "CO-10"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-18",
+      "bundleIds": [
+        "SC18"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/40",
+      "caseIds": [
+        "CO-02",
+        "CO-06",
+        "CO-09"
+      ],
+      "supplementalIds": [
+        "SCX-06"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-06"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-19",
+      "bundleIds": [
+        "SC18"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/41",
+      "caseIds": [
+        "CO-02",
+        "CO-03",
+        "CO-06",
+        "CO-09"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-07"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-20",
+      "bundleIds": [
+        "SC08"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/42",
+      "caseIds": [
+        "CO-09"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX09"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-07"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-21",
+      "bundleIds": [
+        "SC20"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/43",
+      "caseIds": [
+        "CO-03"
+      ],
+      "supplementalIds": [
+        "SCX-01",
+        "SCX-05"
+      ],
+      "explicitPaperRefs": [
+        "PX03"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-05"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-22",
+      "bundleIds": [
+        "SC22"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/44",
+      "caseIds": [
+        "CO-03",
+        "CO-10"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX07"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-06"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-23",
+      "bundleIds": [
+        "SC17"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/45",
+      "caseIds": [
+        "CO-02",
+        "CO-06",
+        "CO-10"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX09",
+        "PX10"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-24",
+      "bundleIds": [
+        "SC21"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/46",
+      "caseIds": [
+        "CO-06",
+        "CO-08"
+      ],
+      "supplementalIds": [
+        "SCX-06"
+      ],
+      "explicitPaperRefs": [
+        "PX06"
+      ],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-25",
+      "bundleIds": [
+        "SC10"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/47",
+      "caseIds": [
+        "CO-01",
+        "CO-04"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-04"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-26",
+      "bundleIds": [
+        "SC14"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/48",
+      "caseIds": [
+        "CO-01",
+        "CO-04",
+        "CO-05"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX14"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-09"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-27",
+      "bundleIds": [
+        "SC16"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/49",
+      "caseIds": [
+        "CO-03",
+        "CO-04",
+        "CO-08"
+      ],
+      "supplementalIds": [
+        "SCX-05"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-28",
+      "bundleIds": [
+        "SC16"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/50",
+      "caseIds": [
+        "CO-04",
+        "CO-05",
+        "CO-07",
+        "CO-08"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX04"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-08"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-29",
+      "bundleIds": [
+        "SC09"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/51",
+      "caseIds": [],
+      "supplementalIds": [
+        "SCX-03"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-03"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-30",
+      "bundleIds": [
+        "SC15"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/52",
+      "caseIds": [
+        "CO-08"
+      ],
+      "supplementalIds": [
+        "SCX-08"
+      ],
+      "explicitPaperRefs": [
+        "PX08"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-08"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-31",
+      "bundleIds": [
+        "SC23"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/53",
+      "caseIds": [
+        "CO-02",
+        "CO-10",
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-02"
+      ],
+      "explicitPaperRefs": [
+        "PX10"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-02"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-32",
+      "bundleIds": [
+        "SC23"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/54",
+      "caseIds": [
+        "CO-02",
+        "CO-03",
+        "CO-12"
+      ],
+      "supplementalIds": [
+        "SCX-02"
+      ],
+      "explicitPaperRefs": [
+        "PX02"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-02"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-33",
+      "bundleIds": [
+        "SC24"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/55",
+      "caseIds": [
+        "CO-08"
+      ],
+      "supplementalIds": [
+        "SCX-03",
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [
+        "SCX-03"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-34",
+      "bundleIds": [
+        "SC05"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/56",
+      "caseIds": [
+        "CO-02",
+        "CO-08"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-35",
+      "bundleIds": [
+        "SC02"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/57",
+      "caseIds": [
+        "CO-02",
+        "CO-05"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [],
+      "explicitSupplementReviewRefs": [],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-36",
+      "bundleIds": [
+        "SC07"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/58",
+      "caseIds": [
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-01"
+      ],
+      "explicitPaperRefs": [
+        "PX01"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-01"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-37",
+      "bundleIds": [
+        "SC25"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/59",
+      "caseIds": [
+        "CO-01",
+        "CO-03",
+        "CO-04",
+        "CO-05",
+        "CO-11",
+        "CO-12"
+      ],
+      "supplementalIds": [
+        "SCX-09"
+      ],
+      "explicitPaperRefs": [
+        "PX12",
+        "PX14"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-09"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-38",
+      "bundleIds": [
+        "SC13"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/60",
+      "caseIds": [
+        "CO-11"
+      ],
+      "supplementalIds": [
+        "SCX-08"
+      ],
+      "explicitPaperRefs": [
+        "PX11"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-09"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "REF-39",
+      "bundleIds": [
+        "SC16"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/61",
+      "caseIds": [
+        "CO-04",
+        "CO-07"
+      ],
+      "supplementalIds": [],
+      "explicitPaperRefs": [
+        "PX04"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-08"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "CAT-R01",
+      "bundleIds": [
+        "SC18",
+        "SC19"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/62",
+      "caseIds": [
+        "CO-02",
+        "CO-06",
+        "CO-09",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-04"
+      ],
+      "explicitPaperRefs": [
+        "PX09"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-07"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "CAT-R02",
+      "bundleIds": [
+        "SC18",
+        "SC20",
+        "SC21"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/63",
+      "caseIds": [
+        "CO-03",
+        "CO-04",
+        "CO-06",
+        "CO-08",
+        "CO-09"
+      ],
+      "supplementalIds": [
+        "SCX-07"
+      ],
+      "explicitPaperRefs": [
+        "PX03",
+        "PX06"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-06",
+        "SCX-07"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "CAT-R03",
+      "bundleIds": [
+        "SC17",
+        "SC18",
+        "SC19"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/64",
+      "caseIds": [
+        "CO-04",
+        "CO-06",
+        "CO-07",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-05"
+      ],
+      "explicitPaperRefs": [
+        "PX06"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-05"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    },
+    {
+      "id": "CAT-R04",
+      "bundleIds": [
+        "SC06",
+        "SC18",
+        "SC19",
+        "SC20",
+        "SC23"
+      ],
+      "sourcePointer": "/semanticIntegration/clarifications/65",
+      "caseIds": [
+        "CO-02",
+        "CO-06",
+        "CO-07",
+        "CO-09",
+        "CO-10"
+      ],
+      "supplementalIds": [
+        "SCX-02",
+        "SCX-06",
+        "SCX-08"
+      ],
+      "explicitPaperRefs": [
+        "PX07"
+      ],
+      "explicitSupplementReviewRefs": [
+        "SCX-02",
+        "SCX-06"
+      ],
+      "boundary": "linked for applicable reading; not isolated behavioral test"
+    }
+  ],
+  "paperCounterexamples": [
+    {
+      "id": "PX01",
+      "scope": "CO-01",
+      "fixture": "동일 준비 초안, 지역 선택 후 후보 재열람/취소와 실제 시작 수락",
+      "expected": "초안만: 실제 run 없음·준비 후보/난수/지출 불변. 수락만 고유 runId·지역/자산 확정. 거절 재조회 중복 없음.",
+      "requirementIds": [
+        "RUN-004",
+        "PREP-002",
+        "PREP-007",
+        "RUN-001"
+      ],
+      "clarificationIds": [
+        "REF-15",
+        "REF-36",
+        "GAP-07"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX02",
+      "scope": "CO-02",
+      "fixture": "같은 개인 상태에서 조회/취소 또는 지원된 부분 사용, 실제 휴식 시도 중단",
+      "expected": "조회/취소 비용0; 승인 부분만 소비·효과, 실제 수면/경과 구별. 미지원 섭취를 실행으로 개방하지 않음.",
+      "requirementIds": [
+        "ACT-004",
+        "NEED-003",
+        "NEED-005",
+        "ACT-006"
+      ],
+      "clarificationIds": [
+        "CONFLICT-01",
+        "GAP-12",
+        "REF-32"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX03",
+      "scope": "CO-03",
+      "fixture": "같은 실제 배치에서 초안 취소/원자 실패/지원된 부분 이전",
+      "expected": "취소/원자 실패에서 기존 자산 보존; 부분 확정은 원천 감소와 목적지 증가/명시 손실 일치. 조상 용량 검수·총 질량 한 번.",
+      "requirementIds": [
+        "INV-003",
+        "INV-004",
+        "INV-005",
+        "MOVE-005"
+      ],
+      "clarificationIds": [
+        "REF-16",
+        "REF-21",
+        "CAT-R02"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX04",
+      "scope": "CO-04",
+      "fixture": "공개 보고 동일, 숨은 차단/재고만 다른 세계. 같은 보고 재열람과 실제 조사 구분",
+      "expected": "지도/후보/정렬/예상/대체 정보 동일. 알려진 경로 없음은 실제 부재 아님. 실제 조사 receipt만 정보 변경, 도착/예약 자동 생성 금지.",
+      "requirementIds": [
+        "MAP-004",
+        "MAP-007",
+        "MAP-009",
+        "INF-002",
+        "MOV-002"
+      ],
+      "clarificationIds": [
+        "GAP-08",
+        "REF-01",
+        "REF-28",
+        "REF-39"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX05",
+      "scope": "CO-05",
+      "fixture": "수락된 이동이 중간 지점에서 중단, 이미 실제 비용 발생. 설정 확인 후 재개 후보",
+      "expected": "현재 실제 위치·기지출 유지, 목적지 미도착. 지원 중단/재개 별도, 다른 경로는 새 의도. 숨은 사건만으로 중단 알림 없음.",
+      "requirementIds": [
+        "MOV-004",
+        "MOV-005",
+        "TIME-004",
+        "ACT-007"
+      ],
+      "clarificationIds": [
+        "REF-12",
+        "CONFLICT-02",
+        "GAP-04"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX06",
+      "scope": "CO-06",
+      "fixture": "같은 시설에 대한 공지/승인 후 실제 수용 또는 거절, 일부 기능 복구",
+      "expected": "공지·도착·승인만으로 지급 없음. 거절에도 이미 실제 이동/하역·비용 유지. 일부 기능 회복≠전체 회복. 보류 배급/충전 실행 없음.",
+      "requirementIds": [
+        "PLC-004",
+        "SVC-004",
+        "SHLT-004",
+        "SVC-005"
+      ],
+      "clarificationIds": [
+        "CONFLICT-02",
+        "REF-24",
+        "CAT-R02",
+        "CAT-R03"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX07",
+      "scope": "CO-07",
+      "fixture": "공유 기기 실제 작동: 한 인물 청취, 다른 인물 수면. 정책 편집/기록 조회 대비",
+      "expected": "기기 실제 원천 소모 한 번; 개인별 수신 기록 독립. 설정만으로 가동/방송 취득 없음; 미수신 조각/정정 복원 금지.",
+      "requirementIds": [
+        "COM-005",
+        "COM-006",
+        "COM-007",
+        "COM-008",
+        "POWER-005"
+      ],
+      "clarificationIds": [
+        "GAP-19",
+        "CAT-R04",
+        "REF-22"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX08",
+      "scope": "CO-08",
+      "fixture": "같은 제안에 상대 수락 후 조건 만료/수량 부족 또는 실제 재검수된 거래",
+      "expected": "수락만으로 이전 없음. 일괄 거래 불성립은 편측 임의 변경 없음; 승인된 명시 부분 합의만 이전. 접촉 종료 뒤 늦은 모델 결과 실행 없음.",
+      "requirementIds": [
+        "TRD-003",
+        "TRD-004",
+        "TRD-005",
+        "DLG-006"
+      ],
+      "clarificationIds": [
+        "REF-12",
+        "GAP-18",
+        "REF-30"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX09",
+      "scope": "CO-09",
+      "fixture": "같은 물품에 변형 전 취소/실제 비가역 변형 후 중단, 일부 기능 회복",
+      "expected": "예약≠소비. 실제 WIP·부분 출력·소모·잔류 및 기존 자유량 보존. 한 기능 회복≠전체 회복, 보류 수리·회수율 생성 금지.",
+      "requirementIds": [
+        "MOVE-006",
+        "MAINT-004",
+        "MAINT-005",
+        "SALV-003",
+        "SALV-006"
+      ],
+      "clarificationIds": [
+        "REF-20",
+        "REF-23",
+        "CAT-R01"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX10",
+      "scope": "CO-10",
+      "fixture": "동일 공개 관측에서 독립 제한 두 개, 하나의 실제 해제/처리 결과 또는 무증상",
+      "expected": "남은 독립 제한과 과거 피해/비용 유지, 안전 인증 없음. 환경 미관측 상태/비공개 원인 자동 표시 금지. 처리 미선정 실행 없음.",
+      "requirementIds": [
+        "HAZ-003",
+        "HAZ-004",
+        "HAZ-008",
+        "FOOD-008",
+        "HLTH-004"
+      ],
+      "clarificationIds": [
+        "REF-02",
+        "REF-23",
+        "REF-31"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX11",
+      "scope": "CO-11",
+      "fixture": "실제 종료, 복기 조회 반복, 같은 seed 새 회차 및 지급 응답 유실",
+      "expected": "실제 종료만 W, 동일 seed라도 새 runId/개인 지식 독립. 이전 자산·힌트 자동 주입 없음. 동일 claim 확인 후 중복 지급 금지.",
+      "requirementIds": [
+        "END-002",
+        "END-004",
+        "END-006",
+        "END-008",
+        "END-009",
+        "SAVE-003"
+      ],
+      "clarificationIds": [
+        "GAP-13",
+        "REF-03",
+        "REF-05",
+        "REF-38"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX12",
+      "scope": "CO-12",
+      "fixture": "동일 선택을 드래그 또는 단일 포인터/키보드로 수행, 무음·확대·설정 복귀",
+      "expected": "동일 공개 정보·정본 결과·비용·난수 및 선택/취소 의미, 해당 입력 지원의 가설. 실제 키보드/보조기술·화면 관찰은 미실행.",
+      "requirementIds": [
+        "ACC-003",
+        "ACC-004",
+        "ACC-009",
+        "NAV-001",
+        "NAV-002",
+        "SET-002"
+      ],
+      "clarificationIds": [
+        "REF-04",
+        "REF-37",
+        "GAP-20"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX13",
+      "scope": "common",
+      "fixture": "접수 거절/실제 시도 실패/응답 유실/빈 유효 결과 집합",
+      "expected": "접수 거절은 실제 비용 없음. 실제 시도 결과만 비용 반영. 동일 요청 기록 확인, 오류/미정은 임의 결과·재추첨 없음.",
+      "requirementIds": [
+        "ACT-005",
+        "ACT-006",
+        "ERR-005"
+      ],
+      "clarificationIds": [
+        "GAP-14",
+        "GAP-15",
+        "GAP-17",
+        "REF-12",
+        "REF-15"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    },
+    {
+      "id": "PX14",
+      "scope": "common",
+      "fixture": "선택적 GPS 허용/거부, 동일 지원 지역과 개인 초기 조건; 저장·설정 복귀",
+      "expected": "수동 선택 동일 지원 범위, 현실 위치 변화로 region 재바인딩 없음. 비공개 위치/외부 모델 미지원 기능 우회 금지. 복귀 시 조건 재검수.",
+      "requirementIds": [
+        "RUN-004",
+        "DATA-001",
+        "DATA-003",
+        "SAVE-001"
+      ],
+      "clarificationIds": [
+        "GAP-16",
+        "REF-26",
+        "REF-37"
+      ],
+      "status": "authored_paper_counterexample_expected_not_executed",
+      "actualObserved": null
+    }
+  ],
+  "retainedContextComparison": [
+    {
+      "id": "CO-01",
+      "entry": "E",
+      "path": [
+        "E",
+        "P",
+        "E",
+        "P"
+      ],
+      "returnContext": "P",
+      "preservation": "준비 초안·지역·가방/예산; 실제 시작 후만 활성 진입. A=L/B=M/C=미선정.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "E",
+            "P",
+            "E",
+            "P"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "E",
+            "P",
+            "E",
+            "P"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "E",
+            "P",
+            "E",
+            "P"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-02",
+      "entry": "L",
+      "path": [
+        "L",
+        "K",
+        "I",
+        "L"
+      ],
+      "returnContext": "L",
+      "preservation": "현재 생활 목적과 실제 잔량·개인 필요, 조회/미확정 취소 후 기존 판단. 실제 사용 결과는 해당 권위 투영.",
+      "coldEligible": true,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "L",
+            "K",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "L",
+            "K",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "L",
+            "K",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-03",
+      "entry": "L",
+      "path": [
+        "L",
+        "I",
+        "L"
+      ],
+      "returnContext": "L",
+      "preservation": "현장 실제 원천·목적지·배치 초안과 부분 이전 결과. K/H 요약은 필요 시 연결.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "L",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "L",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "L",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-04",
+      "entry": "M",
+      "path": [
+        "M",
+        "N",
+        "M"
+      ],
+      "returnContext": "M",
+      "preservation": "선택 경로/목적지·보고 근거와 시각. 실제 출발이면 CO-05.",
+      "coldEligible": true,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "M",
+            "N",
+            "M"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "M",
+            "N",
+            "M"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "M",
+            "N",
+            "M"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-05",
+      "entry": "M",
+      "path": [
+        "M",
+        "N",
+        "M"
+      ],
+      "returnContext": "M",
+      "preservation": "이미 진행 중인 현재 위치·실제 비용·관측 장애; 보고 비교 후 지원 재계획. 도착 전 L을 목적지로 바꾸지 않음.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "M",
+            "N",
+            "M"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "M",
+            "N",
+            "M"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "M",
+            "N",
+            "M"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-06",
+      "entry": "L",
+      "path": [
+        "L",
+        "C",
+        "I",
+        "L"
+      ],
+      "returnContext": "L",
+      "preservation": "실제 시설 접근·이용권·조건·자산 비교. 거절·미이행 뒤 실제 위치 유지.",
+      "coldEligible": true,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "L",
+            "C",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "L",
+            "C",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "L",
+            "C",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-07",
+      "entry": "N",
+      "path": [
+        "N",
+        "I",
+        "N"
+      ],
+      "returnContext": "N",
+      "preservation": "기기/공유 원천·채널/정책 초안과 개인 수신. 기기 가동과 조회 별개.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "N",
+            "I",
+            "N"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "N",
+            "I",
+            "N"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "N",
+            "I",
+            "N"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-08",
+      "entry": "C",
+      "path": [
+        "C",
+        "I",
+        "C"
+      ],
+      "returnContext": "C",
+      "preservation": "유효한 접촉 상대·양측 제안 초안과 실제 인계; 이탈 시 이전 접촉으로 복귀 불가.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "C",
+            "I",
+            "C"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "C",
+            "I",
+            "C"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "C",
+            "I",
+            "C"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-09",
+      "entry": "I",
+      "path": [
+        "I",
+        "L",
+        "I"
+      ],
+      "returnContext": "I",
+      "preservation": "실제 대상 ID·원래 기능/원천·작업 장소/비용. 비교로 소모/변형 없음.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "I",
+            "L",
+            "I"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "I",
+            "L",
+            "I"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "I",
+            "L",
+            "I"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-10",
+      "entry": "L",
+      "path": [
+        "L",
+        "K",
+        "I",
+        "L"
+      ],
+      "returnContext": "L",
+      "preservation": "알려진 환경·개인 증상·물품의 독립 제한. 미선정 처리 실행 없음.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "L",
+            "K",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "L",
+            "K",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "L",
+            "K",
+            "I",
+            "L"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-11",
+      "entry": "W",
+      "path": [
+        "W",
+        "E",
+        "P"
+      ],
+      "returnContext": "P",
+      "preservation": "실제 종료 뒤 명시 새 시작만. 이전 run 재진입 없음.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "W",
+            "E",
+            "P"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "W",
+            "E",
+            "P"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "W",
+            "E",
+            "P"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    },
+    {
+      "id": "CO-12",
+      "entry": "I",
+      "path": [
+        "I",
+        "X",
+        "I"
+      ],
+      "returnContext": "I",
+      "preservation": "같은 배치 대상·초안과 적절한 포커스; 설정/도움 조회로 작중 변화 없음.",
+      "coldEligible": false,
+      "byLayout": {
+        "A": {
+          "retainedContextPath": [
+            "I",
+            "X",
+            "I"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "B": {
+          "retainedContextPath": [
+            "I",
+            "X",
+            "I"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        },
+        "C": {
+          "retainedContextPath": [
+            "I",
+            "X",
+            "I"
+          ],
+          "mandatoryHomeDetours": 0,
+          "scope": "authored logical task-context hops; no assertion of actual screens or clicks"
+        }
+      }
+    }
+  ],
+  "coldEntryComparison": [
+    {
+      "id": "CE-L1",
+      "caseId": "CO-02",
+      "desired": "L",
+      "task": "현재 장소 생활 판단",
+      "A": {
+        "home": "L",
+        "extraInitialContextLinks": 0
+      },
+      "B": {
+        "home": "M",
+        "extraInitialContextLinks": 1
+      },
+      "C": {
+        "home": "unselected_L_or_M",
+        "extraInitialContextLinks": [
+          0,
+          1
+        ]
+      },
+      "scope": "synthetic no retained context after actual new start; known current location/route facts fixed; one direct logical link allowed. Not actual clicks."
+    },
+    {
+      "id": "CE-L2",
+      "caseId": "CO-06",
+      "desired": "L",
+      "task": "현재 시설 기능 확인",
+      "A": {
+        "home": "L",
+        "extraInitialContextLinks": 0
+      },
+      "B": {
+        "home": "M",
+        "extraInitialContextLinks": 1
+      },
+      "C": {
+        "home": "unselected_L_or_M",
+        "extraInitialContextLinks": [
+          0,
+          1
+        ]
+      },
+      "scope": "synthetic no retained context after actual new start; known current location/route facts fixed; one direct logical link allowed. Not actual clicks."
+    },
+    {
+      "id": "CE-M1",
+      "caseId": "CO-04",
+      "desired": "M",
+      "task": "이동 목적지/보고 비교 시작",
+      "A": {
+        "home": "L",
+        "extraInitialContextLinks": 1
+      },
+      "B": {
+        "home": "M",
+        "extraInitialContextLinks": 0
+      },
+      "C": {
+        "home": "unselected_L_or_M",
+        "extraInitialContextLinks": [
+          0,
+          1
+        ]
+      },
+      "scope": "synthetic no retained context after actual new start; known current location/route facts fixed; one direct logical link allowed. Not actual clicks."
+    },
+    {
+      "id": "CE-M2",
+      "caseId": "CO-04",
+      "desired": "M",
+      "task": "알려진 대체 이동 경로 검토(출발 전)",
+      "A": {
+        "home": "L",
+        "extraInitialContextLinks": 1
+      },
+      "B": {
+        "home": "M",
+        "extraInitialContextLinks": 0
+      },
+      "C": {
+        "home": "unselected_L_or_M",
+        "extraInitialContextLinks": [
+          0,
+          1
+        ]
+      },
+      "scope": "synthetic no retained context after actual new start; known current location/route facts fixed; one direct logical link allowed. Not actual clicks."
+    }
+  ],
+  "groupingComparison": [
+    {
+      "id": "CO-01",
+      "counts": {
+        "compact": 0,
+        "balanced": 0,
+        "specialized": 0
+      },
+      "groups": {
+        "compact": [],
+        "balanced": [],
+        "specialized": []
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-02",
+      "counts": {
+        "compact": 2,
+        "balanced": 2,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "L+K",
+          "I"
+        ],
+        "balanced": [
+          "L",
+          "I"
+        ],
+        "specialized": [
+          "L",
+          "I"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-03",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 1
+      },
+      "groups": {
+        "compact": [
+          "I"
+        ],
+        "balanced": [
+          "I"
+        ],
+        "specialized": [
+          "I"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-04",
+      "counts": {
+        "compact": 2,
+        "balanced": 2,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "N",
+          "M"
+        ],
+        "balanced": [
+          "N",
+          "M"
+        ],
+        "specialized": [
+          "N",
+          "M"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-05",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 1
+      },
+      "groups": {
+        "compact": [
+          "M"
+        ],
+        "balanced": [
+          "M"
+        ],
+        "specialized": [
+          "M"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-06",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 1
+      },
+      "groups": {
+        "compact": [
+          "L+K"
+        ],
+        "balanced": [
+          "L"
+        ],
+        "specialized": [
+          "L"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-07",
+      "counts": {
+        "compact": 2,
+        "balanced": 2,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "I",
+          "N"
+        ],
+        "balanced": [
+          "I",
+          "N"
+        ],
+        "specialized": [
+          "U",
+          "N"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-08",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "C"
+        ],
+        "balanced": [
+          "C"
+        ],
+        "specialized": [
+          "C",
+          "D"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-09",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "I"
+        ],
+        "balanced": [
+          "I"
+        ],
+        "specialized": [
+          "I",
+          "U"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-10",
+      "counts": {
+        "compact": 2,
+        "balanced": 3,
+        "specialized": 3
+      },
+      "groups": {
+        "compact": [
+          "L+K",
+          "I"
+        ],
+        "balanced": [
+          "L",
+          "I",
+          "K"
+        ],
+        "specialized": [
+          "L",
+          "I",
+          "K"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-11",
+      "counts": {
+        "compact": 0,
+        "balanced": 0,
+        "specialized": 0
+      },
+      "groups": {
+        "compact": [],
+        "balanced": [],
+        "specialized": []
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-12",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 1
+      },
+      "groups": {
+        "compact": [
+          "I"
+        ],
+        "balanced": [
+          "I"
+        ],
+        "specialized": [
+          "I"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    }
+  ],
+  "groupTotals": {
+    "compact": 14,
+    "balanced": 15,
+    "specialized": 17
+  },
+  "counts": {
+    "reviewedOriginalDistinctAnchors": 168,
+    "anchorOccurrences": 207,
+    "representativeCorrections": 14,
+    "supplementReviews": 9,
+    "supplementLinkedIds": 129,
+    "clarificationLinks": 66,
+    "clarificationsExplicitlyReferencedInPaperOrSupplement": 51,
+    "paperCounterexamples": 14,
+    "retainedContextRoutes": 12,
+    "layoutRouteComparisons": 36,
+    "coldEntryCases": 4,
+    "staticChecks": 12,
+    "actualTests": 0,
+    "actualParticipants": 0
+  },
+  "checks": [
+    {
+      "id": "pinned",
+      "pass": true,
+      "detail": [
+        "0d8f11a31d7a77076627b3b8cb0fd3cf3b135896",
+        "7b90f162e91f98db2f5a890f1a55042c17e3c576",
+        "7dd7e8716f39c8570a662750ae9b5f0c3f0fd598"
+      ]
+    },
+    {
+      "id": "case-and-supplement-coverage",
+      "pass": true,
+      "detail": {
+        "co": 12,
+        "scx": 9,
+        "supplementIds": 129
+      }
+    },
+    {
+      "id": "anchor-scope",
+      "pass": true,
+      "detail": {
+        "distinct": 168,
+        "occurrences": 207
+      }
+    },
+    {
+      "id": "anchor-type-and-role",
+      "pass": true,
+      "detail": "feedback cannot submit; guard cannot activate"
+    },
+    {
+      "id": "review-source-ids",
+      "pass": true,
+      "detail": "all IDs from inventory"
+    },
+    {
+      "id": "clarifications",
+      "pass": true,
+      "detail": {
+        "clarifications": 66,
+        "contracts": 25
+      }
+    },
+    {
+      "id": "paper-refs",
+      "pass": true,
+      "detail": 14
+    },
+    {
+      "id": "retained-context-fairness",
+      "pass": true,
+      "detail": {
+        "routes": 36
+      }
+    },
+    {
+      "id": "context-codes",
+      "pass": true,
+      "detail": "existing candidate owners"
+    },
+    {
+      "id": "cold-entry-fairness",
+      "pass": true,
+      "detail": "balanced synthetic entry only; C not assigned"
+    },
+    {
+      "id": "grouping-baseline",
+      "pass": true,
+      "detail": {
+        "compact": 14,
+        "balanced": 15,
+        "specialized": 17
+      }
+    },
+    {
+      "id": "no-activation",
+      "pass": true,
+      "detail": {
+        "rows": 359,
+        "held": 37
+      }
+    }
+  ],
+  "recommendation": "Retain balanced ownership as neutral baseline and A/B/C for R10-6. With same direct access/retained task context, the comparison does not distinguish mandatory context hops. Cold start balance intentionally gives A/B 2 logical links each and does not choose C entry. Compact/specialized differences are structural and not usability scores. Select only after comparing actual candidate layout/interaction burden; avoid claiming C superiority by giving extra views/knowledge or penalizing A/B with home detours.",
+  "boundaries": {
+    "U21": "frozen",
+    "productCodeChanged": false,
+    "newRequirementIds": 0,
+    "statusChanges": 0,
+    "approvedActivation": false,
+    "selectedLayout": null,
+    "selectedDevice": null,
+    "actualTests": 0,
+    "actualParticipants": 0,
+    "actualReferencePlay": 0
+  },
+  "remaining": [
+    "R10-6: compare concrete layout architecture candidates with same tasks, initial/return states, information hierarchy and interaction obligations, choose provisional structure with rationale; no claim of measured click count or user validation.",
+    "R10-7: low-fidelity prototypes, detail, input/accessibility and responsive presentation; R10-8 actual observations. Individual meaning/implementation verification for all 359 remains open."
+  ]
+}
