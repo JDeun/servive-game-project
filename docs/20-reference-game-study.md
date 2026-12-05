@@ -1,4 +1,7 @@
 # 참고 게임 심층 비교 — 1차 문헌 분석 v0.1
+
+**War Hospital 추가 참고작 연구 (2026-12-05):** 사용자 지정 작품의 기능·서사·인터페이스·톤앤매너와 배경/캐릭터 아트를 [연구265](265-war-hospital-reference-and-character-art-study.md) 및 [근거 장부](research-data/war-hospital-reference-and-art-study-v0.1-2026-12-05.json)에서 분석했다. 얼굴·짧은 생활 정보·판단 카드의 결합을 R11 DV06와 TM03/04/05에 연결하며, VD04 인물/접촉 및 ART03/05를 우선 비교 과제로 둔다. 기존 작품 수·문헌 완료 기록을 보존하는 후속 연구이며, 병원/직원 운영 기능 도입·최종 미술 선정·사용자 검증 완료가 아니다. U21 동결 유지.
+
 **U211 참고작 보완 (2026-12-04):** [Disco Elysium 인물 지각·내면·행동 결과](204-disco-elysium-character-perception-and-consequence-study.md). 공식 개발일지와 출시판 2차 자료, 관측/추정, 조건부 판정·재시도, 실패와 수정 가능한 신념의 H 연결. P5/P7 참고, 원작 능력/주사위/UI/수치·LLM 권위 미채택.
 
 **U212 The Long Dark 기능 원리 및 전수 카탈로그 경로:** [연구205](205-power-mode-and-catalogue-wide-review-study.md). 185개 정의/22 template 검토 경로, 두 전원 mode H, 원본 및 제품 보존.
@@ -255,3 +258,4 @@ Little City는 [U67](#u67--little-city-읽기-전용-기술-참고-감사-2026-1
 우리 게임에서는 개인별 필요·가능한 기여·돌봄·물품 적합성, 실제 시간·인계, 동의·약속과 정보에 연결하는 H 후보로 사용한다. 아동별 작업·성장/학습 수치, 동물별 소비/보너스·엔딩, Frostpunk 법률 가지·최적값은 이번 자료에서 확정하지 않는다. 기존 작품의 재조사를 신규 작품 수로 세지 않는다. Sheltered 가이드의 자동 자원 리스폰과 도시/벙커 생산 경영은 도입하지 않으며, 무한 모드 채택 자체는 별도 미결정이다. U83/D24 및 U21 동결 유지.
 
 **U181 참고작 보완:** [세계관별 작품 조사166](166-endless-worldview-media-reference-and-distinctness-study.md) · [참고작·P2 인수 장부](research-data/endless-worldview-media-reference-register-v0.1-2026-12-03.json). 공개 작품 23개와 기존 15개 후보 매핑. 독립 세계관/공통 제약/복합 후보 차별성은 후속 검증, 기존 15종·16절 해금 및 제품/원본 그대로. [종료 장부 v0.18](research-data/p1-research-closure-register-v0.18-2026-12-03.json).
+
