@@ -328,3 +328,94 @@ Iuliana U, [Learning and Improving upon: This War of Mine – a UX/UI Analysis (
 | 복잡성 제어 | 맥락 메뉴 개선·창 상태 | POI 필터/상세 표시 및 겹침 수정 | 상세를 필요할 때 찾고 의미 있는 대안과 현재 상태를 잃지 않는가 |
 
 두 작품의 공개 이미지 6+6=12개를 관찰해 누적 10작품/59개가 되었다. 같은 이미지를 여러 기능 행으로 세지 않았으며 과거/미확인 판본 및 일부 crop의 한계를 유지한다. 직접 실행/참가자/전체 게임 감사 완료 0; 조작 설명·패치 이력의 근거를 현행판 실제 결과나 사용성 측정으로 확대하지 않는다. 다음은 남은 특화작 4종(Into the Breach, CDDA, Pokémon GO, Diablo 계열)에서 우리 게임과 직접 관련되는 턴/확정·중단, 시간/행동·메뉴, 지도 시작/권한·탐색, 격자 배치·이전의 과제를 조사하고 기존 주요 작품의 중요한 기능 공백을 감사한다. 참고작 전작품의 모든 조작을 직접 재현해야만 R10-1을 마치는 규칙은 추가하지 않는다. 근거가 충분한 관련 과제/미확인 한계를 명확히 한 뒤 기존 시스템 기반 전체 요구사항 추출로 이관한다. 이전 A/B/C 및 탐색 HTML 미채택. #12/#13 열린 상태, U21 제품 동결, OSM/P2 및 기존 P1/P3 게이트 보존. 제품·DB·신규 화면/알고리즘/실행 검증/새 참가자 없음.
+
+
+## 10. 5차 감사 — 남은 특화 참고작 4종 (2026-12-05)
+
+기준 main `15162158ab31a65a70161d1e824136fe7586a649`. §2의 F-img/F-doc/F-third/H/V 구분을 유지한다. Into the Breach의 모바일 공개 이미지 2개, Cataclysm: DDA의 역사적 이미지 4개, Pokémon GO의 공식 도움말 복합 이미지 1개, Diablo II: Resurrected의 이미지 2개를 검색에서 실제 렌더된 영역으로 확인했다. 9개는 서로 다른 이미지 파일이며 여러 화면 요소가 있더라도 한 파일은 한 번만 센다. 이전 10작품/59개 기록에 더해 14작품/68개다. 검색 결과의 crop/축소·촬영 빌드 불명·초기 판본 한계 유지. 공개 이미지와 문서에서 확인한 조작을 분리하고, 연속 클릭·영상 재생·조작 계측·원작 설치/실행·참가자 관찰은 하지 않았다. 이미지/원작 자산을 저장소에 반입하지 않았다. 이번에 보이는 전술/장비 표시는 인터페이스 비교 목적이며 현실의 위험 판단·무기 기능 검증으로 사용하지 않는다.
+
+### 10.1 Into the Breach — 알려진 조건, 미리보기, 확정과 되돌리기의 경계
+
+**근거:** [Subset Games 공식 소개](https://www.subsetgames.com/itb.html)는 미리 공개된 상대 행동과 대응 판단 중심의 턴제 설계를 설명한다(F-doc). [Gamepressure Battle Map 가이드, 2020-09-03 갱신](https://www.gamepressure.com/into-the-breach/interface-battle-map/zcaa73)과 [2018 PC 가이드 v1.1](https://gamefaqs.gamespot.com/pc/205477-into-the-breach/faqs/76363/game-mechanics)는 End Turn, Undo Move, Reset Turn, Attack Order의 역할을 구분한다(F-third, Advanced Edition/모바일의 전체 예외를 동일시하지 않음). [2022 모바일 이식 개발자 인터뷰](https://www.droidgamers.com/news/into-the-breach-mobile-devs-netflix-interview/)는 터치 입력/화면 크기를 고려해 접을 수 있는 표시와 터치 대상 크기를 재설계했다고 설명한다(F-doc를 인용한 제3자 기사).
+
+| ID | 실제 공개 화면 | 보이는 정보/조작 F-img | 조작 근거 및 한계 |
+|---|---|---|---|
+| ITB-01 | [MiniReview 모바일 리뷰](https://minireview.io/strategy/into-the-breach), [이미지](https://minireview.io/common/uploads/review/50656f136a36fa1f8e9ac8a71598b466.jpg), crop/촬영 빌드 미상 | 격자 상황, 상단 상태·End Turn·Reset Turn·비활성 Undo Move, 선택 대상 목록, 하단 Disarm/Confirm, 화면 오른쪽 일부 잘린 순서 버튼 | 선택/미리보기 상태와 별도의 확정 조작이 보임. 가이드의 Undo와 턴 초기화 구분을 대조. 실제 선택 취소, 이동·행동 이후 무엇이 언제 적용되는지 전이 실측 없음 |
+| ITB-02 | [Engadget 모바일 출시 보도](https://www.engadget.com/netflix-into-the-breach-ios-android-mobile-exclusive-204020515.html), [이미지](https://s.yimg.com/os/creatr-uploaded-images/2022-06/4066bc90-f32f-11ec-b797-89d52ba6b6ad), 2022 홍보 자료 crop | 상단 설정·End Turn·비활성 Undo Move/Reset Turn, 지도상의 강조/화살표와 선택 대상, 하단 Disarm/Confirm | ITB-01과 다른 공개 상황의 별도 캡처이며 동일 세션의 전후가 아님. 비활성 표시의 정확한 원인이나 취소 비용은 이미지로 판정하지 않음 |
+
+F-third 가이드에서 이동 되돌리기(행동이 확정되기 전의 제한된 원작 기능)와 턴 자체를 재실행하는 Reset Turn을 분리한다. 후자는 게임 규칙상 허용하는 회귀이지 단순 UI 취소가 아니다. [2018 순서 표시 문의와 2021 컨트롤러 후속](https://steamcommunity.com/app/590380/discussions/0/1694914736011964749/)는 기능 자체가 있더라도 접근 경로가 발견되지 않는 사례를 보여준다. 해당 게시물은 개별 이용자 문의/답변이며 모든 플랫폼의 현행 키나 사용성 통계가 아니다.
+
+**우리 요구사항에 연결할 질문 H:** 조회/초안/확정/진행/중단/완료의 차이, 알려진 비용/위험·예상 결과와 확정된 결과, 선택한 대상·남은 작업 및 알려진 일정의 정보 필요성을 분리(120/144/155~156/229). 표시를 접거나 입력 장치를 바꿔도 유효한 행동과 조건을 잃지 않는지 검증. 원작의 완전정보 전술, 턴 횟수/행동 포인트, 되감기, 회차 계승, 전투 규칙을 가져오지 않는다. 숨은 실제 세계 상태를 표시하거나 이미 소비된 시간·자원을 취소/복원하는 근거가 아니다.
+
+**V:** 현대 PC/모바일/컨트롤러의 실제 미리보기→취소→확정 및 Undo/Reset 예외, 화면 크기별 상세 표시와 조작 시간은 미검증. 이 특화 과제의 요구사항 추출에는 확정·취소·실제 결과의 구분과 정보 계층의 근거가 충분하며 전술 UI 전체를 추가 조사하는 것은 필요하지 않다.
+
+### 10.2 Cataclysm: DDA — 복합 작업의 생명주기와 물품 이전
+
+**근거:** [공식 UX 설계](https://docs.cataclysmdda.org/design-balance-lore/design-user-experience.html), [Activities 계약](https://docs.cataclysmdda.org/PLAYER_ACTIVITY.html), [공식 도움말 데이터](https://github.com/CleverRaven/Cataclysm-DDA/blob/master/data/core/help.json), [공식 UI/Accessibility 문서](https://docs.cataclysmdda.org/USER_INTERFACE_AND_ACCESSIBILITY.html). 공개 개발 문서/master는 특정 stable build 전체의 동작 보증이 아니다. [Advanced Inventory Management 0.F 가이드, 2021-07-13](https://srgnis.github.io/cdda-wiki/cdda_wiki/Advanced_Inventory_management.html), [Controls 역사적 가이드](https://srgnis.github.io/cdda-wiki/cdda_wiki/Controls.html)는 과거 키·작업 목록 설명으로 구분. [advanced_inv.h 공개 코드](https://github.com/CleverRaven/Cataclysm-DDA/blob/master/src/advanced_inv.h)는 두 pane의 source/destination, 필터, 이동 활동의 책임을 보조 확인하되 고정 release의 빌드/실행 감사가 아니다.
+
+| ID | 실제 공개 화면 | 관찰 요소 F-img | 조작 근거 및 한계 |
+|---|---|---|---|
+| CDDA-01 현재 상황 | [Focus 이용자 문의](https://discourse.cataclysmdda.org/t/focus-from-100-to-1/26848), [이미지](https://us1.discourse-cdn.com/flex016/uploads/cataclysmdda/optimized/2X/8/8318efaa8643d9895b3f637f63b1d7920349a9fc_2_1024x576.png), 역사적 빌드 미상 crop | 공간 표시, 우측 부위 상태/능력·피로/집중, 현재 활동, 장소/기상·빛·날짜/시각, 갈증·허기, 최근 메시지와 작은 지도 | 서로 다른 정보 축을 한 화면에서 읽을 수 있으나 전부 상시 노출이 필요한지는 별개. 정확한 계산/갱신·색의 의미와 UI 변경 전이 V |
+| CDDA-02 소지품 | [Popular Mechanics 리뷰](https://www.popularmechanics.com/culture/gaming/a25399561/cataclysm-dark-days-ahead-review-open-source/), [이미지](https://hips.hearstapps.com/hmg-prod/images/inventoryy-png-1544804059.png), 2018 역사적 화면 crop | 전체 질량·부피/한도, 품목 분류와 수량, 손에 든 것과 착용 물품 영역, 선택 강조 | 과거 목록형 화면의 자산 위치/현재 부담. 현행 pocket 구조와 정확한 수량/전이 및 D19 실제 격자를 동일시하지 않음 |
+| CDDA-03 제작 | [GamingOnLinux 2022-04 기사](https://www.gamingonlinux.com/2022/04/cataclysm-dark-days-ahead-is-a-sprawling-foss-apocalypse-roguelike/), [이미지](https://uploads.golmedia.net/uploads/articles/article_media/14278263801650654330gol1142.png), 촬영 빌드 미상 | 레시피 분류·목록, 선택 항목의 필요 능력/도구·재료·시간, 제작 불가 문구, 예상 산출물 상세 | 준비 전제/예상 비용/결과를 구분할 단서. 공식 도움말의 중단된 제작 진행 보존 설명과 대조. 사진에서 실제 재료 차감 시점/재개는 검증하지 않음 |
+| CDDA-04 작업 화면의 조작 도움말 | [2021 전후 QoL 커뮤니티 글](https://discourse.cataclysmdda.org/t/items-inventory-management-qol-changes-other-things/25905), [이미지](https://us1.discourse-cdn.com/flex016/uploads/cataclysmdda/original/2X/c/c580c5224fbd0e4dc56b6740bbd6e94a5a5c9f03.png), 빌드 미상 crop | 일부 물품 작업 영역 위 Keybindings 목록, 이동 대상·수량·묶음/전체 이동, 좌우 창·정렬·필터/도움말 입력 | 해당 화면에 맞는 도움말과 조작 설명의 접근. 두 pane 전체 배치는 이 crop에서 확인하지 못했으므로 0.F 텍스트 가이드/공개 코드 근거와 분리. 포커스/키 수정·복귀 V |
+
+Advanced Inventory Management의 두 pane은 출발 위치와 도착 위치를 각각 지정하고 품목/수량을 선택하는 방식으로 문헌에서 확인했다. 현재 인물·주변 공간·착용·컨테이너·차량 적재 등의 서로 다른 위치를 구분하는 과제는 기존 소유/위치/유한량 계약의 참고가 된다. 목록의 정렬/필터는 실제 물품 이동과 다른 동작이다. 좌우 pane의 전체 실제 화면은 추가 확보하지 못했으며 문헌 설명을 별도 F-third로 유지한다. [2019 차량 적재 접근 문의](https://discourse.cataclysmdda.org/t/is-there-a-way-to-put-objects-into-vehicles-that-you-can-not-stand-on/20311)는 기능 발견의 역사적 마찰 사례다. [2024 #75122](https://github.com/CleverRaven/Cataclysm-DDA/issues/75122)는 저장한 인벤토리 레이아웃 복원 시 이전 컨테이너 요약이 남은 보고이며 closed 상태였다. 현재 발생을 주장하지 않는다. [2022 인벤토리 재설계 제안 #59891](https://github.com/CleverRaven/Cataclysm-DDA/issues/59891)의 제안 이미지는 출시 기능의 근거가 아니므로 이번 관찰 수에 넣지 않는다.
+
+**활동 생명주기 F-doc:** 공식 Activities는 활동 시작·턴별 진행·완료·취소와 재개 가능 조건을 구분하며, 취소 시 완료 처리와 동일한 결과를 만들지 않는 계약을 설명한다. 시간 기반과 속도 기반 진행도 별개다. 공식 도움말의 제작 중단 후 진행을 담는 물품은 특정 활동의 표현 예이며 모든 작업을 동일하게 재개하거나 자동으로 소비를 환급한다는 의미가 아니다. 실제 진행/부분 효과/예약·실패 및 재개의 권위는 우리 120/155/229~232의 계약으로 검수한다. 이번 문서 연구는 실제 플레이에서 중단 팝업/동작이 관측됐다는 결과가 아니다.
+
+**접근성 F-doc:** 공식 UI 문서는 색만으로 전달한 비가용/상태 정보가 화면 낭독에 전달되지 않는 문제, 포커스/읽기 순서와 좌우 상세의 분리 등을 설명한다. 개발 문서의 지침이며 준수 인증이 아니다.
+
+**우리 요구사항 질문 H:** 위치별 자산, 출발/도착과 선택 수량·실제 이전 결과·남은 진행, 대상/작업별 전제 및 취소 이유/재개 가능성, 상세 정보와 실제 권위의 구별, 도움말 및 읽기/색상 대안. 다수 키·세부 개폐, 개별 초 tick, 원작 제작/생산·경영·목록형 인벤토리·실제 의료 효과를 가져오지 않는다. D19의 격자, 목적 행동과 공통 시계 보존. V: 현행 stable 및 experimental의 실제 메뉴/중단/복원·컨테이너 조작, 터치/낭독 평가. 기존 계약을 통해 필요한 기능을 명세화할 수 있으므로 모든 원작 조작 키를 수집하지 않는다.
+
+### 10.3 Pokémon GO — 지도에 표시하는 현재 위치·주변 대상·기기 권한
+
+**근거:** 공식 도움말의 [Map View](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/84-map-view/?l=en&p=web) 및 [현재 연결된 도움말](https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1084-what-is-the-map-view/), [Nearby](https://scopelyexplore.helpshift.com/hc/en/5-pokemon-go/faq/1117-how-do-i-find-specific-pokemon/), [GPS Troubleshooting](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2520-gps-troubleshooting-guide/), [App permissions](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/5460-how-can-i-change-my-pokemon-go-app-permissions-on-my-device/). 도움말의 현재 텍스트와 이전 캡처의 기능·아이콘 수는 같다고 가정하지 않는다.
+
+| ID | 실제 공개 화면 | 관찰 요소 F-img | 조작 근거 및 한계 |
+|---|---|---|---|
+| PGO-01 지도↔주변 목록 | [공식 Nearby 도움말](https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2345-how-do-i-find-specific-pokemon/), [복합 이미지](https://d2duuy9yo5pldo.cloudfront.net/niantic/03919192-a4a6-4f62-8d3f-33fbd69d8ba8.png), 촬영 빌드·OS 미상 crop | 좌측 지도/인물·장소 표시·하단 Nearby 접근, 우측 Nearby 탭·사진/실루엣 목록 및 닫기 | 공식 설명의 지도→주변 목록→대상 상세 사진→지도 강조 연결을 확인. 복합 이미지 한 개로 집계. 최신판 전체 탭/알림·목록 상태 및 실제 지도 이동을 실행하지 않음 |
+
+F-doc Map View는 방향 보기, 현재 위치, 상호작용 범위, 장소 표시와 주변 목록/현재 과제 및 메뉴를 구분한다. Nearby 도움말은 주변 대상을 목록에서 확인하고 해당 위치를 지도에 강조할 수 있다고 설명한다. GPS 도움말은 높은 건물 사이 오차, 신호/기기 문제, 위치 확인 실패 가능성을 설명하며, 권한 문서는 Android/iOS의 설정을 안내한다. 이는 원작 위치 의존성에 대한 근거이지 우리 게임에 상시 위치 허용 또는 실제 이동을 요구해야 한다는 결론이 아니다.
+
+**우리 요구사항 질문 H:** (1) 새 회차의 수동 지역 선택과 선택적 GPS 제안의 구분, 승인 전 선택 지역/데이터 준비 상태 및 오류·대체 경로 (2) 사용자 기기의 실제 위치와 회차의 고정 작중 지역/캐릭터 위치 분리 (3) 지도 표시·대상 목록·현재 선택 대상 및 탐색 정보와 실제 상호작용 가능성/권한 분리 (4) 지도의 보기/회전/줌/선택은 작중 이동·새 관측이 아님 (5) 권한 거부/위치 오차/신호 불량·오프라인 상태의 안내와 재시도. 27/39/146/221 §10의 실제 지역/개인 정보/작중 연결 원칙 사용. 거리 원/수집·보상·실시간 GPS 추적/현실 날씨 직접 적용/공용 타일·플랫폼 API 의존을 채택하지 않는다. 실제 위치와 지역 지원 여부를 정밀한 위험/서비스 평가로 바꾸지 않는다.
+
+**V:** 현행 권한 요청 및 오류 화면의 실제 캡처, 모바일 기기별/권한 거부 후 실제 동작·접근성 평가 미실행. 해당 원작은 위치 기반 접근의 참고이며 실제 플레이나 원작의 개인정보 수집 방식을 복제할 필요가 없다. 비GPS/오프라인 대체는 우리 설계의 독립 요구사항이다.
+
+### 10.4 Diablo II / Diablo II: Resurrected — 공간 제약과 기기별 조작의 분리
+
+**근거:** [Blizzard Arreat Summit 원작 아이템 FAQ](https://classic.battle.net/diablo2exp/faq/items.shtml), [Items: Basics](https://classic.battle.net/diablo2exp/items/basics.shtml), [Basics](https://classic.battle.net/diablo2exp/basics/)은 회전 불가, 별도 보관, 제한적인 묶음과 벨트의 위치/빠른 사용을 설명한다(F-doc, 원작/확장팩 시대의 설명). Resurrected는 [2021 Blizzard 콘솔 설계 개발진 글](https://news.blizzard.com/ko-kr/article/23722094/ii), [2021-04-27 PCGamesN 개발자 인터뷰](https://www.pcgamesn.com/diablo-2-resurrected/fix-diablo-2) 검색 본문, [시즌2 종료/패치 기록](https://news.blizzard.com/en-us/article/23827590/diablo-ii-resurrected-ladder-season-two-has-concluded)을 사용. PCGamesN 원문 재열람은 robots 제한이 있어 검색 발췌와 [공식 포럼의 해당 인터뷰 인용](https://us.forums.blizzard.com/en/d2r/t/pcgamesn-new-interview-w-d2r-leads/1678)을 구분했다.
+
+| ID | 실제 공개 화면 | 관찰 요소 F-img | 조작 근거 및 한계 |
+|---|---|---|---|
+| D2-01 소지품/착용 | [Shacknews 2021 기술 알파 리뷰](https://www.shacknews.com/article/123821/diablo-2-resurrected-technical-alpha-impressions-play-awhile-it-glistens), [이미지](https://d1lss44hh2trtw.cloudfront.net/assets/editorial/2021/04/diablo-2-resurrected-tech-alpha-impressions-2.jpg), 출시 이전 crop | 착용 부위별 슬롯, 아래 공간 점유가 서로 다른 물품과 빈 칸, 금액, 닫기 및 일부 HUD | 아이템별 점유 크기와 착용/소지 구분이 보임. 현재 Resurrected의 모든 격자 크기/기능·입력에 대한 증거는 아님. 실제 충돌/자동배치/취소·저장 미검증 |
+| D2-02 상점·소지품 비교 | [인벤 2023-12 게시글](https://www.inven.co.kr/board/diablo2/5734/7113), [이미지](https://upload3.inven.co.kr/upload/2023/12/16/bbs/i13792436579.png?MW=800), 촬영 빌드 미상/레거시풍 화면 crop | 좌측 상점 분류·물품 격자와 별도 우측 착용/소지 격자, 크기가 다른 물품, 금액 및 일부 빠른 접근 슬롯 | 판매처와 자기 자산의 구분. 좌측을 개인/공유 stash로 오인하지 않음. 실제 구매/이전/실패·조작 비용은 V |
+
+원작 공식 FAQ의 **회전 불가**는 우리 게임 회전 미정과 별개다. 2021 개발자 인터뷰는 컨트롤러용 목록화 시도를 했지만 원작의 공간 배치 경험을 보존하기 위해 그 선택을 재고했다고 설명한다. 이는 개발자 의도의 근거이지 격자 방식의 사용성 측정 결과가 아니다. Blizzard 콘솔 설명은 여러 물품이 겹쳤을 때 사용자가 원하는 대상을 선택할 수 있는 입력 방식과 버튼 접근성의 중요성을 설명한다. 공식 패치 기록에서는 컨트롤러로 물품을 집은 상태에서 인벤토리를 닫을 때 먼저 소지품에 넣으려 한 뒤 필요할 경우 떨어뜨리는 동작의 수정 이력이 확인됐다. 우리 게임에서는 닫기/취소가 실제 물품의 의도치 않은 폐기·이전이나 추가 시간 비용을 일으키지 않도록 별도로 명세화할 질문이며 원작의 자동 처리 방식을 가져오지 않는다.
+
+**우리 요구사항 질문 H:** D19에 근거한 실제 점유 공간·배치 가능성(겹침/경계/형태), 가방별 용량과 질량·동적 부담, 착용/손/용기/외부 보관의 자산 identity 및 이전·회수, 수량/묶음/회전·자동정리 조건과 실제 성공/실패 이유, 동일 제약을 유지하는 드래그 외 대체 입력·상태/선택/취소의 보존. 회전·스택·자동배치의 세부 규칙은 아직 확정하지 않는다. 원작 고정 격자 규격·아이템 등급/강화·전투 슬롯·무게 없는 적재·자동 폐기·다른 회차 공유 창고는 가져오지 않는다. V: 현행판 격자/보관함의 직접 조작·컨트롤러/키보드 비교·실제 배치 실패/중단·보관 및 접근성. 명세 추출을 위해 원작의 아이템 종류 전체를 감사하는 것은 필요하지 않다.
+
+## 11. 참고작 공개 자료의 범위 한정 수렴 및 요구사항 추출 준비 (2026-12-05)
+
+§3~10의 계획된 14작품을 모두 관련 화면/조작 질문으로 대조했다. 이 단계의 목적은 참고작의 전체 제품 기능을 복제하는 것이 아니라 기존 생존게임 연구에서 어떤 사용자 과제와 정보 책임을 명세해야 하는지 확인하는 것이다. **공개 자료 기반 참고작 조사 범위는 요구사항 추출을 시작할 수 있는 수준으로 정리했다.** 원작 14종의 모든 화면·조작 및 실제 사용성 완료, R10/R11 전체 종료, 사용자 최종 선택이 아니다. 이전 10종의 직접 플레이/전체 전이/최신판 검증 공백을 삭제하지 않는다.
+
+| 요구사항 추출 영역 | 확보한 참조 범위(기존 관찰 ID/절 재사용) | 아직 확인하지 않은 부분과 처리 |
+|---|---|---|
+| 회차 시작·종료/모드·기록 | §7.1 60S 시작/종료·모드 설명, §8 RG 종료·DE 기록, §9 IFZ 지역, §10 PGO 권한 | 원작의 모든 메뉴/실제 저장·복원 조작 미검증. 우리 시작/종료/저장/회차 격리는 기존 정본의 별도 기능 명세·후속 검증. 참고작의 진행/메타 혜택을 복제하지 않음 |
+| 현재 상태·환경·신체/정신 | §3.2 TLD, §3.3 TWM, §8 FP/DE, §9 PZ, §10 CDDA | TLD 인벤토리/시간·신체 상세 및 실제 추세 표현의 현재판 공백 등. 다른 참고작의 관련 과제 근거와 기존 생존 상태 설계를 함께 사용. 게이지/정밀 수치·표시 방법 결정은 후속 |
+| 지도·지역·이동/관측 | §7 NEO, §8 FP/DE, §9 IFZ/PZ, §10 PGO | OSM 실제 데이터 품질·선정 지역/접근·권리·지역 패키지는 P2의 별도 과제. 참고작의 지도 정확도/현행 GPS UI를 제품 증거로 사용하지 않음 |
+| 인벤토리·장착·보관·수량/이전 | §7 NEO, §9 PZ/IFZ, §10 CDDA/D2 | CDDA의 최신 AIM 전체 화면, Diablo 현행 컨트롤러/실패·복귀, TLD 및 TWM의 전체 수납 흐름은 미검증. D19/자산 계약으로 요구사항 명세, 구체 배치/입력 및 오류 처리는 이후 검증 |
+| 행동·시간·진행/중단·결과 | §3.2 TLD 제작, §7 60S/NEO, §8 RG/DE, §9 PZ/IFZ, §10 ITB/CDDA | 실제 원작의 모든 취소/부분 결과/중단·재개 예외 미검증. 우리 시간/비용/권위/의도·진행 상태는 120/144/155~156/229~232에서 명세하고 실험으로 검증 |
+| 개인별 정보·NPC·대화·판단 | §3 PP/TWM, §8 RG/DE, §7 60S, §9 IFZ | 실제 대화 전이/조작·보고 비교 편의성과 LLM 정책/성능·사용성 별도. 보고/개인 관측·의향/동의·권위 실행을 기존 설계에 근거하여 명세 |
+| 접근성·설정/기기 입력·연출 | §3 PP 모바일, §8 FP/DE, §10 ITB/CDDA/D2 | 글자 확대·터치/키보드/낭독 실제 평가·설정/저장·아트/음향 제작/권리 확인 미완료. #12/#13 관찰 및 표현 검증 유지 |
+
+공백 판정: 현재 위의 사용자 과제를 요구사항 항목으로 추출하기 위해 새 참고작을 추가하거나 모든 원작을 직접 설치/조작하는 것이 필수라는 근거는 없다. **원작에서만 확인할 수 있고 실제로 명세의 의미를 바꾸는 새로운 질문**(예: 선정한 격자 입력 대안의 실패/복귀 차이, 동일 정보 비교가 끊기는 실제 전환 문제)이 생기면 해당 작품/과제만 추가 조사한다. 실제 사람/기기/연출 및 접근성 검증은 #12/#13과 후속 시안 비교에서 별도로 실시한다. 기존 비교의 가설·공개 이미지·개발 설명을 사용성 통계나 실제 구현 성능으로 바꾸지 않는다.
+
+### 다음 R10-2 작업: 기존 연구 전수 명세 추출
+
+1. 현재 정본과 최신 사용자 정정의 우선순위를 적용한 문서·결정·카탈로그·인터페이스/행동 계약의 입력 인덱스를 작성한다. §5는 출발점이며 모든 범위가 이미 감사됐다는 뜻은 아니다.
+2. 회차 생명주기·캐릭터·장소/환경/지도·물품/차량/시설/서비스·목적 행동·개인 정보/NPC·관계/대화·결과/복기·설정/접근성의 사용자 과제에서 정보 표시, 실행 의도, 상태/오류/결과, 설정 요구사항을 추출한다. 확정·후보·보류·제외/미정은 분리한다.
+3. 각 요구사항에 안정 ID·정본 문서/절/계약·관련 참고작 ID(있는 경우), 조건·데이터/단위 후보·권한/비용·관측 범위·실행/조회와 피드백·검증 기준을 연결한다. 연구로 정해지지 않은 수치/확률/화면을 임의로 채우지 않는다.
+4. 요구사항 누락·중복·상충과 전체 기획 추적을 먼저 검수한다. 다음 R10-3 분류 → R10-4 화면 배정/IA → R10-5 흐름·상호작용 → 구조 결정/시안 순서를 유지한다. 이 기록에서 신규 UI 명세를 완성하거나 화면을 배정한 것은 아니다.
+
+**상태:** 누적 공개 이미지 기록 68개, 계획된 14작품 모두 관련 과제의 공개 근거 확보. 직접 플레이 기반 전작품 완전 감사0, 참가자0, 실제 사용자 테스트0. 이번 신규 관찰 9개, 기존 59개는 이전 장부 증거를 재사용. 참고작 공개 근거 감사의 범위 한정 수렴 판정이며 R10-2 전수 추출/분류/배정·최종 승인 미완료. 이전 A/B/C 및 탐색용 HTML은 미채택·보류. 기존 #12/#13 열린 상태·U21 제품 동결·OSM/P2 병행·P1 R6/P2-E 마지막/P3 조건 유지. 새 제품 코드/DB·시안·테스트·실제 서비스/카탈로그 채택 없음.
