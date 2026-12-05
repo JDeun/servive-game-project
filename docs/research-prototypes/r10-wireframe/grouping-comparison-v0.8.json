@@ -1,0 +1,4308 @@
+{
+  "stage": "R10-7.3.2",
+  "status": "targeted_grouping_wireframe_mock_dom_comparison",
+  "basisCommit": "70e2f70f15560a6447cedefda5b925e8fd49f040",
+  "sourcePins": [
+    {
+      "path": "docs/research-prototypes/r10-wireframe/index.html",
+      "sha": "b9d63220f7ec0b3b14971f7fc602c7b5eb3d8b39"
+    },
+    {
+      "path": "docs/research-prototypes/r10-wireframe/README.md",
+      "sha": "d348a9b83fa62f08831e365852e14c5f32755512"
+    },
+    {
+      "path": "docs/research-prototypes/r10-wireframe/integrated-audit-v0.7.json",
+      "sha": "3e726ae257fb43d0d31bf22599ff48d1fdda2a4c"
+    },
+    {
+      "path": "docs/research-data/r10-ui-interaction-flow-review-and-layout-comparison-v0.1-2026-12-05.json",
+      "sha": "8f6e8a99abde539c3d29f123a54d8cfe11169667"
+    },
+    {
+      "path": "docs/research-data/r10-ui-architecture-selection-v0.1-2026-12-05.json",
+      "sha": "28e2b38835c0c01d04db26e6d2d9f38e98cc08ec"
+    }
+  ],
+  "scope": {
+    "targetCases": [
+      "CO-08",
+      "CO-09",
+      "CO-10"
+    ],
+    "baseline": "A + balanced",
+    "variants": {
+      "balanced": "기존 6 논리 작업공간",
+      "compact": "L에 동일 K 첫 판단 조회를 함께 표시; K 상세/연구 접근은 유지, 상단 K 독립 진입만 제외",
+      "specialized": "I의 실제 배치와 U의 선택 대상/작성 작업 상세, C 관계/이력과 D 직접 접촉/거래를 명시 분리. 실제 책임·권위·대상·초안 동일."
+    },
+    "notFinalFullGrouping": true,
+    "newGameplayOperations": 0
+  },
+  "originalGroupingComparison": [
+    {
+      "id": "CO-08",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "C"
+        ],
+        "balanced": [
+          "C"
+        ],
+        "specialized": [
+          "C",
+          "D"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-09",
+      "counts": {
+        "compact": 1,
+        "balanced": 1,
+        "specialized": 2
+      },
+      "groups": {
+        "compact": [
+          "I"
+        ],
+        "balanced": [
+          "I"
+        ],
+        "specialized": [
+          "I",
+          "U"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    },
+    {
+      "id": "CO-10",
+      "counts": {
+        "compact": 2,
+        "balanced": 3,
+        "specialized": 3
+      },
+      "groups": {
+        "compact": [
+          "L+K",
+          "I"
+        ],
+        "balanced": [
+          "L",
+          "I",
+          "K"
+        ],
+        "specialized": [
+          "L",
+          "I",
+          "K"
+        ]
+      },
+      "boundary": "same original decision context, known projection, result, status and actual conditions; no new executable task"
+    }
+  ],
+  "tests": [
+    {
+      "name": "exact modified embedded JS compiles",
+      "pass": true
+    },
+    {
+      "name": "original 359/268 audit and three target groupings read",
+      "pass": true
+    },
+    {
+      "name": "U retains actual inventory and draft",
+      "pass": true
+    },
+    {
+      "name": "U cannot confirm placement",
+      "pass": true
+    },
+    {
+      "name": "U cannot edit placement",
+      "pass": true
+    },
+    {
+      "name": "U view/record/draft retained across comparison",
+      "pass": true
+    },
+    {
+      "name": "return to I actual grid keeps pending draft",
+      "pass": true
+    },
+    {
+      "name": "actual original inventory placement still works",
+      "pass": true
+    },
+    {
+      "name": "C base cannot create D offer",
+      "pass": true
+    },
+    {
+      "name": "D transition does not create contact",
+      "pass": true
+    },
+    {
+      "name": "D offer acceptance is not actual transfer",
+      "pass": true
+    },
+    {
+      "name": "C base cannot confirm D handover",
+      "pass": true
+    },
+    {
+      "name": "D actual handover once",
+      "pass": true
+    },
+    {
+      "name": "expired specialized contact rejects handover",
+      "pass": true
+    },
+    {
+      "name": "retry preserves comparison grouping only",
+      "pass": true
+    },
+    {
+      "name": "unknown grouping normalized",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome balanced/trade",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome balanced/dialogue",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome balanced/expiry",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome balanced/work",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome balanced/risk",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome compact/trade",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome compact/dialogue",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome compact/expiry",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome compact/work",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome compact/risk",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome specialized/trade",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome specialized/dialogue",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome specialized/expiry",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome specialized/work",
+      "pass": true
+    },
+    {
+      "name": "equal representative model outcome specialized/risk",
+      "pass": true
+    },
+    {
+      "name": "balanced retains baseline action counts",
+      "pass": true
+    },
+    {
+      "name": "all 14 target default/subview markup focus keys unique",
+      "pass": true
+    },
+    {
+      "name": "compact combines actual self facts and keeps optional K detail",
+      "pass": true
+    },
+    {
+      "name": "specialized U hides only grid; I retains 24 grid controls",
+      "pass": true
+    },
+    {
+      "name": "specialized relationship default has fewer controls",
+      "pass": true
+    },
+    {
+      "name": "compact primary nav excludes independent K but local K link remains",
+      "pass": true
+    },
+    {
+      "name": "K detail and research still reachable",
+      "pass": true
+    },
+    {
+      "name": "U labels example authority boundary",
+      "pass": true
+    },
+    {
+      "name": "settings returns to U view",
+      "pass": true
+    },
+    {
+      "name": "C relationship base retains existing public history",
+      "pass": true
+    },
+    {
+      "name": "D dialogue view excludes unrelated case contents",
+      "pass": true
+    },
+    {
+      "name": "return preserves relationship case",
+      "pass": true
+    },
+    {
+      "name": "standalone no external script/network",
+      "pass": true
+    }
+  ],
+  "counts": {
+    "checks": 44,
+    "passed": 44,
+    "baselinePaths": 5,
+    "variantPaths": 15,
+    "actualBrowserRuns": 0,
+    "participants": 0
+  },
+  "actions": [
+    {
+      "caseId": "CO-08",
+      "task": "trade",
+      "label": "실제 교환·소지품 확인·인계",
+      "v0_7": 8,
+      "balanced": 8,
+      "compact": 8,
+      "specialized": 9
+    },
+    {
+      "caseId": "CO-08",
+      "task": "dialogue",
+      "label": "작성 대화 해석·대체·취소",
+      "v0_7": 7,
+      "balanced": 7,
+      "compact": 7,
+      "specialized": 8
+    },
+    {
+      "caseId": "CO-08",
+      "task": "expiry",
+      "label": "접촉 만료·인계 차단",
+      "v0_7": 6,
+      "balanced": 6,
+      "compact": 6,
+      "specialized": 7
+    },
+    {
+      "caseId": "CO-09",
+      "task": "work",
+      "label": "예약/배치 초안·작성 WIP·현장 비교·복귀",
+      "v0_7": 11,
+      "balanced": 11,
+      "compact": 11,
+      "specialized": 12
+    },
+    {
+      "caseId": "CO-10",
+      "task": "risk",
+      "label": "환경 기록·개인/물품 조회·지원 휴식",
+      "v0_7": 10,
+      "balanced": 10,
+      "compact": 9,
+      "specialized": 10
+    }
+  ],
+  "density": [
+    {
+      "grouping": "balanced",
+      "view": "L",
+      "buttons": 21,
+      "enabled": 21,
+      "grid": 0,
+      "facts": 23,
+      "sections": 5,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "balanced",
+      "view": "K",
+      "buttons": 12,
+      "enabled": 12,
+      "grid": 0,
+      "facts": 12,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "balanced",
+      "view": "I",
+      "buttons": 42,
+      "enabled": 42,
+      "grid": 24,
+      "facts": 20,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "balanced",
+      "view": "C",
+      "buttons": 14,
+      "enabled": 13,
+      "grid": 0,
+      "facts": 13,
+      "sections": 4,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "compact",
+      "view": "L",
+      "buttons": 20,
+      "enabled": 20,
+      "grid": 0,
+      "facts": 35,
+      "sections": 8,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "compact",
+      "view": "K",
+      "buttons": 11,
+      "enabled": 11,
+      "grid": 0,
+      "facts": 12,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "compact",
+      "view": "I",
+      "buttons": 41,
+      "enabled": 41,
+      "grid": 24,
+      "facts": 20,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "compact",
+      "view": "C",
+      "buttons": 13,
+      "enabled": 12,
+      "grid": 0,
+      "facts": 13,
+      "sections": 4,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "specialized",
+      "view": "L",
+      "buttons": 21,
+      "enabled": 21,
+      "grid": 0,
+      "facts": 23,
+      "sections": 5,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "specialized",
+      "view": "K",
+      "buttons": 12,
+      "enabled": 12,
+      "grid": 0,
+      "facts": 12,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "specialized",
+      "view": "I",
+      "buttons": 42,
+      "enabled": 42,
+      "grid": 24,
+      "facts": 20,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "specialized",
+      "view": "U",
+      "buttons": 17,
+      "enabled": 17,
+      "grid": 0,
+      "facts": 20,
+      "sections": 4,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "specialized",
+      "view": "C",
+      "buttons": 10,
+      "enabled": 10,
+      "grid": 0,
+      "facts": 7,
+      "sections": 3,
+      "duplicateKeys": 0
+    },
+    {
+      "grouping": "specialized",
+      "view": "D",
+      "buttons": 14,
+      "enabled": 13,
+      "grid": 0,
+      "facts": 8,
+      "sections": 4,
+      "duplicateKeys": 0
+    }
+  ],
+  "paths": {
+    "baseline": [
+      {
+        "grouping": "balanced",
+        "caseId": "CO-08",
+        "task": "trade",
+        "label": "실제 교환·소지품 확인·인계",
+        "actions": 8,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "done",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 인계 확인"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 인계 예시",
+              "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "cloth",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "인물·관계",
+            "to": "소지품",
+            "fromOwner": "C",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "cloth"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "소지품",
+            "to": "인물·관계",
+            "fromOwner": "I",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-08",
+        "task": "dialogue",
+        "label": "작성 대화 해석·대체·취소",
+        "actions": 7,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 1,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueSelect",
+            "params": {
+              "id": "KD03"
+            },
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueBegin",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueResult",
+            "params": {
+              "token": "1"
+            },
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueFallback",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueCancel",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-08",
+        "task": "expiry",
+        "label": "접촉 만료·인계 차단",
+        "actions": 6,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 1,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "expired",
+          "contact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "상대가 자리를 떠나는 것을 관측"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "leaveContact",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "cancel",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-09",
+        "task": "work",
+        "label": "예약/배치 초안·작성 WIP·현장 비교·복귀",
+        "actions": 11,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 이전 예시",
+              "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+              "at": "08:40",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "tin",
+        "draft": null,
+        "owner": "I",
+        "detailViews": {
+          "work": 3
+        },
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "spare"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "tin"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "cell",
+            "params": {
+              "x": 5,
+              "y": 3
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "work"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "2"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "3"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-10",
+        "task": "risk",
+        "label": "환경 기록·개인/물품 조회·지원 휴식",
+        "actions": 10,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 540,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "부담 완화 관측",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [
+            "tin"
+          ],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 휴식 예시",
+              "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+              "at": "09:00",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "L",
+        "detailViews": {
+          "environment": 2
+        },
+        "trace": [
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "environment"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "1"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "2"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "K"
+            },
+            "from": "현재 장소",
+            "to": "개인 상태",
+            "fromOwner": "L",
+            "toOwner": "K"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "개인 상태",
+            "to": "소지품",
+            "fromOwner": "K",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "water"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "restDraft",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          }
+        ]
+      }
+    ],
+    "variants": [
+      {
+        "grouping": "balanced",
+        "caseId": "CO-08",
+        "task": "trade",
+        "label": "실제 교환·소지품 확인·인계",
+        "actions": 8,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "done",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 인계 확인"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 인계 예시",
+              "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "cloth",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "인물·관계",
+            "to": "소지품",
+            "fromOwner": "C",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "cloth"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "소지품",
+            "to": "인물·관계",
+            "fromOwner": "I",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-08",
+        "task": "dialogue",
+        "label": "작성 대화 해석·대체·취소",
+        "actions": 7,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 1,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueSelect",
+            "params": {
+              "id": "KD03"
+            },
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueBegin",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueResult",
+            "params": {
+              "token": "1"
+            },
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueFallback",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueCancel",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-08",
+        "task": "expiry",
+        "label": "접촉 만료·인계 차단",
+        "actions": 6,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 1,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "expired",
+          "contact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "상대가 자리를 떠나는 것을 관측"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "leaveContact",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "cancel",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-09",
+        "task": "work",
+        "label": "예약/배치 초안·작성 WIP·현장 비교·복귀",
+        "actions": 11,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 이전 예시",
+              "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+              "at": "08:40",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "tin",
+        "draft": null,
+        "owner": "I",
+        "detailViews": {
+          "work": 3
+        },
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "spare"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "tin"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "cell",
+            "params": {
+              "x": 5,
+              "y": 3
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "work"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "2"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "3"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          }
+        ]
+      },
+      {
+        "grouping": "balanced",
+        "caseId": "CO-10",
+        "task": "risk",
+        "label": "환경 기록·개인/물품 조회·지원 휴식",
+        "actions": 10,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 540,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "부담 완화 관측",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [
+            "tin"
+          ],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 휴식 예시",
+              "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+              "at": "09:00",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "L",
+        "detailViews": {
+          "environment": 2
+        },
+        "trace": [
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "environment"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "1"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "2"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "K"
+            },
+            "from": "현재 장소",
+            "to": "개인 상태",
+            "fromOwner": "L",
+            "toOwner": "K"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "개인 상태",
+            "to": "소지품",
+            "fromOwner": "K",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "water"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "restDraft",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          }
+        ]
+      },
+      {
+        "grouping": "compact",
+        "caseId": "CO-08",
+        "task": "trade",
+        "label": "실제 교환·소지품 확인·인계",
+        "actions": 8,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "done",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 인계 확인"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 인계 예시",
+              "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "cloth",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "인물·관계",
+            "to": "소지품",
+            "fromOwner": "C",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "cloth"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "소지품",
+            "to": "인물·관계",
+            "fromOwner": "I",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "compact",
+        "caseId": "CO-08",
+        "task": "dialogue",
+        "label": "작성 대화 해석·대체·취소",
+        "actions": 7,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 1,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueSelect",
+            "params": {
+              "id": "KD03"
+            },
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueBegin",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueResult",
+            "params": {
+              "token": "1"
+            },
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueFallback",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueCancel",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "compact",
+        "caseId": "CO-08",
+        "task": "expiry",
+        "label": "접촉 만료·인계 차단",
+        "actions": 6,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 1,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "expired",
+          "contact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "상대가 자리를 떠나는 것을 관측"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "leaveContact",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "cancel",
+            "params": {},
+            "from": "인물·관계",
+            "to": "인물·관계",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "compact",
+        "caseId": "CO-09",
+        "task": "work",
+        "label": "예약/배치 초안·작성 WIP·현장 비교·복귀",
+        "actions": 11,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 이전 예시",
+              "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+              "at": "08:40",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "tin",
+        "draft": null,
+        "owner": "I",
+        "detailViews": {
+          "work": 3
+        },
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "spare"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "tin"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "cell",
+            "params": {
+              "x": 5,
+              "y": 3
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "work"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "2"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "3"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          }
+        ]
+      },
+      {
+        "grouping": "compact",
+        "caseId": "CO-10",
+        "task": "risk",
+        "label": "환경 기록·개인/물품 조회·지원 휴식",
+        "actions": 9,
+        "logicalOwnerChanges": 2,
+        "workspaceViewChanges": 2,
+        "world": {
+          "minutes": 540,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "부담 완화 관측",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [
+            "tin"
+          ],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 휴식 예시",
+              "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+              "at": "09:00",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "L",
+        "detailViews": {
+          "environment": 2
+        },
+        "trace": [
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "현재 장소·개인 상태",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "environment"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "1"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "2"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소·개인 상태",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "water"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "restDraft",
+            "params": {},
+            "from": "현재 장소·개인 상태",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "현재 장소·개인 상태",
+            "to": "현재 장소·개인 상태",
+            "fromOwner": "L",
+            "toOwner": "L"
+          }
+        ]
+      },
+      {
+        "grouping": "specialized",
+        "caseId": "CO-08",
+        "task": "trade",
+        "label": "실제 교환·소지품 확인·인계",
+        "actions": 9,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 4,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 1,
+              "y": 1
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "done",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 인계 확인"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 인계 예시",
+              "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "cloth",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "specialView",
+            "params": {
+              "value": "detail"
+            },
+            "from": "인물·관계",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "직접 접촉·거래(D)",
+            "to": "소지품",
+            "fromOwner": "C",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "cloth"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "소지품",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "I",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "specialized",
+        "caseId": "CO-08",
+        "task": "dialogue",
+        "label": "작성 대화 해석·대체·취소",
+        "actions": 8,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 2,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "specialView",
+            "params": {
+              "value": "detail"
+            },
+            "from": "인물·관계",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueSelect",
+            "params": {
+              "id": "KD03"
+            },
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueBegin",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueResult",
+            "params": {
+              "token": "1"
+            },
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueFallback",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "dialogueCancel",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "specialized",
+        "caseId": "CO-08",
+        "task": "expiry",
+        "label": "접촉 만료·인계 차단",
+        "actions": 7,
+        "logicalOwnerChanges": 1,
+        "workspaceViewChanges": 2,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [],
+          "npcTin": true,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "expired",
+          "contact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "상대가 자리를 떠나는 것을 관측"
+          },
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "C",
+        "detailViews": {},
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "C"
+            },
+            "from": "현재 장소",
+            "to": "인물·관계",
+            "fromOwner": "L",
+            "toOwner": "C"
+          },
+          {
+            "type": "specialView",
+            "params": {
+              "value": "detail"
+            },
+            "from": "인물·관계",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "offerDraft",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "handoverDraft",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "leaveContact",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          },
+          {
+            "type": "cancel",
+            "params": {},
+            "from": "직접 접촉·거래(D)",
+            "to": "직접 접촉·거래(D)",
+            "fromOwner": "C",
+            "toOwner": "C"
+          }
+        ]
+      },
+      {
+        "grouping": "specialized",
+        "caseId": "CO-09",
+        "task": "work",
+        "label": "예약/배치 초안·작성 WIP·현장 비교·복귀",
+        "actions": 12,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 5,
+        "world": {
+          "minutes": 520,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "피로",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "x": 5,
+              "y": 3
+            }
+          ],
+          "shelf": [],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 이전 예시",
+              "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+              "at": "08:40",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "tin",
+        "draft": null,
+        "owner": "I",
+        "detailViews": {
+          "work": 3
+        },
+        "trace": [
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소",
+            "to": "소지품",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "spare"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "tin"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "cell",
+            "params": {
+              "x": 5,
+              "y": 3
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "specialView",
+            "params": {
+              "value": "detail"
+            },
+            "from": "소지품",
+            "to": "물품 작업(U)",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "work"
+            },
+            "from": "물품 작업(U)",
+            "to": "물품 작업(U)",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "2"
+            },
+            "from": "물품 작업(U)",
+            "to": "물품 작업(U)",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "물품 작업(U)",
+            "to": "현재 장소",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "현재 장소",
+            "to": "물품 작업(U)",
+            "fromOwner": "L",
+            "toOwner": "I"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "work",
+              "value": "3"
+            },
+            "from": "물품 작업(U)",
+            "to": "물품 작업(U)",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "draftReturn",
+            "params": {},
+            "from": "물품 작업(U)",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          }
+        ]
+      },
+      {
+        "grouping": "specialized",
+        "caseId": "CO-10",
+        "task": "risk",
+        "label": "환경 기록·개인/물품 조회·지원 휴식",
+        "actions": 10,
+        "logicalOwnerChanges": 3,
+        "workspaceViewChanges": 3,
+        "world": {
+          "minutes": 540,
+          "place": "임시 거처",
+          "waterNeed": "갈증",
+          "fatigue": "부담 완화 관측",
+          "bag": "large",
+          "items": [
+            {
+              "id": "water",
+              "x": 0,
+              "y": 0
+            },
+            {
+              "id": "food",
+              "x": 1,
+              "y": 0
+            },
+            {
+              "id": "cloth",
+              "x": 1,
+              "y": 1
+            },
+            {
+              "id": "radio",
+              "x": 3,
+              "y": 0
+            },
+            {
+              "id": "book",
+              "x": 0,
+              "y": 2
+            },
+            {
+              "id": "spare",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "shelf": [
+            "tin"
+          ],
+          "npcTin": false,
+          "northBlocked": false,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "battery": 3,
+          "policy": "수동 확인",
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "journey": "idle",
+          "destination": null,
+          "route": "북쪽 연결",
+          "travelElapsed": 0,
+          "offer": "none",
+          "contact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "receipts": [
+            {
+              "kind": "실제 휴식 예시",
+              "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+              "at": "09:00",
+              "id": 1
+            }
+          ],
+          "ended": false,
+          "runId": 1
+        },
+        "selected": "water",
+        "draft": null,
+        "owner": "L",
+        "detailViews": {
+          "environment": 2
+        },
+        "trace": [
+          {
+            "type": "researchToggle",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailOpen",
+            "params": {
+              "group": "environment"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "1"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "detailView",
+            "params": {
+              "group": "environment",
+              "value": "2"
+            },
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "K"
+            },
+            "from": "현재 장소",
+            "to": "개인 상태",
+            "fromOwner": "L",
+            "toOwner": "K"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "I"
+            },
+            "from": "개인 상태",
+            "to": "소지품",
+            "fromOwner": "K",
+            "toOwner": "I"
+          },
+          {
+            "type": "select",
+            "params": {
+              "id": "water"
+            },
+            "from": "소지품",
+            "to": "소지품",
+            "fromOwner": "I",
+            "toOwner": "I"
+          },
+          {
+            "type": "nav",
+            "params": {
+              "screen": "L"
+            },
+            "from": "소지품",
+            "to": "현재 장소",
+            "fromOwner": "I",
+            "toOwner": "L"
+          },
+          {
+            "type": "restDraft",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          },
+          {
+            "type": "confirm",
+            "params": {},
+            "from": "현재 장소",
+            "to": "현재 장소",
+            "fromOwner": "L",
+            "toOwner": "L"
+          }
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "동일 고정 fixture에서 실제 생성된 활성 버튼 이벤트를 모의 DOM으로 실행; 상태 관측만 삽입한 검사본. 실제 Chromium, 화면 픽셀, 사람 클릭·시간/인지부하, 최단경로 실측 아님.",
+    "현재 컨테이너 Chromium/Playwright 존재; raw.githubusercontent.com DNS 실패로 원격 원본 실행 불가.",
+    "CO-09 WIP와 CO-10 복합 환경은 독립 작성 기록, 실제 게임 기능/위해 처리 아님. Compact는 L/K 첫 판단 통합만, Specialized는 I/U·C/D 표적 분리만. 전체 메뉴 구조/제품 기능 확정 아님.",
+    "359 원문/268 표시 근거 장부/held 및 guard 유지, 전체 acceptance·실제 사용자 검증 미완료."
+  ]
+}
