@@ -162,3 +162,42 @@ P2 actionProfiles의 participationBoundary, resultBoundary를 읽고 기존 요�
 ### 7.7 진행 판정 및 남은 작업
 
 이번에는 524 지원 처분, 259×12 legacy action cell, 31/1119 미정, P2 대상별 경로, 첫 구성13/작업23, 73필드/상태13의 정적 대조 결과를 확보했다. **R10-2.7 진행 중**: 잔여 JSON 직접 참조18개/12경로의 정확한 참조·의미/권위 대조, §6 통합안과 CAT-R01~04 반례를 기존 ID에 흡수한 v0.7의 정확한 편집 및 구조/상태·부정 조건 회귀 검수, 수렴 판정이 남는다. 제품 코드·DB 변경0, 원본 지원/행동/선정 변경0, 실제 게임/자동 제품 시험·사람/기기 검증0. 미지원/보류 상태 그대로, 실제 제품/권리/실행 승인 없음. R10-3 화면 분류·배정/시안 미착수, #12/#13 open, #17/#15 및 U21/R00/P1 R6/P2-E/P3/OSM·권리 게이트 유지.
+
+## 8. 통합 명세 v0.7 반영·회귀 및 R10-2 수렴 판정 (2026-12-05)
+
+[통합 명세 v0.7](research-data/r10-ui-requirements-inventory-v0.7-2026-12-05.json) · [작성 커밋](https://github.com/JDeun/servive-game-project/commit/7ba49542142a6a40b4f1755d1bea8e91611ab08d) · [고정 판본](https://github.com/JDeun/servive-game-project/blob/7ba49542142a6a40b4f1755d1bea8e91611ab08d/docs/research-data/r10-ui-requirements-inventory-v0.7-2026-12-05.json) · 기준 `bf9d6979978a3e63fa82af6676d39ad826fa5e9a`. 기존 v0.6 blob `f2f10393a7a6`, 통합안 v0.1 `a317a6505de4` 및 §1~7의 이력은 수정하지 않았다.
+
+### 8.1 잔여 구조화 원천18 edge/12경로의 의미·판본 대조
+
+| 원천 (blob 앞12자) | 관련 기존 요구 | 실제 확인 및 경계 |
+|---|---|---|
+| health-function-and-care-verification `07f9cd320d2f` | HLTH-001 | 23개 기존 합성 검사, 동일 건강 요약과 이동/손 기능의 다른 제한, 보조 기능과 기저 상태 구별. 의학/실물·사람 검증 아님. |
+| autonomous-character-decision-verification `cc6b7c45a8c7` | COMP-003 | 23개 기존 검사, 수락과 실제 인계·거절/철회/외부 불가/중단 별도. 4-action 작성 점수/실제 NPC 엔진·LLM 미검증. |
+| u228-minimum-place-access-review `4bc06b5e786c` | MAP-002, PLC-003 | OSM 원천 방향 승인과 실제 접점/last-access/패키지 0개 구별. 도착 접근과 통과 허용 분리, 미작성 필수 역할은 준비 오류, 지역/현실 출입구 승인 아님. |
+| u229-minimum-environment-and-scenario-scope `3f5102b072f0` | ENV-001, ENV-007 | 6축/4계절/7지역·3 특수 프로필/15 세계관/16 조건 후보, 승인/활성 false 및 실제 지역/기후 수치 미작성. |
+| u219-building-and-contamination-consequence-contract `00336ecd1ba3` | HAZ-003 | 독립 활성 위해·구조 손상·이용 제한·평가·개인 지식의 좁은 연구 계약, 실제 효과 비활성. |
+| u220-water-treatment-capability-and-safety-invariants `fb063d575cc0` | HAZ-005 | 7개 방법(조건부 연구4, 보류3) 모두 비활성; 처리 결과와 남은 위해/평가·이용 판정 독립. 실물 안전성/처치·수치 채택 아님. |
+| direct-npc-dialogue-evaluation-cases `be1e7b09fb29` | DLG-004/005/007/011 | KD01~09,12,21~24의 요청/제안/철회/명확화·복합·부정 수량·권위 우회/비누출/비신뢰 문서 및 paired_checks8(낡은 결과·중복·취소·timeout·재로드·no-model 포함). 작성 사례24/실제 모델 출력·실행0. |
+| npc-social-open-source-audit `22991508fe9b` | DLG-013 | licenseBoundary는 후보 스크리닝·일부 파일 검토, 법적 승인/SBOM/코드 반입 아님. |
+| world-event-execution-coverage-v0.2 `ba7b705a3a4f` | EVT-003 | 정의51=limited 연구43(15+17+11)+deferred context-only8; effect19=limited18+not executable1. 제한 연구의 과거 시험/권위 범위를 그대로 유지, 실제 context-only 상태 쓰기 없음. |
+| u222-cause-and-inquiry-hint-contract `f7efdaf5e82c` | ONB-005 | 4개 작성 예시, 실제 직접/기여/미확인 원인과 열린 질문. 정답/미관측/권위 없는 원인 창작 금지, 효과/제품 미승인. |
+| u151-observation-expression-readiness `23103bdf789c` | ACC-004/005 | F01 지도 전환 뒤 포커스 BODY로 이동, F02 CSS active와 프로그램상 선택 상태의 차이. 이전 1280×900/390×844 기술 관찰, 수정0/보조기술·사람 실증0. |
+| u223-run-isolated-knowledge-and-debrief-contract `83433ba08f1e` | DATA-006 | 8 lifetime partition, 프로필 명시 allowlist·새 run cache 분리·복기/외부 메모 자동 가져오기 금지. 보존/삭제·실제 저장 보안의 보장 아님. |
+
+직접 JSON 참조 총39/22 경로(§7 기존21/10 + 본 절18/12) 전체 판본 일치. §7의 정본 대조를 재실행하거나 새 실증으로 세지 않는다. 원래 1,185개 source edge/169 고유 경로의 트리 SHA 전수 비교 불일치0. 230 Markdown 문서는 245~249의 지정 조항·주요 근거 처분, 직접 Markdown147경로/1,146 참조를 뜻하며 모든 조항/모든 의미 쌍의 증명 완료가 아니다. v0.6 sourceIndex의 역사적 159 selected/71 초기 pending 수치는 유지하고 새 감사 범위를 v0.7 semanticIntegration.sourceCoverage로 구별한다.
+
+### 8.2 v0.7 실제 편집·공통 계약 연결
+
+- 기존 359 ID, 배열 순서, 유형, 상태, 출처, referenceTasks, trigger, 기존 816 relatedRequirements와 모든 trace의 원본 보존. 상태 23 user_direction/210 research_candidate/89 derived_invariant/35 deferred/2 excluded 유지.
+- 8개 문구 수정은 기존 plan.proposedFieldEdits의 before/after를 그대로 적용: CONFLICT-01 FOOD-003/USE-004 acceptance, CONFLICT-02 SHLT-004 acceptance, CONFLICT-03 EVT-001 boundary, ACT-001 acceptance, SCOPE-001 requiredBehavior, FOOD-002 acceptance, POWER-004 acceptance. 3 상충 수정은 실제 게임 결함 수가 아니라 연구 문구의 해석 상충 정정이다.
+- 기존62 후보(20 GAP/39 REF/3 CONFLICT) 및 CAT-R01~04를 25개 공통 계약 SC01~25의 scoped clarification66으로 명시. 후보 원문 위치/고정 blob/기준 ref, 적용 대상 및 관련 맥락, 계약과 미채택 상태를 기록. 각 기존 행의 integrationRefs가 실제 해당 clarification을 가리킴. 189개 행·324개 연결(기존 816 관계와 별도), 중복 링크0. 공통 계약은 추가 UI 요소/엔진 의존성/독립 요구사항 수가 아니다. 관련 맥락은 적용 조건이 맞는 경우에만 읽으며 모든 후보를 모든 대상에 일괄 적용하지 않음.
+- POWER-004의 기존 계획은 REF-19로 연결했으나 실제 지속 가동 구간/원천 근거는 [249 L26](https://github.com/JDeun/servive-game-project/blob/bf9d6979978a3e63fa82af6676d39ad826fa5e9a/docs/249-r10-asset-action-evidence-sufficiency-audit.md#L26)의 205 지정 조항과 기존 POWER-004 직접 출처에 있다. 계획의 문구를 보존하고 supportingSource로 해당 원천을 보강했다.
+- 작성한 정합성 검사는 모두 정적 inventory/trace 검수이다. 10개 preflight pass, 신규 commit 원격 파일을 재조회하여 원본과 필드별 비교: 정확한 8편집 외 기존 필드 변경0, 신규/삭제 ID0, 상태·유형·직접 출처/기존 링크 변경0, 모든 66 후보·25 묶음 및 참조의 양방향 일치, 미해결 참조0, 제품 승인·화면 배정0. 실제 운영/원작 플레이·게임/모델 실행·접근성 수정·실기기/사람 관찰0. v0.7 blob `7b90f162e91f98db2f5a890f1a55042c17e3c576`.
+
+### 8.3 종료 게이트의 구분 및 후속
+
+**R10-2 연구 요구사항 inventory의 현행 범위 수렴**으로 판정한다. 새로운 독립 요구사항을 생성할 근거는 확인되지 않았고 남은 조건은 기존 ID의 정합화/보강으로 보존했다. 전체 의미 완전성·제품 요구사항 동결 승인·실제 사용자 검증 완료를 주장하지 않는다. 이미 처분한 원천/합성 시험의 반복 감사를 기본 후속으로 삼지 않고, 실제 선택/표현 책임을 바꾸는 구체적 누락·상충 또는 사용자 범위 정정이 확인될 때만 재개한다.
+
+R10-3는 v0.7의 359개 ID와 적용 가능한 공통 계약을 입력으로 **정보/입력/피드백/제약의 책임·시간/빈도·발생 맥락 및 선택 가능 조건, 우선순위와 접근 경로 분류**를 먼저 수행한다. 화면 그룹 후보 비교 이후 배정/레이아웃 설계로 넘어간다. 기존 참고작 결과를 재사용하고 모든 기능을 화면 하나/특정 형식으로 강제하거나 기술 내부 필드를 그대로 표시하지 않는다. 본 절에서 R10-3 착수·화면 배정·시안·제품 개발은 하지 않았다.
+
+#12(R10)·#13(R11) open: 실제 참가자 관찰 및 기기/접근성 검증 별도 미완료. #17/#15, R00, U21, P1 R6, P2-E/P3, 실제 OSM 패키지/권리·카탈로그 선정 및 기존 범위/승인 게이트 그대로. 신규 브랜치·PR·제품 코드·DB 변경 없음.
