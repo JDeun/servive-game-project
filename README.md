@@ -1,5 +1,7 @@
 # servive-game-project
 
+**UI·UX 2차 참고작 화면 감사 (2026-12-05 KST):** [233 §7](docs/233-reference-interface-screen-and-interaction-audit.md) · [장부 v0.92](docs/research-data/p1-research-closure-register-v0.92-2026-12-05.json). 60 Seconds! Reatomized 8개와 NEO Scavenger 7개 실제 공개 이미지(일부 crop·촬영 판본 미확인/출시 이전 자료 구분) 및 조작 설명·역사적 UX 문의3건을 대조. 누적5작품/24이미지, 전체 게임 직접 감사 완료0·원작 조작/참가자0. 기능별 관찰과 후속 명세 질문만 작성, 화면 배정·UI 선정·새 시안 없음. 다음 Frostpunk/Reigns/Disco Elysium 화면 감사. 기존 요구사항 우선 순서·#12/#13 및 OSM/P2/U21·기존 게이트 유지.
+
 **UI·UX 연구 순서 정정 (2026-12-05 KST):** [참고작 화면·인터랙션 감사233](docs/233-reference-interface-screen-and-interaction-audit.md) · [장부 v0.91](docs/research-data/p1-research-closure-register-v0.91-2026-12-05.json). 사용자 정정에 따라 참고작 정밀 조사 → 기존 게임의 기능·정보 명세 → 분류·화면 배정/IA → 흐름·최종 구조 결정 → 와이어프레임·검증으로 진행. 기존 A/B/C 및 로컬 탐색 HTML은 미채택·보류. 1차 3작품 실제 공개 이미지9개 부분 관찰, 14작품 조사 계획 및 명세 작성 형식/입력 인덱스. 게임별 전체 감사, 요구사항 전수 추출, 화면 배정·최종 설계 미완료; 직접 원작 조작/사용자 관찰0. 아래 UI·UX 후속의 시안 우선 순서는 이 정정으로 대체하고 OSM/P2 작업은 병행. #12/#13 열린 상태·U21/기존 게이트 유지.
 
 **UI·UX 병행 연구 (2026-12-05 KST):** [R10 최신 정보 구조·주 화면 비교31](docs/31-ux-onboarding-and-playtest-study.md) · [장부 v0.90](docs/research-data/p1-research-closure-register-v0.90-2026-12-05.json). 기존 U77을 재사용하여 D27·혼합형 시간·개인 관측·OSM 최소 접근·목적 행동·원인/탐구형 복기 계약을 적용했다. A 장소 중심 / B 지도 중심 / C 동등 작업공간과 공통 의도 맥락, 정보 책임8개, 동일 공개 정보의 L/R 서면 비교2개(미실행). 원작 실제 조작/사용자 관찰/화면 시안 없음. #12/#13 열린 상태, UI 최종 채택 없음. 다음은 통제된 저충실도 화면 비교; 아래 OSM 실제 입력·패키지 작업은 그대로 병행한다. U21 및 기존 게이트 유지.
