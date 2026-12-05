@@ -492,3 +492,7 @@ D20은 저장소상 사용자 검토안이며 정확한 생활권 기록/초기 
 4. 그 뒤 R10-2에서 기존 게임 전체의 요구사항을 추출·대조한다. R10-3 분류/R10-4 화면 배정/설계 및 시안은 요구사항 이전에 시작하지 않는다.
 
 **현재 상태:** R10-1 reopened_reference_scope_reconciliation. 이번 1차 범위 대조에서 확인한 StarCraft 누락 및 다른 후보의 처분은 전체 전수 대조의 종료가 아니다. 신규 공개 이미지2개, 누적70개; 관찰한 작품군15, 최종 계획 분모 미정, 원작 직접 조작0·참가자0. §11/v0.95의 상태는 역사적 오류 기록으로 유지하되 현행 수렴 판단은 철회. #12/#13 열림, 기존 A/B/C·로컬 탐색 HTML 미채택·보류. OSM/P2/기존 카탈로그·환경, D26/D27·U21 동결, P1 R6/P2-E 마지막/P3 유지. 제품 코드·DB·새 화면/테스트·신규 이슈/브랜치 없음.
+
+## 13. 전체 기획·연구 문서 기반 누락 재대조 (2026-12-05)
+
+[234](234-reference-coverage-reconciliation-and-missing-ui-study.md) 및 [R10 추적 장부](research-data/r10-reference-coverage-review-v0.1-2026-12-05.json). 고정 main의 docs/ 직하 Markdown 226개 모두 본문 조회/sha 확인 후 게임명·별칭·관련 링크 탐색 및 관련 구절 대조, 핵심 구조화 자료 선택 조회. 기존 15개 게임군 유지 + 추가 UI 관련 16개 + 기술/범위 한정 4개 = 발견 35개 게임군(UI 대상 31). 새 이미지 22개, 누적 92개, 실제 원작 플레이/참가자 0. Fallout/Plague/Green Hell/Sheltered/DR4/URW/Qud/RimWorld/Sims4/HWCT/Dead State/Hades/Against the Storm/DF/ONI/STALKER2의 관찰·문헌·적용/배제/공백을 기록. 기존 TWoM Last Broadcast 라디오 화면 1개 추가, The Little Ones 및 TLD의 세부 참조·StarCraft I/II 공백도 등록. 전체 research-data JSON 249개 중 선택 조회만 수행했으며 암묵적 별칭 완전성을 증명한 것은 아니다. DF native Legends, classic SC, TLD 및 돌봄 DLC의 시각·조작 공백 등 명시. R10-1 open; 이전 완료 철회 유지. R10-2 최종 요구사항/분류·화면 배정·신규 시안 없음. U21/OSM/P2 및 기존 게이트·#12/#13 유지.
