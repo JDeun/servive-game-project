@@ -67,3 +67,98 @@
 - 상충3건의 대상4개 필드(FOOD-003/USE-004의 acceptance, SHLT-004의 acceptance, EVT-001의 boundary), 정교화4개 필드(ACT-001 후보의 parameter 단위 dedup/0개, SCOPE-001 D24 명시 제외, FOOD-002 실제 확정 이전/명시 손실 경계, POWER-004 지속 모드의 실제 구간/원천)를 before/after의 8개 수정 제안으로 기록. v0.6에는 아직 적용하지 않음. 다른 변경 묶음은 기존 ID의 조건/공통 계약/반례에 흡수할 권고. 보류/제외 상태, 사용자 확정의 상위 방향, 실제 효과/정책의 미승인 상태 불변.
 - 초기 작성 preflight에서 REF-05의 변경 묶음 연결 누락을 발견해 쓰기 전에 중단했고, SC06에 포함한 뒤 누락/중복/ID 오류0으로 저장했다. 새 계획의 sourcePins, v0.6/audit 원본 blob 및 before 필드/상태를 다시 확인했다. 문구와 조건의 검증 반례는 authored_not_executed이며 실제 제품/사람/모델 실행 없음.
 - 다음은 직접 참조 구조화39개 edge/22개 JSON 경로의 실제 구조 및 정본의 대상별 행동/지원/미지원/보류/위임·필드/단위·추적을 검수한다. 전체 미정 칸에 새 규칙을 작성하려는 연구가 아님. 이후 통합 제안의 정확한 출처/권위와 v0.7 반영·회귀 및 수렴 판단. 필요한 잔여 edge/조항의 의미 공백만 명시하고 이미 처분한 원천을 일괄 재조사하지 않는다. R10-2.7 최종 종료/R10-3 화면 분류·배정 미착수. #12/#13 open, U21/P1 R6/P2-E/P3/OSM·권리 및 카탈로그 게이트 유지.
+
+## 7. 구조화 카탈로그 대상·행동·지원 범위 대조 (2026-12-05)
+
+기준 main `0cfd494135d5a8da0a0c186fc7b832e3c8566c41`. §6의 후속 감사로 기존 자료를 읽기 전용으로 대조한다. 기존 알고리즘/문헌/카탈로그 연구를 반복하지 않고, 실제 지원·제약/조건·참여 역할과 UI 요구사항의 누락·혼동을 확인한다. 별도 연구 브랜치/PR/신규 제품 기능이나 카탈로그 선정 없음.
+
+### 7.1 원천 및 방법
+
+고정 기준의 JSON 원문: [행동 장부 U96](research-data/catalogue-action-coverage-v0.1-2026-12-02.json) `c5c151bb1f112`, [미정 장부 U97](research-data/action-unresolved-register-v0.1-2026-12-02.json) `c46ce8cf2172`, [P2 통합 패키지 v0.3](research-data/p2-catalogue-review-package-v0.3-2026-12-04.json) `7f75fdbffc6b`, [U225 처분](research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json) `3f8a86c6d083`, [U215 차량](research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json) `1930626df203`, [U216 시설](research-data/u216-facility-service-and-emp-contract-review-v0.1-2026-12-04.json) `ab87723af31e`, [U231 선정](research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json) `5b9d687398e6`, [U232 정적 적재](research-data/u232-selected-static-load-package-v0.1-2026-12-04.json) `6dc3423cc95d`, [U233 상태](research-data/u233-minimum-condition-and-access-contract-v0.1-2026-12-04.json) `276f8230cfe5`, [U238 결과](research-data/u238-minimum-survival-purpose-outcomes-v0.1-2026-12-04.json) `5148ac084a56`, [U239 묶음](research-data/u239-first-support-selection-and-ration-review-v0.1-2026-12-04.json) `d441e2571aa5`, [U224 기술](research-data/u224-representative-survival-technique-contracts-v0.1-2026-12-04.json) `7dd8290f68b1`, [v0.6 요구사항](research-data/r10-ui-requirements-inventory-v0.6-2026-12-05.json) `f2f10393a7a6`. 기존 builder의 L236–324 상속/예외 의미를 확인하고 별도의 일회성 JavaScript 읽기 전용 대조를 수행했다. SQLite 실행/재생성·게임 실행·사용자 관찰 아님.
+
+- 형식화 키 `kind/id`로 U96 definitionInventory와 U225 staticRows 443/443을 비교(누락/추가/중복0), 16 service +16 proposal +12 task +37 technique =81 보조 행. 524행의 해당 승인/활성화/스폰 플래그 true 0.
+- P2 v0.3 tables.itemProfiles[].value.familyId의 **명시적** 부모를 U96 familyBindings에 연결(185개), 명시 vehicleBindings39/spatialBindings35를 합쳐259개. 이름 prefix 추정/기본 profile fallback 없이 각 12축을 초기 profile에서 얻고 overrides24를 배열 순서대로 적용(지정 profile 교체 후 개별 rule 대체). 3,108 고유 typed-target/action 키, 96개 고유 (action, 전체 rule) 형태. 기존 actionAxes12/요구사항 ID 연결 누락0.
+- 미정인 31규칙의 실제 U97 targets를 펼쳐 1,119 키 대조: 대상/행동 집합, source_reason, source_questions, resulting_source_status 불일치0, 재구성 잔여/추가0. P2 legacyActionReconciliation31의 영향 수 합1,119, resolved0. 이는 기존 U96/U97의 정적 판정 보존 확인이지 1,119개 지원 결정의 해결이나 시험 성공이 아니다.
+- v0.6 직접 JSON source 참조39개/22경로 중 이번 카탈로그 관련10경로/21 edge의 실제 데이터 및 고정 blob을 재확인(불일치0): U96(1), U97(1), U215(4), U216(2), U224(1), U225(2), U231(2), U233(1), U238(2), U239(5). P2 v0.3/U232는 교차 대조 근거. 기타12경로/18 edge는 본 절의 범위 밖.
+
+### 7.2 3,108개의 과거 행동 판정 재구성
+
+| 대상 | 조건부 후보 | 미정 | 해당 없음 | D24 제외 | 실제 하위 대상 위임 | 합계 |
+|---|---:|---:|---:|---:|---:|---:|
+| 물품185 | 1263 | 884 | 70 | 3 | 0 | 2220 |
+| 차량39 | 273 | 195 | 0 | 0 | 0 | 468 |
+| 건물 형태18 | 53 | 21 | 18 | 0 | 124 | 216 |
+| 건물 구역17 | 50 | 19 | 17 | 0 | 118 | 204 |
+| 합계 | 1639 | 1119 | 105 | 3 | 242 | 3108 |
+
+| 축 | 조건부 후보 | 미정 | 해당 없음 | 제외 | 위임 |
+|---|---:|---:|---:|---:|---:|
+| retain | 259 | 0 | 0 | 0 | 0 |
+| original_use | 212 | 11 | 0 | 3 | 33 |
+| relocate | 224 | 1 | 0 | 0 | 34 |
+| transfer | 224 | 0 | 0 | 0 | 35 |
+| repurpose | 127 | 132 | 0 | 0 | 0 |
+| consume_input | 5 | 219 | 35 | 0 | 0 |
+| salvage | 7 | 217 | 0 | 0 | 35 |
+| release_recover | 97 | 93 | 34 | 0 | 35 |
+| clear_space | 224 | 0 | 0 | 0 | 35 |
+| discard | 259 | 0 | 0 | 0 | 0 |
+| repair | 0 | 188 | 36 | 0 | 35 |
+| destroy_clear | 1 | 258 | 0 | 0 | 0 |
+
+96개 규칙 형태의 reason/conditions/effects/unresolved를 읽고 §6의 기존 계약 및 241의 행동 축 trace와 비교했다. 공통 실제 개체·현재 상태/접근·권리·개인 관측·유한 자원, 같은 개체/내용물/원천 보존, 정확한 역할/출력·손상·부분 결과는 ACT-002/006, ITEM-003~008, USE-001~004, MOVE-001~008 및 INV/POWER/REP/SALV/MAINT의 기존 책임으로 포괄된다. 96개 형태와 예외·현재 처분을 검토했으나 모든 개별 목표의 물성/상태·실제 실행 조건을 독립 검증했다는 주장은 아니다. 특히 수리188 미정, 분해217 미정, 파괴258 미정은 보편 레시피/버튼으로 만들지 않는다. 조건부 회수7과 파괴1도 기존 제한 연구 입력일 뿐 지원 아님.
+
+### 7.3 현행 범위의 우선순위 및 실제 지원의 분모
+
+U225 정본 처분: core_representation_review101, core_configuration_review24, core_context_review64, defer_conditional88, reference_only145, background_only7, excluded_D24 3, narrow_conditional_review7, output_only_review2, layout_review_propulsion_deferred2. 각 처분은 443개 전체(행동 대상 밖 분류·기능 맥락도 포함)이다. 과거 행렬을 최신 처분과 같은 typed key로 조인한 결과 reference_only 대상의 conditional_candidate98칸, background_only6칸, excluded_D24 17칸, output_only_review12칸이 남아 있다. 모두 과거 행동 연구 지위이며 최신 처분에 우선하지 않는다. D24 제외 3개 원래 생산 기능은 제외 유지; 같은 정의의 물리 존재/별도 허용 행위까지 일괄 삭제할 근거는 아니다. 두 산출물 전용 정의는 원천과 실제 산출을 요구하며 독립 초기 물품/재고가 아니다. 기존 ASCOPE-001, USE-001/005, ITEM-008, NAT-001의 부정 조건을 적용한다.
+
+보조 16 서비스 중 10 narrow_service_contract_review, 6 context_only_function_deferred; 16 미등록 제안은 abstract_role_review7, priority_configuration_gap4, defer_specific_configuration3, reuse_existing_role2; 12 과제 중 좁은 검토9/돌봄계획 보류3. U225 37기술은 v0.6 assetTrace.techniqueRoutes의 ID와 연결(37/37)하되 U224 route의 historical originalDisposition과 U225 처분의 문구가 다른 것은 판본별 지위이지 임의 승인/오류 아님. 예: fire.light는 전기식 선정 모드의 재사용에 한정, food_acq.forage/hunt는 조건부 시나리오 보류, food_acq.fish는 D24 제외. U219 등 구체 표현이 최신 229의 목적 행동 추상화를 뒤집지 않음.
+
+### 7.4 실제 대상별 P2 작업 경로와 UI 계약
+
+P2 v0.3의 itemActionRoutes185, vehicleActionRoutes39, spatialActionRoutes35, facilityActionRoutes55를 정본 typed key와 대조: 각 집합 누락/추가/중복0 및 활성/승인0. 공간35는 모두 static_spatial_context_not_asset_action_target. 물품185의 처분은 조건부 역할 연결164/참고·제외19/유한 원천 필수 산출2. 물품 taskCardRefs21개는 모두 12과제의 유효 ID. 차량39는 참여 바인딩316개(state_subject177, container_or_storage78, energy_receiver32, space_support29), 해당 27 actionProfileRef의 누락0/활성0. 시설55의 직접 대상은 별도 55개 facility context이고 U96 3,108칸에 새로 더하지 않는다.
+
+P2 actionProfiles의 participationBoundary, resultBoundary를 읽고 기존 요구사항으로 대표 연결을 보강한다. 아래는 현재 의미 추적이며 27개 메뉴 또는 선정 작업 수가 아니다.
+
+| 프로필(U207-A) | 의미와 연결되는 기존 UI ID |
+|---|---|
+| 01, 02 | 유지/개인 관측: MOVE-003, FOOD-005, ITEM-003/008, ACT-002, MAP-007 |
+| 03, 04, 05 | 이동·실제 내용물·권리/인계: MOVE-001~005, VEH-005, SVC-004, TRD-005 |
+| 06, 07 | 배치/착용/해제: INV-002/003, WEAR-001/002/005, MAINT-006, SHLT-006 |
+| 08, 09, 10 | 실제 내용물 소비·준비·위생: FOOD-001~008, NEED-003, CAREITEM-002, SVC-006 |
+| 11, 12 | 자리 점유/선정 장비 기능: SHLT-002/006, NEED-005/007, WEAR-004/005, POWER-001/004~007 |
+| 13, 14, 15 | 실제 자원 이전·물 처리·돌봄/보조: FOOD-002/008, POWER-002/005/008, HAZ-005, HLTH-003/005/006/008, CAREITEM-002 |
+| 16, 17, 18 | 차량 이동/배치/서비스: MOV-001/004/008, VEH-001~010, SVC-001/004, TRD-006 |
+| 19, 20, 21 | 실제 수리/대체/재료 투입: MAINT-001~006, REP-001~004, USE-003/004, MOVE-006 |
+| 22, 23, 24, 25 | 실제 회수·공간·남기기/잔류: SALV-001~007, MOVE-003/008, INV-006, SHLT-005 |
+| 26, 27 | 개폐/권한과 매체/실제 정보: INV-007/008, ACT-010, PLC-006, MEDIA-001/002, COM-001/002/007/009/010, INF-004/013 |
+
+12 taskCards의 기존 T01~12 결과 및 역할(실제 도구/대상/유한 입력, 정합한 과제, 실제 진행 및 결과 권위)을 해당 프로필/기존 ACT-002/006/007, USE-002/004, INV-008, FOOD/MAINT/CAREITEM 책임으로 재사용. T09~11 돌봄 계획 미정 유지; T01 등 통상 취급 조작은 229에 따라 목적 행동 안에서 필요한 의미 있는 조건/비용/결과를 보존하며 별도 클릭/시간표를 요구하지 않는다.
+
+**차량:** U215 review39/정적 배치 후보26/추진 후보24, 배치만 2(차종 식별자 vehicle.mpv-hev, vehicle.suv-hev; propulsion=null), route의 fuel profile 미정4, 외부출력 원천 binding 미정39. 비추진 휴식 후보의 9 none/25 conditional_cabin_use/1 declared_living_layout_only/1 unresolved/3 conditional_cabin_only_cargo_rest_unresolved를 구분한다. VEH-001/003/004/006/008/009, POWER-008, SHLT-002의 기존 경계가 적용되며 차량명에서 연료, 휴식, 외부 출력, 자동 충전 능력을 전파하지 않는다. 차량의 구성·이동/화물/사용권과 실제 운행/부대 기능은 따로 판정한다. 현재 첫 정적 구성에 차량 없음.
+
+**시설:** U216 review55, 16 서비스와 10 설비 제안, 3 공급 연결/5 차량 인터페이스를 P2 route와 대조. 실제 연결 수는 serviceRequirementRefs109, fixtureProposalRefs305, childFunctionRefs10(고유7), supplyBridgeRefs4(고유3), vehicleInterfaceRefs12(고유5); 참조 대상 ID 불일치0. 49 conditional_service_context/3 delegate_actual_child_functions(시장·백화점·대학)/2 background_only(공장·농장)/1 current_information_unknown의 역할 구분. 서비스별 requires/finiteInputs의 실제 자리·권한·유한 입력/상태/점유/출처·운영 시간·호환·인계·수령, 배출/폐기와 공급·작업의 결과 책임은 PLC-001/004~007, SVC-001~007, VEH-008/010, POWER-002/005/008, FOOD-001/002, SHLT-002, CAREITEM-002, MEDIA-001에 연결한다. 미관측 실제 재고/하위 역할 자동 공개 금지. 시설 기능 종료/전력 단절은 건물·비품 소멸이 아니며 복구와 실제 수리/재공급의 분리 및 EMP 개별 기능/외부 공급 독립성은 HAZ-007/008, SVC-002/005, MAINT-001/005로 유지. 전체 현행 시설/차량 지원 실행 승인0.
+
+### 7.5 첫 정적 구성의 정확한 ID와 결과/보류
+
+- U231 configs의 id는 품목 정의(예 receiver.radio), U232의 id는 정확 구성(예 U231.receiver-A.v1)이다. 처음 두 id를 직접 동등 비교하면 false였으나 실제 U232 source.pointer /configs/i와 raw.id, U239 configurationLinks 및 U233 configurationId를 사용해 **13/13 일치**했다. 동일한 정의의 다른 구성에 미지원/효과를 일반화하지 않음.
+- U232 operation23을 U239 operationLinks 및 v0.6 assetTrace.firstOperations의 같은 index, configurationId, operation, disposition과 대조: 불일치0, ID 연결 누락0, 승인/활성/실행 true0. 정적 후보7/보류13/구성별 미지원3. U238 operationSelections9는 원본 deferred operation과 정확히 일치, U239 묶음6의 operationIndices가 0~22를 중복 없이 포함. 수신기 송신/비충전 A셀 충전/구급함 자체 치료 횟수의 미지원은 그대로 유지.
+- U231/U232 fieldRows73의 처분 66 비교/2 해당 표현 불필요/1 파생/3 작업 보류/1 runtime-only, U232 상태 요구13 및 U233의 구성별 후보13을 확인. 실제 instance0; U232 conditionRequirements는 당시 상태 스키마 보류 기록이고 U233 후보 선정은 실제 상태/실행 채택을 뜻하지 않는다. 현재 승인/실행 false. 180개 sourceReferences의 모든 pointer 재해석, 물리 DB 적재 재실행은 이번 감사 범위가 아니다.
+- U238의 실제 섭취·침구/장갑/매트의 실제 사용·휴식과 조명 출력/개인 수신의 책임은 FOOD-003, NEED-003/005/007, WEAR-001~005, SHLT-006, POWER-004~007, COM-006~008과 연결. 실제 섭취 일부 확정의 문구 상충은 이미 CONFLICT-01/SC06에 기록됨. 실제 care plan, 자원/효과/시간 미정 또는 미지원 행은 채택하지 않음.
+
+### 7.6 실제 카탈로그 반례로 기존 통합안 보강
+
+새 요구사항 ID나 새로운 GAP/REF를 만드는 대신 기존 25개 통합 변경 묶음에 아래 수용 기준/부정 반례를 추가로 연결할 것을 권고한다. v0.6/통합안 v0.1의 원본 변경은 아직 하지 않는다.
+
+| 대조 | 기존 통합 묶음 및 관련 ID | 보강할 수용 반례(작성, 미실행) |
+|---|---|---|
+| CAT-R01 최신 범위 우선 | SC18/19; ASCOPE-001, USE-001/005, ITEM-008, NAT-001 | 과거 조건부 판정이어도 참고/배경/제외/산출 전용 또는 최신 미선정이면 새 사용·생성 버튼이 생기지 않음. 산출물은 실제 유한 원천/승인된 출력이 있어야 하며 D24 생산 제외와 기존 물리 존재를 분리. 역사적 미정과 현재 미지원/미관측/실제 부재를 구별. |
+| CAT-R02 실제 대상과 참여 역할 | SC18/20/21; USE-002/004, PLC-001/006, SVC-007, MOVE-002/004, SALV-004 | 공간 위임242칸, 복합시설의 child role, task 참여 도구·재료·컨테이너가 원래 대상 자체의 직접 기능을 승인하지 않음. 시장 표지만으로 하위 상점 생성·공급/재고 공개 금지; 내용물 인출을 차량 본체 이동 또는 원형 파괴로 오인하지 않음. |
+| CAT-R03 독립 기능의 현재 범위 | SC17/18/19; VEH-001/004/006/009, POWER-008, HAZ-007, SVC-002/007 | 배치만 비교된 차량의 propulsion=null을 운행 정상/연료0/무료로 표시하지 않음. 외부출력 미선정 및 알려진 실제 휴식·화물/구동 상태를 독립 취급. 외부 전력 복구로 별도 설비 손상/재고 소진을 정상화하지 않음. |
+| CAT-R04 구성/단위/결과 분리 | SC06/18/19/20/23; ASCOPE-002, USE-005, FOOD-002/003, NEED-003/005/007, POWER-002/007, COM-007/009, CAREITEM-001/002 | 정의 ID와 정확 구성/실제 instance를 구분. 수신기 송신 미지원은 모든 통신기의 금지가 아님. 키트 표현만으로 치료 횟수/자식 생성, 담요/매트 준비만으로 회복, 전원 가동만으로 개인 수신이 생기지 않음. 부분 확정 결과는 기존 SC06에 따름. |
+
+범위상 이미 있는 계약으로 연결 가능한 기능·제약에 별도 독립 요구사항을 추가할 이유를 확인하지 못했다. 구조적 대상/참조 누락0과 의미 수준의 기존 계약 연결은 모든 개별 정의의 선택·물성·과제 효과 또는 화면 완전성의 증명이 아니다. 추가 발굴보다는 기존 반례 명문화와 trace 보강에 한정한다.
+
+### 7.7 진행 판정 및 남은 작업
+
+이번에는 524 지원 처분, 259×12 legacy action cell, 31/1119 미정, P2 대상별 경로, 첫 구성13/작업23, 73필드/상태13의 정적 대조 결과를 확보했다. **R10-2.7 진행 중**: 잔여 JSON 직접 참조18개/12경로의 정확한 참조·의미/권위 대조, §6 통합안과 CAT-R01~04 반례를 기존 ID에 흡수한 v0.7의 정확한 편집 및 구조/상태·부정 조건 회귀 검수, 수렴 판정이 남는다. 제품 코드·DB 변경0, 원본 지원/행동/선정 변경0, 실제 게임/자동 제품 시험·사람/기기 검증0. 미지원/보류 상태 그대로, 실제 제품/권리/실행 승인 없음. R10-3 화면 분류·배정/시안 미착수, #12/#13 open, #17/#15 및 U21/R00/P1 R6/P2-E/P3/OSM·권리 게이트 유지.
