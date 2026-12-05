@@ -1,0 +1,783 @@
+{
+  "schemaVersion": "0.1",
+  "date": "2026-12-05",
+  "stage": "R11-1",
+  "status": "authored_tone_and_style_research_baseline_not_selected",
+  "basisCommit": "96ebd7d3139dab1f12f59a11f963bd13c1078911",
+  "sourcePins": [
+    {
+      "path": "docs/03-decisions-and-open-questions.md",
+      "blobSha": "861daaa4bbd461d105eaef7b8d107cf66475e647",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/12-narrative-tone.md",
+      "blobSha": "b10f905fe530cca9bbbc7498dec94f3afbd6c8df",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/33-art-audio-and-narrative-direction-study.md",
+      "blobSha": "b17a717c68fe05c9a6038ac62670dbd64943649d",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/133-observation-and-expression-review-kit.md",
+      "blobSha": "a1f3a06146afdd4eb3836bf36b48eaa8736a5ba9",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "experiments/u151-review/scene.json",
+      "blobSha": "eb3d0885811be5023ae93cf1bb09d8781ec84fb3",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "experiments/u151-review/assets-generation.json",
+      "blobSha": "a66affb88913353dc86904e58ed26eb8a1ae9376",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/237-reference-corpus-convergence-and-requirements-handoff.md",
+      "blobSha": "47510dc0ec26dba4a682a2a33829d058f594a147",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/257-r10-functional-ui-prd.md",
+      "blobSha": "a7f7974437e49ea87c75b44e0d442b65b2e07269",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/220-geographic-release-architecture-and-source-reacquisition-study.md",
+      "blobSha": "fcbfe4ede8e7d7298e425c7a14d84618cb57f1c4",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/232-first-support-selection-and-ration-opportunity-review.md",
+      "blobSha": "4a7186485a7a368a343c733a4b18d38eca8d9bb1",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    },
+    {
+      "path": "docs/223-integrated-preproduction-exit-audit-and-decision-packet.md",
+      "blobSha": "e88fdcaa0fc3836a00b17eaef1e233d30116c353",
+      "ref": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+    }
+  ],
+  "sources": [
+    {
+      "id": "DS01",
+      "title": "UI 디자인 스타일 20가지 총정리",
+      "url": "https://miny.tistory.com/30",
+      "kind": "user-supplied informal taxonomy",
+      "date": "2026-01-31",
+      "observed": "본문에서 19개 스타일/가이드/구성/표현 제목 확인. 제목의 20과 실제 명명된 항목 수 차이. 분류 출발점일 뿐 기원·유행·효율 주장 채택 안 함.",
+      "limits": "author opinion; not game-specific validation"
+    },
+    {
+      "id": "DS02",
+      "title": "Beyond the HUD — User Interfaces for Increased Player Immersion in FPS Games",
+      "url": "https://odr.chalmers.se/items/d5fe6889-4cc6-49c2-ba56-0d759e2f37eb",
+      "kind": "university repository thesis metadata and abstract",
+      "date": "2009",
+      "observed": "Fagerholt/Lorentzon은 게임 UI와 몰입을 FPS 맥락에서 연구했다. diegetic 여부와 게임 공간 내 표현 여부의 두 축을 별도로 분류하는 관점의 근거.",
+      "limits": "full thesis not re-audited; not an effect estimate for turn-based games"
+    },
+    {
+      "id": "DS03",
+      "title": "Material Design 3 in Compose",
+      "url": "https://developer.android.com/develop/ui/compose/designsystems/material3",
+      "kind": "official design-system documentation",
+      "observed": "색상·타이포그래피·컴포넌트·표면/tonal elevation의 체계. 디자인 시스템은 단일 그림자 표현이 아니다.",
+      "limits": "not adopting Android components or framework"
+    },
+    {
+      "id": "DS04",
+      "title": "Apple Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "kind": "official platform guideline",
+      "observed": "레이아웃·재질·서체·접근성·입력 등을 포함하는 가이드. 플랫폼 시각 스타일 복제의 의무가 아님.",
+      "limits": "not an Apple platform decision"
+    },
+    {
+      "id": "DS05",
+      "title": "Color — Apple HIG",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/color",
+      "kind": "official design guidance",
+      "observed": "색의 의미 일관성, 배경·appearance에서의 대비, 색상 외 단서.",
+      "limits": "no palette or Apple platform adoption"
+    },
+    {
+      "id": "DS06",
+      "title": "Typography — Apple HIG",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography",
+      "kind": "official design guidance",
+      "observed": "텍스트 역할과 크기 체계/확대에 관한 참고. 실제 게임 글자 크기는 장치와 콘텐츠로 별도 결정.",
+      "limits": "no copying platform-specific point values"
+    },
+    {
+      "id": "DS07",
+      "title": "Xbox Accessibility Guideline 102: Contrast",
+      "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/102",
+      "kind": "official game accessibility guidance",
+      "observed": "일반 크기 중요 정보 대비 4.5:1, 큰 요소 3:1 등의 지침. 이 연구에서는 일반 중요 텍스트 4.5:1을 우선 검수 기준 후보로 사용.",
+      "limits": "not a legal/certification conclusion; test actual backgrounds, text size, devices"
+    },
+    {
+      "id": "DS08",
+      "title": "Xbox Accessibility Guideline 103: Additional channels for visual and audio cues",
+      "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/103",
+      "kind": "official game accessibility guidance",
+      "observed": "색/소리에만 의존하는 핵심 단서를 다른 표식·감각 경로로 보완.",
+      "limits": "actual assistive-tech/player tests remain"
+    },
+    {
+      "id": "DS09",
+      "title": "Xbox Accessibility Guideline 114: UI context",
+      "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/114",
+      "kind": "official game accessibility guidance",
+      "observed": "조작의 목적과 예상되는 상호작용을 명확히 한다. R10 의도/결과 경계와 연결.",
+      "limits": "no confirmation for every action"
+    },
+    {
+      "id": "DS10",
+      "title": "Disco Elysium — Media",
+      "url": "https://discoelysium.com/media",
+      "kind": "official gallery index",
+      "observed": "스크린샷·콘셉트 아트의 후속 비교 출처를 확인.",
+      "limits": "gallery index only; individual visual asset/pixel and rights audit not performed"
+    }
+  ],
+  "sourceTaxonomy": {
+    "claimedTitleCount": 20,
+    "identifiedNamedHeadings": 19,
+    "scope": "body headings, no invented missing twentieth; not an exhaustive industry taxonomy",
+    "styles": [
+      {
+        "id": "ST01",
+        "name": "플랫 디자인",
+        "axis": "surface",
+        "disposition": "core_candidate",
+        "application": "주 작업면·격자/버튼·상태·지도 범례",
+        "boundary": "과도하게 평평하면 인터랙션/선택과 정보의 경계가 약해진다. 명확한 테두리와 상태 텍스트.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST02",
+        "name": "머티리얼 디자인",
+        "axis": "system",
+        "disposition": "reference_principles",
+        "application": "의미 역할·표면 계층·토큰·일관된 상태",
+        "boundary": "Material 3 외관/플랫폼 컴포넌트를 그대로 쓰거나 모든 카드에 그림자를 붙이지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST03",
+        "name": "플루언트 디자인",
+        "axis": "system",
+        "disposition": "reference_principles",
+        "application": "토큰·시각 계층·상태 체계 조사 후보",
+        "boundary": "공식 상세 검토 후 적용. 블러/아크릴을 모든 화면의 기본 표현으로 두지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST04",
+        "name": "Apple Human Interface",
+        "axis": "system",
+        "disposition": "reference_principles",
+        "application": "텍스트 역할·접근성·레이아웃·색 역할",
+        "boundary": "Apple 앱을 모사하거나 iOS 출시를 확정하지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST05",
+        "name": "글래스모피즘",
+        "axis": "surface",
+        "disposition": "limited",
+        "application": "짧은 비핵심 오버레이의 제한적 후보",
+        "boundary": "복잡한 배경이 주요 글자·버튼·위험의 대비를 약화하거나 정보 누출을 만들 수 있다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST06",
+        "name": "뉴모피즘",
+        "axis": "surface",
+        "disposition": "not_core",
+        "application": "핵심 조작에서는 우선 제외",
+        "boundary": "약한 윤곽/그림자만으로 버튼·선택·사용 불가 구별하지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST07",
+        "name": "미니멀리즘",
+        "axis": "philosophy",
+        "disposition": "core_candidate",
+        "application": "현재 판단에 필요한 요약·명확한 상세 진입",
+        "boundary": "생존 정보 자체를 제거하거나 알 수 있는 비용·제약을 숨기지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST08",
+        "name": "다크 모드",
+        "axis": "appearance",
+        "disposition": "compare",
+        "application": "차콜·중성 어두운 기본/밝은 고대비 대안",
+        "boundary": "재난=항상 어두운 화면 아님. 실제 장면 광원과 UI theme 분리.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST09",
+        "name": "카드 기반 디자인",
+        "axis": "composition",
+        "disposition": "limited",
+        "application": "사건·보고·인물·대상 비교 카드",
+        "boundary": "긴 표와 격자를 모든 항목별 카드로 쪼개 조작 깊이를 늘리지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST10",
+        "name": "그라데이션 디자인",
+        "axis": "effect",
+        "disposition": "limited",
+        "application": "장면의 광원/비핵심 분위기·완충",
+        "boundary": "중요 상태나 클릭 여부를 배경 변화로만 판단하게 하지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST11",
+        "name": "타이포그래픽 디자인",
+        "axis": "composition",
+        "disposition": "core_candidate",
+        "application": "시각·수량·보고·사건/대사·복기",
+        "boundary": "서체/숫자·한글 줄바꿈·가독성을 우선. 감정 문구로 객관 비용 대체 금지.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST12",
+        "name": "브루탈리즘",
+        "axis": "surface",
+        "disposition": "compare",
+        "application": "절제된 구분선·실용적 현장 기록의 한정 비교",
+        "boundary": "고밀도 정보의 거친 장식·큰 대문자/고대비 난잡함을 기본화하지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST13",
+        "name": "네오브루탈리즘",
+        "axis": "surface",
+        "disposition": "not_core",
+        "application": "제한된 표시 효과에 한정 재검토",
+        "boundary": "장난스러운 강조/두꺼운 윤곽을 모든 기능에 적용하지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST14",
+        "name": "3D 디자인",
+        "axis": "rendering",
+        "disposition": "defer",
+        "application": "2D로 표현하기 어려운 구체 대상이 있을 때 검토",
+        "boundary": "완전한 3D 제작/엔진·카메라 결정 아님. 자산 및 상호작용 비용 별도.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST15",
+        "name": "아이소메트릭 디자인",
+        "axis": "viewpoint",
+        "disposition": "compare",
+        "application": "장소·공간을 설명하는 제한적 시점 비교",
+        "boundary": "지도 좌표/실제 접근과 도식 혼동, 미관측 내부 노출 금지.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST16",
+        "name": "클레이모피즘",
+        "axis": "surface",
+        "disposition": "not_core",
+        "application": "기본 정서와 재질 표현에는 우선 제외",
+        "boundary": "장난감 같은 둥근 입체감은 절제된 민간인 생존의 톤과 맞는지 검토 필요.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST17",
+        "name": "오로라 UI / 메쉬 그라데이션",
+        "axis": "effect",
+        "disposition": "not_core",
+        "application": "핵심 화면에서 제외 후보",
+        "boundary": "추상 발광·움직임이 정보와 긴장을 압도하지 않도록.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST18",
+        "name": "프루티거 에어로",
+        "axis": "era",
+        "disposition": "not_core",
+        "application": "시대 회상 등 별도 승인된 장면에만 가능성",
+        "boundary": "현재 시대의 모든 기능을 복고 광택으로 고정하지 않는다.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      },
+      {
+        "id": "ST19",
+        "name": "스큐어모피즘",
+        "axis": "surface",
+        "disposition": "limited_compare",
+        "application": "가방·수첩·라디오 등 물리적 비유와 작중 매체",
+        "boundary": "실제 물리 제약/출처·양을 정확히 유지. 꾸밈이 실제 접근 권한·작동을 암시하지 않음.",
+        "source": "DS01",
+        "judgment": "project-specific hypothesis; not measured",
+        "approved": false
+      }
+    ]
+  },
+  "axes": [
+    {
+      "id": "philosophy",
+      "name": "디자인 철학",
+      "question": "무엇을 우선하고 무엇을 덜어낼지"
+    },
+    {
+      "id": "system",
+      "name": "디자인 시스템/가이드",
+      "question": "역할·토큰·패턴·접근성·일관성"
+    },
+    {
+      "id": "surface",
+      "name": "표면/재질/시각 문법",
+      "question": "윤곽·평면/입체·종이/물리 비유"
+    },
+    {
+      "id": "appearance",
+      "name": "색과 명암 테마",
+      "question": "밝음/어두움과 의미 색을 독립"
+    },
+    {
+      "id": "composition",
+      "name": "정보·타이포·조형 조직",
+      "question": "위계·정보량·반복 패턴"
+    },
+    {
+      "id": "effect",
+      "name": "시각 효과",
+      "question": "장면 광원·질감·움직임"
+    },
+    {
+      "id": "rendering",
+      "name": "표현 기술",
+      "question": "2D/3D 및 생산 비용"
+    },
+    {
+      "id": "viewpoint",
+      "name": "공간 시점",
+      "question": "고정 장면/측면/등각 등"
+    },
+    {
+      "id": "era",
+      "name": "시대/정서 참조",
+      "question": "특정 시대의 시각 언어"
+    }
+  ],
+  "principles": [
+    {
+      "id": "TM01",
+      "name": "평범한 생활의 붕괴",
+      "principle": "재난 이전에도 사용되던 익숙한 장소와 물품이 변한 모습을 표현한다.",
+      "antiPattern": "군사 영웅화, 사태의 과장, 구체 미관측 사건 시각화 금지",
+      "basis": "D21; 12; 33",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    },
+    {
+      "id": "TM02",
+      "name": "절제된 긴장",
+      "principle": "색조·광원·소리·문구가 관측한 상태에 맞고 기본 조작은 안정적으로 유지된다.",
+      "antiPattern": "상시 붉은 화면, 강제 점멸/흔들림, 실제 경보 사칭 금지",
+      "basis": "D21; 24; 33; ACC-001/006",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    },
+    {
+      "id": "TM03",
+      "name": "사람과 작은 회복",
+      "principle": "인물의 자율성과 선택이 남긴 대가·일상의 부분 회복을 함께 표현한다.",
+      "antiPattern": "상실 보상화, 도덕 점수/죄책감 강요, 미확인 의도 확정 금지",
+      "basis": "D21/D23; 12; 33; C.people",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    },
+    {
+      "id": "TM04",
+      "name": "관측에 충실한 표현",
+      "principle": "직접 관측·받은 보고·미확인·주관적 해석·실제 결과의 표현을 분리한다.",
+      "antiPattern": "배경/색/소리/아이콘/정렬로 미관측 정보 누출 금지",
+      "basis": "257; 33; INF-002/004; MAP-005",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    },
+    {
+      "id": "TM05",
+      "name": "판단하기 쉬운 조작",
+      "principle": "정서적 장면과 안정적인 정보·명시적 행동 UI의 층을 분리한다.",
+      "antiPattern": "중요 정보가 장식/실제 종이 질감/가상 기기 조작에 종속되지 않음",
+      "basis": "257; DS07/08/09",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    },
+    {
+      "id": "TM06",
+      "name": "한국의 일상성",
+      "principle": "한국어 안내 문법·주거/생활 물품/도로·지도 출처의 일상적 형태를 참조한다.",
+      "antiPattern": "실제 주소/재난 경보·기관 로고/실존 사람을 그대로 사용하거나 시설의 실제 피해를 단정하지 않음",
+      "basis": "D02/D26/D27; 33; 220",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    },
+    {
+      "id": "TM07",
+      "name": "기능에 비례하는 표현과 비용",
+      "principle": "반복되는 화면의 UI는 재사용 가능하게 설계하고 자산은 상태/장면의 의미 있는 차이를 표현한다.",
+      "antiPattern": "모든 물품·상태 조합별 새 일러스트/고가 3D를 사전 요구하지 않음. 제작량 실측 전 저비용 단정 금지",
+      "basis": "D25; 33; 133; #14",
+      "disposition": "design direction proposal, preserves user direction; exact visual implementation unapproved"
+    }
+  ],
+  "representationLayers": [
+    {
+      "id": "LY1",
+      "name": "작중 장면/물건",
+      "examples": "현재 장소의 관측 가능한 배경·인물/장비, 실제 소지하고 읽은 수첩·라디오·문서",
+      "contract": "작중 매체 자체의 접근/내용은 원래 권리와 관측에 종속; 미수신 내용 표시 금지"
+    },
+    {
+      "id": "LY2",
+      "name": "기능 UI (non-diegetic)",
+      "examples": "상태 요약, 화면 접근, 격자 조작, 예상 비용·행동 확정/결과, 설정",
+      "contract": "사용자 메타와 실제 작중 자원을 분리. 기본 탐색·접근성은 실제 라디오/수첩 보유로 잠그지 않음"
+    },
+    {
+      "id": "LY3",
+      "name": "공간/지도 표식",
+      "examples": "현재 확인한 위치, 선택 목적지, 마지막 관측, 미발견 영역",
+      "contract": "시각화의 편의가 실제 세계 정보/새 관측을 생성하지 않음. 선택/현재 위치/보고 구별"
+    },
+    {
+      "id": "LY4",
+      "name": "주관적 표현 (meta)",
+      "examples": "인물의 알려진 피로/긴장 단서에 의한 표현, 음악·회고",
+      "contract": "실제 관측/위험/의학적 진단·효과의 권위 정보가 아님. 효과 줄이기/무음과 대체 가능"
+    }
+  ],
+  "uiCandidates": [
+    {
+      "id": "UI-A",
+      "name": "절제된 디지털형",
+      "grammar": "플랫 중심·얇은 테두리·정보 우선·일관된 의미 색; 장면과 기능 UI 분리",
+      "benefit": "장면의 대비/텍스트, 보고·인벤토리·상태의 반복 가독성",
+      "risk": "일반 관리 앱처럼 보이거나 게임 고유성이 약할 수 있음",
+      "selected": false,
+      "layout": "same A+Balanced and same fixture content; no new controls or hidden state"
+    },
+    {
+      "id": "UI-B",
+      "name": "생활 기록형",
+      "grammar": "같은 기본 조작 문법 위에 제한된 종이/수첩/기록물 비유·타이포그래피 강조",
+      "benefit": "보고 원문/시각, 실제 관측과 전언, 복기·가방의 물리적 의미",
+      "risk": "장식·작중 매체가 정보를 가리거나 라디오/문서 소지가 모든 UI를 잠그는 오류",
+      "selected": false,
+      "layout": "same A+Balanced and same fixture content; no new controls or hidden state"
+    },
+    {
+      "id": "UI-C",
+      "name": "현장 매뉴얼형",
+      "grammar": "중성 무광 표면·명확한 구분선·단정한 표/기호·절제된 utilitarian/brutalist 요소",
+      "benefit": "지도 범례, 행동의 조건·비용, 현장 관측·장비 제약",
+      "risk": "군사 작전 게임/관제판 같은 인상, 정보 과밀·과한 경고",
+      "selected": false,
+      "layout": "same A+Balanced and same fixture content; no new controls or hidden state"
+    }
+  ],
+  "existingArt": {
+    "source": "docs/133-observation-and-expression-review-kit.md",
+    "sceneId": "ART02-ENV01-S1-u151-v1",
+    "styleBoard": "experiments/u151-review/previews/style-board.png",
+    "candidates": [
+      "ART-A low-saturation semi-realistic",
+      "ART-B limited palette pixel-like",
+      "ART-C charcoal/pencil-like"
+    ],
+    "producedImages": 3,
+    "participants": 0,
+    "newImages": 0,
+    "rightsApproved": false,
+    "finalStyleSelected": false,
+    "boundary": "same A reference for B/C but geometry/luminance differences; not strict one-factor; keep separate from UI-A/B/C"
+  },
+  "tasks": [
+    {
+      "id": "VD01",
+      "fixture": "ART02",
+      "heldConstant": "고정 장면 A 사용, 17:20/17:18 관측/16:50 전언 원시각/17:05 입수/18:00 이후 예정 및 복구 미확인; 그림/정보/행동 조건 동일",
+      "question": "UI-A/B/C의 표현 문법만 비교. ART-A/B/C 기존 시안은 별도 비교 변수.",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "VD02",
+      "fixture": "I.grid/I.detail",
+      "heldConstant": "WF03의 동일 가방·물품·예약/자유·원천·격자 및 동일 초안/실제 이전",
+      "question": "식별·선택/미확정/실제 위치/누락을 같은 내용에서 대조",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "VD03",
+      "fixture": "N.report/N.compare",
+      "heldConstant": "동일 받은 원문/출처/시각/정정 관계·미확인",
+      "question": "기록형/기능형 시각 문법에서 원천과 직접 관측 혼동 여부",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "VD04",
+      "fixture": "C.people/C.trade",
+      "heldConstant": "WF06 유효 접촉, 교환 제안·수락·별도 실제 인계 및 접촉 만료",
+      "question": "상대의 주장/실제 자산과 초안/응답/인계 구분, 대화형 UI에 장식 추가로 비용/권리 변경 없음",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "VD05",
+      "fixture": "H/A/F",
+      "heldConstant": "상태 요약, 선택/불가/미확정/확정/중단/실제 결과",
+      "question": "모든 스타일 동일 색 이외 단서·명시적 상태 텍스트 및 동일 입력 가능",
+      "status": "planned_not_executed"
+    }
+  ],
+  "gates": [
+    {
+      "id": "VG01",
+      "name": "정보 권위·비누출",
+      "criterion": "같은 공개 상태/다른 숨은 상태에서 시각·음향·문구·추천이 같아야 함",
+      "method": "v0.7/0.9의 경계·실제 fixture와 대조",
+      "status": "proposed_not_passed"
+    },
+    {
+      "id": "VG02",
+      "name": "기본 가독성·접근성",
+      "criterion": "핵심 텍스트 대비 4.5:1 우선 후보, 표식/텍스트/대체 단서; 확대와 키보드 접근 보존",
+      "method": "다양한 실제 배경·작은/큰 화면, 보조기술과 실제 사용자 별도",
+      "status": "proposed_not_passed"
+    },
+    {
+      "id": "VG03",
+      "name": "행동 상태·기대",
+      "criterion": "조회/선택/초안/확정/실제 결과/불가를 동일 의미로 인지",
+      "method": "대표 과제에서 잘못된 확정/누락·시간/도움 필요 관찰",
+      "status": "proposed_not_passed"
+    },
+    {
+      "id": "VG04",
+      "name": "정서·현실성",
+      "criterion": "D21의 일상성·긴장·상실·작은 회복; 억지 감정·자극·군사 영웅화 배제",
+      "method": "중립 서술로 인상/이해/선호 분리, 실제 사용자 관찰 필요",
+      "status": "proposed_not_passed"
+    },
+    {
+      "id": "VG05",
+      "name": "생산·재사용·권리",
+      "criterion": "한정 자산·텍스트/아이콘/폰트/음원/지도 출처와 사용·수정·배포 권리 기록",
+      "method": "생성/수정/검수 작업 시간과 변형·권리 실제 대조",
+      "status": "proposed_not_passed"
+    },
+    {
+      "id": "VG06",
+      "name": "비교 타당성",
+      "criterion": "장면·공개 정보/수치/과제/기능/레이아웃 고정, UI 문법 및 아트 비교 독립",
+      "method": "원인과 선호 혼동 방지. 스타일 선정 전 실제 시안 및 관찰.",
+      "status": "proposed_not_passed"
+    }
+  ],
+  "stages": [
+    {
+      "id": "R11-1",
+      "name": "톤앤매너/스타일 분류와 표현 원칙",
+      "status": "completed_authored_baseline",
+      "gate": "D21/12/33 재사용; DS01 본문 19 항목·가이드 및 접근성 근거, 분리 비교 기준. 미승인."
+    },
+    {
+      "id": "R11-2",
+      "name": "참고작의 시각 문법·아트·게임 UI 조사",
+      "status": "next",
+      "gate": "233~237 코퍼스의 원본 자료를 재사용하고 디자인 관점으로 선별 검토. 실제 화면/인용 근거; 새 작품은 공백 있는 경우."
+    },
+    {
+      "id": "R11-3",
+      "name": "무드보드·스타일 타일 및 고정 장면 비교",
+      "status": "partly_existing",
+      "gate": "U151 ART02 3장/확인음 존재. 나머지 장면/동일 UI 스타일 비교는 미실행."
+    },
+    {
+      "id": "R11-4",
+      "name": "후보 비교·디자인 방향 사용자 선정",
+      "status": "pending",
+      "gate": "기본 표면/아트/테마·정보/서체 방향, 실제 비교와 승인; 선정 전 최종 화면 제작 금지."
+    },
+    {
+      "id": "R11-5",
+      "name": "색·타이포·아이콘·표면/모션·사운드/UX writing 기준",
+      "status": "pending",
+      "gate": "선정 방향에서 semantic token/자산·권리·제작 및 접근성 기준화; 구체 화면은 R10."
+    },
+    {
+      "id": "R11-6",
+      "name": "표현·생산·권리 및 사용자 검증",
+      "status": "pending",
+      "gate": "U151 계획과 새로운 스타일 실증 연결. 실제 사용자/보조기기/제작량·상용권리 검증; 승인 조건 유지."
+    }
+  ],
+  "hygiene": {
+    "openIssues": [
+      {
+        "issue": 2,
+        "title": "R00",
+        "state": "open",
+        "decision": "keep",
+        "reason": "최종 첫 범위·기술/자료권리·사람 검증과 개발 재개 승인 U21 남음. 기능 PRD 작성 완료를 전체 게이트 완료로 보지 않음. #18 병합 완료."
+      },
+      {
+        "issue": 9,
+        "title": "R07",
+        "state": "open",
+        "decision": "keep_correct_stale_scope",
+        "reason": "220 §9에서 OSM 기본 원천 선정 완료; SGIS/공식 건물/상가/HUB/DEM 일괄 취득 의존성 해제. 선정 OSM 실제 지역 패키지·품질/출처·이용/배포·회차 고정 검증 남음."
+      },
+      {
+        "issue": 12,
+        "title": "R10",
+        "state": "open",
+        "decision": "keep_handoff_design_dependency",
+        "reason": "257 기능 PRD 배분 작성 완료; 기준선 승인, 실제 원본 통합 브라우저/사람 검증, R11 방향 선정 후 구체 UX 화면 설계 남음."
+      },
+      {
+        "issue": 13,
+        "title": "R11",
+        "state": "open",
+        "decision": "reuse_existing_expand",
+        "reason": "133/U151 ART02 3장/확인음/브라우저 제한 검증 존재; 실제 참가자 0, UI 문법·최종 방향/생산·권리 미확정. 신규 이슈 불필요."
+      },
+      {
+        "issue": 14,
+        "title": "R12",
+        "state": "open",
+        "decision": "keep",
+        "reason": "첫 지원 범위·플랫폼/제작량·실제 비용·배포와 R00 승인 남음. R11 자산 계획과 연결."
+      },
+      {
+        "issue": 15,
+        "title": "T00",
+        "state": "open",
+        "decision": "keep_correct_stale_status",
+        "reason": "232의 선정 후보 및 목적 추상화 보완 이후 실제 지원 범위·권위 실행/저장/통합 및 P1 R6/P2-E/P3 남음. #18 병합 완료."
+      },
+      {
+        "issue": 17,
+        "title": "CAT00",
+        "state": "open",
+        "decision": "keep_correct_stale_status",
+        "reason": "232의 13 구성/23 operation/73 정적 필드 비교·처분 작성. 실제 지원 선택 및 논리 패키지 동결, 실제 권리/권위 실행 남음. #18 병합 완료."
+      }
+    ],
+    "closedIssues": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      16
+    ],
+    "mergedPRs": [
+      {
+        "number": 1,
+        "mergedAt": "2026-11-30T06:40:09Z",
+        "mergeCommit": "6e12a90d65e1bfa959df4eb58851582ed1661969"
+      },
+      {
+        "number": 18,
+        "mergedAt": "2026-12-02T08:05:27Z",
+        "mergeCommit": "28809454e7395858fbd804800b0197a050657666"
+      }
+    ],
+    "openPRs": 0,
+    "branches": [
+      {
+        "name": "main",
+        "sha": "96ebd7d3139dab1f12f59a11f963bd13c1078911"
+      },
+      {
+        "name": "prototype/playable-v0.1",
+        "sha": "cb1b8cf2ef5de586686561c90671ffea9a64674f",
+        "aheadOfMain": 0,
+        "behindMain": 399
+      },
+      {
+        "name": "research/u97-action-outcomes",
+        "sha": "9075ddb2ef856aa796d2a9520bd77b40d315dbd8",
+        "aheadOfMain": 0,
+        "behindMain": 194
+      }
+    ],
+    "branchDeletion": "not performed; available GitHub branch tools have no delete operation; confirmed merged ancestors"
+  },
+  "checks": [
+    {
+      "id": "19_named_headings_unique",
+      "pass": true
+    },
+    {
+      "id": "all_style_axes_declared",
+      "pass": true
+    },
+    {
+      "id": "existing_art_scene_reused",
+      "pass": true
+    },
+    {
+      "id": "three_ui_candidates_not_selected",
+      "pass": true
+    },
+    {
+      "id": "open_issues_all_classified_no_false_close",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "No new visual mockup, actual art production, browser run or participant testing this pass.",
+    "Source article informal; official platform principles not platform adoption. Style classification/hypotheses do not rank measured usability.",
+    "R10 functional PRD unchanged; actual supported features, final design, assets, sound, rights, production and release approval pending.",
+    "All remaining issue closure gates have unresolved conditions; no new issue or PR needed."
+  ]
+}
