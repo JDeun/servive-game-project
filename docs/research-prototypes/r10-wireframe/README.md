@@ -70,3 +70,8 @@ A는 장소, B는 지도, C는 연구자가 지정한 L/M 비교 시작점입니
 ## v0.9 — R10-7.3.3
 
 [검토](v0.9-review.md) · [인수 게이트](acceptance-gate-v0.9.json) · [모형 검사](model-checks-v0.9.json) · [Chromium 정적 측정](chromium-snapshot-audit-v0.9.json) · [전체 파일 검사 후보](browser-audit.py). 상황을 열면 연구 제어가 접힙니다. 소지품/장소 주요 조작을 앞쪽에 배치하고 격자는 Tab 진입, 방향키/Home/End 이동, Enter/Space 초안, Tab 탈출을 지원합니다. 두 추출 화면 수정 전후 총 64개 실제 정적 Chromium 측정 및 추출 키보드 핸들러 8/8, 모형 20/20. 전체 원본 브라우저 실행 및 실제 사용자/인수 검증 없음.
+
+
+## 기능적 UI PRD — 기준선 검토안
+
+[화면별 기능 PRD](../../257-r10-functional-ui-prd.md) · [359 ID 배분/인수 조건 장부](../../research-data/r10-functional-ui-prd-v0.1-2026-12-05.json). v0.9 HTML은 제품 기능의 확정 설계가 아니라 검증용 시안입니다. 기능적 화면 배분/요소 명세 작성 완료, 사용자 기준선 승인·실제 제품 지원 범위·시각 설계/인수 검증 별도. 기존 255/256과 원본 요구사항 및 U21 유지.
