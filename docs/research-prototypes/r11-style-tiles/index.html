@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko" data-style="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>R11-3.1 · UI 시각 문법 비교</title>
+<style>
+html[data-style="a"]{--bg:#171b20;--surface:#20262d;--detail:#283039;--text:#f0f2f3;--muted:#b8c2cc;--line:#76838e;--accent:#a9d4d0;--focus:#f0d48a;--radius:8px;--border:1px;}
+html[data-style="b"]{--bg:#23211f;--surface:#302c28;--detail:#3a342d;--text:#f4eee4;--muted:#cfc2af;--line:#93836f;--accent:#a9d4d0;--focus:#f0d48a;--radius:2px;--border:1px;}
+html[data-style="c"]{--bg:#1c2120;--surface:#282f2c;--detail:#323c37;--text:#eef2ed;--muted:#bfcbc3;--line:#84988d;--accent:#a9d4d0;--focus:#f0d48a;--radius:0px;--border:2px;}
+*{box-sizing:border-box}
+html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;font-size:100%;background:var(--bg);color:var(--text)}
+body{margin:0;line-height:1.6}
+button,summary{font:inherit}
+button{min-height:44px;min-width:44px;color:var(--text);background:var(--surface);border:var(--border) solid var(--line);border-radius:var(--radius);padding:.55rem .9rem;cursor:pointer}
+button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);box-shadow:inset 0 -3px var(--accent);font-weight:700}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+a{color:var(--accent)}
+main{max-width:1180px;margin:auto;padding:clamp(.75rem,2vw,1.5rem)}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;justify-content:space-between;margin-bottom:1rem}
+.switches{display:flex;flex-wrap:wrap;gap:.5rem}
+.research{font-size:.875rem;color:var(--muted);margin:0}
+.frame{border:var(--border) solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.heading{padding:1rem 1.1rem;border-bottom:var(--border) solid var(--line);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.35rem;line-height:1.35}
+h2{font-size:1.05rem;line-height:1.45}
+h3{font-size:1rem}
+.meta,.clock,.tag{font-size:.875rem;font-variant-numeric:tabular-nums}
+.meta{color:var(--muted)}
+.clock{border:1px solid var(--line);padding:.35rem .65rem;border-radius:var(--radius);font-weight:700}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:1rem;padding:1rem}
+figure{margin:0;min-width:0;align-self:start}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1672/941;object-fit:contain;background:#171b20;border:1px solid var(--line);border-radius:var(--radius)}
+figcaption{margin:.45rem 0 0;color:var(--muted);font-size:.875rem}
+.thought{margin-top:1rem;border-left:3px solid var(--line);padding:.65rem .85rem;color:var(--text);background:var(--detail)}
+.thought .meta{display:block;margin-bottom:.2rem}
+.evidence{min-width:0;display:grid;gap:.8rem;align-content:start}
+.section{border:var(--border) solid var(--line);border-radius:var(--radius);padding:.8rem .9rem;background:var(--detail)}
+.section h2{padding-bottom:.5rem;margin-bottom:.5rem;border-bottom:1px solid var(--line)}
+.fact{padding:.55rem 0;display:grid;gap:.15rem}
+.fact+.fact{border-top:1px solid var(--line)}
+.tag{display:inline-block;font-weight:700;color:var(--accent)}
+.report{display:grid;gap:.45rem}
+.report dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.3rem .7rem;font-size:.875rem}
+.report dt{color:var(--muted)}
+.report dd{margin:0;overflow-wrap:anywhere}
+.unknown{border:1px dashed var(--line);padding:.5rem .7rem;color:var(--text);font-weight:650}
+.footer{padding:.8rem 1rem;border-top:var(--border) solid var(--line);font-size:.875rem;color:var(--muted)}
+.review{margin-top:1rem;color:var(--muted);font-size:.875rem}
+.review summary{min-height:44px;display:list-item;padding:.5rem 0;cursor:pointer}
+.review p{margin:.4rem 0}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.65rem;margin-top:.75rem}
+.tile{border:1px solid var(--line);padding:.6rem;min-width:0;border-radius:var(--radius)}
+.swatches{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0}
+.swatch{height:1.4rem;width:1.4rem;border:1px solid #9da5a2}
+.tile strong{color:var(--text)}
+/* A: quiet, digital surfaces. B: restrained record-paper ruling.
+   C: straight utilitarian rules and tabular metadata. Same DOM and sizing. */
+html[data-style="a"] .section h2{border-bottom-style:solid}
+html[data-style="b"] .heading{border-bottom:3px double var(--line)}
+html[data-style="b"] .section h2{border-bottom-style:dotted}
+html[data-style="b"] .fact+.fact{border-top-style:dotted}
+html[data-style="b"] .meta{letter-spacing:.025em}
+html[data-style="b"] .thought{border-left:3px double var(--line)}
+html[data-style="c"] .heading{border-bottom-width:2px}
+html[data-style="c"] .section h2{border-bottom-width:2px}
+html[data-style="c"] .clock,html[data-style="c"] .tag{letter-spacing:.055em}
+html[data-style="c"] .fact+.fact{border-top-width:2px}
+@media(max-width:760px){.layout{grid-template-columns:minmax(0,1fr);padding:.75rem}.heading{padding:.8rem}.footer{padding:.75rem}.toolbar{align-items:flex-start}}
+@media(max-width:340px){.report dl{grid-template-columns:minmax(0,1fr)}.report dd{padding-bottom:.25rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header class="toolbar" aria-label="연구용 시안 전환">
+<p class="research">R11-3.1 · 동일 장면 · 스타일 비교 (게임 실행 아님)</p>
+<div class="switches" id="switches" aria-label="UI 시안">
+<button type="button" data-variant="a" aria-pressed="true">A</button>
+<button type="button" data-variant="b" aria-pressed="false">B</button>
+<button type="button" data-variant="c" aria-pressed="false">C</button>
+</div>
+</header>
+<article class="frame" id="scene" aria-labelledby="title">
+<header class="heading">
+<div><p class="meta" data-fact="location">공동주택 공용실</p><h1 id="title">불이 꺼진 공용실</h1></div>
+<p class="clock" data-fact="clock">현재 17:20</p>
+</header>
+<div class="layout">
+<div>
+<figure><img src="../../../experiments/u151-review/assets/style-a.png" width="1672" height="941" alt="조명이 꺼진 가상의 공동주택 공용실. 같은 성인 한 명이 의자에 앉아 있고 일상 배낭 한 개, 창문, 탁자와 수납장이 보입니다. 현재 관측과 전언은 아래 글로 표시됩니다."><figcaption>가상 장면 · 동일한 미술 표본</figcaption></figure>
+<div class="thought"><span class="meta">인물의 생각</span><p data-fact="subjective">익숙한 방이 조용하다.</p></div>
+</div>
+<div class="evidence">
+<section class="section" aria-labelledby="facts"><h2 id="facts">직접 확인</h2>
+<div class="fact" data-fact="light"><span class="tag">직접 확인 · 17:18</span><p>실내등이 꺼져 있습니다.</p></div>
+<div class="fact" data-fact="heat"><span class="tag">직접 확인 · 17:18</span><p>난방이 작동하지 않습니다.</p></div>
+</section>
+<section class="section report" aria-labelledby="report" data-fact="report">
+<h2 id="report">복구 예정에 관한 전언</h2>
+<p class="tag">전언 · 예정</p>
+<dl><dt>입수 출처</dt><dd>이웃의 전언</dd><dt>전해진 원문 출처</dt><dd>관리실 공지라고 전해짐</dd><dt>전해진 원문 시각</dt><dd>16:50</dd><dt>입수 시각</dt><dd>17:05</dd></dl>
+<p>18:00 이후 전력 복구를 시도한다는 내용입니다.</p><p class="unknown">복구 완료 여부는 확인되지 않았습니다.</p>
+</section>
+</div>
+</div>
+<footer class="footer">읽고 비교하는 동안 장면의 시간과 상태는 바뀌지 않습니다. · 실제 행동 요청·게임 상태 변경 없음</footer>
+</article>
+<details class="review"><summary>검토자용 스타일 타일 및 비교 지침 (참가자 첫 응답 전 열지 않음)</summary>
+<p>미술 A 고정 · 중성 어두운 테마 고정 · 동일 텍스트/순서/크기/배치/조작. 표면·윤곽·구분선·제한된 메타 타이포 문법의 묶음 비교입니다. A/B/C는 제품 스타일의 최종 결정이 아닙니다.</p>
+<div class="tile-grid"><div class="tile"><strong>A · 절제된 디지털형</strong><div class="swatches" aria-hidden="true"><span class="swatch" style="background:#171b20"></span><span class="swatch" style="background:#20262d"></span><span class="swatch" style="background:#283039"></span><span class="swatch" style="background:#f0f2f3"></span><span class="swatch" style="background:#a9d4d0"></span><span class="swatch" style="background:#f0d48a"></span></div><p>#171b20 · #20262d · #283039 · #a9d4d0</p></div><div class="tile"><strong>B · 생활 기록형</strong><div class="swatches" aria-hidden="true"><span class="swatch" style="background:#23211f"></span><span class="swatch" style="background:#302c28"></span><span class="swatch" style="background:#3a342d"></span><span class="swatch" style="background:#f4eee4"></span><span class="swatch" style="background:#a9d4d0"></span><span class="swatch" style="background:#f0d48a"></span></div><p>#23211f · #302c28 · #3a342d · #a9d4d0</p></div><div class="tile"><strong>C · 현장 매뉴얼형</strong><div class="swatches" aria-hidden="true"><span class="swatch" style="background:#1c2120"></span><span class="swatch" style="background:#282f2c"></span><span class="swatch" style="background:#323c37"></span><span class="swatch" style="background:#eef2ed"></span><span class="swatch" style="background:#a9d4d0"></span><span class="swatch" style="background:#f0d48a"></span></div><p>#1c2120 · #282f2c · #323c37 · #a9d4d0</p></div></div>
+<p>진행 순서는 URL의 order=ABC, BCA, CAB, ACB, CBA, BAC 중 하나를 사용합니다. 이 화면은 기록·전송·저장하지 않습니다. 사람의 실제 과제 성공과 선호는 별도 관찰 기록에 남깁니다.</p>
+<p><a href="../../263-r11-style-tile-and-art02-comparison.md">연구 명세</a> · <a href="../../../experiments/u151-review/previews/style-board.png">기존 미술 비교판</a></p>
+</details>
+</main>
+<script>
+"use strict";
+const root=document.documentElement;
+const controls=document.getElementById("switches");
+const buttons=Array.from(controls.querySelectorAll("button"));
+const allowed=["ABC","BCA","CAB","ACB","CBA","BAC"];
+const requested=new URLSearchParams(location.search).get("order");
+const order=allowed.includes(requested)?requested:"ABC";
+for(const id of order.toLowerCase()) controls.append(buttons.find(b=>b.dataset.variant===id));
+function select(id){
+ if(!["a","b","c"].includes(id))return;
+ root.dataset.style=id;
+ for(const b of buttons)b.setAttribute("aria-pressed",String(b.dataset.variant===id));
+}
+for(const button of buttons)button.addEventListener("click",()=>select(button.dataset.variant));
+select(order[0].toLowerCase());
+</script>
+</body>
+</html>

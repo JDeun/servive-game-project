@@ -1,0 +1,590 @@
+{
+  "stage": "candidate_extension_not_approved",
+  "basisCommit": "8e2a6e161f3921deb9cf564e4d42a3001e822c9e",
+  "pins": [
+    {
+      "path": "docs/257-r10-functional-ui-prd.md",
+      "sha": "a7f7974437e49ea87c75b44e0d442b65b2e07269"
+    },
+    {
+      "path": "docs/261-survival-decision-graph-candidate-study.md",
+      "sha": "c9ec669af7c0134e4181a5d01d8c0d07b72154cf"
+    },
+    {
+      "path": "docs/156-actor-observation-and-conditional-choice-generation-study.md",
+      "sha": "3444ef1e65f71e70d30b99de7c74914e7d38d076"
+    },
+    {
+      "path": "docs/146-fixed-macro-world-and-procedural-survival-architecture.md",
+      "sha": "02e46bd13fcf1d94f2b5c13975c084d9b2b57758"
+    },
+    {
+      "path": "docs/216-run-isolated-knowledge-and-debrief-study.md",
+      "sha": "4d9958e7445b1d4846450a1f76c4f98c246543ce"
+    }
+  ],
+  "previous": "docs/261-survival-decision-graph-candidate-study.md",
+  "edgeTypes": {
+    "confirmed_causal": {
+      "visual": "실선 + 인과 확인",
+      "rule": "허용된 근거가 실제 인과를 명시한 경우만"
+    },
+    "temporal_precedence": {
+      "visual": "점선 + 시간 선후",
+      "rule": "시간 순서 확인; 인과 아님"
+    },
+    "unconfirmed_association": {
+      "visual": "? + 연관 미확인",
+      "rule": "허용 근거에서 명시된 의문만, 숨은 관계를 암시하지 않음"
+    },
+    "prerequisite": {
+      "visual": "조건선 + 조건",
+      "rule": "현재 알려진 전제조건, 충족·실행·성공과 다름"
+    }
+  },
+  "nodeTypes": [
+    "external_event",
+    "encounter",
+    "player_choice",
+    "npc_choice",
+    "outcome",
+    "subsequent_context",
+    "condition",
+    "current_candidate"
+  ],
+  "host": [
+    "A.intent",
+    "A.receipt",
+    "C.contact",
+    "C.people",
+    "C.trade",
+    "N.history",
+    "W.debrief",
+    "T.compare"
+  ],
+  "fixture": {
+    "description": "작성된 가상 사례. 실제 플레이·실행 결과·실제 인과 판정 아님.",
+    "activeCutoff": "D1 17:29",
+    "nodes": [
+      {
+        "id": "e1",
+        "type": "external_event",
+        "time": "D1 17:18",
+        "label": "공용실 조명·난방 중단 관측",
+        "evidence": [
+          "obs-01"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "e2",
+        "type": "encounter",
+        "time": "D1 17:23",
+        "label": "이웃이 물자 공유를 요청",
+        "evidence": [
+          "contact-01"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "e3",
+        "type": "player_choice",
+        "time": "D1 17:25",
+        "label": "공유 조건을 제안함",
+        "evidence": [
+          "receipt-01"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "e4",
+        "type": "npc_choice",
+        "time": "D1 17:26",
+        "label": "이웃이 조건에 동의함",
+        "evidence": [
+          "receipt-02"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "e5",
+        "type": "outcome",
+        "time": "D1 17:28",
+        "label": "별도 인계가 완료됨",
+        "evidence": [
+          "receipt-03"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "e6",
+        "type": "subsequent_context",
+        "time": "D1 17:28",
+        "label": "내 비축량 감소 확인",
+        "evidence": [
+          "receipt-03"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "e7",
+        "type": "condition",
+        "time": "D1 17:29",
+        "label": "현재 비축·접촉 조건을 확인",
+        "evidence": [
+          "view-01"
+        ],
+        "active": true,
+        "debrief": false
+      },
+      {
+        "id": "e8",
+        "type": "current_candidate",
+        "time": "D1 17:29",
+        "label": "다른 물자 확보 목적 검토",
+        "evidence": [
+          "candidate-01"
+        ],
+        "active": true,
+        "debrief": false
+      },
+      {
+        "id": "e9",
+        "type": "outcome",
+        "time": "D1 18:10",
+        "label": "이웃의 이후 행동은 확인되지 않음",
+        "evidence": [
+          "debrief-allowed-01"
+        ],
+        "active": false,
+        "debrief": true
+      }
+    ],
+    "edges": [
+      {
+        "id": "l1",
+        "from": "e1",
+        "to": "e2",
+        "type": "temporal_precedence",
+        "evidence": [
+          "obs-01",
+          "contact-01"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "l2",
+        "from": "e2",
+        "to": "e3",
+        "type": "temporal_precedence",
+        "evidence": [
+          "contact-01",
+          "receipt-01"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "l3",
+        "from": "e3",
+        "to": "e4",
+        "type": "confirmed_causal",
+        "evidence": [
+          "receipt-02:explicit-response-to-receipt-01"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "l4",
+        "from": "e4",
+        "to": "e5",
+        "type": "temporal_precedence",
+        "evidence": [
+          "receipt-02",
+          "receipt-03"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "l5",
+        "from": "e5",
+        "to": "e6",
+        "type": "confirmed_causal",
+        "evidence": [
+          "receipt-03:explicit-asset-delta"
+        ],
+        "active": true,
+        "debrief": true
+      },
+      {
+        "id": "l6",
+        "from": "e6",
+        "to": "e7",
+        "type": "temporal_precedence",
+        "evidence": [
+          "receipt-03",
+          "view-01"
+        ],
+        "active": true,
+        "debrief": false
+      },
+      {
+        "id": "l7",
+        "from": "e7",
+        "to": "e8",
+        "type": "prerequisite",
+        "evidence": [
+          "candidate-01:known-condition"
+        ],
+        "active": true,
+        "debrief": false
+      },
+      {
+        "id": "l8",
+        "from": "e5",
+        "to": "e9",
+        "type": "unconfirmed_association",
+        "evidence": [
+          "debrief-allowed-01:explicitly-unconfirmed"
+        ],
+        "active": false,
+        "debrief": true
+      }
+    ],
+    "active": {
+      "nodes": [
+        {
+          "id": "e1",
+          "type": "external_event",
+          "time": "D1 17:18",
+          "label": "공용실 조명·난방 중단 관측",
+          "evidence": [
+            "obs-01"
+          ]
+        },
+        {
+          "id": "e2",
+          "type": "encounter",
+          "time": "D1 17:23",
+          "label": "이웃이 물자 공유를 요청",
+          "evidence": [
+            "contact-01"
+          ]
+        },
+        {
+          "id": "e3",
+          "type": "player_choice",
+          "time": "D1 17:25",
+          "label": "공유 조건을 제안함",
+          "evidence": [
+            "receipt-01"
+          ]
+        },
+        {
+          "id": "e4",
+          "type": "npc_choice",
+          "time": "D1 17:26",
+          "label": "이웃이 조건에 동의함",
+          "evidence": [
+            "receipt-02"
+          ]
+        },
+        {
+          "id": "e5",
+          "type": "outcome",
+          "time": "D1 17:28",
+          "label": "별도 인계가 완료됨",
+          "evidence": [
+            "receipt-03"
+          ]
+        },
+        {
+          "id": "e6",
+          "type": "subsequent_context",
+          "time": "D1 17:28",
+          "label": "내 비축량 감소 확인",
+          "evidence": [
+            "receipt-03"
+          ]
+        },
+        {
+          "id": "e7",
+          "type": "condition",
+          "time": "D1 17:29",
+          "label": "현재 비축·접촉 조건을 확인",
+          "evidence": [
+            "view-01"
+          ]
+        },
+        {
+          "id": "e8",
+          "type": "current_candidate",
+          "time": "D1 17:29",
+          "label": "다른 물자 확보 목적 검토",
+          "evidence": [
+            "candidate-01"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "l1",
+          "from": "e1",
+          "to": "e2",
+          "type": "temporal_precedence",
+          "evidence": [
+            "obs-01",
+            "contact-01"
+          ]
+        },
+        {
+          "id": "l2",
+          "from": "e2",
+          "to": "e3",
+          "type": "temporal_precedence",
+          "evidence": [
+            "contact-01",
+            "receipt-01"
+          ]
+        },
+        {
+          "id": "l3",
+          "from": "e3",
+          "to": "e4",
+          "type": "confirmed_causal",
+          "evidence": [
+            "receipt-02:explicit-response-to-receipt-01"
+          ]
+        },
+        {
+          "id": "l4",
+          "from": "e4",
+          "to": "e5",
+          "type": "temporal_precedence",
+          "evidence": [
+            "receipt-02",
+            "receipt-03"
+          ]
+        },
+        {
+          "id": "l5",
+          "from": "e5",
+          "to": "e6",
+          "type": "confirmed_causal",
+          "evidence": [
+            "receipt-03:explicit-asset-delta"
+          ]
+        },
+        {
+          "id": "l6",
+          "from": "e6",
+          "to": "e7",
+          "type": "temporal_precedence",
+          "evidence": [
+            "receipt-03",
+            "view-01"
+          ]
+        },
+        {
+          "id": "l7",
+          "from": "e7",
+          "to": "e8",
+          "type": "prerequisite",
+          "evidence": [
+            "candidate-01:known-condition"
+          ]
+        }
+      ]
+    },
+    "debrief": {
+      "nodes": [
+        {
+          "id": "e1",
+          "type": "external_event",
+          "time": "D1 17:18",
+          "label": "공용실 조명·난방 중단 관측",
+          "evidence": [
+            "obs-01"
+          ]
+        },
+        {
+          "id": "e2",
+          "type": "encounter",
+          "time": "D1 17:23",
+          "label": "이웃이 물자 공유를 요청",
+          "evidence": [
+            "contact-01"
+          ]
+        },
+        {
+          "id": "e3",
+          "type": "player_choice",
+          "time": "D1 17:25",
+          "label": "공유 조건을 제안함",
+          "evidence": [
+            "receipt-01"
+          ]
+        },
+        {
+          "id": "e4",
+          "type": "npc_choice",
+          "time": "D1 17:26",
+          "label": "이웃이 조건에 동의함",
+          "evidence": [
+            "receipt-02"
+          ]
+        },
+        {
+          "id": "e5",
+          "type": "outcome",
+          "time": "D1 17:28",
+          "label": "별도 인계가 완료됨",
+          "evidence": [
+            "receipt-03"
+          ]
+        },
+        {
+          "id": "e6",
+          "type": "subsequent_context",
+          "time": "D1 17:28",
+          "label": "내 비축량 감소 확인",
+          "evidence": [
+            "receipt-03"
+          ]
+        },
+        {
+          "id": "e9",
+          "type": "outcome",
+          "time": "D1 18:10",
+          "label": "이웃의 이후 행동은 확인되지 않음",
+          "evidence": [
+            "debrief-allowed-01"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "id": "l1",
+          "from": "e1",
+          "to": "e2",
+          "type": "temporal_precedence",
+          "evidence": [
+            "obs-01",
+            "contact-01"
+          ]
+        },
+        {
+          "id": "l2",
+          "from": "e2",
+          "to": "e3",
+          "type": "temporal_precedence",
+          "evidence": [
+            "contact-01",
+            "receipt-01"
+          ]
+        },
+        {
+          "id": "l3",
+          "from": "e3",
+          "to": "e4",
+          "type": "confirmed_causal",
+          "evidence": [
+            "receipt-02:explicit-response-to-receipt-01"
+          ]
+        },
+        {
+          "id": "l4",
+          "from": "e4",
+          "to": "e5",
+          "type": "temporal_precedence",
+          "evidence": [
+            "receipt-02",
+            "receipt-03"
+          ]
+        },
+        {
+          "id": "l5",
+          "from": "e5",
+          "to": "e6",
+          "type": "confirmed_causal",
+          "evidence": [
+            "receipt-03:explicit-asset-delta"
+          ]
+        },
+        {
+          "id": "l8",
+          "from": "e5",
+          "to": "e9",
+          "type": "unconfirmed_association",
+          "evidence": [
+            "debrief-allowed-01:explicitly-unconfirmed"
+          ]
+        }
+      ]
+    }
+  },
+  "staticFixtureChecks": [
+    {
+      "id": "unique_ids",
+      "pass": true
+    },
+    {
+      "id": "edges_have_endpoints",
+      "pass": true
+    },
+    {
+      "id": "known_edge_kinds",
+      "pass": true
+    },
+    {
+      "id": "explicit_causal_evidence",
+      "pass": true
+    },
+    {
+      "id": "active_no_debrief_only_or_hidden",
+      "pass": true
+    },
+    {
+      "id": "debrief_no_live_candidate",
+      "pass": true
+    },
+    {
+      "id": "active_hidden_variant_equal",
+      "pass": true
+    },
+    {
+      "id": "debrief_hidden_variant_equal",
+      "pass": true
+    },
+    {
+      "id": "active_no_future_timestamp",
+      "pass": true
+    },
+    {
+      "id": "all_projected_edges_have_visible_endpoints",
+      "pass": true
+    },
+    {
+      "id": "same_evidence_list_projection",
+      "pass": true
+    }
+  ],
+  "limitations": [
+    "active/debrief flag and explicit evidence strings are authored test inputs, not an authority implementation",
+    "no engine causal inference, authorization, persistence, save/replay or real graph layout tested",
+    "no new requirements or screen; candidate only",
+    "no next-run data transfer"
+  ],
+  "runtimeChanges": 0,
+  "participantCount": 0,
+  "approved": false
+}
