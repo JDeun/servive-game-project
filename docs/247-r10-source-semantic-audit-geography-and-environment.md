@@ -83,3 +83,67 @@ C=기존 요구사항으로 대응 가능한 계약, H=역사적 제안/제한 �
 - 신규 GAP-10~11(누적 11후보), REF-06~10(누적 10개 정교화), 위 5개 상충/범위 처분. 실제 실행/권리/사용자 검증·승인 변경·신규 화면/기능/카탈로그 변경 0. 기존 v0.6 359행 보존.
 - 다음은 **기존 159개 선택 조항의 근거 충분성·권위 수준·음성 요구 대조**, 이어 230개 전체의 필요한 조항 처분 및 359개 행의 source/behavior/boundary/acceptance·의미상 중복/상충·조건/부정 요구 검토. 구조화 카탈로그 개별 대상별 지원/조건 추적은 별도 필수. 미처분 원천의 선별 대조 완료만으로 R10-2.7을 종료하거나 R10-3을 시작하지 않는다.
 - 최종 v0.7 반영 여부/기존 ID 보존·상태/출처·검증 회귀 및 수렴 판정 이후 R10-3. #12/#13 open, U21, R00/P1 R6/P2-E/P3/OSM 실제 패키지·권리·카탈로그 gate 유지.
+
+## 7. 후속 근거 충분성 감사 — 기존 직접 연결 공간·환경 원천36개
+
+2026-12-05 KST · 기준 main `930a1c53eabd8949f7d7f0e554c63eab73846c66` · [248 근거 충분성](248-r10-source-authority-and-evidence-sufficiency-audit.md), [249 §5 중복 방지 및 자산/행동](249-r10-asset-action-evidence-sufficiency-audit.md). §1~6의 미처분31개 감사 이력을 보존하고, 다른 직접 연결36개의 선별 근거 처분을 추가한다. 기존 알고리즘·합성 시험·외부 자료 취득을 반복하지 않으며 기존 명세의 실질적 누락/상충/권위·조건/부정 경계에 집중한다.
+
+### 7.1 범위와 선별 근거
+
+v0.6 selected-clause index의 space_environment36개 전부 직접 연결, 257개 source 참조, 121개 고유 요구사항. 31개 원천의 지정 조항을 다시 읽고 193/220/221/222/232의 5개는 앞선 감사에서 확인한 동일 blob의 조항을 재사용하여 현재 행과 대조했다. 121개 관련 행의 경계/수용 기준과 핵심 후보의 실제 behavior/source 확인. 모든 문장·표·257개 개별 edge의 충분성, 구조화 포인터·실제 실행까지 완료한 것이 아니다. C=기존 계약 재사용, H=과거 가설/제한 후보·시험값, T=기술/검증 근거. 아래 표는 주요 의미 연결이며 모든 직접 참조의 전수 판정 아님.
+
+| 원천(blob 앞12자) | 지정 조항 | 처분 및 관련 행 |
+|---|---|---|
+| [08](08-life-space-exploration.md) `69e23310ec63` | L13–59 | C 5계층/실제·작중 위치·열람, 회차 지식 및 비GPS 대안. H 안개·친숙함·보존 정책 미정. GAP-16. MAP-001, MAP-003, DATA-001, DATA-002, DATA-006. |
+| [114](114-upstream-scheduler-and-observed-routing-study.md) `50c1c61dcabd` | L18,22,26 | C 알려진 그래프와 실제 연결·시도 비용·개인 관측, 미인지 재개방. T/H 라이브러리·1tick 간선/시험값 비채택. MAP-007, MAP-009, MOV-004. |
+| [127](127-region-role-and-finite-capacity-manifest-study.md) `8e31e1471c3a` | L19–23,39,43 | C 역할·실제 연결·필수 실패/선택 부족·유한 배정. H fixture 및 과거 L1/L2 차단, 220/221 우선. PLC-003, MAP-009, DEV-002. |
+| [136](136-korean-war-records-and-modern-warfare-reference-study.md) `c54909842e0f` | L6,21,44,57,62 | C 주장·계획·실제 시행/수신 분리. H 역사 자료를 현대 수치·고정 개인 대본으로 이식 금지. INF-002, SVC-004. |
+| [139](139-korean-seasons-and-survival-pressure-contract.md) `9ef246471bf6` | L80,119,145,161 | C 계절/현재 국지 조건·부담/관측·미작성 구분. 직접 본 날씨는 예보 수신 없이 관측 가능. H 장면/기간/정밀도는 D27/193 정정. MOV-002, ENV-001, ENV-005, ENV-006. |
+| [140](140-urban-war-civilian-survival-reference-study.md) `6755525a2a7b` | L40,44,90 | C 계획/실제 배분, 귀환/생활 회복·실제 행동과 관계 결과. H 고정 장면과 과거 수치 비채택. INF-012, NPC-005, SOC-007, SOC-010. |
+| [169](169-compound-civil-weather-and-water-state-study.md) `b756528860bb` | L11,21,33,36 | C 일반 날씨/이용 제한/개별 lot·건강 독립. 실제 물품 binding 미작성, 별개 토큰 소비를 해당 lot의 사용으로 소급 금지. ENV-006, HAZ-004, HAZ-005. |
+| [170](170-compound-state-interaction-contract-and-use-constraint-study.md) `27ba7fd7a77e` | L21,48,56,67 | C 독립 원인·중복 효과 방지, 실제 평가와 개인 관측. 제한 없음의 관측≠안전. T typed guard 및 실제 통합 후속. HAZ-003, HAZ-008. REF-23. |
+| [171](171-local-functional-profile-and-region-role-binding-study.md) `4ae08cc15ec0` | L11,33,47,58,62 | C 지역/국지 태그·역할과 실제 기능/재고 구분. H 14태그/9 layout·시작 역할 fixture는 제품 강제 아님. PLC-003, ENV-001. |
+| [190](190-surface-light-and-indoor-environment-state-study.md) `b29b12d66291` | L7,32,50,67,73–75 | C 지면 잔류·일광/국지 밝기·실내/인공 조명 독립. H SWE/1RC/광량 등 정밀도는 193의 범위 정정 우선. ENV-002, ENV-003, ENV-004, ENV-006, ENV-008. |
+| [193](193-survival-first-environment-scope-correction.md) `8dfb13cc7ea7` | L7,24,30,45,49 (§1 재사용) | C 생존 중심 최소 환경, 6축/국지/특수 기후는 후보, 선택 차이 없는 정밀 계산/표시 확대 금지. ENV-001, ENV-007, ENV-008, WEAR-003. |
+| [208](208-vehicle-selected-layout-energy-and-mobility-contract-study.md) `14128196ef52` | L6,25,30–37,40–44 | C 실제 이동/좌석·화물·원천/권한/부대 기능, 확정 공급·중단의 비용. H 26배치/24동력/시험 상수 및 외부 출력·HEV 미정. MOV-004, MOV-005, VEH-003, VEH-006, VEH-007, VEH-008, HAZ-007. |
+| [209](209-facility-service-and-emp-consequence-contract-study.md) `ecdb4ed6e5ca` | L8,11,28,31 | C 개별 기능/외부 공급·운영·실제 인계 분리. H EMP context_only/deferred, 실제 효과 후보 및 일률 파괴/생존 금지. HAZ-007, VEH-009, SVC-002, SVC-003. |
+| [21](21-survivalism-duration-and-shelter-study.md) `71bf027383f3` | L4,35,43,60,63,69 | C 거처 기능/협력·갈등/실제 경보·수신. H 구체 등화·경계/기간·확률·안전 보장 아님. SHLT-001, SHLT-003, ENV-004. |
+| [212](212-building-contamination-and-durable-consequence-study.md) `b744565eda47` | L11,22,25,28,31 | C 사건·잔류 구조/접근·실제 손실, 원천/lot·내용물/표면·평가/건강. H 실제 위험·효과·수치 승인 없음. HAZ-002, HAZ-003, HAZ-004, HAZ-008, MOVE-008, SVC-005. |
+| [213](213-water-treatment-capability-and-safety-invariants-study.md) `8bbba3d1e16e` | L12,16,25,29,33 | C 처리와 음용/이용 판정·원인별 제한, 미평가≠안전. 7개 비활성·lot-섭취 연결 미작성. HAZ-004, HAZ-005, HAZ-008, FOOD-008. REF-23. |
+| [22](22-disaster-services-and-community-study.md) `41efa312b2de` | L51,150,210,242,254 | C 서비스별 상태·복구/재중단/실제 수신과 손실 보존. H 과거 생산/기간은 D24/D27 종속. SVC-001, SVC-002, SVC-005, HAZ-006, SOC-002. |
+| [220](220-geographic-release-architecture-and-source-reacquisition-study.md) `fcbfe4ede8e7` | L113–150,169–171 (§1 재사용) | C 사용자 OSM 기본 원천 채택, 미사용 보완의 필수 취득 해제. 실제 package/품질·권리 미완료. GAP-10/REF-09 재사용. RUN-004, RUN-007, DATA-005. |
+| [221](221-geographic-quality-and-region-package-scope-study.md) `04651361f804` | L231–295 (§1/§4 재사용) | C 원천 후보/작성 장소/역할 및 실제 서비스·도착/통과·관측. H 접근 조건/패키지·표시 미정. REF-06/07 재사용. MAP-002, PLC-003, PLC-004, MOV-001, SVC-004. |
+| [222](222-minimum-environment-and-scenario-scope-study.md) `dbfdd2da66b3` | L8–21 (§1 재사용) | C 지역·계절·현재 기상·지속 기후/서비스 축 독립. H 56일/7지역×4계절/6축 및 15/16/3 후보 미승인. GAP-11 재사용. RUN-006, SCOPE-002, ENV-007, ENV-008. |
+| [232](232-first-support-selection-and-ration-opportunity-review.md) `4a7186485a7a` | L19–96,128,132–182 (249 §1~3 재사용) | C 6 목적/13 구성/23 operation과 실제 지원 구분, 실제 인계/섭취. GAP-14, CONFLICT-01, REF-18/19 재사용. 배급/돌봄 활성화 아님. USE-005, NEED-003, SVC-004, FOOD-003, ASCOPE-002. |
+| [27](27-location-data-and-exploration-study.md) `4660a2d818c9` | L40–52,88,153,226,348 | C 5계층·개인 공개 범위, 외부 지도/GPS 인증 강제 금지, D26. H 초기 공개 및 과거 지도 원천 후보는 220 이후 상태 적용. MAP-001, MAP-003, MAP-007, INF-002. |
+| [39](39-pokemon-go-and-hybrid-spatial-play-study.md) `f1168913cd92` | L147,157–193,256,297 | C 동일 공개 정책·요약 이동/비용·동행자·GPS 비강제. H 초기 지도 공개·장소/지도 중심 구조 미정. MAP-007, MAP-008, MOV-006, MOV-007. |
+| [40](40-facility-economy-and-need-driven-expeditions-study.md) `0a29a77e376b` | L65,97,118,149,212 | C 시설 상태·조사 범위/원정 손실과 빈 결과·동의와 실제 이전. H 종이 사례 시간/물품/시장 규칙 비채택. PLC-005, PLC-007, TRD-001, TRD-002, TRD-007. |
+| [51](51-shelter-mobility-and-relocation-study.md) `b1346c54c722` | L46,64–82,160,166 | C 실제 이동/비용·거처 수용/설치·남은 인물/자산·목표 분리, 이주 고정 퀘스트 아님. SHLT-004 수용문구 상충 가능(CONFLICT-02). MOV-004, MOV-005, SHLT-003, SHLT-004, SHLT-005, VEH-009. |
+| [52](52-world-time-weather-sleep-and-field-supplies-study.md) `5e124b82c7b8` | L26,42–51,91 | C 실제 수면/기회/즉시 부담·관측 공백, 타인 활동/강제 비극 금지. H 수면량·게이지/효과 미정. NEED-004, NEED-005, NEED-006. |
+| [54](54-cbrn-environmental-hazards-and-outbreak-response-study.md) `64ab1279c6be` | L24,30,38,55,74 | C 위해 종류·평가/접근·개인 건강/공중보건·지원. H 실제 전파·효과/의학·보호 기능 승인 없음. HAZ-003, HAZ-006, HAZ-008, ENV-005. |
+| [56](56-building-facility-and-vehicle-catalogue-study.md) `ea898b908918` | L31,173,198,216 | C 형태/시설·역할/정확한 필요한 기능과 실제 이용·교통. H 과거 정본/실물 사양 및 대체는 별도 선정. PLC-001, PLC-005, MOV-008, VEH-010. |
+| [57](57-road-terrain-and-environment-catalogue-study.md) `c7d62a0d6d6c` | L36,58,69,88 | C 도로 유형·실제 연결/모드·관측, 날씨≠일괄 차단/재개방 미인지. H 실물·이동 비용/경로 추천 미승인. MOV-001, MOV-002, MAP-009, ENV-002. |
+| [61](61-fictional-interior-space-abstraction-study.md) `374b89fc7ce5` | L23,31–33,47,74,76 | C 가상 구역의 범위와 상세도/기능 참조에서 동일 자산·시간·인물 보존. H L1/반복층 표현·제작 미정. MAP-008, PLC-002, PLC-007, PLC-008. |
+| [64](64-ecology-seasonal-livelihoods-and-precrisis-life-study.md) `46fc00deee09` | L5,120,174,201–203 | C D24 제외/유한 자연 획득·일상 자산 위치/고정 회차. H 과거 생산 모형 비채택. REF-13 재사용. NAT-001, NAT-002, NAT-004. |
+| [66](66-domestic-support-seasonal-access-and-start-context-study.md) `6b97abbca088` | L41–65,141,160 | C 실제 거주/권한/기록·지원 판단, 필요한 단계만, 처리와 반환/보관 관계. H 국내 행정 절차/동반 승인/수치 비채택. SHLT-002, SVC-004, SVC-006, TRD-006. REF-24. |
+| [71](71-regional-recovery-relocation-and-finite-goals-study.md) `8a05cb0e8993` | L21,83,105,128,153,205 | C 서비스 시간창·실제 이주/기능·완료 이력. H 작은 목표/지역 양·마감 미정, 복구 경영 자동 도입 금지. SHLT-003, SHLT-004, SHLT-007, SVC-005. |
+| [72](72-finite-natural-resources-and-seasonal-acquisition-study.md) `81fa7c499ad5` | L6,71–82,121,150 | C 미발견/발견/실제 취득, 동일 대상 이동·유한량/명시 갱신, D24 유지. H 생태/획득 방식·확률/시간 미정. NAT-001, NAT-002, NAT-003, NAT-004. |
+| [74](74-facility-vehicle-state-and-catalogue-binding-study.md) `6c078721cb6e` | L48,107,154,179,253 | C 실제 시설/차량/권리/공유 원천·상태와 대여. H 외부 공급은 선택 후보, 생산 필터 유지. VEH-002, VEH-003, SVC-002, SVC-003, TRD-006. |
+| [90](90-location-based-games-and-fixed-region-scope-survey.md) `29b214d1e499` | L19–31,35,52,66,70 | C 고정 지역/현재 도달/패키지·권리/전체 오프라인 조건, GPS 비강제. H 면적/렌더러/LOD 도입 미정. DATA-001, DATA-002, DATA-005, DEV-002, EXP-002. REF-25. |
+
+### 7.2 실질적 문구 상충 및 필요 보강
+
+| ID | 근거 및 관련 행 | 변경 후보 |
+|---|---|---|
+| CONFLICT-02 | 51 L64–82,71 L21,83; SHLT-004 ↔ MOV-004, MOV-005, ACT-006, SHLT-005 | SHLT-004 acceptance의 “도착 후 수용 거절 또는 기능 미개시인 경우 원래 상태에서 실제 비용만 보존”은 이미 확정한 위치/하역/결과를 출발지로 되돌리는 것으로 읽힐 수 있음. 수정 후보: 실제 확정한 이동·현재 위치·하역·자산·시간/비용을 유지하고 성립하지 않은 수용·이용/설치만 미완료로 기록. 실제 회항은 별도 행동. 수용 기능/시간 승인 아님. |
+| GAP-16 | 08 L55–59,90 L19–31; DATA-001, DATA-002, DATA-006, RUN-005 | 실제 위치/방문 기록과 이를 유추할 공간 인덱스가 로그·공유 화면/내보내기에 기본 공개되지 않도록 명시. 선택적 사용/최소 수집, 활성 회차의 고정 판본·삭제 정책 독립. 반례: 생활권 기능 거절 또는 기록 공유를 선택하지 않은 경우 실제 집/직장·동선이 자동 출력되지 않음. 보존·동기화·공유 기능 선정 아님. |
+| REF-23 | 170 L56,213 L25,29,212 L25; HAZ-005, HAZ-008, FOOD-008 | 현재 확인한 제한/평가 없음과 특정 목적의 이용 허가, 알려진 음용 금지와 더 넓은 사용 제한을 구별. 원인·범위별 실제 권위 평가와 관측 후 해제. 한 제한 해제/처리 완료/무경고가 모든 목적의 안전·허용을 의미하지 않음. 실제 위험 판정/정수법 안내·의학 효과 승인 없음. |
+| REF-24 | 66 L41–65,74 L48; SVC-004, SVC-006, MOVE-004, TRD-006 | 지원 기록/실제 상태/기관 판단 불일치와 지원별 인계, 맡긴 물품의 처리 완료와 반환 구분. 반환 전 실제 보관 주체·위치 유지, 이용자 보유로 순간 복제 금지. 모든 지원에 행정 단계를 강제하지 않음. 실제 세탁/지원 operation 보류. |
+| REF-25 | 90 L19–31,52; RUN-004, RUN-007, MAP-008, MAP-009, DEV-002 | 원본 추출 buffer/렌더 범위와 승인된 이동·지원 영역, 인물의 알려진 도달 범위 분리. 외곽 표시/캐시로 새 이동·패키지·지역 생성 금지. 외곽 정책·실제 지원 지역·오프라인 사양 미승인. |
+| REF-26 | 08 L29–41,27 L40–52,39 L157–193; MAP-003, MAP-007, RUN-005, DATA-001 | 외부 지도 열람 DRM/현실 방문 인증·GPS 전용 핵심 보상으로 사실상 강제하지 않음. 초기 친숙함 후보와 게임 내 신규 관측은 별개. 초기 공개 수준/생활권 기록 채택 미정. |
+
+기존 GAP-01~15/REF-01~22 및 CONFLICT-01 보존. 추가 GAP-16/REF-23~26/CONFLICT-02는 v0.7의 기존 행 보강 후보. 새 위치 수집·GIS/기상·위해 모델·실제 지원·화면 승인 없음.
+
+### 7.3 누적과 수렴
+
+직접 연결147개 중 자산/행동47(249 §2/§5)+공간/환경36(본 절)=83개 원천의 지정 조항/주요 근거 처분, 남은64개(캐릭터/사회·회차·표현·정보·권위). 기존 미연결12(248), 미처분71(245~247 §2) 선별 기록과 분모 구분. 모든 edge 및 구조화 대상/개별 행동 판정의 전수 의미 감사 미완료. 기존359행/상태/장부 불변, 누적 GAP16/REF26/CONFLICT2. 실제 사람/제품/권리/지원 실행 검증 없음. 다음 남은64개에서 선택을 바꾸는 의미/권위 공백만 대조하고 기존 연구 반복을 피하면서 구조화 대상 검수/v0.7 통합으로 수렴. R10-3 미착수, #12/#13 open, U21/P1 R6/P2-E/P3/실제 OSM 패키지·권리/카탈로그 gate 유지.
