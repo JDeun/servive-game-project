@@ -1,7 +1,7 @@
 {
   "stage": "R10-7.3.3",
   "basisCommit": "1c6aaacc9c79119f85bf6607672ed8e35bc02000",
-  "status": "model_mock_dom_pass_static_chromium_baseline",
+  "status": "model_mock_dom_and_static_chromium_comparison_pass",
   "tests": [
     {
       "id": "B01-exact-script-syntax",
@@ -89,7 +89,10 @@
     "passed": 20,
     "fullOriginalHtmlBrowserRuns": 0,
     "staticChromiumBaselineMeasurements": 32,
-    "participants": 0
+    "participants": 0,
+    "staticChromiumAfterMeasurements": 32,
+    "extractedHandlerKeyboardCases": 8,
+    "extractedHandlerKeyboardPassed": 8
   },
   "baselineSnapshot": {
     "sourceCommit": "1c6aaacc9c79119f85bf6607672ed8e35bc02000",
@@ -154,7 +157,10 @@
     }
   },
   "limitations": [
-    "Full source file local download failed DNS; no real-browser original JS execution.",
-    "After-patch snapshot measurement separate. No participant or assistive-tech/touch test, no full acceptance."
-  ]
+    "Full original HTML cannot be downloaded to the container (GitHub/raw DNS failure); no exact full-source Chromium execution.",
+    "Actual static Chromium measurements of two verified fragments, plus exact handler with synthetic reducer. No full integrated browser/participant/assistive-tech/touch test.",
+    "browser-audit.py local syntax and --help checked; not executed against full exact HTML.",
+    "No original acceptance fully verified or product activation."
+  ],
+  "snapshotEvidence": "chromium-snapshot-audit-v0.9.json"
 }

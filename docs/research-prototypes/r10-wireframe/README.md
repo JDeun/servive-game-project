@@ -1,4 +1,4 @@
-# R10-7.2 — 조작 가능한 HTML 와이어프레임 v0.8
+# R10-7.2 — 조작 가능한 HTML 와이어프레임 v0.9
 
 **실제 파일:** [index.html](index.html) — 다운로드하여 로컬 브라우저에서 엽니다. 인터넷, 빌드, 설치, API 키가 필요하지 않습니다. GitHub의 파일 보기는 소스이며 라이브 호스팅을 설정하지 않았습니다.
 
@@ -65,3 +65,8 @@ A는 장소, B는 지도, C는 연구자가 지정한 L/M 비교 시작점입니
 ## v0.8 — R10-7.3.2
 
 [세분도 비교 검토](v0.8-review.md) · [검사/경로 장부](grouping-comparison-v0.8.json). 상단 연구 제어에서 Balanced/Compact/Specialized를 선택한 뒤 같은 상황을 엽니다. Compact는 장소+개인 상태 첫 판단, Specialized는 I/U와 C/D의 실제 배치/접촉 작업면 분리입니다. 선택·초안·실제 결과 보존, 새로운 게임 기능 없음. 기준 5/대안 15 모의 DOM 경로 및 44/44 검사 통과. 실제 브라우저/사람 검증 없음.
+
+
+## v0.9 — R10-7.3.3
+
+[검토](v0.9-review.md) · [인수 게이트](acceptance-gate-v0.9.json) · [모형 검사](model-checks-v0.9.json) · [Chromium 정적 측정](chromium-snapshot-audit-v0.9.json) · [전체 파일 검사 후보](browser-audit.py). 상황을 열면 연구 제어가 접힙니다. 소지품/장소 주요 조작을 앞쪽에 배치하고 격자는 Tab 진입, 방향키/Home/End 이동, Enter/Space 초안, Tab 탈출을 지원합니다. 두 추출 화면 수정 전후 총 64개 실제 정적 Chromium 측정 및 추출 키보드 핸들러 8/8, 모형 20/20. 전체 원본 브라우저 실행 및 실제 사용자/인수 검증 없음.
