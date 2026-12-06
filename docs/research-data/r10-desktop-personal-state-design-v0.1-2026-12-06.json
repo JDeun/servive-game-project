@@ -1,0 +1,1296 @@
+{
+  "id": "R10-8.6-DK01-personal-state-design",
+  "version": "0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "75d087dd7605831adc787f19a4d001a8986aeaaa",
+  "classification": "independent desktop research HTML, detailed UI contract and bounded source/pure-code evidence",
+  "status": "Draft authored and finite pure/source checks complete; final UI/ART, K-wide acceptance, actual browser/device/user evaluation and product integration remain open.",
+  "artifacts": [
+    {
+      "path": "docs/280-r10-desktop-personal-state-detailed-design.md",
+      "bytes": 19392,
+      "sha256": "55e863549ee5a288d4b7d68a7d34007064c2feeb050d310da08fd6327540c87b",
+      "gitBlobSha1": "9bbcdc5517a7d782fe0aa52a68ee6ce03e8caf29"
+    },
+    {
+      "path": "docs/research-prototypes/r10-desktop/personal-state.html",
+      "bytes": 73847,
+      "sha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381",
+      "gitBlobSha1": "34ace0c4690b99201a1267f5d2c6e39ef707b19f"
+    }
+  ],
+  "preserved": {
+    "requirements": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "personalState": {
+      "requirements": 15,
+      "responsibilities": 5
+    },
+    "contact": {
+      "requirements": 40,
+      "responsibilities": 5
+    },
+    "workspaces": {
+      "primary": 10,
+      "common": 4
+    },
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "mobileFirstRelease": false,
+    "NAV-006": "held",
+    "U21": "product development freeze maintained",
+    "UI": "A+Balanced/UI-A provisional; final choice open",
+    "existingFiles": "Existing model, independent health case, earlier HTML/documents/ledgers/art preserved; only the four current indexes are amended."
+  },
+  "scopeAudit": {
+    "id": "DK01-personal-state-scope-audit",
+    "date": "2026-12-06",
+    "timezone": "Asia/Seoul",
+    "baselineCommit": "75d087dd7605831adc787f19a4d001a8986aeaaa",
+    "classification": "repository-source-and-model-contract-read-only-audit",
+    "sources": [
+      {
+        "path": "docs/239-character-health-cognition-and-care-ui-requirements.md",
+        "bytes": 17029,
+        "sha256": "f217b0cae245c8a8bbe2e4f0ce2bf377bd11deb38a9808d1ffc389b49114d520",
+        "gitBlobSha1": "2fcd4fe5b207afacc5c806e3d0fd69b3630ccdc1"
+      },
+      {
+        "path": "docs/255-r10-detailed-workspace-component-specification.md",
+        "bytes": 39427,
+        "sha256": "2063b80b21428497d56318b5564a12d1b26b7499bc63f82b67f0da9ef5180062",
+        "gitBlobSha1": "874182960700962ef6490e6f2e1c15f1f70d11d5"
+      },
+      {
+        "path": "docs/257-r10-functional-ui-prd.md",
+        "bytes": 58755,
+        "sha256": "70283cc363d9f7a65e1443944f829207ba3e00bce451676ff8bfa57fc9e9c401",
+        "gitBlobSha1": "04f2200268eedc886d4f49358b99eea03ebfb84b"
+      },
+      {
+        "path": "docs/268-r11-state-action-result-style-comparison.md",
+        "bytes": 16261,
+        "sha256": "e397b62bfcc79ced9f91271a2d4a028a28a1dac1bb95373a47bffe080677c132",
+        "gitBlobSha1": "2259c92082c1ecb16e9fe182858593e29bca1382"
+      },
+      {
+        "path": "docs/53-health-injury-illness-hygiene-and-recovery-study.md",
+        "bytes": 20703,
+        "sha256": "e729da6b2ae85e2c285d28c91795ac3f1f716c559999aabc74b467c1b806930e",
+        "gitBlobSha1": "4ebd7461240d31b830e81a0931c83c2d60074e49"
+      },
+      {
+        "path": "docs/research-prototypes/r10-wireframe/index.html",
+        "bytes": 137331,
+        "sha256": "aedc2b3213f4acb767519590a6d3c54a4585f7a7216df33076e4c37f4c1bafc2",
+        "gitBlobSha1": "8a25b4ed07e60d4af5d044cc5476431ca4acd7cb"
+      }
+    ],
+    "sourceReadScope": "239 전체,255 K와 공통/연결 조항,257 K와 보류/보강,53 관련 추상화/기능/지원/회복 조항,268 전체,원본HTML의 순수모형과 K/health 표시 및 읽기 경로. 전체저장소/359ID 재추출 또는 새 임상문헌 검토 아님.",
+    "responsibilities": [
+      {
+        "id": "K.state",
+        "name": "자기 상태 상세와 실제 필요 충족 이력",
+        "requirements": [
+          "NEED-003"
+        ],
+        "contract": "공개된 현재 상태와 실제 섭취/충족·남은 필요를 구별한다. 보유·예약·획득은 섭취가 아니며 미정 효과를 새로 활성화하지 않는다.",
+        "prototype": "waterNeed/fatigue의 질적 문구와 현재 물병 보유/내용물300mL 예시만. 실제 섭취 없음."
+      },
+      {
+        "id": "K.health",
+        "name": "건강 기능·증상/episode·도움 상세",
+        "requirements": [
+          "HLTH-001",
+          "HLTH-002",
+          "HLTH-003",
+          "HLTH-004",
+          "HLTH-005",
+          "HLTH-006",
+          "HLTH-007"
+        ],
+        "contract": "알려진 증상/기능·노출/물품 상태·지원·사용·후속 결과와 원인/진단을 분리한다. 지원 계획/전달은 실제 치료/회복이 아니다.",
+        "prototype": "현재 상태에는 활동부담만 작성됨. episode/진단/실제 처치 없음. health3단계는 별도 읽기용 연구자료."
+      },
+      {
+        "id": "K.ability",
+        "name": "개인 배경·과제별 알려진 기능 상세",
+        "requirements": [
+          "CHAR-002"
+        ],
+        "contract": "명시된 현재 배경/숙련과 과제 적합성만 읽으며 인물 프로필을 재설정하지 않는다. 정체성만으로 능력/가치를 강제하지 않는다.",
+        "prototype": "WF02 world.actor·명시숙련 자료가 없음. setup.actor는 준비 후보이므로 현재 인물 프로필로 재사용 금지."
+      },
+      {
+        "id": "K.psych",
+        "name": "정서·인지 상태 및 주관적 해석 영역",
+        "requirements": [
+          "PSY-001",
+          "PSY-002",
+          "PSY-005",
+          "PSY-007"
+        ],
+        "contract": "허용된 비진단적 단서와 알려진 변화, 객관 사실과 주관 해석을 분리한다. 내적 독백/연출은 숨은 지식이나 실제 효과를 만들지 않는다.",
+        "prototype": "기존 문구는 주관적 긴장 단서·진단아님이라는 작성 안내. 새 스트레스/정신수치나 자동 대화불가/폭력/회복 규칙 없음."
+      },
+      {
+        "id": "K.rest",
+        "name": "휴식·수면 조건 비교 및 작업 초안",
+        "requirements": [
+          "NEED-005",
+          "NEED-007"
+        ],
+        "contract": "활동부담·누적수면필요·자리/환경·실제 착용/사용을 구별하며 지원된 의도만 실행한다. 시도/수면/경과/중단별도.",
+        "prototype": "임시거처에서20분 휴식 작성행동만 재사용. 수면실행·시간범위선택·중단/재개·침구효과 없음."
+      }
+    ],
+    "primaryRequirementCount": 15,
+    "responsibilityCount": 5,
+    "originalModel": {
+      "characters": 24093,
+      "bytes": 29140,
+      "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "extraction": "function wireframeModel(){ through the closing brace immediately before newline (function browserApp(){"
+    },
+    "initialization": {
+      "factory": "wireframeModel()",
+      "fixture": 2,
+      "layout": "A",
+      "peer": "L",
+      "grouping": "balanced",
+      "followupEvent": {
+        "type": "nav",
+        "screen": "K"
+      },
+      "originalFixtureTitle": "현재 장소·상태",
+      "dedicatedKFixtureExists": false,
+      "time": "08:40",
+      "minutes": 520,
+      "place": "임시 거처",
+      "waterNeed": "갈증",
+      "fatigue": "피로",
+      "waterBottle": "물병 보유; 내용물300mL/명목500mL 예시; 이용조건미평가",
+      "massKg": 2.34,
+      "bagStructuralLimitKg": 3,
+      "personalCarryAbility": "별도미평가",
+      "worldActor": "absent in WF02; do not replace with setup.actor"
+    },
+    "supportedWorldIntent": {
+      "name": "rest",
+      "draftEvent": {
+        "type": "restDraft"
+      },
+      "confirmEvent": {
+        "type": "confirm"
+      },
+      "cancelEvent": {
+        "type": "cancel"
+      },
+      "conditions": [
+        "active phase",
+        "L or K for draft and confirmation",
+        "place 임시 거처",
+        "journey neither moving nor interrupted",
+        "another kind of draft is not overwritten"
+      ],
+      "effect": {
+        "elapsedMinutes": 20,
+        "fatigue": "부담 완화 관측",
+        "receiptKind": "실제 휴식 예시",
+        "receiptText": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다."
+      },
+      "unchanged": [
+        "waterNeed",
+        "inventory",
+        "mass",
+        "battery",
+        "reports",
+        "unknown sleep fulfillment"
+      ],
+      "noIntermediateProgress": true,
+      "readingNoWorldEffect": true,
+      "supportedCrossScreen": "Same rest draft may be opened in L and confirmed in K or the reverse under the same current condition; whether DK01 exposes this path depends on its actual UI scope."
+    },
+    "observationBoundaries": [
+      "world.minutes is current world clock, not each status observation timestamp.",
+      "WF02 has no individual observedAt for waterNeed, fatigue baseline, symptoms, ability or psych.",
+      "Actual rest receipt.at is a valid source for that authored activity-burden change; later clock advance does not relabel it as newly observed.",
+      "No episode record does not establish absence of illness; no recorded cause does not establish safety.",
+      "The existing world does not independently represent hunger, nutrition, sleep amount, abilities, diagnoses or emotional scores.",
+      "Current state, initial fixture prose, authored independent health example and historical receipts have separate roles."
+    ],
+    "independentHealthExample": {
+      "source": "docs/research-prototypes/r10-wireframe/index.html / detailExamples.health",
+      "parsedAs": "static JSON, no JS execution",
+      "value": {
+        "title": "개인 상태 · 관측·지원·후속 변화",
+        "screen": "K",
+        "source": "연구 53/239/255 K.health,K.psych · 독립 합성 기록, 의료 조언 아님",
+        "steps": [
+          [
+            "자기 관측",
+            [
+              [
+                "단기 상태",
+                "허기·활동 부담 표현"
+              ],
+              [
+                "장기 필요",
+                "영양 부담 미평가 · 단기 허기와 별개"
+              ],
+              [
+                "증상 기록",
+                "작성 시점 A: 불편감·기능 제약 표현"
+              ],
+              [
+                "원인/진단",
+                "미확인 · 물품/노출 평가 별도"
+              ],
+              [
+                "주관 해석",
+                "알려진 사건·수면/관계의 긴장 표현 · 진단 아님"
+              ]
+            ]
+          ],
+          [
+            "지원 검토",
+            [
+              [
+                "목적",
+                "휴식 또는 도움 요청 후보"
+              ],
+              [
+                "조건",
+                "실제 자리·응답·시간·물품 적합성 검수"
+              ],
+              [
+                "표현된 필요",
+                "상대에게 지원 요청"
+              ],
+              [
+                "준비/전달",
+                "준비품 보유/전달만으로 사용·치료 성립 없음"
+              ],
+              [
+                "비용",
+                "구체 처치/회복 수치 미승인"
+              ]
+            ]
+          ],
+          [
+            "후속 관측",
+            [
+              [
+                "작성 시점 B",
+                "활동 부담 완화 표현 · 이전 증상 기록 유지"
+              ],
+              [
+                "기능",
+                "별도 지속 제한·장기 필요 미확인"
+              ],
+              [
+                "실제 사용",
+                "실제 사용/소모 기록이 있는 경우만 변경"
+              ],
+              [
+                "회복",
+                "안정화 단서 ≠ 완전 회복/과거 비용 삭제"
+              ],
+              [
+                "다음 지원",
+                "재평가·요청·수락 별도 · 자동 회복 보너스 없음"
+              ]
+            ]
+          ]
+        ]
+      },
+      "interaction": [
+        "researchToggle K",
+        "detailOpen health",
+        "detailView health index0/1/2"
+      ],
+      "worldMutation": false,
+      "notCurrentPlayerState": true,
+      "notTreatmentOutcome": true
+    },
+    "heldOrExcludedLinks": [
+      {
+        "id": "HLTH-008",
+        "boundary": "상세임상·개별치료/효과·구급함자동회복·가위/드레싱실행보류"
+      },
+      {
+        "id": "FOOD-003",
+        "boundary": "섭취량·실제소비/생리효과미승인; 물병보유로마시기활성화금지"
+      },
+      {
+        "id": "PSY-004",
+        "boundary": "실제입력타이머보류; 독서/조작시간몰래진행·강제비가역행동금지"
+      },
+      {
+        "id": "CHAR-005",
+        "boundary": "반복XP·직업전환·전문자격자동부여보류"
+      },
+      {
+        "id": "WEAR-004",
+        "boundary": "건조·열원운용상세/효과보류; 건조=치료/정화/회복아님"
+      },
+      {
+        "id": "WEAR-005",
+        "boundary": "침구/텐트실제사용·설치·효과보류; 보유=수면충족아님"
+      },
+      {
+        "id": "CAREITEM-002",
+        "boundary": "위생/돌봄의구체처치·의학효과미승인"
+      },
+      {
+        "id": "HAZ-005",
+        "boundary": "수질/음용안전·처리효능·섭취건강연계미작성"
+      },
+      {
+        "id": "ACT-011",
+        "boundary": "동일인물병행행동정책미정; 새동시작업/시간이중가산금지"
+      }
+    ],
+    "notClaimed": [
+      "K15요구사항/5책임전체인수",
+      "새의료·회복·정신상태엔진",
+      "실제LLM 또는자유입력연결",
+      "실제사용자관측",
+      "원본모형실행재검사",
+      "브라우저/DOM/렌더/키보드/초점/실기기검증"
+    ],
+    "verification": {
+      "sourceBlobHashesMatched": 6,
+      "originalModelCharacters": 24093,
+      "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "runtimeExecutions": 0,
+      "staticHealthExampleStepCount": 3
+    },
+    "preparationNotes": [
+      "exec-server reconnect transport failed during initial archive attempt, then the same sources were written after transport recovery.",
+      "The first static model extraction searched an incorrect browser IIFE marker and raised ValueError; source inspection identified browserApp and extraction succeeded. No model/DOM execution occurred."
+    ],
+    "next": "Final DK01 authored HTML source review, then a finite pure-only model/projection/adapter/presentation audit after source freeze. No old full suites."
+  },
+  "design": {
+    "initialization": "M.reduce(M.initial(2, A, L, balanced), nav K); actual string arguments are in frozen HTML",
+    "axes": [
+      "필요·활동 부담",
+      "건강·기능",
+      "배경·숙련",
+      "정서·인지",
+      "휴식 조건"
+    ],
+    "readingPanels": [
+      "확인한 주변",
+      "휴대 물품",
+      "받은 정보",
+      "실제 결과 이력"
+    ],
+    "allowedWorldEventTypes": [
+      "restDraft",
+      "confirm",
+      "cancel"
+    ],
+    "worldEffect": "Original authored rest: +20 game minutes, activity-burden wording and actual receipt only.",
+    "currentStateUnknowns": "No current actor/background/mastery/symptom/diagnosis episode or per-state observation times are fabricated from preparation candidates or world clock.",
+    "observationTime": "Only the actual matching rest receipt supports the burden-change evidence timestamp; source place/report times and past receipt text are retained.",
+    "independentHealth": "One exact authored health object with three reading stages; outside active main and initially closed; no state mutation.",
+    "uiFactory": "personalStateUiModel(M, researchCase)",
+    "actualPureMethods": [
+      "initialWorld",
+      "initialUi",
+      "reduceUi",
+      "project",
+      "toModelEvent",
+      "researchView"
+    ],
+    "epoch": "Local UI generation only. Captured button generation is checked before original reducer invocation; accepted original events and explicit research reset advance generation. Reading/scale/research selection preserve it.",
+    "reset": "Explicit independent WF02→K research restart clears reading/result selection and preserves chosen scale; no gameplay undo/save restore.",
+    "scaleOptions": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "focusAndLayout": "Authored source routes review/result/cancel/read focus and specifies small-window/200-percent reflow. No actual DOM focus, layout, DPI or device outcome is asserted.",
+    "llm": "Existing optional direct-contact direction linked in279. No K data transmission, cross-HTML state, model call or free-input parser here.",
+    "notAdded": [
+      "new world reducer",
+      "consumption/medical/physiological effect",
+      "sleep fulfillment",
+      "numeric health/ability/moral score",
+      "wall timer",
+      "network/storage",
+      "cross-HTML live session",
+      "new portrait/art/font",
+      "new product engine feature"
+    ]
+  },
+  "validation": {
+    "pureContractReport": {
+      "artifact": "DK01 / R10-8.6",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "75d087dd7605831adc787f19a4d001a8986aeaaa",
+      "method": "Exact inline original model and actual UI pure factory evaluated in an isolated JavaScript VM. DOM block was only read as text; no DOM substitute was constructed.",
+      "node": "v24.22.3",
+      "input": {
+        "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/personal-state.html",
+        "bytes": 73847,
+        "sha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381"
+      },
+      "source": {
+        "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "originalModelCodepoints": 24093,
+        "originalModelBytes": 29140,
+        "uiPureSha256": "543b8631d78e31453b8d57bad8a1ece24b9baceb981a7b4b6b37bae67fd0e5fc",
+        "uiPureBytes": 10422,
+        "domReadOnlySha256": "db7e875229288533b2b34a6240bb55097ee88c6da7f8715edc1a6afd2fbda47b",
+        "healthObjectSourceSha256": "84ecf4aec2d9aea397503248335a3ee168ca9e3ec56ad47a635e7ac6990d326c"
+      },
+      "verificationRuns": [
+        {
+          "attempt": 1,
+          "reportPath": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check_attempt_1.json",
+          "harnessPath": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check_attempt_1.cjs",
+          "selectedGroups": "K01–K06",
+          "passedGroups": 5,
+          "groups": 6,
+          "passedNamedChecks": 19,
+          "executedNamedChecks": 20,
+          "exitCode": 1,
+          "finding": "The harness expected an additional world.ended guard for a contradictory phase=active/world.ended=true snapshot. The unchanged original model and final UI correctly use phase; this expectation was not an accepted product contract."
+        },
+        {
+          "attempt": 2,
+          "reportPath": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check_attempt_2.json",
+          "harnessPath": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs",
+          "selectedGroups": [
+            "K04"
+          ],
+          "passedGroups": 1,
+          "groups": 1,
+          "passedNamedChecks": 4,
+          "executedNamedChecks": 4,
+          "exitCode": 0,
+          "change": "Only the harness ended fixture was replaced with actual original fixture 7 (phase=ended). K04 alone was rerun; already passing groups were not repeated."
+        }
+      ],
+      "summary": {
+        "acceptedGroups": 6,
+        "acceptedNamedChecks": 22,
+        "acceptedPassedGroups": 6,
+        "acceptedPassedNamedChecks": 22,
+        "pureExecutionRuns": 2,
+        "totalNamedCheckExecutions": 24,
+        "failedHarnessExpectationCount": 1,
+        "implementationDefectsFound": 0,
+        "implementationChangesDuringAudit": 0,
+        "preflightChecksPerRun": 5,
+        "wholeSuiteReruns": 0
+      },
+      "acceptedGroups": [
+        {
+          "id": "K01",
+          "name": "Known current state, five reading axes and absent information",
+          "checks": [
+            {
+              "label": "WF02 opens K with its unchanged qualitative initial world",
+              "passed": true
+            },
+            {
+              "label": "All five axes preserve missing evidence instead of inventing measurements",
+              "passed": true
+            },
+            {
+              "label": "Projection does not disclose unrelated internal data or preparation candidate identity",
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "acceptedAttempt": 1
+        },
+        {
+          "id": "K02",
+          "name": "Reading, scale and independent health text preserve the current world and draft",
+          "checks": [
+            {
+              "label": "Axis, evidence, result and scale reading do not replace the pending rest",
+              "passed": true
+            },
+            {
+              "label": "All three health stages reproduce independent authored text without entering player state",
+              "passed": true
+            },
+            {
+              "label": "Unlisted UI choices leave UI selections unchanged",
+              "passed": true
+            },
+            {
+              "label": "Returned projection and research rows are detached from source state and source text",
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "acceptedAttempt": 1
+        },
+        {
+          "id": "K03",
+          "name": "Rest review, cancellation, actual result and duplicate input",
+          "checks": [
+            {
+              "label": "Opening and cancelling review consumes no time or resources",
+              "passed": true
+            },
+            {
+              "label": "Confirmation changes only elapsed time, authored burden and its receipt",
+              "passed": true
+            },
+            {
+              "label": "Old or current repeated confirmation cannot reapply a completed draft",
+              "passed": true
+            },
+            {
+              "label": "A deliberately opened new rest is separate, and later cancellation cannot undo actual history",
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "acceptedAttempt": 1
+        },
+        {
+          "id": "K04",
+          "name": "Current conditions and other pending intents guard the supported rest",
+          "checks": [
+            {
+              "label": "Phase, owner screen, place and journey are rechecked for opening and confirmation",
+              "passed": true
+            },
+            {
+              "label": "The actual ended fixture rejects rest on its ended phase",
+              "passed": true
+            },
+            {
+              "label": "A real original travel draft survives reading K and cannot become a rest confirmation",
+              "passed": true
+            },
+            {
+              "label": "Unchanged original model permits the same rest draft across L and K",
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "acceptedAttempt": 2
+        },
+        {
+          "id": "K05",
+          "name": "Clock, observation evidence and selected past results remain distinct",
+          "checks": [
+            {
+              "label": "Rest uses its own actual receipt time while source observations retain their dates",
+              "passed": true
+            },
+            {
+              "label": "A later-clock projection snapshot does not pretend all evidence was just observed",
+              "passed": true
+            },
+            {
+              "label": "Reading an earlier result preserves its exact receipt and the current rest draft",
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "acceptedAttempt": 1
+        },
+        {
+          "id": "K06",
+          "name": "Three-event adapter, stale input and external scenario restart",
+          "checks": [
+            {
+              "label": "Unlisted world actions and malformed epochs cannot reach the original reducer",
+              "passed": true
+            },
+            {
+              "label": "Accepted input is narrowed to its event type; arbitrary effects are discarded",
+              "passed": true
+            },
+            {
+              "label": "A confirmation captured before cancellation cannot target a replacement draft",
+              "passed": true
+            },
+            {
+              "label": "Scenario restart preserves scale and changes epoch while removing prior draft and result state",
+              "passed": true
+            }
+          ],
+          "passed": true,
+          "acceptedAttempt": 1
+        }
+      ],
+      "executionBoundary": {
+        "originalAndUiPure": true,
+        "domInitialization": 0,
+        "domDispatcher": 0,
+        "browser": 0,
+        "render": 0,
+        "screenshot": 0,
+        "keyboardOrFocus": 0,
+        "device": 0,
+        "participant": 0,
+        "externalNetwork": 0,
+        "llm": 0
+      },
+      "limitations": [
+        "Six finite contract groups do not accept all 15 K requirements or five responsibilities.",
+        "A small harness uses the same call order as the source DOM dispatcher; the actual DOM dispatcher is not executed.",
+        "Condition and projection snapshots are diagnostic test inputs, not additional playable events or health effects.",
+        "The source-only DOM wiring checks do not establish rendering, focus, input, assistive technology, reflow, or device behavior.",
+        "No earlier all-model test suite was rerun or added to this count."
+      ],
+      "keyFindings": [
+        "Initial WF02 is opened on K. Current qualitative data, 300 mL held-item content, unknown diagnoses/background, and existing source observation times remain distinct.",
+        "Five axes, related-record reading, scale, independent health stage selection, and result reading preserve the world, draft, and input epoch.",
+        "The actual rest changes only world.minutes, world.fatigue and world.receipts. It adds 20 minutes and authored activity-burden wording without satisfying thirst or inventing sleep fulfillment.",
+        "The adapter returns only restDraft/confirm/cancel, strips unrelated fields, rejects stale epochs, and never applies a completed or cancelled draft to a later draft.",
+        "Rest confirmation rechecks phase, screen, place and movement conditions. Another original draft remains intact. Original L/K compatibility does not establish cross-HTML shared state.",
+        "Past receipt selection preserves recorded text/time. A diagnostic later-clock projection retains the actual rest receipt time and initial place/report evidence times.",
+        "The independent three-stage health object matches original source and never becomes the active player health state.",
+        "No DOM dispatcher, browser, renderer, screenshot, focus, keyboard, assistive technology, device or participant execution occurred."
+      ],
+      "artifacts": [
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs",
+          "bytes": 20857,
+          "sha256": "58f212af4920655d960fbab15838ecfcb100bed0c70aceace81a0b273be52e27"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check_attempt_1.cjs",
+          "bytes": 20542,
+          "sha256": "8688aa9bbce7f88c80ba138158455fdcf08e4bc5a58a5233f3c2b9430a22083d"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check_attempt_1.json",
+          "bytes": 7453,
+          "sha256": "88016593494afd5a76fc6443886bc38801dc2798d4e483c2ae1b456a1af847f5"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check_attempt_2.json",
+          "bytes": 3567,
+          "sha256": "15998500786678d4a1dbd45c1b2e1bfec54693e133da884f5b2a03480b8059b8"
+        }
+      ],
+      "passed": true
+    },
+    "rawExecutionReports": [
+      {
+        "artifact": "DK01 / R10-8.6",
+        "date": "2026-12-06",
+        "timezone": "Asia/Seoul",
+        "baselineCommit": "75d087dd7605831adc787f19a4d001a8986aeaaa",
+        "method": "Exact inline original model and actual UI pure factory evaluated in an isolated JavaScript VM. DOM block was only read as text; no DOM substitute was constructed.",
+        "node": "v24.22.3",
+        "input": {
+          "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/personal-state.html",
+          "bytes": 73847,
+          "sha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381"
+        },
+        "source": {
+          "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+          "originalModelCodepoints": 24093,
+          "originalModelBytes": 29140,
+          "uiPureSha256": "543b8631d78e31453b8d57bad8a1ece24b9baceb981a7b4b6b37bae67fd0e5fc",
+          "uiPureBytes": 10422,
+          "domReadOnlySha256": "db7e875229288533b2b34a6240bb55097ee88c6da7f8715edc1a6afd2fbda47b",
+          "healthObjectSourceSha256": "84ecf4aec2d9aea397503248335a3ee168ca9e3ec56ad47a635e7ac6990d326c"
+        },
+        "preflight": [
+          {
+            "label": "Frozen HTML hash",
+            "passed": true
+          },
+          {
+            "label": "Exact original model and actual pure/DOM source blocks",
+            "passed": true
+          },
+          {
+            "label": "Independent health text matches original static extraction",
+            "passed": true
+          },
+          {
+            "label": "Actual DOM source calls the evaluated projection, UI reducer and adapter",
+            "passed": true
+          },
+          {
+            "label": "Full inline script parses without executing its DOM body",
+            "passed": true
+          }
+        ],
+        "groups": [
+          {
+            "id": "K01",
+            "name": "Known current state, five reading axes and absent information",
+            "checks": [
+              {
+                "label": "WF02 opens K with its unchanged qualitative initial world",
+                "passed": true
+              },
+              {
+                "label": "All five axes preserve missing evidence instead of inventing measurements",
+                "passed": true
+              },
+              {
+                "label": "Projection does not disclose unrelated internal data or preparation candidate identity",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "K02",
+            "name": "Reading, scale and independent health text preserve the current world and draft",
+            "checks": [
+              {
+                "label": "Axis, evidence, result and scale reading do not replace the pending rest",
+                "passed": true
+              },
+              {
+                "label": "All three health stages reproduce independent authored text without entering player state",
+                "passed": true
+              },
+              {
+                "label": "Unlisted UI choices leave UI selections unchanged",
+                "passed": true
+              },
+              {
+                "label": "Returned projection and research rows are detached from source state and source text",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "K03",
+            "name": "Rest review, cancellation, actual result and duplicate input",
+            "checks": [
+              {
+                "label": "Opening and cancelling review consumes no time or resources",
+                "passed": true
+              },
+              {
+                "label": "Confirmation changes only elapsed time, authored burden and its receipt",
+                "passed": true
+              },
+              {
+                "label": "Old or current repeated confirmation cannot reapply a completed draft",
+                "passed": true
+              },
+              {
+                "label": "A deliberately opened new rest is separate, and later cancellation cannot undo actual history",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "K04",
+            "name": "Current conditions and other pending intents guard the supported rest",
+            "checks": [
+              {
+                "label": "Phase, owner screen, place and journey are rechecked for opening and confirmation",
+                "passed": true
+              },
+              {
+                "label": "The presentation adapter also rejects an ended-world snapshot",
+                "passed": false,
+                "error": "Expected values to be strictly equal:\n\ntrue !== false\n"
+              }
+            ],
+            "passed": false,
+            "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at /workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs:228:12\n    at check (/workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs:95:11)\n    at /workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs:226:3\n    at group (/workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs:98:8)\n    at Object.<anonymous> (/workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs:208:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)"
+          },
+          {
+            "id": "K05",
+            "name": "Clock, observation evidence and selected past results remain distinct",
+            "checks": [
+              {
+                "label": "Rest uses its own actual receipt time while source observations retain their dates",
+                "passed": true
+              },
+              {
+                "label": "A later-clock projection snapshot does not pretend all evidence was just observed",
+                "passed": true
+              },
+              {
+                "label": "Reading an earlier result preserves its exact receipt and the current rest draft",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "K06",
+            "name": "Three-event adapter, stale input and external scenario restart",
+            "checks": [
+              {
+                "label": "Unlisted world actions and malformed epochs cannot reach the original reducer",
+                "passed": true
+              },
+              {
+                "label": "Accepted input is narrowed to its event type; arbitrary effects are discarded",
+                "passed": true
+              },
+              {
+                "label": "A confirmation captured before cancellation cannot target a replacement draft",
+                "passed": true
+              },
+              {
+                "label": "Scenario restart preserves scale and changes epoch while removing prior draft and result state",
+                "passed": true
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "executionBoundary": {
+          "originalAndUiPure": true,
+          "domInitialization": 0,
+          "domDispatcher": 0,
+          "browser": 0,
+          "render": 0,
+          "screenshot": 0,
+          "keyboardOrFocus": 0,
+          "device": 0,
+          "participant": 0,
+          "externalNetwork": 0,
+          "llm": 0
+        },
+        "limits": [
+          "Six finite contract groups do not accept all 15 K requirements or five responsibilities.",
+          "A small harness uses the same call order as the source DOM dispatcher; the actual DOM dispatcher is not executed.",
+          "Condition and projection snapshots are diagnostic test inputs, not additional playable events or health effects.",
+          "The source-only DOM wiring checks do not establish rendering, focus, input, assistive technology, reflow, or device behavior.",
+          "No earlier all-model test suite was rerun or added to this count."
+        ],
+        "summary": {
+          "groups": 6,
+          "passedGroups": 5,
+          "namedChecks": 20,
+          "passedChecks": 19,
+          "preflightChecks": 5
+        },
+        "passed": false
+      },
+      {
+        "artifact": "DK01 / R10-8.6",
+        "date": "2026-12-06",
+        "timezone": "Asia/Seoul",
+        "baselineCommit": "75d087dd7605831adc787f19a4d001a8986aeaaa",
+        "method": "Exact inline original model and actual UI pure factory evaluated in an isolated JavaScript VM. DOM block was only read as text; no DOM substitute was constructed.",
+        "node": "v24.22.3",
+        "selectedGroup": "K04",
+        "harness": {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check.cjs",
+          "sha256": "58f212af4920655d960fbab15838ecfcb100bed0c70aceace81a0b273be52e27"
+        },
+        "input": {
+          "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/personal-state.html",
+          "bytes": 73847,
+          "sha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381"
+        },
+        "source": {
+          "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+          "originalModelCodepoints": 24093,
+          "originalModelBytes": 29140,
+          "uiPureSha256": "543b8631d78e31453b8d57bad8a1ece24b9baceb981a7b4b6b37bae67fd0e5fc",
+          "uiPureBytes": 10422,
+          "domReadOnlySha256": "db7e875229288533b2b34a6240bb55097ee88c6da7f8715edc1a6afd2fbda47b",
+          "healthObjectSourceSha256": "84ecf4aec2d9aea397503248335a3ee168ca9e3ec56ad47a635e7ac6990d326c"
+        },
+        "preflight": [
+          {
+            "label": "Frozen HTML hash",
+            "passed": true
+          },
+          {
+            "label": "Exact original model and actual pure/DOM source blocks",
+            "passed": true
+          },
+          {
+            "label": "Independent health text matches original static extraction",
+            "passed": true
+          },
+          {
+            "label": "Actual DOM source calls the evaluated projection, UI reducer and adapter",
+            "passed": true
+          },
+          {
+            "label": "Full inline script parses without executing its DOM body",
+            "passed": true
+          }
+        ],
+        "groups": [
+          {
+            "id": "K04",
+            "name": "Current conditions and other pending intents guard the supported rest",
+            "checks": [
+              {
+                "label": "Phase, owner screen, place and journey are rechecked for opening and confirmation",
+                "passed": true
+              },
+              {
+                "label": "The actual ended fixture rejects rest on its ended phase",
+                "passed": true
+              },
+              {
+                "label": "A real original travel draft survives reading K and cannot become a rest confirmation",
+                "passed": true
+              },
+              {
+                "label": "Unchanged original model permits the same rest draft across L and K",
+                "passed": true
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "executionBoundary": {
+          "originalAndUiPure": true,
+          "domInitialization": 0,
+          "domDispatcher": 0,
+          "browser": 0,
+          "render": 0,
+          "screenshot": 0,
+          "keyboardOrFocus": 0,
+          "device": 0,
+          "participant": 0,
+          "externalNetwork": 0,
+          "llm": 0
+        },
+        "limits": [
+          "Six finite contract groups do not accept all 15 K requirements or five responsibilities.",
+          "A small harness uses the same call order as the source DOM dispatcher; the actual DOM dispatcher is not executed.",
+          "Condition and projection snapshots are diagnostic test inputs, not additional playable events or health effects.",
+          "The source-only DOM wiring checks do not establish rendering, focus, input, assistive technology, reflow, or device behavior.",
+          "No earlier all-model test suite was rerun or added to this count."
+        ],
+        "summary": {
+          "groups": 1,
+          "passedGroups": 1,
+          "namedChecks": 4,
+          "passedChecks": 4,
+          "preflightChecks": 5
+        },
+        "passed": true
+      }
+    ],
+    "staticAuthoringReport": {
+      "artifact": "DK01 / R10-8.6",
+      "date": "2026-12-06",
+      "scope": "Static source and parse-only checks. No original model, new pure UI, DOM or browser was evaluated.",
+      "html": {
+        "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/personal-state.html",
+        "bytes": 73847,
+        "sha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381",
+        "gitBlobSha1": "34ace0c4690b99201a1267f5d2c6e39ef707b19f"
+      },
+      "originalModel": {
+        "codepoints": 24093,
+        "bytes": 29140,
+        "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152"
+      },
+      "healthCase": {
+        "bytes": 2114,
+        "sha256": "84ecf4aec2d9aea397503248335a3ee168ca9e3ec56ad47a635e7ac6990d326c",
+        "steps": 3
+      },
+      "uiPure": {
+        "bytes": 10422,
+        "sha256": "543b8631d78e31453b8d57bad8a1ece24b9baceb981a7b4b6b37bae67fd0e5fc",
+        "factory": "personalStateUiModel",
+        "methods": [
+          "initialWorld",
+          "initialUi",
+          "reduceUi",
+          "project",
+          "toModelEvent",
+          "researchView"
+        ]
+      },
+      "dom": {
+        "bytes": 15524,
+        "sha256": "db7e875229288533b2b34a6240bb55097ee88c6da7f8715edc1a6afd2fbda47b",
+        "sourceReadOnly": true
+      },
+      "checks": [
+        {
+          "id": "S01",
+          "name": "one inline script and one inline style",
+          "passed": true
+        },
+        {
+          "id": "S02",
+          "name": "static source IDs are unique",
+          "passed": true,
+          "staticIdCount": 17
+        },
+        {
+          "id": "S03",
+          "name": "no external runtime resource attributes",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S04",
+          "name": "no external CSS import or URL",
+          "passed": true
+        },
+        {
+          "id": "S05",
+          "name": "no network persistence or wall timer tokens",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S06",
+          "name": "exact unchanged original wireframeModel source inline",
+          "passed": true,
+          "codepoints": 24093,
+          "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152"
+        },
+        {
+          "id": "S07",
+          "name": "exact independent original health case JSON object",
+          "passed": true,
+          "sha256": "84ecf4aec2d9aea397503248335a3ee168ca9e3ec56ad47a635e7ac6990d326c",
+          "steps": 3
+        },
+        {
+          "id": "S08",
+          "name": "exact actual pure UI and DOM source blocks inline",
+          "passed": true,
+          "pureSha256": "543b8631d78e31453b8d57bad8a1ece24b9baceb981a7b4b6b37bae67fd0e5fc",
+          "domSha256": "db7e875229288533b2b34a6240bb55097ee88c6da7f8715edc1a6afd2fbda47b"
+        },
+        {
+          "id": "S09",
+          "name": "pure UI contains no DOM API tokens",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S10",
+          "name": "DOM source reads projected data rather than raw world/setup fields",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S11",
+          "name": "four scales and no inline event handler attributes",
+          "passed": true
+        },
+        {
+          "id": "S12",
+          "name": "complete inline script parses without execution",
+          "passed": true,
+          "exitCode": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true,
+      "notExecuted": [
+        "original model evaluation",
+        "pure UI evaluation",
+        "DOM initialization/dispatcher/render",
+        "browser or screenshot",
+        "keyboard/focus/assistive technology",
+        "Windows/macOS device",
+        "participant testing"
+      ],
+      "limits": [
+        "Static IDs do not establish dynamically created node uniqueness.",
+        "Token checks do not establish runtime security or behavior.",
+        "Authored scale/reflow CSS does not establish actual viewport/DPI usability."
+      ]
+    },
+    "staticReportScopeNote": "The authoring agent static report says pure code was not executed by that agent. The separately recorded scope-audit agent executed the two bounded pure runs above. Counts are not combined.",
+    "counting": "Final unique22 named contracts in6groups, from two pure runs totaling24 named executions (one harness-expectation failure). Static12 include syntax check. Five preflight assertions per executed run and the three authored health stages are not added as distinct behavioral contracts.",
+    "firstFailure": "Contradictory phase=active/world.ended=true snapshot expected an extra guard absent from original contract. Corrected checker uses actual original ended fixture7. Only K04 rerun; HTML/model unchanged.",
+    "preparationIncidents": [
+      "Temporary executor transport reconnect before pure execution; recovered without artifact loss.",
+      "Static extraction marker mismatch before pure execution; corrected against observed original boundaries."
+    ],
+    "documentReview": {
+      "id": "DK01-document-280-final-scope-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "reviewedDocument": {
+        "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/280-r10-desktop-personal-state-detailed-design.md",
+        "bytes": 19392,
+        "sha256": "55e863549ee5a288d4b7d68a7d34007064c2feeb050d310da08fd6327540c87b",
+        "gitBlobSha1": "9bbcdc5517a7d782fe0aa52a68ee6ce03e8caf29"
+      },
+      "scope": "One full read of doc 280 compared with the existing frozen HTML audit and pure/static reports; after parent edits, only three corrected phrases and final document bytes/hash were checked. No model, DOM, browser, render or test rerun.",
+      "evidenceReports": [
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_contract_check.json",
+          "sha256": "0547f1c2bfe6de69cfd47842a31e9795b1a41a04c021ad20ba2a71219b911f8f"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/personal_state_html_static_check.json",
+          "sha256": "f10136a61c9bf13b04be6624b311c9a6d1c71ae56cd08d98325e7a8cf99f56a0"
+        }
+      ],
+      "matchedFacts": {
+        "htmlBytes": 73847,
+        "htmlSha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381",
+        "originalModelCodepoints": 24093,
+        "originalModelBytes": 29140,
+        "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "healthRawJsonBytes": 2114,
+        "healthIndependentCases": 1,
+        "healthReadingStages": 3,
+        "pureGroups": 6,
+        "uniqueNamedContractChecks": 22,
+        "staticChecksIncludingSyntax": 12,
+        "initialRunPassedChecks": 19,
+        "initialRunExecutedChecks": 20,
+        "targetedK04PassedChecks": 4,
+        "targetedK04ExecutedChecks": 4,
+        "totalNamedCheckExecutions": 24,
+        "modelOrHtmlChangesDuringAudit": 0,
+        "currentAndIndependentResearchStateSeparated": true,
+        "currentClockAndRecordedObservationTimesSeparated": true,
+        "noWholeKAcceptanceClaim": true,
+        "noDomBrowserRendererDeviceOrParticipantExecutionClaim": true
+      },
+      "resolvedWordingNotes": [
+        {
+          "section": "7.1",
+          "finding": "DOM text was extracted for reading; it was excluded from execution, not extraction.",
+          "resolution": "Changed 추출 대상 to 실행 대상."
+        },
+        {
+          "section": "7.2",
+          "finding": "The health example is one authored case with three stages, not three authored cases.",
+          "resolution": "Changed to 작성 자료 한 건의 세 단계."
+        },
+        {
+          "section": "3.2",
+          "finding": "Cancelling a later draft preserves the current actual state, rather than necessarily the initial state.",
+          "resolution": "Changed to 현재 실제 상태와 이전 실제 결과 유지."
+        }
+      ],
+      "finalPhraseChecks": [
+        {
+          "id": "cancel_preserves_current_state",
+          "present": true,
+          "text": "| 검토 취소 | 현재 실제 상태와 이전 실제 결과 유지 |"
+        },
+        {
+          "id": "one_independent_case_three_stages",
+          "present": true,
+          "text": "독립 건강 자료는 작성 자료 한 건의 세 단계이며"
+        },
+        {
+          "id": "dom_excluded_from_execution",
+          "present": true,
+          "text": "DOM 초기화·디스패처·렌더는 실행 대상에서 제외"
+        }
+      ],
+      "blockingErrors": [],
+      "remainingNotes": [],
+      "newExecutionCount": 0,
+      "newResearch": false,
+      "repositoryModifiedByReviewer": false,
+      "passed": true
+    },
+    "notPerformed": [
+      "DOM initialization/dispatcher",
+      "browser/render/screenshot",
+      "keyboard/focus/assistive technology",
+      "Windows/macOS devices",
+      "participant evaluation",
+      "real LLM inference/accuracy/latency/memory",
+      "cross-HTML integration",
+      "full359-requirement acceptance"
+    ],
+    "browserBoundary": "Prior explicit browser/DOM/render/screenshot rejection respected. No alternate renderer/hosting/CI/browser route used.",
+    "priorEvidence": "Earlier standalone or all-model results are not rerun or credited to this HTML."
+  },
+  "reproducibility": {
+    "purpose": "Archive the exact actual checker sources and execution evidence, including the failed first harness. This is not a new execution or permission to run DOM/browser work.",
+    "nodeUsed": "v24.22.3",
+    "archivedCheckers": [
+      {
+        "originalScratchFilename": "personal_state_contract_check_attempt_1.cjs",
+        "bytes": 20542,
+        "sha256": "8688aa9bbce7f88c80ba138158455fdcf08e4bc5a58a5233f3c2b9430a22083d",
+        "utf8Source": "/* DK01 finite pure-only contract check. DOM code is read, never evaluated. */\n'use strict';\nconst fs = require('node:fs');\nconst path = require('node:path');\nconst crypto = require('node:crypto');\nconst vm = require('node:vm');\nconst assert = require('node:assert/strict');\nconst root = '/workspace/scratch/a13d002fbb0e';\nconst htmlPath = process.argv[2] || path.join(root, 'servive-game-project/docs/research-prototypes/r10-desktop/personal-state.html');\nconst outputPath = process.argv[3] || path.join(root, 'personal_state_contract_check_attempt_1.json');\nconst expectedHtml = '878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381';\nconst digest = value => crypto.createHash('sha256').update(value).digest('hex');\nconst plain = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));\nconst htmlBytes = fs.readFileSync(htmlPath);\nconst html = htmlBytes.toString('utf8');\nfunction block(label) {\n  const begin = '/* BEGIN_PERSONAL_STATE_' + label + ' */\\n';\n  const end = '\\n/* END_PERSONAL_STATE_' + label + ' */';\n  const start = html.indexOf(begin);\n  assert.notEqual(start, -1, 'missing begin marker ' + label);\n  const finish = html.indexOf(end, start + begin.length);\n  assert.notEqual(finish, -1, 'missing end marker ' + label);\n  return html.slice(start + begin.length, finish);\n}\nconst original = block('ORIGINAL_MODEL');\nconst healthBlock = block('HEALTH_CASE');\nconst uiPure = block('UI_PURE');\nconst dom = block('DOM');\nconst health = JSON.parse(healthBlock.slice('const PERSONAL_STATE_HEALTH_CASE = '.length, -1));\nconst report = {\n  artifact:'DK01 / R10-8.6', date:'2026-12-06', timezone:'Asia/Seoul',\n  baselineCommit:'75d087dd7605831adc787f19a4d001a8986aeaaa',\n  method:'Exact inline original model and actual UI pure factory evaluated in an isolated JavaScript VM. DOM block was only read as text; no DOM substitute was constructed.',\n  node:process.version,\n  input:{path:htmlPath, bytes:htmlBytes.length, sha256:digest(htmlBytes)},\n  source:{originalModelSha256:digest(original), originalModelCodepoints:[...original].length, originalModelBytes:Buffer.byteLength(original), uiPureSha256:digest(uiPure), uiPureBytes:Buffer.byteLength(uiPure), domReadOnlySha256:digest(dom), healthObjectSourceSha256:digest(healthBlock.slice('const PERSONAL_STATE_HEALTH_CASE = '.length, -1))},\n  preflight:[], groups:[],\n  executionBoundary:{originalAndUiPure:true, domInitialization:0, domDispatcher:0, browser:0, render:0, screenshot:0, keyboardOrFocus:0, device:0, participant:0, externalNetwork:0, llm:0},\n  limits:[\n    'Six finite contract groups do not accept all 15 K requirements or five responsibilities.',\n    'A small harness uses the same call order as the source DOM dispatcher; the actual DOM dispatcher is not executed.',\n    'Condition and projection snapshots are diagnostic test inputs, not additional playable events or health effects.',\n    'The source-only DOM wiring checks do not establish rendering, focus, input, assistive technology, reflow, or device behavior.',\n    'No earlier all-model test suite was rerun or added to this count.'\n  ]\n};\nfunction preflight(label, fn) {\n  try { fn(); report.preflight.push({label,passed:true}); }\n  catch (error) { report.preflight.push({label,passed:false,error:error.message}); throw error; }\n}\nlet M, U;\ntry {\n  preflight('Frozen HTML hash', () => assert.equal(digest(htmlBytes), expectedHtml));\n  preflight('Exact original model and actual pure/DOM source blocks', () => {\n    assert.equal(original, fs.readFileSync(path.join(root,'personal_state_original_model.js'),'utf8'));\n    assert.equal(uiPure, fs.readFileSync(path.join(root,'personal_state_ui_pure.js'),'utf8'));\n    assert.equal(dom, fs.readFileSync(path.join(root,'personal_state_ui_dom.js'),'utf8'));\n    assert.equal(digest(original), '14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152');\n    assert.equal([...original].length, 24093);\n  });\n  preflight('Independent health text matches original static extraction', () => {\n    assert.deepEqual(health, JSON.parse(fs.readFileSync(path.join(root,'personal_state_original_health_example.json'),'utf8')));\n    assert.equal(health.steps.length,3);\n  });\n  preflight('Actual DOM source calls the evaluated projection, UI reducer and adapter', () => {\n    for (const token of [\n      'const U = personalStateUiModel(M, PERSONAL_STATE_HEALTH_CASE);',\n      'let state = U.initialWorld();', 'let view = U.project(state, ui);',\n      'const action = U.toModelEvent(view, ui, raw);', 'state = M.reduce(state, action);',\n      \"ui = U.reduceUi(ui, {type:'worldChanged'\",\n      \"ui = U.reduceUi(ui, {type:'researchStep'\", 'const r = U.researchView(ui);'\n    ]) assert.ok(dom.includes(token), token);\n    assert.equal((dom.match(/M\\.reduce\\(/g) || []).length,1);\n    assert.ok(!/\\b(?:document|window|requestAnimationFrame|setTimeout|setInterval|fetch|XMLHttpRequest)\\b/.test(uiPure));\n  });\n  preflight('Full inline script parses without executing its DOM body', () => {\n    const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];\n    assert.equal(scripts.length,1);\n    new vm.Script(scripts[0][1], {filename:'DK01-full-inline-parse-only.js'});\n  });\n  const context = vm.createContext(Object.create(null), {codeGeneration:{strings:false,wasm:false}});\n  const evaluated = original + '\\n' + healthBlock + '\\n' + uiPure + '\\n' +\n    'globalThis.__DK01 = (() => { const M = wireframeModel(); return {M, U:personalStateUiModel(M, PERSONAL_STATE_HEALTH_CASE)}; })();';\n  new vm.Script(evaluated, {filename:'DK01-exact-pure-extraction.js'}).runInContext(context,{timeout:1000});\n  M=context.__DK01.M; U=context.__DK01.U;\n} catch (error) {\n  report.passed=false; report.preflightError=error.stack;\n  fs.writeFileSync(outputPath, JSON.stringify(report,null,2)+'\\n');\n  console.log(JSON.stringify({passed:false,stage:'preflight',output:outputPath,error:error.message}));\n  process.exit(1);\n}\nfunction group(id, name, fn) {\n  const item={id,name,checks:[]}; report.groups.push(item);\n  const check=(label, action)=>{\n    try { action(); item.checks.push({label,passed:true}); }\n    catch(error) { item.checks.push({label,passed:false,error:error.message}); throw error; }\n  };\n  try {fn(check); item.passed=true;} catch(error) {item.passed=false; item.error=error.stack;}\n}\nconst eq=(a,b)=>assert.deepEqual(plain(a),plain(b));\nconst fresh=()=>({state:U.initialWorld(),ui:U.initialUi()});\nfunction apply(e,input) {\n  const before=U.project(e.state,e.ui);\n  const action=U.toModelEvent(before,e.ui,input);\n  if(!action) return null;\n  e.state=M.reduce(e.state,action);\n  const after=U.project(e.state,e.ui);\n  const newReceipt=after.receipts.length>before.receipts.length?after.receipts[after.receipts.length-1]:null;\n  e.ui=U.reduceUi(e.ui,{type:'worldChanged',...(newReceipt?{newReceiptId:newReceipt.id}:{})});\n  return action;\n}\nfunction action(e,type,extra={}) {return apply(e,{type,epoch:e.ui.epoch,...extra});}\nfunction rest(e) {action(e,'restDraft'); action(e,'confirm');}\n\ngroup('K01','Known current state, five reading axes and absent information', check=>{\n  const e=fresh(); const v=U.project(e.state,e.ui);\n  check('WF02 opens K with its unchanged qualitative initial world',()=>{\n    eq({fixture:e.state.fixture,layout:e.state.layout,grouping:e.state.grouping,screen:v.screen,time:v.time,place:v.placeLabel,water:v.waterNeed,fatigue:v.fatigue,mass:v.bagMass,receipts:v.receipts.length,canDraft:v.rest.canDraft},\n      {fixture:2,layout:'A',grouping:'balanced',screen:'K',time:'08:40',place:'임시 거처',water:'갈증',fatigue:'피로',mass:'2.34 kg',receipts:0,canDraft:true});\n    assert.ok(v.waterPresence.includes('300mL')); assert.ok(v.waterPresence.includes('이용 조건 미평가'));\n    assert.equal(e.state.world.actor,undefined);\n  });\n  check('All five axes preserve missing evidence instead of inventing measurements',()=>{\n    const expected={state:'필요와 활동 부담',health:'건강·증상·기능의 관측',ability:'생활 배경·명시 숙련·과제 조건',psych:'정서·인지의 주관적 표현',rest:'휴식 자리와 남은 필요'};\n    for(const [axis,title] of Object.entries(expected)) {\n      const x=U.project(e.state,U.reduceUi(e.ui,{type:'axis',value:axis}));\n      assert.equal(x.axisTitle,title); assert.ok(x.axisRows.length>=3);\n    }\n    const stateRows=v.axisRows; assert.ok(stateRows[0].basis.includes('시각 미기록'));\n    const healthRows=U.project(e.state,{...e.ui,axis:'health'}).axisRows;\n    assert.equal(healthRows.find(r=>r.label==='원인·진단').value,'미확인');\n    assert.equal(healthRows.find(r=>r.label==='추가 증상·노출·사용 이력').value,'이 상황에 별도 확인 기록 없음');\n    const ability=U.project(e.state,{...e.ui,axis:'ability'});\n    assert.equal(ability.axisRows[0].value,'이 상황에 명시된 자료 없음');\n    assert.ok(ability.axisRows.at(-1).basis.includes('안전 한계 측정값이 아닙니다'));\n  });\n  check('Projection does not disclose unrelated internal data or preparation candidate identity',()=>{\n    const injected=plain(e.state);\n    injected.setup.actor='CANARY_PREPARATION_CANDIDATE';\n    injected.world.hiddenFuture='CANARY_UNKNOWN_FUTURE';\n    injected.world.reports[0].privateTruth='CANARY_REPORT_PRIVATE';\n    injected.world.observations[0].privateTruth='CANARY_OBSERVATION_PRIVATE';\n    for(const axis of ['state','health','ability','psych','rest']) {\n      const visible=JSON.stringify(U.project(injected,{...e.ui,axis}));\n      assert.ok(!visible.includes('CANARY_'));\n    }\n  });\n});\n\ngroup('K02','Reading, scale and independent health text preserve the current world and draft',check=>{\n  const e=fresh(); action(e,'restDraft');\n  const beforeState=plain(e.state); const beforeEpoch=e.ui.epoch;\n  check('Axis, evidence, result and scale reading do not replace the pending rest',()=>{\n    const events=[{type:'axis',value:'health'},{type:'axis',value:'ability'},{type:'panel',value:'resources'},{type:'panel',value:'information'},{type:'panel',value:'history'},{type:'receipt',id:999},{type:'scale',value:125},{type:'scale',value:200}];\n    for(const event of events) {e.ui=U.reduceUi(e.ui,event); U.project(e.state,e.ui);}\n    eq(e.state,beforeState); assert.equal(e.ui.epoch,beforeEpoch); assert.equal(e.state.draft.kind,'rest');\n    assert.equal(e.ui.textScale,200);\n  });\n  check('All three health stages reproduce independent authored text without entering player state',()=>{\n    for(let i=0;i<3;i++) {\n      e.ui=U.reduceUi(e.ui,{type:'researchStep',value:i});\n      const r=U.researchView(e.ui);\n      eq({stage:r.stage,rows:r.rows},{stage:health.steps[i][0],rows:health.steps[i][1]});\n      eq(e.state,beforeState); assert.equal(e.ui.epoch,beforeEpoch);\n      assert.ok(!JSON.stringify(e.state.world).includes('작성 시점 A'));\n    }\n  });\n  check('Unlisted UI choices leave UI selections unchanged',()=>{\n    const before=plain(e.ui);\n    for(const event of [{type:'axis',value:'diagnosis'},{type:'panel',value:'unknown'},{type:'scale',value:300},{type:'researchStep',value:3},{type:'researchStep',value:-1},{type:'receipt',id:-1}]) e.ui=U.reduceUi(e.ui,event);\n    eq(e.ui,before);\n  });\n  check('Returned projection and research rows are detached from source state and source text',()=>{\n    const v=U.project(e.state,e.ui); const r=U.researchView(e.ui);\n    v.items[0].name='CANARY_OUTPUT_WRITE'; v.observations[0].text='CANARY_OUTPUT_WRITE'; v.axisRows[0].value='CANARY_OUTPUT_WRITE'; r.rows[0][1]='CANARY_OUTPUT_WRITE';\n    eq(e.state,beforeState); assert.ok(!JSON.stringify(U.researchView(e.ui)).includes('CANARY_OUTPUT_WRITE'));\n    assert.ok(!JSON.stringify(U.project(e.state,e.ui)).includes('CANARY_OUTPUT_WRITE'));\n  });\n});\n\ngroup('K03','Rest review, cancellation, actual result and duplicate input',check=>{\n  const e=fresh(); const initialWorld=plain(e.state.world);\n  check('Opening and cancelling review consumes no time or resources',()=>{\n    eq(action(e,'restDraft'),{type:'restDraft'}); eq(e.state.world,initialWorld); assert.equal(e.state.draft.kind,'rest');\n    eq(action(e,'cancel'),{type:'cancel'}); eq(e.state.world,initialWorld); assert.equal(e.state.draft,null);\n  });\n  action(e,'restDraft'); const confirmInput={type:'confirm',epoch:e.ui.epoch};\n  check('Confirmation changes only elapsed time, authored burden and its receipt',()=>{\n    eq(apply(e,confirmInput),{type:'confirm'});\n    const changed=Object.keys(initialWorld).filter(key=>JSON.stringify(initialWorld[key])!==JSON.stringify(e.state.world[key])).sort();\n    eq(changed,['fatigue','minutes','receipts']);\n    eq({minutes:e.state.world.minutes,fatigue:e.state.world.fatigue,water:e.state.world.waterNeed,draft:e.state.draft},{minutes:540,fatigue:'부담 완화 관측',water:'갈증',draft:null});\n    eq(e.state.world.receipts,[{kind:'실제 휴식 예시',text:'20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.',at:'09:00',id:1}]);\n    assert.equal(e.ui.selectedReceiptId,1);\n  });\n  check('Old or current repeated confirmation cannot reapply a completed draft',()=>{\n    const done=plain(e.state);\n    assert.equal(apply(e,confirmInput),null); assert.equal(action(e,'confirm'),null); assert.equal(action(e,'cancel'),null);\n    eq(e.state,done);\n    const direct=M.reduce(e.state,{type:'confirm'}); eq(direct.world,done.world);\n  });\n  check('A deliberately opened new rest is separate, and later cancellation cannot undo actual history',()=>{\n    rest(e); assert.equal(e.state.world.minutes,560); assert.equal(e.state.world.receipts.length,2);\n    const actual=plain(e.state.world); action(e,'restDraft'); action(e,'cancel'); eq(e.state.world,actual);\n  });\n});\n\ngroup('K04','Current conditions and other pending intents guard the supported rest',check=>{\n  const conditions=[\n    ['preparation',s=>{s.phase='pre';}],\n    ['other screen',s=>{s.screen='N';}],\n    ['other place',s=>{s.world.place='공동시설';}],\n    ['moving',s=>{s.world.journey='moving';}],\n    ['interrupted',s=>{s.world.journey='interrupted';}]\n  ];\n  check('Phase, owner screen, place and journey are rechecked for opening and confirmation',()=>{\n    for(const [name,mutate] of conditions) {\n      const e=fresh(); mutate(e.state);\n      const before=plain(e.state.world); let v=U.project(e.state,e.ui);\n      assert.equal(v.rest.canDraft,false,name); assert.ok(v.rest.conditionReason,name); assert.equal(U.toModelEvent(v,e.ui,{type:'restDraft',epoch:e.ui.epoch}),null,name);\n      e.state.draft={kind:'rest',screen:'K'}; v=U.project(e.state,e.ui);\n      assert.equal(v.rest.canConfirm,false,name); assert.equal(U.toModelEvent(v,e.ui,{type:'confirm',epoch:e.ui.epoch}),null,name);\n      eq(M.reduce(e.state,{type:'confirm'}).world,before);\n    }\n  });\n  check('The presentation adapter also rejects an ended-world snapshot',()=>{\n    const e=fresh(); e.state.world.ended=true;\n    assert.equal(U.project(e.state,e.ui).rest.canDraft,false);\n    assert.equal(action(e,'restDraft'),null);\n  });\n  check('A real original travel draft survives reading K and cannot become a rest confirmation',()=>{\n    const e=fresh(); e.state=M.reduce(e.state,{type:'nav',screen:'M'}); e.state=M.reduce(e.state,{type:'travelDraft'}); e.state=M.reduce(e.state,{type:'nav',screen:'K'});\n    assert.equal(e.state.draft.kind,'travel'); const before=plain(e.state);\n    const v=U.project(e.state,e.ui); assert.equal(v.rest.draftConflict,true);\n    for(const type of ['restDraft','confirm','cancel']) assert.equal(U.toModelEvent(v,e.ui,{type,epoch:e.ui.epoch}),null);\n    const refused=M.reduce(e.state,{type:'restDraft'}); eq(refused.world,before.world); eq(refused.draft,before.draft);\n  });\n  check('Unchanged original model permits the same rest draft across L and K',()=>{\n    for(const [from,to] of [['L','K'],['K','L']]) {\n      let state=M.initial(2,'A','L','balanced'); state=M.reduce(state,{type:'nav',screen:from}); state=M.reduce(state,{type:'restDraft'});\n      const draft=plain(state.draft); state=M.reduce(state,{type:'nav',screen:to}); eq(state.draft,draft);\n      state=M.reduce(state,{type:'confirm'}); assert.equal(state.world.minutes,540); assert.equal(state.world.receipts.length,1);\n    }\n  });\n});\n\ngroup('K05','Clock, observation evidence and selected past results remain distinct',check=>{\n  const e=fresh(); rest(e);\n  check('Rest uses its own actual receipt time while source observations retain their dates',()=>{\n    const v=U.project(e.state,e.ui);\n    assert.equal(v.time,'09:00'); assert.ok(v.axisRows.find(r=>r.label==='활동 부담').basis.startsWith('09:00 · 실제 휴식 결과'));\n    assert.ok(v.axisRows.find(r=>r.label==='수분 필요').basis.includes('시각 미기록'));\n    assert.equal(v.observations[0].at,'08:40'); eq(v.reports.map(r=>[r.origin,r.received]),[['07:20','07:45'],['시각 미상','08:05']]);\n  });\n  check('A later-clock projection snapshot does not pretend all evidence was just observed',()=>{\n    const later=plain(e.state); later.world.minutes=545;\n    const v=U.project(later,e.ui);\n    assert.equal(v.time,'09:05'); assert.ok(v.axisRows.find(r=>r.label==='활동 부담').basis.startsWith('09:00 ·'));\n    assert.equal(v.selectedReceipt.at,'09:00'); assert.equal(v.observations[0].at,'08:40');\n    assert.ok(v.axisRows.find(r=>r.label==='수분 필요').basis.includes('미기록'));\n  });\n  check('Reading an earlier result preserves its exact receipt and the current rest draft',()=>{\n    const first=plain(e.state.world.receipts[0]); rest(e); action(e,'restDraft');\n    const before=plain(e.state); e.ui=U.reduceUi(e.ui,{type:'receipt',id:first.id});\n    const v=U.project(e.state,e.ui); eq(v.selectedReceipt,first); assert.equal(v.latestReceiptId,2); assert.equal(v.time,'09:20');\n    eq(e.state,before); assert.equal(v.rest.draft.kind,'rest');\n    const direct=M.reduce(e.state,{type:'readReceipt'}); eq(direct.world,before.world); eq(direct.draft,before.draft);\n  });\n});\n\ngroup('K06','Three-event adapter, stale input and external scenario restart',check=>{\n  const e=fresh();\n  check('Unlisted world actions and malformed epochs cannot reach the original reducer',()=>{\n    const before=plain(e.state);\n    for(const type of ['consume','treat','sleep','nav','listenDraft','requestLLM','reset']) assert.equal(action(e,type),null,type);\n    for(const input of [null,{}, {type:'restDraft'}, {type:'restDraft',epoch:'0'}, {type:'restDraft',epoch:-1}, {type:'restDraft',epoch:0.5}, {type:'restDraft',epoch:1}]) assert.equal(apply(e,input),null);\n    eq(e.state,before);\n  });\n  check('Accepted input is narrowed to its event type; arbitrary effects are discarded',()=>{\n    const v=U.project(e.state,e.ui);\n    const mapped=U.toModelEvent(v,e.ui,{type:'restDraft',epoch:e.ui.epoch,minutes:9999,fatigue:'CANARY_EFFECT',diagnosis:'CANARY_EFFECT',script:'CANARY_EFFECT'});\n    eq(mapped,{type:'restDraft'}); eq(action(e,'restDraft'),{type:'restDraft'});\n  });\n  check('A confirmation captured before cancellation cannot target a replacement draft',()=>{\n    const stale={type:'confirm',epoch:e.ui.epoch}; action(e,'cancel'); action(e,'restDraft');\n    const before=plain(e.state); assert.equal(apply(e,stale),null); eq(e.state,before);\n    eq(action(e,'confirm'),{type:'confirm'}); assert.equal(e.state.world.minutes,540);\n  });\n  check('Scenario restart preserves scale and changes epoch while removing prior draft and result state',()=>{\n    e.ui=U.reduceUi(e.ui,{type:'scale',value:150}); action(e,'restDraft'); const stale={type:'confirm',epoch:e.ui.epoch}; const beforeEpoch=e.ui.epoch;\n    e.state=U.initialWorld(); e.ui=U.reduceUi(e.ui,{type:'reset'});\n    assert.equal(e.ui.textScale,150); assert.equal(e.ui.epoch,beforeEpoch+1); assert.equal(e.ui.selectedReceiptId,null);\n    assert.equal(e.state.world.minutes,520); assert.equal(e.state.world.receipts.length,0); assert.equal(e.state.draft,null);\n    assert.equal(apply(e,stale),null); assert.equal(U.project(e.state,e.ui).rest.canDraft,true);\n  });\n});\nreport.summary={groups:report.groups.length,passedGroups:report.groups.filter(g=>g.passed).length,namedChecks:report.groups.reduce((n,g)=>n+g.checks.length,0),passedChecks:report.groups.flatMap(g=>g.checks).filter(c=>c.passed).length,preflightChecks:report.preflight.length};\nreport.passed=report.groups.every(g=>g.passed)&&report.preflight.every(p=>p.passed);\nfs.writeFileSync(outputPath,JSON.stringify(report,null,2)+'\\n');\nconsole.log(JSON.stringify({passed:report.passed,...report.summary,htmlSha256:report.input.sha256,output:outputPath}));\nif(!report.passed) process.exitCode=1;\n"
+      },
+      {
+        "originalScratchFilename": "personal_state_contract_check.cjs",
+        "bytes": 20857,
+        "sha256": "58f212af4920655d960fbab15838ecfcb100bed0c70aceace81a0b273be52e27",
+        "utf8Source": "/* DK01 finite pure-only contract check. DOM code is read, never evaluated. */\n'use strict';\nconst fs = require('node:fs');\nconst path = require('node:path');\nconst crypto = require('node:crypto');\nconst vm = require('node:vm');\nconst assert = require('node:assert/strict');\nconst root = '/workspace/scratch/a13d002fbb0e';\nconst htmlPath = process.argv[2] || path.join(root, 'servive-game-project/docs/research-prototypes/r10-desktop/personal-state.html');\nconst outputPath = process.argv[3] || path.join(root, 'personal_state_contract_check_attempt_2.json');\nconst selectedGroup = process.argv[4] || null;\nconst expectedHtml = '878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381';\nconst digest = value => crypto.createHash('sha256').update(value).digest('hex');\nconst plain = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));\nconst htmlBytes = fs.readFileSync(htmlPath);\nconst html = htmlBytes.toString('utf8');\nfunction block(label) {\n  const begin = '/* BEGIN_PERSONAL_STATE_' + label + ' */\\n';\n  const end = '\\n/* END_PERSONAL_STATE_' + label + ' */';\n  const start = html.indexOf(begin);\n  assert.notEqual(start, -1, 'missing begin marker ' + label);\n  const finish = html.indexOf(end, start + begin.length);\n  assert.notEqual(finish, -1, 'missing end marker ' + label);\n  return html.slice(start + begin.length, finish);\n}\nconst original = block('ORIGINAL_MODEL');\nconst healthBlock = block('HEALTH_CASE');\nconst uiPure = block('UI_PURE');\nconst dom = block('DOM');\nconst health = JSON.parse(healthBlock.slice('const PERSONAL_STATE_HEALTH_CASE = '.length, -1));\nconst report = {\n  artifact:'DK01 / R10-8.6', date:'2026-12-06', timezone:'Asia/Seoul',\n  baselineCommit:'75d087dd7605831adc787f19a4d001a8986aeaaa',\n  method:'Exact inline original model and actual UI pure factory evaluated in an isolated JavaScript VM. DOM block was only read as text; no DOM substitute was constructed.',\n  node:process.version, selectedGroup,\n  harness:{path:__filename,sha256:digest(fs.readFileSync(__filename))},\n  input:{path:htmlPath, bytes:htmlBytes.length, sha256:digest(htmlBytes)},\n  source:{originalModelSha256:digest(original), originalModelCodepoints:[...original].length, originalModelBytes:Buffer.byteLength(original), uiPureSha256:digest(uiPure), uiPureBytes:Buffer.byteLength(uiPure), domReadOnlySha256:digest(dom), healthObjectSourceSha256:digest(healthBlock.slice('const PERSONAL_STATE_HEALTH_CASE = '.length, -1))},\n  preflight:[], groups:[],\n  executionBoundary:{originalAndUiPure:true, domInitialization:0, domDispatcher:0, browser:0, render:0, screenshot:0, keyboardOrFocus:0, device:0, participant:0, externalNetwork:0, llm:0},\n  limits:[\n    'Six finite contract groups do not accept all 15 K requirements or five responsibilities.',\n    'A small harness uses the same call order as the source DOM dispatcher; the actual DOM dispatcher is not executed.',\n    'Condition and projection snapshots are diagnostic test inputs, not additional playable events or health effects.',\n    'The source-only DOM wiring checks do not establish rendering, focus, input, assistive technology, reflow, or device behavior.',\n    'No earlier all-model test suite was rerun or added to this count.'\n  ]\n};\nfunction preflight(label, fn) {\n  try { fn(); report.preflight.push({label,passed:true}); }\n  catch (error) { report.preflight.push({label,passed:false,error:error.message}); throw error; }\n}\nlet M, U;\ntry {\n  preflight('Frozen HTML hash', () => assert.equal(digest(htmlBytes), expectedHtml));\n  preflight('Exact original model and actual pure/DOM source blocks', () => {\n    assert.equal(original, fs.readFileSync(path.join(root,'personal_state_original_model.js'),'utf8'));\n    assert.equal(uiPure, fs.readFileSync(path.join(root,'personal_state_ui_pure.js'),'utf8'));\n    assert.equal(dom, fs.readFileSync(path.join(root,'personal_state_ui_dom.js'),'utf8'));\n    assert.equal(digest(original), '14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152');\n    assert.equal([...original].length, 24093);\n  });\n  preflight('Independent health text matches original static extraction', () => {\n    assert.deepEqual(health, JSON.parse(fs.readFileSync(path.join(root,'personal_state_original_health_example.json'),'utf8')));\n    assert.equal(health.steps.length,3);\n  });\n  preflight('Actual DOM source calls the evaluated projection, UI reducer and adapter', () => {\n    for (const token of [\n      'const U = personalStateUiModel(M, PERSONAL_STATE_HEALTH_CASE);',\n      'let state = U.initialWorld();', 'let view = U.project(state, ui);',\n      'const action = U.toModelEvent(view, ui, raw);', 'state = M.reduce(state, action);',\n      \"ui = U.reduceUi(ui, {type:'worldChanged'\",\n      \"ui = U.reduceUi(ui, {type:'researchStep'\", 'const r = U.researchView(ui);'\n    ]) assert.ok(dom.includes(token), token);\n    assert.equal((dom.match(/M\\.reduce\\(/g) || []).length,1);\n    assert.ok(!/\\b(?:document|window|requestAnimationFrame|setTimeout|setInterval|fetch|XMLHttpRequest)\\b/.test(uiPure));\n  });\n  preflight('Full inline script parses without executing its DOM body', () => {\n    const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)];\n    assert.equal(scripts.length,1);\n    new vm.Script(scripts[0][1], {filename:'DK01-full-inline-parse-only.js'});\n  });\n  const context = vm.createContext(Object.create(null), {codeGeneration:{strings:false,wasm:false}});\n  const evaluated = original + '\\n' + healthBlock + '\\n' + uiPure + '\\n' +\n    'globalThis.__DK01 = (() => { const M = wireframeModel(); return {M, U:personalStateUiModel(M, PERSONAL_STATE_HEALTH_CASE)}; })();';\n  new vm.Script(evaluated, {filename:'DK01-exact-pure-extraction.js'}).runInContext(context,{timeout:1000});\n  M=context.__DK01.M; U=context.__DK01.U;\n} catch (error) {\n  report.passed=false; report.preflightError=error.stack;\n  fs.writeFileSync(outputPath, JSON.stringify(report,null,2)+'\\n');\n  console.log(JSON.stringify({passed:false,stage:'preflight',output:outputPath,error:error.message}));\n  process.exit(1);\n}\nfunction group(id, name, fn) {\n  if(selectedGroup && id!==selectedGroup) return;\n  const item={id,name,checks:[]}; report.groups.push(item);\n  const check=(label, action)=>{\n    try { action(); item.checks.push({label,passed:true}); }\n    catch(error) { item.checks.push({label,passed:false,error:error.message}); throw error; }\n  };\n  try {fn(check); item.passed=true;} catch(error) {item.passed=false; item.error=error.stack;}\n}\nconst eq=(a,b)=>assert.deepEqual(plain(a),plain(b));\nconst fresh=()=>({state:U.initialWorld(),ui:U.initialUi()});\nfunction apply(e,input) {\n  const before=U.project(e.state,e.ui);\n  const action=U.toModelEvent(before,e.ui,input);\n  if(!action) return null;\n  e.state=M.reduce(e.state,action);\n  const after=U.project(e.state,e.ui);\n  const newReceipt=after.receipts.length>before.receipts.length?after.receipts[after.receipts.length-1]:null;\n  e.ui=U.reduceUi(e.ui,{type:'worldChanged',...(newReceipt?{newReceiptId:newReceipt.id}:{})});\n  return action;\n}\nfunction action(e,type,extra={}) {return apply(e,{type,epoch:e.ui.epoch,...extra});}\nfunction rest(e) {action(e,'restDraft'); action(e,'confirm');}\n\ngroup('K01','Known current state, five reading axes and absent information', check=>{\n  const e=fresh(); const v=U.project(e.state,e.ui);\n  check('WF02 opens K with its unchanged qualitative initial world',()=>{\n    eq({fixture:e.state.fixture,layout:e.state.layout,grouping:e.state.grouping,screen:v.screen,time:v.time,place:v.placeLabel,water:v.waterNeed,fatigue:v.fatigue,mass:v.bagMass,receipts:v.receipts.length,canDraft:v.rest.canDraft},\n      {fixture:2,layout:'A',grouping:'balanced',screen:'K',time:'08:40',place:'임시 거처',water:'갈증',fatigue:'피로',mass:'2.34 kg',receipts:0,canDraft:true});\n    assert.ok(v.waterPresence.includes('300mL')); assert.ok(v.waterPresence.includes('이용 조건 미평가'));\n    assert.equal(e.state.world.actor,undefined);\n  });\n  check('All five axes preserve missing evidence instead of inventing measurements',()=>{\n    const expected={state:'필요와 활동 부담',health:'건강·증상·기능의 관측',ability:'생활 배경·명시 숙련·과제 조건',psych:'정서·인지의 주관적 표현',rest:'휴식 자리와 남은 필요'};\n    for(const [axis,title] of Object.entries(expected)) {\n      const x=U.project(e.state,U.reduceUi(e.ui,{type:'axis',value:axis}));\n      assert.equal(x.axisTitle,title); assert.ok(x.axisRows.length>=3);\n    }\n    const stateRows=v.axisRows; assert.ok(stateRows[0].basis.includes('시각 미기록'));\n    const healthRows=U.project(e.state,{...e.ui,axis:'health'}).axisRows;\n    assert.equal(healthRows.find(r=>r.label==='원인·진단').value,'미확인');\n    assert.equal(healthRows.find(r=>r.label==='추가 증상·노출·사용 이력').value,'이 상황에 별도 확인 기록 없음');\n    const ability=U.project(e.state,{...e.ui,axis:'ability'});\n    assert.equal(ability.axisRows[0].value,'이 상황에 명시된 자료 없음');\n    assert.ok(ability.axisRows.at(-1).basis.includes('안전 한계 측정값이 아닙니다'));\n  });\n  check('Projection does not disclose unrelated internal data or preparation candidate identity',()=>{\n    const injected=plain(e.state);\n    injected.setup.actor='CANARY_PREPARATION_CANDIDATE';\n    injected.world.hiddenFuture='CANARY_UNKNOWN_FUTURE';\n    injected.world.reports[0].privateTruth='CANARY_REPORT_PRIVATE';\n    injected.world.observations[0].privateTruth='CANARY_OBSERVATION_PRIVATE';\n    for(const axis of ['state','health','ability','psych','rest']) {\n      const visible=JSON.stringify(U.project(injected,{...e.ui,axis}));\n      assert.ok(!visible.includes('CANARY_'));\n    }\n  });\n});\n\ngroup('K02','Reading, scale and independent health text preserve the current world and draft',check=>{\n  const e=fresh(); action(e,'restDraft');\n  const beforeState=plain(e.state); const beforeEpoch=e.ui.epoch;\n  check('Axis, evidence, result and scale reading do not replace the pending rest',()=>{\n    const events=[{type:'axis',value:'health'},{type:'axis',value:'ability'},{type:'panel',value:'resources'},{type:'panel',value:'information'},{type:'panel',value:'history'},{type:'receipt',id:999},{type:'scale',value:125},{type:'scale',value:200}];\n    for(const event of events) {e.ui=U.reduceUi(e.ui,event); U.project(e.state,e.ui);}\n    eq(e.state,beforeState); assert.equal(e.ui.epoch,beforeEpoch); assert.equal(e.state.draft.kind,'rest');\n    assert.equal(e.ui.textScale,200);\n  });\n  check('All three health stages reproduce independent authored text without entering player state',()=>{\n    for(let i=0;i<3;i++) {\n      e.ui=U.reduceUi(e.ui,{type:'researchStep',value:i});\n      const r=U.researchView(e.ui);\n      eq({stage:r.stage,rows:r.rows},{stage:health.steps[i][0],rows:health.steps[i][1]});\n      eq(e.state,beforeState); assert.equal(e.ui.epoch,beforeEpoch);\n      assert.ok(!JSON.stringify(e.state.world).includes('작성 시점 A'));\n    }\n  });\n  check('Unlisted UI choices leave UI selections unchanged',()=>{\n    const before=plain(e.ui);\n    for(const event of [{type:'axis',value:'diagnosis'},{type:'panel',value:'unknown'},{type:'scale',value:300},{type:'researchStep',value:3},{type:'researchStep',value:-1},{type:'receipt',id:-1}]) e.ui=U.reduceUi(e.ui,event);\n    eq(e.ui,before);\n  });\n  check('Returned projection and research rows are detached from source state and source text',()=>{\n    const v=U.project(e.state,e.ui); const r=U.researchView(e.ui);\n    v.items[0].name='CANARY_OUTPUT_WRITE'; v.observations[0].text='CANARY_OUTPUT_WRITE'; v.axisRows[0].value='CANARY_OUTPUT_WRITE'; r.rows[0][1]='CANARY_OUTPUT_WRITE';\n    eq(e.state,beforeState); assert.ok(!JSON.stringify(U.researchView(e.ui)).includes('CANARY_OUTPUT_WRITE'));\n    assert.ok(!JSON.stringify(U.project(e.state,e.ui)).includes('CANARY_OUTPUT_WRITE'));\n  });\n});\n\ngroup('K03','Rest review, cancellation, actual result and duplicate input',check=>{\n  const e=fresh(); const initialWorld=plain(e.state.world);\n  check('Opening and cancelling review consumes no time or resources',()=>{\n    eq(action(e,'restDraft'),{type:'restDraft'}); eq(e.state.world,initialWorld); assert.equal(e.state.draft.kind,'rest');\n    eq(action(e,'cancel'),{type:'cancel'}); eq(e.state.world,initialWorld); assert.equal(e.state.draft,null);\n  });\n  action(e,'restDraft'); const confirmInput={type:'confirm',epoch:e.ui.epoch};\n  check('Confirmation changes only elapsed time, authored burden and its receipt',()=>{\n    eq(apply(e,confirmInput),{type:'confirm'});\n    const changed=Object.keys(initialWorld).filter(key=>JSON.stringify(initialWorld[key])!==JSON.stringify(e.state.world[key])).sort();\n    eq(changed,['fatigue','minutes','receipts']);\n    eq({minutes:e.state.world.minutes,fatigue:e.state.world.fatigue,water:e.state.world.waterNeed,draft:e.state.draft},{minutes:540,fatigue:'부담 완화 관측',water:'갈증',draft:null});\n    eq(e.state.world.receipts,[{kind:'실제 휴식 예시',text:'20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.',at:'09:00',id:1}]);\n    assert.equal(e.ui.selectedReceiptId,1);\n  });\n  check('Old or current repeated confirmation cannot reapply a completed draft',()=>{\n    const done=plain(e.state);\n    assert.equal(apply(e,confirmInput),null); assert.equal(action(e,'confirm'),null); assert.equal(action(e,'cancel'),null);\n    eq(e.state,done);\n    const direct=M.reduce(e.state,{type:'confirm'}); eq(direct.world,done.world);\n  });\n  check('A deliberately opened new rest is separate, and later cancellation cannot undo actual history',()=>{\n    rest(e); assert.equal(e.state.world.minutes,560); assert.equal(e.state.world.receipts.length,2);\n    const actual=plain(e.state.world); action(e,'restDraft'); action(e,'cancel'); eq(e.state.world,actual);\n  });\n});\n\ngroup('K04','Current conditions and other pending intents guard the supported rest',check=>{\n  const conditions=[\n    ['preparation',s=>{s.phase='pre';}],\n    ['other screen',s=>{s.screen='N';}],\n    ['other place',s=>{s.world.place='공동시설';}],\n    ['moving',s=>{s.world.journey='moving';}],\n    ['interrupted',s=>{s.world.journey='interrupted';}]\n  ];\n  check('Phase, owner screen, place and journey are rechecked for opening and confirmation',()=>{\n    for(const [name,mutate] of conditions) {\n      const e=fresh(); mutate(e.state);\n      const before=plain(e.state.world); let v=U.project(e.state,e.ui);\n      assert.equal(v.rest.canDraft,false,name); assert.ok(v.rest.conditionReason,name); assert.equal(U.toModelEvent(v,e.ui,{type:'restDraft',epoch:e.ui.epoch}),null,name);\n      e.state.draft={kind:'rest',screen:'K'}; v=U.project(e.state,e.ui);\n      assert.equal(v.rest.canConfirm,false,name); assert.equal(U.toModelEvent(v,e.ui,{type:'confirm',epoch:e.ui.epoch}),null,name);\n      eq(M.reduce(e.state,{type:'confirm'}).world,before);\n    }\n  });\n  check('The actual ended fixture rejects rest on its ended phase',()=>{\n    const e=fresh(); e.state=M.initial(7,'A','L','balanced');\n    assert.equal(e.state.phase,'ended'); assert.equal(e.state.world.ended,true);\n    assert.equal(U.project(e.state,e.ui).rest.canDraft,false);\n    assert.equal(action(e,'restDraft'),null); assert.equal(action(e,'confirm'),null);\n  });\n  check('A real original travel draft survives reading K and cannot become a rest confirmation',()=>{\n    const e=fresh(); e.state=M.reduce(e.state,{type:'nav',screen:'M'}); e.state=M.reduce(e.state,{type:'travelDraft'}); e.state=M.reduce(e.state,{type:'nav',screen:'K'});\n    assert.equal(e.state.draft.kind,'travel'); const before=plain(e.state);\n    const v=U.project(e.state,e.ui); assert.equal(v.rest.draftConflict,true);\n    for(const type of ['restDraft','confirm','cancel']) assert.equal(U.toModelEvent(v,e.ui,{type,epoch:e.ui.epoch}),null);\n    const refused=M.reduce(e.state,{type:'restDraft'}); eq(refused.world,before.world); eq(refused.draft,before.draft);\n  });\n  check('Unchanged original model permits the same rest draft across L and K',()=>{\n    for(const [from,to] of [['L','K'],['K','L']]) {\n      let state=M.initial(2,'A','L','balanced'); state=M.reduce(state,{type:'nav',screen:from}); state=M.reduce(state,{type:'restDraft'});\n      const draft=plain(state.draft); state=M.reduce(state,{type:'nav',screen:to}); eq(state.draft,draft);\n      state=M.reduce(state,{type:'confirm'}); assert.equal(state.world.minutes,540); assert.equal(state.world.receipts.length,1);\n    }\n  });\n});\n\ngroup('K05','Clock, observation evidence and selected past results remain distinct',check=>{\n  const e=fresh(); rest(e);\n  check('Rest uses its own actual receipt time while source observations retain their dates',()=>{\n    const v=U.project(e.state,e.ui);\n    assert.equal(v.time,'09:00'); assert.ok(v.axisRows.find(r=>r.label==='활동 부담').basis.startsWith('09:00 · 실제 휴식 결과'));\n    assert.ok(v.axisRows.find(r=>r.label==='수분 필요').basis.includes('시각 미기록'));\n    assert.equal(v.observations[0].at,'08:40'); eq(v.reports.map(r=>[r.origin,r.received]),[['07:20','07:45'],['시각 미상','08:05']]);\n  });\n  check('A later-clock projection snapshot does not pretend all evidence was just observed',()=>{\n    const later=plain(e.state); later.world.minutes=545;\n    const v=U.project(later,e.ui);\n    assert.equal(v.time,'09:05'); assert.ok(v.axisRows.find(r=>r.label==='활동 부담').basis.startsWith('09:00 ·'));\n    assert.equal(v.selectedReceipt.at,'09:00'); assert.equal(v.observations[0].at,'08:40');\n    assert.ok(v.axisRows.find(r=>r.label==='수분 필요').basis.includes('미기록'));\n  });\n  check('Reading an earlier result preserves its exact receipt and the current rest draft',()=>{\n    const first=plain(e.state.world.receipts[0]); rest(e); action(e,'restDraft');\n    const before=plain(e.state); e.ui=U.reduceUi(e.ui,{type:'receipt',id:first.id});\n    const v=U.project(e.state,e.ui); eq(v.selectedReceipt,first); assert.equal(v.latestReceiptId,2); assert.equal(v.time,'09:20');\n    eq(e.state,before); assert.equal(v.rest.draft.kind,'rest');\n    const direct=M.reduce(e.state,{type:'readReceipt'}); eq(direct.world,before.world); eq(direct.draft,before.draft);\n  });\n});\n\ngroup('K06','Three-event adapter, stale input and external scenario restart',check=>{\n  const e=fresh();\n  check('Unlisted world actions and malformed epochs cannot reach the original reducer',()=>{\n    const before=plain(e.state);\n    for(const type of ['consume','treat','sleep','nav','listenDraft','requestLLM','reset']) assert.equal(action(e,type),null,type);\n    for(const input of [null,{}, {type:'restDraft'}, {type:'restDraft',epoch:'0'}, {type:'restDraft',epoch:-1}, {type:'restDraft',epoch:0.5}, {type:'restDraft',epoch:1}]) assert.equal(apply(e,input),null);\n    eq(e.state,before);\n  });\n  check('Accepted input is narrowed to its event type; arbitrary effects are discarded',()=>{\n    const v=U.project(e.state,e.ui);\n    const mapped=U.toModelEvent(v,e.ui,{type:'restDraft',epoch:e.ui.epoch,minutes:9999,fatigue:'CANARY_EFFECT',diagnosis:'CANARY_EFFECT',script:'CANARY_EFFECT'});\n    eq(mapped,{type:'restDraft'}); eq(action(e,'restDraft'),{type:'restDraft'});\n  });\n  check('A confirmation captured before cancellation cannot target a replacement draft',()=>{\n    const stale={type:'confirm',epoch:e.ui.epoch}; action(e,'cancel'); action(e,'restDraft');\n    const before=plain(e.state); assert.equal(apply(e,stale),null); eq(e.state,before);\n    eq(action(e,'confirm'),{type:'confirm'}); assert.equal(e.state.world.minutes,540);\n  });\n  check('Scenario restart preserves scale and changes epoch while removing prior draft and result state',()=>{\n    e.ui=U.reduceUi(e.ui,{type:'scale',value:150}); action(e,'restDraft'); const stale={type:'confirm',epoch:e.ui.epoch}; const beforeEpoch=e.ui.epoch;\n    e.state=U.initialWorld(); e.ui=U.reduceUi(e.ui,{type:'reset'});\n    assert.equal(e.ui.textScale,150); assert.equal(e.ui.epoch,beforeEpoch+1); assert.equal(e.ui.selectedReceiptId,null);\n    assert.equal(e.state.world.minutes,520); assert.equal(e.state.world.receipts.length,0); assert.equal(e.state.draft,null);\n    assert.equal(apply(e,stale),null); assert.equal(U.project(e.state,e.ui).rest.canDraft,true);\n  });\n});\nreport.summary={groups:report.groups.length,passedGroups:report.groups.filter(g=>g.passed).length,namedChecks:report.groups.reduce((n,g)=>n+g.checks.length,0),passedChecks:report.groups.flatMap(g=>g.checks).filter(c=>c.passed).length,preflightChecks:report.preflight.length};\nreport.passed=report.groups.every(g=>g.passed)&&report.preflight.every(p=>p.passed);\nfs.writeFileSync(outputPath,JSON.stringify(report,null,2)+'\\n');\nconsole.log(JSON.stringify({passed:report.passed,...report.summary,htmlSha256:report.input.sha256,output:outputPath}));\nif(!report.passed) process.exitCode=1;\n"
+      }
+    ],
+    "auxiliarySources": [
+      {
+        "scratchFilename": "personal_state_original_model.js",
+        "sourcePath": "docs/research-prototypes/r10-desktop/personal-state.html",
+        "between": [
+          "/* BEGIN_PERSONAL_STATE_ORIGINAL_MODEL */\\n",
+          "\\n/* END_PERSONAL_STATE_ORIGINAL_MODEL */"
+        ],
+        "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "note": "Exact original wireframeModel, also equal to pinned original HTML function."
+      },
+      {
+        "scratchFilename": "personal_state_ui_pure.js",
+        "sourcePath": "docs/research-prototypes/r10-desktop/personal-state.html",
+        "between": [
+          "/* BEGIN_PERSONAL_STATE_UI_PURE */\\n",
+          "\\n/* END_PERSONAL_STATE_UI_PURE */"
+        ],
+        "sha256": "543b8631d78e31453b8d57bad8a1ece24b9baceb981a7b4b6b37bae67fd0e5fc"
+      },
+      {
+        "scratchFilename": "personal_state_ui_dom.js",
+        "sourcePath": "docs/research-prototypes/r10-desktop/personal-state.html",
+        "between": [
+          "/* BEGIN_PERSONAL_STATE_DOM */\\n",
+          "\\n/* END_PERSONAL_STATE_DOM */"
+        ],
+        "sha256": "db7e875229288533b2b34a6240bb55097ee88c6da7f8715edc1a6afd2fbda47b",
+        "execution": "text comparison only; must not execute"
+      },
+      {
+        "scratchFilename": "personal_state_original_health_example.json",
+        "sourcePath": "docs/research-prototypes/r10-desktop/personal-state.html",
+        "between": [
+          "const PERSONAL_STATE_HEALTH_CASE = ",
+          ";\\n/* END_PERSONAL_STATE_HEALTH_CASE */"
+        ],
+        "sha256OfRawJson": "84ecf4aec2d9aea397503248335a3ee168ca9e3ec56ad47a635e7ac6990d326c",
+        "note": "Parse the one original static object; comparison is structural JSON. Case source also in scopeAudit.independentHealthExample.value."
+      }
+    ],
+    "pathNote": "Archived original checkers preserve their original scratch root. For later reproduction, reconstruct the named auxiliary text files from the frozen source, supply explicit HTML/output paths, and adapt the scratch root only as an environment change. No such later execution was performed in this task.",
+    "executedAttempts": "Attempt1 allK01–K06; after correcting only the ended-fixture expectation, attempt2 selected K04 only. Do not interpret the final archived script as evidence of a second full-suite run."
+  },
+  "next": [
+    "Initial entry E and preparation P continuous-flow detailed research",
+    "Settings/support X and ending/review W",
+    "Actual integrated state continuity across workspaces",
+    "Final UI/ART choice and permitted actual device/input/user evaluation",
+    "Existing optional LLM actual comparison under279"
+  ]
+}

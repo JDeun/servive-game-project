@@ -1,10 +1,14 @@
 # R10 데스크톱 상세 화면 설계 가안
 
-**접촉 선택 대표 상황 가안:** [DC02 HTML](contact-choices.html) · [다섯 상황 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [설계·근거 장부](../../research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json). 물자 갈등·재고 공개·정보 기만·상대 강압·약속 변화의 다섯 독립 상황과 11개 작성 조건을 추가했다. 발화/행동의 검토, 상대 반응과 실제 결과를 구별하는 새 연구 모형이며 기존 DC01·원본 모형을 변경하지 않았다. 다음은 개인 상태 K 상세화다. 실제 브라우저·실기기·참가자 검증은 미실행이다.
+**현행 개인 상태 상세 가안:** [DK01 HTML](personal-state.html) · [설계280](../../280-r10-desktop-personal-state-detailed-design.md) · [장부](../../research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). 현재 상태와 미확인, 관련 근거, 휴식 검토와 실제 결과를 원본 WF02→K에 연결했다. K의15개/5책임 전체 인수가 아니며 새 건강·섭취·수면 효과는 없다. 다음은 초기 진입E·회차 준비P의 연속 흐름이다.
 
-**접촉 선택 범위 보완 이력:** [277](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md) · [범위 대조](../../research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json). 협박·강탈·기만·정보 은폐는 기존 연구 범위이며 DC01의 협력적 교환 표본만으로 대표되지 않는다. 대화 중심의 선택 문구·알려진 조건·발화/반응/실제 결과를 먼저 보완한 뒤 K 상세화로 이어간다. 277 작성 당시에는 새 HTML 행동이 없었으며, 현재의 새 독립 가안은 위 DC02로 연결한다.
+**선택적 LLM 대화 연결:** [279 연결 계약](../../279-r10-llm-dialogue-handoff-and-ui-contract.md). 기존 직접1:1 대화의 자유 입력 해석·승인된 표현·적격 NPC 반응 제안 비교를 유지한다. DC01/DC02의 작성형 문장은 실제 모델 탑재 전의 의미·결과 기준선이다. 현재 HTML에 실제 모델/자유 입력은 없으며 K의 자기 상태를 상대에게 자동 공개하지 않는다.
 
-2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md) · [접촉 선택 설계278](../../278-r10-contact-choice-scenarios-and-interface.md)
+**접촉 선택 대표 상황 이력:** [DC02 HTML](contact-choices.html) · [다섯 상황 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [설계·근거 장부](../../research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json). 물자 갈등·재고 공개·정보 기만·상대 강압·약속 변화의 다섯 독립 상황과 11개 작성 조건을 추가했다. 발화/행동의 검토, 상대 반응과 실제 결과를 구별하는 새 연구 모형이며 기존 DC01·원본 모형을 변경하지 않았다. 당시 후속 K는 위280으로 연결한다. 실제 브라우저·실기기·참가자 검증은 미실행이다.
+
+**접촉 선택 범위 보완 이력:** [277](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md) · [범위 대조](../../research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json). 협박·강탈·기만·정보 은폐는 기존 연구 범위이며 DC01의 협력적 교환 표본만으로 대표되지 않는다. 대화 중심의 문구·알려진 조건·발화/반응/실제 결과의 후속은278, K 상세화는280에 기록한다. 277 작성 당시에는 새 HTML 행동이 없었으며, 현재의 새 독립 가안은 위 DC02로 연결한다.
+
+2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md) · [접촉 선택 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [LLM 연결279](../../279-r10-llm-dialogue-handoff-and-ui-contract.md) · [개인 상태 설계280](../../280-r10-desktop-personal-state-detailed-design.md)
 
 | 시안 | 파일 | 범위 |
 |---|---|---|
@@ -14,10 +18,30 @@
 | DN01 통신·정보 | [communications-information.html](communications-information.html) | 받은 기록·원문/정정 비교, 정책 초안/확정과 별도 청취·실제 결과 |
 | DC01 인물·접촉 | [people-contact.html](people-contact.html) | 현재/마지막 접촉, 제안·상대 동의·실제 인계, 사전 작성 대화 검토 |
 | DC02 접촉 선택 | [contact-choices.html](contact-choices.html) | 다섯 상황의 협상·기만·강압·비동의 취득, 상대 반응과 실제 결과 |
+| DK01 개인 상태 | [personal-state.html](personal-state.html) | 다섯 상태 축·미확인·관련 근거, 원본 휴식 검토·실제 결과 |
 
-여섯 파일은 독립 고정 상황이다. DC02 안의 다섯 상황도 서로 활성 상태를 공유하지 않는다. 같은 활성 회차를 공유하는 게임 화면 연결이나 저장 복원을 구현한 것은 아니다. A+Balanced/UI-A 임시 기준과 U21을 유지하며 최종 UI·미술 선택은 열려 있다.
+일곱 파일은 독립 고정 상황이다. DC02 안의 다섯 상황도 서로 활성 상태를 공유하지 않는다. 같은 활성 회차를 공유하는 게임 화면 연결이나 저장 복원을 구현한 것은 아니다. A+Balanced/UI-A 임시 기준과 U21을 유지하며 최종 UI·미술 선택은 열려 있다.
 
 지도 표현 수준은 [274](../../274-r10-map-representation-scope.md)에 정리했다. DM01의 카드 개요는 기능 검토 표본이며, 실제 도로·건물의 공간 관계를 읽는 2D 생활권 지도를 후속 표현으로 권한다. OSM 기본 원천은 기존 결정이고, 초기 공개 범위·축척·카메라·정밀도와 최종 UI/미술은 열린 항목이다.
+
+## DK01 — 개인 상태
+
+[personal-state.html](personal-state.html)은 원본 WF02를 K에 진입시킨 단일 HTML이다. 필요·활동 부담, 건강·기능, 배경·숙련, 정서·인지, 휴식 조건을 나누고 관련 장소·휴대 물품·받은 정보·과거 실제 결과를 읽는다. 원본20분 휴식만 실제 작성 행동으로 사용하며 미기록 자료를 정상·능력0으로 채우지 않는다.
+
+[상세 설계280](../../280-r10-desktop-personal-state-detailed-design.md) · [설계·근거 장부](../../research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json)
+
+### DK01 검토 순서
+
+1. 초기 **08:40·임시 거처·갈증·피로·2.34kg**을 읽는다. 현재 시각과 개별 상태의 관측 시각이 같다고 해석하지 않는다. 물병의 내용물300mL와 명목 용량500mL, 실제 섭취를 구별한다.
+2. 다섯 축과 관련 기록을 읽는다. 배경·숙련·추가 증상 자료 없음은 정상 판정이나 능력0이 아니다. 준비 인물 후보를 현재 인물의 기록으로 쓰지 않는다.
+3. **20분 휴식 검토**를 연 뒤 관련 물품·받은 정보·다른 상태 축을 읽고 배율을 바꾼다. 미확정 검토를 유지한 채 돌아와 취소한다. 세계 시각·자산·실제 결과는 그대로다.
+4. 새 검토를 열어 확정한다. **09:00·활동 부담 완화**, 갈증 유지와 수면 충족 미확인을 구별한다. 장소의 기존08:40 관측과09:00 실제 휴식 결과를 비교한다.
+5. 새 휴식을 명시적으로 검토·확정하면 별도 결과가 생긴다. 이전 결과를 다시 선택해 읽어도 당시 문장·시각이 유지되고 현재 상태나 새 초안을 덮어쓰지 않는지 살핀다.
+6. 외곽의 닫힌 독립 건강 연구 자료를 열어 자기 관측·지원 검토·후속 관측의 세 작성 단계를 읽는다. 현재 인물의 증상·치료·실제 회복 기록과 혼합하지 않는다.
+7. **명시적 연구 초기화**로 WF02→K를 다시 연다. 읽기/결과 선택은 초기화하고 배율은 유지한다. 작중 되감기·저장 복원으로 해석하지 않는다.
+8. 후속 허용 환경에서 키보드·큰 글자·작은 데스크톱 창의 읽기와 검토/결과 복귀를 확인한다. 이 항목은 아직 실제 수행한 UI 검사 결과가 아니다.
+
+실제 HTML에서 분리한 원본 모형과 실제 순수 UI의6그룹·22개 계약을 확인했다. 첫 실행의 검사 가정 오류1개와 K04만 고친 재검사를 보존하며 HTML/모형 수정은 없었다. 정적12개(구문 검사 포함)는 별도다. DOM·렌더·브라우저·초점·실기기·참가자 검증은 미실행이며 기존 다른 화면 결과를 이월하지 않는다.
 
 ## DC02 — 접촉 선택 대표 상황
 
@@ -168,4 +192,4 @@ DI01은 원본 모형과 실제 순수 표시·입력 경로를 별도로 검토
 
 [기능 PRD257](../../257-r10-functional-ui-prd.md) · [방향 비교269](../../269-r11-design-direction-comparison-and-evaluation-plan.md) · [추가조사 결론270](../../270-desktop-ui-research-closure-and-platform-scope.md) · [기존 다섯 스타일 비교판](../r11-style-tiles/README.md) · [원본 R10 와이어프레임](../r10-wireframe/index.html)
 
-DL01 현재 장소, DI01 소지품, DM01 지도·이동, DN01 통신·정보, DC01 인물·접촉의 가안을 작성했다. 다음은277의 접촉 선택 대표 상황을 보완하여 협상·기만·강압·비동의 취득과 정보 전달의 폭을 구체화한다. 그 뒤 독립 개인 상태 K의 현재 단서·마지막 관측·서로 다른 필요와 지원 행동/실제 결과 상세 화면, 시작·준비·설정·종료/복기 및 전체 연결을 이어간다. 지도 표현의 후속 범위는274를 따른다.
+DL01 현재 장소, DI01 소지품, DM01 지도·이동, DN01 통신·정보, DC01 인물·접촉, DC02 접촉 선택, DK01 개인 상태의 독립 가안을 작성했다. 기존 LLM 연결 방향은279로 보완했다. 다음은 초기 진입E·회차 준비P의 연속 흐름이며 이후 설정/지원X·종료/복기W와 실제 화면 간 상태 연속성, UI/미술 선정·실제 검증이 남는다. 지도 표현의 후속 범위는274를 따른다.

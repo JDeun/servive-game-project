@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DK01 · 개인 상태와 휴식 결과</title>
+<style>
+:root{font:112.5%/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;color:#f0f2f3;background:#171b20;--surface:#20262d;--detail:#283039;--text:#f0f2f3;--muted:#b8c2cc;--line:#76838e;--accent:#a9d4d0;--focus:#f0d48a;--radius:8px}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.6rem .85rem;min-height:44px;max-width:100%}button{cursor:pointer;white-space:normal;text-align:left}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;color:var(--muted);border-style:dashed}button.primary{color:#171b20;background:var(--accent);border-color:var(--accent);font-weight:750}button.quiet{background:transparent}button[aria-pressed="true"]{border:2px solid var(--accent);box-shadow:inset 0 -3px var(--accent);color:var(--text)}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="-1"]:focus{outline:3px solid var(--focus);outline-offset:4px}a{color:var(--accent)}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.35;letter-spacing:-.035em}h2{font-size:1.12rem;line-height:1.45}h3{font-size:.96rem;line-height:1.5}p+p{margin-top:.7rem}.small{font-size:.82rem}.muted{color:var(--muted)}.eyebrow{font-size:.75rem;color:var(--muted);letter-spacing:.05em}.wrap{max-width:1500px;margin-inline:auto;padding:1.2rem clamp(.75rem,2.5vw,2rem) 2rem}.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);padding:.65rem 1rem;background:var(--surface);z-index:3}.skip:focus{transform:none}.researchbar{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:start;margin-bottom:1rem}.researchbar .name{font-size:1rem;font-weight:700}.researchbar p+p{margin-top:.12rem}.tools{display:flex;align-items:end;gap:.6rem;flex-wrap:wrap;min-width:0}.tools label{display:block;color:var(--muted);font-size:.75rem;margin-bottom:.2rem}.tools select,.tools button{font-size:.82rem;padding:.5rem .7rem}.game{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.pagehead{display:flex;justify-content:space-between;gap:1.25rem;align-items:start;flex-wrap:wrap;padding:1.5rem;border-bottom:1px solid var(--line)}.pagehead h1{margin:.25rem 0 .45rem}.place{color:var(--muted);font-size:.88rem}.clock{text-align:right}.clock dt{font-size:.8rem;color:var(--muted)}.clock dd{font-size:2.1rem;font-weight:650;line-height:1.3;font-variant-numeric:tabular-nums}.statusbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.statusbar>div{background:var(--surface);padding:.8rem 1.25rem;min-width:0}.statusbar dt{font-size:.78rem;color:var(--muted)}.statusbar dd{font-size:1.15rem;font-weight:650;margin-top:.15rem}.statusbar small{display:block;font-size:.76rem;color:var(--muted);font-weight:400;margin-top:.25rem}.workspace{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(22rem,.85fr);gap:1.25rem;align-items:start;padding:1.5rem}.main-column,.side-column{display:grid;gap:1rem;min-width:0;align-content:start}.axes,.readingnav{display:flex;flex-wrap:wrap;gap:.45rem}.axes button{flex:1 1 7rem;min-width:0;font-size:.82rem;text-align:center;background:transparent}.readingnav button{flex:1 1 7rem;min-width:0;font-size:.82rem;background:transparent}.panel{min-width:0;padding:1.1rem;background:var(--detail);border:1px solid var(--line);border-radius:var(--radius)}.panel-head{display:grid;gap:.45rem;margin-bottom:.8rem}.facts{display:grid;gap:.65rem}.fact{border:1px solid var(--line);border-radius:var(--radius);padding:.8rem .85rem;background:var(--surface)}.fact dt{font-size:.78rem;color:var(--muted);margin-bottom:.25rem}.fact strong{display:block;font-size:.98rem;font-weight:650}.basis{display:block;margin-top:.4rem;font-size:.78rem;color:var(--muted)}.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.actions button{flex:1 1 12rem;min-width:0}.secondary-actions button{font-size:.8rem;flex-basis:9rem;padding:.5rem .65rem;background:transparent}.duration{font-size:1.2rem;font-weight:700;margin-bottom:.5rem;font-variant-numeric:tabular-nums}.rest-panel{border-top:3px solid var(--accent)}.rest-panel.pending{border:2px dashed var(--focus)}.draft-title{font-size:1.05rem;font-weight:650;margin:.65rem 0}.label{display:inline-block;font-size:.74rem;padding:.25rem .5rem;border:1px solid var(--line);border-radius:3px;margin:.6rem 0;color:var(--muted)}.label.draft{border:2px dashed var(--focus);color:var(--focus)}.label.actual{border:3px double var(--line);color:var(--text)}.label.research{border:2px dashed var(--line)}.guard{font-size:.85rem;border-left:3px solid var(--focus);padding:.55rem .75rem;margin-top:.7rem}.draft-reminder{border:2px dashed var(--focus);border-radius:var(--radius);padding:.75rem;margin-bottom:.8rem;font-size:.82rem}.draft-reminder button{margin-top:.5rem;font-size:.8rem}.records{display:grid;gap:.7rem;list-style:none;margin:.75rem 0 0;padding:0}.record{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.85rem;font-size:.88rem}.record h3{margin-bottom:.35rem}.record-meta{font-size:.77rem;color:var(--muted);margin-bottom:.4rem;font-variant-numeric:tabular-nums}.record button{font-size:.8rem;margin-top:.7rem}.empty{font-size:.88rem;color:var(--muted);padding:.5rem 0}.rule{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}.feedback{border-top:1px solid var(--line);padding:.8rem 1.5rem;background:#171b20;font-size:.82rem;color:var(--muted);min-height:3.5rem}.research{border:2px dashed var(--line);border-radius:var(--radius);padding:1rem;margin-top:1rem;background:#171b20}.research summary{cursor:pointer;min-height:44px;font-size:.95rem;color:var(--text)}.research>p,.research>div,.research>nav{margin-top:.75rem}.research .stage-nav{display:flex;gap:.45rem;flex-wrap:wrap}.stage-nav button{font-size:.82rem;flex:1 1 9rem}.research .panel{background:var(--surface)}.research .fact{background:#171b20}.reviewer{font-size:.84rem;color:var(--muted);border:1px solid var(--line);border-radius:var(--radius);margin-top:1rem;padding:1rem}.reviewer summary{color:var(--text);cursor:pointer;min-height:44px}.reviewer h2{font-size:1rem;margin:1rem 0 .5rem}.reviewer ul{padding-left:1.2rem}.reviewer li+li{margin-top:.3rem}.footer{font-size:.76rem;color:var(--muted);margin-top:1rem}.noscript{padding:1rem;border:2px solid var(--focus);margin-bottom:1rem}[hidden]{display:none!important}
+@media(max-width:70rem){.workspace{grid-template-columns:minmax(0,1fr)}.clock{text-align:left}}
+@media(max-width:42rem){.wrap{padding:.75rem .65rem 1.5rem}.pagehead,.workspace{padding:1rem}.statusbar{grid-template-columns:minmax(0,1fr)}.statusbar>div{padding:.65rem 1rem}.panel{padding:.9rem}.tools{align-items:stretch}.tools>div{flex:1 1 10rem}.tools select{width:100%}.feedback{padding:.75rem 1rem}}
+:root[data-text-scale="200"] .workspace,:root[data-text-scale="200"] .statusbar{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#game-heading">개인 상태로 건너뛰기</a>
+<div class="wrap">
+<header class="researchbar" aria-label="연구 시안 안내">
+  <div><p class="eyebrow">R10-8.6 · DK01</p><p class="name">개인 상태 · 필요와 관측 · 휴식 결과</p><p class="small muted">Windows · macOS / UI-A · A+Balanced 임시 기준</p></div>
+  <div class="tools"><div><label for="text-scale">글자·UI 크기</label><select id="text-scale"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></div><button type="button" id="reset-scenario">WF02 개인 상태 다시 열기</button></div>
+</header>
+<p class="small muted" style="margin-bottom:1rem">연구용 고정 상황입니다. 위의 다시 열기는 미확정 검토·실제 결과·현재 상태를 처음으로 초기화하고 글자 배율은 유지합니다. 다른 상세 HTML과 진행 상태를 공유하지 않습니다.</p>
+<noscript><p class="noscript">이 독립 연구 HTML은 포함된 JavaScript로 상태와 휴식 검토를 표시합니다. 외부 파일이나 서버는 필요하지 않습니다.</p></noscript>
+<main class="game" aria-labelledby="game-heading">
+  <header class="pagehead"><div><p class="eyebrow">내 상태와 지원 조건</p><h1 id="game-heading" tabindex="-1">개인 상태</h1><p id="current-place" class="place">현재 위치를 준비하고 있습니다.</p></div><dl class="clock"><dt>작중 시각</dt><dd><time id="current-time">—</time></dd></dl></header>
+  <dl class="statusbar" aria-label="현재 자기 상태 요약">
+    <div><dt>수분 필요</dt><dd id="current-water">—</dd><small>보유 물품과 실제 충족을 구별합니다.</small></div>
+    <div><dt>활동 부담</dt><dd id="current-burden">—</dd><small>누적 수면 필요와 따로 확인합니다.</small></div>
+    <div><dt>현재 휴대 질량</dt><dd id="current-mass">—</dd><small>물품과 가방의 작성 예시값입니다.</small></div>
+  </dl>
+  <div class="workspace">
+    <div class="main-column">
+      <nav class="axes" aria-label="자기 상태 상세"><button type="button" data-axis="state" aria-pressed="true" aria-controls="axis-panel">필요·활동 부담</button><button type="button" data-axis="health" aria-pressed="false" aria-controls="axis-panel">건강·기능</button><button type="button" data-axis="ability" aria-pressed="false" aria-controls="axis-panel">배경·숙련</button><button type="button" data-axis="psych" aria-pressed="false" aria-controls="axis-panel">정서·인지</button><button type="button" data-axis="rest" aria-pressed="false" aria-controls="axis-panel">휴식 조건</button></nav>
+      <section id="axis-panel" class="panel" aria-labelledby="axis-heading"></section>
+      <section id="rest-panel" class="panel rest-panel" aria-labelledby="rest-heading"></section>
+      <section id="result-panel" class="panel" aria-labelledby="result-heading"></section>
+    </div>
+    <aside class="side-column" aria-label="관련 근거 읽기">
+      <nav class="readingnav" aria-label="관련 근거 종류"><button type="button" data-panel="context" aria-pressed="true" aria-controls="reading-panel">장소의 확인 기록</button><button type="button" data-panel="resources" aria-pressed="false" aria-controls="reading-panel">관련 물품</button><button type="button" data-panel="information" aria-pressed="false" aria-controls="reading-panel">받은 정보</button><button type="button" data-panel="history" aria-pressed="false" aria-controls="reading-panel">전체 결과 · <span id="record-count">0</span></button></nav>
+      <section id="reading-panel" class="panel" aria-labelledby="reading-heading"></section>
+    </aside>
+  </div>
+  <div class="feedback"><p id="feedback" role="status" aria-live="polite" aria-atomic="true">현재 작성 상태를 준비하고 있습니다.</p></div>
+</main>
+<details class="research" id="health-research">
+  <summary>연구 자료 · 관측·지원·후속 변화의 독립 작성 사례</summary>
+  <p class="small muted">아래 세 단계는 기존 K.health 연구 자료를 읽는 조작입니다. 현재 인물의 병력·허기·증상·회복을 바꾸지 않으며, 휴식·치료·도움 요청을 실제로 실행하지 않습니다.</p>
+  <nav class="stage-nav" aria-label="독립 작성 사례 읽기 단계"><button type="button" data-research-step="0" aria-pressed="true" aria-controls="research-case-panel">자기 관측 읽기</button><button type="button" data-research-step="1" aria-pressed="false" aria-controls="research-case-panel">지원 검토 읽기</button><button type="button" data-research-step="2" aria-pressed="false" aria-controls="research-case-panel">후속 관측 읽기</button></nav>
+  <section class="panel" id="research-case-panel" aria-labelledby="research-case-heading"></section>
+  <p id="research-status" class="small muted" role="status" aria-live="polite">독립 자료는 현재 시각·물품·검토·결과에 적용되지 않습니다.</p>
+</details>
+<details class="reviewer"><summary>검토자용 · 작성 범위와 검증의 한계</summary>
+  <h2>재사용한 작성 모형</h2>
+  <p>기존 R10 v0.9의 wireframeModel을 그대로 포함합니다. WF02를 A+Balanced로 열고 K에 진입한 상태이며, 새 건강·회복·음용·수면·능력 계산을 만들지 않았습니다. 현재 실제로 연결한 세계 행동은 원본의 휴식 검토·확정·취소입니다.</p>
+  <p>초기 08:40·임시 거처·갈증·피로에서 휴식 확정은20분 경과와 ‘부담 완화 관측’의 작성 결과를 만듭니다. 물품과 갈증은 그대로이며 수면 충족은 별개입니다. 경과20분은 예시의 고정값으로, 모든 휴식의 실제 시간이나 최종 게임 수치가 아닙니다.</p>
+  <h2>현재 상태·출처·과거 기록</h2>
+  <p>원본에는 갈증·정서·기능 각각의 관측 시각이 없습니다. 현재 작중 시각을 그 상태의 마지막 확인 시각으로 대신 쓰지 않습니다. 활동 부담의 변화는 실제 휴식 결과가 있을 때 해당 기록 시각을 근거로 표시합니다. 과거 결과를 읽어도 현재 상태로 그때의 수치·원인을 다시 계산하지 않습니다.</p>
+  <p>준비 후보의 인물 설정은 현재 인물의 확정 배경·숙련이 아닙니다. ‘자료 없음’은 능력0·증상 없음·안전 확인을 뜻하지 않습니다. 기존 ‘주관적 긴장 단서’는 작성 표현임을 표시하며 정확한 정서 점수·진단·입력 타이머를 추가하지 않습니다.</p>
+  <h2>입력과 표현</h2>
+  <p>상태 항목·근거·결과·배율·독립 연구 단계의 읽기는 별도 UI 상태입니다. 이전 버튼 입력을 구별하는 UI epoch는 원본 세계 시간이나 요청·결과 ID를 바꾸지 않습니다. 실제 모델 입력 뒤와 명시 연구 재시작 때만 갱신하며, 입력 변환은 휴식의 현재 지원 조건과 검토를 다시 확인합니다.</p>
+  <p>검토 뒤는 검토 제목, 확정 결과 뒤는 결과 제목, 취소 뒤는 검토 열기 버튼으로 돌아가도록 소스를 작성했습니다. 읽기 중에도 남은 검토를 표시합니다.100/125/150/200%와 좁은 창 재배치 규칙은 작성 기준이며 실제 DPI·Retina·가독성·초점 작동을 측정한 결과가 아닙니다.</p>
+  <h2>범위와 남은 검증</h2>
+  <p>Windows/macOS와 K의15개 요구사항·5개 책임, 전체359개 요구사항·NAV-006 보류·U21을 유지합니다. K의 전체 구현·인수는 미완료입니다. UI-A/A+Balanced는 임시 기준이며 최종 UI·미술·지도 선정은 열려 있습니다. 새 초상·이미지·음향을 추가하지 않았습니다.</p>
+  <p>브라우저·DOM 초기화/디스패처·렌더·스크린샷·실제 키보드/초점·보조공학·실기기·참가자 검증은 미실행입니다. 소스 검토와 순수 함수 검사를 실제 화면 인수로 합산하지 않습니다. 외부 런타임·서체·리소스·네트워크·저장·실제 타이머를 사용하지 않습니다.</p>
+  <p>직접 접촉의 선택적 LLM 연구 방향은 별도 접촉 설계에서 유지합니다. 이 개인 상태 화면은 실제 모델을 호출하거나 내 상태를 NPC에게 자동 전달하지 않습니다.</p>
+  <p><a href="https://github.com/JDeun/servive-game-project/blob/main/docs/280-r10-desktop-personal-state-detailed-design.md">개인 상태 상세 설계</a> · <a href="https://github.com/JDeun/servive-game-project/blob/main/docs/research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json">설계·근거 장부</a></p>
+</details>
+<footer class="footer">DK01 · R10-8.6 · 개인 상태 상세 연구 · 2026-12-06 · 기존 모형·HTML·미술과 독립</footer>
+</div>
+<script>
+/* BEGIN_PERSONAL_STATE_ORIGINAL_MODEL */
+function wireframeModel(){
+  "use strict";
+  const names={E:"회차 선택",P:"초기 준비",L:"현재 장소",M:"지도·이동",K:"개인 상태",I:"소지품",N:"통신·정보",C:"인물·관계",W:"종료·복기",X:"설정"};
+  const fixtureNames=["새 회차·준비","현재 장소·상태","인벤토리·활용","지도·이동·시설","라디오·정보","NPC·거래","종료·재도전","설정·오류"];
+  const tasks=["지역과 가방을 선택하고 준비품 배치를 검토합니다. 시작 수락 전에 실제 회차는 없습니다.","현재 장소의 물품과 개인 상태, 사용 조건을 비교합니다. 지원 예시 휴식의 결과를 확인할 수 있습니다.","물품을 선택한 뒤 빈 칸을 지정하고 초안 확정/취소를 비교합니다. 예약 물품과 실제 자유량도 확인합니다.","오래된 시설 보고를 읽고 경로를 계획합니다. 출발·중단·대체 경로·도착의 실제 예시를 구분합니다.","가동 정책을 선택하고 별도의 수동 확인 요청을 보냅니다. 실제 소모와 받은 방송만 확인합니다.","작성형 대화와 거래 제안을 검토합니다. 합의만으로 자산이 바뀌지 않는지 확인합니다.","이미 종료된 회차의 원인과 질문형 힌트를 확인하고 독립 새 회차를 선택합니다.","배치 초안을 보존한 채 설정에 접근하고, 접수 거절/결과 조회를 확인합니다."];
+  const catalog={
+    water:{name:"물병",w:1,h:2,mass:.45,detail:"내용물 300mL / 용기 명목 500mL · 이용 조건 미평가"},
+    food:{name:"통조림",w:2,h:1,mass:.35,detail:"밀봉 · 보관 이력 일부 미확인"},
+    cloth:{name:"접은 천",w:2,h:1,mass:.2,detail:"건조 관측 · 현재 자유 사용 가능"},
+    radio:{name:"수신기",w:2,h:2,mass:.4,detail:"수신 전용 · 전원 3/4 (데모 단위)"},
+    book:{name:"수첩",w:1,h:2,mass:.15,detail:"기록 매체 · 이미 읽은 내용과 물리 소유 분리"},
+    tin:{name:"빈 용기",w:1,h:1,mass:.08,detail:"내용물 없음 · 용기 자체는 존재"},
+    spare:{name:"보조 전지",w:1,h:1,mass:.09,detail:"실제 작업 예약 상태 · 자유 사용 불가"}
+  };
+  const prepPrice={water:20,food:25,cloth:10,radio:35,book:10,tin:5,spare:10};
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const bagSpec={small:{name:"천 배낭",w:5,h:4,mass:.4,limit:2.0},large:{name:"여행용 배낭",w:6,h:4,mass:.7,limit:3.0}};
+  const newWorld=()=>({minutes:520,place:"임시 거처",waterNeed:"갈증",fatigue:"피로",bag:"large",items:[{id:"water",x:0,y:0},{id:"food",x:1,y:0},{id:"cloth",x:1,y:1},{id:"radio",x:3,y:0},{id:"book",x:0,y:2},{id:"spare",x:5,y:0,reserved:true}],shelf:["tin"],npcTin:false,northBlocked:false,observations:[{key:"임시 거처",at:"08:40",note:"시작 위치의 현장 관측"}],battery:3,policy:"수동 확인",reports:[{id:"r1",title:"시설 운영 안내",topic:"공동시설",source:"수신한 방송",origin:"07:20",received:"07:45",body:"공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."},{id:"r2",title:"이웃의 전언",topic:"공동시설",source:"직접 대화",origin:"시각 미상",received:"08:05",body:"공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."}],journey:"idle",destination:null,route:"북쪽 연결",travelElapsed:0,offer:"none",contact:true,lastContact:{at:"08:40",place:"임시 거처",note:"시작 시 작성 접촉 관측"},receipts:[],ended:false,runId:1});
+  const firstScreen=(layout,peer)=>layout==="B"?"M":layout==="C"?peer:"L";
+  function initial(fixture=1,layout="A",peer="L",grouping="balanced"){
+    const n=Math.max(1,Math.min(8,Number(fixture)||1)),w=newWorld();
+    const phase=n===1?"pre":n===7?"ended":"active";
+    if(n===6){w.shelf=[];w.npcTin=true;}
+    if(phase==="ended"){w.ended=true;w.place="임시 거처";w.receipts=[{kind:"종료",text:"작성된 실제 회차 종료 예시: 회차 종료가 확정됨. 세부 원인은 기록에서 확인되지 않음.",at:clock(w.minutes),id:1}];}
+    return {fixture:n,layout,peer,grouping:["balanced","compact","specialized"].includes(grouping)?grouping:"balanced",subView:{I:"base",C:"base"},gridFocus:{P:{x:0,y:0},I:{x:0,y:0}},phase,screen:phase==="pre"?"E":phase==="ended"?"W":firstScreen(layout,peer),world:w,setup:{region:"가상 주거지",season:"겨울",actor:"가상 민간인",bag:"large",items:[{id:"water",x:0,y:0},{id:"food",x:1,y:0},{id:"cloth",x:1,y:1}]},draft:null,selected:"water",report:"r1",compareReport:null,historyExpanded:false,detailViews:{},detailOpen:{},researchOpen:{},reportReturn:null,returnFocus:null,prepCompare:false,prepPolicy:"fixed",placeScope:"현장",mapScope:"전체",reportMode:"수신 순서",reportReview:{},shareReview:null,dialoguePreview:null,dialogueSeq:0,contactHistoryOpen:false,target:"공동시설",route:"북쪽 연결",policy:"수동 확인",settings:{large:false,mute:false},returnScreen:null,message:"연구용 고정 상황입니다. 화면을 열어도 작중 상태는 바뀌지 않습니다.",requestSeq:0};
+  }
+  const mass=(items,bag)=>items.reduce((n,i)=>n+catalog[i.id].mass,bagSpec[bag].mass);
+  const cost=items=>items.reduce((n,i)=>n+prepPrice[i.id],0);
+  const accessibleShelf=w=>w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted"?w.shelf:[];
+  const validContact=w=>w.contact&&w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted";
+  function validPlacement(items,bag,id,x,y){
+    const spec=bagSpec[bag],item=catalog[id];
+    if(!item||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+item.w>spec.w||y+item.h>spec.h)return false;
+    return !items.some(i=>i.id!==id&&x<i.x+catalog[i.id].w&&x+item.w>i.x&&y<i.y+catalog[i.id].h&&y+item.h>i.y);
+  }
+  const validBag=(items,bag)=>items.every(i=>validPlacement(items,bag,i.id,i.x,i.y))&&mass(items,bag)<=bagSpec[bag].limit+1e-9;
+  function findSpace(items,bag,id){
+    const b=bagSpec[bag];
+    for(let y=0;y<b.h;y++)for(let x=0;x<b.w;x++)if(validPlacement(items,bag,id,x,y))return {id,x,y};
+    return null;
+  }
+  function reduce(old,evt){
+    if(evt.type==="reset")return initial(evt.fixture??old.fixture,evt.layout??old.layout,evt.peer??old.peer,evt.grouping??old.grouping);
+    const s=clone(old),w=s.world;
+    const msg=t=>s.message=t;
+    const receipt=(kind,t)=>{s.requestSeq++;w.receipts.push({kind,text:t,at:clock(w.minutes),id:s.requestSeq});msg(kind+" — "+t);};
+    const isActive=()=>s.phase==="active";
+    const pre=()=>s.phase==="pre";
+    const allowed=()=>pre()?["E","P","X"]:s.phase==="ended"?["W","X"]:["L","M","K","I","N","C","X"];
+    const activeScreen=screen=>isActive()&&s.screen===screen;
+    const specialized=s.grouping==="specialized",special=owner=>specialized&&s.subView[owner]==="detail";
+    const contactWork=()=>!specialized||special("C"),inventoryGrid=()=>!special("I");
+    const activeGrid=()=>pre()&&s.screen==="P"||activeScreen("I")&&inventoryGrid();
+    const gridPoint=(x,y)=>{const b=bagSpec[pre()?s.setup.bag:w.bag];return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<b.w&&y<b.h;};
+    const researchCasesVisible=()=>!specialized||s.screen==="I"&&special("I")||s.screen==="C"&&!special("C")||!["I","C"].includes(s.screen);
+    const edit=(kind,detail={})=>{if(s.draft&&s.draft.kind!==kind){msg("기존 초안을 먼저 확정하거나 취소하세요. 기존 초안은 유지됩니다.");return false;}s.draft={kind,screen:s.screen,...detail};msg("미확정 초안 · 실제 상태는 그대로입니다.");return true;};
+    const blocked=()=>msg("현재 단계 또는 알려진 조건에서는 이 조작을 적용하지 않습니다.");
+    switch(evt.type){
+      case "specialView":
+        if(isActive()&&specialized&&["I","C"].includes(s.screen)&&["base","detail"].includes(evt.value)){s.subView[s.screen]=evt.value;if(s.screen==="I"&&evt.value==="detail")s.researchOpen.I=true;msg("세분 작업면 전환 · 실제 상태/대상/초안 불변");}else blocked();break;
+      case "draftReturn":
+        if(isActive()&&specialized&&s.draft&&["place","offer","handover"].includes(s.draft.kind)){
+          const owner=s.draft.kind==="place"?"I":"C";s.screen=owner;s.subView[owner]=owner==="I"?"base":"detail";s.reportReturn=null;s.returnScreen=null;s.returnFocus=null;msg("확정할 원래 작업면 복귀 · 실제 상태/초안 불변");
+        }else blocked();break;
+      case "nav":
+        if(!allowed().includes(evt.screen))return old;
+        if(evt.screen==="X"&&s.screen!=="X"){s.returnScreen=s.screen;s.returnFocus=evt.originKey||null;}
+        else if(s.screen==="X"&&evt.screen!=="X"){if(s.returnScreen==="N"&&evt.screen!=="N")s.reportReturn=null;s.returnScreen=null;s.returnFocus=null;}
+        if(s.screen==="N"&&!["N","X"].includes(evt.screen))s.reportReturn=null;
+        s.screen=evt.screen;msg("화면 조회 · 실제 상태와 기존 초안 유지");break;
+      case "back":
+        if(s.screen==="X"&&s.returnScreen&&allowed().includes(s.returnScreen)){s.screen=s.returnScreen;s.returnScreen=null;s.returnFocus=null;msg("호출한 작업 맥락으로 복귀");}
+        break;
+      case "setting":
+        if(s.screen!=="X")return old;
+        if(evt.key==="large"||evt.key==="mute"){s.settings[evt.key]=!s.settings[evt.key];msg("표현 설정만 변경되었습니다.");}break;
+      case "setup":
+        if(!pre()||s.screen!=="E")return old;
+        if(evt.key==="region"&&["가상 주거지","가상 읍면"].includes(evt.value)||evt.key==="season"&&["겨울","여름"].includes(evt.value)||evt.key==="actor"&&["가상 민간인","가상 기술직"].includes(evt.value))s.setup[evt.key]=evt.value;
+        msg("준비 조건 초안 · 아직 회차가 생성되지 않았습니다.");break;
+      case "bag":
+        if(!pre()||s.screen!=="P"||!bagSpec[evt.value])return old;
+        if(!validBag(s.setup.items,evt.value)){msg("가방 변경 불가: 현재 배치/질량 제약을 먼저 해결하세요.");break;}
+        s.setup.bag=evt.value;const b=bagSpec[evt.value],p=s.gridFocus.P;s.gridFocus.P={x:Math.min(p.x,b.w-1),y:Math.min(p.y,b.h-1)};msg("준비 가방 초안만 변경되었습니다.");break;
+      case "prepToggle":{
+        if(!pre()||s.screen!=="P"||!catalog[evt.id])return old;
+        const list=s.setup.items;
+        if(list.some(x=>x.id===evt.id)){s.setup.items=list.filter(x=>x.id!==evt.id);msg("준비 선택에서 제외했습니다.");break;}
+        const pos=findSpace(list,s.setup.bag,evt.id);
+        if(!pos||cost(list)+prepPrice[evt.id]>100||mass([...list,pos],s.setup.bag)>bagSpec[s.setup.bag].limit+1e-9){msg("준비 초안에 추가할 수 없습니다. 예산·공간·질량을 각각 확인하세요.");break;}
+        list.push(pos);msg("준비 후보를 배치했습니다. 실제 지급 전입니다.");break;}
+      case "select":
+        if(!((pre()&&s.screen==="P")||activeScreen("I")&&inventoryGrid()))return old;
+        if(catalog[evt.id]){s.selected=evt.id;msg("대상 조회 · 실제 위치와 기존 초안은 유지됩니다.");}break;
+      case "gridFocus":
+        if(activeGrid()&&gridPoint(evt.x,evt.y))s.gridFocus[s.screen]={x:evt.x,y:evt.y};
+        else return old;
+        break;
+      case "cell":{
+        if(!activeGrid()||!gridPoint(evt.x,evt.y))return old;
+        s.gridFocus[s.screen]={x:evt.x,y:evt.y};
+        const list=pre()?s.setup.items:w.items,bag=pre()?s.setup.bag:w.bag;
+        const item=list.find(i=>i.id===s.selected);
+        if(pre()&&!item||!pre()&&!item&&!accessibleShelf(w).includes(s.selected)||item?.reserved){msg("현재 선택 대상은 이 배치 작업의 자유 대상이 아닙니다.");break;}
+        const shapeOK=validPlacement(list,bag,s.selected,evt.x,evt.y), next=list.filter(i=>i.id!==s.selected).concat({id:s.selected,x:evt.x,y:evt.y});const massOK=mass(next,bag)<=bagSpec[bag].limit+1e-9;
+        if(edit(pre()?"prepPlace":"place",{id:s.selected,x:evt.x,y:evt.y,valid:shapeOK&&massOK,reason:!shapeOK?"경계 또는 기존 점유 충돌":!massOK?"가방 질량 한도 초과":"배치 후보 유효"})&&!(shapeOK&&massOK))msg("배치 초안 불가: "+s.draft.reason);break;}
+      case "cancel":
+        s.draft=null;s.policy=w.policy;msg("미확정 선택 취소 · 실제 위치·시간·자원 불변");break;
+      case "startDraft":if(pre()&&s.screen==="P")edit("start");else blocked();break;
+      case "restDraft":if(isActive()&&["L","K"].includes(s.screen)&&w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted")edit("rest");else blocked();break;
+      case "target":if(activeScreen("M")){if(!["공동시설","임시 거처"].includes(evt.value))return old;s.target=evt.value;msg("목적지 조회/선택 · 기존 확정 경로와 초안은 그대로입니다. 새 출발 초안으로 수정할 수 있습니다.");}break;
+      case "route":if(activeScreen("M")&&["북쪽 연결","남쪽 연결"].includes(evt.value)){s.route=evt.value;msg("경로 비교 · 기존 출발 초안은 명시적으로 수정할 때까지 유지됩니다.");}break;
+      case "travelDraft":
+        if(activeScreen("M")&&w.journey!=="moving"&&s.target!==w.place&&!(w.northBlocked&&s.route==="북쪽 연결"))edit("travel",{target:s.target,route:s.route});else blocked();break;
+      case "travelStep":
+        if(activeScreen("M")&&w.journey==="moving"){
+          w.minutes+=10;w.travelElapsed=(w.travelElapsed||0)+10;
+          if(w.route==="북쪽 연결"){w.northBlocked=true;w.place="이동 구간";w.journey="interrupted";w.observations.push({key:"북쪽 연결",at:clock(w.minutes),note:"현장에서 통행 제한 관측 · 도착하지 않음"});receipt("실제 중단 예시","10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.");}
+          else{w.place=w.destination;w.journey="arrived";w.observations.push({key:w.place,at:clock(w.minutes),note:"도착 확인 · 내부/이용 조건 미확인"});receipt("실제 도착 예시","10분 경과. "+w.place+" 도착. 시설 이용·자산 지급은 성립하지 않았습니다.");}
+        }else blocked();break;
+      case "report":
+        if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)){s.report=evt.id;if(s.compareReport===evt.id)s.compareReport=null;msg("기존 보고 열람 · 새 수신 없음");}break;
+      case "compareReport":if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)&&evt.id!==s.report){s.compareReport=s.compareReport===evt.id?null:evt.id;msg("이미 수신한 기록 비교 · 새 수신/작중 시간 없음");}break;
+      case "clearCompare":s.compareReport=null;msg("비교 닫기 · 기존 기록 유지");break;
+      case "mapScope":if(activeScreen("M")&&["전체","목적지 확대"].includes(evt.value)){s.mapScope=evt.value;msg("지도 조회 범위 변경 · 발견/위치/시간 불변");}break;
+      case "reportMode":if(activeScreen("N")&&["수신 순서","주제별"].includes(evt.value)){s.reportMode=evt.value;msg("기존 수신 기록의 분류만 변경");}break;
+      case "inspectReport":if(isActive()&&["L","M","N"].includes(s.screen)&&w.reports.some(r=>r.id===evt.id)){if(s.screen!=="N")s.reportReturn={screen:s.screen,key:evt.originKey||null};s.screen="N";s.report=evt.id;if(s.compareReport===evt.id)s.compareReport=null;msg("기존 보고 직접 열람 · 새 수신/작중 시간 없음");}break;
+      case "reportBack":if(activeScreen("N")&&s.reportReturn&&["L","M"].includes(s.reportReturn.screen)){s.screen=s.reportReturn.screen;s.reportReturn=null;msg("보고를 호출한 작업으로 복귀 · 실제 상태와 초안 불변");}break;
+      case "researchToggle":if(isActive()&&["L","M","K","I","N","C"].includes(s.screen)){s.researchOpen[s.screen]=!s.researchOpen[s.screen];msg("독립 연구 사례 표시만 변경 · 실제 회차 불변");}break;
+      case "reviewReport":if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)&&["보류","재검토","미표시"].includes(evt.value)){if(evt.value==="미표시")delete s.reportReview[evt.id];else s.reportReview[evt.id]=evt.value;msg("화면 검토 표지만 변경 · 실제 수신/믿음/작중 행동 불변");}break;
+      case "shareReview":if(activeScreen("N")&&validContact(w)&&w.reports.some(r=>r.id===evt.id)){s.shareReview={id:evt.id,target:"가상 이웃",channel:"직접 대화",status:"검토만"};msg("받은 기록의 전달 후보 검토 · 실제 발화/수신/이전 없음");}else blocked();break;
+      case "shareClose":if(activeScreen("N")){s.shareReview=null;msg("전달 검토 닫기 · 실제 발화 없음");}break;
+      case "dialogueSelect":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&["KD03","KD04","KD05","KD06","KD07","KD09","KD10","P-context"].includes(evt.id)){s.dialogueSeq++;s.dialoguePreview={id:evt.id,status:"selected",token:s.dialogueSeq};msg("작성 입력 사례 선택 · 실제 자연어 추론/발화 없음");}else blocked();break;
+      case "dialogueBegin":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&s.dialoguePreview?.status==="selected"){s.dialoguePreview.status="reviewing";msg("추론 대기 화면의 작성 모형 · 실제 작중 시간 없음");}else blocked();break;
+      case "dialogueResult":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&s.dialoguePreview?.status==="reviewing"&&String(s.dialoguePreview.token)===String(evt.token)){s.dialoguePreview.status="reviewed";msg("사전 작성 해석 결과 조회 · 실제 모델/발화/실행 없음");}else blocked();break;
+      case "dialogueFallback":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&["selected","reviewing","reviewed"].includes(s.dialoguePreview?.status)){s.dialoguePreview.status="fallback";msg("작성형 경로로 전환 · 미확정 해석의 실제 효과 없음");}else blocked();break;
+      case "dialogueCancel":if(activeScreen("C")){s.dialoguePreview=null;msg("미확정 대화 검토 취소 · 실제 시간/관계/자산 불변");}break;
+      case "contactHistory":if(activeScreen("C")){s.contactHistoryOpen=!s.contactHistoryOpen;msg("기존 접촉·교환 결과 조회 · 재실행 없음");}break;
+      case "prepCompare":if(pre()&&s.screen==="P"){s.prepCompare=!s.prepCompare;msg("초기 준비 정책 비교 · 실제 후보/예산/회차 불변");}break;
+      case "prepPolicy":if(pre()&&s.screen==="P"&&s.prepCompare&&["fixed","bounded"].includes(evt.value)){s.prepPolicy=evt.value;msg("과거 작성 비교 정책 조회 · 재추첨 미실행");}break;
+      case "placeScope":if(activeScreen("L")&&["현장","관측 이력"].includes(evt.value)){s.placeScope=evt.value;msg("실제 기존 관측의 조회 범위 선택 · 조사/자산 지급 없음");}break;
+      case "detailOpen":{const owners={"purpose":"I","work":"I","vehicle":"M","service":"L","people":"C","contents":"I","equipment":"I","health":"K","relations":"C","care":"C","society":"C","transferSocial":"C","comms":"N","infoSources":"N","shelter":"L","environment":"L","nature":"L","mobility":"M","loss":"I"};if(isActive()&&researchCasesVisible()&&s.researchOpen[s.screen]&&owners[evt.group]===s.screen){s.detailOpen[s.screen]=s.detailOpen[s.screen]===evt.group?null:evt.group;msg("독립 연구 사례 열람 · 현재 회차 상태 불변");}break;}
+      case "detailView":{
+        const groups={"purpose":["I",3],"work":["I",4],"vehicle":["M",4],"service":["L",3],"people":["C",4],"contents":["I",5],"equipment":["I",4],"health":["K",3],"relations":["C",4],"care":["C",4],"society":["C",6],"transferSocial":["C",3],"comms":["N",4],"infoSources":["N",3],"shelter":["L",4],"environment":["L",4],"nature":["L",4],"mobility":["M",4],"loss":["I",4]};const g=groups[evt.group],i=Number(evt.value);
+        if(isActive()&&researchCasesVisible()&&s.researchOpen[s.screen]&&g&&s.screen===g[0]&&s.detailOpen[s.screen]===evt.group&&Number.isInteger(i)&&i>=0&&i<g[1]){s.detailViews={...s.detailViews,[evt.group]:i};msg("독립 작성 사례 기록 비교 · 실제 회차 상태/초안/시각/재고 불변");}
+        break;}
+      case "toggleHistory":if(!pre()){s.historyExpanded=!s.historyExpanded;msg("확정 결과 이력 조회 · 재실행 없음");}break;
+      case "policy":if(activeScreen("N")&&["수동 확인","미사용"].includes(evt.value)&&w.items.some(i=>i.id==="radio")){if(edit("policy",{value:evt.value}))s.policy=evt.value;}break;
+      case "listenDraft":if(activeScreen("N")&&w.policy==="수동 확인"&&w.battery>0&&w.items.some(i=>i.id==="radio"))edit("listen");else blocked();break;
+      case "talk":if(activeScreen("C")&&contactWork()&&validContact(w)){msg("작성형 대화 미리보기 (실제 발화/비용 없음): “지금은 이야기할 수 있어요. 교환은 조건을 확인해야 합니다.” 실제 물품 이전 없음.");}else blocked();break;
+      case "offerDraft":if(activeScreen("C")&&contactWork()&&validContact(w)&&w.npcTin&&w.offer==="none"&&w.items.some(i=>i.id==="cloth"&&!i.reserved)&&!w.items.some(i=>i.id==="tin"))edit("offer");else blocked();break;
+      case "handoverDraft":if(activeScreen("C")&&contactWork()&&validContact(w)&&w.npcTin&&w.offer==="accepted")edit("handover");else blocked();break;
+      case "leaveContact":if(activeScreen("C")&&contactWork()&&validContact(w)){w.lastContact={at:clock(w.minutes),place:w.place,note:"상대가 자리를 떠나는 것을 관측"};w.contact=false;s.dialoguePreview=null;s.shareReview=null;if(w.offer==="accepted")w.offer="expired";receipt("접촉 종료 예시","상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.");}break;
+      case "retry":
+        if(s.phase!=="ended"||s.screen!=="W")return old;
+        {const next=initial(1,s.layout,s.peer,s.grouping);next.world.runId=w.runId+1;next.fixture=s.fixture;next.message="새 회차 준비입니다. 종료 회차의 지식·자산·기록을 이월하지 않습니다.";return next;}
+      case "forfeitDraft":if(activeScreen("X"))edit("forfeit");else blocked();break;
+      case "errorExample":
+        if(isActive()&&s.fixture===8&&s.screen==="X"){receipt("접수 거절 예시","관련 조건 재검수가 필요합니다. 실제 시간·자산은 변경되지 않았습니다.");}else blocked();break;
+      case "confirm":{
+        const d=s.draft;if(!d){blocked();break;}
+        const domain={prepPlace:["P","pre"],start:["P","pre"],place:["I","active"],rest:[s.screen,"active"],travel:["M","active"],policy:["N","active"],listen:["N","active"],offer:["C","active"],handover:["C","active"],forfeit:["X","active"]}[d.kind];
+        if(!domain||s.screen!==domain[0]||s.phase!==domain[1]||d.kind==="rest"&&!["L","K"].includes(s.screen)){blocked();break;}
+        if(d.kind==="place"&&!inventoryGrid()||["offer","handover"].includes(d.kind)&&!contactWork()){msg("확정할 원래 작업면으로 돌아가세요. 실제 상태는 불변입니다.");break;}
+        if(d.kind==="prepPlace"||d.kind==="place"){
+          const list=pre()?s.setup.items:w.items,bag=pre()?s.setup.bag:w.bag,item=list.find(i=>i.id===d.id);
+          if(!validPlacement(list,bag,d.id,d.x,d.y)||item?.reserved||!item&&(pre()||!accessibleShelf(w).includes(d.id))){msg("배치 거절 · 기존 물품은 유지됩니다.");break;}
+          const next=list.filter(i=>i.id!==d.id).concat({...item,id:d.id,x:d.x,y:d.y});
+          if(!validBag(next,bag)){msg("배치 거절 · 현재 공간/질량 제약 불충족");break;}
+          if(pre()){s.setup.items=next;msg("준비 초안 배치만 반영했습니다.");}
+          else{w.items=next;w.shelf=w.shelf.filter(id=>id!==d.id);receipt("실제 이전 예시",catalog[d.id].name+"의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.");}
+        }else if(d.kind==="start"){
+          if(!validBag(s.setup.items,s.setup.bag)||cost(s.setup.items)>100||s.setup.items.length===0){msg("시작 거절 예시: 유효한 준비 구성을 확인하세요. 실제 회차는 시작되지 않았습니다.");break;}
+          const id=w.runId,fresh=newWorld();fresh.runId=id;fresh.bag=s.setup.bag;fresh.items=clone(s.setup.items);fresh.shelf=fresh.items.some(i=>i.id==="tin")?[]:["tin"];fresh.reports=[];fresh.battery=fresh.items.some(i=>i.id==="radio")?3:0;fresh.region=s.setup.region;fresh.season=s.setup.season;fresh.actor=s.setup.actor;fresh.receipts=[{kind:"실제 시작 예시",text:"준비 초안에서 새 회차가 확정되었습니다.",at:clock(fresh.minutes),id:1}];s.requestSeq=1;s.compareReport=null;s.historyExpanded=false;
+          s.world=fresh;s.phase="active";s.screen=firstScreen(s.layout,s.peer);s.reportReturn=null;s.returnFocus=null;s.researchOpen={};s.selected=fresh.items[0]?.id??"water";msg("실제 시작 예시 · "+fresh.region+" / "+fresh.season+" (회차 중 고정)");
+        }else if(d.kind==="rest"){
+          if(w.place!=="임시 거처"||w.journey==="moving"||w.journey==="interrupted"){blocked();break;}w.minutes+=20;w.fatigue="부담 완화 관측";receipt("실제 휴식 예시","20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.");
+        }else if(d.kind==="travel"){
+          if(w.journey==="moving"||d.target===w.place||w.northBlocked&&d.route==="북쪽 연결"){blocked();break;}
+          w.journey="moving";w.destination=d.target;w.route=d.route;w.travelElapsed=0;if(w.contact)w.lastContact={at:clock(w.minutes),place:w.place,note:"출발 전 마지막 유효 접촉"};w.contact=false;s.dialoguePreview=null;s.shareReview=null;if(w.offer==="accepted")w.offer="expired";receipt("출발 요청 수락 예시","목적지 "+d.target+" · 아직 도착하지 않았습니다.");
+        }else if(d.kind==="policy"){
+          if(!w.items.some(i=>i.id==="radio")){blocked();break;}w.policy=d.value;s.policy=w.policy;receipt("운용 정책 변경 예시","정책: "+w.policy+". 아직 가동·소비·수신이 발생하지 않았습니다.");
+        }else if(d.kind==="listen"){
+          if(w.policy!=="수동 확인"||w.battery<=0||!w.items.some(i=>i.id==="radio")){blocked();break;}
+          w.minutes+=5;w.battery--;const id="r"+(w.reports.length+10);
+          const correction=s.fixture===5&&w.reports.some(r=>r.id==="r1")&&w.reports.some(r=>r.source==="실제 수신 예시")&&!w.reports.some(r=>r.corrects==="r1");
+          w.reports.push(correction?{id,title:"시설 안내 정정 조각",topic:"공동시설",source:"실제 수신 예시",origin:"미상",received:clock(w.minutes),body:"이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",corrects:"r1"}:{id,title:"추가 수신 조각",topic:"대상 미확인",source:"실제 수신 예시",origin:"미상",received:clock(w.minutes),body:"“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."});s.report=id;receipt("실제 청취 예시","5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.");
+        }else if(d.kind==="offer"){
+          if(!validContact(w)||!w.npcTin||w.offer!=="none"||!w.items.some(i=>i.id==="cloth"&&!i.reserved)||w.items.some(i=>i.id==="tin")){blocked();break;}w.offer="accepted";w.lastContact={at:clock(w.minutes),place:w.place,note:"실제 교환 응답을 관측"};receipt("상대 응답 예시","접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.");
+        }else if(d.kind==="handover"){
+          const cloth=w.items.find(i=>i.id==="cloth"&&!i.reserved),rest=w.items.filter(i=>i.id!=="cloth"),pos=findSpace(rest,w.bag,"tin");
+          if(!validContact(w)||!w.npcTin||w.offer!=="accepted"||!cloth||w.items.some(i=>i.id==="tin")||!pos||!validBag([...rest,pos],w.bag)){if(!validContact(w)){msg("유효 접촉 종료 · 실제 인계 요청을 실행하지 않았습니다.");break;}receipt("거래 불성립 예시","실제 양측 자산은 변경되지 않았습니다.");s.draft=null;break;}
+          w.items=[...rest,pos];w.npcTin=false;w.offer="done";w.lastContact={at:clock(w.minutes),place:w.place,note:"실제 교환 인계 확인"};receipt("실제 인계 예시","접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.");
+        }else if(d.kind==="forfeit"){
+          w.ended=true;s.phase="ended";s.screen="W";s.returnScreen=null;s.returnFocus=null;s.reportReturn=null;s.dialoguePreview=null;s.shareReview=null;receipt("실제 종료 예시","명시 포기 요청의 종료 결과입니다. 활성 회차 재개 없음.");
+        }
+        s.draft=null;break;}
+      case "readReceipt":if(!pre()&&w.receipts.length)s.historyExpanded=true;msg(w.receipts.length?"기존 결과 재조회 · 재실행하지 않습니다.":"아직 확정된 결과가 없습니다.");break;
+      default:return old;
+    }
+    return s;
+  }
+  function clock(minutes){return String(Math.floor(minutes/60)%24).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0");}
+  return {names,fixtureNames,tasks,catalog,prepPrice,bagSpec,initial,reduce,mass,cost,validPlacement,validBag,clock,accessibleShelf,validContact};
+}
+/* END_PERSONAL_STATE_ORIGINAL_MODEL */
+
+/* BEGIN_PERSONAL_STATE_HEALTH_CASE */
+const PERSONAL_STATE_HEALTH_CASE = {
+    "title": "개인 상태 · 관측·지원·후속 변화",
+    "screen": "K",
+    "source": "연구 53/239/255 K.health,K.psych · 독립 합성 기록, 의료 조언 아님",
+    "steps": [
+      [
+        "자기 관측",
+        [
+          [
+            "단기 상태",
+            "허기·활동 부담 표현"
+          ],
+          [
+            "장기 필요",
+            "영양 부담 미평가 · 단기 허기와 별개"
+          ],
+          [
+            "증상 기록",
+            "작성 시점 A: 불편감·기능 제약 표현"
+          ],
+          [
+            "원인/진단",
+            "미확인 · 물품/노출 평가 별도"
+          ],
+          [
+            "주관 해석",
+            "알려진 사건·수면/관계의 긴장 표현 · 진단 아님"
+          ]
+        ]
+      ],
+      [
+        "지원 검토",
+        [
+          [
+            "목적",
+            "휴식 또는 도움 요청 후보"
+          ],
+          [
+            "조건",
+            "실제 자리·응답·시간·물품 적합성 검수"
+          ],
+          [
+            "표현된 필요",
+            "상대에게 지원 요청"
+          ],
+          [
+            "준비/전달",
+            "준비품 보유/전달만으로 사용·치료 성립 없음"
+          ],
+          [
+            "비용",
+            "구체 처치/회복 수치 미승인"
+          ]
+        ]
+      ],
+      [
+        "후속 관측",
+        [
+          [
+            "작성 시점 B",
+            "활동 부담 완화 표현 · 이전 증상 기록 유지"
+          ],
+          [
+            "기능",
+            "별도 지속 제한·장기 필요 미확인"
+          ],
+          [
+            "실제 사용",
+            "실제 사용/소모 기록이 있는 경우만 변경"
+          ],
+          [
+            "회복",
+            "안정화 단서 ≠ 완전 회복/과거 비용 삭제"
+          ],
+          [
+            "다음 지원",
+            "재평가·요청·수락 별도 · 자동 회복 보너스 없음"
+          ]
+        ]
+      ]
+    ]
+  };
+/* END_PERSONAL_STATE_HEALTH_CASE */
+
+/* BEGIN_PERSONAL_STATE_UI_PURE */
+function personalStateUiModel(M, researchCase) {
+  'use strict';
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const axes = ['state', 'health', 'ability', 'psych', 'rest'];
+  const panels = ['context', 'resources', 'information', 'history'];
+  const scales = [100, 125, 150, 200];
+  const integer = value => Number.isSafeInteger(value) && value >= 0;
+  function initialWorld() {
+    return M.reduce(M.initial(2, 'A', 'L', 'balanced'), {type:'nav', screen:'K'});
+  }
+  function initialUi() {
+    return {axis:'state', panel:'context', textScale:100, researchStep:0, epoch:0, selectedReceiptId:null};
+  }
+  function reduceUi(ui, event) {
+    if (!event || typeof event !== 'object') return ui;
+    if (event.type === 'axis' && axes.includes(event.value)) return {...ui, axis:event.value};
+    if (event.type === 'panel' && panels.includes(event.value)) return {...ui, panel:event.value};
+    if (event.type === 'scale' && scales.includes(event.value)) return {...ui, textScale:event.value};
+    if (event.type === 'researchStep' && integer(event.value) && event.value < researchCase.steps.length) return {...ui, researchStep:event.value};
+    if (event.type === 'receipt' && (event.id === null || integer(event.id))) return {...ui, selectedReceiptId:event.id};
+    if (event.type === 'worldChanged') {
+      const next = {...ui, epoch:ui.epoch + 1};
+      if (integer(event.newReceiptId)) next.selectedReceiptId = event.newReceiptId;
+      return next;
+    }
+    if (event.type === 'reset') return {...initialUi(), textScale:ui.textScale, epoch:ui.epoch + 1};
+    return ui;
+  }
+  function project(state, ui) {
+    const w = state.world;
+    const receipts = w.receipts.map(r => ({id:r.id, kind:r.kind, at:r.at, text:r.text}));
+    const latest = receipts.length ? receipts[receipts.length - 1] : null;
+    const selected = ui.selectedReceiptId === null ? latest : receipts.find(r => r.id === ui.selectedReceiptId) || latest;
+    const restReceipts = receipts.filter(r => r.kind === '실제 휴식 예시');
+    const latestRest = restReceipts.length ? restReceipts[restReceipts.length - 1] : null;
+    const inTransit = w.journey === 'moving' || w.journey === 'interrupted';
+    const supportedScreen = state.screen === 'K' || state.screen === 'L';
+    let conditionReason = '';
+    if (state.phase !== 'active') conditionReason = '현재 활성 회차가 아닙니다.';
+    else if (!supportedScreen) conditionReason = '휴식을 확정할 수 있는 개인 상태 또는 현재 장소 작업면이 아닙니다.';
+    else if (inTransit) conditionReason = '현재 이동 중이거나 이동이 중단된 상태입니다. 이 자리의 휴식 조건을 확인하지 못했습니다.';
+    else if (w.place !== '임시 거처') conditionReason = '현재 위치에서 이 휴식 예시를 지원하는 자리와 조건을 확인하지 못했습니다.';
+    const isRestDraft = Boolean(state.draft && state.draft.kind === 'rest');
+    const draftConflict = Boolean(state.draft && state.draft.kind !== 'rest');
+    const canDraft = !conditionReason && !state.draft;
+    const canConfirm = !conditionReason && isRestDraft;
+    const canCancel = isRestDraft;
+    const draftReason = conditionReason || (state.draft ? '검토 중인 내용을 확정하거나 취소한 뒤 새 검토를 여세요.' : '');
+    const observations = w.observations.map(o => ({place:o.key, at:o.at, text:o.note}));
+    const items = w.items.map(item => ({id:item.id, name:M.catalog[item.id].name, detail:item.id === 'radio' ? '수신 전용 · 현재 전원 ' + w.battery + '/4 (데모 단위)' : item.id === 'spare' ? '보조 전원 원천 · 실제 장착과 사용은 별도' : M.catalog[item.id].detail, reserved:Boolean(item.reserved)}));
+    const reports = w.reports.map(r => ({id:r.id, title:r.title, topic:r.topic, source:r.source, origin:r.origin, received:r.received, body:r.body, ...(r.corrects ? {corrects:r.corrects} : {})}));
+    const water = items.find(item => item.id === 'water');
+    const burdenBasis = latestRest && w.fatigue === '부담 완화 관측' ? latestRest.at + ' · 실제 휴식 결과에 활동 부담 완화가 기록됨' : '현재 작성 상태 · 상태별 관측 시각은 미기록';
+    const detail = {
+      state:{title:'필요와 활동 부담', intro:'현재 확인할 수 있는 필요를 따로 읽습니다. 한 가지 변화로 다른 필요의 충족을 대신 표시하지 않습니다.', rows:[
+        {label:'수분 필요', value:w.waterNeed, basis:'상태별 관측 시각 미기록 · 물품 보유와 실제 섭취는 별개'},
+        {label:'활동 부담', value:w.fatigue, basis:burdenBasis},
+        {label:'누적 수면 필요', value:'추가 휴식과 별개 확인', basis:'이 상황에는 실제 수면량·수면 충족의 별도 기록이 없습니다.'}
+      ]},
+      health:{title:'건강·증상·기능의 관측', intro:'기록에 있는 상태와 확인되지 않은 원인을 구별합니다.', rows:[
+        {label:'현재 제공된 기능 단서', value:'활동 부담: ' + w.fatigue, basis:burdenBasis},
+        {label:'추가 증상·노출·사용 이력', value:'이 상황에 별도 확인 기록 없음', basis:'기록이 없다는 것을 증상 없음이나 안전 확인으로 바꾸지 않습니다.'},
+        {label:'원인·진단', value:'미확인', basis:'상태를 읽거나 물품을 보유한 것만으로 진단·치료·회복을 기록하지 않습니다.'},
+        {label:'보조 지원', value:'실제 적합성·이용권 미확인', basis:'도움의 제공·실제 사용·관측된 결과를 따로 확인해야 합니다.'}
+      ]},
+      ability:{title:'생활 배경·명시 숙련·과제 조건', intro:'현재 인물에게 확인된 자료로 과제의 조건을 읽습니다.', rows:[
+        {label:'현재 인물의 배경·숙련', value:'이 상황에 명시된 자료 없음', basis:'준비 화면의 후보 설정을 현재 인물의 확정 능력으로 가져오지 않습니다.'},
+        {label:'현재 알려진 활동 부담', value:w.fatigue, basis:burdenBasis},
+        {label:'과제 적합성', value:'지원된 행동의 조건에서 확인', basis:'신원·성별·나이·직업 이름만으로 이번 행동의 성공이나 가치 점수를 만들지 않습니다.'},
+        {label:'관련 휴대 부담', value:M.mass(w.items, w.bag).toFixed(2) + ' kg · 예시', basis:'현재 물품과 가방의 질량입니다. 개인의 최대 능력이나 안전 한계 측정값이 아닙니다.'}
+      ]},
+      psych:{title:'정서·인지의 주관적 표현', intro:'현재 작성된 표현과 실제 사건의 근거를 구별해 읽습니다.', rows:[
+        {label:'기존 작성 표현', value:'주관적 긴장 단서 · 진단 아님', basis:'별도 정서 점수·확정 진단·상태별 관측 시각은 제공되지 않았습니다.'},
+        {label:'확인할 근거', value:'실제 사건·수면·관계 기록을 구분', basis:'이 화면은 숨은 사건이나 다른 사람의 생각을 추가 공개하지 않습니다.'},
+        {label:'입력과 숙고', value:'읽는 동안 작중 경과 없음', basis:'실제 입력 타이머나 자동 행동·벌점을 적용하지 않습니다.'}
+      ]},
+      rest:{title:'휴식 자리와 남은 필요', intro:'지원되는 휴식의 조건과 실제 결과에서 확인할 범위를 읽습니다.', rows:[
+        {label:'현재 위치', value:inTransit ? (w.journey === 'moving' ? '이동 중' : '이동 중단') : w.place, basis:'장소의 확인 기록은 관련 근거에서 따로 읽습니다.'},
+        {label:'휴식 조건', value:conditionReason || '현재 지원된 자리에서 검토 가능', basis:'이 예시의 임시 거처 조건입니다. 다른 장소의 안전·휴식 가능성을 보장하지 않습니다.'},
+        {label:'작성한 경과', value:'20분', basis:'확정하면 원본의 작성 휴식 결과가 발생합니다. 실제 소요 시간의 일반 기준이 아닙니다.'},
+        {label:'별도로 남는 필요', value:'수분 필요·누적 수면 필요', basis:'휴식 결과의 활동 부담 완화를 수면 충족·완전 회복으로 합치지 않습니다.'}
+      ]}
+    };
+    const axis = axes.includes(ui.axis) ? ui.axis : 'state';
+    const panel = panels.includes(ui.panel) ? ui.panel : 'context';
+    return clone({
+      title:'개인 상태', screen:state.screen, phase:state.phase, time:M.clock(w.minutes), minutes:w.minutes,
+      placeLabel:inTransit ? (w.journey === 'moving' ? '이동 중 · 마지막 출발 장소 ' : '이동 중단 · 마지막 출발 장소 ') + w.place : w.place,
+      waterNeed:w.waterNeed, fatigue:w.fatigue, bagMass:M.mass(w.items, w.bag).toFixed(2) + ' kg',
+      waterPresence:water ? water.detail : '현재 휴대 물병 없음',
+      axis, axisTitle:detail[axis].title, axisIntro:detail[axis].intro, axisRows:detail[axis].rows,
+      panel, observations, items, reports, receipts, selectedReceipt:selected, latestReceiptId:latest ? latest.id : null,
+      rest:{canDraft, canConfirm, canCancel, draftReason, conditionReason, draftConflict,
+        draft:isRestDraft ? {kind:'rest', originScreen:state.draft.screen, title:'임시 거처에서 20분 휴식', duration:'20분 · 작성 예시', note:'아직 시간이 흐르거나 상태가 바뀌지 않았습니다. 확정 뒤 실제 휴식 기록을 확인합니다.'} : null},
+      feedback:state.message
+    });
+  }
+  function toModelEvent(view, ui, input) {
+    if (!input || typeof input !== 'object' || !integer(input.epoch) || input.epoch !== ui.epoch) return null;
+    if (input.type === 'restDraft' && view.rest.canDraft) return {type:'restDraft'};
+    if (input.type === 'confirm' && view.rest.canConfirm && view.rest.draft && view.rest.draft.kind === 'rest') return {type:'confirm'};
+    if (input.type === 'cancel' && view.rest.canCancel && view.rest.draft && view.rest.draft.kind === 'rest') return {type:'cancel'};
+    return null;
+  }
+  function researchView(ui) {
+    const index = integer(ui.researchStep) && ui.researchStep < researchCase.steps.length ? ui.researchStep : 0;
+    return clone({title:researchCase.title, source:researchCase.source, index, stage:researchCase.steps[index][0], rows:researchCase.steps[index][1], stages:researchCase.steps.map(step => step[0])});
+  }
+  return {initialWorld, initialUi, reduceUi, project, toModelEvent, researchView};
+}
+
+/* END_PERSONAL_STATE_UI_PURE */
+
+/* BEGIN_PERSONAL_STATE_DOM */
+(function personalStateApp() {
+  'use strict';
+  const M = wireframeModel();
+  const U = personalStateUiModel(M, PERSONAL_STATE_HEALTH_CASE);
+  let ui = U.initialUi();
+  let state = U.initialWorld();
+  let view = U.project(state, ui);
+  const byId = id => document.getElementById(id);
+  const text = value => typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+  function node(tag, value, className) {
+    const element = document.createElement(tag);
+    if (value !== undefined && value !== null) element.textContent = text(value);
+    if (className) element.className = className;
+    return element;
+  }
+  function heading(id, label) { const h = node('h2', label); h.id = id; h.tabIndex = -1; return h; }
+  function button(label, data, className) {
+    const b = node('button', label, className); b.type = 'button';
+    Object.entries(data || {}).forEach(([key,value]) => b.dataset[key] = String(value));
+    return b;
+  }
+  function label(value, kind) { return node('span', value, 'label ' + (kind || '')); }
+  function empty(value) { return node('p', value, 'empty'); }
+  function header(id, title, note) {
+    const outer = node('div', null, 'panel-head');
+    outer.append(heading(id, title));
+    if (note) outer.append(node('p', note, 'muted small'));
+    return outer;
+  }
+  function factRows(rows) {
+    const dl = node('dl', null, 'facts');
+    rows.forEach(row => {
+      const wrap = node('div', null, 'fact');
+      wrap.append(node('dt', row.label));
+      const dd = node('dd');
+      dd.append(node('strong', row.value));
+      if (row.basis) dd.append(node('span', row.basis, 'basis'));
+      wrap.append(dd); dl.append(wrap);
+    });
+    return dl;
+  }
+  function recordItem(record) {
+    const item = node('li', null, 'record');
+    item.append(node('p', record.at + ' · ' + record.kind, 'record-meta'), node('p', record.text));
+    return item;
+  }
+  function renderSummary(v) {
+    byId('current-time').textContent = v.time;
+    byId('current-place').textContent = v.placeLabel;
+    byId('current-water').textContent = v.waterNeed;
+    byId('current-burden').textContent = v.fatigue;
+    byId('current-mass').textContent = v.bagMass;
+    byId('record-count').textContent = String(v.receipts.length);
+    document.querySelectorAll('.axes button[data-axis]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.axis === v.axis)));
+    document.querySelectorAll('.readingnav button[data-panel]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.panel === v.panel)));
+  }
+  function renderAxis(v) {
+    const target = byId('axis-panel');
+    target.replaceChildren(header('axis-heading', v.axisTitle, v.axisIntro), factRows(v.axisRows));
+    const links = node('div', null, 'actions secondary-actions');
+    if (v.axis === 'state' || v.axis === 'rest') links.append(button('휴식 조건과 검토로', {focus:'rest-heading'}));
+    if (v.axis === 'health' || v.axis === 'psych') links.append(button('전체 실제 기록 읽기', {panel:'history'}));
+    if (v.axis === 'state' || v.axis === 'ability') links.append(button('관련 물품 읽기', {panel:'resources'}));
+    links.append(button('장소의 확인 기록 읽기', {panel:'context'}));
+    target.append(links);
+  }
+  function renderRest(v) {
+    const target = byId('rest-panel');
+    target.className = 'panel rest-panel' + (v.rest.draft ? ' pending' : '');
+    target.replaceChildren(header('rest-heading', '휴식 검토와 실행', '현재 지원되는 자리에서 실제 휴식 결과를 확인합니다.'));
+    target.append(node('p', '20분 · 이 작성 상황의 고정 예시', 'duration'));
+    target.append(node('p', '활동 부담 완화의 작성 결과입니다. 수분 필요와 누적 수면 필요는 별도로 남습니다.', 'muted'));
+    if (v.rest.draft) {
+      target.append(label('검토 중 · 아직 미실행', 'draft'));
+      target.append(node('p', v.rest.draft.title, 'draft-title'), node('p', v.rest.draft.note, 'muted'));
+      if (!v.rest.canConfirm) {
+        const why = node('p', v.rest.conditionReason || '현재 조건에서는 이 검토를 확정할 수 없습니다.', 'guard');
+        why.id = 'rest-confirm-reason'; target.append(why);
+      }
+      const controls = node('div', null, 'actions');
+      const confirm = button('20분 휴식 확정하기', {world:'confirm', epoch:ui.epoch}, 'primary');
+      confirm.disabled = !v.rest.canConfirm;
+      if (confirm.disabled) confirm.setAttribute('aria-describedby', 'rest-confirm-reason');
+      controls.append(confirm, button('검토 취소', {world:'cancel', epoch:ui.epoch}, 'quiet'));
+      target.append(controls);
+    } else {
+      if (v.rest.draftConflict) target.append(node('p', '다른 미확정 초안이 남아 있습니다. 이 화면에서 덮어쓰지 않습니다.', 'guard'));
+      const controls = node('div', null, 'actions');
+      const open = button('20분 휴식 내용 검토', {world:'restDraft', epoch:ui.epoch}, 'primary');
+      open.id = 'open-rest'; open.disabled = !v.rest.canDraft;
+      if (v.rest.draftReason) {
+        const why = node('p', v.rest.draftReason, 'guard'); why.id = 'rest-draft-reason'; target.append(why);
+        open.setAttribute('aria-describedby', why.id);
+      }
+      controls.append(open, button('현재 자리의 근거 읽기', {panel:'context'}, 'quiet'));
+      target.append(controls);
+    }
+    target.append(node('p', '내용 읽기·검토 열기·취소에는 작중 시간이 들지 않습니다. 확정한 휴식의 경과와 결과는 뒤의 취소로 되돌리지 않습니다.', 'small muted rule'));
+  }
+  function renderResult(v) {
+    const target = byId('result-panel');
+    target.replaceChildren(header('result-heading', '실제로 기록된 결과', '현재 상태 요약과 과거 기록의 내용을 구별해 읽습니다.'));
+    const selected = v.selectedReceipt;
+    if (!selected) target.append(empty('아직 확정된 행동 결과가 없습니다. 휴식 내용을 검토한 것만으로 상태가 바뀌지 않습니다.'));
+    else {
+      target.append(label(selected.id === v.latestReceiptId ? '가장 최근 결과' : '선택한 과거 결과', 'actual'));
+      const list = node('ol', null, 'records'); list.append(recordItem(selected)); target.append(list);
+      target.append(node('p', '이 문장은 당시 원본 결과 기록입니다. 현재 상태로 과거 변화량이나 원인을 다시 계산하지 않습니다.', 'small muted'));
+      const controls = node('div', null, 'actions secondary-actions');
+      controls.append(button('전체 기록에서 비교', {panel:'history'}));
+      if (selected.id !== v.latestReceiptId) controls.append(button('가장 최근 결과 읽기', {receipt:'latest'}));
+      target.append(controls);
+    }
+  }
+  function contextNodes(v) {
+    const items = [factRows([
+      {label:'현재 위치', value:v.placeLabel, basis:'현재 표시와 마지막 현장 관측 기록을 구별합니다.'},
+      {label:'휴식 검토 조건', value:v.rest.conditionReason || '이 작성 자리에서 지원', basis:'실제 휴식 요청과 경과는 별도로 기록합니다.'}
+    ])];
+    items.push(node('h3', '확인된 장소 기록'));
+    if (!v.observations.length) items.push(empty('기록된 장소 관측이 없습니다.'));
+    else {
+      const list = node('ol', null, 'records');
+      v.observations.forEach(observation => {
+        const entry = node('li', null, 'record');
+        entry.append(node('p', observation.at + ' · ' + observation.place, 'record-meta'), node('p', observation.text));
+        list.append(entry);
+      }); items.push(list);
+    }
+    items.push(node('p', '작중 시각이 바뀌어도 이 장소 기록의 관측 시각을 새 시각으로 덮어쓰지 않습니다.', 'small muted'));
+    return items;
+  }
+  function resourceNodes(v) {
+    const items = [node('p', '내가 현재 휴대한 물품과 표시된 예약을 읽습니다. 보유량만으로 섭취·사용·상태 충족을 기록하지 않습니다.', 'muted')];
+    const list = node('ul', null, 'records');
+    v.items.forEach(item => {
+      const entry = node('li', null, 'record');
+      entry.append(node('h3', item.name), node('p', item.detail));
+      entry.append(node('p', item.reserved ? '예약됨 · 자유 사용과 구별' : '별도 예약 표시 없음', 'small muted'));
+      list.append(entry);
+    });
+    items.push(list, node('p', '물품의 설명과 보유를 실제 사용 결과와 구별합니다. 이 화면에는 음용·치료·물품 사용 실행 경로가 없습니다.', 'small muted'));
+    return items;
+  }
+  function informationNodes(v) {
+    const items = [node('p', '이미 받은 기록을 읽습니다. 시설 운영 정보가 나의 이용권·현재 재고·도움 제공을 확정하지는 않습니다.', 'muted')];
+    if (!v.reports.length) items.push(empty('현재 받은 기록이 없습니다.'));
+    else {
+      const list = node('ul', null, 'records');
+      v.reports.forEach(report => {
+        const entry = node('li', null, 'record');
+        entry.append(node('h3', report.title), node('p', '수신 ' + report.received + ' · ' + report.source, 'record-meta'));
+        entry.append(node('p', '원천 시각: ' + report.origin, 'record-meta'), node('p', report.body));
+        if (report.corrects) entry.append(node('p', '정정 대상으로 지목한 기록: ' + report.corrects, 'small muted'));
+        list.append(entry);
+      }); items.push(list);
+    }
+    items.push(node('p', '읽기는 새 방송 청취나 직접 접촉이 아닙니다. 이 시안에서 새로운 정보 수신을 생성하지 않습니다.', 'small muted'));
+    return items;
+  }
+  function historyNodes(v) {
+    const items = [node('p', '이미 확정된 기록을 그대로 읽습니다. 이전 결과를 선택해도 현재 상태와 남아 있는 검토는 유지됩니다.', 'muted')];
+    if (!v.receipts.length) items.push(empty('아직 확정된 행동 결과가 없습니다.'));
+    else {
+      const list = node('ol', null, 'records');
+      v.receipts.forEach(receipt => {
+        const entry = recordItem(receipt);
+        const read = button('이 기록을 결과 영역에서 읽기', {receipt:receipt.id}, 'quiet');
+        read.setAttribute('aria-label', receipt.at + ' ' + receipt.kind + ' 기록 읽기');
+        entry.append(read); list.append(entry);
+      }); items.push(list);
+    }
+    return items;
+  }
+  function renderReading(v) {
+    const title = {context:'장소의 확인 기록',resources:'관련 물품',information:'받은 정보',history:'전체 실제 결과 기록'}[v.panel];
+    const target = byId('reading-panel');
+    target.replaceChildren(header('reading-heading', title, '읽기는 작중 시간과 현재 상태를 바꾸지 않습니다.'));
+    if (v.rest.draft) {
+      const note = node('div', null, 'draft-reminder');
+      note.append(node('p', '20분 휴식 검토가 남아 있습니다. 근거를 읽어도 확정되거나 취소되지 않습니다.'), button('휴식 검토로 돌아가기', {focus:'rest-heading'}));
+      target.append(note);
+    }
+    const content = v.panel === 'context' ? contextNodes(v) : v.panel === 'resources' ? resourceNodes(v) : v.panel === 'information' ? informationNodes(v) : historyNodes(v);
+    content.forEach(item => target.append(item));
+    const back = node('div', null, 'actions secondary-actions'); back.append(button('자기 상태 상세로 돌아가기', {focus:'axis-heading'})); target.append(back);
+  }
+  function renderResearch() {
+    const r = U.researchView(ui);
+    const target = byId('research-case-panel');
+    target.replaceChildren(header('research-case-heading', r.title + ' · ' + r.stage, r.source));
+    target.append(label('독립 작성 자료 · 현재 상태와 분리', 'research'));
+    target.append(factRows(r.rows.map(row => ({label:row[0],value:row[1]}))));
+    document.querySelectorAll('[data-research-step]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.researchStep) === r.index)));
+    byId('text-scale').value = String(ui.textScale);
+  }
+  function render(v) { renderSummary(v); renderAxis(v); renderRest(v); renderResult(v); renderReading(v); }
+  function focus(id) { const target = byId(id); if (target && !target.disabled) target.focus(); else byId('axis-heading').focus(); }
+  function status(message) { byId('feedback').textContent = text(message); }
+  function changeUi(event, focusId) {
+    ui = U.reduceUi(ui, event); view = U.project(state, ui); render(view);
+    status('표시와 기록 읽기만 바뀌었습니다. 작중 시간·실제 상태·미확정 검토는 유지됩니다.');
+    if (focusId) focus(focusId);
+  }
+  function applyWorld(raw) {
+    const action = U.toModelEvent(view, ui, raw);
+    if (!action) { status('이전 입력 또는 현재 지원하지 않는 조작을 적용하지 않았습니다. 현재 표시된 검토와 조건을 확인하세요.'); focus('rest-heading'); return; }
+    const beforeCount = view.receipts.length;
+    state = M.reduce(state, action);
+    const after = U.project(state, ui);
+    const newReceipt = after.receipts.length > beforeCount ? after.receipts[after.receipts.length - 1] : null;
+    ui = U.reduceUi(ui, {type:'worldChanged', ...(newReceipt ? {newReceiptId:newReceipt.id} : {})});
+    view = U.project(state, ui); render(view); status(view.feedback);
+    if (newReceipt) focus('result-heading');
+    else if (action.type === 'cancel') focus('open-rest');
+    else focus('rest-heading');
+  }
+  document.querySelector('main').addEventListener('click', event => {
+    const b = event.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.world) applyWorld({type:b.dataset.world,epoch:Number(b.dataset.epoch)});
+    else if (b.dataset.axis) changeUi({type:'axis',value:b.dataset.axis},'axis-heading');
+    else if (b.dataset.panel) changeUi({type:'panel',value:b.dataset.panel},'reading-heading');
+    else if (b.dataset.receipt) changeUi({type:'receipt',id:b.dataset.receipt === 'latest' ? null : Number(b.dataset.receipt)},'result-heading');
+    else if (b.dataset.focus) focus(b.dataset.focus);
+  });
+  byId('text-scale').addEventListener('change', event => {
+    ui = U.reduceUi(ui, {type:'scale',value:Number(event.target.value)});
+    document.documentElement.style.fontSize = (112.5 * ui.textScale / 100) + '%';
+    document.documentElement.dataset.textScale = String(ui.textScale);
+    byId('text-scale').value = String(ui.textScale);
+  });
+  byId('reset-scenario').addEventListener('click', () => {
+    state = U.initialWorld(); ui = U.reduceUi(ui, {type:'reset'}); view = U.project(state, ui);
+    render(view); renderResearch(); status('WF02의 개인 상태를 독립 초기 상태로 다시 열었습니다. 이전 검토·결과는 이번 상태로 가져오지 않고 배율은 유지합니다.'); focus('game-heading');
+  });
+  document.querySelectorAll('[data-research-step]').forEach(b => b.addEventListener('click', () => {
+    ui = U.reduceUi(ui, {type:'researchStep',value:Number(b.dataset.researchStep)}); renderResearch();
+    byId('research-status').textContent = '독립 작성 자료의 읽기 단계만 바뀌었습니다. 현재 상태·시각·물품·검토·결과에는 적용하지 않았습니다.';
+    focus('research-case-heading');
+  }));
+  document.documentElement.dataset.textScale = String(ui.textScale);
+  render(view); renderResearch(); status(view.feedback);
+})();
+
+/* END_PERSONAL_STATE_DOM */
+</script>
+</body>
+</html>

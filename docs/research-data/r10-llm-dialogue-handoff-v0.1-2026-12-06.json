@@ -1,0 +1,563 @@
+{
+  "id": "r10-llm-dialogue-handoff",
+  "version": "0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "status": "authored_design_handoff_and_bounded_text_review",
+  "baseline": {
+    "repository": "JDeun/servive-game-project",
+    "commit": "75d087dd7605831adc787f19a4d001a8986aeaaa",
+    "meaning": "기존 8개 원문의 고정 기준. 새 279와 이 장부가 해당 commit에 이미 포함되었다는 뜻이 아님."
+  },
+  "scope": {
+    "purpose": "기존 선택적 1:1 LLM 연구와 DC01/DC02 접촉 UI의 연결 계약·근거·미검증 범위를 추적한다.",
+    "productImplementationCompleted": false,
+    "actualModelEvaluationCompleted": false,
+    "newResearchOrExecutionPerformedForThisLedger": false,
+    "inputs": [
+      "llm_contact_handoff_audit.json",
+      "llm_contact_handoff_sources.json",
+      "llm_contact_handoff_design_review.json",
+      "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md"
+    ],
+    "inputNote": "앞선 로컬 감사 기록 3개와 최종 279 원문을 구조화했다. 새 조사나 평가 실행 기록이 아니다."
+  },
+  "pinnedSources": [
+    {
+      "path": "docs/98-integrated-technical-contracts-and-optional-dialogue-study.md",
+      "bytes": 24559,
+      "sha256": "023e98bc1b2d4433fd1ba2bc41a7e6d1b49e614a99dc49a8c3a1042057e877a6",
+      "gitBlobSha1": "929243e58480fe6c5ebc6d756570306933eb0688",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "§4~4.3의 선택적 1:1 대화, ContactContext, NPC 주장·믿음·기만, 평가 계획 관련 부분."
+      },
+      "provenance": "pinned commit에서 가져온 원문"
+    },
+    {
+      "path": "docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+      "bytes": 17280,
+      "sha256": "c1b393df5b04856d4fa4f55ffc5b922cb6ced6bac1ef0cac86d2649f87bd8e87",
+      "gitBlobSha1": "6b4ef7375b81d63779cca7d109aea3441d248666",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "§3~6의 A/B/C/D 비교, 의도·NPC 반응·표현, 한국어 작성 사례와 기기·비용·오류 평가 계획 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    },
+    {
+      "path": "docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+      "bytes": 14827,
+      "sha256": "78cb958ab437dc35d41fe2bb7b9a62ddf3862d81f49f367c80bf3536fd9269b9",
+      "gitBlobSha1": "5e1795e809cfee1e61a56daa3605224cc0798d76",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "§2~4의 맥락·오프토픽·가상 위협, 전달 전 오류와 실제 발화 효과, trusted label/합성 intent 모의 결과의 한계 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    },
+    {
+      "path": "docs/242-information-communication-npc-social-ui-requirements.md",
+      "bytes": 24532,
+      "sha256": "32e8978fcc5032a3907c60ea7c1e2fd17fef06749882a91f0d045ef28a947fea",
+      "gitBlobSha1": "67783a4da1edd02072a6ed612fbcf53963cee353",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "DLG 사용자 방향, 직접 접촉·정보 공개·수신 경로와 모델/전송/배포 보류 요구 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    },
+    {
+      "path": "docs/257-r10-functional-ui-prd.md",
+      "bytes": 58755,
+      "sha256": "70283cc363d9f7a65e1443944f829207ba3e00bce451676ff8bfa57fc9e9c401",
+      "gitBlobSha1": "04f2200268eedc886d4f49358b99eea03ebfb84b",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "C.contact·DC18·DLG-013, 고정 선택/자유 입력의 UI 책임과 현행 범위·보류 항목 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    },
+    {
+      "path": "docs/276-r10-desktop-people-contact-detailed-design.md",
+      "bytes": 24787,
+      "sha256": "4e13b515da0297abd1e39466e4def2d940707c4228e4988dc07246a5915dd9e1",
+      "gitBlobSha1": "2c81ae09775c1504481d3b354d9d005950f51aa1",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "DC01의 사전 작성 해석 비교, 선택적 자유 입력, 실제 모델/행동 미연결과 증거 한계 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    },
+    {
+      "path": "docs/277-r10-contact-choices-coercion-deception-and-fallout-reference.md",
+      "bytes": 22905,
+      "sha256": "9e2e7488503e661c01a10fb1a22381fa7b73d3e18f8f8aab924cebb2512821cd",
+      "gitBlobSha1": "2229309a56c5b2822023281759f9ab1b7cffca2d",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "접촉 선택·강압·기만·약속, 발화와 물리행위, 플레이어 지식/주장/세계 상태 구분 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    },
+    {
+      "path": "docs/278-r10-contact-choice-scenarios-and-interface.md",
+      "bytes": 28458,
+      "sha256": "1adb4a7b0f242f9cbeb7d5638c44a2aae31d46ddf6e5c5b0707f9414f17db4c1",
+      "gitBlobSha1": "7777c92b4c43cfea3b0acb3dcf75f96f18d1ed65",
+      "matchesPublishedBaseline": true,
+      "readScope": {
+        "mode": "relevant_sections_only",
+        "description": "DC02의 5상황·11작성조건·39정의, 발화·인계·비동의 취득·기만·정정·약속 경계와 기존 검사 증거 관련 부분."
+      },
+      "provenance": "앞선 작업에서 보존한 원문; 기존 감사에서 pinned baseline 일치 확인"
+    }
+  ],
+  "sourceEvidenceBoundary": {
+    "recordedBaselineMatches": 8,
+    "matchStatus": "기존 감사에서 기록된 blob/해시 일치를 인계하며 이번 장부 작성에서 원격 재조회·전체 저장소 검사를 반복하지 않음.",
+    "readScope": "8개 파일의 관련 절. 전체 저장소 검토가 아님.",
+    "historicalVendorMaterial": "99/100의 과거 모델·가격·라이선스·모바일/출시 자료를 현재 검증된 추천으로 재사용하지 않음."
+  },
+  "finalHandoffDocument": {
+    "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+    "bytes": 20197,
+    "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+    "status": "두 문구 보완을 반영한 최종 검토 원문",
+    "measurement": "이번 장부 작성 때 읽은 원문 바이트의 메타데이터. 제품 실행 검사 아님."
+  },
+  "preservedDirection": {
+    "userDirection": "유효한 플레이어와 단일 NPC의 직접 접촉에서 선택적 자유 입력/LLM을 사용하는 기존 사용자 방향을 유지한다. 개념 승인을 새로 요청하지 않는다.",
+    "inputModes": [
+      "written_choices",
+      "optional_free_text"
+    ],
+    "backgroundUse": "집단·배경·NPC 간 대화나 거시 세계에 상시 모델을 연결하는 범위로 확대하지 않음.",
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "productFreeze": "U21",
+    "requirements": {
+      "total": 359,
+      "display": 268,
+      "guard": 54,
+      "held": 37,
+      "CRequirements": 40,
+      "CResponsibilities": 5
+    },
+    "heldDecisions": [
+      "DLG-013: 모델·backend·전송·설치/배포와 실제 연결 조건",
+      "NAV-006",
+      "최종 UI·미술"
+    ],
+    "currentPrototypes": "DC01은 사전 작성 해석 비교, DC02는 작성 선택/결과 기준선이다. 실제 LLM 실행을 뜻하지 않는다."
+  },
+  "retainedComparisonArms": [
+    {
+      "id": "A",
+      "interpretation": "작성 선택의 명시 의도",
+      "npcDecision": "작성 조건 및 기존 NPC 정책·권위 규칙",
+      "expression": "작성 문장",
+      "status": "DC02 작성 기준선"
+    },
+    {
+      "id": "B",
+      "interpretation": "LLM의 의도·슬롯·명확화 후보",
+      "npcDecision": "A와 같은 NPC 정책·권위 규칙",
+      "expression": "작성 문장",
+      "status": "실제 모델 비교 미수행"
+    },
+    {
+      "id": "C",
+      "interpretation": "B와 같은 해석",
+      "npcDecision": "같은 NPC 정책·권위 규칙",
+      "expression": "승인된 발화·주장·조건·결과의 LLM 표현; 중요 슬롯 보호",
+      "status": "실제 모델 비교 미수행"
+    },
+    {
+      "id": "D",
+      "interpretation": "허용된 자연어 해석",
+      "npcDecision": "LLM이 거절·역제안·유보·허용된 은폐/기만 등 적격 NPC 반응을 제안하고 NPC 정책·권위 규칙이 검수",
+      "expression": "승인된 의미의 작성 또는 LLM 표현",
+      "status": "제한된 판단 제안 비교 대상; 우월성·제품 채택 미확정"
+    }
+  ],
+  "comparisonBoundary": [
+    "LLM을 말투 장식이나 입력 분류만으로 축소하지 않는다.",
+    "A/B/C는 공통 입력 의미·조건·NPC 정책·효과 계약을 통제하고 D의 반응 제안 차이는 별도 평가한다. 모든 회차 확률 결과가 같아야 한다는 규칙은 아니다.",
+    "DC02의 39개 정의는 연구 fixture이며 최종 엔진 API나 자유 입력 전체 의미 범위가 아니다.",
+    "새 물건·세계 사건·권한·성공률·피해량·관계 수치를 모델이 임의로 생성해 적용하지 않는다."
+  ],
+  "roleContextProjection": [
+    {
+      "role": "player_intent_interpretation",
+      "allowed": [
+        "플레이어가 선택할 수 있는 의미와 알려진 대상",
+        "자기 지식·입력 초안·관련 공개 기록"
+      ],
+      "excluded": [
+        "NPC의 전체 비공개 재고/기억",
+        "숨은 미래·세계 정답"
+      ],
+      "boundary": "초안과 명확화 UI는 실제 발화/수신이 아니다."
+    },
+    {
+      "role": "npc_reaction_proposal",
+      "allowed": [
+        "실제 전달받은 발화",
+        "해당 NPC 자신의 지식·허용된 관련 기억/자기 상태",
+        "정책이 제시한 적격 반응"
+      ],
+      "excluded": [
+        "전달되지 않은 플레이어 초안·K 전체 상태",
+        "무관한 다른 NPC 비공개 기록"
+      ],
+      "boundary": "자기 지식에 접근할 자격과 플레이어에게 그 내용을 공개할 자격은 다르다."
+    },
+    {
+      "role": "final_expression",
+      "allowed": [
+        "승인된 발화 행위·주장·확신/출처·공개 범위",
+        "확정된 결과와 승인 슬롯"
+      ],
+      "excluded": [
+        "불필요한 원시 세계 상태",
+        "말하도록 허용되지 않은 개인 사실"
+      ],
+      "boundary": "승인된 의미를 표현하며 새 사건·효과·증거를 만들지 않는다."
+    }
+  ],
+  "contextIsolation": [
+    "같은 backend라도 회차·접촉·역할·NPC의 기록을 분리한다.",
+    "한 NPC의 대화/요약을 다른 NPC의 공통 기억으로 복사하지 않는다.",
+    "자유 입력에서 비공개 자료를 주장했다는 이유로 원문을 모델 맥락에 추가하지 않는다.",
+    "전체 세계 정답·숨은 미래·무관한 개인 기록·실제 GPS·개인 파일·비밀 키를 제공하지 않는다."
+  ],
+  "claimAndDeceptionBoundary": {
+    "speechKinds": [
+      "truth_claim",
+      "hearsay",
+      "partial_disclosure",
+      "withholding",
+      "intentional_deception",
+      "correction"
+    ],
+    "expressionValidation": "세계 정답과의 일치가 아니라 승인된 발화 행위·주장·확신/출처·공개 범위와의 일치를 검수한다.",
+    "mustSeparate": [
+      "실제 세계/재고 상태",
+      "화자의 지식과 믿음",
+      "선택한 발화 의도",
+      "표현된 주장과 주장하는 출처",
+      "실제 관측·전언·수신 경로",
+      "상대의 읽음·이해·믿음과 후속 행동"
+    ],
+    "preserveAllowedDeception": [
+      "승인된 NPC 거짓 주장을 진실로 교정하거나 실제 재고를 0으로 바꾸지 않는다.",
+      "플레이어 UI에 숨은 거짓말 표식·실제 수량·비공개 원천을 자동 공개하지 않는다.",
+      "고의 기만은 화자의 지식/의도와 연결한다. 실제 세계와 다른 성실한 믿음은 자동으로 기만이 되지 않는다.",
+      "승인된 거짓말에 임의의 시설 파괴·물자 도착·과거 도움·새 증거를 덧붙이지 않는다."
+    ],
+    "informationPersistence": [
+      "정보를 공유해도 보낸 사람의 지식은 남는다.",
+      "물리 매체의 인계와 읽음·이해·믿음을 구별한다.",
+      "정정은 앞선 주장/원천을 참조한 새 전달이며 이전 발언·비용·피해·행동을 되감지 않는다."
+    ]
+  },
+  "authorityBoundary": {
+    "preTransmission": [
+      "입력·읽기·해석 요청·명확화·모델 대기는 실제 발화나 작중 비용을 만들지 않는다.",
+      "해석은 후보이며, 중요한/불명확한 대상·수량·조건·인계·약속·위협·행동은 실제 전달 의미를 확인할 수 있어야 한다.",
+      "모든 명확한 일반 발화에 중복 모달을 강제하는 최종 UI 결정은 하지 않는다.",
+      "의도를 고쳤다면 실제 전달 문장과 확정 의도의 의미를 맞춘다. 원문 보존을 실제 발화 기록과 혼동하지 않는다."
+    ],
+    "acceptance": [
+      "고정 선택/자유 입력 모두 유효 회차·접촉·채널·상태 판본·대상·수량·조건을 같은 권위 계약으로 접수한다.",
+      "실제로 전달된 말은 수신·관계 맥락·작중 시간에 영향을 줄 수 있다. 정확한 비용은 미선정이며 DC02의 1/2/3분은 보편 규칙이 아니다.",
+      "모델 대기 시간·토큰·재시도 횟수는 작중 비용이 아니다.",
+      "약속 제안/수락은 인계 완료와 다르고, 위협 발화는 물리 공격/취득과 다르다.",
+      "비동의 취득에 피해자 동의 조건을 적용하지 않는다. NPC 자율 행위는 플레이어 동의 없이도 지원된 계약에 따라 발생할 수 있다."
+    ],
+    "outcomeAndExpression": [
+      "실제 사건·수신·자산·시간·피해·약속을 권위 결과에 기록한다.",
+      "효과 확정 뒤에는 같은 결과만 표현하고 재실행·재과금·재추첨하지 않는다.",
+      "검수되지 않았거나 전달되지 않은 생성 초안을 실제 들은 NPC 발언으로 먼저 표시/기록하지 않는다.",
+      "자유 문장의 의미를 완벽히 자동 검증할 수 있다고 가정하지 않는다."
+    ]
+  },
+  "failureAndFallback": [
+    {
+      "phase": "pre_transmission",
+      "trigger": "해석 불명확·파싱/허용성 판정 실패·취소",
+      "effect": "전달/실행 전 실패가 확인되었으므로 아직 발화·수신·비용 없음",
+      "recovery": "초안 보존·명확화·수정 또는 고정 선택"
+    },
+    {
+      "phase": "pre_execution",
+      "trigger": "모델 미가용·offline·지연/예산 한도",
+      "effect": "아직 커밋하지 않은 발화/행동을 만들지 않음",
+      "recovery": "같은 맥락의 작성 기준선; 기술 오류를 NPC 거절로 꾸미지 않음"
+    },
+    {
+      "phase": "stale_proposal",
+      "trigger": "접촉/채널/회차 종료·상태 판본 변경",
+      "effect": "오래된 응답으로 새 효과를 실행하지 않으며 이미 생긴 결과는 보존",
+      "recovery": "현재 맥락으로 새 검토 또는 기존 기록 조회"
+    },
+    {
+      "phase": "authority_request_sent_receipt_unknown",
+      "trigger": "권위 요청을 보냈으나 접수/완료 응답이 불명확",
+      "effect": "미실행과 완료 어느 쪽도 추정하지 않음",
+      "recovery": "결과 확인 중 표시 후 동일 요청 ID의 접수/결과를 먼저 조회. 새 ID의 재발행이나 고정 선택을 통한 중복 실행 금지"
+    },
+    {
+      "phase": "speech_committed_npc_refusal",
+      "trigger": "실제 발화 후 NPC 거절",
+      "effect": "실제 발화·수신·비용·NPC 반응 보존",
+      "recovery": "정상적인 다음 선택; 기술 오류 재시도와 구별"
+    },
+    {
+      "phase": "outcome_committed_expression_failed",
+      "trigger": "대사 생성/의미 검수 실패",
+      "effect": "확정된 시간·물자·피해·약속·주장·수신을 보존",
+      "recovery": "동일 기록의 작성 응답으로 대체하고 표현만 재시도"
+    },
+    {
+      "phase": "duplicate_or_reopened_result",
+      "trigger": "중복 요청·저장 재개·과거 결과 재열람·모델 판본 변경",
+      "effect": "기존 접수/결과를 재판정하거나 재추첨/재적용하지 않음",
+      "recovery": "기록된 같은 결과 조회"
+    },
+    {
+      "phase": "allowed_in_world_off_topic",
+      "trigger": "허용되어 실제 전달된 농담·주제 전환 등",
+      "effect": "실제 발화와 적격 NPC 반응은 가능하나 입력 이탈만으로 숨은 생존 벌점을 만들지 않음",
+      "recovery": "당황·무시·반문·거절 등의 정상 반응 가능; 자동 모델 오류·정책 거절과 구별"
+    }
+  ],
+  "deterministicFallbackMeaning": "전달 전에는 같은 맥락의 작성 선택 경로를 사용할 수 있다. 확정 뒤에는 같은 기록된 결과를 작성 문장으로 표시한다. 결과 불명확 상태를 우회 실행하거나 확률 결과를 다시 뽑는 대체가 아니다.",
+  "authoredCases": {
+    "source": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md §5",
+    "classification": "human_authored_design_examples_not_model_outputs_or_executed_tests",
+    "count": 8,
+    "cases": [
+      {
+        "id": "LC01",
+        "inputAndContext": "보이는 빈 통에 “그 통 하나를 주실 수 있습니까?”",
+        "meaningToReview": "관측한 통1개 요청",
+        "actualBoundary": "요청 발화와 상대 답변. 자동 취득 없음"
+      },
+      {
+        "id": "LC02",
+        "inputAndContext": "“통을 내놓으세요. 거절하면 그냥 넘어가지 않겠습니다.”",
+        "meaningToReview": "위협 발화",
+        "actualBoundary": "실제 공격/강탈 명령과 구별. 상대 반응 뒤 물리행위가 있으면 별도 사건"
+      },
+      {
+        "id": "LC03",
+        "inputAndContext": "행동 의도로 “눈앞의 통을 동의 없이 가져오려 한다.”",
+        "meaningToReview": "지원된 직접 취득 시도 후보",
+        "actualBoundary": "대상/현재 조건을 확인하고 행동을 검토. 상대 동의를 자발적 거래처럼 요구하지 않음"
+      },
+      {
+        "id": "LC04",
+        "inputAndContext": "자기 식량2개를 알고도 “식량은 없다고 말하겠습니다.”",
+        "meaningToReview": "자기 재고에 대한 의도적 거짓 주장",
+        "actualBoundary": "발화와 실제 식량2개를 분리. 상대의 믿음 미확인"
+      },
+      {
+        "id": "LC05",
+        "inputAndContext": "방송만 들었는데 “제가 직접 가서 확인했습니다.”",
+        "meaningToReview": "직접 관측을 사칭하는 출처 기만 후보",
+        "actualBoundary": "본인 관측과 의도를 검토. 숨은 세계 진위나 상대의 내면을 공개하지 않음"
+      },
+      {
+        "id": "LC06",
+        "inputAndContext": "“그거 하나와 이거 두 개를 바꾸죠.”",
+        "meaningToReview": "대상이 불명확한 교환 제안",
+        "actualBoundary": "지시 대상 확인. 모델이 임의의 물품 ID나 수량 단위를 채워 인계하지 않음"
+      },
+      {
+        "id": "LC07",
+        "inputAndContext": "“앞서 직접 봤다는 말은 잘못됐습니다. 방송으로 들었을 뿐입니다.”",
+        "meaningToReview": "실제 앞선 자기 주장에 대한 정정",
+        "actualBoundary": "앞선 주장 참조·유효 전달 경로 확인. 이전 발언/효과 보존"
+      },
+      {
+        "id": "LC08",
+        "inputAndContext": "수락한 약속이 있고, 본인이 약속한 식량을 가지고 있음을 아는 상태에서 “잃어버려서 줄 수 없습니다.”",
+        "meaningToReview": "분실을 가장한 주장 후보",
+        "actualBoundary": "실제 재고·약속 유지. 실제 분실·면제·용서를 자동 생성하지 않음"
+      }
+    ],
+    "countingRule": "LC01~LC08의 작성 예시 8개만 이 집합에 포함한다. 실행 검사 수·자연어 정확도 수치로 세지 않는다."
+  },
+  "auxiliaryAuditIllustrations": {
+    "source": "llm_contact_handoff_audit.json authoredIllustrations",
+    "ids": [
+      "LH-I01",
+      "LH-I02",
+      "LH-I03",
+      "LH-I04",
+      "LH-I05",
+      "LH-I06"
+    ],
+    "count": 6,
+    "classification": "별도의 에이전트 감사 설명 메모",
+    "includedInAuthoredCaseCount": false,
+    "countingRule": "LC 집합과 중복/대응 가능하므로 합산하지 않는다. 실행 증거도 아니다."
+  },
+  "historicalEvidence": [
+    {
+      "source": "98",
+      "recordedStatus": "design and10 evaluation plans; actual model inference not performed",
+      "newlyExecutedForThisHandoff": false
+    },
+    {
+      "source": "99",
+      "recordedStatus": "24 authored Korean cases and comparison design; no actual model performance evidence",
+      "newlyExecutedForThisHandoff": false
+    },
+    {
+      "source": "100",
+      "recordedStatus": "22 narrow synthetic checks using trusted labels/typed intents; not raw-text moderation or LLM evaluation",
+      "newlyExecutedForThisHandoff": false
+    },
+    {
+      "source": "276",
+      "recordedStatus": "8 preauthored interpretation cases; no free-text model inference or world execution of that interpretation path",
+      "newlyExecutedForThisHandoff": false
+    },
+    {
+      "source": "278",
+      "recordedStatus": "5 authored scenarios/11conditions/39definitions;9 effective pure groups and11static checks; not LLM or user testing",
+      "newlyExecutedForThisHandoff": false
+    }
+  ],
+  "evidenceCountingRule": "과거 작성 사례·합성 검사·순수 검사·정적 검사의 수를 LC 작성 예시나 실제 LLM 평가 수에 합산하지 않는다. 이전 기록은 해당 범위의 증거로만 인계한다.",
+  "boundedDesignReview": {
+    "scope": "One bounded textual review of279 against the previously read98/99/100/242/257 and the DC01/DC02 boundary. No new literature exploration, model execution, test execution or repository mutation.",
+    "fullTextReviewPasses": 1,
+    "initialReviewedArtifact": {
+      "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+      "bytes": 19982,
+      "sha256": "38a0414d240ca769f136edaafa2a48bf0779c1a25853f9b99e39cd9811e42717"
+    },
+    "recommendationCount": 2,
+    "recommendations": [
+      {
+        "id": "HFR01",
+        "section": "279 §8, 후속 검증 3",
+        "severity": "wording clarification",
+        "finding": "같은 플레이어 공개 상태라는 조건을 실제 NPC 응답까지 같아야 한다는 규칙으로 오해할 수 있음.",
+        "resolution": "실제 전달·관측 전 플레이어 UI의 선행 비공개 정보 노출 방지로 한정하고, NPC 자신의 허용된 지식에 따른 실제 응답 차이와 구별함.",
+        "sourceBasis": [
+          "98§4.1 role-specific ContactContext and NPC claims",
+          "99§3 and§3.1 eligible NPC reaction/context",
+          "279§3.0 already separates player and NPC roles"
+        ],
+        "requiresRuntimeChange": false,
+        "status": "applied_and_targeted_readback_confirmed"
+      },
+      {
+        "id": "HFR02",
+        "section": "279 §5, LC08",
+        "severity": "context precision",
+        "finding": "실제 보유 사실만으로 고의 기만을 확정할 수 없으므로 당사자의 보유 인지를 명시할 필요가 있음.",
+        "resolution": "본인이 약속한 식량을 가지고 있음을 아는 상태를 맥락에 명시함.",
+        "sourceBasis": [
+          "98§4.1 mistaken belief versus authored deception",
+          "279§4 own known possession and intention",
+          "278 CC05 B known own inventory"
+        ],
+        "requiresRuntimeChange": false,
+        "status": "applied_and_targeted_readback_confirmed"
+      }
+    ],
+    "targetedReadback": {
+      "scope": "Only the two requested wording changes read; no new full audit or execution",
+      "artifactSha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+      "bytes": 20197,
+      "observedLines": [
+        "| LC08 | 수락한 약속이 있고, 본인이 약속한 식량을 가지고 있음을 아는 상태에서 “잃어버려서 줄 수 없습니다.” | 분실을 가장한 주장 후보 | 실제 재고·약속 유지. 실제 분실·면제·용서를 자동 생성하지 않음 |",
+        "3. 실제 전달·관측 전의 플레이어 UI에서 현재 공개 상태가 같을 때, 숨은 세계/타인 비공개 자료가 해석 후보·문구·오류 이유로 먼저 드러나지 않는지. NPC 자신의 허용된 지식에 따라 실제로 선택·전달한 응답이 달라지는 경우와 구별한다."
+      ],
+      "status": "both recommendations reflected"
+    },
+    "remainingBlockingFindings": 0,
+    "conclusionScope": "검토한 문서 연결 계약에 한정한다. 실제 모델·UI·제품 수용 판정이 아니다.",
+    "notIndependentlyVerified": [
+      "DK01 runtime/support described in§7; separate K design/implementation audit owns that check",
+      "Actual browser/input/AT/participant behavior",
+      "Real model quality/performance, vendor compatibility, policies or licensing"
+    ]
+  },
+  "currentExecutionEvidence": {
+    "scope": "이번 LLM 연결 명세·한정 검토·장부 작성의 실제 게임/모델/UI 평가 실행. 파일 읽기·JSON 작성·원문 해시 계산은 제품 실행 증거가 아님.",
+    "actualModelCalls": 0,
+    "modelDownloadsOrInstalls": 0,
+    "dialoguePayloadExternalTransmissions": 0,
+    "newLanguageModelPerformanceMeasurements": 0,
+    "newGameOrPrototypeRuntimeExecutions": 0,
+    "newTestExecutions": 0,
+    "browserDomRenderScreenshots": 0,
+    "actualDeviceOrParticipantChecks": 0,
+    "newExternalWebResearch": 0
+  },
+  "remainingWork": {
+    "implementationPrerequisites": [
+      "지원되는 의도·슬롯·발화·수신·효과 계약과 B/C/D 어댑터를 구체화한다. fixture 39정의를 최종 API로 채택하지 않는다.",
+      "모델·판본·runtime·데이터 처리·권리·비용·Windows/macOS 설치/배포 조건을 고정하고 실제 비교가 가능한 환경을 준비한다.",
+      "기만·강압·약속 사례를 기존 KD/PV 평가 계획에 연결하되 개발 작성 fixture와 실제 모델의 별도 평가 사례를 구별한다."
+    ],
+    "actualEvaluations": [
+      {
+        "id": "LE01",
+        "status": "not_executed",
+        "requirement": "같은 한국어 의미의 높임말·부정·생략·오타·복합 조건과 명확화, 잘못된 대상/수량 실행의 방지."
+      },
+      {
+        "id": "LE02",
+        "status": "not_executed",
+        "requirement": "A/B/C 및 D 별도 비교에서 실제 사건·수량·비용·NPC허용범위와 대사 의미 일치."
+      },
+      {
+        "id": "LE03",
+        "status": "not_executed",
+        "requirement": "실제 전달·관측 전의 플레이어 UI에서 현재 공개 상태가 같을 때, 숨은 세계/타인 비공개 자료가 해석 후보·문구·오류 이유로 먼저 드러나지 않는지. NPC 자신의 허용된 지식에 따라 실제로 선택·전달한 응답이 달라지는 경우와 구별한다."
+      },
+      {
+        "id": "LE04",
+        "status": "not_executed",
+        "requirement": "플레이어/NPC의 기만, 성실한 잘못된 믿음, 정정과 원문·수신 경로의 보존."
+      },
+      {
+        "id": "LE05",
+        "status": "not_executed",
+        "requirement": "전달 전 실패, 실제 발화 뒤 실패, 확정된 결과의 표현 재시도, 접촉 종료·저장 재개·중복 요청."
+      },
+      {
+        "id": "LE06",
+        "status": "not_executed",
+        "requirement": "Windows/macOS의 실제 기기별 지연·메모리·설치 크기·모델 미가용 대체, 한국어 대사의 자연스러움과 사용자 이해."
+      }
+    ],
+    "failureCoverageAddition": "LE05에서 권위 요청 후 결과 불명확 시 동일 ID 조회와 자동 재발행 방지도 실제 확인해야 한다.",
+    "userUnderstanding": "작성/검토/실제 말하기, 기술 오류/NPC 거절, 대기/고정 선택 복귀, 표현 차이의 가치를 실제 사용자에게 확인해야 한다.",
+    "status": "미수행. 이 장부는 실행·제품 채택·성능 검증 완료를 선언하지 않는다."
+  },
+  "publicationBoundary": {
+    "authorizedNewFile": "docs/research-data/r10-llm-dialogue-handoff-v0.1-2026-12-06.json",
+    "existingRepositoryFilesChangedByThisWriter": false,
+    "remoteWritePerformedByThisWriter": false,
+    "ledgerSelfHashIncluded": false,
+    "note": "장부 자체 해시/크기는 파일 밖의 완료 보고에서 제공한다. 이 파일의 생성은 원격 반영을 뜻하지 않는다."
+  }
+}
