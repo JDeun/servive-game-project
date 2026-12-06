@@ -1,6 +1,8 @@
 # R10 데스크톱 상세 화면 설계 가안
 
-**현행 개인 상태 상세 가안:** [DK01 HTML](personal-state.html) · [설계280](../../280-r10-desktop-personal-state-detailed-design.md) · [장부](../../research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). 현재 상태와 미확인, 관련 근거, 휴식 검토와 실제 결과를 원본 WF02→K에 연결했다. K의15개/5책임 전체 인수가 아니며 새 건강·섭취·수면 효과는 없다. 다음은 초기 진입E·회차 준비P의 연속 흐름이다.
+**현행 초기 진입·준비 상세 가안:** [DEP01 HTML](entry-preparation.html) · [설계281](../../281-r10-desktop-entry-preparation-detailed-design.md) · [장부](../../research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). 조건 선택E·준비 후보/배치P와 실제 시작L을 한 파일 안에서 연결한다. 준비와 실제 자산, 현재 검토와 수정, 시작 미지원 조건·복원 미지원을 구별한다. 원본 모형과 기존 LLM 연결279를 유지한다. 다음은 설정·지원X와 종료·복기W다.
+
+**개인 상태 상세 가안 이력:** [DK01 HTML](personal-state.html) · [설계280](../../280-r10-desktop-personal-state-detailed-design.md) · [장부](../../research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). 현재 상태와 미확인, 관련 근거, 휴식 검토와 실제 결과를 원본 WF02→K에 연결했다. K의15개/5책임 전체 인수가 아니며 새 건강·섭취·수면 효과는 없다. 당시 후속 E/P는 위281에 연결한다.
 
 **선택적 LLM 대화 연결:** [279 연결 계약](../../279-r10-llm-dialogue-handoff-and-ui-contract.md). 기존 직접1:1 대화의 자유 입력 해석·승인된 표현·적격 NPC 반응 제안 비교를 유지한다. DC01/DC02의 작성형 문장은 실제 모델 탑재 전의 의미·결과 기준선이다. 현재 HTML에 실제 모델/자유 입력은 없으며 K의 자기 상태를 상대에게 자동 공개하지 않는다.
 
@@ -8,7 +10,7 @@
 
 **접촉 선택 범위 보완 이력:** [277](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md) · [범위 대조](../../research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json). 협박·강탈·기만·정보 은폐는 기존 연구 범위이며 DC01의 협력적 교환 표본만으로 대표되지 않는다. 대화 중심의 문구·알려진 조건·발화/반응/실제 결과의 후속은278, K 상세화는280에 기록한다. 277 작성 당시에는 새 HTML 행동이 없었으며, 현재의 새 독립 가안은 위 DC02로 연결한다.
 
-2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md) · [접촉 선택 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [LLM 연결279](../../279-r10-llm-dialogue-handoff-and-ui-contract.md) · [개인 상태 설계280](../../280-r10-desktop-personal-state-detailed-design.md)
+2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md) · [접촉 선택 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [LLM 연결279](../../279-r10-llm-dialogue-handoff-and-ui-contract.md) · [개인 상태 설계280](../../280-r10-desktop-personal-state-detailed-design.md) · [초기 진입·준비 설계281](../../281-r10-desktop-entry-preparation-detailed-design.md)
 
 | 시안 | 파일 | 범위 |
 |---|---|---|
@@ -19,10 +21,30 @@
 | DC01 인물·접촉 | [people-contact.html](people-contact.html) | 현재/마지막 접촉, 제안·상대 동의·실제 인계, 사전 작성 대화 검토 |
 | DC02 접촉 선택 | [contact-choices.html](contact-choices.html) | 다섯 상황의 협상·기만·강압·비동의 취득, 상대 반응과 실제 결과 |
 | DK01 개인 상태 | [personal-state.html](personal-state.html) | 다섯 상태 축·미확인·관련 근거, 원본 휴식 검토·실제 결과 |
+| DEP01 초기 진입·준비 | [entry-preparation.html](entry-preparation.html) | 조건 선택E·후보/배치P·명시 시작과 실제L 결과 |
 
-일곱 파일은 독립 고정 상황이다. DC02 안의 다섯 상황도 서로 활성 상태를 공유하지 않는다. 같은 활성 회차를 공유하는 게임 화면 연결이나 저장 복원을 구현한 것은 아니다. A+Balanced/UI-A 임시 기준과 U21을 유지하며 최종 UI·미술 선택은 열려 있다.
+여덟 파일은 독립 고정 상황이다. DEP01 안의 E/P/시작 결과는 같은 원본 상태로 이어진다. DC02 안의 다섯 상황도 서로 활성 상태를 공유하지 않는다. 같은 활성 회차를 공유하는 게임 화면 연결이나 저장 복원을 구현한 것은 아니다. A+Balanced/UI-A 임시 기준과 U21을 유지하며 최종 UI·미술 선택은 열려 있다.
 
 지도 표현 수준은 [274](../../274-r10-map-representation-scope.md)에 정리했다. DM01의 카드 개요는 기능 검토 표본이며, 실제 도로·건물의 공간 관계를 읽는 2D 생활권 지도를 후속 표현으로 권한다. OSM 기본 원천은 기존 결정이고, 초기 공개 범위·축척·카메라·정밀도와 최종 UI/미술은 열린 항목이다.
+
+## DEP01 — 초기 진입·회차 준비
+
+[entry-preparation.html](entry-preparation.html)은 원본 WF01의 E→P→실제 시작L을 연결한 단일 HTML이다. 새 조건·준비 후보와 실제 자산을 구별하며 저장 복원은 현재 미지원임을 표시한다. E10개/5책임·P7개/4책임 전체 구현이나 제품 저장·지역 생성·전체 통합을 의미하지 않는다.
+
+[상세 설계281](../../281-r10-desktop-entry-preparation-detailed-design.md) · [설계·근거 장부](../../research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json)
+
+### DEP01 검토 순서
+
+1. E에서 가상 지역·계절·인물 후보와 지원 범위를 읽는다. 초기 조건은 가상 주거지·겨울·가상 민간인이다. 현재 활성 회차·작중 시각·보유 자산이 이미 생긴 것으로 읽지 않는다.
+2. P로 이동해 물병·통조림·접은 천3개, **55/100P·잔여45P·6/24칸·1.70kg**을 읽는다. 예산·물품 형상·가방 구조 한도·개인 운반 능력은 서로 다르다.
+3. 품목을 조회하고 칸을 지정해 배치 검토를 만든다. 현재 준비 위치와 미확정 위치를 비교하고, 다른 품목 상세나 E를 읽은 뒤 P로 돌아와 취소한다. 현재 준비 구성은 유지한다.
+4. 독립 과제로 물병을 여행용 배낭의 **6열1행**에 검토·확정한 뒤 천 배낭으로 바꾸어 본다. 작은 가방의 경계를 넘으면 기존 가방과 준비 위치가 유지된다. 처음 배치로 돌린 뒤 가방을 비교하거나 연구 초기화로 다시 시작한다.
+5. **연구 초기화 후, 여행용 배낭의 초기 준비에서** 수신기와 수첩을 추가하면 **100/100P·5개·12/24칸·2.25kg**이다. 추가로 빈 용기를 선택하려 할 때 예산 조건과 이전 구성의 보존을 구별한다. 이 값은 작성 예시이며 최종 가격·중량 정책이 아니다.
+6. 시작 검토를 연다. 검토 중 설정·가방·후보/새 칸 편집은 취소 후 수행하고, 읽기·E/P 왕복·배율은 유지한다. 시작 검토 취소가 전체 준비 초기화가 아닌지 살핀다.
+7. 유효한 구성을 새로 검토·확정한다. 원본 **활성L·08:40·실제 시작 결과1건**과 선택한 자산을 읽는다. 받은 보고는0건이며 수신기 보유와 방송 수신은 다르다. 실제 시작 후 준비 편집으로 현재 지역·자산을 바꾸지 않는다.
+8. 실제 결과를 재열람하고 외곽의 명시적 연구 초기화를 구별한다. 초기화는 저장 복원·과거 결과 취소가 아니다. 키보드·작은 창·큰 글자의 실제 조작 확인은 후속 검증 과제다.
+
+현재 알려진 무효 구성을 시작할 수 있게 만들어 실패를 유도하지 않는다. 원본 직접 호출의 시작 거절과 상세 UI의 요청 전 조건 차단은 문서·검사에서 구별한다. 실제 소스/순수 검사의 범위·실행 이력은281과 장부를 따르며 DOM·브라우저·렌더·실기기·참가자 검증은 미실행이다.
 
 ## DK01 — 개인 상태
 
@@ -192,4 +214,4 @@ DI01은 원본 모형과 실제 순수 표시·입력 경로를 별도로 검토
 
 [기능 PRD257](../../257-r10-functional-ui-prd.md) · [방향 비교269](../../269-r11-design-direction-comparison-and-evaluation-plan.md) · [추가조사 결론270](../../270-desktop-ui-research-closure-and-platform-scope.md) · [기존 다섯 스타일 비교판](../r11-style-tiles/README.md) · [원본 R10 와이어프레임](../r10-wireframe/index.html)
 
-DL01 현재 장소, DI01 소지품, DM01 지도·이동, DN01 통신·정보, DC01 인물·접촉, DC02 접촉 선택, DK01 개인 상태의 독립 가안을 작성했다. 기존 LLM 연결 방향은279로 보완했다. 다음은 초기 진입E·회차 준비P의 연속 흐름이며 이후 설정/지원X·종료/복기W와 실제 화면 간 상태 연속성, UI/미술 선정·실제 검증이 남는다. 지도 표현의 후속 범위는274를 따른다.
+DL01 현재 장소, DI01 소지품, DM01 지도·이동, DN01 통신·정보, DC01 인물·접촉, DC02 접촉 선택, DK01 개인 상태, DEP01 초기 진입·준비의 독립 가안을 작성했다. 기존 LLM 연결 방향은279에 유지한다. 다음은 설정/지원X·종료/복기W의 상세 흐름이며 실제 화면 간 상태 연속성, UI/미술 선정·실제 검증이 남는다. 지도 표현의 후속 범위는274를 따른다.

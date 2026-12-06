@@ -1,0 +1,1735 @@
+{
+  "id": "R10-8.7-DEP01-entry-preparation-design",
+  "version": "0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+  "classification": "independent desktop E/P-to-start research HTML, detailed UI design and bounded source/pure-code evidence",
+  "status": "Research draft authored and bounded verification recorded; actual UI, full E/P acceptance, persistent save/restore and product integration remain open.",
+  "artifacts": [
+    {
+      "path": "docs/281-r10-desktop-entry-preparation-detailed-design.md",
+      "bytes": 26138,
+      "sha256": "049fa8a3170f6b6832a207249f2df5863324fb62c2c96e0c1ca493e57e832c6c",
+      "gitBlobSha1": "3192e21071c33f19bbbdd8eddc1302c092b83893"
+    },
+    {
+      "path": "docs/research-prototypes/r10-desktop/entry-preparation.html",
+      "bytes": 87305,
+      "sha256": "a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1",
+      "gitBlobSha1": "a656a036fc872f7b496bed15cd54c6af6c4ac7e5"
+    }
+  ],
+  "preserved": {
+    "requirements": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "entry": {
+      "primaryRequirements": 10,
+      "responsibilities": 5,
+      "profilePrimaryRequirements": 0,
+      "profilePermittedProjectionReferences": 2
+    },
+    "preparation": {
+      "primaryRequirements": 7,
+      "responsibilities": 4
+    },
+    "combinedPrimaryRequirements": 17,
+    "workspaces": {
+      "primary": 10,
+      "common": 4
+    },
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "mobileFirstRelease": false,
+    "NAV-006": "held",
+    "U21": "product development freeze maintained",
+    "UI": "A+Balanced/UI-A provisional; final choice open",
+    "macroWorld": "single fixed macro history; chosen region and season fixed after actual start",
+    "llm": "existing optional direct player-to-single-NPC direction and actual-comparison tasks retained under279; zero actual LLM calls here",
+    "existingFiles": "Existing original model, earlier HTML/documents/ledgers/art preserved; only four current indexes amended."
+  },
+  "scopeAudit": {
+    "id": "DEP01-entry-preparation-scope-audit",
+    "date": "2026-12-06",
+    "timezone": "Asia/Seoul",
+    "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+    "classification": "repository source and exact original model read-only audit before final HTML pure evaluation",
+    "sources": [
+      {
+        "path": "docs/252-r10-player-interaction-flow-and-state-transition-study.md",
+        "bytes": 25319,
+        "sha256": "a76f55f7d54546b6b7af5b64a0271c7c196dfabdeeef771e76d33fbf196c2677",
+        "gitBlobSha1": "5dceeadb6931ce8728ae837d95f5631dacad61de"
+      },
+      {
+        "path": "docs/255-r10-detailed-workspace-component-specification.md",
+        "bytes": 39427,
+        "sha256": "2063b80b21428497d56318b5564a12d1b26b7499bc63f82b67f0da9ef5180062",
+        "gitBlobSha1": "874182960700962ef6490e6f2e1c15f1f70d11d5"
+      },
+      {
+        "path": "docs/256-r10-component-semantic-review-and-html-wireframe-plan.md",
+        "bytes": 30530,
+        "sha256": "dd11928f81bdb164a55b3aed463808cd85365a51b438c1130ead6bae73c697b7",
+        "gitBlobSha1": "d7503543dd6afca88a40ea6fd7a496a82da2de93"
+      },
+      {
+        "path": "docs/238-system-derived-ui-requirements-inventory-pass1.md",
+        "bytes": 16351,
+        "sha256": "4e1fb8208310b52c65ab34c73502698c8786a97321c3351f6c94257ff8cf5e40",
+        "gitBlobSha1": "5a7259501d2675222c358fcf7f34c937d5663388"
+      },
+      {
+        "path": "docs/257-r10-functional-ui-prd.md",
+        "bytes": 60263,
+        "sha256": "a621ebe87d49628aab0386a7f22750a1de0e0db9303ee63eca65092d5b02d35d",
+        "gitBlobSha1": "43a4c9c3239ff720e9072a8c3a474a23f7c134c1"
+      },
+      {
+        "path": "docs/research-prototypes/r10-wireframe/index.html",
+        "bytes": 137331,
+        "sha256": "aedc2b3213f4acb767519590a6d3c54a4585f7a7216df33076e4c37f4c1bafc2",
+        "gitBlobSha1": "8a25b4ed07e60d4af5d044cc5476431ca4acd7cb"
+      }
+    ],
+    "sourceReadScope": "238 full;252 common flow and CO-01 plus CO-11/12 and preparation cross-phase clauses;255 E/P and common presentation/projection/RV01 clauses;256 E/P semantic rows,DC01–03 and related cross-phase/HTML fixture clauses;257 E/P primary IDs and common/held clauses;original HTML exact pure model and original E/P DOM source read. No full359 extraction or external literature research.",
+    "responsibilities": [
+      {
+        "id": "E.run",
+        "requirements": [
+          "RUN-001"
+        ],
+        "contract": "새 시작/유효 활성 저장 복원은 별도. 실제 수락만 활성 진입. 종료 회차 재활성화 없음.",
+        "prototype": "지원되는 새 회차 E→P→startDraft/confirm→L만. 저장/복원 모형 없음."
+      },
+      {
+        "id": "E.scenario",
+        "requirements": [
+          "RUN-002",
+          "RUN-003",
+          "RUN-006"
+        ],
+        "contract": "지원 모드·공개 거시 배경과 지역/계절 조건. 같은 판본의 불변 역사·비공개 미래 구별.",
+        "prototype": "원본 season 겨울/여름 후보만. scenario/mode/거시 연표/seed 선택 필드 없음."
+      },
+      {
+        "id": "E.region",
+        "requirements": [
+          "RUN-004",
+          "RUN-005",
+          "RUN-007"
+        ],
+        "contract": "지원 지역·출처/판본·수동 대안, 실제 시작 뒤 지역 고정.",
+        "prototype": "가상 주거지/가상 읍면 수동 후보. 실제 OSM package·GPS·권한 요청 없음."
+      },
+      {
+        "id": "E.actor",
+        "requirements": [
+          "RUN-008",
+          "RUN-009",
+          "RUN-010"
+        ],
+        "contract": "가상 배경·명시 능력/필요·초기 자산/위치 출처 구별. 정체성으로 도덕성/능력 계수 강제 없음.",
+        "prototype": "가상 민간인/가상 기술직 문자열 후보. 배경명으로 추가 재고/능력 생성하지 않음. 선택 준비품만 시작 때 복사."
+      },
+      {
+        "id": "E.profile",
+        "requirements": [],
+        "allowedProjections": [
+          "END-007",
+          "END-008"
+        ],
+        "contract": "W.profile의 승인된 자격/지급만 투영. 과거 종료 기록·복기·재고·NPC/LLM대화 역참조 없음.",
+        "prototype": "실제 profile/claim/해금 데이터와 입력이 없어 미지원 범위 설명만."
+      },
+      {
+        "id": "P.stock",
+        "requirements": [
+          "PREP-001",
+          "PREP-002",
+          "PREP-006"
+        ],
+        "contract": "후보·수량·가격/예산·준비편집과 실제 재추첨/구매 구별. 거절 시 초안 보존.",
+        "prototype": "7종 후보, 종별 한 개의 선택/해제, 작성 예산100P. 기존 prepCompare/prepPolicy는 과거 정책 읽기이며 실제 재추첨 없음."
+      },
+      {
+        "id": "P.grid",
+        "requirements": [
+          "PREP-003"
+        ],
+        "allowedProjections": [
+          "INV-001",
+          "INV-004",
+          "ACC-003"
+        ],
+        "contract": "준비 형상·셀/점유·미배치와 배치 검수. 준비 편집은 실제 자산 이동 아님.",
+        "prototype": "선택된 준비 물품을 조회하고 좌상단 칸으로 prepPlace 검토→confirm/cancel. 새 선택은 원본 findSpace의 한정 first-fit."
+      },
+      {
+        "id": "P.load",
+        "requirements": [
+          "PREP-004",
+          "PREP-005"
+        ],
+        "allowedProjections": [
+          "LOAD-001",
+          "LOAD-002"
+        ],
+        "contract": "공간·가방 구조 한도·개인 부담·예산 별도. 가방 교체 실패가 기존 후보 삭제를 만들지 않음.",
+        "prototype": "small5×4/0.4kg/2.0kg, large6×4/0.7kg/3.0kg 작성 예시. 개인 운반능력 평가 없음."
+      },
+      {
+        "id": "P.confirm",
+        "requirements": [
+          "PREP-007"
+        ],
+        "contract": "준비 검토 및 실제 시작 응답 읽기. 시작 입력은 E.run/A.intent와 연결하고 E로 강제 역이동하지 않음.",
+        "prototype": "P에서 startDraft→confirm. 준비 유효성/예산/비어있음 검사. 성공은 실제 시작 예시 receipt, 거절은 message만이며 draft보존."
+      }
+    ],
+    "counts": {
+      "EPrimaryRequirements": 10,
+      "EResponsibilities": 5,
+      "EProfilePrimaryRequirements": 0,
+      "EProfilePermittedProjectionReferences": 2,
+      "PPrimaryRequirements": 7,
+      "PResponsibilities": 4,
+      "combinedPrimaryRequirements": 17
+    },
+    "originalModel": {
+      "characters": 24093,
+      "bytes": 29140,
+      "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "source": "docs/research-prototypes/r10-wireframe/index.html",
+      "extraction": "function wireframeModel(){ through closing brace immediately before newline (function browserApp(){"
+    },
+    "initialization": {
+      "expression": "M.initial(1, 'A', 'L', 'balanced')",
+      "fixture": 1,
+      "phase": "pre",
+      "screen": "E",
+      "setup": {
+        "region": "가상 주거지",
+        "season": "겨울",
+        "actor": "가상 민간인",
+        "bag": "large",
+        "items": [
+          {
+            "id": "water",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "food",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "cloth",
+            "x": 1,
+            "y": 1
+          }
+        ]
+      },
+      "sourceDerivedInitialSummary": {
+        "selectedItems": 3,
+        "budgetUsed": 55,
+        "budgetTotal": 100,
+        "bagMassKg": 0.7,
+        "contentsMassKg": 1.0,
+        "totalMassKg": 1.7,
+        "occupiedCells": 6,
+        "totalCells": 24
+      },
+      "measurementStatus": "Source arithmetic only at this scope-audit stage; final HTML pure checks are separate.",
+      "preWorldBoundary": "Original internal pre world already contains six active-fixture items/two reports/observations/08:40/runId. Those are not an accepted active run and must not be projected as actual pre-run state."
+    },
+    "originalActions": {
+      "nav": "pre only E/P/X; active cannot return E/P. E↔P preserves setup and draft without world effects.",
+      "setup": "Only pre/E can set two allowed region,season,actor candidates; reads no actual geography/person data.",
+      "bag": "Only pre/P; validates existing coordinates and total bag-inclusive mass. Refusal preserves old bag/items/draft.",
+      "prepToggle": "Only pre/P; remove an existing id or add one existing catalog id at first valid slot if budget/space/mass permit. No quantities/rotation/global packing.",
+      "select": "May inspect a catalog id independently of draft target; does not create ownership.",
+      "gridFocus": "Pre/P bounds-limited local cursor; no world effect.",
+      "cell": "Creates prepPlace with stored targetid,x,y and an initial validity/reason. Other kind of draft not overwritten. Actual confirm rechecks current item presence,placement and mass.",
+      "confirmPrepPlace": "Updates setup positions only; no world time/items/receipt. Failed placement preserves setup and draft.",
+      "startDraft": "Only pre/P; stores kind/screen, not a setup snapshot. Another draft kind is preserved.",
+      "confirmStart": "Rechecks validBag,cost<=100,nonempty. Successful start creates fresh world from selected setup and clears draft; failure message leaves pre state/setup/draft with no receipt.",
+      "cancel": "Original general cancel clears draft. New UI must restrict to its supported prepPlace/start contexts rather than expose cancellation of unrelated future actions.",
+      "readReceipt": "Original nonpre result read only, no replay. New UI scope is active-start receipt read.",
+      "retry": "Only ended/W; independent initial prep and incremented internal runId. Not an E active-save restore. Outside intended E/P playable path.",
+      "prepCompare": "Original authored policy comparison reads only. No random draw/cost/runtime content generation.",
+      "storage": "No save,resume,import/export,localStorage or real device persistence path in original model."
+    },
+    "startResult": {
+      "phase": "active",
+      "screen": "L for A layout",
+      "minutes": 520,
+      "time": "08:40",
+      "place": "임시 거처",
+      "regionSeasonActor": "copied from current setup",
+      "bagAndItems": "bag and exact selected setup item placements cloned",
+      "reports": [],
+      "battery": "3 authored units iff radio selected; otherwise0",
+      "shelf": "empty iff tin selected, otherwise authored tin; not extra inventory and must not be advertised as acquired",
+      "receipt": {
+        "id": 1,
+        "kind": "실제 시작 예시",
+        "text": "준비 초안에서 새 회차가 확정되었습니다.",
+        "at": "08:40"
+      },
+      "requestSeq": 1,
+      "limitations": "This source keeps an internal reserved runId before acceptance. Do not claim it implements durable request identity/transactional resume. Initial place/contact/observations are authored fresh-world defaults, not actual Korean regional generation."
+    },
+    "catalogContextBoundary": [
+      "catalog detail spare says actual work reservation in active fixture. Prepared spare entries have no reserved property; start clones that absence. Do not fabricate reservation from catalog text.",
+      "cloth dry/free-use text belongs to authored active context; pre-run specification is not an observation or actual usable asset.",
+      "radio catalog charge3/4 is authored detail, not current stored battery in every state; started result must use actual world.battery.",
+      "water300mL/nominal500mL and all masses/prices are authored examples; possession is not intake/safety.",
+      "Do not relabel preparation points as won or profile rewards. Remaining points have no modeled conversion into active funds."
+    ],
+    "uiGuardRecommendations": [
+      "During start review, block setup,bag,toggle,newcell edits until explicit cancellation; preserve E/P reading,selection and the original pending draft. This is a narrower UI policy because original startDraft has no immutable setup snapshot.",
+      "Restrict adapter to actually exposed E/P inputs plus read-only started-result behavior; no poststart setup mutation or extra active-world action.",
+      "Use actual adapter/projection and local generation guard in later finite checks; do not create substitute DOM or replacement world reducer.",
+      "Keep local display generation separate from world clock/run/request IDs and authorization."
+    ],
+    "heldOrAbsent": [
+      "Actual save/resume/slots/recovery",
+      "Profile rewards/qualifications/infinite-mode activation",
+      "Real GPS/OSM/regional package/permissions",
+      "Scenario/macro timeline/seed selection",
+      "Repeated quantities/rotation/global rearrangement",
+      "Actual reroll/payment/currency conversion",
+      "Personal carrying ability/identity modifiers",
+      "Cross-HTML shared live state",
+      "New LLM/runtime/clinical/consumption effects"
+    ],
+    "finiteAuditPlan": [
+      {
+        "id": "EP01",
+        "topic": "WF01 pre projection, allowed E/P setup data and absent active-world/private data"
+      },
+      {
+        "id": "EP02",
+        "topic": "E↔P/read/selection/scale/help preserve setup,draft and world"
+      },
+      {
+        "id": "EP03",
+        "topic": "Allowed setup values,phase restrictions and start-review editing lock"
+      },
+      {
+        "id": "EP04",
+        "topic": "Candidate add/remove,price/shape/mass distinction,bag refusal and prepared reservation semantics"
+      },
+      {
+        "id": "EP05",
+        "topic": "prepPlace target/cell validity,cancel,actual setup-only update and original current-condition recheck"
+      },
+      {
+        "id": "EP06",
+        "topic": "Actual successful start,selected inventory/region/season/actor and fresh reports/battery/receipt; duplicate/startup guard"
+      },
+      {
+        "id": "EP07",
+        "topic": "Empty/invalid start refusal preserves setup/draft/world; no invented receipt or fallback new run"
+      },
+      {
+        "id": "EP08",
+        "topic": "Actual allowlist,stale UI input,unrelated actions,explicit research reset and honest unsupported resume"
+      }
+    ],
+    "validationAtScopeAudit": {
+      "modelExecutions": 0,
+      "htmlPureExecutions": 0,
+      "domBrowserRendererScreenshots": 0,
+      "deviceParticipant": 0,
+      "newExternalResearch": 0,
+      "newLLM": 0
+    },
+    "preparationNotes": [
+      {
+        "kind": "source_arithmetic_typo_corrected_before_runtime",
+        "detail": "An early handoff message said initial8/24 cells. Correct sum of1×2+2×1+2×1 is6/24. Immediately corrected to parent/HTML reviewer; no source/model/test/result changed."
+      }
+    ],
+    "limits": [
+      "Source audit is not behavioral acceptance.",
+      "E10/P7 responsibility mapping does not mean full17 requirements implemented.",
+      "Three constraints are independent concepts; unreachable diagnostic overweight snapshots must not be described as normal player paths.",
+      "Previous model/UI/browser totals are not rerun or credited.",
+      "U21 and actual browser/DOM/render prohibition remain."
+    ]
+  },
+  "design": {
+    "initialization": "M.initial(1, 'A', 'L', 'balanced')",
+    "flow": [
+      "E condition candidates",
+      "P item/bag/placement draft",
+      "explicit start review",
+      "actual original start acceptance",
+      "active L first-result reading"
+    ],
+    "preProjection": "Preparation candidates only; no actual run clock/id, active inventory, personal reports/observations/contact from internal newWorld. actual is null.",
+    "supportedOptions": {
+      "region": [
+        "가상 주거지",
+        "가상 읍면"
+      ],
+      "season": [
+        "겨울",
+        "여름"
+      ],
+      "actor": [
+        "가상 민간인",
+        "가상 기술직"
+      ]
+    },
+    "candidateScope": "Seven item IDs, at most one of each, original first-fit on inclusion. No added quantity, reroll, rotation or broad rearrangement.",
+    "initialPreparation": {
+      "items": [
+        "water",
+        "food",
+        "cloth"
+      ],
+      "itemCount": 3,
+      "spent": 55,
+      "budget": 100,
+      "remaining": 45,
+      "bag": "large",
+      "totalMassKg": 1.7,
+      "occupiedCells": 6,
+      "capacityCells": 24
+    },
+    "budgetTask": {
+      "startingContext": "explicit WF01 reset; original large bag",
+      "additionalItems": [
+        "radio",
+        "book"
+      ],
+      "itemCount": 5,
+      "spent": 100,
+      "totalMassKg": 2.25,
+      "occupiedCells": 12,
+      "capacityCells": 24,
+      "nextTinAttempt": "budget refusal preserves current setup"
+    },
+    "bagBoundaryTask": "Move water anchor to column6,row1 in large bag; small bag cannot contain its current position and must preserve original setup.",
+    "candidateMeaning": "Definition shape/mass/price and neutral notes are separate from actual per-instance reservation, current battery, use and knowledge. Actor label does not imply skills/morality/assets.",
+    "reviewLock": "While start/prepPlace review exists, setup/bag/toggle/new-cell edits are blocked in this UI. Read/nav/select/focus/cancel remain; confirm belongs to P.",
+    "rejectionBoundary": "Known invalid start is blocked before adapter dispatch. Original direct confirm refusal is a separate tested model contract; original message is not an invented receipt.",
+    "actualStart": "Original selected setup cloned into active L; selected region/season/actor; reports empty; radio battery conditional; actual start receipt1. Real active E/P editing and duplicate start are blocked.",
+    "restore": "No actual save discovery/restore path in current original model/HTML. Unconnected is not a query result of no saves.",
+    "uiFactory": "entryPreparationUiModel(M)",
+    "actualPureMethods": [
+      "initialWorld",
+      "initialUi",
+      "reduceUi",
+      "project",
+      "toModelEvent",
+      "stepGrid"
+    ],
+    "allowedOriginalEvents": [
+      "nav",
+      "setup",
+      "bag",
+      "prepToggle",
+      "select",
+      "gridFocus",
+      "cell",
+      "startDraft",
+      "confirm",
+      "cancel"
+    ],
+    "epoch": "Local UI generation, incremented after accepted original events including nav/select/gridFocus and explicit research reset. Panel/active-item/scale reads preserve epoch. No new world/request identifiers or effects.",
+    "reset": "Explicit independent WF01/E research reinitialization, clears prior reads/actual result and preserves text scale; not gameplay undo or save restore.",
+    "textScale": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "keyboardAndLayout": "Written native buttons, roving grid position, arrows/Home/End, Enter/Space, focus return, small-window/200-percent reflow. Actual DOM/input/reflow/AT/device behavior unverified.",
+    "notAdded": [
+      "new world reducer",
+      "save/restore or profile unlock backend",
+      "GPS/OSM package/network/storage",
+      "new actor/capacity/health effects",
+      "actual reroll or catalogue expansion",
+      "cross-HTML live session",
+      "LLM/free-input runtime",
+      "new portrait/art/font",
+      "product engine features"
+    ]
+  },
+  "validation": {
+    "pureContractReport": {
+      "artifact": "DEP01 / R10-8.7",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+      "method": "Exact original model and actual UI pure factory from the frozen HTML evaluated in an isolated JavaScript VM. DOM block is compared/read only, never evaluated; no fake DOM.",
+      "node": "v24.22.3",
+      "input": {
+        "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/entry-preparation.html",
+        "bytes": 87305,
+        "sha256": "a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1"
+      },
+      "source": {
+        "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "originalModelCodepoints": 24093,
+        "originalModelBytes": 29140,
+        "uiPureSha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd",
+        "uiPureBytes": 12921,
+        "domReadOnlySha256": "619e06a09b061d48a7f2fb59a78ae7492052daada491ca69ae09bd9214a3c2f7"
+      },
+      "verificationRuns": [
+        {
+          "attempt": 1,
+          "reportPath": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check_attempt_1.json",
+          "harnessPath": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check_attempt_1.cjs",
+          "selectedGroups": "EP01–EP08",
+          "passedGroups": 8,
+          "groups": 8,
+          "passedNamedChecks": 26,
+          "executedNamedChecks": 26,
+          "exitCode": 0,
+          "finding": "All finite checks passed in the first execution. No implementation or checker correction and no rerun."
+        }
+      ],
+      "summary": {
+        "acceptedGroups": 8,
+        "acceptedNamedChecks": 26,
+        "acceptedPassedGroups": 8,
+        "acceptedPassedNamedChecks": 26,
+        "pureExecutionRuns": 1,
+        "totalNamedCheckExecutions": 26,
+        "failedChecks": 0,
+        "implementationDefectsFound": 0,
+        "implementationChangesDuringAudit": 0,
+        "preflightChecks": 3,
+        "wholeSuiteReruns": 0
+      },
+      "acceptedGroups": [
+        {
+          "id": "EP01",
+          "name": "Pre-run projection and supported evidence boundaries",
+          "checks": [
+            {
+              "label": "WF01 exposes only its initial preparation values and no actual run",
+              "passed": true
+            },
+            {
+              "label": "Changing unaccepted private pre-world values does not change player projection",
+              "passed": true
+            },
+            {
+              "label": "Prepared catalog descriptions do not assert active reservation or observation",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP02",
+          "name": "Reading, navigation, UI options and detached projections",
+          "checks": [
+            {
+              "label": "E/P navigation and item/cursor reading preserve the pending start and world",
+              "passed": true
+            },
+            {
+              "label": "Local scale/panel reads preserve world and draft, and reject unlisted options",
+              "passed": true
+            },
+            {
+              "label": "Projected records are copies and cannot mutate source preparation or definitions",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP03",
+          "name": "Setup ownership, phase restrictions and review editing lock",
+          "checks": [
+            {
+              "label": "Allowed E setup options edit only preparation; unsupported values are refused",
+              "passed": true
+            },
+            {
+              "label": "Setup and preparation actions remain in their owner phase and screen",
+              "passed": true
+            },
+            {
+              "label": "A start review locks semantic edits while retaining explicit cancel and reads",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP04",
+          "name": "Candidate selection and independent preparation constraints",
+          "checks": [
+            {
+              "label": "Candidate add/remove uses original slots and budget without changing world",
+              "passed": true
+            },
+            {
+              "label": "Bag selection preserves existing placement on refusal",
+              "passed": true
+            },
+            {
+              "label": "Diagnostic snapshots distinguish budget, geometry and bag mass flags",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP05",
+          "name": "Placement review, current-condition recheck and cancellation",
+          "checks": [
+            {
+              "label": "Reading another item does not retarget a pending placement; commit is setup only",
+              "passed": true
+            },
+            {
+              "label": "Invalid placement is blocked in UI and original confirmation still rechecks",
+              "passed": true
+            },
+            {
+              "label": "Cancelling a later placement retains the already edited current preparation",
+              "passed": true
+            },
+            {
+              "label": "A diagnostic foreign draft is not overwritten or cancelled by this adapter",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP06",
+          "name": "Actual start and exact selected initial state",
+          "checks": [
+            {
+              "label": "Default start creates only the selected initial inventory and one start receipt",
+              "passed": true
+            },
+            {
+              "label": "Chosen context, radio charge and prepared spare reservation remain accurate",
+              "passed": true
+            },
+            {
+              "label": "Result reading and repeated start input cannot recreate assets or change fixed context",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP07",
+          "name": "Known invalid start conditions and separate original rejection contract",
+          "checks": [
+            {
+              "label": "Empty selection can be reviewed but cannot be submitted through the new adapter",
+              "passed": true
+            },
+            {
+              "label": "Direct original empty-start rejection preserves preparation and pending review without receipt",
+              "passed": true
+            },
+            {
+              "label": "Direct original diagnostic budget/geometry rejection leaves state uncommitted",
+              "passed": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "id": "EP08",
+          "name": "Actual adapter, stale inputs, coordinate logic and explicit research reset",
+          "checks": [
+            {
+              "label": "The adapter narrows allowed fields and rejects unsupported actions or epochs",
+              "passed": true
+            },
+            {
+              "label": "A confirmation captured before cancellation cannot apply to a replacement review",
+              "passed": true
+            },
+            {
+              "label": "Pure grid coordinate movement stays in bounds and changes no world or preparation",
+              "passed": true
+            },
+            {
+              "label": "Explicit restart restores independent WF01, preserves scale and invalidates old input",
+              "passed": true
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "executionBoundary": {
+        "originalAndUiPure": true,
+        "domInitialization": 0,
+        "domDispatcher": 0,
+        "browser": 0,
+        "render": 0,
+        "screenshot": 0,
+        "keyboardFocusAT": 0,
+        "device": 0,
+        "participant": 0,
+        "externalNetwork": 0,
+        "llm": 0
+      },
+      "limitations": [
+        "Eight finite groups do not accept all E10/P7 requirements or nine responsibilities.",
+        "Harness composes actual pure methods in the source dispatcher order; actual DOM dispatcher is not executed.",
+        "Known invalid start conditions are blocked by the new UI adapter. Direct original-model rejection checks are identified separately and are not normal UI submission outcomes.",
+        "Overweight/overbudget/invalid-phase/foreign-draft snapshots are diagnostic inputs, not newly playable options or production world events.",
+        "stepGrid verifies the pure coordinate calculation only; no actual key event, focus, rendered reflow or assistive technology was run.",
+        "Original private pre world and active state are distinguished; no save/profile/GPS/reroll implementation is tested or claimed.",
+        "No previous complete model or UI suite was rerun or added.",
+        "The harness uses the core reducer → UI generation → projection sequence. It does not execute DOM applyWorld, automatic select-to-item-panel routing or focus; those branches were read as source. reduceUi panel/scale actions were separately evaluated.",
+        "The three preflight source/hash checks are not added to the26 behavioral contract count.",
+        "HTML authoring static12 checks, including full-inline syntax parsing, are a separate report and are not part of this pure count."
+      ],
+      "directOriginalBoundaryChecks": [
+        {
+          "group": "EP05",
+          "label": "Invalid placement is blocked in UI and original confirmation still rechecks",
+          "boundary": "New UI blocks known invalid placement; separate direct original confirm rechecks current geometry and preserves draft/state on refusal."
+        },
+        {
+          "group": "EP06",
+          "label": "Result reading and repeated start input cannot recreate assets or change fixed context",
+          "boundary": "After accepted start, new UI refuses repeated confirm and E/P edits; separate original confirm without a draft changes no actual world state."
+        },
+        {
+          "group": "EP07",
+          "label": "Direct original empty-start rejection preserves preparation and pending review without receipt",
+          "boundary": "Original empty start is called directly to verify its rejection message and retained draft. New UI would not submit this known invalid request."
+        },
+        {
+          "group": "EP07",
+          "label": "Direct original diagnostic budget/geometry rejection leaves state uncommitted",
+          "boundary": "Diagnostic overbudget and invalid geometry snapshots invoke original rejection directly. These are not successful or normal UI submissions."
+        }
+      ],
+      "diagnosticInputs": [
+        "Different private pre-world properties with identical selected preparation and public message, to compare player projection.",
+        "Original ended fixture7 for phase guard, with no save restoration or gameplay entry.",
+        "All seven unique authored items placed within the5×4 grid: small-bag total2.12kg and cost115P; a large bag changes mass validity while budget remains invalid. This is outside the normal100P selection path.",
+        "Out-of-bounds food placement and foreign active-place draft in a pre snapshot for guard preservation.",
+        "Started radio charge reduced to2 in a projection-only snapshot to distinguish current value from catalog3/4."
+      ],
+      "keyFindings": [
+        "WF01 E shows preparation3items/55of100P/1.70kg/6of24cells. Actual run projection remains null before acceptance.",
+        "Changing hidden internal pre-world inventory/reports/time/place/runId/profile does not change displayed preparation.",
+        "Prepared spare has no reservation fact; active-start spare shows instance reserved=false rather than catalog active-fixture wording.",
+        "E/P reading, allowed item/cursor reads and UI scale/panels preserve world/preparation/draft. Semantic edits are locked during both start and placement reviews until explicit cancel.",
+        "Actual placement confirmation changes only setup placement; invalid confirmation and cancel retain actual world without receipt.",
+        "Actual start copies exactly the selected context/bag/items, opens active L at08:40 and leaves reports empty. Radio battery3 exists only when selected; receipt1 records actual start.",
+        "Known invalid UI confirmation is blocked. Direct original rejection is a message with no receipt and preserved preparation/draft/world.",
+        "The adapter accepts only its ten original event types, narrows fields, rejects stale epochs, and cannot reopen E/P after start.",
+        "Explicit research reset returns WF01 while retaining scale and changing UI generation. It is not active-save restoration.",
+        "Pure grid coordinate movement respects bounds; real keyboard, focus, DOM and rendering remain unexecuted."
+      ],
+      "artifacts": [
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check.cjs",
+          "bytes": 23342,
+          "sha256": "ccf80fc926d3a5cdf877214c428fbe374673c1b1a241c973e3ebe7066fe30663"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check_attempt_1.cjs",
+          "bytes": 23342,
+          "sha256": "ccf80fc926d3a5cdf877214c428fbe374673c1b1a241c973e3ebe7066fe30663"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check_attempt_1.json",
+          "bytes": 7939,
+          "sha256": "ff7022f37a56730dac98e26816a975d150db85bfa542a6011fdaf443fdceef07"
+        }
+      ],
+      "passed": true
+    },
+    "rawExecutionReports": [
+      {
+        "artifact": "DEP01 / R10-8.7",
+        "date": "2026-12-06",
+        "timezone": "Asia/Seoul",
+        "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+        "method": "Exact original model and actual UI pure factory from the frozen HTML evaluated in an isolated JavaScript VM. DOM block is compared/read only, never evaluated; no fake DOM.",
+        "node": "v24.22.3",
+        "selectedGroup": null,
+        "harness": {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check.cjs",
+          "sha256": "ccf80fc926d3a5cdf877214c428fbe374673c1b1a241c973e3ebe7066fe30663"
+        },
+        "input": {
+          "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/entry-preparation.html",
+          "bytes": 87305,
+          "sha256": "a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1"
+        },
+        "source": {
+          "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+          "originalModelCodepoints": 24093,
+          "originalModelBytes": 29140,
+          "uiPureSha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd",
+          "uiPureBytes": 12921,
+          "domReadOnlySha256": "619e06a09b061d48a7f2fb59a78ae7492052daada491ca69ae09bd9214a3c2f7"
+        },
+        "preflight": [
+          {
+            "label": "Frozen HTML and exact original model",
+            "passed": true
+          },
+          {
+            "label": "Actual pure and source-read DOM blocks match authored files",
+            "passed": true
+          },
+          {
+            "label": "DOM source references actual pure projection and adapter without execution",
+            "passed": true
+          }
+        ],
+        "groups": [
+          {
+            "id": "EP01",
+            "name": "Pre-run projection and supported evidence boundaries",
+            "checks": [
+              {
+                "label": "WF01 exposes only its initial preparation values and no actual run",
+                "passed": true
+              },
+              {
+                "label": "Changing unaccepted private pre-world values does not change player projection",
+                "passed": true
+              },
+              {
+                "label": "Prepared catalog descriptions do not assert active reservation or observation",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP02",
+            "name": "Reading, navigation, UI options and detached projections",
+            "checks": [
+              {
+                "label": "E/P navigation and item/cursor reading preserve the pending start and world",
+                "passed": true
+              },
+              {
+                "label": "Local scale/panel reads preserve world and draft, and reject unlisted options",
+                "passed": true
+              },
+              {
+                "label": "Projected records are copies and cannot mutate source preparation or definitions",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP03",
+            "name": "Setup ownership, phase restrictions and review editing lock",
+            "checks": [
+              {
+                "label": "Allowed E setup options edit only preparation; unsupported values are refused",
+                "passed": true
+              },
+              {
+                "label": "Setup and preparation actions remain in their owner phase and screen",
+                "passed": true
+              },
+              {
+                "label": "A start review locks semantic edits while retaining explicit cancel and reads",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP04",
+            "name": "Candidate selection and independent preparation constraints",
+            "checks": [
+              {
+                "label": "Candidate add/remove uses original slots and budget without changing world",
+                "passed": true
+              },
+              {
+                "label": "Bag selection preserves existing placement on refusal",
+                "passed": true
+              },
+              {
+                "label": "Diagnostic snapshots distinguish budget, geometry and bag mass flags",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP05",
+            "name": "Placement review, current-condition recheck and cancellation",
+            "checks": [
+              {
+                "label": "Reading another item does not retarget a pending placement; commit is setup only",
+                "passed": true
+              },
+              {
+                "label": "Invalid placement is blocked in UI and original confirmation still rechecks",
+                "passed": true
+              },
+              {
+                "label": "Cancelling a later placement retains the already edited current preparation",
+                "passed": true
+              },
+              {
+                "label": "A diagnostic foreign draft is not overwritten or cancelled by this adapter",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP06",
+            "name": "Actual start and exact selected initial state",
+            "checks": [
+              {
+                "label": "Default start creates only the selected initial inventory and one start receipt",
+                "passed": true
+              },
+              {
+                "label": "Chosen context, radio charge and prepared spare reservation remain accurate",
+                "passed": true
+              },
+              {
+                "label": "Result reading and repeated start input cannot recreate assets or change fixed context",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP07",
+            "name": "Known invalid start conditions and separate original rejection contract",
+            "checks": [
+              {
+                "label": "Empty selection can be reviewed but cannot be submitted through the new adapter",
+                "passed": true
+              },
+              {
+                "label": "Direct original empty-start rejection preserves preparation and pending review without receipt",
+                "passed": true
+              },
+              {
+                "label": "Direct original diagnostic budget/geometry rejection leaves state uncommitted",
+                "passed": true
+              }
+            ],
+            "passed": true
+          },
+          {
+            "id": "EP08",
+            "name": "Actual adapter, stale inputs, coordinate logic and explicit research reset",
+            "checks": [
+              {
+                "label": "The adapter narrows allowed fields and rejects unsupported actions or epochs",
+                "passed": true
+              },
+              {
+                "label": "A confirmation captured before cancellation cannot apply to a replacement review",
+                "passed": true
+              },
+              {
+                "label": "Pure grid coordinate movement stays in bounds and changes no world or preparation",
+                "passed": true
+              },
+              {
+                "label": "Explicit restart restores independent WF01, preserves scale and invalidates old input",
+                "passed": true
+              }
+            ],
+            "passed": true
+          }
+        ],
+        "executionBoundary": {
+          "originalAndUiPure": true,
+          "domInitialization": 0,
+          "domDispatcher": 0,
+          "browser": 0,
+          "render": 0,
+          "screenshot": 0,
+          "keyboardFocusAT": 0,
+          "device": 0,
+          "participant": 0,
+          "externalNetwork": 0,
+          "llm": 0
+        },
+        "limitations": [
+          "Eight finite groups do not accept all E10/P7 requirements or nine responsibilities.",
+          "Harness composes actual pure methods in the source dispatcher order; actual DOM dispatcher is not executed.",
+          "Known invalid start conditions are blocked by the new UI adapter. Direct original-model rejection checks are identified separately and are not normal UI submission outcomes.",
+          "Overweight/overbudget/invalid-phase/foreign-draft snapshots are diagnostic inputs, not newly playable options or production world events.",
+          "stepGrid verifies the pure coordinate calculation only; no actual key event, focus, rendered reflow or assistive technology was run.",
+          "Original private pre world and active state are distinguished; no save/profile/GPS/reroll implementation is tested or claimed.",
+          "No previous complete model or UI suite was rerun or added."
+        ],
+        "summary": {
+          "groups": 8,
+          "passedGroups": 8,
+          "namedChecks": 26,
+          "passedNamedChecks": 26,
+          "preflightChecks": 3
+        },
+        "passed": true
+      }
+    ],
+    "staticAuthoringReport": {
+      "artifact": "DEP01 / R10-8.7",
+      "date": "2026-12-06",
+      "scope": "Static source and parse-only authoring checks; no model/pure UI/DOM execution by authoring agent.",
+      "html": {
+        "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/entry-preparation.html",
+        "bytes": 87305,
+        "sha256": "a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1",
+        "gitBlobSha1": "a656a036fc872f7b496bed15cd54c6af6c4ac7e5"
+      },
+      "originalModel": {
+        "bytes": 29140,
+        "codepoints": 24093,
+        "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152"
+      },
+      "uiPure": {
+        "bytes": 12921,
+        "sha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd"
+      },
+      "dom": {
+        "bytes": 27294,
+        "sha256": "619e06a09b061d48a7f2fb59a78ae7492052daada491ca69ae09bd9214a3c2f7"
+      },
+      "checks": [
+        {
+          "id": "S01",
+          "name": "One inline script and one inline stylesheet",
+          "passed": true
+        },
+        {
+          "id": "S02",
+          "name": "Unique static markup IDs",
+          "passed": true,
+          "staticIds": [
+            "text-scale",
+            "reset-scenario",
+            "phase-caption",
+            "game-heading",
+            "phase-note",
+            "clock-label",
+            "current-time",
+            "step-nav",
+            "top-summary",
+            "primary-panel",
+            "context-panel",
+            "review-panel",
+            "result-panel",
+            "feedback"
+          ],
+          "count": 14
+        },
+        {
+          "id": "S03",
+          "name": "No external runtime resource attributes",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S04",
+          "name": "No CSS import or URL resources",
+          "passed": true
+        },
+        {
+          "id": "S05",
+          "name": "No network persistence or wall timer tokens",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S06",
+          "name": "Exact original model source inline",
+          "passed": true,
+          "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+          "bytes": 29140,
+          "codepoints": 24093
+        },
+        {
+          "id": "S07",
+          "name": "Exact actual pure UI and DOM source blocks inline",
+          "passed": true,
+          "pureSha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd",
+          "domSha256": "619e06a09b061d48a7f2fb59a78ae7492052daada491ca69ae09bd9214a3c2f7"
+        },
+        {
+          "id": "S08",
+          "name": "Pure UI contains no DOM API tokens",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S09",
+          "name": "DOM reads projected fields rather than raw world or setup",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S10",
+          "name": "Four text scale choices and no inline event handler attributes",
+          "passed": true,
+          "inlineHandlers": []
+        },
+        {
+          "id": "S11",
+          "name": "Actual dispatcher calls pure projection adapter and grid helper",
+          "passed": true
+        },
+        {
+          "id": "S12",
+          "name": "Complete inline JavaScript parses without execution",
+          "passed": true,
+          "exitCode": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true,
+      "notExecuted": [
+        "original model evaluation",
+        "pure UI evaluation",
+        "DOM initialization/dispatcher/render",
+        "browser/screenshot",
+        "keyboard/focus/assistive technology",
+        "Windows/macOS device",
+        "participant testing"
+      ],
+      "limits": [
+        "Static markup IDs do not establish dynamic node uniqueness.",
+        "Token checks do not establish runtime security or behavior.",
+        "Authored reflow/scale/focus rules do not establish actual layout/input/AT/device usability.",
+        "Original model behavior and new actual pure UI contract checks are owned separately by the scope-audit agent."
+      ]
+    },
+    "staticReportScopeNote": "The HTML author did not execute model/UI pure code. A separate scope auditor owns the finite pure execution report above. Static12 includes syntax; counts are not combined.",
+    "sourceFlowReview": {
+      "id": "DEP01-final-bounded-source-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+      "reviewedArtifact": {
+        "path": "docs/research-prototypes/r10-desktop/entry-preparation.html",
+        "bytes": 87305,
+        "sha256": "a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1",
+        "gitBlobSha1": "a656a036fc872f7b496bed15cd54c6af6c4ac7e5"
+      },
+      "artifactStage": "Candidate final source; suitable to freeze for separately owned finite pure-code audit within the reviewed scope.",
+      "scope": "One source-only pass against the existing eight flow checkpoints. Actual UI pure factory and DOM source were read; their inline copies and unchanged original model were compared as text. No JavaScript evaluation or browser/DOM substitute.",
+      "blocks": {
+        "ORIGINAL_MODEL": {
+          "codepoints": 24093,
+          "bytes": 29140,
+          "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+          "matchesCorrespondingScratchSource": true,
+          "execution": "not_executed_by_reviewer"
+        },
+        "UI_PURE": {
+          "codepoints": 11659,
+          "bytes": 12921,
+          "sha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd",
+          "matchesCorrespondingScratchSource": true,
+          "execution": "not_executed_by_reviewer"
+        },
+        "DOM": {
+          "codepoints": 22204,
+          "bytes": 27294,
+          "sha256": "619e06a09b061d48a7f2fb59a78ae7492052daada491ca69ae09bd9214a3c2f7",
+          "matchesCorrespondingScratchSource": true,
+          "execution": "not_executed_by_reviewer"
+        }
+      },
+      "checkpoints": [
+        {
+          "id": "EPF01",
+          "status": "reflected_in_source",
+          "observedSource": "project builds preparation from setup/catalog and leaves actual=null in supported pre; active world accessed only in visibleActive branch. renderHeader uses 시작 전 instead of internal clock."
+        },
+        {
+          "id": "EPF02",
+          "status": "reflected_in_source",
+          "observedSource": "restore/profile support remain false; restore is a disabled unconnected feature and wording explicitly does not claim no saved games. No profile entitlement creation or previous-ended record access."
+        },
+        {
+          "id": "EPF03",
+          "status": "reflected_in_source",
+          "observedSource": "neutralNotes replaces catalog current/reserved phrases for preparation. Active itemRow uses actual reserved and battery. Actor/region explanations remain authored candidates without generated abilities or realGPS/OSM claims."
+        },
+        {
+          "id": "EPF04",
+          "status": "reflected_in_source",
+          "observedSource": "prepValidation and bagChoices separate shape, weight, budget and nonempty; display separates personal capacity. Original bag/prepToggle events handle their own refusal preserving candidates; no new autopack/reroll/rotation event."
+        },
+        {
+          "id": "EPF05",
+          "status": "reflected_in_source",
+          "observedSource": "hasDraft locks setup/bag/prepToggle/cell while nav/select/gridFocus remain allowed. knownDraft target is read independently from selected detail. confirm returns only current supported start/prepPlace and requiresP conditions."
+        },
+        {
+          "id": "EPF06",
+          "status": "reflected_in_source",
+          "observedSource": "known invalid start cannot produce confirm through adapter. Draft cancellation uses original event and preserves setup. Result/history reads only actual receipts after start; refusal stays feedback rather than fabricatedreceipt."
+        },
+        {
+          "id": "EPF07",
+          "status": "reflected_in_source",
+          "observedSource": "actual view uses world fields after activeL; starts copy setup through unchanged original model. reportCount, radio battery and reservation read actual fields. ActiveE/P edit capabilities are false; result reread uses UIpanel only."
+        },
+        {
+          "id": "EPF08",
+          "status": "reflected_in_source",
+          "observedSource": "captured epoch validated before M.reduce; every accepted original event increments local epoch; directUI panel/activeItem/scale preserve it. Explicit restart initialWorld +reset increments previous epoch and preserves scale. DOM source only read; no render/input success inferred."
+        }
+      ],
+      "checkpointCount": 8,
+      "blockingFindings": [],
+      "requiredSourceChanges": [],
+      "epochClarification": "nav/select/gridFocus are original state-model events and advance local epoch despite zero world effect; panel/activeItem/scale are UI-only and keep epoch. Reading must not be equated universally with unchanged epoch.",
+      "authoringMetadataOnly": "Byte/hash/block equality is source identification, not a runtime test count. The author static12 and separate pure contracts belong to their own reports.",
+      "executionEvidence": {
+        "modelEvaluation": 0,
+        "pureFactoryEvaluation": 0,
+        "domInitialization": 0,
+        "domDispatcher": 0,
+        "browser": 0,
+        "render": 0,
+        "screenshot": 0,
+        "keyboardFocusAT": 0,
+        "deviceUser": 0,
+        "newExternalResearch": 0,
+        "repositoryMutation": 0
+      },
+      "notClaimed": [
+        "E/P-wide implementation or acceptance",
+        "actual UI keyboard/focus/reflow/accessibility success",
+        "runtime behavior of model/projection/adapter",
+        "product save/restore or persistent ID support",
+        "cross-HTML state integration"
+      ],
+      "communication": [
+        "No blocking or required source changes sent to HTML author and root; original-model and inline-source metadata supplied.",
+        "README step5 corrected precondition confirmed separately."
+      ],
+      "conclusion": "No unresolved source-flow finding in the eight reviewed boundaries. Further runtime validation remains separately scoped."
+    },
+    "initialFlowCheckpoints": {
+      "id": "DEP01-entry-preparation-flow-source-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+      "classification": "bounded source review and implementation checkpoints, not runtime evidence",
+      "sources": [
+        {
+          "path": "docs/257-r10-functional-ui-prd.md",
+          "bytes": 60263,
+          "sha256": "a621ebe87d49628aab0386a7f22750a1de0e0db9303ee63eca65092d5b02d35d",
+          "gitBlobSha1": "43a4c9c3239ff720e9072a8c3a474a23f7c134c1",
+          "readScope": "E/P tables and scope/phase lines"
+        },
+        {
+          "path": "docs/252-r10-player-interaction-flow-and-state-transition-study.md",
+          "bytes": 25319,
+          "sha256": "a76f55f7d54546b6b7af5b64a0271c7c196dfabdeeef771e76d33fbf196c2677",
+          "gitBlobSha1": "5dceeadb6931ce8728ae837d95f5631dacad61de",
+          "readScope": "CO-01 complete plus CO-11 and cross-phase anchors"
+        },
+        {
+          "path": "docs/256-r10-component-semantic-review-and-html-wireframe-plan.md",
+          "bytes": 30530,
+          "sha256": "dd11928f81bdb164a55b3aed463808cd85365a51b438c1130ead6bae73c697b7",
+          "gitBlobSha1": "d7503543dd6afca88a40ea6fd7a496a82da2de93",
+          "readScope": "E/P responsibility table, DC01–03, relevant cross-phase rows"
+        },
+        {
+          "path": "docs/research-prototypes/r10-wireframe/index.html",
+          "bytes": 137331,
+          "sha256": "aedc2b3213f4acb767519590a6d3c54a4585f7a7216df33076e4c37f4c1bafc2",
+          "gitBlobSha1": "8a25b4ed07e60d4af5d044cc5476431ca4acd7cb",
+          "readScope": "Exact extracted wireframeModel initial/newWorld and E/P/retry/confirm/public method source; no evaluation"
+        },
+        {
+          "path": "docs/research-prototypes/r10-desktop/personal-state.html",
+          "bytes": 73847,
+          "sha256": "878e0c31dfa337f87f11df308487d693755c720fbc3d4d649ca6d3fabefc7381",
+          "gitBlobSha1": "34ace0c4690b99201a1267f5d2c6e39ef707b19f",
+          "readScope": "actual personalStateUiModel and source lines linking epoch/reset/DOM input; text only"
+        },
+        {
+          "path": "docs/research-prototypes/r10-desktop/inventory.html",
+          "gitBlobSha1": "e102b1e42102e4e848e864c5391a8ffb6cc64229",
+          "readScope": "pinned connector read; inventoryProjection/inventoryEventReduce and DOM grid-keydown text only"
+        }
+      ],
+      "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "checkpoints": [
+        {
+          "id": "EPF01",
+          "title": "Preparation projection excludes internally allocated world",
+          "expectation": "Use setup/catalog/prepPrice/bagSpec in pre; no active world inventory/reports/clock/contact as acquired facts.",
+          "sourceBasis": [
+            "original initial/newWorld",
+            "252 CO-01",
+            "257 E.run/P.stock"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF02",
+          "title": "New start, unsupported restore and profile projection are distinct",
+          "expectation": "No fabricated saves/restore success/zero entitlement, no previous ended-world knowledge; start may be requested from P.",
+          "sourceBasis": [
+            "252 CO-01/CO-11",
+            "256 E.run/E.profile DC02/DC03"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF03",
+          "title": "Candidate description is not a current instance observation",
+          "expectation": "No skill/moral/individual-capacity inference from actor label; no GPS/OSM claim; catalog detail includes reserved/current phrases that require contextual projection.",
+          "sourceBasis": [
+            "original catalog/setup/start",
+            "256 DC01",
+            "257 E.actor/P.stock"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF04",
+          "title": "Budget, geometry, bag mass and personal capacity are independent",
+          "expectation": "55/100,1.70kg,6/24cells are source arithmetic only; failed bag change preserves candidates; original first-fit is not a new autopack/reroll policy.",
+          "sourceBasis": [
+            "original prepPrice/bagSpec/mass/cost/validBag/prepToggle/bag",
+            "257 P.stock/P.grid/P.load"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF05",
+          "title": "Review meaning stays tied to the accepted target and configuration",
+          "expectation": "Original startDraft has no setup snapshot. Prefer UI edit locks while reviewing with read/cancel available; preserve placement/start draft separation.",
+          "sourceBasis": [
+            "original edit/cell/startDraft/confirm",
+            "257 P.grid/P.confirm",
+            "DI01 source"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF06",
+          "title": "Rejection feedback and cancellation are not committed receipts",
+          "expectation": "Original start rejection changes message and retains draft/candidates; do not invent receipt; cancellation preserves the current setup and actual state.",
+          "sourceBasis": [
+            "original cancel/confirm prepPlace/start",
+            "252 CO-01 exceptions",
+            "257 P.confirm"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF07",
+          "title": "Only successful start creates the displayed active context",
+          "expectation": "Use actual copied setup, empty reports, conditional battery and receipt; no active E/P edits or cross-HTML shared-state claim.",
+          "sourceBasis": [
+            "original confirm start/allowed/firstScreen",
+            "252 CO-01",
+            "257 E.region/E.actor/P.confirm"
+          ],
+          "status": "issued_for_authoring"
+        },
+        {
+          "id": "EPF08",
+          "title": "UI epoch and research reset stay outside world authority",
+          "expectation": "Stale-input gate and read-only tools do not create IDs/time/effects; reset is authored WF01 restart; written keyboard/reflow code is not browser evidence.",
+          "sourceBasis": [
+            "original initial/reset/nav/gridFocus",
+            "DI01 source",
+            "DK01 source"
+          ],
+          "status": "issued_for_authoring"
+        }
+      ],
+      "checkpointCount": 8,
+      "sourceArithmeticOnly": {
+        "initialCandidates": 3,
+        "usedBudget": 55,
+        "budget": 100,
+        "bagAndItemsKg": 1.7,
+        "usedCells": 6,
+        "availableCells": 24,
+        "executionClaim": false
+      },
+      "knownUnsupported": [
+        "actual save discovery/restore",
+        "profile entitlement data",
+        "real OSM/GPS or model calls",
+        "new actor skill/capacity effect",
+        "new auto-pack/rotation/reroll",
+        "shared live state across HTML"
+      ],
+      "communication": [
+        "EPF01/05/06 sent to root and HTML author",
+        "EPF03 catalog current/reserved phrases sent to HTML and pure-audit authors"
+      ],
+      "currentExecutionEvidence": {
+        "modelExecutions": 0,
+        "tests": 0,
+        "dom": 0,
+        "browser": 0,
+        "render": 0,
+        "screenshot": 0,
+        "repositoryWrites": 0,
+        "newExternalResearch": 0
+      },
+      "targetHtmlFinalReview": {
+        "performed": false,
+        "reason": "DEP01 is being authored; this report defines source-derived boundaries only."
+      },
+      "draftDocumentReview": {
+        "scope": "281 sections1–6 and README DEP01 review sequence only; existing source arithmetic/guards, no final HTML audit",
+        "documents": [
+          {
+            "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/281-r10-desktop-entry-preparation-detailed-design.md",
+            "sha256": "3bd980990f116fddacc931cbc68f4848226ac83d62b60f1e53126b11ea10ad20"
+          },
+          {
+            "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/README.md",
+            "sha256": "aa226b416754aa6925bbbfc85acd77fba4466483ecdda00e0855c02d9698fc9e"
+          }
+        ],
+        "matched": [
+          "initial3items55P6cells1.70kg",
+          "large-bag initial plus radio/book:5items100P12cells2.25kg",
+          "water at column6row1 fits large and exceeds small width5",
+          "original start-rejection message and draft preservation distinguished from pre-dispatch UI block",
+          "phase/pre-world and unsupported restore boundaries retained"
+        ],
+        "blockingErrors": [],
+        "recommendations": [
+          {
+            "location": "README DEP01 step5",
+            "status": "sent_to_parent",
+            "text": "Begin explicitly after research reset with the large travel backpack. Step4 also allows comparing/changing bags after restoring the original placement; the small-bag branch would give1.95kg and12/20cells in step5 instead of2.25kg and12/24cells."
+          }
+        ],
+        "newExecutionCount": 0,
+        "repositoryModified": false
+      }
+    },
+    "documentReview": {
+      "id": "DEP01-document-281-partial-source-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+      "scope": "Earlier one partial review of doc281 sections1–6 and README DEP01 sequence against existing source. Later only corrected README step5 readback. Not whole-document acceptance.",
+      "earlierPartialReview": {
+        "scope": "281 sections1–6 and README DEP01 review sequence only; existing source arithmetic/guards, no final HTML audit",
+        "documents": [
+          {
+            "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/281-r10-desktop-entry-preparation-detailed-design.md",
+            "sha256": "3bd980990f116fddacc931cbc68f4848226ac83d62b60f1e53126b11ea10ad20"
+          },
+          {
+            "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/README.md",
+            "sha256": "aa226b416754aa6925bbbfc85acd77fba4466483ecdda00e0855c02d9698fc9e"
+          }
+        ],
+        "matched": [
+          "initial3items55P6cells1.70kg",
+          "large-bag initial plus radio/book:5items100P12cells2.25kg",
+          "water at column6row1 fits large and exceeds small width5",
+          "original start-rejection message and draft preservation distinguished from pre-dispatch UI block",
+          "phase/pre-world and unsupported restore boundaries retained"
+        ],
+        "blockingErrors": [],
+        "recommendations": [
+          {
+            "location": "README DEP01 step5",
+            "status": "sent_to_parent",
+            "text": "Begin explicitly after research reset with the large travel backpack. Step4 also allows comparing/changing bags after restoring the original placement; the small-bag branch would give1.95kg and12/20cells in step5 instead of2.25kg and12/24cells."
+          }
+        ],
+        "newExecutionCount": 0,
+        "repositoryModified": false
+      },
+      "correctionReadback": {
+        "scope": "Only step5 reset/large-bag precondition",
+        "readmeMetadataAtReadback": {
+          "path": "docs/research-prototypes/r10-desktop/README.md",
+          "bytes": 31634,
+          "sha256": "8678e1d0dad7affd7d2654c7ffad62a8b5f05de07cdc8615a53b2b239906949d",
+          "gitBlobSha1": "8a1d75da304b3bea52a2c8843be6f050b872918d"
+        },
+        "observedLine": "5. **연구 초기화 후, 여행용 배낭의 초기 준비에서** 수신기와 수첩을 추가하면 **100/100P·5개·12/24칸·2.25kg**이다. 추가로 빈 용기를 선택하려 할 때 예산 조건과 이전 구성의 보존을 구별한다. 이 값은 작성 예시이며 최종 가격·중량 정책이 아니다.",
+        "status": "recommended clarification reflected"
+      },
+      "notReviewedInThisDocumentPass": [
+        "281 final section7",
+        "281 final section8/runtime report",
+        "281 as a completed publication artifact",
+        "actual HTML/device/user behavior"
+      ],
+      "hashInterpretation": "The281 SHA in earlierPartialReview.documents is the file snapshot at the earlier partial read, when sections7/8 were still placeholders. It is not asserted as final281 hash. Current README hash records readback snapshot only; full README was not reviewed.",
+      "blockingErrors": [],
+      "unresolvedRecommendations": [],
+      "modelExecutions": 0,
+      "testExecutions": 0,
+      "domBrowserRenderExecutions": 0,
+      "repositoryChanges": 0
+    },
+    "finalDocumentReview": {
+      "id": "DEP01-final-document-evidence-consistency-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+      "reviewedDocument": {
+        "path": "docs/281-r10-desktop-entry-preparation-detailed-design.md",
+        "bytes": 26138,
+        "sha256": "049fa8a3170f6b6832a207249f2df5863324fb62c2c96e0c1ca493e57e832c6c",
+        "gitBlobSha1": "3192e21071c33f19bbbdd8eddc1302c092b83893"
+      },
+      "hashMeaning": "reviewedDocument is the final whole-file metadata after the targeted correction. Previous snapshots and section-specific review coverage are retained; the final hash does not imply a new full-document acceptance pass.",
+      "reviewStages": [
+        {
+          "stage": "earlier partial document pass",
+          "scope": "281 sections1–6 and README DEP01 review sequence only",
+          "snapshotDocuments": [
+            {
+              "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/281-r10-desktop-entry-preparation-detailed-design.md",
+              "sha256": "3bd980990f116fddacc931cbc68f4848226ac83d62b60f1e53126b11ea10ad20"
+            },
+            {
+              "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/README.md",
+              "sha256": "aa226b416754aa6925bbbfc85acd77fba4466483ecdda00e0855c02d9698fc9e"
+            }
+          ],
+          "result": "No blocking errors; step5 explicit large-bag reset precondition recommended."
+        },
+        {
+          "stage": "earlier targeted correction readback",
+          "scope": "Only README step5 corrected precondition",
+          "result": "연구 초기화 후, 여행용 배낭의 초기 준비에서 reflected",
+          "evidence": {
+            "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_document_review.json",
+            "bytes": 3253,
+            "sha256": "499198b48ceb7b0ca89f447dc1f7e780607b8816e436efb78c35d37f4704d690",
+            "gitBlobSha1": "475b576d822bc26f90ccecfdf6fadc1cba556840"
+          }
+        },
+        {
+          "stage": "bounded HTML source pass",
+          "scope": "Eight pre-existing flow checkpoints against frozen HTML pure/DOM text; no execution",
+          "evidence": {
+            "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_final_source_review.json",
+            "bytes": 5669,
+            "sha256": "2b9c31fd7a39f9c32e589915410127460aa7849ef339338a73ce03e0756b6270",
+            "gitBlobSha1": "f0a5975a4a48f52054c3db9c2b1acef135ac9eb1"
+          },
+          "result": "No unresolved source-flow finding."
+        },
+        {
+          "stage": "current new sections pass",
+          "scope": "Only281 sections7/8 against already read actual pure/DOM source, existing attempt1/static reports and existing execution findings. Earlier1–6 not re-reviewed.",
+          "snapshotSha256": "574297870334cfe2534a1d7df68397d3f4acb0439fbb043b8df667dab4297e2f",
+          "result": "Counts, artifacts, source/runtime boundary and correction history match; one timestamp wording note sent."
+        },
+        {
+          "stage": "final targeted wording readback",
+          "scope": "Only the corrected section7.1 phrase and current complete-file bytes/hash; no full reread, source audit or execution",
+          "observedLine": "| 상단 단계·요약 | 조건E / 물품 준비P / 실제 시작 결과. 준비 중에는 작중 시계 대신 ‘시작 전’, 실제 수락 뒤에는 현재 작중 시각 표시 |",
+          "finalDocumentMetadata": {
+            "path": "docs/281-r10-desktop-entry-preparation-detailed-design.md",
+            "bytes": 26138,
+            "sha256": "049fa8a3170f6b6832a207249f2df5863324fb62c2c96e0c1ca493e57e832c6c",
+            "gitBlobSha1": "3192e21071c33f19bbbdd8eddc1302c092b83893"
+          },
+          "result": "EPD01 correction reflected"
+        }
+      ],
+      "evidenceReports": [
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check_attempt_1.json",
+          "bytes": 7939,
+          "sha256": "ff7022f37a56730dac98e26816a975d150db85bfa542a6011fdaf443fdceef07",
+          "gitBlobSha1": "0750c795ec565200b2299407b66e8013f0414d57"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_check.json",
+          "bytes": 12684,
+          "sha256": "894e742b2fb9f17dc16782698adb84486bb2f5c8bbd79291de41a94e1c64b41c",
+          "gitBlobSha1": "3ee4c1db3cf02bfbb6198f972d762dfd157f0028"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_html_static_check.json",
+          "bytes": 3741,
+          "sha256": "9679f3648bd955232e8fb9efed6b3042a04ae69cbdcba44014dabbb587380fa1",
+          "gitBlobSha1": "e607be1e4fef2adb3b242356174c7727c9832d8d"
+        },
+        {
+          "path": "/workspace/scratch/a13d002fbb0e/entry_preparation_contract_findings.md",
+          "bytes": 5670,
+          "sha256": "ae9961a5a92aa755e5cc311bd03990d2ce4a9250ad4307b34cc6fd56383d1715",
+          "gitBlobSha1": "c49ee52d0ee24d274daafd8a75f29c1e0ccede6d"
+        }
+      ],
+      "matchedFacts": {
+        "htmlBytes": 87305,
+        "htmlSha256": "a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1",
+        "originalModelCodepoints": 24093,
+        "originalModelBytes": 29140,
+        "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "uiPureBytes": 12921,
+        "uiPureSha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd",
+        "originalEventAllowlistCount": 10,
+        "uiMethods": 6,
+        "pureGroups": 8,
+        "uniqueNamedContracts": 26,
+        "firstRunPassed": 26,
+        "pureExecutionRuns": 1,
+        "reruns": 0,
+        "failedChecks": 0,
+        "staticChecksIncludingSyntax": 12,
+        "staticMarkupIds": 14,
+        "preflightChecks": 3,
+        "sourceChecklistItemsNotAddedToRuntime": 8,
+        "knownInvalidUiBlockedVersusDirectOriginalRejectionDistinguished": true,
+        "diagnosticSnapshotsDistinguished": true,
+        "initialSourceArithmeticCorrection8To6Recorded": true,
+        "readmeIndependentResetCorrectionRecorded": true,
+        "domDispatcherNotExecuted": true,
+        "gridCoordinatesNotKeyboardValidation": true,
+        "epochReadingDifferencesRecorded": true
+      },
+      "wordingFindings": [
+        {
+          "id": "EPD01",
+          "section": "7.1 top summary table",
+          "severity": "wording precision",
+          "observed": "실제 수락 뒤에는 기록된 시각 표시",
+          "sourceFact": "renderHeader reads v.actual.time; project derives it from M.clock(world.minutes). Result/history use receipt.at separately.",
+          "recommended": "실제 수락 뒤에는 현재 작중 시각 표시",
+          "requiresCodeChange": false,
+          "resolution": "Root corrected; targeted readback confirmed current-world-time wording. Earlier observed wording retained above as review history."
+        }
+      ],
+      "blockingErrors": [],
+      "unresolvedWordingNotes": [],
+      "executionByReviewer": {
+        "models": 0,
+        "tests": 0,
+        "domBrowserRenderer": 0,
+        "sourceModification": 0
+      },
+      "notClaimed": [
+        "whole-document acceptance",
+        "all E/P requirements implemented",
+        "actual UI/keyboard/focus/reflow/AT/device/participant validation",
+        "additional execution of the existing pure or static checks"
+      ],
+      "conclusion": "Evidence consistency confirmed within the preserved staged review scope; final targeted timestamp correction confirmed. No remaining note in that scope.",
+      "previousReviewedDocumentSnapshot": {
+        "path": "docs/281-r10-desktop-entry-preparation-detailed-design.md",
+        "bytes": 26134,
+        "sha256": "574297870334cfe2534a1d7df68397d3f4acb0439fbb043b8df667dab4297e2f",
+        "gitBlobSha1": "c229b60721c3b524098badf0df393d5a29897b07"
+      }
+    },
+    "evidenceCounting": "Source checkpoints, raw internal assertions, static12, named pure checks and source arithmetic are separate kinds of evidence. Original direct rejection checks are distinguished from normal UI pre-dispatch blocking. Prior suites and other-screen results are not credited here.",
+    "preparationNote": "The source auditor initially messaged8 occupied cells, corrected immediately to6 before any execution. Source arithmetic typo only, no original model change.",
+    "notPerformed": [
+      "DOM initialization/dispatcher",
+      "browser/render/screenshot",
+      "keyboard/focus/assistive technology",
+      "Windows/macOS devices",
+      "participant evaluation",
+      "actual saved-run restoration",
+      "real LLM inference",
+      "cross-HTML integration",
+      "full359 or fullE/P acceptance"
+    ],
+    "browserBoundary": "Prior explicit browser/DOM/render/screenshot rejection respected; no alternate renderer/hosting/CI/browser route used."
+  },
+  "reproducibility": {
+    "purpose": "Archive actual checker source and execution evidence. No DOM/browser execution permission or execution claim.",
+    "archivedCheckers": [
+      {
+        "originalScratchFilename": "entry_preparation_contract_check_attempt_1.cjs",
+        "bytes": 23342,
+        "sha256": "ccf80fc926d3a5cdf877214c428fbe374673c1b1a241c973e3ebe7066fe30663",
+        "utf8Source": "/* DEP01 finite pure-only contract check. DOM text is read but never evaluated. */\n'use strict';\nconst fs=require('node:fs');\nconst path=require('node:path');\nconst crypto=require('node:crypto');\nconst vm=require('node:vm');\nconst assert=require('node:assert/strict');\nconst root='/workspace/scratch/a13d002fbb0e';\nconst htmlPath=process.argv[2]||path.join(root,'servive-game-project/docs/research-prototypes/r10-desktop/entry-preparation.html');\nconst outputPath=process.argv[3]||path.join(root,'entry_preparation_contract_check_attempt_1.json');\nconst selectedGroup=process.argv[4]||null;\nconst expectedHtml='a8268de53139c3d826ac81506f6d0c768c6bbbdc338771310e0cc5c059eef4b1';\nconst digest=b=>crypto.createHash('sha256').update(b).digest('hex');\nconst plain=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));\nconst bytes=fs.readFileSync(htmlPath),html=bytes.toString('utf8');\nfunction block(label){\n const begin='/* BEGIN_ENTRY_PREPARATION_'+label+' */\\n';\n const end='\\n/* END_ENTRY_PREPARATION_'+label+' */';\n const start=html.indexOf(begin);assert.notEqual(start,-1,'begin '+label);\n const finish=html.indexOf(end,start+begin.length);assert.notEqual(finish,-1,'end '+label);\n return html.slice(start+begin.length,finish);\n}\nconst original=block('ORIGINAL_MODEL'),pure=block('UI_PURE'),dom=block('DOM');\nconst report={artifact:'DEP01 / R10-8.7',date:'2026-12-06',timezone:'Asia/Seoul',baselineCommit:'04378a09d54ee2dedca8310c240b5f8f0ade07a8',method:'Exact original model and actual UI pure factory from the frozen HTML evaluated in an isolated JavaScript VM. DOM block is compared/read only, never evaluated; no fake DOM.',node:process.version,selectedGroup,harness:{path:__filename,sha256:digest(fs.readFileSync(__filename))},input:{path:htmlPath,bytes:bytes.length,sha256:digest(bytes)},source:{originalModelSha256:digest(original),originalModelCodepoints:[...original].length,originalModelBytes:Buffer.byteLength(original),uiPureSha256:digest(pure),uiPureBytes:Buffer.byteLength(pure),domReadOnlySha256:digest(dom)},preflight:[],groups:[],executionBoundary:{originalAndUiPure:true,domInitialization:0,domDispatcher:0,browser:0,render:0,screenshot:0,keyboardFocusAT:0,device:0,participant:0,externalNetwork:0,llm:0},limitations:['Eight finite groups do not accept all E10/P7 requirements or nine responsibilities.','Harness composes actual pure methods in the source dispatcher order; actual DOM dispatcher is not executed.','Known invalid start conditions are blocked by the new UI adapter. Direct original-model rejection checks are identified separately and are not normal UI submission outcomes.','Overweight/overbudget/invalid-phase/foreign-draft snapshots are diagnostic inputs, not newly playable options or production world events.','stepGrid verifies the pure coordinate calculation only; no actual key event, focus, rendered reflow or assistive technology was run.','Original private pre world and active state are distinguished; no save/profile/GPS/reroll implementation is tested or claimed.','No previous complete model or UI suite was rerun or added.']};\nfunction preflight(label,fn){try{fn();report.preflight.push({label,passed:true});}catch(e){report.preflight.push({label,passed:false,error:e.message});throw e;}}\nlet M,U;\ntry{\n preflight('Frozen HTML and exact original model',()=>{assert.equal(digest(bytes),expectedHtml);assert.equal(original,fs.readFileSync(path.join(root,'entry_preparation_original_model.js'),'utf8'));assert.equal(digest(original),'14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152');assert.equal([...original].length,24093);});\n preflight('Actual pure and source-read DOM blocks match authored files',()=>{assert.equal(pure,fs.readFileSync(path.join(root,'entry_preparation_ui_pure.js'),'utf8'));assert.equal(dom,fs.readFileSync(path.join(root,'entry_preparation_ui_dom.js'),'utf8'));assert.ok(!/\\b(?:document|window|requestAnimationFrame|setTimeout|setInterval|fetch|XMLHttpRequest)\\b/.test(pure));});\n preflight('DOM source references actual pure projection and adapter without execution',()=>{for(const token of ['entryPreparationUiModel(M)','U.initialWorld()','U.initialUi()','U.project(','U.toModelEvent(','M.reduce(','U.reduceUi(','U.stepGrid('])assert.ok(dom.includes(token),token);});\n const api=vm.runInNewContext(original+'\\n'+pure+'\\n;const __m=wireframeModel();({M:__m,U:entryPreparationUiModel(__m)});',Object.create(null),{timeout:1000});M=api.M;U=api.U;\n}catch(e){report.fatal=e.stack;report.passed=false;fs.writeFileSync(outputPath,JSON.stringify(report,null,2)+'\\n');console.log(JSON.stringify({passed:false,fatal:e.message,outputPath}));process.exit(1);}\nfunction fresh(){return{state:U.initialWorld(),ui:U.initialUi()};}\nfunction view(c){return U.project(c.state,c.ui);}\nfunction send(c,input){const raw={...input,epoch:input.epoch===undefined?c.ui.epoch:input.epoch};const event=U.toModelEvent(view(c),c.ui,raw);if(event){c.state=M.reduce(c.state,event);c.ui=U.reduceUi(c.ui,{type:'worldChanged'});}return event;}\nfunction onP(){const c=fresh();assert.ok(send(c,{type:'nav',screen:'P'}));return c;}\nfunction world(c){return plain(c.state.world);}\nfunction setup(c){return plain(c.state.setup);}\nfunction named(g,label,fn){try{fn();g.checks.push({label,passed:true});}catch(e){g.checks.push({label,passed:false,error:e.message,stack:e.stack});}}\nfunction group(id,name,fn){if(selectedGroup&&selectedGroup!==id)return;const g={id,name,checks:[]};report.groups.push(g);fn((label,f)=>named(g,label,f));g.passed=g.checks.every(x=>x.passed);}\nconst diagnosticSeven=[{id:'water',x:0,y:0},{id:'food',x:1,y:0},{id:'cloth',x:1,y:1},{id:'radio',x:3,y:0},{id:'book',x:0,y:2},{id:'tin',x:1,y:2},{id:'spare',x:2,y:2}];\ngroup('EP01','Pre-run projection and supported evidence boundaries',check=>{\n check('WF01 exposes only its initial preparation values and no actual run',()=>{const c=fresh(),v=view(c);assert.equal(c.state.phase,'pre');assert.equal(c.state.screen,'E');assert.equal(v.mode,'entry');assert.equal(v.actual,null);assert.equal(v.preparation.spent,55);assert.equal(v.preparation.remaining,45);assert.equal(v.preparation.items.length,3);assert.equal(v.preparation.occupied,6);assert.equal(v.preparation.capacity,24);assert.equal(v.preparation.itemMass,1);assert.ok(Math.abs(v.preparation.totalMass-1.7)<1e-9);assert.deepEqual(plain(v.support),{restore:false,profile:false,gps:false,reroll:false,rotation:false,broadAutoArrange:false});});\n check('Changing unaccepted private pre-world values does not change player projection',()=>{const c=fresh(),baseline=plain(view(c));const altered=plain(c.state);altered.world.minutes=911;altered.world.place='PRIVATE_PLACE';altered.world.items=[];altered.world.reports=[{id:'PRIVATE_REPORT',body:'PRIVATE_KNOWLEDGE'}];altered.world.observations=[];altered.world.runId=987654;altered.world.battery=900;altered.world.contact=false;altered.world.secret='PRIVATE_FUTURE';altered.world.profile={reward:999};altered.setup.privateSource='PRIVATE_SETUP';assert.deepEqual(plain(U.project(altered,c.ui)),baseline);});\n check('Prepared catalog descriptions do not assert active reservation or observation',()=>{const v=view(fresh());const spare=v.preparation.candidates.find(x=>x.id==='spare');const cloth=v.preparation.candidates.find(x=>x.id==='cloth');assert.equal(spare.reserved,null);assert.ok(!spare.note.includes('실제 작업 예약 상태'));assert.ok(!cloth.note.includes('건조 관측 · 현재 자유 사용 가능'));assert.equal(v.actual,null);assert.equal(v.draft,null);});\n});\ngroup('EP02','Reading, navigation, UI options and detached projections',check=>{\n check('E/P navigation and item/cursor reading preserve the pending start and world',()=>{const c=onP();send(c,{type:'startDraft'});const w=world(c),s=setup(c),d=plain(c.state.draft);send(c,{type:'select',id:'radio'});send(c,{type:'gridFocus',x:5,y:3});send(c,{type:'nav',screen:'E'});assert.equal(view(c).capabilities.confirm,false);send(c,{type:'nav',screen:'P'});assert.equal(view(c).capabilities.confirm,true);assert.deepEqual(world(c),w);assert.deepEqual(setup(c),s);assert.deepEqual(plain(c.state.draft),d);});\n check('Local scale/panel reads preserve world and draft, and reject unlisted options',()=>{const c=onP();send(c,{type:'startDraft'});const state=plain(c.state),epoch=c.ui.epoch;for(const scale of[100,125,150,200])c.ui=U.reduceUi(c.ui,{type:'scale',value:scale});for(const panel of['summary','item','history'])c.ui=U.reduceUi(c.ui,{type:'panel',value:panel});assert.deepEqual(plain(c.state),state);assert.equal(c.ui.epoch,epoch);for(const bad of[{type:'scale',value:110},{type:'panel',value:'private'},{type:'activeItem',id:'__proto__'},null]){const before=plain(c.ui);c.ui=U.reduceUi(c.ui,bad);assert.deepEqual(plain(c.ui),before);}});\n check('Projected records are copies and cannot mutate source preparation or definitions',()=>{const c=fresh(),before=plain(c.state),v=view(c);v.preparation.items[0].x=99;v.preparation.options.region[0]='INJECTED';v.preparation.candidates[0].name='INJECTED';v.preparation.cells[0].occupantName='INJECTED';assert.deepEqual(plain(c.state),before);assert.equal(view(c).preparation.options.region[0],'가상 주거지');assert.equal(M.catalog.water.name,'물병');});\n});\ngroup('EP03','Setup ownership, phase restrictions and review editing lock',check=>{\n check('Allowed E setup options edit only preparation; unsupported values are refused',()=>{const c=fresh(),w=world(c);for(const input of[{key:'region',value:'가상 읍면'},{key:'season',value:'여름'},{key:'actor',value:'가상 기술직'}])assert.ok(send(c,{type:'setup',...input}));assert.equal(c.state.setup.region,'가상 읍면');assert.equal(c.state.setup.season,'여름');assert.equal(c.state.setup.actor,'가상 기술직');assert.deepEqual(world(c),w);for(const input of[{key:'region',value:'PRIVATE_REGION'},{key:'seed',value:4},{key:'__proto__',value:'x'}])assert.equal(send(c,{type:'setup',...input}),null);});\n check('Setup and preparation actions remain in their owner phase and screen',()=>{const c=onP();assert.equal(send(c,{type:'setup',key:'season',value:'여름'}),null);send(c,{type:'nav',screen:'E'});for(const e of[{type:'bag',value:'small'},{type:'prepToggle',id:'radio'},{type:'cell',x:0,y:0},{type:'startDraft'}])assert.equal(send(c,e),null);const ended={state:M.initial(7,'A','L','balanced'),ui:U.initialUi()};for(const e of[{type:'nav',screen:'E'},{type:'nav',screen:'P'},{type:'startDraft'},{type:'confirm'},{type:'cancel'}])assert.equal(send(ended,e),null);assert.equal(view(ended).mode,'unsupported');});\n check('A start review locks semantic edits while retaining explicit cancel and reads',()=>{const c=onP();send(c,{type:'startDraft'});const before=setup(c);for(const e of[{type:'bag',value:'small'},{type:'prepToggle',id:'water'},{type:'cell',x:5,y:2},{type:'startDraft'}])assert.equal(send(c,e),null);send(c,{type:'nav',screen:'E'});assert.equal(send(c,{type:'setup',key:'region',value:'가상 읍면'}),null);assert.deepEqual(setup(c),before);assert.ok(view(c).capabilities.cancel);send(c,{type:'cancel'});assert.ok(send(c,{type:'setup',key:'region',value:'가상 읍면'}));});\n});\ngroup('EP04','Candidate selection and independent preparation constraints',check=>{\n check('Candidate add/remove uses original slots and budget without changing world',()=>{const c=onP(),w=world(c);send(c,{type:'prepToggle',id:'radio'});send(c,{type:'prepToggle',id:'book'});assert.equal(view(c).preparation.spent,100);assert.equal(c.state.setup.items.length,5);assert.ok(M.validBag(c.state.setup.items,c.state.setup.bag));const previous=setup(c);assert.ok(send(c,{type:'prepToggle',id:'tin'}));assert.deepEqual(setup(c),previous);assert.ok(c.state.message.includes('추가할 수 없습니다'));send(c,{type:'prepToggle',id:'book'});assert.equal(view(c).preparation.spent,90);assert.deepEqual(world(c),w);});\n check('Bag selection preserves existing placement on refusal',()=>{const c=onP(),w=world(c);send(c,{type:'bag',value:'small'});assert.equal(c.state.setup.bag,'small');assert.ok(Math.abs(view(c).preparation.totalMass-1.4)<1e-9);send(c,{type:'bag',value:'large'});send(c,{type:'select',id:'water'});send(c,{type:'cell',x:5,y:2});send(c,{type:'confirm'});const previous=setup(c);send(c,{type:'bag',value:'small'});assert.deepEqual(setup(c),previous);assert.ok(c.state.message.includes('가방 변경 불가'));assert.deepEqual(world(c),w);});\n check('Diagnostic snapshots distinguish budget, geometry and bag mass flags',()=>{const c=onP(),s=plain(c.state);s.setup.items=plain(diagnosticSeven);s.setup.bag='small';let v=U.project(s,c.ui).preparation.validation;assert.equal(v.shape,true);assert.equal(v.weight,false);assert.equal(v.budget,false);s.setup.bag='large';v=U.project(s,c.ui).preparation.validation;assert.equal(v.shape,true);assert.equal(v.weight,true);assert.equal(v.budget,false);const edge=plain(c.state);edge.setup.items.find(x=>x.id==='food').x=5;v=U.project(edge,c.ui).preparation.validation;assert.equal(v.shape,false);assert.equal(v.weight,true);assert.equal(v.budget,true);});\n});\ngroup('EP05','Placement review, current-condition recheck and cancellation',check=>{\n check('Reading another item does not retarget a pending placement; commit is setup only',()=>{const c=onP(),w=world(c);send(c,{type:'select',id:'water'});send(c,{type:'cell',x:5,y:2});send(c,{type:'select',id:'food'});assert.equal(view(c).draft.id,'water');assert.equal(view(c).preparation.selectedItem.id,'food');assert.equal(view(c).draft.selectedReadingId,'food');assert.equal(send(c,{type:'prepToggle',id:'water'}),null);assert.equal(send(c,{type:'bag',value:'small'}),null);send(c,{type:'confirm'});assert.deepEqual(plain(c.state.setup.items.find(x=>x.id==='water')),{id:'water',x:5,y:2});assert.equal(c.state.draft,null);assert.deepEqual(world(c),w);});\n check('Invalid placement is blocked in UI and original confirmation still rechecks',()=>{const c=onP();send(c,{type:'select',id:'food'});send(c,{type:'cell',x:5,y:3});const before=plain(c.state);assert.equal(view(c).draft.validNow,false);assert.equal(send(c,{type:'confirm'}),null);const rejected=M.reduce(c.state,{type:'confirm'});assert.deepEqual(plain(rejected.setup),before.setup);assert.deepEqual(plain(rejected.world),before.world);assert.deepEqual(plain(rejected.draft),before.draft);assert.ok(rejected.message.includes('배치 거절'));});\n check('Cancelling a later placement retains the already edited current preparation',()=>{const c=onP();send(c,{type:'select',id:'water'});send(c,{type:'cell',x:5,y:2});send(c,{type:'confirm'});const previous=setup(c),w=world(c);send(c,{type:'cell',x:4,y:2});send(c,{type:'cancel'});assert.deepEqual(setup(c),previous);assert.deepEqual(world(c),w);assert.equal(c.state.draft,null);});\n check('A diagnostic foreign draft is not overwritten or cancelled by this adapter',()=>{const c=onP();c.state=plain(c.state);c.state.draft={kind:'place',screen:'I',id:'water',x:1,y:2};const before=plain(c.state);assert.equal(view(c).otherDraft,true);assert.equal(view(c).draft,null);for(const e of[{type:'startDraft'},{type:'cell',x:4,y:2},{type:'confirm'},{type:'cancel'}])assert.equal(send(c,e),null);assert.deepEqual(plain(c.state),before);});\n});\ngroup('EP06','Actual start and exact selected initial state',check=>{\n check('Default start creates only the selected initial inventory and one start receipt',()=>{const c=onP(),chosen=setup(c);send(c,{type:'startDraft'});send(c,{type:'confirm'});const v=view(c);assert.equal(c.state.phase,'active');assert.equal(c.state.screen,'L');assert.equal(v.mode,'started');assert.equal(v.preparation,null);assert.equal(v.draft,null);assert.equal(v.actual.time,'08:40');assert.equal(v.actual.place,'임시 거처');assert.deepEqual(plain(c.state.world.items),chosen.items);assert.equal(c.state.world.bag,chosen.bag);assert.equal(c.state.world.battery,0);assert.equal(v.actual.battery,null);assert.deepEqual(plain(c.state.world.reports),[]);assert.equal(v.actual.reportCount,0);assert.equal(v.actual.receipts.length,1);assert.equal(v.actual.latestReceipt.kind,'실제 시작 예시');assert.equal(v.actual.latestReceipt.id,1);assert.equal(c.state.requestSeq,1);});\n check('Chosen context, radio charge and prepared spare reservation remain accurate',()=>{const c=fresh();for(const e of[{key:'region',value:'가상 읍면'},{key:'season',value:'여름'},{key:'actor',value:'가상 기술직'}])send(c,{type:'setup',...e});send(c,{type:'nav',screen:'P'});send(c,{type:'prepToggle',id:'radio'});send(c,{type:'prepToggle',id:'spare'});assert.equal(view(c).preparation.spent,100);assert.equal(c.state.setup.items.find(x=>x.id==='spare').reserved,undefined);send(c,{type:'startDraft'});send(c,{type:'confirm'});let v=view(c);assert.equal(v.actual.region,'가상 읍면');assert.equal(v.actual.season,'여름');assert.equal(v.actual.actor,'가상 기술직');assert.equal(v.actual.battery,3);assert.equal(v.actual.items.find(x=>x.id==='spare').reserved,false);assert.equal(v.actual.reportCount,0);const later=plain(c.state);later.world.battery=2;v=U.project(later,c.ui);assert.equal(v.actual.battery,2);assert.ok(v.actual.items.find(x=>x.id==='radio').note.includes('현재 전원 2/4'));});\n check('Result reading and repeated start input cannot recreate assets or change fixed context',()=>{const c=onP();send(c,{type:'startDraft'});send(c,{type:'confirm'});const w=world(c);c.ui=U.reduceUi(c.ui,{type:'panel',value:'history'});c.ui=U.reduceUi(c.ui,{type:'activeItem',id:'water'});for(const e of[{type:'nav',screen:'E'},{type:'nav',screen:'P'},{type:'setup',key:'region',value:'가상 읍면'},{type:'prepToggle',id:'radio'},{type:'startDraft'},{type:'confirm'},{type:'cancel'}])assert.equal(send(c,e),null);const rerun=M.reduce(c.state,{type:'confirm'});assert.deepEqual(plain(rerun.world),w);assert.deepEqual(world(c),w);const v=view(c);v.actual.receipts[0].text='INJECTED';assert.notEqual(view(c).actual.receipts[0].text,'INJECTED');});\n});\ngroup('EP07','Known invalid start conditions and separate original rejection contract',check=>{\n check('Empty selection can be reviewed but cannot be submitted through the new adapter',()=>{const c=onP();for(const id of['water','food','cloth'])send(c,{type:'prepToggle',id});assert.equal(c.state.setup.items.length,0);assert.equal(view(c).preparation.validation.nonempty,false);send(c,{type:'startDraft'});const before=plain(c.state);assert.equal(view(c).draft.validNow,false);assert.equal(send(c,{type:'confirm'}),null);assert.deepEqual(plain(c.state),before);assert.equal(c.state.world.receipts.length,0);assert.ok(view(c).confirmReason.includes('한 개 이상'));assert.ok(view(c).capabilities.cancel);});\n check('Direct original empty-start rejection preserves preparation and pending review without receipt',()=>{const c=onP();for(const id of['water','food','cloth'])send(c,{type:'prepToggle',id});send(c,{type:'startDraft'});const before=plain(c.state);const rejected=M.reduce(c.state,{type:'confirm'});assert.equal(rejected.phase,'pre');assert.equal(rejected.screen,'P');assert.deepEqual(plain(rejected.world),before.world);assert.deepEqual(plain(rejected.setup),before.setup);assert.deepEqual(plain(rejected.draft),before.draft);assert.ok(rejected.message.startsWith('시작 거절 예시'));assert.equal(rejected.world.receipts.length,0);});\n check('Direct original diagnostic budget/geometry rejection leaves state uncommitted',()=>{for(const kind of['budget','geometry']){const c=onP();c.state=plain(c.state);if(kind==='budget')c.state.setup.items=plain(diagnosticSeven);else c.state.setup.items.find(x=>x.id==='food').x=5;c.state=M.reduce(c.state,{type:'startDraft'});const before=plain(c.state);assert.equal(view(c).capabilities.confirm,false);const rejected=M.reduce(c.state,{type:'confirm'});assert.deepEqual(plain(rejected.world),before.world);assert.deepEqual(plain(rejected.setup),before.setup);assert.deepEqual(plain(rejected.draft),before.draft);assert.equal(rejected.phase,'pre');assert.ok(rejected.message.startsWith('시작 거절 예시'));}});\n});\ngroup('EP08','Actual adapter, stale inputs, coordinate logic and explicit research reset',check=>{\n check('The adapter narrows allowed fields and rejects unsupported actions or epochs',()=>{const c=fresh();assert.deepEqual(plain(send(c,{type:'setup',key:'season',value:'여름',effects:{stock:999},runId:999})),{type:'setup',key:'season',value:'여름'});send(c,{type:'nav',screen:'P'});assert.deepEqual(plain(send(c,{type:'select',id:'water',quantity:999})),{type:'select',id:'water'});for(const e of[{type:'resume'},{type:'save'},{type:'retry'},{type:'restDraft'},{type:'reroll'},{type:'cell',x:-1,y:0},{type:'gridFocus',x:6,y:0}])assert.equal(send(c,e),null);for(const epoch of[undefined,-1,NaN,'1',Number.MAX_SAFE_INTEGER+1])assert.equal(U.toModelEvent(view(c),c.ui,{type:'startDraft',epoch}),null);});\n check('A confirmation captured before cancellation cannot apply to a replacement review',()=>{const c=onP();send(c,{type:'startDraft'});const captured={type:'confirm',epoch:c.ui.epoch};send(c,{type:'cancel'});send(c,{type:'startDraft'});const before=plain(c.state);assert.equal(U.toModelEvent(view(c),c.ui,captured),null);assert.deepEqual(plain(c.state),before);assert.ok(send(c,{type:'confirm'}));assert.equal(c.state.phase,'active');});\n check('Pure grid coordinate movement stays in bounds and changes no world or preparation',()=>{const c=onP(),w=world(c),s=setup(c),v=view(c);assert.deepEqual(plain(U.stepGrid(v,0,0,'ArrowLeft')),{x:0,y:0});assert.deepEqual(plain(U.stepGrid(v,5,3,'ArrowRight')),{x:5,y:3});assert.deepEqual(plain(U.stepGrid(v,3,2,'Home')),{x:0,y:2});assert.deepEqual(plain(U.stepGrid(v,0,2,'End')),{x:5,y:2});assert.equal(U.stepGrid(v,0,0,'Enter'),null);assert.equal(U.stepGrid(v,6,0,'ArrowLeft'),null);const step=U.stepGrid(v,0,0,'ArrowDown');send(c,{type:'gridFocus',...step});assert.deepEqual(plain(c.state.gridFocus.P),{x:0,y:1});assert.deepEqual(world(c),w);assert.deepEqual(setup(c),s);send(c,{type:'nav',screen:'E'});assert.equal(U.stepGrid(view(c),0,0,'ArrowRight'),null);});\n check('Explicit restart restores independent WF01, preserves scale and invalidates old input',()=>{const c=onP();c.ui=U.reduceUi(c.ui,{type:'scale',value:150});send(c,{type:'prepToggle',id:'radio'});send(c,{type:'startDraft'});const old={type:'confirm',epoch:c.ui.epoch};const prior=c.ui.epoch;c.state=U.initialWorld();c.ui=U.reduceUi(c.ui,{type:'reset'});assert.equal(c.ui.textScale,150);assert.equal(c.ui.epoch,prior+1);assert.equal(c.ui.panel,'summary');assert.equal(c.ui.activeItemId,null);assert.deepEqual(plain(c.state),plain(U.initialWorld()));assert.equal(U.toModelEvent(view(c),c.ui,old),null);assert.equal(view(c).support.restore,false);});\n});\nreport.summary={groups:report.groups.length,passedGroups:report.groups.filter(g=>g.passed).length,namedChecks:report.groups.reduce((n,g)=>n+g.checks.length,0),passedNamedChecks:report.groups.reduce((n,g)=>n+g.checks.filter(c=>c.passed).length,0),preflightChecks:report.preflight.length};\nreport.passed=report.groups.length>0&&report.groups.every(g=>g.passed);\nfs.writeFileSync(outputPath,JSON.stringify(report,null,2)+'\\n');\nconsole.log(JSON.stringify({passed:report.passed,summary:report.summary,groups:report.groups.map(g=>({id:g.id,passed:g.passed,checks:g.checks.length,failures:g.checks.filter(x=>!x.passed).map(x=>({label:x.label,error:x.error}))})),outputPath}));\nprocess.exitCode=report.passed?0:1;\n",
+        "identicalFilenameAliases": [
+          "entry_preparation_contract_check.cjs"
+        ]
+      }
+    ],
+    "auxiliarySources": [
+      {
+        "scratchFilename": "entry_preparation_original_model.js",
+        "sourcePath": "docs/research-prototypes/r10-desktop/entry-preparation.html",
+        "between": [
+          "/* BEGIN_ENTRY_PREPARATION_ORIGINAL_MODEL */\n",
+          "\n/* END_ENTRY_PREPARATION_ORIGINAL_MODEL */"
+        ],
+        "bytes": 29140,
+        "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "execution": "actual pure source"
+      },
+      {
+        "scratchFilename": "entry_preparation_ui_pure.js",
+        "sourcePath": "docs/research-prototypes/r10-desktop/entry-preparation.html",
+        "between": [
+          "/* BEGIN_ENTRY_PREPARATION_UI_PURE */\n",
+          "\n/* END_ENTRY_PREPARATION_UI_PURE */"
+        ],
+        "bytes": 12921,
+        "sha256": "5ed385f4fb25f9e4b7f3f1d55aaec27bda25e56d1a543b3cff6f51aa86ce62fd",
+        "execution": "actual pure source"
+      },
+      {
+        "scratchFilename": "entry_preparation_ui_dom.js",
+        "sourcePath": "docs/research-prototypes/r10-desktop/entry-preparation.html",
+        "between": [
+          "/* BEGIN_ENTRY_PREPARATION_DOM */\n",
+          "\n/* END_ENTRY_PREPARATION_DOM */"
+        ],
+        "bytes": 27294,
+        "sha256": "619e06a09b061d48a7f2fb59a78ae7492052daada491ca69ae09bd9214a3c2f7",
+        "execution": "text only; do not execute"
+      }
+    ],
+    "pathNote": "Archived checkers retain their execution-time scratch root. Reconstruct the named auxiliary text from the frozen HTML and adapt root/input/output paths as an environment change if reproducing later. Such later runs are not claimed here."
+  },
+  "next": [
+    "Settings/support X and ending/review W detailed flow",
+    "Supported save/restore and actual errors, ending/retry boundary",
+    "Actual workspace state continuity and final UI/ART decisions",
+    "Permitted real input/device/user evaluation",
+    "Existing optional LLM actual comparison under279"
+  ]
+}

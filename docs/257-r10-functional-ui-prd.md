@@ -1,6 +1,8 @@
 # R10 — 기능적 UI PRD v0.1 (화면 배분 기준선 검토안)
 
-**2026-12-06 개인 상태 상세 가안 연결:** [DK01 설계280](280-r10-desktop-personal-state-detailed-design.md) · [HTML](research-prototypes/r10-desktop/personal-state.html) · [장부](research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). K의15개/5책임을 유지하며 현재 상태·미기록 자료·관측 근거·관련 자원과 원본20분 휴식을 상세화했다. 독립 건강3단계는 현재 세계 밖의 읽기 자료이고 새 의료/섭취/수면 효과는 없다. 순수6그룹/22개와 정적12개 확인은 제한된 연결 검사이며 K 전체 인수·실제 UI 검증은 아니다. 전체359개/268표시·54가드·37보류, NAV-006·UI/ART 미선정·U21 유지. 다음은 E/P의 연속 흐름 상세화다.
+**2026-12-06 초기 진입·준비 상세 가안 연결:** [DEP01 설계281](281-r10-desktop-entry-preparation-detailed-design.md) · [HTML](research-prototypes/r10-desktop/entry-preparation.html) · [장부](research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). E의10개/5책임과 P의7개/4책임을 유지하고 원본 WF01의 조건 선택·준비 후보·독립 예산/격자/질량·검토/취소·실제 시작L을 상세화했다. E.profile은 주 소유0의 허용 투영이며 실제 자격 자료는 미연결이다. pre 내부 world를 현재 자산·지식으로 표시하지 않고 저장복원·GPS·재추첨·인물 능력 효과를 새로 활성화하지 않는다. 현재 알려진 부적합은 시작 확정 전에 차단하며 원본 직접 거절과 구별한다. 전체359개/268표시·54가드·37보류, NAV-006·기존 LLM 방향279·UI/ART 미선정·U21 유지. E/P 전체 인수·실제 UI 검증은 미완료이며 다음은 X/W 상세 흐름이다.
+
+**2026-12-06 개인 상태 상세 가안 이력:** [DK01 설계280](280-r10-desktop-personal-state-detailed-design.md) · [HTML](research-prototypes/r10-desktop/personal-state.html) · [장부](research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). K의15개/5책임을 유지하며 현재 상태·미기록 자료·관측 근거·관련 자원과 원본20분 휴식을 상세화했다. 독립 건강3단계는 현재 세계 밖의 읽기 자료이고 새 의료/섭취/수면 효과는 없다. 순수6그룹/22개와 정적12개 확인은 제한된 연결 검사이며 K 전체 인수·실제 UI 검증은 아니다. 전체359개/268표시·54가드·37보류, NAV-006·UI/ART 미선정·U21 유지. 당시 후속 E/P는 위281에 연결한다.
 
 **2026-12-06 선택적 LLM 연결 해석 보완:** [279](279-r10-llm-dialogue-handoff-and-ui-contract.md)는 기존98/99/100·DLG-001의 선택적 직접 대화 방향과 현재 고정 선택 시안의 관계를 명시한다. 자유 입력 해석, 승인된 표현, 적격 NPC 반응 제안을 비교 대상으로 유지한다. 아래 모델/배포 보류는 실제 연결 조건 미선정이며 LLM 방향 철회가 아니다. 실제 모델 호출·새 성능 검증은0회이고 현재 작성형 화면의39개 행동 정의를 최종 공통 API나 자유 입력의 전체 범위로 고정하지 않는다.
 
