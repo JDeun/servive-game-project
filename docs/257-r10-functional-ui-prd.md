@@ -1,5 +1,7 @@
 # R10 — 기능적 UI PRD v0.1 (화면 배분 기준선 검토안)
 
+**2026-12-06 NPC 발화 기준 상세화:** [282](282-r10-npc-persona-voice-and-llm-response-design.md)는 기존 NPC/DLG 요구와279의 공유 모델·선택적 직접 대화를 인물별 한국어 발화 기준으로 연결한다. 배경/동기·기본 화법·현재 관계/상태·지식·승인된 의미를 구별하고, C/D 표현 생성·작성 대체·다회 대화와 인물 전환 평가 과제를 작성했다. 새 요구사항 ID·제품 API·실제 모델/언어 품질 검증이나 화면 구현을 추가하지 않는다. 359/268/54/37·기존 소유·UI/ART 미선정·U21 유지.
+
 **2026-12-06 초기 진입·준비 상세 가안 연결:** [DEP01 설계281](281-r10-desktop-entry-preparation-detailed-design.md) · [HTML](research-prototypes/r10-desktop/entry-preparation.html) · [장부](research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). E의10개/5책임과 P의7개/4책임을 유지하고 원본 WF01의 조건 선택·준비 후보·독립 예산/격자/질량·검토/취소·실제 시작L을 상세화했다. E.profile은 주 소유0의 허용 투영이며 실제 자격 자료는 미연결이다. pre 내부 world를 현재 자산·지식으로 표시하지 않고 저장복원·GPS·재추첨·인물 능력 효과를 새로 활성화하지 않는다. 현재 알려진 부적합은 시작 확정 전에 차단하며 원본 직접 거절과 구별한다. 전체359개/268표시·54가드·37보류, NAV-006·기존 LLM 방향279·UI/ART 미선정·U21 유지. E/P 전체 인수·실제 UI 검증은 미완료이며 다음은 X/W 상세 흐름이다.
 
 **2026-12-06 개인 상태 상세 가안 이력:** [DK01 설계280](280-r10-desktop-personal-state-detailed-design.md) · [HTML](research-prototypes/r10-desktop/personal-state.html) · [장부](research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). K의15개/5책임을 유지하며 현재 상태·미기록 자료·관측 근거·관련 자원과 원본20분 휴식을 상세화했다. 독립 건강3단계는 현재 세계 밖의 읽기 자료이고 새 의료/섭취/수면 효과는 없다. 순수6그룹/22개와 정적12개 확인은 제한된 연결 검사이며 K 전체 인수·실제 UI 검증은 아니다. 전체359개/268표시·54가드·37보류, NAV-006·UI/ART 미선정·U21 유지. 당시 후속 E/P는 위281에 연결한다.

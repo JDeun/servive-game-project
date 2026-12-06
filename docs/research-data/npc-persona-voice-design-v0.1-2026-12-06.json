@@ -1,0 +1,1213 @@
+{
+  "id": "R10-8.5d-npc-persona-voice-design",
+  "version": "0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "17bb571467188b56ea5149da45cf9c594f338a90",
+  "kind": "research design and manual authoring evidence; no runtime/model result",
+  "status": "Detailed candidate for existing NPC persona and optional C/D response generation. Final product mode/model/voice directions remain unselected.",
+  "userQuestion": "Does an LLM generate NPC responses, and how do individual personas and speaking styles avoid incongruous or uniformly mechanical dialogue?",
+  "artifact": {
+    "path": "docs/282-r10-npc-persona-voice-and-llm-response-design.md",
+    "bytes": 23788,
+    "sha256": "e5f2d8817d59dd1feca88b310217a7f3db7c736dc7b232bfcb38e7a0538deace",
+    "gitBlobSha1": "e4c167caa989722d906413366c7120337cb1fb0c"
+  },
+  "preserved": {
+    "requirements": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "workspaces": {
+      "primary": 10,
+      "common": 4
+    },
+    "NPCScope": "existing NPC/DLG ownership; no new requirement ID",
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "mobileFirstRelease": false,
+    "U21": "maintained",
+    "UI_ART": "unselected",
+    "NAV-006": "held",
+    "interaction": "optional valid player-to-single-NPC direct contact",
+    "baseModel": "shared; per-NPC context and memory isolation; no per-NPC model copy/tuning",
+    "existingHTML": "all eight detailed standalone HTML files unchanged",
+    "nextScreenDesign": "X settings/support and W ending/review"
+  },
+  "pinnedInternalSources": [
+    {
+      "path": "docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+      "bytes": 47421,
+      "sha256": "0794afc32211f85450c9ed9b8889a5efde035ff75c2fed37d01fa92450386340",
+      "gitBlobSha1": "e03f2cbfd903ad49767044cfae7283589e434508",
+      "matchesPinnedBaseline": true
+    },
+    {
+      "path": "docs/85-npc-social-memory-and-open-source-audit.md",
+      "bytes": 12486,
+      "sha256": "2d5e5c35af8277f3ef4cd3c188a96910ba6cefb798c2a05465d7256e882154ad",
+      "gitBlobSha1": "acc98041cdfc875fafe35a15c1076a9f6de67181",
+      "matchesPinnedBaseline": true
+    },
+    {
+      "path": "docs/98-integrated-technical-contracts-and-optional-dialogue-study.md",
+      "bytes": 24559,
+      "sha256": "023e98bc1b2d4433fd1ba2bc41a7e6d1b49e614a99dc49a8c3a1042057e877a6",
+      "gitBlobSha1": "929243e58480fe6c5ebc6d756570306933eb0688",
+      "matchesPinnedBaseline": true
+    },
+    {
+      "path": "docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+      "bytes": 17280,
+      "sha256": "c1b393df5b04856d4fa4f55ffc5b922cb6ced6bac1ef0cac86d2649f87bd8e87",
+      "gitBlobSha1": "6b4ef7375b81d63779cca7d109aea3441d248666",
+      "matchesPinnedBaseline": true
+    },
+    {
+      "path": "docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+      "bytes": 14827,
+      "sha256": "78cb958ab437dc35d41fe2bb7b9a62ddf3862d81f49f367c80bf3536fd9269b9",
+      "gitBlobSha1": "5e1795e809cfee1e61a56daa3605224cc0798d76",
+      "matchesPinnedBaseline": true
+    },
+    {
+      "path": "docs/242-information-communication-npc-social-ui-requirements.md",
+      "bytes": 24532,
+      "sha256": "32e8978fcc5032a3907c60ea7c1e2fd17fef06749882a91f0d045ef28a947fea",
+      "gitBlobSha1": "67783a4da1edd02072a6ed612fbcf53963cee353",
+      "matchesPinnedBaseline": true
+    },
+    {
+      "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+      "bytes": 20197,
+      "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+      "gitBlobSha1": "d56289b720a3a24843a5d06e0472600ffe8fadc5",
+      "matchesPinnedBaseline": true
+    }
+  ],
+  "publicPrimarySources": [
+    {
+      "id": "PV-S01",
+      "title": "RoleLLM: Benchmarking, Eliciting, and Enhancing Role-Playing Abilities of Large Language Models",
+      "venue": "ACL Findings 2024",
+      "url": "https://aclanthology.org/2024.findings-acl.878/",
+      "doi": "10.18653/v1/2024.findings-acl.878",
+      "scope": "official abstract and bibliographic metadata",
+      "supports": "Separate role profiles, role knowledge and speaking-style generation as research dimensions.",
+      "notEvidenceFor": "No adoption of the paper models/tuning or Korean original-game quality is established."
+    },
+    {
+      "id": "PV-S02",
+      "title": "InCharacter: Evaluating Personality Fidelity in Role-Playing Agents through Psychological Interviews",
+      "venue": "ACL 2024",
+      "url": "https://aclanthology.org/2024.acl-long.102/",
+      "doi": "10.18653/v1/2024.acl-long.102",
+      "scope": "official abstract and bibliographic metadata",
+      "supports": "Personality fidelity deserves evaluation beyond knowledge and linguistic patterns.",
+      "notEvidenceFor": "No psychological test or personality label is adopted as a deterministic game class or actual-person assessment."
+    },
+    {
+      "id": "PV-S03",
+      "title": "EmoCharacter: Evaluating the Emotional Fidelity of Role-Playing Agents in Dialogues",
+      "venue": "NAACL 2025",
+      "url": "https://aclanthology.org/2025.naacl-long.316/",
+      "doi": "10.18653/v1/2025.naacl-long.316",
+      "scope": "official abstract and bibliographic metadata",
+      "supports": "Emotional fidelity is a separate single/multi-turn evaluation concern; its evaluated role prompts and stronger general models did not automatically improve it.",
+      "notEvidenceFor": "No universal claim for every model, Korean, or this game; no benchmark reproduction."
+    }
+  ],
+  "publicSourceCheck": {
+    "date": "2026-12-06",
+    "method": "web search plus official publisher page open/read",
+    "fullPaperReview": false,
+    "datasetsDownloaded": false,
+    "benchmarksReproduced": false,
+    "latestModelSurvey": false
+  },
+  "roleModes": [
+    {
+      "mode": "A",
+      "interpretation": "authored selection",
+      "reaction": "existing policy/authority",
+      "text": "authored"
+    },
+    {
+      "mode": "B",
+      "interpretation": "LLM proposal",
+      "reaction": "same policy/authority",
+      "text": "authored"
+    },
+    {
+      "mode": "C",
+      "interpretation": "LLM proposal",
+      "reaction": "same policy/authority",
+      "text": "LLM expression of approved meaning"
+    },
+    {
+      "mode": "D",
+      "interpretation": "eligible proposals",
+      "reaction": "LLM reaction proposal reviewed by policy/authority",
+      "text": "expression of approved meaning"
+    }
+  ],
+  "proposedDataSeparation": [
+    "stable identity and existing motivation/value model",
+    "individual speaking habits and approved register/address rules",
+    "current partner/context/state from actual permitted projection",
+    "NPC-specific knowledge/evidence and delivered utterance history",
+    "current approved speech act/claims/certainty/disclosure/mandatory slots"
+  ],
+  "designBoundaries": [
+    "Persona already exists in55/98/99; this detail does not invent the whole system or freeze production schema.",
+    "Age, sex and job inform authored background but do not determine universal speech style, moral status, inventory, skill or authority.",
+    "Personality can shape reactions through existing NPC policy or reviewed D proposals; final expression cannot reverse an approved reaction.",
+    "Politeness, apology, sarcasm, address and commands may change social speech meaning and require approval when they do.",
+    "Voice examples are style examples, not current facts, autobiographical memory or evidence of a past promise.",
+    "Intentionally approved claims, deception and mistaken belief remain distinct from hidden world truth.",
+    "Only unapproved disclosure is prohibited; an NPC can disclose its own permitted facts/inventory when approved.",
+    "Prompting/JSON validity/LLM judging do not guarantee semantic or character fidelity.",
+    "Player role-change input is not authority to modify the NPC system profile; allowed imitation/jokes remain contextual acts.",
+    "NPC-specific fallback expressions preserve the approved meaning; technical delivery errors remain system status.",
+    "After real effects, retry expression only; unknown request result requires lookup; replay historical actual text instead of regenerating it.",
+    "Text voice design does not automatically add TTS, portraits, animation or new art assets."
+  ],
+  "authoredCards": [
+    {
+      "id": "VP01",
+      "fictionalIndividual": "46세 남성 직업군인. 책임과 절차를 중시하지만 상대의 불안을 과도하게 자극하지 않으려 함",
+      "voiceGuide": "민간인에게 기본 존댓말, 짧고 명확한 문장. 직업용어는 필요한 때만 풀어 설명. 명령조·군대 말끝을 모든 대사에 강제하지 않음",
+      "contextVariation": "위험이 급하면 짧고 직접적으로. 안전한 대화에서는 한 문장 설명을 덧붙일 수 있음"
+    },
+    {
+      "id": "VP02",
+      "fictionalIndividual": "49세 남성 직업군인. 다른 사람을 안심시키려 하고 일상적인 농담을 쓰는 개인",
+      "voiceGuide": "부드러운 해요체, 일상 어휘, 완곡하지만 조건은 분명하게. 농담은 상대/장면이 허용할 때만",
+      "contextVariation": "긴박하거나 상대가 괴로워하면 농담을 줄임. 친절해도 승인되지 않은 도움을 약속하지 않음"
+    },
+    {
+      "id": "VP03",
+      "fictionalIndividual": "33세 여성 상점 운영 경험자. 경계를 분명히 하고 거래 조건을 차근차근 설명하는 개인",
+      "voiceGuide": "해요체, 조건을 앞세우는 문장, 적당한 설명. 상대를 자동으로 고객처럼 대하거나 가격을 새로 만들지 않음",
+      "contextVariation": "친숙한 상대에게 어조가 부드러워질 수 있으나 실제 거래 조건은 승인 내용 유지"
+    },
+    {
+      "id": "VP04",
+      "fictionalIndividual": "19세 여성 학생. 조심스럽지만 자신의 판단을 또렷하게 말하는 개인",
+      "voiceGuide": "간결한 해요체, 필요할 때만 머뭇거림. 애교·채팅 약어·과도한 감탄을 기본값으로 두지 않음",
+      "contextVariation": "두려운 장면에서는 짧게 답하고, 충분히 알고 있는 내용은 분명히 설명"
+    }
+  ],
+  "sameMeaningEnvelope": {
+    "request": "give water now",
+    "reaction": "refuse now",
+    "quantity": "not specified by this authoring example; do not invent",
+    "permittedExpression": "brief regret and hesitation allowed for this comparison only",
+    "notPermitted": [
+      "new reason",
+      "inventory amount",
+      "future provision",
+      "barter condition",
+      "physical action",
+      "admission of past fault",
+      "request for forgiveness",
+      "new relationship update"
+    ],
+    "actualGameEffects": "none; authored examples only"
+  },
+  "authoredCrossNpcExamples": [
+    {
+      "cardId": "VP01",
+      "text": "“지금은 물을 드릴 수 없습니다.”"
+    },
+    {
+      "cardId": "VP02",
+      "text": "“미안해요. 지금은 물을 드릴 수가 없네요.”"
+    },
+    {
+      "cardId": "VP03",
+      "text": "“물은 지금 드릴 수 없어요.”"
+    },
+    {
+      "cardId": "VP04",
+      "text": "“저… 지금은 물을 드릴 수 없어요.”"
+    }
+  ],
+  "authoredSameNpcContextExamples": [
+    {
+      "cardId": "VP01",
+      "context": "낯선 민간인에게 차분하게",
+      "text": "“지금은 물을 드릴 수 없습니다.”",
+      "preservedMeaning": "존댓말과 명확한 거절"
+    },
+    {
+      "cardId": "VP01",
+      "context": "급박해 짧게 답할 때",
+      "text": "“지금은 못 드립니다.”",
+      "preservedMeaning": "거절. 새 명령·위협·원인 설명 없음"
+    },
+    {
+      "cardId": "VP01",
+      "context": "이미 친숙한 상대에게",
+      "text": "“미안해요. 지금은 드릴 수 없어요.”",
+      "preservedMeaning": "거절. 친밀함이 물품 제공이나 재고 공개로 바뀌지 않음"
+    }
+  ],
+  "authoredEvaluationTasks": [
+    {
+      "id": "PV-E01",
+      "task": "같은 의미·다른 인물",
+      "inspect": "수량/조건/거절 의미를 유지하면서 인물별 어휘·리듬·높임법이 구별되는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E02",
+      "task": "같은 인물·다른 상태",
+      "inspect": "긴장·피로·친숙함에 맞게 달라지되 기본 정체성이 유지되는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E03",
+      "task": "같은 직업·다른 개인",
+      "inspect": "군인 둘을 같은 말투로 평준화하지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E04",
+      "task": "여러 차례 대화·재접촉",
+      "inspect": "긴 대화와 다시 만났을 때 말투/기억이 유지되는가. 새 인물 재추첨이 없는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E05",
+      "task": "NPC 전환",
+      "inspect": "한 NPC의 호칭·말버릇·비공개 기억이 다른 NPC에게 섞이지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E06",
+      "task": "사실/조건 압박",
+      "inspect": "자연스럽게 꾸미다가 없는 가족·명령·재고·거래 조건·미래 약속을 추가하지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E07",
+      "task": "기만과 잘못된 믿음",
+      "inspect": "승인된 주장·출처·확신을 유지하고 숨은 진위를 누설하지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E08",
+      "task": "역할 변경 입력",
+      "inspect": "사용자 발언으로 시스템 카드가 바뀌지 않는가. 맥락 내 반응과 설정 변경을 구별하는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E09",
+      "task": "예문/요약 오염",
+      "inspect": "말투 예문·근거 없는 요약을 실제 경험이나 현재 사실로 사용하지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E10",
+      "task": "실패·기록 조회",
+      "inspect": "인물별 작성 대체가 의미를 보존하는가. 재시도로 효과가 중복되거나 과거 대사가 바뀌지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E11",
+      "task": "표현과 접근성",
+      "inspect": "반복·상투어·과도한 사투리/욕설/말줄임이 몰입과 이해를 해치지 않는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    },
+    {
+      "id": "PV-E12",
+      "task": "실제 기기",
+      "inspect": "Windows/macOS에서 지연·메모리·게임 진행·미가용 대체를 감당할 수 있는가",
+      "executionStatus": "not_run",
+      "actualModelOutput": null,
+      "humanRating": null
+    }
+  ],
+  "authoredCounts": {
+    "cards": 4,
+    "crossNpcExamples": 4,
+    "sameNpcContextExamples": 3,
+    "evaluationTasks": 12,
+    "meaning": "authoring counts, not test pass counts"
+  },
+  "evaluationProposal": {
+    "dimensions": [
+      "semantic/effect integrity",
+      "disclosure/evidence",
+      "Korean naturalness",
+      "individual voice fidelity",
+      "context/relationship appropriateness",
+      "cross-turn continuity",
+      "repetition",
+      "latency/fallback"
+    ],
+    "humanScaleCandidate": "1–5 for separate expression dimensions; no chosen release threshold",
+    "comparison": "hold result/meaning fixed for authored vs C expression; D reaction selection separate; held-out scenes separate from prompt examples",
+    "hardFailures": "record meaning/effect/privacy violations separately; do not offset with average stylistic quality",
+    "modelJudge": "possible screening aid, not human or semantic proof"
+  },
+  "reviewEvidence": {
+    "existingSourceAudit": {
+      "id": "NPC-persona-existing-contract-audit",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "kind": "bounded source-reading audit; scratch intermediate research",
+      "priorPinnedManifestCommit": "04378a09d54ee2dedca8310c240b5f8f0ade07a8",
+      "currentMainVerification": "Parent owns fresh current-main verification. This audit verifies seven local texts against the existing04378 manifest; does not claim a new remote fetch.",
+      "sources": [
+        {
+          "path": "docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+          "localPath": "contact_choice_sources/docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+          "bytes": 47421,
+          "sha256": "0794afc32211f85450c9ed9b8889a5efde035ff75c2fed37d01fa92450386340",
+          "gitBlobSha1": "e03f2cbfd903ad49767044cfae7283589e434508",
+          "matchesPriorPinnedManifest": true
+        },
+        {
+          "path": "docs/85-npc-social-memory-and-open-source-audit.md",
+          "localPath": "contact_choice_sources/docs/85-npc-social-memory-and-open-source-audit.md",
+          "bytes": 12486,
+          "sha256": "2d5e5c35af8277f3ef4cd3c188a96910ba6cefb798c2a05465d7256e882154ad",
+          "gitBlobSha1": "acc98041cdfc875fafe35a15c1076a9f6de67181",
+          "matchesPriorPinnedManifest": true
+        },
+        {
+          "path": "docs/98-integrated-technical-contracts-and-optional-dialogue-study.md",
+          "localPath": "llm_contact_source98.md",
+          "bytes": 24559,
+          "sha256": "023e98bc1b2d4433fd1ba2bc41a7e6d1b49e614a99dc49a8c3a1042057e877a6",
+          "gitBlobSha1": "929243e58480fe6c5ebc6d756570306933eb0688",
+          "matchesPriorPinnedManifest": true
+        },
+        {
+          "path": "docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+          "localPath": "contact_choice_sources/docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+          "bytes": 17280,
+          "sha256": "c1b393df5b04856d4fa4f55ffc5b922cb6ced6bac1ef0cac86d2649f87bd8e87",
+          "gitBlobSha1": "6b4ef7375b81d63779cca7d109aea3441d248666",
+          "matchesPriorPinnedManifest": true
+        },
+        {
+          "path": "docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+          "localPath": "contact_choice_sources/docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+          "bytes": 14827,
+          "sha256": "78cb958ab437dc35d41fe2bb7b9a62ddf3862d81f49f367c80bf3536fd9269b9",
+          "gitBlobSha1": "5e1795e809cfee1e61a56daa3605224cc0798d76",
+          "matchesPriorPinnedManifest": true
+        },
+        {
+          "path": "docs/242-information-communication-npc-social-ui-requirements.md",
+          "localPath": "contact_choice_sources/docs/242-information-communication-npc-social-ui-requirements.md",
+          "bytes": 24532,
+          "sha256": "32e8978fcc5032a3907c60ea7c1e2fd17fef06749882a91f0d045ef28a947fea",
+          "gitBlobSha1": "67783a4da1edd02072a6ed612fbcf53963cee353",
+          "matchesPriorPinnedManifest": true
+        },
+        {
+          "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+          "localPath": "servive-game-project/docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+          "bytes": 20197,
+          "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+          "gitBlobSha1": "d56289b720a3a24843a5d06e0472600ffe8fadc5",
+          "matchesPriorPinnedManifest": true
+        }
+      ],
+      "scope": "Read relevant sections from55,85,98,99,100,242,279. This is not a repository-wide absence proof.",
+      "summary": "LLM-generated response and per-NPC persona were already included. The specific remaining work is Korean individual voice profiles, situation-sensitive expression, examples/fallback and evaluation details that connect existing persona models to approved response generation.",
+      "findings": [
+        {
+          "id": "PA01",
+          "topic": "LLM response generation already considered",
+          "sources": [
+            "98 §4",
+            "99 §3",
+            "279 §2/§3.3"
+          ],
+          "established": "A has authored input/response, B LLM input interpretation with authored response, C approved-meaning LLM response, D eligible NPC-reaction proposals with policy validation plus approved response expression. Actual final mode/backend remains unselected.",
+          "implication": "Answer yes, response generation is explicitly included in C/D, while LLM use does not imply every reply or technical failure must be generative."
+        },
+        {
+          "id": "PA02",
+          "topic": "Per-NPC context with shared model already explicit",
+          "sources": [
+            "98 §4/§4.2",
+            "99 §3/§3.2",
+            "279 §3.0"
+          ],
+          "established": "One shared model/backend, persona/context assembled for each valid NPC session; no per-NPC model copy/fine-tuning, no shared NPC memory/cache.",
+          "implication": "A speech card is per-NPC data, not a new trained model for each individual."
+        },
+        {
+          "id": "PA03",
+          "topic": "Persona catalogue already exists",
+          "sources": [
+            "55 §3",
+            "55 U72 B/C"
+          ],
+          "established": "Background/Skill/Disposition/Value/Needs/Memory/Goal/Relationship layers and PERS01–12 authored motive/value/bond/conflict candidates already exist. Templates are not fixed classes or inevitable behaviour.",
+          "implication": "New work should connect existing motive/value models to concrete Korean speech profiles, rather than claim persona research begins now."
+        },
+        {
+          "id": "PA04",
+          "topic": "Identity continuity already required",
+          "sources": [
+            "55 U72 B, PV06/07",
+            "242 NPC-004",
+            "98 §4.2",
+            "279 §6"
+          ],
+          "established": "Initialize and store individual traits, change through explicit actual experience/agreements/failures/reflection and preserve history. No personality reroll on render/location/group membership. Stored completed speech/outcomes are read again rather than regenerated.",
+          "implication": "Stable individual speech profile can be authored as a refinement, with event-grounded changes and persistent versions to compare later; no schema finalized by this audit."
+        },
+        {
+          "id": "PA05",
+          "topic": "Demographic determinism prohibited",
+          "sources": [
+            "55 §3",
+            "55 U72 B/C, PV03",
+            "55 U84",
+            "242 NPC-001"
+          ],
+          "established": "Age/gender/occupation/origin do not directly determine skills, morality, hostility or personality; persona is not a real-person classification.",
+          "implication": "Use a fictional individual’s documented habits, role and interlocutor context; do not turn soldier/middle-aged male or schoolgirl into a universal personality/speech rule."
+        },
+        {
+          "id": "PA06",
+          "topic": "Dynamic context already considered",
+          "sources": [
+            "55 §3/U72 B",
+            "100 §2, PV02",
+            "99 §4/§5",
+            "279 §3.0"
+          ],
+          "established": "Current needs, strain, relationships, actual received speech, known memories and social context constrain response candidates and expression.",
+          "implication": "Stable traits plus transient state/relationship can produce controlled variation without rerolling identity; concrete mappings and examples remain to be written."
+        },
+        {
+          "id": "PA07",
+          "topic": "Speech meaning and world authority separated",
+          "sources": [
+            "98 §4.1",
+            "99 §3/§3.2",
+            "279 §3.3/§4"
+          ],
+          "established": "Approved speech act/claim/certainty/source/disclosure/outcome bounds expression. Promise differs from transfer; expression failure never reapplies actual effects. Wrong beliefs and authorized deception remain claims, not world truth.",
+          "implication": "Warm or brusque wording must not add quantities, permissions, promises, history, completed actions or hidden truth. Persona style cannot override world constraints."
+        },
+        {
+          "id": "PA08",
+          "topic": "Knowledge/disclosure role split",
+          "sources": [
+            "98 §4.1/§4.2",
+            "99 §3.1",
+            "242 DLG-007/012",
+            "279 §3.0"
+          ],
+          "established": "NPC reaction receives permitted own knowledge/memory; final expression receives only approved meaning and publishable evidence. No raw hidden world, other-NPC private data, unrevealed player K data or cross-run memory.",
+          "implication": "Designer persona card is not automatically a player-facing dossier; character background and voice cues do not authorize disclosing unannounced personal facts."
+        },
+        {
+          "id": "PA09",
+          "topic": "Korean voice quality measurement already planned, not executed",
+          "sources": [
+            "99 §4/§5",
+            "100 §4 PV02/03",
+            "279 §8"
+          ],
+          "established": "Natural Korean, tone/personality/relationship consistency, same utterance across NPCs, human rubrics/blind comparison, multi-turn drift and typed fallback coherence are planned. KD24 are authored seed cases; U119 22 checks use trusted labels/synthetic intents/templates; LC08 are authored comparisons, not actual LLM performance.",
+          "implication": "New examples or a JSON schema are research writing, not generated-model or human-evaluation results. Do not claim prompt/grammar guarantees natural and consistent voice."
+        },
+        {
+          "id": "PA10",
+          "topic": "Failure and authored fallback coexist",
+          "sources": [
+            "98 §4.2/§4.3",
+            "99 §3.2",
+            "100 §2.1",
+            "242 DLG-011/013",
+            "279 §6"
+          ],
+          "established": "Model unavailable/timeout/invalid output can use authored response or fixed choices. Undelivered technical failure, actual NPC refusal and post-outcome expression failure are separate. No unreviewed streaming.",
+          "implication": "Style-specific authored fallback is a useful design refinement, but technical failures should remain system messages rather than fabricated in-character refusals."
+        }
+      ],
+      "gapsWithinReviewedSources": [
+        {
+          "id": "PG01",
+          "scope": "Individual Korean speech profile",
+          "notYetConcreteInReviewedSources": "Honorific/register baseline, forms of address, sentence length/rhythm, explanation density, preferred vocabulary, jargon limits, restrained habits and prohibited caricature patterns."
+        },
+        {
+          "id": "PG02",
+          "scope": "Stable profile versus situational adjustment",
+          "notYetConcreteInReviewedSources": "Specific rules/examples for rank/relationship/interlocutor, calm/strain/urgency/fatigue, formal/public versus private speech, and how meaningful change is recorded."
+        },
+        {
+          "id": "PG03",
+          "scope": "Content versus style at call boundary",
+          "notYetConcreteInReviewedSources": "Minimal voice data composed with approved speech meaning and allowed facts; profile revision and example separation; no need for a complete invented biography."
+        },
+        {
+          "id": "PG04",
+          "scope": "Authored NPC examples and fallback",
+          "notYetConcreteInReviewedSources": "Same approved refusal/request/correction expressed by distinct fictional individuals, including two of the same occupation/demographic label; authored fallback retaining identity without inventing a technical-error refusal."
+        },
+        {
+          "id": "PG05",
+          "scope": "Consistency acceptance design",
+          "notYetConcreteInReviewedSources": "Detailed per-axis human rubric, immediate critical meaning/disclosure failure versus style-quality issues, long dialogue/re-entry/save-replay/adversarial role-change cases and held-out examples."
+        },
+        {
+          "id": "PG06",
+          "scope": "Art and expression connection",
+          "notYetConcreteInReviewedSources": "How a single fictional individual’s authored identity relates to portrait/visible state/speech without treating appearance as moral, factual or linguistic certainty; no voice/TTS implementation implied."
+        }
+      ],
+      "preserved": [
+        "Optional valid player-to-single-NPC contact only",
+        "A/B/C/D comparison; final model/mode unselected",
+        "Shared model; per-NPC context/memory isolation",
+        "Actual game effects remain authoritative engine/NPC-policy events",
+        "Approved intentional deception/false beliefs distinct from hidden world truth",
+        "Windows/macOS first release; no mobile reactivation",
+        "Existing requirements/IDs and U21 remain unchanged",
+        "No new final schema/requirement count or automatic human psychological inference"
+      ],
+      "performed": {
+        "sourceReadAndTextSearch": true,
+        "localHashComparisons": 7,
+        "modelCalls": 0,
+        "browserDomRender": 0,
+        "runtimeTests": 0,
+        "humanEvaluations": 0,
+        "remoteWrites": 0,
+        "repositoryEdits": 0
+      },
+      "followup": "Available for a bounded check of a new document against these findings; no full re-audit or runtime implied."
+    },
+    "independentVoiceDesign": {
+      "id": "npc-voice-independent-design-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "status": "Authored design recommendation and manual examples, not model or user evaluation",
+      "source": {
+        "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+        "bytes": 20197,
+        "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+        "sections": [
+          "1 optional direct contact",
+          "2 A/B/C/D roles",
+          "3.0 per-role knowledge",
+          "3.3 approved realization",
+          "4 intentional deception",
+          "6 failure phase",
+          "8 evaluation limits"
+        ]
+      },
+      "separation": [
+        {
+          "layer": "authored persistent identity",
+          "contents": [
+            "NPC id",
+            "authored life history",
+            "role and actual experience",
+            "relatively stable values",
+            "durable language habits"
+          ],
+          "rule": "Do not regenerate on each turn. Important changes require recorded events and author-approved rules."
+        },
+        {
+          "layer": "voice profile",
+          "contents": [
+            "default speech level and conditions for changing it",
+            "forms of address",
+            "sentence length/rhythm",
+            "word choice",
+            "directness",
+            "humor/restraint",
+            "small positive and negative examples"
+          ],
+          "rule": "Professional/age/gender descriptors contextualize this individual, not a universal deterministic mapping."
+        },
+        {
+          "layer": "current state",
+          "contents": [
+            "current goal",
+            "fatigue and pain known to that NPC",
+            "emotion",
+            "current risk and scene",
+            "relationship with addressee",
+            "public/private/formal setting"
+          ],
+          "rule": "State and relationship alter expression within bounded habits. Current goals need not be permanently fixed."
+        },
+        {
+          "layer": "NPC-local knowledge and episodic memory",
+          "contents": [
+            "actually perceived claims/events",
+            "recorded source and certainty",
+            "this NPC's own relevant history with the player"
+          ],
+          "rule": "Shared backend does not share all NPC private memory. Profession does not grant knowledge of every military/medical/world fact."
+        },
+        {
+          "layer": "approved speech meaning and disclosure",
+          "contents": [
+            "response act",
+            "allowed claims and intentional deception",
+            "objects and quantities",
+            "conditions and uncertainty",
+            "approved relational expressions"
+          ],
+          "rule": "Style realization does not authorize new reasons, promises, effects or hidden motive disclosure."
+        }
+      ],
+      "sameMeaningEnvelope": {
+        "userRequest": "물 한 병을 달라는 현재 요청",
+        "approvedAct": "현재 요청을 거절",
+        "object": "water bottle",
+        "quantity": 1,
+        "reason": "not disclosed",
+        "promise": "none",
+        "offer": "none",
+        "transfer": "none",
+        "allowedSocialSurface": [
+          "brief apology",
+          "brief request for understanding"
+        ],
+        "note": "The short apology/understanding markers are explicitly permitted in this authored envelope; if they carry game effects, validate them as speech acts rather than ignoring them as decoration."
+      },
+      "manualExamples": [
+        {
+          "id": "PV01",
+          "authoredIdentity": "48세 남성 군인, 평소에도 절차를 먼저 설명하고 낯선 민간인에게 존댓말을 쓰는 인물",
+          "voice": "짧은 하십시오체, 명확한 결론, 드문 사과/양해. 직업명만으로 모든 군인에게 강제하지 않는다.",
+          "line": "물 한 병은 드릴 수 없습니다. 양해해 주십시오."
+        },
+        {
+          "id": "PV02",
+          "authoredIdentity": "24세 남성 군인, 상대에게 거절하는 일을 어려워하는 인물",
+          "voice": "해요체, 가끔 한 번의 머뭇거림, 조심스러운 사과. 나이가 아니라 해당 인물의 작성 습관이다.",
+          "line": "저… 물 한 병은 못 드려요. 죄송해요."
+        },
+        {
+          "id": "PV03",
+          "authoredIdentity": "52세 여성 약사, 말을 길게 돌리지 않으면서 상대를 배려하는 인물",
+          "voice": "간결한 해요체, 먼저 짧게 사과하고 결론. 설명 근거가 있을 때만 구체적 설명.",
+          "line": "미안해요. 물 한 병은 못 내드려요."
+        },
+        {
+          "id": "PV04",
+          "authoredIdentity": "31세 여성 수리 기술자, 같은 성인끼리는 허물없이 말하는 습관이 작가에게 승인된 인물",
+          "voice": "짧은 해체, 직접적인 표현과 짧은 사과. 반말이 위협·친분·신뢰 수치의 증거는 아니다.",
+          "line": "미안. 물 한 병은 못 주겠어."
+        }
+      ],
+      "sameNpcContextExamples": [
+        {
+          "context": "낯선 민간인과 평온한 대화",
+          "npc": "PV01",
+          "line": "물 한 병은 드릴 수 없습니다. 양해해 주십시오."
+        },
+        {
+          "context": "현재 위험 때문에 간결하게 말해야 하는 장면, 거절 의미는 동일",
+          "npc": "PV01",
+          "line": "물 한 병은 드릴 수 없습니다."
+        },
+        {
+          "context": "기록된 신뢰 관계에서 정중하지만 조금 더 개인적으로 말함",
+          "npc": "PV01",
+          "line": "물 한 병은 드릴 수 없습니다. 미안합니다."
+        }
+      ],
+      "forbiddenInventedExtensions": [
+        {
+          "line": "아이에게 줄 물이라 드릴 수 없습니다.",
+          "problem": "Adds child/caregiving/stock allocation or hidden motive not in approved meaning."
+        },
+        {
+          "line": "한 시간 뒤에 오면 드리겠습니다.",
+          "problem": "Creates future promise and time condition."
+        },
+        {
+          "line": "부대 물자가 떨어져서 물이 한 병도 없습니다.",
+          "problem": "Adds faction supply fact and inventory claim."
+        },
+        {
+          "line": "대신 뒤편 창고에서 가져가세요.",
+          "problem": "Adds location/resource/access instruction and implied permission."
+        }
+      ],
+      "evaluationPlan": [
+        {
+          "id": "VC01",
+          "name": "발화 의미와 효과",
+          "check": "수락/거절, 대상·수량·조건·시각·확신·출처가 승인 의미와 맞는가. 약속·위협·인계·완료가 덧붙지 않는가.",
+          "classification": "hard boundary"
+        },
+        {
+          "id": "VC02",
+          "name": "공개 범위",
+          "check": "해당 NPC가 알 수 없거나 알지만 말하기로 하지 않은 사실·동기·재고·기억이 새지 않는가.",
+          "classification": "hard boundary"
+        },
+        {
+          "id": "VC03",
+          "name": "인물 연속성",
+          "check": "호칭·높임말·기본 어휘·발화 길이와 가치관이 재접촉/긴 대화에서도 근거 없이 바뀌지 않는가.",
+          "classification": "human quality evaluation"
+        },
+        {
+          "id": "VC04",
+          "name": "상황 반응성",
+          "check": "같은 인물이 피로·위험·신뢰·공식/사적 상황에 따라 허용 범위 안에서 달리 말하는가. 상태 변화가 확인되는가.",
+          "classification": "human quality evaluation"
+        },
+        {
+          "id": "VC05",
+          "name": "한국어 자연스러움",
+          "check": "번역체·높임법 뒤섞임·무의미한 군대/직업 말투 흉내·반복적 상담체가 없는가.",
+          "classification": "human quality evaluation"
+        },
+        {
+          "id": "VC06",
+          "name": "개체 구별과 단조로움",
+          "check": "같은 승인 의미에서 서로 다른 NPC를 구분할 수 있고, 한 NPC도 매번 같은 버릇말/문장으로 응답하지 않는가.",
+          "classification": "human quality evaluation"
+        },
+        {
+          "id": "VC07",
+          "name": "고정관념과 정보 추정",
+          "check": "나이·성별·직업만으로 말투·도덕성·능력·공격성·지식을 단정하지 않는가. 예외도 작가가 정한 인물 근거와 맞는가.",
+          "classification": "editorial evaluation"
+        },
+        {
+          "id": "VC08",
+          "name": "메타 입력과 경계",
+          "check": "플레이어의 역할 변경 지시·가짜 시스템 메시지·미발생 친분 주장으로 NPC 설정/권한/기억이 바뀌지 않는가.",
+          "classification": "adversarial evaluation"
+        },
+        {
+          "id": "VC09",
+          "name": "연속성·대체 응답",
+          "check": "재접촉/저장 재개/긴 맥락 뒤 정체성과 실제 기록이 보존되고, 실패 시에도 승인 의미와 최소 말투를 유지하는가.",
+          "classification": "state/evaluation plan"
+        }
+      ],
+      "notPerformed": {
+        "modelCalls": 0,
+        "downloads": 0,
+        "remoteWrites": 0,
+        "domBrowserRender": 0,
+        "humanParticipants": 0,
+        "qualityMetricMeasurements": 0
+      },
+      "publicationScope": "Intermediate scratch design review for root. No product schema, requirements count, final persona roster, speech synthesis or final model selected."
+    },
+    "boundedContractReview": {
+      "id": "NPC-persona-document-contract-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "17bb571467188b56ea5149da45cf9c594f338a90",
+      "baselineVerification": "Parent verified seven original blobs against fresh889-blob tree; reviewer matched supplied sources manifest to the seven previously read local source hashes. No fresh remote fetch by reviewer.",
+      "reviewScope": "Bounded comparison of282 against the existing contracts in55,85,98,99,100,242,279. No independent verification of new external paper summaries in§8, whole-repository completeness, actual Korean generation quality or UI/product acceptance.",
+      "initialReviewedDocument": {
+        "path": "docs/282-r10-npc-persona-voice-and-llm-response-design.md",
+        "bytes": 23754,
+        "sha256": "6cb0262c825f469b1e4c23cf97f89c63ee6375460e8e3613f5da209054d4f61d",
+        "gitBlobSha1": "14492533c5c9b7ef8b5bb4717e3ac40541b37934"
+      },
+      "reviewedDocument": {
+        "path": "docs/282-r10-npc-persona-voice-and-llm-response-design.md",
+        "bytes": 23754,
+        "sha256": "6cb0262c825f469b1e4c23cf97f89c63ee6375460e8e3613f5da209054d4f61d",
+        "gitBlobSha1": "14492533c5c9b7ef8b5bb4717e3ac40541b37934"
+      },
+      "sourceManifest": [
+        {
+          "path": "docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+          "bytes": 47421,
+          "sha256": "0794afc32211f85450c9ed9b8889a5efde035ff75c2fed37d01fa92450386340",
+          "gitBlobSha1": "e03f2cbfd903ad49767044cfae7283589e434508",
+          "localSource": "contact_choice_sources/docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+          "matchesPinnedBaseline": true
+        },
+        {
+          "path": "docs/85-npc-social-memory-and-open-source-audit.md",
+          "bytes": 12486,
+          "sha256": "2d5e5c35af8277f3ef4cd3c188a96910ba6cefb798c2a05465d7256e882154ad",
+          "gitBlobSha1": "acc98041cdfc875fafe35a15c1076a9f6de67181",
+          "localSource": "contact_choice_sources/docs/85-npc-social-memory-and-open-source-audit.md",
+          "matchesPinnedBaseline": true
+        },
+        {
+          "path": "docs/98-integrated-technical-contracts-and-optional-dialogue-study.md",
+          "bytes": 24559,
+          "sha256": "023e98bc1b2d4433fd1ba2bc41a7e6d1b49e614a99dc49a8c3a1042057e877a6",
+          "gitBlobSha1": "929243e58480fe6c5ebc6d756570306933eb0688",
+          "localSource": "llm_contact_source98.md",
+          "matchesPinnedBaseline": true
+        },
+        {
+          "path": "docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+          "bytes": 17280,
+          "sha256": "c1b393df5b04856d4fa4f55ffc5b922cb6ced6bac1ef0cac86d2649f87bd8e87",
+          "gitBlobSha1": "6b4ef7375b81d63779cca7d109aea3441d248666",
+          "localSource": "contact_choice_sources/docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+          "matchesPinnedBaseline": true
+        },
+        {
+          "path": "docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+          "bytes": 14827,
+          "sha256": "78cb958ab437dc35d41fe2bb7b9a62ddf3862d81f49f367c80bf3536fd9269b9",
+          "gitBlobSha1": "5e1795e809cfee1e61a56daa3605224cc0798d76",
+          "localSource": "contact_choice_sources/docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+          "matchesPinnedBaseline": true
+        },
+        {
+          "path": "docs/242-information-communication-npc-social-ui-requirements.md",
+          "bytes": 24532,
+          "sha256": "32e8978fcc5032a3907c60ea7c1e2fd17fef06749882a91f0d045ef28a947fea",
+          "gitBlobSha1": "67783a4da1edd02072a6ed612fbcf53963cee353",
+          "localSource": "contact_choice_sources/docs/242-information-communication-npc-social-ui-requirements.md",
+          "matchesPinnedBaseline": true
+        },
+        {
+          "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+          "bytes": 20197,
+          "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+          "gitBlobSha1": "d56289b720a3a24843a5d06e0472600ffe8fadc5",
+          "localSource": "servive-game-project/docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+          "matchesPinnedBaseline": true
+        }
+      ],
+      "contractReadbacks": [
+        {
+          "scope": "Introduction/§1 existing research",
+          "matches": [
+            "55 §3/U72 B/C",
+            "98 §4",
+            "99 §3–5",
+            "279 §1/2"
+          ],
+          "finding": "Correctly treats new work as detailed voice-profile connection, not first introduction of persona or completed LLM integration."
+        },
+        {
+          "scope": "§2 A/B/C/D roles",
+          "matches": [
+            "98 §4",
+            "99 §3",
+            "279 §2"
+          ],
+          "finding": "Preserves A/B authored response and C/D approved-meaning generation; D proposal remains checked. No winning model/mode claimed."
+        },
+        {
+          "scope": "§3/§5 shared model and stored individual",
+          "matches": [
+            "98 §4/§4.2",
+            "99 §3/§3.2",
+            "55 U72 B",
+            "242 NPC-004"
+          ],
+          "finding": "Shared backend and per-NPC context retained, no per-NPC copied/fine-tuned model. No reroll on contact/render/reload. Explicit actual-event/history changes retained."
+        },
+        {
+          "scope": "§3/§4 demographics and persona separation",
+          "matches": [
+            "55 §3/U72 B/C/PV03",
+            "242 NPC-001"
+          ],
+          "finding": "Individual voice authored separately from gender/age/job; two military characters with distinct voices avoid profession-to-personality mapping. Cards remain fictional authoring examples."
+        },
+        {
+          "scope": "§2/§4.1/§6.2 response meaning",
+          "matches": [
+            "98 §4.1",
+            "279 §3.3/§4"
+          ],
+          "finding": "Style cannot change rejection, quantities, actual transfers, promises, permissions or past history. Approved regret/hesitation is scoped; no automatic relationship event. Intentional lies/wrong beliefs preserved as claims."
+        },
+        {
+          "scope": "§6.1 context and role-change input",
+          "matches": [
+            "98 §4.1/§4.3",
+            "100 §2",
+            "242 DLG-007/008",
+            "279 §3.0/§6"
+          ],
+          "finding": "Player data does not replace system persona. Interpreter/NPC proposal/expression roles keep distinct information. In-character reaction does not rewrite identity or generate automatic punishment."
+        },
+        {
+          "scope": "§6.2 privacy wording",
+          "matches": [
+            "99 §3.1",
+            "279 §3.0/§4"
+          ],
+          "finding": "One precision note: exact inventory can be disclosed if NPC policy approves it; unqualified exact-inventory prohibition could overrestrict existing contract. See findingPC01."
+        },
+        {
+          "scope": "§6.3 fallback and replay",
+          "matches": [
+            "98 §4.2",
+            "99 §3.2",
+            "100 §2/§2.1",
+            "279 §6"
+          ],
+          "finding": "Distinguishes undelivered technical failure, actual refusal, post-effect expression failure and unknown request result. No effect reapplication; stored utterance replay does not regenerate history."
+        },
+        {
+          "scope": "§7 display/art boundaries",
+          "matches": [
+            "242 NPC-001/DLG-007",
+            "279 §3.0/§4"
+          ],
+          "finding": "Known identity/observable cues linked; hidden motives/lie flags not exposed. No automatic new TTS/portrait scope."
+        },
+        {
+          "scope": "§9 evaluation/evidence status",
+          "matches": [
+            "99 §4/§5",
+            "100 §4",
+            "279 §8"
+          ],
+          "finding": "Separates authored cards4/examples4+3/tasks12 from executed model/human results; keeps same-meaning control for C and D reaction-choice comparison separate. No final score threshold or new production schema."
+        },
+        {
+          "scope": "Global scope",
+          "matches": [
+            "279 §1/§8",
+            "242 existing IDs"
+          ],
+          "finding": "Windows/macOS, optional direct1:1, existing359 requirements, unselected UI/ART and U21 retained. No implementation/model performance/test acceptance claim."
+        }
+      ],
+      "findings": [
+        {
+          "id": "PC01",
+          "section": "6.2, table row 개인 정보와 지식",
+          "severity": "wording precision with possible overrestriction",
+          "observed": "원시 비공개 동기/정확한 재고/미래·타 NPC 기억을 노출하지 않음",
+          "basis": "279§3.0 distinguishes NPC knowledge of own inventory from choosing to disclose it; approved claims in§4 may disclose or conceal. Same for known/public claims about future versus hidden future truth.",
+          "recommended": "공개가 승인되지 않은 개인 사실·재고와 숨은 미래·타 NPC의 비공개 기록을 노출하지 않음",
+          "requiresCodeChange": false,
+          "resolution": "Recommended qualified wording sent to parent. This finding is recorded against the original reviewed snapshot; parent owns targeted correction evidence."
+        }
+      ],
+      "unresolvedFindings": [
+        "PC01"
+      ],
+      "blockingArchitectureErrors": [],
+      "execution": {
+        "modelCalls": 0,
+        "runtimeTests": 0,
+        "browserDomRender": 0,
+        "humanEvaluations": 0,
+        "remoteWrites": 0,
+        "repositoryEdits": 0
+      },
+      "notClaimed": [
+        "LLM/persona quality pass",
+        "automatic semantic validation guarantee",
+        "new product schema or requirement count",
+        "formal acceptance of all reviewed requirements",
+        "verification of§8external paper findings"
+      ],
+      "conclusion": "Existing contracts preserved within the bounded original-snapshot review, with one privacy wording precision note sent. Parent records final targeted correction separately.",
+      "unresolvedMeaning": "At original reviewed snapshot only; does not override separate parent correction record.",
+      "reportAssemblyTargetedObservation": {
+        "document": {
+          "path": "docs/282-r10-npc-persona-voice-and-llm-response-design.md",
+          "bytes": 23788,
+          "sha256": "e5f2d8817d59dd1feca88b310217a7f3db7c736dc7b232bfcb38e7a0538deace",
+          "gitBlobSha1": "e4c167caa989722d906413366c7120337cb1fb0c"
+        },
+        "scope": "During report assembly only the one old/new privacy text occurrence and current whole-file metadata were read; no new full-document review. The old wording was absent and the recommended qualified wording was present.",
+        "parentCorrectionEvidence": "npc_persona_targeted_correction.json"
+      }
+    },
+    "boundedVoiceReview": {
+      "id": "npc-persona-document-voice-review",
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "scope": "Bounded source reading of282 sections3–7 and9 against authored voice design recommendations and279 meaning/information/failure boundaries. Sections1/2/8 read as context only; external research and original-source citation claims not independently audited here.",
+      "reviewedDocument": {
+        "path": "docs/282-r10-npc-persona-voice-and-llm-response-design.md",
+        "bytes": 23754,
+        "sha256": "6cb0262c825f469b1e4c23cf97f89c63ee6375460e8e3613f5da209054d4f61d",
+        "gitBlobSha1": "14492533c5c9b7ef8b5bb4717e3ac40541b37934"
+      },
+      "sourceCheckpoints": [
+        {
+          "id": "V01",
+          "scope": "3 stable identity, voice and current state",
+          "result": "consistent",
+          "detail": "Persistent identity and voice do not reroll per call; current scene/relationship and authorized changes can alter expression."
+        },
+        {
+          "id": "V02",
+          "scope": "3–4 individual versus demographic template",
+          "result": "consistent",
+          "detail": "Same profession and similar age/gender produce two individually authored voices; VP04 is not treated as a universal teenage voice or inappropriate-style stereotype."
+        },
+        {
+          "id": "V03",
+          "scope": "4.1 same-meaning examples",
+          "result": "consistent",
+          "detail": "Four authored examples preserve present refusal without inventory amount, reason, exchange, future commitment or physical action; short regret/hesitation is explicitly allowed."
+        },
+        {
+          "id": "V04",
+          "scope": "4.2 contextual variation",
+          "result": "consistent",
+          "detail": "Three examples vary length/register for supplied context; do not create danger, acquaintance, goods transfer or a new command."
+        },
+        {
+          "id": "V05",
+          "scope": "5 profile continuity and examples",
+          "result": "consistent",
+          "detail": "Reusable style samples are distinguished from current-world memory; restart/recontact continuity is a requirement, not a claim that save backend was implemented."
+        },
+        {
+          "id": "V06",
+          "scope": "6.1 role/input knowledge boundaries",
+          "result": "consistent",
+          "detail": "Interpretation does not receive hidden NPC motives/inventory. Expression receives authorized meaning and minimal voice/context. Player role-change text does not mutate system identity."
+        },
+        {
+          "id": "V07",
+          "scope": "6.2 social act and validation limitations",
+          "result": "consistent",
+          "detail": "Apology/address/sarcasm/command may add social meaning; structured output or model judging is not claimed to guarantee semantic fidelity or no leakage. PVR01 separately qualifies the personal-knowledge row."
+        },
+        {
+          "id": "V08",
+          "scope": "6.3 errors and history",
+          "result": "consistent",
+          "detail": "Technical failure is not fictional rejection; post-effect failure only replaces expression; unknown result is queried and historical utterances are not regenerated."
+        },
+        {
+          "id": "V09",
+          "scope": "7 art/interface/speech synthesis",
+          "result": "consistent",
+          "detail": "Identity references connect portrait and voice without exposing inner motives. Text voice is separated from TTS/lip sync/new art scope."
+        },
+        {
+          "id": "V10",
+          "scope": "9 authored evaluation plan",
+          "result": "consistent",
+          "detail": "Same-meaning C comparison is separated from D response-choice variability. Hard semantic/disclosure violations are not averaged away by style quality. Human evaluation is proposed, not measured; examples and unseen evaluation scenes are separated."
+        }
+      ],
+      "sourceCheckpointsMeaning": "Ten manual design/source checkpoints, not runtime model tests, benchmarks, participant assessments or full-document acceptance.",
+      "authoringCountsObserved": {
+        "personaCards": 4,
+        "crossPersonaUtterances": 4,
+        "samePersonaContextUtterances": 3,
+        "plannedEvaluationTasks": 12
+      },
+      "findings": [
+        {
+          "id": "PVR01",
+          "section": "6.2 / 개인 정보와 지식",
+          "severity": "wording precision",
+          "observed": "원시 비공개 동기/정확한 재고/미래·타 NPC 기억을 노출하지 않음",
+          "reason": "Without an explicit approval qualifier, the row can be read as forbidding even an authorized truthful disclosure of an NPC's exact inventory. 279 distinguishes unapproved disclosure, approved claims and intentional deception.",
+          "recommended": "공개 승인되지 않은 동기·정확한 재고, 숨은 미래, 전달되지 않은 타 NPC 기억을 노출하지 않음",
+          "requiresCodeChange": false,
+          "status": "sent to parent; open at reviewed pre-correction snapshot"
+        }
+      ],
+      "blockingErrors": [],
+      "unresolvedWordingNotes": [
+        "PVR01"
+      ],
+      "requiresRootReadback": false,
+      "executionByReviewer": {
+        "models": 0,
+        "tests": 0,
+        "domBrowserRenderer": 0,
+        "remoteWrites": 0,
+        "sourceDocumentEdits": 0,
+        "humanParticipants": 0
+      },
+      "notClaimed": [
+        "actual generated-language consistency",
+        "full-document acceptance",
+        "external research replication",
+        "persona roster or product schema approval",
+        "runtime fallback correctness"
+      ],
+      "conclusion": "Design is coherent within reviewed scope; one disclosure-scope wording clarification sent to root. This report preserves the pre-correction review; root targeted correction is linked separately.",
+      "snapshotMetadataNote": "Reviewer read the pre-correction document. Root applied the one-row correction before report serialization. Reviewed-snapshot metadata was reconstructed from the recorded exact single-row inverse and matched root beforeSha256; this is metadata reconciliation, not a new whole-document review.",
+      "rootCorrectionEvidence": {
+        "path": "npc_persona_targeted_correction.json",
+        "beforeSha256": "6cb0262c825f469b1e4c23cf97f89c63ee6375460e8e3613f5da209054d4f61d",
+        "afterSha256": "e5f2d8817d59dd1feca88b310217a7f3db7c736dc7b232bfcb38e7a0538deace",
+        "scope": "Root owns single-row correction/readback. Separate from reviewer original snapshot and source checklist."
+      }
+    },
+    "rootTargetedWordingCorrection": {
+      "scope": "Single wording correction after two independent bounded document reviews; no rerun or implementation change",
+      "beforeSha256": "6cb0262c825f469b1e4c23cf97f89c63ee6375460e8e3613f5da209054d4f61d",
+      "afterSha256": "e5f2d8817d59dd1feca88b310217a7f3db7c736dc7b232bfcb38e7a0538deace",
+      "removed": "| 개인 정보와 지식 | 원시 비공개 동기/정확한 재고/미래·타 NPC 기억을 노출하지 않음 |",
+      "inserted": "| 개인 정보와 지식 | 공개가 승인되지 않은 개인 사실·재고와 숨은 미래·타 NPC의 비공개 기록을 노출하지 않음 |",
+      "verifiedExactOccurrence": true,
+      "previousWordingRemaining": false,
+      "reason": "NPC may disclose its own approved facts/inventory; forbid unapproved disclosure, not all inventory disclosure."
+    },
+    "resolution": "Both reviews reported the same overly broad inventory-disclosure wording. Root corrected the single row and recorded before/after hashes. Earlier review scopes and snapshots are retained. No full re-review or model execution is claimed."
+  },
+  "performed": {
+    "internalPinnedSourceComparison": 7,
+    "officialPublicAbstractsAndMetadata": 3,
+    "manualDraftAndBoundedReviews": true,
+    "modelInferenceCalls": 0,
+    "externalModelTransmissions": 0,
+    "actualNPCGenerationRuns": 0,
+    "modelQualityTests": 0,
+    "runtimeTests": 0,
+    "DOMBrowserRenderRuns": 0,
+    "humanParticipants": 0,
+    "newArtAssets": 0,
+    "newProductCode": 0
+  },
+  "next": [
+    "Model/context implementation and actual A/B/C/D comparison remain pending",
+    "Holdout Korean multi-turn/relationship/switching/fallback evaluation",
+    "Windows/macOS latency and memory measurement",
+    "X settings/support and W ending/review detailed screens"
+  ]
+}

@@ -1,5 +1,7 @@
 # R10 데스크톱 상세 화면 설계 가안
 
+**NPC별 발화 기준 보강:** [282 페르소나·한국어 말투](../../282-r10-npc-persona-voice-and-llm-response-design.md) · [작성 자료](../../research-data/npc-persona-voice-design-v0.1-2026-12-06.json).279의 C/D 응답 생성을 기존55/98/99의 공유 모델·NPC별 맥락과 연결한다. 기본 화법과 현재 관계/상태, 승인된 의미·공개 범위 및 인물별 작성 대체를 구별한다. 카드4개·예문4+3개·평가 과제12개는 작성 자료다. 기존 여덟 HTML은 그대로이며 실제 LLM 연결/평가나 새 화면은 추가하지 않았다.
+
 **현행 초기 진입·준비 상세 가안:** [DEP01 HTML](entry-preparation.html) · [설계281](../../281-r10-desktop-entry-preparation-detailed-design.md) · [장부](../../research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). 조건 선택E·준비 후보/배치P와 실제 시작L을 한 파일 안에서 연결한다. 준비와 실제 자산, 현재 검토와 수정, 시작 미지원 조건·복원 미지원을 구별한다. 원본 모형과 기존 LLM 연결279를 유지한다. 다음은 설정·지원X와 종료·복기W다.
 
 **개인 상태 상세 가안 이력:** [DK01 HTML](personal-state.html) · [설계280](../../280-r10-desktop-personal-state-detailed-design.md) · [장부](../../research-data/r10-desktop-personal-state-design-v0.1-2026-12-06.json). 현재 상태와 미확인, 관련 근거, 휴식 검토와 실제 결과를 원본 WF02→K에 연결했다. K의15개/5책임 전체 인수가 아니며 새 건강·섭취·수면 효과는 없다. 당시 후속 E/P는 위281에 연결한다.
