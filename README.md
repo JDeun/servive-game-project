@@ -1,5 +1,7 @@
 # servive-game-project
 
+**현행 UI·UX 추가조사 종료 및 플랫폼 확정 (2026-12-06 KST):** [추가조사 결론270](docs/270-desktop-ui-research-closure-and-platform-scope.md)을 현행 플랫폼·후속 설계 기준으로 사용한다. 사용자가 **Windows·macOS 데스크톱만 1차 출시 대상으로 확정**했다. 모바일 전용 화면·터치·모바일 배포 조사는 이번 범위에서 제외하며, 작은 데스크톱 창·글자 확대·키보드/마우스/트랙패드 접근은 유지한다. 공개 참고작 및 데스크톱 입력·접근성/조건·인과 그래프/미술 제작·권리의 추가 문헌조사는 정의한 질문 범위에서 마무리했다. [기능 PRD257](docs/257-r10-functional-ui-prd.md)의 359 요구사항·268 표시 후보 및 [방향 비교269](docs/269-r11-design-direction-comparison-and-evaluation-plan.md)를 이어서 사용한다. 다음은 방향 선정 → R10-8 상세 화면 설계 → 실제 검증이다. UI·미술·그래프 선정, 엔진/배포·최소 OS/CPU·실제 사용성/생산/권리는 별도이며 U21 유지. 아래 날짜별 연구 이력의 “플랫폼 미정/모바일 후보/요구사항 추출 전”은 당시 상태다.
+
 **UI·UX 참고작 누락 재대조 (2026-12-05 KST):** [234 연구](docs/234-reference-coverage-reconciliation-and-missing-ui-study.md) · [추적 장부](docs/research-data/r10-reference-coverage-review-v0.1-2026-12-05.json) · [v0.97](docs/research-data/p1-research-closure-register-v0.97-2026-12-05.json). 고정 docs/ 직하 Markdown 226/226 본문 조회·게임명/링크 탐색 및 관련 구절 확인, 핵심 구조화 자료 선택 조회(전체 JSON 249개 본문 전수 아님). 기존15+추가 UI16+기술/범위 한정4=확인35개 게임군, UI31개. 신규22/누적92 이미지, 원작 직접 플레이/참가자0. 16개 특화 관찰/문헌 및 판본/DLC 과제·배제 근거 기록. DF native Legends/SC classic/TLD 세부 기능/돌봄 DLC 등 증거 공백·별칭/구조화 잔여 대조 유지. R10-1 open, R10-2/분류/화면 배정/시안 보류. #12/#13, U21/OSM/P2 및 기존 게이트 유지.
 
 **UI·UX 참고작 누락 정정 및 범위 재감사 (2026-12-05 KST):** [233 §12](docs/233-reference-interface-screen-and-interaction-audit.md) · [장부 v0.96](docs/research-data/p1-research-closure-register-v0.96-2026-12-05.json). 사용자 지정 StarCraft 전장의 안개(기존01/03 D20/08/20/27)가 14작품 목록에 누락됨을 확인하여 아래 v0.95/§11 수렴 판단을 철회했다. SC2 공개 이미지2개(PDF 페이지 렌더 직접 확인) 및 Blizzard 공식 설명 보완; 원작 매뉴얼 발췌/전체 접근 실패 구분. 누적15작품군/70이미지, 최종 조사 분모 미정·직접 플레이/참가자0. Fallout·Plague Inc: The Cure·Green Hell·Sheltered 등 이전 분야 참고작의 UI 과제 및 포함/보류/제외 사유를 전수 대조할 것. R10-1 재개, 요구사항 추출 완료·분류/화면 배정/시안 없음. #12/#13 열린 상태 및 OSM/P2/U21·기존 게이트 유지.
@@ -236,7 +238,7 @@ U20 최신 후속: 기간·선택적 대피 정책과 감도 실험을 구현했
 - 교육 효과와 재미는 아직 가설이다. 자료 조사나 문서 작성만으로 검증된 것으로 기록하지 않는다.
 - 새 결정은 [결정 기록](docs/03-decisions-and-open-questions.md)에 근거와 상태를 남긴다. 기존 제안을 사용자 확정 사항으로 소급해서 바꾸지 않는다.
 
-저장소 표기는 기존 이름인 servive-game-project를 유지한다. 제품명, 출시 플랫폼, 게임 엔진, 수익모델은 미정이다.
+저장소 표기는 기존 이름인 servive-game-project를 유지한다. 1차 출시 대상은 Windows·macOS 데스크톱으로 확정했다(2026-12-06). 제품명, 게임 엔진, 배포 경로와 수익모델은 미정이다.
 
 ## 연결 플레이 시제품 v0.1
 

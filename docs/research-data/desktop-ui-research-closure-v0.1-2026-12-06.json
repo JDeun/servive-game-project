@@ -1,0 +1,825 @@
+{
+  "schema_version": "0.1",
+  "record_id": "desktop-ui-research-closure-2026-12-06",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baseline_commit": "d614d4d138673482607e03ac53ebff6504e84ecb",
+  "baseline_tree": "da40bd215737833c538d7f332964132bd93b06b9",
+  "report_path": "docs/270-desktop-ui-research-closure-and-platform-scope.md",
+  "status": "closed_bounded_public_scope_with_design_and_validation_handoffs",
+  "closure_scope": [
+    "desktop_input_and_accessibility_principles",
+    "conditional_and_causal_graph_design_question",
+    "art_production_brief_and_asset_rights_process",
+    "macos_distribution_cost_input"
+  ],
+  "user_decision": {
+    "id": "platform_scope_2026_12_06",
+    "source": "explicit_user_message",
+    "verbatim": "추가조사부터 마무리하자. 그리고 이 게임은 윈도우/맥 버전으로만 우선 만들자. 모바일로 하기엔 너무 요소가 많아",
+    "initial_platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "form_factor": "desktop",
+    "mobile_initial_release": false,
+    "mobile_specific_ui_touch_distribution_research": "out_of_current_scope",
+    "macos_automatically_deferred": false,
+    "simultaneous_release_date": null,
+    "future_mobile_release_promise": false,
+    "retained_desktop_conditions": [
+      "small_desktop_window",
+      "text_enlargement",
+      "os_display_scaling",
+      "external_monitor",
+      "keyboard_mouse_trackpad_access"
+    ],
+    "not_implied": [
+      "engine_selection",
+      "store_selection",
+      "minimum_os_versions",
+      "cpu_architecture_coverage",
+      "controller_support",
+      "final_ui_art_graph_selection",
+      "spending_permission",
+      "product_development_resume"
+    ]
+  },
+  "preserved_contracts": {
+    "requirements": 359,
+    "display_candidates": 268,
+    "guard_only": 54,
+    "held": 37,
+    "screen_responsibilities": 10,
+    "common_responsibilities": 4,
+    "functional_baseline": "A+Balanced provisional",
+    "single_player": true,
+    "turn_based": true,
+    "fixed_macro_scenario": true,
+    "product_development_freeze": "U21 retained",
+    "U78_upfront_cost_condition": "출시 전 현금 지출을 가능한 한 0으로 유지; 플랫폼 지정은 지출 승인이 아님",
+    "NAV_006": "held; keyboard-equivalent access is not approval of automatic placement, rotation, or extra shortcuts"
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "모바일도 첫 설계의 필수 대상인가?",
+      "conclusion": "사용자 결정으로 제외. 두 데스크톱 OS에 집중한다.",
+      "research_status": "user_decided",
+      "basis": "explicit_user_instruction",
+      "next_work_type": "플랫폼 선택 종료",
+      "owners": [
+        "user_decision"
+      ],
+      "source_ids": [],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q02",
+      "question": "어떤 기본 입력·대체 조작이 필요한가?",
+      "conclusion": "포인터·키보드/트랙패드, 드래그 없는 대상·칸 지정과 예측 가능한 초점이 적절하다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "R10-8 실제 입력/키맵 설계",
+      "owners": [
+        "R10-8"
+      ],
+      "source_ids": [
+        "D-S02",
+        "D-S03",
+        "D-S04",
+        "D-S05"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q03",
+      "question": "넓은 PC 화면만 설계하면 되는가?",
+      "conclusion": "작은 창·OS 배율·큰 글자에서도 같은 과제에 접근해야 한다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "실제 레이아웃·배율 검증",
+      "owners": [
+        "R10-8",
+        "R11-6"
+      ],
+      "source_ids": [
+        "D-S01",
+        "D-S03",
+        "D-S06",
+        "D-S07",
+        "D-S08"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q04",
+      "question": "한국어 입력·OS별 관례에 더 조사할 일반 원칙이 있는가?",
+      "conclusion": "IME 조합과 게임 명령을 분리하고 OS 단축키·초점을 존중하는 기준 확보.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "선택 엔진의 입력 연결/실기기 검증",
+      "owners": [
+        "T00",
+        "R10-8"
+      ],
+      "source_ids": [
+        "D-S04",
+        "D-S09",
+        "D-S10"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q05",
+      "question": "그래프가 목록보다 항상 좋은가?",
+      "conclusion": "그런 근거 없음. 여러 기록의 관계 추적 과제에 한정해 검토한다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "필요성과 채택 결정",
+      "owners": [
+        "R10",
+        "R11"
+      ],
+      "source_ids": [
+        "G-S01",
+        "G-S02"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q06",
+      "question": "그래프의 연결선을 무엇으로 증명하는가?",
+      "conclusion": "허용된 실제 응답·결과/관측 근거가 필요. 내부 원인 ID·전후 수량차만으로 공개 인과를 만들지 않는다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "채택 시 공개 필드 매핑/정확성 검증",
+      "owners": [
+        "T00",
+        "R10"
+      ],
+      "source_ids": [],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q07",
+      "question": "캐릭터 미술의 공통 제작 방향은 무엇인가?",
+      "conclusion": "현대 한국 민간인의 외형·큰 형태/명암, 관측된 생활 흔적과 명시적인 상태 기록.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "최종 화풍/인물 기준 시트 작성",
+      "owners": [
+        "R11-5"
+      ],
+      "source_ids": [],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q08",
+      "question": "최종 초상 크기와 화풍별 생산 규격을 지금 정할 수 있는가?",
+      "conclusion": "사용 자리·논리 크기·배율·출력 조건을 정한 뒤 실제 표본에서 확정해야 한다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "상세 화면/제작 명세·렌더 검증",
+      "owners": [
+        "R10-8",
+        "R11-5",
+        "R11-6"
+      ],
+      "source_ids": [
+        "D-S07",
+        "D-S08"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q09",
+      "question": "폰트·사운드의 이용 조건을 어떻게 확인하는가?",
+      "conclusion": "후보 공식 라이선스와 파일별 확인/표시 기록 방법을 확보했다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "실제 선택 파일의 권리 검토",
+      "owners": [
+        "R11-6",
+        "R12"
+      ],
+      "source_ids": [
+        "AR-S01",
+        "AR-S02",
+        "AR-S03",
+        "AR-S04",
+        "AR-S05",
+        "AR-S06",
+        "AR-S07",
+        "AR-S08"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q10",
+      "question": "제작 기간·비용은 참고 이미지에서 추정 가능한가?",
+      "conclusion": "불가. 원본/변형/축소 보정/통합/수정 작업량과 실측 기록이 필요하다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "표본 제작·실측·견적",
+      "owners": [
+        "R12"
+      ],
+      "source_ids": [],
+      "actual_validation": "not_performed_in_this_pass"
+    },
+    {
+      "id": "Q11",
+      "question": "macOS 추가로 달라지는 배포 전제는 무엇인가?",
+      "conclusion": "서명/공증 경로와 회원 비용을 확인했다. 두 OS 채택과 배포 비용 승인은 별개다.",
+      "research_status": "closed_bounded_public_scope",
+      "basis": "source_review_and_design_judgment",
+      "next_work_type": "R12 실제 배포 경로·비용 선택",
+      "owners": [
+        "R12"
+      ],
+      "source_ids": [
+        "P-S01",
+        "P-S02",
+        "P-S03"
+      ],
+      "actual_validation": "not_performed_in_this_pass"
+    }
+  ],
+  "desktop_recommendations": {
+    "status": "design_recommendation_not_implemented",
+    "base_input": [
+      "keyboard_and_mouse",
+      "keyboard_and_trackpad",
+      "keyboard_only_equivalent_access"
+    ],
+    "principles": [
+      "same_known_information_and_action_cost_across_inputs",
+      "no_required_drag_secondary_or_middle_click_for_core_task",
+      "focus_selected_subject_and_draft_are_distinct",
+      "preserve_valid_return_focus_and_context",
+      "ime_composition_does_not_also_execute_game_command",
+      "visible_key_hints_follow_os_and_supported_bindings",
+      "text_enlargement_is_distinct_from_os_and_whole_ui_scaling",
+      "no_new_hidden_information_in_accessibility_labels_or_captions",
+      "reading_settings_and_muting_do_not_change_game_time_or_device_state"
+    ],
+    "text_enlargement_review_target_percent": 200,
+    "target_is_measured_support_result": false,
+    "xag_1080p_pc_reference": {
+      "body_height_physical_pixels": 18,
+      "equals_css_font_size": false,
+      "final_korean_font_size_selected": false
+    },
+    "illustrative_logical_content_areas": [
+      [
+        1280,
+        720
+      ],
+      [
+        1440,
+        900
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "minimum_window_size_selected": null,
+    "contrast_pass_for_current_styles": null,
+    "screen_reader_support_verified": false,
+    "actual_test_matrix": "risk_based_after_layout_and_engine_selection_not_full_cartesian_product"
+  },
+  "graph": {
+    "candidates": [
+      "SG03",
+      "SG04"
+    ],
+    "adoption": null,
+    "recommendation": "existing_list_and_detail_first; optional_relation_view_only_for_a_specific_relation_tracing_task",
+    "recommendation_is_user_approval": false,
+    "superiority_to_list_measured": false,
+    "four_meaning_boundaries": [
+      "known_temporal_order",
+      "explicit_response_target_or_public_actual_result",
+      "current_known_prerequisite",
+      "explicitly_documented_unknown_relation"
+    ],
+    "internal_causal_dag_is_public_disclosure_permission": false,
+    "snapshot_difference_proves_lineage": false,
+    "request_id_reveals_all_causes": false,
+    "fixture": {
+      "authored_nodes": 9,
+      "authored_edges": 8,
+      "real_receipt_collection": false,
+      "prior_data_checks_are_usability_or_causal_validation": false
+    },
+    "adoption_review_conditions": [
+      "explicit_multi_record_relation_task",
+      "allowed_evidence_for_every_node_and_edge",
+      "same_information_list_alternative",
+      "keyboard_and_enlarged_text_access",
+      "read_only_world_effects"
+    ],
+    "missing_evidence": "omit relation or show only evidence-supported temporal order/explicit unknown; do not invent a relation with a question mark",
+    "technical_handoff": "map chosen public receipt/observation fields only if graph proceeds"
+  },
+  "art_and_assets": {
+    "selected_ui": null,
+    "selected_art": null,
+    "selected_combination": null,
+    "common_brief": "일상의 외형을 가진 사람, 관측된 생활의 흔적, 큰 형태와 명암, 명시적인 상태 기록",
+    "identity_and_observed_state_separate": true,
+    "portrait_size_selection_order": [
+      "use_site",
+      "identity_cues",
+      "logical_size_and_crop",
+      "os_app_scale",
+      "pixel_export_and_editable_master"
+    ],
+    "existing_48_96_240_css_samples_are_final_spec": false,
+    "new_image_observations": 0,
+    "new_images_created_or_edited": 0,
+    "font_candidates": [
+      {
+        "family": "Pretendard",
+        "license_source": "AR-S01",
+        "selected_release_file": null
+      },
+      {
+        "family": "Noto CJK Sans KR candidate",
+        "license_source": "AR-S02",
+        "selected_release_file": null
+      }
+    ],
+    "new_asset_downloads": 0,
+    "individual_asset_approvals": 0,
+    "asset_register_fields": [
+      "asset_id",
+      "use_site_and_meaning",
+      "creation_or_acquisition_method",
+      "author_rightsholder",
+      "source_url_or_contract",
+      "file_hash_release",
+      "checked_date",
+      "license_and_notices",
+      "modifications",
+      "credit_and_package_location",
+      "unresolved_rights",
+      "reviewer_and_decision_date"
+    ],
+    "proposed_asset_states": [
+      "reference_only",
+      "candidate",
+      "approved_for_defined_use",
+      "replaced",
+      "blocked"
+    ],
+    "production_estimate_inputs": [
+      "scope_and_originals",
+      "variants_and_crop",
+      "small_size_correction",
+      "export",
+      "integration",
+      "review_rework",
+      "measured_work_time_and_actual_rates"
+    ],
+    "budget_estimate": null,
+    "duration_estimate": null,
+    "style_cost_reduction_claim": null
+  },
+  "distribution_handoff": {
+    "platforms_fixed": true,
+    "engine": null,
+    "store": null,
+    "minimum_os": null,
+    "cpu_architectures": null,
+    "save_update_contract": null,
+    "apple_program_public_fee": {
+      "amount": 99,
+      "currency": "USD",
+      "period": "year",
+      "regional_prices_may_differ": true,
+      "source_id": "P-S03"
+    },
+    "developer_id_membership_source": "P-S01",
+    "notarization_scope_source": "P-S02",
+    "user_membership_or_waiver_verified": false,
+    "actual_korean_charge_verified": false,
+    "paid_or_enrolled": false,
+    "upfront_zero_goal_waived": false
+  },
+  "next_sequence": [
+    "direction_selection",
+    "R10-8_detailed_desktop_screens",
+    "R11-5_expression_and_production_specification",
+    "actual_device_user_asset_validation_and_corrections"
+  ],
+  "reopen_triggers": [
+    "explicit_new_scope_or_reference_request",
+    "specific_engine_input_scaling_accessibility_gap",
+    "selected_asset_license_or_source_gap",
+    "observed_failure_in_actual_screen",
+    "new_primary_evidence_that_changes_a_conclusion"
+  ],
+  "not_required_before_design": [
+    "repeating_general_reference_search",
+    "reextracting_359_requirements",
+    "reassigning_same_268_candidates",
+    "producing_all_three_art_directions_to_final_quality",
+    "mandatory_external_participant_count_for_owner_direction_choice"
+  ],
+  "sources": [
+    {
+      "id": "D-S01",
+      "title": "XAG 101 Text display",
+      "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-101-text-display",
+      "used_scope": "글자 몸체 높이·확대/내용 보존",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S02",
+      "title": "XAG 107 Input",
+      "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-107-input",
+      "used_scope": "키보드 단독·단일 입력·동등 조작",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S03",
+      "title": "XAG 112 UI navigation",
+      "url": "https://docs.xbox.com/build/game-principles/accessibility/xag-deep-dives/xag-112-ui-navigation",
+      "used_scope": "예측 가능한 초점·설정·확대/지도 접근",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S04",
+      "title": "Apple HIG Keyboards",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/keyboards.md",
+      "used_scope": "시스템 키·Command·키보드 탐색",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S05",
+      "title": "Apple HIG Accessibility",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility.md",
+      "used_scope": "색/소리 대안·확대·보조공학·움직임",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S06",
+      "title": "Apple HIG Typography",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/typography.md",
+      "used_scope": "macOS Dynamic Type 미지원과 서체 구분",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S07",
+      "title": "Microsoft High DPI desktop development",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows",
+      "used_scope": "모니터별 DPI·가용 영역 변경. Win32 중심 자료",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S08",
+      "title": "Apple NSWindow backingScaleFactor",
+      "url": "https://developer.apple.com/documentation/appkit/nswindow/backingscalefactor.md",
+      "used_scope": "논리 좌표·렌더 배율 구별",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S09",
+      "title": "Microsoft Input Method Editors",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/develop/input/input-method-editors",
+      "used_scope": "조합·후보창·끝단 입력 검증",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "D-S10",
+      "title": "Apple Text Editing",
+      "url": "https://developer.apple.com/library/archive/documentation/TextFonts/Conceptual/CocoaTextArchitecture/TextEditing/TextEditing.html",
+      "used_scope": "조합/marked text·최종 삽입 개념. 보관 문서",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "G-S01",
+      "title": "Lee et al. 2006, Task Taxonomy for Graph Visualization",
+      "url": "https://www.microsoft.com/en-us/research/publication/task-taxonomy-graph-visualization/",
+      "used_scope": "과제를 구분해 그래프를 평가하는 틀",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "G-S02",
+      "title": "Ghoniem et al. 2005, Graph readability",
+      "url": "https://journals.sagepub.com/doi/10.1057/palgrave.ivs.9500092",
+      "used_scope": "노드-링크/인접행렬의 과제·크기·밀도별 비교. 초록 확인",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S01",
+      "title": "Pretendard LICENSE",
+      "url": "https://github.com/orioncactus/pretendard/blob/main/LICENSE",
+      "used_scope": "OFL 1.1·저작권/RFN",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S02",
+      "title": "Noto CJK Sans LICENSE",
+      "url": "https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE",
+      "used_scope": "후보 계열의 OFL 1.1",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S03",
+      "title": "SIL OFL 1.1 official text",
+      "url": "https://openfontlicense.org/open-font-license-official-text/",
+      "used_scope": "번들링/고지/수정 이름/배포 조건",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S04",
+      "title": "Microsoft Font redistribution FAQ",
+      "url": "https://learn.microsoft.com/en-us/typography/fonts/font-faq",
+      "used_scope": "OS 글꼴 표시와 게임 동봉 권한의 차이",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S05",
+      "title": "CC0 1.0 legal code",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/legalcode.en",
+      "used_scope": "권리 포기와 제3자 권리·보증 한계",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S06",
+      "title": "CC BY 4.0 legal code",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "used_scope": "고지·원문/라이선스·변경 표시",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S07",
+      "title": "CC BY-NC 4.0 legal code",
+      "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.en",
+      "used_scope": "비영리 조건의 의미",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "AR-S08",
+      "title": "Freesound FAQ",
+      "url": "https://freesound.org/help/faq/",
+      "used_scope": "파일별 라이선스·업로드 권리",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "P-S01",
+      "title": "Apple Developer ID certificate",
+      "url": "https://developer.apple.com/help/glossary/developer-id-certificate/",
+      "used_scope": "인증서 용도와 회원 발급 조건",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "P-S02",
+      "title": "Apple notarization",
+      "url": "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution",
+      "used_scope": "외부 서명/공증과 App Store 절차 구별",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    },
+    {
+      "id": "P-S03",
+      "title": "Apple Developer Program enrollment",
+      "url": "https://developer.apple.com/help/account/membership/program-enrollment/",
+      "used_scope": "공시 연회비와 지역 가격 차이",
+      "accessed_on": "2026-12-06",
+      "evidence": "primary_public_document",
+      "asset_license_approval": false
+    }
+  ],
+  "baseline_inputs": [
+    {
+      "path": "docs/03-decisions-and-open-questions.md",
+      "sha": "861daaa4bbd461d105eaef7b8d107cf66475e647",
+      "size": 133652
+    },
+    {
+      "path": "docs/45-first-scope-platform-and-production-study.md",
+      "sha": "efff2e247eb147561026026fd0a9b08ef50881ca",
+      "size": 55930
+    },
+    {
+      "path": "docs/237-reference-corpus-convergence-and-requirements-handoff.md",
+      "sha": "47510dc0ec26dba4a682a2a33829d058f594a147",
+      "size": 12600
+    },
+    {
+      "path": "docs/243-onboarding-accessibility-settings-expression-ui-requirements.md",
+      "sha": "d20475e94f96d016d4d4107fbd34656d0ee924c8",
+      "size": 17768
+    },
+    {
+      "path": "docs/257-r10-functional-ui-prd.md",
+      "sha": "a7f7974437e49ea87c75b44e0d442b65b2e07269",
+      "size": 53012
+    },
+    {
+      "path": "docs/260-r11-targeted-visual-reference-convergence.md",
+      "sha": "dd547c4c0e9d25ff12141d77e8f1136923033bdd",
+      "size": 14248
+    },
+    {
+      "path": "docs/261-survival-decision-graph-candidate-study.md",
+      "sha": "c9ec669af7c0134e4181a5d01d8c0d07b72154cf",
+      "size": 8503
+    },
+    {
+      "path": "docs/262-survival-causal-graph-projection-study.md",
+      "sha": "c3258b552edc7a77a896190ec08bdb2db5a609ae",
+      "size": 6571
+    },
+    {
+      "path": "docs/265-war-hospital-reference-and-character-art-study.md",
+      "sha": "4552c3d9818f7b28426e872eed84e6ab8350eab4",
+      "size": 37701
+    },
+    {
+      "path": "docs/267-r11-people-contact-and-character-art-comparison.md",
+      "sha": "214a6e06b4cf9a803c6621b1bb6b32016a338581",
+      "size": 17012
+    },
+    {
+      "path": "docs/269-r11-design-direction-comparison-and-evaluation-plan.md",
+      "sha": "35645d3bf3a165a13849e121ae8790f18e2c6ec7",
+      "size": 22965
+    },
+    {
+      "path": "docs/102-observation-authority-and-actor-revision-study.md",
+      "sha": "c0e8fb23d6065921f8fc8910774b4c05f18695e7",
+      "size": 12514
+    },
+    {
+      "path": "docs/106-legacy-core-action-ledger-and-v1-contract-study.md",
+      "sha": "6b207e4fc1e7db4d734f711817820dc25c6ee8f2",
+      "size": 12168
+    },
+    {
+      "path": "docs/120-canonical-world-interface-and-transition-contract.md",
+      "sha": "bfeb4c4161384e4930174f3603155ecf3fd1d412",
+      "size": 21449
+    },
+    {
+      "path": "docs/154-causal-event-lineage-and-exclusive-batch-study.md",
+      "sha": "afdd2e42c4578761c9586f6dce378661230f81ab",
+      "size": 10188
+    },
+    {
+      "path": "docs/156-actor-observation-and-conditional-choice-generation-study.md",
+      "sha": "3444ef1e65f71e70d30b99de7c74914e7d38d076",
+      "size": 7882
+    },
+    {
+      "path": "docs/200-action-task-bindings-and-partial-outcome-study.md",
+      "sha": "d0104ff3c66e914d7554104ac910bfa33b749efd",
+      "size": 26404
+    },
+    {
+      "path": "docs/216-run-isolated-knowledge-and-debrief-study.md",
+      "sha": "4d9958e7445b1d4846450a1f76c4f98c246543ce",
+      "size": 4437
+    }
+  ],
+  "protected_artifacts": [
+    {
+      "path": "docs/research-data/r10-ui-requirements-inventory-v0.7-2026-12-05.json",
+      "sha": "7b90f162e91f98db2f5a890f1a55042c17e3c576",
+      "size": 867035
+    },
+    {
+      "path": "docs/research-data/survival-causal-graph-projection-v0.1-2026-12-05.json",
+      "sha": "6e906db5f17daca1f00c6e0d8d7b8b696df218ca",
+      "size": 13820
+    },
+    {
+      "path": "docs/research-data/r11-direction-evaluation-plan-v0.1-2026-12-06.json",
+      "sha": "192214ba5860158b98bc35eb18411d640322beb6",
+      "size": 37067
+    },
+    {
+      "path": "docs/research-data/r11-direction-evaluation-record-template-v0.1-2026-12-06.csv",
+      "sha": "725596ca1126ca17ebf96bbf9bf64d4a89ebd86f",
+      "size": 4415
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/assets/vd04-neighbor-art-a.png",
+      "sha": "fda73ec7fc4b6c7e45b7e0c4ba4063398ef53a05",
+      "size": 1639599
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/assets/vd04-neighbor-art-b.png",
+      "sha": "55c617c0bd0e97c17d3584442e85c53f9fdf67ea",
+      "size": 1316934
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/assets/vd04-neighbor-art-c.png",
+      "sha": "380a33d1adf1c6cfe949fd06b022f6b3638a404a",
+      "size": 2787916
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/index.html",
+      "sha": "6e58ce47c4b39a81503c3fe016372b429fbfe982",
+      "size": 10887
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/information-map.html",
+      "sha": "9821a76c2b782a442949d9020677e609b07a7fcb",
+      "size": 64341
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/inventory.html",
+      "sha": "14d430cce280a7d68ae5decf72717aabb4a64259",
+      "size": 17356
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/people-contact.html",
+      "sha": "76d1b8e8f8aa670d5d1a95002d9f6a9af0b46642",
+      "size": 70174
+    },
+    {
+      "path": "docs/research-prototypes/r11-style-tiles/state-action-result.html",
+      "sha": "5e21400c4bfb8976d040b9f45b43a32f4d05f5c6",
+      "size": 67804
+    }
+  ],
+  "evidence_and_validation": {
+    "method": [
+      "read_existing_project_documents",
+      "primary_public_document_review",
+      "scope_and_semantic_cross_review",
+      "document_and_json_consistency_review"
+    ],
+    "new_browser_dom_render_or_state_model_executions": 0,
+    "new_desktop_device_sessions": 0,
+    "new_html_screenshots": 0,
+    "actual_participants": 0,
+    "new_product_code_or_tests": 0,
+    "browser_access_restriction": "unchanged; no retry or alternate-renderer workaround",
+    "prior_vd02_59_checks_apply_to": "historical_limited_vd02_only",
+    "vd03_72_layout_conditions": "planned_not_executed",
+    "existing_evaluation_26_rows": "unchanged_blank_observation_fields",
+    "selected_ui_art_combination": "all_null",
+    "automated_existing_product_ci_is_current_comparison_usability_evidence": false,
+    "peer_review_dispositions": [
+      "desktop: no major findings; explicit contrast verification handoff added",
+      "graph: scope evidence and response/causality distinction retained",
+      "art_rights: upfront-zero wording and CC BY downstream restriction clarified"
+    ]
+  },
+  "issues": {
+    "12": "open; detailed UX and actual validation remain",
+    "13": "open; direction specification and actual production/rights remain",
+    "14": "open; platform subdecision fixed, other scope/deployment/cost remain",
+    "15": "open; graph public evidence mapping only if adopted"
+  }
+}

@@ -1,5 +1,7 @@
 # R11 동일 상황 UI 스타일 비교판
 
+**현행 대상 플랫폼 (2026-12-06):** Windows·macOS 데스크톱. [270 추가조사 결론](../../270-desktop-ui-research-closure-and-platform-scope.md)의 입력·배율·접근성 보충을 이후 검토에 적용한다. 모바일 전용 UI·터치 비교는 이번 범위에서 제외한다. 작은 데스크톱 창·큰 글자 검토는 유지하며, 기존 HTML/이미지/평가 기록표와 과거 검사 수치는 변경하지 않는다.
+
 [연구 기준258](../../258-r11-design-direction-and-style-taxonomy-study.md) · [R11 #13](https://github.com/JDeun/servive-game-project/issues/13)
 
 기존 기능과 정보를 고정하고 UI-A 절제된 디지털 / UI-B 생활 기록 / UI-C 현장 매뉴얼의 표면 문법을 비교하는 연구 HTML이다. 제품 구현·최종 스타일 선택이나 실제 참가자 검증이 아니다.
