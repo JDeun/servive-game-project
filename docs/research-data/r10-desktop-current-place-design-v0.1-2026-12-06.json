@@ -1,0 +1,678 @@
+{
+  "schemaVersion": "0.1",
+  "id": "R10-8.1-DL01",
+  "title": "데스크톱 현재 장소 화면 설계 가안",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "status": "authored_design_draft_with_source_and_pure_function_checks",
+  "repository": "JDeun/servive-game-project",
+  "baselineCommit": "3f425706584f9bc9183a4e2825c1b9754090da3b",
+  "artifacts": {
+    "html": {
+      "path": "docs/research-prototypes/r10-desktop/current-place.html",
+      "bytes": 55251,
+      "sha256": "e519e559f4f2afc767e8b8a9af1e047b1aeb5f1eba45a51d5b8d7c91e023c590",
+      "gitBlobSha": "9a19439eb25687a473ad035412125f8427b16bcc"
+    },
+    "design": "docs/271-r10-desktop-current-place-detailed-design.md",
+    "readme": "docs/research-prototypes/r10-desktop/README.md",
+    "ledger": "docs/research-data/r10-desktop-current-place-design-v0.1-2026-12-06.json"
+  },
+  "decisions": {
+    "firstReleasePlatforms": {
+      "value": [
+        "Windows",
+        "macOS"
+      ],
+      "status": "user_confirmed"
+    },
+    "mobileFirstRelease": false,
+    "smallDesktopWindowAndTextScaling": "included_design_conditions",
+    "workingLayout": "A",
+    "workingGrouping": "balanced",
+    "workingUiStyle": "UI-A",
+    "workingAssumptionsStatus": "provisional_for_concrete_review",
+    "selectedFinalFunctionalBaseline": null,
+    "selectedFinalUiStyle": null,
+    "selectedFinalArtStyle": null,
+    "selectedFinalCombination": null,
+    "newArtAssets": 0,
+    "fontFilesSelected": 0,
+    "productDevelopmentFreeze": "U21 maintained",
+    "generalContinueIsFinalStyleApproval": false
+  },
+  "scope": {
+    "implementedWorkSurface": "L",
+    "fixture": "WF02",
+    "purpose": "현재 장소에서 상태와 근거를 읽고 기존 휴식을 검토·확정한 뒤 실제 결과를 구별한다.",
+    "wholeLAcceptanceComplete": false,
+    "wholeLRequirementCount": 34,
+    "wholeLResponsibilityCount": 6,
+    "unchangedRequirementCounts": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "unchangedScreenResponsibilities": {
+      "screens": 10,
+      "common": 4
+    },
+    "relatedReadPanelsAreFullScreenNavigation": false,
+    "newExternalResearch": false,
+    "otherScreensImplemented": false,
+    "notIncluded": [
+      "new observations",
+      "new radio listening",
+      "acquisition",
+      "consumption",
+      "sleep action",
+      "facility use",
+      "travel",
+      "dialogue or exchange",
+      "save/recovery",
+      "graph adoption",
+      "final art or design-system selection"
+    ]
+  },
+  "sourceContract": {
+    "modelFunction": "wireframeModel",
+    "modelCharacters": 24093,
+    "modelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+    "identicalModelSources": [
+      "docs/research-prototypes/r10-wireframe/index.html",
+      "docs/research-prototypes/r11-style-tiles/state-action-result.html",
+      "docs/research-prototypes/r10-desktop/current-place.html"
+    ],
+    "initialArguments": [
+      2,
+      "A",
+      "L",
+      "balanced"
+    ],
+    "originalRuleChanges": 0,
+    "pureFunctionsUsedByAuthoredDomCode": [
+      "desktopProjection",
+      "desktopEventReduce",
+      "desktopUiInitial",
+      "desktopUiReduce"
+    ],
+    "allowedModelInputs": [
+      "restDraft",
+      "cancel",
+      "confirm",
+      "readReceipt"
+    ],
+    "uiOnlyInputs": [
+      "panel",
+      "report",
+      "scale",
+      "presentation reset"
+    ],
+    "researchReset": "Recreate original WF02 initial model and presentation defaults; retain presentation scale.",
+    "unrelatedModelEvents": "Rejected by the authored desktopEventReduce adapter."
+  },
+  "initialDisplayedState": {
+    "screen": "L",
+    "phase": "active",
+    "time": "08:40",
+    "minutes": 520,
+    "place": "임시 거처",
+    "fatigue": "피로",
+    "waterNeed": "갈증",
+    "sleepFulfillment": "확인되지 않음",
+    "sleepValueOrigin": "authored fixed unknown label; not an existing numeric world field",
+    "observation": {
+      "place": "임시 거처",
+      "at": "08:40",
+      "text": "시작 위치의 현장 관측"
+    },
+    "reportCount": 2,
+    "draft": null,
+    "receiptCount": 0,
+    "reports": [
+      {
+        "id": "r1",
+        "title": "시설 운영 안내",
+        "topic": "공동시설",
+        "source": "수신한 방송",
+        "origin": "07:20",
+        "received": "07:45",
+        "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+      },
+      {
+        "id": "r2",
+        "title": "이웃의 전언",
+        "topic": "공동시설",
+        "source": "직접 대화",
+        "origin": "시각 미상",
+        "received": "08:05",
+        "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+      }
+    ],
+    "notDisplayedAsCurrentFacts": [
+      "setup.region",
+      "setup.season",
+      "setup.actor",
+      "date/day count",
+      "weather/temperature",
+      "shelter safety",
+      "bed or occupancy rights",
+      "facility availability",
+      "health/sleep percentages"
+    ],
+    "presentInOriginalButNotDisplayedHere": {
+      "bagAndItemsMassKg": 2.34,
+      "radioBatteryDemoUnits": 3
+    }
+  },
+  "informationHierarchy": [
+    {
+      "region": "current_context",
+      "content": "현재 장소·시각·관련 상태",
+      "responsibility": [
+        "L.scene",
+        "H.status"
+      ]
+    },
+    {
+      "region": "related_reading",
+      "content": "확인한 주변·개인 상태·받은 정보·결과 이력",
+      "responsibility": [
+        "T.compare",
+        "K.state",
+        "N.report",
+        "A.receipt"
+      ]
+    },
+    {
+      "region": "action_review",
+      "content": "20분 휴식 검토·미확정 내용·확정/취소",
+      "responsibility": [
+        "K.rest",
+        "A.intent"
+      ]
+    },
+    {
+      "region": "recent_result",
+      "content": "실제 결과 본문·당시 시각·현재 시각",
+      "responsibility": [
+        "A.receipt"
+      ]
+    },
+    {
+      "region": "navigation_and_return",
+      "content": "읽기 호출 위치 복귀·초안 제목 앵커",
+      "responsibility": [
+        "T.nav",
+        "T.compare"
+      ]
+    },
+    {
+      "region": "research_tools",
+      "content": "초기화·표현 배율·검토 범위",
+      "responsibility": []
+    }
+  ],
+  "readPanels": [
+    {
+      "id": "place",
+      "label": "확인한 주변",
+      "data": "existing observations at current place"
+    },
+    {
+      "id": "state",
+      "label": "개인 상태",
+      "data": "three disclosed qualitative state labels"
+    },
+    {
+      "id": "reports",
+      "label": "받은 정보",
+      "data": "two existing reports, target/source/origin/received/body"
+    },
+    {
+      "id": "history",
+      "label": "결과 이력",
+      "data": "existing results ordered newest first"
+    }
+  ],
+  "presentationRules": {
+    "modelScreenDuringReads": "L",
+    "readAndScalePreserve": [
+      "world",
+      "draft",
+      "model screen"
+    ],
+    "currentObservationAndReceiptTimesAreSeparate": true,
+    "showDraftReminderInReading": true,
+    "draftReminder": "20분 휴식 검토 중 · 미확정",
+    "draftReturnLink": {
+      "text": "검토 내용으로 이동",
+      "href": "#action-heading",
+      "newModelEvent": false
+    },
+    "receiptDisplayTitleMapping": {
+      "실제 휴식 예시": "휴식 결과"
+    },
+    "receiptKindTextAndTimePreservedInModel": true,
+    "requestIdsDisplayedToPlayer": false,
+    "noSceneArtReason": "기존 ART02 17:20 장면을 WF02 08:40의 관측 사실로 혼합하지 않는다. 무그림 방향의 최종 채택은 아니다."
+  },
+  "restFlow": [
+    {
+      "step": "review",
+      "event": "restDraft",
+      "time": "08:40",
+      "draft": {
+        "kind": "rest",
+        "screen": "L"
+      },
+      "worldChanged": false,
+      "receiptCount": 0
+    },
+    {
+      "step": "read_related",
+      "event": "presentation only",
+      "time": "08:40",
+      "draftPreserved": true,
+      "worldChanged": false
+    },
+    {
+      "step": "cancel",
+      "event": "cancel",
+      "time": "08:40",
+      "draft": null,
+      "worldChanged": false,
+      "receiptCount": 0
+    },
+    {
+      "step": "new_review_then_confirm",
+      "event": "restDraft then confirm",
+      "time": "09:00",
+      "fatigue": "부담 완화 관측",
+      "waterNeed": "갈증",
+      "sleepFulfillment": "확인되지 않음",
+      "observationTime": "08:40",
+      "receiptTime": "09:00",
+      "receiptCount": 1,
+      "draft": null
+    },
+    {
+      "step": "reread_or_duplicate_confirm",
+      "time": "09:00",
+      "additionalCost": false,
+      "additionalReceipt": false
+    },
+    {
+      "step": "another_explicit_review_and_confirm",
+      "time": "09:20",
+      "observationTime": "08:40",
+      "receiptCount": 2
+    }
+  ],
+  "restSemantics": {
+    "minutesPerNewExplicitRest": 20,
+    "fixtureRuleIsFinalProductBalance": false,
+    "realTimeTimer": false,
+    "intermediateProgressStage": false,
+    "midRestCancellation": false,
+    "restResultMeansSleepFulfilled": false,
+    "restResultMeansThirstResolved": false,
+    "receiptBody": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다."
+  },
+  "authoredLayout": {
+    "measurementStatus": "source_values_only_not_rendered",
+    "maxWrapperWidthCssPx": 1500,
+    "rootFontPercent": 112.5,
+    "lineHeight": 1.65,
+    "nominalRootCssPxIfBrowserDefault16": 18,
+    "allTextAtLeast18Px": false,
+    "actualKoreanGlyphBodyHeightMeasured": false,
+    "desktopColumns": "reading left; actions/recent result right",
+    "oneColumnWorkspaceMediaQuery": "max-width:70rem",
+    "smallWindowReflowMediaQuery": "max-width:42rem",
+    "scaleOptionsPercent": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "scaleMeaning": "multiply the authored 112.5% root font reference",
+    "scale200ForcesOneColumn": true,
+    "buttonMinimumHeightCssPx": 44,
+    "focusOutlineCssPx": 3,
+    "fixedBottomActionBar": false,
+    "externalImagesOrScripts": false,
+    "platformCertification": false
+  },
+  "authoredInputAndFocus": {
+    "nativeControls": [
+      "button",
+      "select",
+      "details/summary",
+      "anchor"
+    ],
+    "keyboardIntent": "Native Tab/Shift+Tab and native control activation; no global rest shortcut.",
+    "newGlobalEnterOrEscapeHandlers": false,
+    "focusTargets": [
+      {
+        "after": "open related panel",
+        "target": "reading-heading"
+      },
+      {
+        "after": "select existing report",
+        "target": "report-heading"
+      },
+      {
+        "after": "return to surroundings",
+        "target": "valid originating button or open-place"
+      },
+      {
+        "after": "open rest review",
+        "target": "action-heading"
+      },
+      {
+        "after": "cancel rest review",
+        "target": "review-rest"
+      },
+      {
+        "after": "new confirmed result",
+        "target": "recent-heading"
+      },
+      {
+        "after": "research reset",
+        "target": "game-heading"
+      }
+    ],
+    "announcement": "role=status; aria-live=polite; aria-atomic=true",
+    "actualKeyboardFocusAndAssistiveTechnologyVerified": false,
+    "textInputAndImeInThisDraft": "no editable text field; IME validation remains for later text-entry surfaces"
+  },
+  "wholeLResponsibilityCoverage": [
+    {
+      "group": "L.scene",
+      "status": "partial",
+      "present": "current place and existing allowed observation",
+      "remaining": "other places and supported local event/action context"
+    },
+    {
+      "group": "L.place",
+      "status": "partial_read",
+      "present": "place name and known observation only",
+      "remaining": "structure/zones and entry/use conditions"
+    },
+    {
+      "group": "L.shelter",
+      "status": "original_rest_condition_only",
+      "present": "shelter condition from original rest rule",
+      "remaining": "space/occupancy/rights/base functions/install/remove/relocate"
+    },
+    {
+      "group": "L.service",
+      "status": "not_implemented",
+      "present": "received facility report remains N/T read context",
+      "remaining": "actual local service state/rights/source/transfer outcomes"
+    },
+    {
+      "group": "L.environment",
+      "status": "not_implemented",
+      "present": "no invented environment state",
+      "remaining": "allowed observations/exposure/constraints"
+    },
+    {
+      "group": "L.opportunity",
+      "status": "not_implemented",
+      "present": "no new acquisition action",
+      "remaining": "finite opportunities/discovery/acquisition contract"
+    }
+  ],
+  "verification": {
+    "originalPureModel": {
+      "method": "Node VM pure original state model only; no DOM/browser/render",
+      "baselineModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "checks": [
+        "draft and cancel preserve world",
+        "rest changes only original authority outcomes",
+        "duplicate confirm does not replay",
+        "receipt read does not replay",
+        "K owner and X block/return preserve contracts",
+        "new explicit rest request spends a new 20 minutes"
+      ],
+      "states": {
+        "start": {
+          "screen": "L",
+          "time": "08:40",
+          "fatigue": "피로",
+          "waterNeed": "갈증",
+          "battery": 3,
+          "mass": 2.34,
+          "reports": 2,
+          "observation": {
+            "key": "임시 거처",
+            "at": "08:40",
+            "note": "시작 위치의 현장 관측"
+          },
+          "receiptCount": 0,
+          "last": null,
+          "draft": null,
+          "requestSeq": 0,
+          "historyExpanded": false
+        },
+        "draft": {
+          "screen": "L",
+          "time": "08:40",
+          "fatigue": "피로",
+          "waterNeed": "갈증",
+          "battery": 3,
+          "mass": 2.34,
+          "reports": 2,
+          "observation": {
+            "key": "임시 거처",
+            "at": "08:40",
+            "note": "시작 위치의 현장 관측"
+          },
+          "receiptCount": 0,
+          "last": null,
+          "draft": {
+            "kind": "rest",
+            "screen": "L"
+          },
+          "requestSeq": 0,
+          "historyExpanded": false
+        },
+        "confirmed": {
+          "screen": "L",
+          "time": "09:00",
+          "fatigue": "부담 완화 관측",
+          "waterNeed": "갈증",
+          "battery": 3,
+          "mass": 2.34,
+          "reports": 2,
+          "observation": {
+            "key": "임시 거처",
+            "at": "08:40",
+            "note": "시작 위치의 현장 관측"
+          },
+          "receiptCount": 1,
+          "last": {
+            "kind": "실제 휴식 예시",
+            "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+            "at": "09:00",
+            "id": 1
+          },
+          "draft": null,
+          "requestSeq": 1,
+          "historyExpanded": false
+        },
+        "read": {
+          "screen": "L",
+          "time": "09:00",
+          "fatigue": "부담 완화 관측",
+          "waterNeed": "갈증",
+          "battery": 3,
+          "mass": 2.34,
+          "reports": 2,
+          "observation": {
+            "key": "임시 거처",
+            "at": "08:40",
+            "note": "시작 위치의 현장 관측"
+          },
+          "receiptCount": 1,
+          "last": {
+            "kind": "실제 휴식 예시",
+            "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+            "at": "09:00",
+            "id": 1
+          },
+          "draft": null,
+          "requestSeq": 1,
+          "historyExpanded": true
+        },
+        "second": {
+          "screen": "L",
+          "time": "09:20",
+          "fatigue": "부담 완화 관측",
+          "waterNeed": "갈증",
+          "battery": 3,
+          "mass": 2.34,
+          "reports": 2,
+          "observation": {
+            "key": "임시 거처",
+            "at": "08:40",
+            "note": "시작 위치의 현장 관측"
+          },
+          "receiptCount": 2,
+          "last": {
+            "kind": "실제 휴식 예시",
+            "text": "20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.",
+            "at": "09:20",
+            "id": 2
+          },
+          "draft": null,
+          "requestSeq": 2,
+          "historyExpanded": false
+        }
+      },
+      "passed": true
+    },
+    "actualNewPureProjectionAndAdapter": {
+      "scope": "actual new desktopProjection, desktopUiReduce and desktopEventReduce; no DOM/render",
+      "browser_dom_render_execution": 0,
+      "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "sourceFileSha256": "48cdacf0a550dbf3d5f56c9eeb08e3d2c58691e24c44fa2a6556711bf65b2caf",
+      "checks": [
+        {
+          "case": "initial_and_projection_isolation",
+          "result": "passed",
+          "notes": "08:40/08:40, no result, no region/season/actor projection; nested outputs detached"
+        },
+        {
+          "case": "draft_read_panel_and_scale",
+          "result": "passed",
+          "notes": "report r2 + 200% presentation state preserves actual game/draft; preview09:00"
+        },
+        {
+          "case": "confirmed_current_observation_and_result",
+          "result": "passed",
+          "notes": "current09:00, observation08:40, receipt09:00; thirst/sleep wording preserved"
+        },
+        {
+          "case": "receipt_reread_duplicate_confirm_cancel_and_presentation_reset",
+          "result": "passed",
+          "notes": "public view unchanged after reread/duplicate; actual cancel preserves world; unrelated events rejected; UI reset restores panel/selection and preserves200%"
+        }
+      ],
+      "adapter_review": {
+        "method": "pure actual event adapter executed; DOM dispatcher read only, not invoked",
+        "allowedEvents": [
+          "restDraft",
+          "cancel",
+          "confirm",
+          "readReceipt"
+        ],
+        "modelScreenRemains": "L",
+        "readPanelAndScale": "only UI presentation state; open history direct does not require a new world event",
+        "focus": "authored targets exist in intended source branches; actual focus movement not verified"
+      },
+      "passed": true
+    },
+    "sourceAfterPureChecks": {
+      "finalHtmlSha256": "e519e559f4f2afc767e8b8a9af1e047b1aeb5f1eba45a51d5b8d7c91e023c590",
+      "onlyLaterChange": "renderReading adds conditional draft reminder and native #action-heading anchor",
+      "pureFunctionsChanged": false,
+      "pureCasesRepeatedAfterPresentationOnlyChange": false,
+      "finalSourceChecks": [
+        "JavaScript syntax via node --check",
+        "conditional reminder and anchor target source inspection"
+      ],
+      "renderFunctionExecuted": false
+    },
+    "sourceReview": {
+      "originalModelIdentity": "passed",
+      "javascriptSyntax": "passed",
+      "duplicateStaticHtmlIds": 0,
+      "informationHierarchyAndGameCopy": "reviewed",
+      "inputDispatcherAndFocusTargets": "source_only",
+      "importantContractErrorFound": false,
+      "scopeIsFullAcceptance": false
+    },
+    "countsNotCombinedIntoUiTests": true,
+    "browserExecutions": 0,
+    "domExecutions": 0,
+    "renderExecutions": 0,
+    "htmlScreenshots": 0,
+    "windowsDeviceSessions": 0,
+    "macosDeviceSessions": 0,
+    "participants": 0,
+    "previousBrowserRestriction": "not retried or bypassed",
+    "oldVd02BrowserChecksApplyHere": false,
+    "plannedVd03ConditionsExecutedHere": false,
+    "productCiValidatesThisHtml": false,
+    "existingEvaluationSheetModified": false
+  },
+  "plannedUserReview": {
+    "status": "prepared_not_executed",
+    "participantObservations": [],
+    "tasks": [
+      "Distinguish current place/time and observation time.",
+      "Read state/reports while keeping the rest draft and explain what has executed.",
+      "Cancel review and check unchanged time/resources/result count.",
+      "Confirm a new review and distinguish changed state from unmet needs.",
+      "Reread observation/results and distinguish past timestamps from current time.",
+      "Follow the same path with keyboard and larger text; inspect focus/return/visibility."
+    ]
+  },
+  "nextWork": {
+    "screen": "I",
+    "focus": "actual items/grid/detail/placement draft",
+    "reuse": [
+      "R10 original inventory contract",
+      "VD02 inventory comparison",
+      "DL01 action/read/return patterns"
+    ],
+    "r11DirectionSelection": "pending explicit user choice; working UI-A remains provisional",
+    "broaderGeneralResearchRequiredFirst": false
+  },
+  "evidenceReferences": [
+    {
+      "path": "docs/257-r10-functional-ui-prd.md",
+      "role": "functional ownership and requirements"
+    },
+    {
+      "path": "docs/258-r11-design-direction-and-style-taxonomy-study.md",
+      "role": "independent UI/art axes and selection boundary"
+    },
+    {
+      "path": "docs/268-r11-state-action-result-style-comparison.md",
+      "role": "original WF02 model and state/action/result meaning"
+    },
+    {
+      "path": "docs/269-r11-design-direction-comparison-and-evaluation-plan.md",
+      "role": "direction comparison and untouched empty evaluation record"
+    },
+    {
+      "path": "docs/270-desktop-ui-research-closure-and-platform-scope.md",
+      "role": "desktop scope and closed additional research"
+    }
+  ]
+}

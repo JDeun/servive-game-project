@@ -1,5 +1,7 @@
 # R11 동일 상황 UI 스타일 비교판
 
+**연결된 상세 화면 가안:** [R10 DL01 현재 장소](../r10-desktop/current-place.html) · [설계271](../../271-r10-desktop-current-place-detailed-design.md) · [검토 안내](../r10-desktop/README.md). Windows·macOS의 현재 장소 판단·휴식 흐름을 A+Balanced/UI-A 임시 기준으로 구체화했다. 이 파일은 아래 다섯 스타일 비교판을 대체하거나 UI-A/미술의 최종 선택을 기록하지 않는다. 실제 사용자 평가·브라우저 검증 결과도 추가하지 않았다.
+
 **현행 대상 플랫폼 (2026-12-06):** Windows·macOS 데스크톱. [270 추가조사 결론](../../270-desktop-ui-research-closure-and-platform-scope.md)의 입력·배율·접근성 보충을 이후 검토에 적용한다. 모바일 전용 UI·터치 비교는 이번 범위에서 제외한다. 작은 데스크톱 창·큰 글자 검토는 유지하며, 기존 HTML/이미지/평가 기록표와 과거 검사 수치는 변경하지 않는다.
 
 [연구 기준258](../../258-r11-design-direction-and-style-taxonomy-study.md) · [R11 #13](https://github.com/JDeun/servive-game-project/issues/13)
