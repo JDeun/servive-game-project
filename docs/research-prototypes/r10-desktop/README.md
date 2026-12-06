@@ -1,8 +1,10 @@
 # R10 데스크톱 상세 화면 설계 가안
 
-**접촉 선택 보완 우선:** [277](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md) · [범위 대조](../../research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json). 협박·강탈·기만·정보 은폐는 기존 연구 범위이며 DC01의 협력적 교환 표본만으로 대표되지 않는다. 대화 중심의 선택 문구·알려진 조건·발화/반응/실제 결과를 먼저 보완한 뒤 K 상세화로 이어간다. 아래 HTML은 그대로이며 새 선택이 이미 동작한다는 뜻이 아니다.
+**접촉 선택 대표 상황 가안:** [DC02 HTML](contact-choices.html) · [다섯 상황 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [설계·근거 장부](../../research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json). 물자 갈등·재고 공개·정보 기만·상대 강압·약속 변화의 다섯 독립 상황과 11개 작성 조건을 추가했다. 발화/행동의 검토, 상대 반응과 실제 결과를 구별하는 새 연구 모형이며 기존 DC01·원본 모형을 변경하지 않았다. 다음은 개인 상태 K 상세화다. 실제 브라우저·실기기·참가자 검증은 미실행이다.
 
-2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md)
+**접촉 선택 범위 보완 이력:** [277](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md) · [범위 대조](../../research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json). 협박·강탈·기만·정보 은폐는 기존 연구 범위이며 DC01의 협력적 교환 표본만으로 대표되지 않는다. 대화 중심의 선택 문구·알려진 조건·발화/반응/실제 결과를 먼저 보완한 뒤 K 상세화로 이어간다. 277 작성 당시에는 새 HTML 행동이 없었으며, 현재의 새 독립 가안은 위 DC02로 연결한다.
+
+2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md) · [접촉 선택 설계278](../../278-r10-contact-choice-scenarios-and-interface.md)
 
 | 시안 | 파일 | 범위 |
 |---|---|---|
@@ -11,10 +13,27 @@
 | DM01 지도·이동 | [map-movement.html](map-movement.html) | 목적지·경로 검토, 관련 기록, 실제 출발·진행·중단·도착 |
 | DN01 통신·정보 | [communications-information.html](communications-information.html) | 받은 기록·원문/정정 비교, 정책 초안/확정과 별도 청취·실제 결과 |
 | DC01 인물·접촉 | [people-contact.html](people-contact.html) | 현재/마지막 접촉, 제안·상대 동의·실제 인계, 사전 작성 대화 검토 |
+| DC02 접촉 선택 | [contact-choices.html](contact-choices.html) | 다섯 상황의 협상·기만·강압·비동의 취득, 상대 반응과 실제 결과 |
 
-다섯 파일은 독립 고정 상황이다. 같은 활성 회차를 공유하는 게임 화면 연결이나 저장 복원을 구현한 것은 아니다. A+Balanced/UI-A 임시 기준과 U21을 유지하며 최종 UI·미술 선택은 열려 있다.
+여섯 파일은 독립 고정 상황이다. DC02 안의 다섯 상황도 서로 활성 상태를 공유하지 않는다. 같은 활성 회차를 공유하는 게임 화면 연결이나 저장 복원을 구현한 것은 아니다. A+Balanced/UI-A 임시 기준과 U21을 유지하며 최종 UI·미술 선택은 열려 있다.
 
 지도 표현 수준은 [274](../../274-r10-map-representation-scope.md)에 정리했다. DM01의 카드 개요는 기능 검토 표본이며, 실제 도로·건물의 공간 관계를 읽는 2D 생활권 지도를 후속 표현으로 권한다. OSM 기본 원천은 기존 결정이고, 초기 공개 범위·축척·카메라·정밀도와 최종 UI/미술은 열린 항목이다.
+
+## DC02 — 접촉 선택 대표 상황
+
+[contact-choices.html](contact-choices.html)은 물자 갈등·자기 재고 공개·정보 전달과 기만·상대의 강압·약속 변화의 다섯 상황을 새 독립 순수 모형으로 작성한 단일 HTML이다. CC01~04는 각 A/B, CC05는 A/B/C로 총 11개 작성 조건이다. 조건은 성공 확률이나 자동 난이도 조정이 아니며, 서로 다른 작성 반응과 공개 전제를 비교한다.
+
+[상세 설계278](../../278-r10-contact-choice-scenarios-and-interface.md) · [설계·근거 장부](../../research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json)
+
+### DC02 검토 순서
+
+1. 외곽 연구 도구에서 상황과 조건을 고르고 **선택한 상황 새로 열기**를 누른다. 후보를 바꾸기만 해서는 현재 대화·자산·약속이 바뀌지 않는다.
+2. 시작 상황, 마지막 접촉과 최근 실제 발화, 자신의 실제 물품과 근거를 읽는다. 상대 전체 재고·숨은 믿음·세계 정답은 본문에 표시하지 않는다.
+3. 전체 문장 선택의 **말하기**와 물품·위협·물리 행동의 **검토 열기**를 구별한다. 읽기·검토·취소는 0분이며 실제 발화/확정 행동의 작성 시간 비용을 별도로 읽는다.
+4. 발화/행동 뒤 상대의 말과 실제 행동, 자산·피해·권리·정보·약속 기록을 비교한다. 응답이나 동의만으로 실제 물품 이전이 일어난 것으로 읽지 않는다.
+5. 다른 작성 조건을 **새로 열어** 비교한다. 이것은 별도 연구 상태 초기화이며 작중 취소·되감기·공유 저장이 아니다.
+
+100/125/150/200% 글자 배율과 좁은 데스크톱 창을 위한 소스 규격을 포함한다. 실제 렌더·초점·키보드·보조공학·Windows/macOS 실기기·사용자 검증은 미실행이다. 구체적인 순수 경로/소스 검토 결과와 남은 범위는278과 장부에 기록한다.
 
 ## DC01 — 인물·접촉
 

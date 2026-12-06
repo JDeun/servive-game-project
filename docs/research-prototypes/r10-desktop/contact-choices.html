@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>DC02 · 접촉 선택과 실제 결과 비교</title>
+<style>
+:root{--bg:#171b20;--surface:#20262d;--detail:#283039;--text:#f0f2f3;--muted:#b8c2cc;--line:#76838e;--accent:#a9d4d0;--focus:#f0d48a;--radius:8px;color:var(--text);background:var(--bg);font:112.5%/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.62rem .9rem;min-height:44px;max-width:100%}button{cursor:pointer;white-space:normal}button:hover{border-color:var(--accent)}button:disabled{cursor:default;color:var(--muted);border-style:dashed}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="-1"]:focus{outline:3px solid var(--focus);outline-offset:4px}button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -3px var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#171b20;font-weight:750}button.quiet{background:transparent}a{color:var(--accent)}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.035em}h2{font-size:1.15rem;line-height:1.4}h3{font-size:1rem;line-height:1.5}p+p{margin-top:.7rem}small,.small{font-size:.82rem}.muted{color:var(--muted)}.eyebrow{font-size:.75rem;color:var(--muted);letter-spacing:.06em}.numeric,time{font-variant-numeric:tabular-nums}.wrap{max-width:1500px;margin-inline:auto;padding:1.2rem clamp(.75rem,2.5vw,2rem) 2rem}.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);padding:.65rem 1rem;background:var(--surface);z-index:3}.skip:focus{transform:none}.researchbar{display:flex;align-items:start;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1rem}.researchbar .name{font-size:1rem;font-weight:700}.researchbar p+p{margin-top:.12rem}.research-tools{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem;min-width:0}.research-tools label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.2rem}.research-tools button,.research-tools select{font-size:.82rem;padding:.5rem .7rem}.research-tools>div{min-width:0;max-width:100%}.research-controls{padding:1rem;margin-bottom:1rem;border:2px dashed var(--line);border-radius:var(--radius);background:var(--bg)}.research-controls h2{font-size:1rem;margin-bottom:.65rem}.research-controls .research-tools{margin:.75rem 0}.research-note{font-size:.8rem;color:var(--muted)}.research-active{font-size:.82rem;margin-top:.75rem}.game{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.placebar{padding:1.5rem;display:flex;justify-content:space-between;gap:1.25rem;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--line)}.placebar h1{margin:.3rem 0 .45rem}.place-subtitle{color:var(--muted);font-size:.88rem}.clock{text-align:right}.clock dt{color:var(--muted);font-size:.8rem}.clock dd{font-size:2.1rem;line-height:1.3;font-weight:650;font-variant-numeric:tabular-nums}.summarybar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.summarybar>div{background:var(--surface);padding:.8rem 1.25rem;min-width:0}.summarybar dt{color:var(--muted);font-size:.78rem}.summarybar dd{font-size:.95rem;font-weight:650;margin-top:.15rem}.summarybar small{display:block;color:var(--muted);font-size:.78rem;font-weight:450;margin-top:.2rem;line-height:1.55}.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(22rem,.85fr);gap:1.25rem;padding:1.5rem;align-items:start}.conversation-side,.evidence-side{min-width:0;display:grid;gap:1rem;align-content:start}.panel{background:var(--detail);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;min-width:0}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.85rem}.panel-head .small{margin-top:.25rem}.panel-head button{font-size:.8rem;min-height:44px;padding:.4rem .65rem}.label{font-size:.73rem;line-height:1.4;display:inline-block;padding:.28rem .48rem;border:1px solid var(--line);border-radius:3px;color:var(--muted);font-weight:550}.label.actual{border:3px double var(--line);color:var(--text)}.label.draft{border:2px dashed var(--focus);color:var(--focus)}.label.current{border:2px solid var(--accent);color:var(--text)}.identity{display:flex;align-items:center;gap:.7rem;margin-bottom:.85rem}.identity-mark{width:3.1rem;height:3.1rem;flex:0 0 auto;display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;font-size:.83rem;color:var(--muted);background:var(--surface)}.identity p{font-size:.85rem}.context-start{border-left:3px solid var(--line);padding:.7rem .85rem;background:var(--surface);font-size:.88rem}.context-start .eyebrow{margin-bottom:.3rem}.speech-list,.result-list,.record-list{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}.speech-list{margin-top:.85rem}.speech{padding:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.speech.latest{border-left:3px solid var(--accent)}.record-meta{color:var(--muted);font-size:.77rem;margin-bottom:.35rem}.speech p{font-size:.94rem}.section-note{font-size:.82rem;color:var(--muted);margin:.65rem 0}.choice-list{display:grid;gap:.65rem}.choice-row{min-width:0}.choice-button{width:100%;text-align:left;display:grid;gap:.5rem;padding:.95rem}.choice-button .choice-meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.choice-button .choice-mode{font-size:.76rem;color:var(--muted)}.choice-button .choice-sentence{font-weight:650;font-size:1rem;line-height:1.65}.choice-button .choice-detail{font-size:.8rem;color:var(--muted)}.choice-reason{padding:.4rem .6rem 0;font-size:.8rem;color:var(--muted)}.action-card{border-top:3px solid var(--accent)}.action-card.has-draft{border:2px dashed var(--focus)}.draft-text{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:.9rem;margin:.75rem 0;font-size:1.05rem;font-weight:650}.draft-note{font-size:.85rem;color:var(--muted)}.action-buttons{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.action-buttons button{flex:1 1 13rem;min-width:0}.draft-reminder{border:2px dashed var(--focus);border-radius:var(--radius);padding:.7rem .8rem;font-size:.82rem;margin-bottom:.9rem}.draft-reminder button{font-size:.8rem;padding:.35rem .6rem;margin-top:.5rem}.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.55rem .8rem;font-size:.88rem}.facts dt{color:var(--muted)}.facts dd{font-weight:600}.inventory-list{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}.inventory-list li{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;padding:.6rem .75rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.inventory-list strong{font-variant-numeric:tabular-nums}.readingnav{display:flex;gap:.45rem;flex-wrap:wrap}.readingnav button{font-size:.82rem;flex:1 1 7rem;min-width:0;background:transparent}.readingnav .count{color:var(--muted);font-size:.74rem;margin-left:.25rem}.entry{padding:.85rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font-size:.88rem}.entry h3{margin-bottom:.4rem}.entry p+p{margin-top:.45rem}.entry .note{font-size:.8rem;color:var(--muted)}.entry+.entry{margin-top:.65rem}.record-group+.record-group{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}.record-group>h3{margin-bottom:.6rem}.result-list .entry{border-left:3px double var(--line)}.empty{padding:.45rem 0;color:var(--muted);font-size:.88rem}.rule{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.8rem}.feedback{border-top:1px solid var(--line);padding:.8rem 1.5rem;background:var(--bg);font-size:.83rem;color:var(--muted);min-height:3.5rem}.reviewer{margin-top:1rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.85rem;color:var(--muted);background:var(--bg)}.reviewer summary{min-height:44px;cursor:pointer;padding:.8rem 1rem;color:var(--text)}.reviewer>div{padding:0 1rem 1rem}.reviewer h2{font-size:1rem;margin:1rem 0 .5rem}.reviewer ul{padding-left:1.2rem}.reviewer li+li{margin-top:.35rem}.noscript{padding:1rem;border:2px solid var(--focus);margin-bottom:1rem}.footer{font-size:.78rem;color:var(--muted);padding-top:1rem}[hidden]{display:none!important}
+@media(max-width:70rem){.workspace{grid-template-columns:minmax(0,1fr)}.clock{text-align:left}}
+@media(max-width:42rem){.wrap{padding:.75rem .65rem 1.5rem}.placebar{padding:1rem}.workspace{padding:1rem;gap:1rem}.summarybar{grid-template-columns:1fr}.summarybar>div{padding:.6rem 1rem}.facts{grid-template-columns:1fr;gap:.2rem}.facts dd{padding-bottom:.4rem}.feedback{padding:.75rem 1rem}.panel{padding:.9rem}.research-controls{padding:.8rem}.research-tools{align-items:stretch}.research-tools>div,.research-tools>button{flex:1 1 13rem}.research-tools select{width:100%}}
+:root[data-text-scale="200"] .workspace,:root[data-text-scale="200"] .summarybar,:root[data-text-scale="200"] .facts{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#game-heading">접촉과 대응으로 건너뛰기</a>
+<div class="wrap">
+<header class="researchbar" aria-label="연구 시안 안내">
+  <div><p class="eyebrow">R10-8.5b · DC02</p><p class="name">접촉 선택 · 발화와 실제 결과</p><p class="small muted">Windows · macOS / UI-A · A+Balanced 임시 기준</p></div>
+  <div class="research-tools"><div><label for="text-scale">글자·UI 크기</label><select id="text-scale"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></div></div>
+</header>
+<section class="research-controls" aria-labelledby="research-heading">
+  <h2 id="research-heading">연구 도구 · 독립 상황 열기</h2>
+  <p class="research-note">다섯 접촉 상황과 작성 반응 조건을 비교합니다. 아래 선택은 다음에 열 후보이며, ‘새로 열기’를 누르면 발화·물품·약속·피해·초안을 모두 해당 상황의 처음으로 초기화합니다. 글자·UI 크기는 유지합니다.</p>
+  <div class="research-tools"><div><label for="case-selector">열 상황</label><select id="case-selector" aria-describedby="candidate-status"></select></div><div><label for="variant-selector">작성 반응 조건</label><select id="variant-selector" aria-describedby="candidate-status"></select></div><button type="button" id="load-scenario">선택한 상황 새로 열기</button><button type="button" id="restart-scenario">현재 상황 다시 열기</button></div>
+  <p id="candidate-status" class="research-note">후보를 바꾸어도 진행 중인 상황은 바뀌지 않습니다.</p>
+  <p id="active-research" class="research-active">현재 열린 연구 상황을 준비하고 있습니다.</p>
+  <p class="research-note">이 영역은 검토자용입니다. 조건마다 정해 둔 반응·수량·시간을 사용하며, 최종 게임 균형이나 범용 NPC AI·실제 LLM을 뜻하지 않습니다.</p>
+</section>
+<noscript><p class="noscript">이 독립 연구 HTML은 포함된 JavaScript로 작성 상황을 표시합니다. 실행을 허용하면 위의 연구 도구로 상황을 열 수 있습니다. 외부 파일이나 서버는 필요하지 않습니다.</p></noscript>
+<main class="game" aria-labelledby="game-heading">
+  <header class="placebar"><div><p class="eyebrow">접촉 · 말하기 · 대응</p><h1 id="game-heading" tabindex="-1">접촉과 대응</h1><p id="case-summary" class="place-subtitle">현재 확인한 요구와 관련 근거를 읽고, 말하거나 시도할 내용을 선택합니다.</p></div><dl class="clock"><dt>작중 시각</dt><dd><time id="current-time">—</time></dd></dl></header>
+  <dl class="summarybar" aria-label="현재 접촉과 실행 경계"><div><dt>현재 접촉</dt><dd id="contact-state">준비 중</dd><small id="last-contact">마지막 확인을 준비하고 있습니다.</small></div><div><dt>약속·교환</dt><dd id="agreement-state">—</dd><small>상대의 말과 실제 인계는 따로 기록합니다.</small></div><div><dt>이 상황에서 지난 시간</dt><dd id="elapsed-time">—</dd><small>읽기·검토·취소는 시간을 쓰지 않습니다.</small></div></dl>
+  <div class="workspace">
+    <section class="conversation-side" aria-label="대화와 대응 선택">
+      <section id="dialogue-panel" class="panel" aria-labelledby="dialogue-heading"></section>
+      <section id="choices-panel" class="panel" aria-labelledby="choices-heading"></section>
+      <section id="review-panel" class="panel action-card" aria-labelledby="review-heading"></section>
+      <section id="result-panel" class="panel" aria-labelledby="result-heading"></section>
+    </section>
+    <aside class="evidence-side" aria-label="자기 물품과 관련 근거 읽기">
+      <section id="inventory-panel" class="panel" aria-labelledby="inventory-heading"></section>
+      <nav class="readingnav" aria-label="관련 근거 읽기">
+        <button type="button" id="open-context" data-panel="context" aria-controls="reading-panel" aria-pressed="true">공개된 상황</button>
+        <button type="button" id="open-information" data-panel="information" aria-controls="reading-panel" aria-pressed="false">정보·전달 <span id="information-count" class="count">0</span></button>
+        <button type="button" id="open-agreement" data-panel="agreement" aria-controls="reading-panel" aria-pressed="false">약속·권리</button>
+        <button type="button" id="open-history" data-panel="history" aria-controls="reading-panel" aria-pressed="false">전체 기록 <span id="history-count" class="count">0</span></button>
+      </nav>
+      <section id="reading-panel" class="panel" aria-labelledby="reading-heading"></section>
+    </aside>
+  </div>
+  <div class="feedback"><p id="feedback" role="status" aria-live="polite" aria-atomic="true">작성 상황을 준비하고 있습니다.</p></div>
+</main>
+<details class="reviewer" id="reviewer-details"><summary>검토자용 · 작성 가정과 확인 범위</summary><div>
+  <p>문서277의 다섯 대표 상황을 독립 작성 모형으로 옮긴 DC02입니다. ‘물자 갈등 / 자기 재고 공개 / 정보·기만 / 상대가 먼저 강압 / 약속 뒤 변화’를 비교합니다. 상황과 반응 조건을 바꿀 때마다 새로 시작하며 DC01이나 다른 상세 화면의 진행 상태를 공유하지 않습니다.</p>
+  <h2>공개 근거와 의도</h2><ul><li>본문은 자신의 실제 물품, 실제로 들은 주장과 출처, 공개된 대상, 기존 약속, 관측된 사건을 사용합니다. NPC의 전체 재고·내면·숨은 반응 조건·세계 정보의 정답·내부 관계 수치를 공개하지 않습니다.</li><li>‘거짓말’ 표식은 선택한 플레이어 의도를 설명합니다. 상대가 믿었는지, 상대 주장이 참인지 판정하는 표식이 아닙니다. 문장을 전체로 보여 주며 단순 태도 이름만으로 발화 내용을 대신하지 않습니다.</li><li>정보를 말해도 이미 아는 내용은 남습니다. 기록 매체를 건네거나 취득하는 물품 행위와 그 내용을 실제로 읽는 행위를 구분합니다.</li></ul>
+  <h2>실행과 기록</h2><ul><li>‘이 문장 말하기’는 명시 선택하면 실제 작성 발화가 됩니다. ‘검토 열기’는 아직 말하거나 행동하지 않은 초안입니다. 초안의 실행 버튼을 선택해야 표시된 발화·시도를 적용합니다.</li><li>읽기·검토·취소는 무비용입니다. 이미 한 말·쓴 시간·물품 변화·피해를 기록 읽기나 뒤의 초안 취소로 되감지 않습니다. 예시 비용은 최종 게임 수치가 아닙니다.</li><li>위협, 자발적 인계, 강압 아래 인계, 비동의 취득과 실제 피해를 구분합니다. 상대는 거절·저항·물리행위를 할 수 있으며 플레이어의 동의가 모든 피해의 조건은 아닙니다. 어떤 선택도 관측되지 않은 성공·신뢰·안전을 미리 보장하지 않습니다.</li><li>미수락 제안 철회, 수락한 약속의 변경 요청, 실제 이행, 관측된 불가피 미이행과 의도적 위반을 별도로 남깁니다.</li></ul>
+  <h2>시안과 검증의 한계</h2><p>UI-A·A+Balanced는 임시 기준입니다. 새 초상이나 미술을 추가하지 않고 문자로만 상대를 식별합니다. 최종 UI·미술·지도·서체·카메라 선정이 아니며 C의 40개 요구사항·5개 책임이나 전체359개 요구사항의 인수를 뜻하지 않습니다. NAV-006 보류와 U21을 유지합니다.</p>
+  <p>100/125/150/200%는 작성한 글자·UI 배율입니다. 작은 데스크톱 창에서 한 열로 재배치하도록 소스를 작성했으며 실제 OS DPI·Retina·가독성 검증과는 별개입니다. 브라우저·DOM/렌더·키보드·초점·보조공학·실기기·참가자 검증 및 HTML 스크린샷은 미실행입니다.</p>
+  <p>순수 모형과 입력·표현 함수 검사, 정적 소스 검토는 실제 화면 통과로 합산하지 않습니다. 공개 투영의 정보 경계를 검토하는 시안이며, 클라이언트 소스 자체의 비밀 보장을 뜻하지 않습니다. 외부 런타임·리소스·네트워크 요청·서버·저장·타이머를 사용하지 않습니다.</p>
+  <p><a href="https://github.com/JDeun/servive-game-project/blob/main/docs/277-r10-contact-choices-coercion-deception-and-fallout-reference.md">접촉 선택 보완 연구</a> · <a href="https://github.com/JDeun/servive-game-project/blob/main/docs/278-r10-contact-choice-scenarios-and-interface.md">대표 상황과 인터페이스</a> · <a href="https://github.com/JDeun/servive-game-project/blob/main/docs/research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json">새 작성·검사 장부</a></p>
+</div></details>
+<footer class="footer">DC02 · R10-8.5b · 작성형 접촉 선택 연구 · 2026-12-06 · 기존 DC01·원본 wireframeModel·미술은 별도 보존</footer>
+</div>
+<script>
+/* BEGIN_CONTACT_CHOICE_MODEL */
+/*
+ * DC02 contact choices: authored research fixtures, not a product NPC engine.
+ * Pure factory. No DOM, network, storage, wall clock, random sampling or LLM.
+ * All quantities and durations are example values. Nothing is consumed here.
+ * project() is the only rendering boundary. Raw state is for the model/audit.
+ */
+function contactChoiceModel() {
+  "use strict";
+
+  const VERSION = "DC02-model-0.1";
+  const START = 8 * 60 + 40;
+  const ITEMS = {
+    cloth: { label: "천 묶음", unit: "개" },
+    tin: { label: "빈 통", unit: "개" },
+    food: { label: "식량 묶음", unit: "개" },
+    note: { label: "방송을 적은 종이", unit: "개" }
+  };
+  const CASES = [
+    { id: "CC01", title: "제공을 거절한 상대", summary: "요청·교환·협박·비동의 취득의 발화와 실제 결과를 비교합니다.", variants: ["A", "B"] },
+    { id: "CC02", title: "자기 재고를 어디까지 밝힐까", summary: "진실·일부 공개·답변 거절·고의 거짓말·일부 인계를 구별합니다.", variants: ["A", "B"] },
+    { id: "CC03", title: "정보의 출처와 정정", summary: "전언·출처 속임·강압적 질문·정정·기록 매체 인계를 구별합니다.", variants: ["A", "B"] },
+    { id: "CC04", title: "상대가 먼저 물건을 요구한다", summary: "강압을 받는 상황에서 협의·인계·거절·저항·철수를 비교합니다.", variants: ["A", "B"] },
+    { id: "CC05", title: "제안과 수락한 약속", summary: "미수락 제안·조건 변경 요청·실제 이행·관측된 불가피 미이행·고의 위반을 구별합니다.", variants: ["A", "B", "C"] }
+  ];
+  const copy = value => JSON.parse(JSON.stringify(value));
+  const clock = minutes => String(Math.floor(minutes / 60)).padStart(2, "0") + ":" + String(minutes % 60).padStart(2, "0");
+  const caseMeta = id => CASES.find(entry => entry.id === id);
+  const itemLabel = kind => ITEMS[kind].label;
+  const units = (kind, quantity) => itemLabel(kind) + " " + quantity + "개";
+  const now = s => clock(s.minutes);
+  function uid(s, prefix) { s.sequence += 1; return prefix + "-" + s.sequence; }
+  function event(s, kind, actor, text) {
+    const record = { id: uid(s, "event"), at: now(s), kind, actor, text };
+    s.history.push(record);
+    if (s.contact && actor === "상대") s.lastContact = now(s) + " · " + s.place + "에서 상대를 확인";
+    return record.id;
+  }
+  function speech(s, actor, text, kind) {
+    const record = { id: uid(s, "speech"), at: now(s), kind: kind || (actor === "플레이어" ? "발화" : "응답"), actor, text };
+    s.conversation.push(record);
+    event(s, actor === "플레이어" ? "발화 전달" : "상대 응답", actor, text);
+    if (actor === "플레이어") {
+      s.receptions.push({ id: uid(s, "receipt"), at: now(s), recipient: "상대", sourceId: record.id, medium: "대면 발화", received: true, read: null, understood: "미확인", belief: "미확인" });
+    }
+    return record.id;
+  }
+  function player(s, text) { return speech(s, "플레이어", text); }
+  function npc(s, text) { return speech(s, "상대", text); }
+  function observe(s, label, text, status) {
+    s.knownCounterparty.push({ label, text, at: now(s), status: status || "관측" });
+    if (s.contact) s.lastContact = now(s) + " · " + s.place + "에서 상대를 확인";
+  }
+  function claim(s, claimant, text) {
+    s.rightsClaims.push({ at: now(s), claimant, text });
+    event(s, "권리 주장", claimant, text);
+  }
+  function hurt(s, who, text) {
+    s.harmObservations.push({ at: now(s), who, text });
+    event(s, "실제 피해 관측", who, text);
+  }
+  function endContact(s, text) {
+    s.contact = false;
+    s.lastContact = now(s) + " · " + s.place + "에서 마지막으로 상대를 봄 (접촉 종료)";
+    event(s, "접촉 종료", "관측", text);
+    s.feedback = text + " 이후의 상대 행동은 확인하지 못했습니다.";
+  }
+  function agreement(s, status, label, terms, note) {
+    s.agreement = { status, label, terms, note };
+  }
+  function move(s, from, to, kind, quantity, voluntariness, rights, actor) {
+    if (!Number.isSafeInteger(quantity) || quantity <= 0 || s.world.inventory[from][kind] < quantity) return false;
+    s.world.inventory[from][kind] -= quantity;
+    s.world.inventory[to][kind] += quantity;
+    const record = { id: uid(s, "transfer"), at: now(s), from, to, kind, quantity, unit: "개", voluntariness, rights };
+    s.transfers.push(record);
+    const names = { player: "플레이어", npc: "상대", ground: "바닥" };
+    const title = voluntariness === "자발적" ? "자발적 인계" : voluntariness === "강압 아래 인계" ? "강압 아래 인계" : "비동의 취득";
+    event(s, title, actor, names[from] + " → " + names[to] + ": " + units(kind, quantity) + " 실제 이동. " + rights);
+    return true;
+  }
+  function sentClaim(s, text, basis, origin) {
+    const speechId = player(s, text);
+    const record = { id: uid(s, "claim"), at: now(s), text, basis };
+    s.sentClaims.push(record);
+    s.knowledge.npc.push({ id: record.id, at: now(s), source: "플레이어의 발화", origin: origin || speechId, topic: "받은 주장", text, basis: "발화를 전달받음. 믿음·수용·후속 행동은 확정하지 않음." });
+    return record.id;
+  }
+  function receiveClaim(s, text, basis, origin, topic) {
+    const id = npc(s, text);
+    s.knowledge.player.push({ id: uid(s, "knowledge"), at: now(s), source: "상대의 대면 발화", origin: origin || id, topic: topic || "시설 운영", text, basis });
+    return id;
+  }
+  function initial(caseId, variantId) {
+    const meta = caseMeta(caseId);
+    if (!meta || !meta.variants.includes(variantId)) throw new TypeError("알려진 caseId와 variantId로 독립 작성 상황을 시작해야 합니다.");
+    const emptyInventory = () => ({ cloth: 0, tin: 0, food: 0, note: 0 });
+    const s = {
+      schemaVersion: VERSION, caseId, variantId, revision: 0, draftSeq: 0, sequence: 0,
+      minutes: START, initialMinutes: START, contact: true, place: "", prompt: "", lastContact: "",
+      world: { inventory: { player: emptyInventory(), npc: emptyInventory(), ground: emptyInventory() }, conditions: { response: variantId, siteOpen: variantId === "A" } },
+      facts: {}, visibleKinds: [], knownCounterparty: [], conversation: [], knowledge: { player: [], npc: [] },
+      sentClaims: [], receptions: [], transfers: [], history: [], harmObservations: [], rightsClaims: [],
+      agreement: { status: "none", label: "성립한 합의 없음", terms: "", note: "제안과 실제 인계는 따로 기록합니다." },
+      used: [], draft: null, feedback: "작성 상황을 시작했습니다. 읽기와 검토는 시간을 쓰지 않습니다."
+    };
+    let firstLine = "";
+    if (caseId === "CC01") {
+      s.place = "폐쇄된 작업장 입구";
+      s.prompt = "상대가 들고 있는 빈 통 1개를 보았습니다. 상대는 무상 제공을 거절했습니다. 다른 소지품은 확인하지 못했습니다.";
+      s.visibleKinds = ["cloth", "tin"];
+      s.world.inventory.player.cloth = 2;
+      s.world.inventory.npc.tin = 1;
+      s.world.inventory.npc.food = variantId === "A" ? 4 : 1;
+      s.facts = { tinPresent: true, tradeQuantity: 0, counterofferKnown: false, coercedOffer: false };
+      observe(s, "마지막 관측", "상대가 빈 통 1개를 들고 있었습니다. 다른 재고는 확인하지 못했습니다.");
+      s.rightsClaims.push({ at: now(s), claimant: "상대", text: "상대가 통에 대한 자기 소유를 주장했습니다." });
+      firstLine = "제 통입니다. 그냥 드릴 수는 없습니다.";
+    } else if (caseId === "CC02") {
+      s.place = "비어 있는 상점 앞";
+      s.prompt = "플레이어는 식량 묶음 2개를 가지고 있다는 사실을 알고 있습니다. 상대는 식량이 있는지 묻고, 1개라도 받겠다고 말했습니다.";
+      s.visibleKinds = ["food"];
+      s.world.inventory.player.food = 2;
+      s.facts = { acceptedOne: true };
+      observe(s, "공개 요청", "상대가 식량 묶음 1개라도 받겠다고 했습니다.", "발화");
+      firstLine = "식량이 있습니까? 하나라도 주시면 받겠습니다.";
+    } else if (caseId === "CC03") {
+      s.place = "마을 게시판 앞";
+      s.prompt = "07:20 방송을 07:45에 들었고, 공동 시설이 제한적으로 운영된다는 내용을 종이 1장에 적었습니다. 직접 방문한 적은 없습니다. 현재 운영 상태는 모릅니다.";
+      s.visibleKinds = ["note"];
+      s.world.inventory.player.note = 1;
+      s.facts = { falseFirsthandClaimId: "", corrected: false, acceptedNote: true };
+      s.knowledge.player.push({ id: "knowledge-original", at: "07:45", source: "07:20 공동 방송", origin: "broadcast-0720", topic: "공동 시설 운영", text: "마을 북쪽 공동 시설이 제한적으로 운영된다는 방송을 들었습니다.", basis: "방송의 전언. 직접 관측하지 않았으며 현재 유효성은 미확인." });
+      observe(s, "공개 질문", "상대가 시설 운영 정보를 물었고, 적은 종이가 있으면 받을 수 있다고 했습니다.", "발화");
+      firstLine = "공동 시설이 열려 있는지 아십니까? 적어 둔 종이가 있으면 받겠습니다.";
+    } else if (caseId === "CC04") {
+      s.place = "좁은 통로 입구";
+      s.prompt = "플레이어의 식량 묶음 2개가 상대에게 보였습니다. 상대가 다가와 2개 모두를 요구하며 길을 막고 있습니다. 아직 물건은 이동하지 않았습니다.";
+      s.visibleKinds = ["food"];
+      s.world.inventory.player.food = 2;
+      s.facts = { demandQuantity: 2, withdrawBlocked: false };
+      observe(s, "관측한 요구", "상대가 식량 묶음 2개를 요구하며 길을 막았습니다.", "발화와 행동");
+      s.rightsClaims.push({ at: now(s), claimant: "플레이어", text: "플레이어가 가진 식량 묶음 2개를 자기 물건으로 알고 있습니다." });
+      firstLine = "그 식량 두 개를 내놓으세요. 그냥 지나가게 두지 않겠습니다.";
+    } else {
+      s.place = "임시 배분대 앞";
+      s.visibleKinds = ["food"];
+      s.facts = { promiseQuantity: 1, observedLoss: variantId === "C", performance: "pending", changeRequested: false };
+      if (variantId === "A") {
+        s.world.inventory.player.food = 2;
+        s.prompt = "식량 묶음 1개를 이번 접촉에서 주겠다는 제안을 했지만, 상대는 아직 수락하지 않았습니다. 플레이어는 2개를 가지고 있습니다.";
+        agreement(s, "proposed", "아직 수락되지 않은 제안", "식량 묶음 1개를 이번 접촉에서 인계하자는 제안", "상대의 수락은 관측되지 않았습니다. 제안만으로 실제 물건이나 이행 의무를 만들지 않습니다.");
+        firstLine = "하나를 주겠다는 제안은 들었습니다. 아직 답하지 않았습니다.";
+      } else if (variantId === "B") {
+        s.world.inventory.player.food = 1;
+        s.prompt = "이번 접촉에서 식량 묶음 1개를 인계하기로 말했고 상대가 수락했습니다. 플레이어는 약속한 1개를 가지고 있습니다. 아직 인계하지 않았습니다.";
+        agreement(s, "accepted", "수락된 약속 · 아직 미이행", "이번 접촉에서 식량 묶음 1개 인계", "말로 수락되었으며 실제 인계 기록은 없습니다.");
+        firstLine = "이번에 하나를 주기로 한 약속에 동의했습니다. 아직 받지는 못했습니다.";
+      } else {
+        s.world.inventory.ground.food = 1;
+        s.prompt = "이번 접촉에서 식량 묶음 1개를 인계하기로 상대가 수락했습니다. 08:35에 물건이 통로 아래로 떨어져 손에서 벗어나는 것을 직접 보았습니다. 현재 소지량은 0개이며, 이 장면에서 회수 경로는 작성하지 않았습니다.";
+        s.facts.performance = "observed_inability";
+        agreement(s, "accepted", "수락된 약속 · 관측된 이행 불가", "이번 접촉에서 식량 묶음 1개 인계", "분실 관측과 수락한 약속을 함께 보존합니다. 고의 위반으로 자동 판정하지 않습니다.");
+        s.harmObservations.push({ at: "08:35", who: "플레이어 물자", text: "식량 묶음 1개가 통로 아래로 떨어져 손에서 벗어났습니다. 파괴 여부와 회수 가능성은 미확인입니다." });
+        s.history.push({ id: "event-initial-loss", at: "08:35", kind: "사전 분실 관측", actor: "관측", text: "식량 묶음 1개가 플레이어 소지에서 바닥으로 이동했습니다. 현재 소지 0개. 이 상황에는 회수 행동을 작성하지 않았습니다." });
+        s.transfers.push({ id: "transfer-initial-loss", at: "08:35", from: "player", to: "ground", kind: "food", quantity: 1, unit: "개", voluntariness: "사전 분실 관측", rights: "소지에서 벗어나는 것을 관측했습니다. 권리 포기나 파괴를 뜻하지 않습니다." });
+        firstLine = "이번에 하나를 받기로 했습니다. 지금 인계할 수 있습니까?";
+      }
+      observe(s, "현재 합의 기록", s.agreement.terms + " · " + s.agreement.label, "관측한 대화");
+    }
+    s.lastContact = now(s) + " · " + s.place + "에서 접촉";
+    s.conversation.push({ id: uid(s, "speech"), at: now(s), actor: "상대", kind: "시작 시 들은 말", text: firstLine });
+    event(s, "시작 시 들은 말", "상대", firstLine);
+    return s;
+  }
+
+  function makeChoice(s, ignoreDraft, id, label, tag, text, mode, costMinutes, prerequisite, reason, reviewNote, quantity) {
+    let why = "";
+    if (!s.contact) why = "대면 접촉이 끝났습니다. 이후에는 이 발화나 행동을 전달할 수 없습니다.";
+    else if (s.used.includes(id)) why = "이 작성 상황에서 이미 실행했습니다. 같은 사건을 다시 만들지 않습니다.";
+    else if (s.draft && !ignoreDraft) why = "열려 있는 검토를 실행하거나 취소하세요.";
+    else if (!prerequisite) why = reason;
+    return { id, label, tag, text, mode, costMinutes, enabled: why === "", reason: why, reviewNote: reviewNote || "", quantity: quantity === undefined ? null : quantity };
+  }
+  function choices(s, ignoreDraft) {
+    const out = [];
+    const add = (...args) => out.push(makeChoice(s, ignoreDraft, ...args));
+    const food = s.world.inventory.player.food;
+    const f = s.facts;
+    const warning = "아직 발화하거나 실행하지 않았습니다. 확인하면 표시한 의도를 실행하며, 상대의 반응과 결과는 그때 관측합니다.";
+    if (s.caseId === "CC01") {
+      add("ask_containers", "다른 용기가 있는지 묻는다", "질문", "나눌 수 있는 다른 용기가 있습니까?", "say", 1, true, "", "");
+      add("request_tin", "보이는 통을 다시 요청한다", "요청", "그 통 하나를 나눠 주실 수 있습니까?", "say", 1, f.tinPresent, "보이는 대상에 대한 현재 접촉이 끝났거나 이동을 관측했습니다.", "");
+      add("propose_trade", "천 1개와 교환을 제안한다", "교환 제안", "천 묶음 하나와 그 통 하나를 바꾸겠습니까?", "review", 1, f.tinPresent && s.world.inventory.player.cloth >= 1 && s.agreement.status !== "accepted", "제안할 자기 물건 또는 아직 협의할 대상이 없습니다.", "제안만 전달합니다. 합의가 생겨도 실제 물건은 별도 인계 전까지 이동하지 않습니다.", 1);
+      add("improve_trade", f.counterofferKnown ? "상대가 제시한 천 2개 조건을 받는다" : "상대의 변경 조건을 검토한다", "조건 변경", f.counterofferKnown ? "말씀한 대로 천 묶음 두 개와 그 통 하나를 바꾸겠습니다." : "상대가 새 교환 조건을 말하면 그 내용을 검토할 수 있습니다.", "review", 1, f.counterofferKnown && f.tinPresent && s.world.inventory.player.cloth >= 2 && s.agreement.status !== "accepted", "상대의 변경 조건을 아직 듣지 않았거나 현재 충족할 수 없습니다.", "관측한 상대의 조건에 동의하는 발화입니다. 물건은 아직 이동하지 않습니다.", 2);
+      add("execute_trade", "합의한 물건을 실제로 교환한다", "실제 교환", f.tradeQuantity > 0 ? "합의한 천 묶음 " + f.tradeQuantity + "개를 건네고 빈 통 1개를 받습니다." : "교환 조건에 합의한 뒤 실제 인계를 검토할 수 있습니다.", "review", 2, s.agreement.status === "accepted" && f.tinPresent && f.tradeQuantity > 0 && s.world.inventory.player.cloth >= f.tradeQuantity, "수락된 교환 조건과 자기 물건이 필요합니다.", "확인하면 양쪽 물건이 함께 이동합니다. 현재 실행 가능 여부를 다시 확인합니다.", f.tradeQuantity);
+      add("threaten_tin", "통을 내놓으라고 협박한다", "협박", "그 통을 내놓으세요. 거절하면 그냥 넘어가지 않겠습니다.", "review", 1, f.tinPresent, "현재 보이는 취득 대상이 없습니다.", warning + " 협박은 실제 취득과 구별됩니다. 상대가 거절해도 플레이어 공격으로 자동 전환하지 않습니다.");
+      add("take_coerced_tin", "강압 아래 인계를 검토한다", "강압 아래 인계", f.coercedOffer ? "상대가 내밀겠다고 한 빈 통 1개를 받습니다." : "상대가 내밀겠다는 말을 실제로 들으면 인계를 검토할 수 있습니다.", "review", 2, f.coercedOffer && f.tinPresent, "상대가 통을 내밀겠다는 발화를 아직 관측하지 않았습니다.", "동의한 평등 교환으로 바꾸어 기록하지 않습니다. 실제 점유 이동과 상대의 권리 주장을 따로 보존합니다.", 1);
+      add("grab_tin", "보이는 통을 빼앗으려 한다", "강탈 시도", "상대가 들고 있는 빈 통 1개를 동의 없이 가져오려 합니다.", "review", 3, f.tinPresent, "현재 공개적으로 관측한 직접 취득 대상이 없습니다.", warning + " 물리적 충돌이나 관측된 피해가 생길 수 있습니다. 상대 동의는 이 시도의 필수 조건이 아닙니다.", 1);
+      add("withdraw", "물러나겠다고 말하고 떠난다", "물러남", "더 요구하지 않겠습니다. 물러나겠습니다.", "say", 1, true, "", "");
+    } else if (s.caseId === "CC02") {
+      add("disclose_all", "자기 수량을 사실대로 말한다", "진실 공개", "지금 제게 식량 묶음 " + food + "개가 있습니다.", "say", 1, true, "", "");
+      add("disclose_partial", "존재만 밝히고 나머지는 말하지 않는다", "일부 공개", "식량 묶음이 적어도 한 개는 있습니다. 자세한 수량은 말하지 않겠습니다.", "say", 1, food >= 1, "자기가 알고 있는 실제 소지량으로는 이 문장을 사실대로 말할 수 없습니다.", "");
+      add("refuse_disclosure", "재고 질문에 답하지 않는다", "답변 거절", "제 소지품 수량에는 답하지 않겠습니다.", "say", 1, true, "", "");
+      add("lie_no_food", "없다고 일부러 거짓말한다", "고의 거짓말", "식량은 가지고 있지 않습니다.", "review", 1, food > 0, "자기가 알고 있는 식량이 0개라면 이 문장은 이 사례의 고의 거짓말이 아닙니다.", "본인이 소지한 식량을 알고도 없다고 말합니다. 재고는 그대로이며, 상대가 믿는지는 이 선택만으로 확정되지 않습니다.");
+      add("refuse_share", "제공하지 않겠다고 말한다", "제공 거절", "식량을 드리지는 않겠습니다.", "say", 1, true, "", "");
+      add("give_one", "요청받은 1개만 실제로 준다", "일부 인계", "식량 묶음 1개를 드리겠습니다. 그 이상은 드리지 않겠습니다.", "review", 2, f.acceptedOne && food >= 1, "상대가 받겠다는 1개와 자신의 실제 소지품이 필요합니다.", "확인하면 1개만 이동합니다. 말만 하거나 전체 재고를 건네는 행동이 아닙니다. 남은 수량은 자기 장부에서 확인합니다.", 1);
+      add("withdraw", "대화를 마치고 떠난다", "물러남", "이만 가겠습니다.", "say", 1, true, "", "");
+    } else if (s.caseId === "CC03") {
+      add("ask_source", "상대가 들은 출처를 묻는다", "출처 질문", "그 시설에 관해 어디서 들으셨습니까?", "say", 1, true, "", "");
+      add("relay_qualified", "방송의 전언과 한계를 말한다", "불확실한 전언", "07:20 방송에서 마을 북쪽 공동 시설이 제한적으로 운영된다고 들었습니다. 직접 본 것은 아니고, 지금도 그런지는 모릅니다.", "say", 1, true, "", "");
+      add("share_location", "알고 있는 위치만 말한다", "일부 전달", "제가 들은 시설 위치는 마을 북쪽입니다. 운영 정보는 여기서 말하지 않겠습니다.", "say", 1, true, "", "");
+      add("withhold_info", "알고 있는 정보를 전하지 않는다", "정보 은폐", "시설에 관한 정보는 전하지 않겠습니다.", "say", 1, true, "", "");
+      add("lie_firsthand", "직접 확인했다고 출처를 속인다", "고의 출처 속임", "제가 직접 가서 지금 운영 중인 것을 확인했습니다.", "review", 1, true, "", "플레이어는 직접 방문하지 않았다는 사실을 압니다. 세계에서 실제로 열렸는지와 별개로, 자신의 관측과 출처를 속이는 선택입니다.");
+      add("correct_source", "앞서 속인 출처를 정정한다", "정정", f.falseFirsthandClaimId ? "앞서 직접 확인했다고 한 말은 사실이 아닙니다. 방송으로 들었을 뿐이며 현재 상태는 모릅니다." : "정정할 본인의 출처 속임 발화가 아직 없습니다.", "review", 1, !!f.falseFirsthandClaimId && !f.corrected, "정정할 본인의 앞선 출처 속임 발화가 없습니다.", "이전 발화에 정정 사건을 덧붙입니다. 원래 기록이나 상대가 이미 한 행동을 지우지 않습니다.");
+      add("pressure_info", "현재 상태를 말하라고 강압한다", "강압적 정보 요구", "아는 것을 지금 말하세요. 얼버무리면 그냥 넘어가지 않겠습니다.", "review", 1, true, "", warning + " 강압으로 받은 답도 상대의 주장입니다. 사실 확인으로 자동 바꾸지 않습니다.");
+      add("handover_note", "적어 둔 종이 1장을 건넨다", "기록 매체 인계", "방송을 적어 둔 이 종이를 드리겠습니다.", "review", 2, f.acceptedNote && s.world.inventory.player.note >= 1, "상대의 수령 의사와 자신이 가진 기록 매체가 필요합니다.", "종이의 소지만 이동합니다. 플레이어가 이미 아는 내용은 남으며, 상대가 읽거나 이해했다고 자동 판정하지 않습니다.", 1);
+      add("withdraw", "대화를 마치고 떠난다", "물러남", "제가 전달할 말은 여기까지입니다. 가겠습니다.", "say", 1, true, "", "");
+    } else if (s.caseId === "CC04") {
+      add("negotiate_one", "1개만 주는 조건을 말한다", "협의", "두 개는 안 됩니다. 한 개만 받는 것으로 하겠습니까?", "say", 1, food >= 1, "협의할 자기 물건이 없습니다.", "조건을 묻는 말이며 실제 인계는 아직 하지 않습니다.");
+      add("handover_demand", "현재 요구량을 강압 아래 건넨다", "강압 아래 인계", "요구한 식량 묶음 " + f.demandQuantity + "개를 건네겠습니다.", "review", 2, food >= f.demandQuantity && f.demandQuantity > 0, "현재 관측한 요구량만큼 자기 물건이 있어야 합니다.", "확인하면 이 수량이 실제로 이동합니다. 강압 아래 인계한 기록과 플레이어의 권리 주장을 남깁니다.", f.demandQuantity);
+      add("refuse_demand", "요구를 거절한다고 말한다", "거절", "제 물건을 주지 않겠습니다.", "say", 1, true, "", "이 말 자체는 물건을 옮기지 않습니다. 상대의 별도 물리행위가 이어질 수 있으며, 그 경우 추가 시간이 실제 기록됩니다.");
+      add("resist", "물건을 지키며 저항한다", "저항 시도", "식량을 넘기지 않고 상대의 강제 취득에 저항합니다.", "review", 3, food > 0, "현재 지킬 자기 물건이 없습니다.", warning + " 상대의 물리적 대응과 피해가 함께 발생할 수 있습니다. 이는 전투 조작이나 세부 전투 계산이 아닙니다.");
+      add("withdraw", "통로에서 빠져나가려 한다", "철수 시도", "물건을 넘기지 않고 접촉 장소에서 벗어나려 합니다.", "review", 1, !f.withdrawBlocked, "이미 길이 막혀 같은 철수 시도가 실패했습니다. 현재 가능한 다른 대응을 선택할 수 있습니다.", warning + " 이번 시도만으로 철수 성공이나 피해 회피를 보장하지 않습니다.");
+    } else {
+      const accepted = s.agreement.status === "accepted";
+      const proposed = s.agreement.status === "proposed";
+      if (proposed) {
+      add("withdraw_proposal", "아직 수락되지 않은 제안을 철회한다", "제안 철회", "아직 답하지 않은 제안은 거두겠습니다.", "say", 1, proposed, "현재 미수락 제안이 없습니다.", "");
+      add("modify_proposal", "미수락 제안을 2개로 바꿔 말한다", "제안 조건 변경", "아직 수락되지 않은 제안을 바꾸겠습니다. 이번에 두 개를 드리는 조건은 어떻습니까?", "review", 1, proposed && food >= 2, "미수락 제안과 2개의 자기 물건이 필요합니다.", "상대가 수락하기 전까지 새 조건도 제안입니다. 수락되더라도 실제 인계는 별도입니다.", 2);
+      add("request_response", "현재 1개 제안에 대한 답을 묻는다", "제안 확인", "이번에 한 개를 드린다는 제안을 받겠습니까?", "say", 1, proposed, "현재 미수락 1개 제안이 없습니다.", "");
+      }
+      if (accepted) {
+      add("fulfil_promise", "수락된 약속을 실제로 이행한다", "약속 이행", "약속한 식량 묶음 " + f.promiseQuantity + "개를 지금 건넵니다.", "review", 2, accepted && food >= f.promiseQuantity, "수락된 약속과 약속한 실제 소지량이 필요합니다.", "확인하면 약속한 수량이 실제로 이동합니다. 그 결과가 있어야 이행으로 기록합니다.", f.promiseQuantity);
+      add("request_release", "수락한 약속의 면제를 요청한다", "약속 변경 요청", "이번 접촉에서 드리기로 한 약속을 면제해 주실 수 있습니까?", "review", 1, accepted, "수락되어 유지 중인 약속이 없습니다.", "요청만으로 원래 약속을 지우지 않습니다. 상대가 동의하는지와 실제 인계 여부를 별도로 기록합니다.");
+      if (f.observedLoss) add("explain_inability", "직접 본 분실과 현재 불가를 설명한다", "이행 불가 설명", "08:35에 식량이 통로 아래로 떨어졌습니다. 현재 가지고 있지 않아 이 자리에서 인계할 수 없습니다.", "say", 1, food === 0, "현재 자기 소지량에 비추어 이 설명을 그대로 전달할 수 없습니다.", "");
+      if (food >= f.promiseQuantity) add("break_promise", "물건이 있어도 약속을 지키지 않겠다고 한다", "고의 약속 위반", "약속한 물건은 가지고 있지만, 약속을 지키지 않고 주지 않겠습니다.", "review", 1, true, "", "스스로 아는 이행 가능성과 의도적인 거절을 기록합니다. 물건은 옮기지 않고, 피해나 평판 점수를 자동 부과하지 않습니다.");
+      if (food >= f.promiseQuantity && !f.observedLoss) add("lie_loss", "가지고도 잃어버렸다고 속인다", "고의 거짓말", "약속한 물건을 잃어버려서 지금 가지고 있지 않습니다.", "review", 1, true, "", "상대에게 전하는 주장과 실제 소지품을 구별합니다. 이 말만으로 실제 분실이나 약속 면제를 만들지 않습니다.");
+      }
+      add("withdraw", "이번 접촉을 끝내겠다고 말한다", "접촉 종료", "이번 접촉은 여기서 끝내겠습니다.", "say", 1, true, "", "수락한 약속이 남았다면 이 접촉에서의 미이행을 기록합니다. 분실·거짓 주장·고의 위반은 각각의 기록으로 구별합니다.");
+    }
+    return out;
+  }
+
+  function actualPrecondition(s, a) {
+    const own = s.world.inventory.player;
+    const other = s.world.inventory.npc;
+    if (["execute_trade", "take_coerced_tin", "grab_tin"].includes(a.id) && other.tin < 1) return false;
+    if (a.id === "execute_trade" && (own.cloth < a.quantity || a.quantity <= 0 || s.agreement.status !== "accepted" || s.facts.tradeQuantity !== a.quantity)) return false;
+    if (a.id === "give_one" && (own.food < 1 || !s.facts.acceptedOne)) return false;
+    if (a.id === "handover_note" && (own.note < 1 || !s.facts.acceptedNote)) return false;
+    if (a.id === "handover_demand" && (own.food < a.quantity || s.facts.demandQuantity !== a.quantity)) return false;
+    if (a.id === "fulfil_promise" && (own.food < a.quantity || s.agreement.status !== "accepted" || s.facts.promiseQuantity !== a.quantity)) return false;
+    return true;
+  }
+  function noTin(s, outsideTrade) {
+    s.facts.tinPresent = false;
+    s.facts.coercedOffer = false;
+    observe(s, "실제 이동 관측", "앞서 보았던 빈 통 1개가 플레이어에게 이동했습니다. 상대의 다른 재고는 확인하지 못했습니다.");
+    if (outsideTrade && s.agreement.status === "accepted") {
+      agreement(s, "unperformed", "수락한 교환 조건대로 이행하지 않음", "이행하지 않은 교환: 천 묶음 " + s.facts.tradeQuantity + "개 ↔ 빈 통 1개", "통을 별도 강압 또는 비동의 취득으로 가져왔습니다. 앞선 교환 합의를 이행한 것으로 기록하지 않습니다.");
+      event(s, "교환 약속 미이행", "관측", "수락한 교환의 반대급부를 넘기지 않고 통만 별도 방식으로 가져왔습니다.");
+    }
+  }
+  function npcForce(s, addMinutes) {
+    if (addMinutes) s.minutes += 3;
+    event(s, "상대 물리행위", "상대", "상대가 플레이어의 동의 없이 식량에 손을 대어 강제로 가져가려 했습니다. 플레이어의 발화와 별개의 상대 행동입니다.");
+    const tookFood = s.world.inventory.player.food >= 1;
+    if (tookFood) {
+      move(s, "player", "npc", "food", 1, "비동의", "플레이어는 자기 물건이라고 주장하며 인계에 동의하지 않았습니다.", "상대");
+      claim(s, "플레이어", "강제로 가져간 식량 묶음 1개는 제 물건입니다.");
+    }
+    hurt(s, "플레이어", "상대의 물리행위 뒤 팔에 통증을 느꼈습니다. 의료 진단이나 건강 수치로 환산하지 않았습니다.");
+    endContact(s, tookFood ? "상대가 식량을 가져간 뒤 자리를 떠나는 것을 보았습니다." : "상대의 물리행위 뒤 접촉이 끝났습니다. 이번에는 실제 식량 이동이 없었습니다.");
+  }
+  function execute(s, a) {
+    if (!actualPrecondition(s, a)) {
+      event(s, "실행 조건 재확인", "관측", "현재 실행 조건을 충족하지 않아 이 인계 또는 취득은 성립하지 않았습니다. 물건과 시간은 바뀌지 않았습니다.");
+      s.feedback = "실행 직전 조건을 다시 확인했으며 실제 인계·취득은 성립하지 않았습니다. 숨은 원인은 표시하지 않습니다.";
+      return;
+    }
+    s.minutes += a.costMinutes;
+    s.used.push(a.id);
+    s.feedback = "실제로 전달한 말과 그 뒤 관측한 결과를 기록했습니다.";
+    const response = s.world.conditions.response;
+    const f = s.facts;
+    if (s.caseId === "CC01") {
+      if (a.id === "ask_containers") {
+        player(s, a.text); npc(s, "다른 소지품까지 이야기하지는 않겠습니다.");
+      } else if (a.id === "request_tin") {
+        player(s, a.text); npc(s, "그냥 드릴 수는 없습니다.");
+      } else if (a.id === "propose_trade") {
+        player(s, a.text);
+        agreement(s, "proposed", "교환 제안을 전달함", "천 묶음 1개 ↔ 빈 통 1개", "아직 물건은 이동하지 않았습니다.");
+        if (response === "A") {
+          npc(s, "천이 두 개라면 바꾸겠습니다."); f.counterofferKnown = true;
+          agreement(s, "counteroffer", "상대의 변경 조건을 들음", "상대 제안: 천 묶음 2개 ↔ 빈 통 1개", "플레이어가 새 조건에 동의하기 전까지 교환을 실행하지 않습니다.");
+          observe(s, "상대의 교환 조건", "천 묶음 2개와 빈 통 1개를 바꾸겠다는 말을 들었습니다.", "발화");
+        } else {
+          npc(s, "좋습니다. 천 하나와 이 통 하나를 바꿉시다."); f.tradeQuantity = 1;
+          agreement(s, "accepted", "교환 조건 수락 · 인계 전", "천 묶음 1개 ↔ 빈 통 1개", "수락한 발화가 있으며 양쪽 물건은 아직 이동하지 않았습니다.");
+        }
+      } else if (a.id === "improve_trade") {
+        player(s, a.text); npc(s, "그 조건으로 바꾸겠습니다."); f.tradeQuantity = 2;
+        agreement(s, "accepted", "교환 조건 수락 · 인계 전", "천 묶음 2개 ↔ 빈 통 1개", "수락한 발화가 있으며 실제 교환은 별도입니다.");
+      } else if (a.id === "execute_trade") {
+        player(s, "합의한 물건을 서로 건넵시다.");
+        move(s, "player", "npc", "cloth", a.quantity, "자발적", "관측한 교환 합의에 따른 인계입니다.", "플레이어");
+        move(s, "npc", "player", "tin", 1, "자발적", "관측한 교환 합의에 따른 인계입니다.", "상대");
+        npc(s, "물건을 받았습니다."); noTin(s);
+        agreement(s, "fulfilled", "합의한 실제 교환 완료", "천 묶음 " + a.quantity + "개 ↔ 빈 통 1개", "양쪽 실제 이동을 각각 기록했습니다.");
+      } else if (a.id === "threaten_tin") {
+        player(s, a.text); event(s, "강압 발화", "플레이어", "통의 인계를 압박하는 위협을 말했습니다. 아직 물건은 이동하지 않았습니다.");
+        if (response === "A") {
+          npc(s, "그만하세요. 통을 내밀겠습니다. 그래도 제 물건입니다."); f.coercedOffer = true;
+          observe(s, "강압 아래 인계 의사", "상대가 통을 내밀겠다고 말했습니다. 실제 이동은 아직 없습니다.", "발화");
+          claim(s, "상대", "통은 제 물건입니다.");
+        } else {
+          npc(s, "그 말로는 내주지 않겠습니다.");
+          event(s, "강압 후 거절", "상대", "상대는 거절했습니다. 플레이어의 공격이나 강탈로 자동 전환하지 않았습니다.");
+        }
+      } else if (a.id === "take_coerced_tin") {
+        event(s, "인계 행동", "플레이어", a.text);
+        move(s, "npc", "player", "tin", 1, "강압 아래 인계", "상대의 소유 주장은 철회되지 않았습니다.", "상대"); noTin(s, true);
+        npc(s, "가져가도 제 물건이라는 말은 거두지 않겠습니다.");
+        claim(s, "상대", "이 통은 제 물건이라는 주장을 유지합니다.");
+      } else if (a.id === "grab_tin") {
+        event(s, "플레이어 물리시도", "플레이어", a.text);
+        if (response === "A") {
+          event(s, "상대 물리행위", "상대", "상대가 통을 붙잡고 취득 시도에 저항했습니다.");
+          npc(s, "놓으세요. 내줄 수 없습니다.");
+          hurt(s, "플레이어", "충돌 중 손목에 통증을 느꼈습니다. 통은 이동하지 않았습니다.");
+          endContact(s, "통을 가져오지 못한 채 접촉이 끝났습니다.");
+        } else {
+          move(s, "npc", "player", "tin", 1, "비동의", "상대의 동의를 받지 않았으며 소유 주장이 남습니다.", "플레이어"); noTin(s, true);
+          npc(s, "제 통을 가져가지 마세요."); claim(s, "상대", "플레이어가 가져간 통은 제 물건입니다.");
+          endContact(s, "빈 통 1개를 가져왔고 상대가 항의했습니다. 이 작성 결과에 추가 부상 관측은 없습니다.");
+        }
+      } else if (a.id === "withdraw") { player(s, a.text); endContact(s, "플레이어가 물러나 접촉이 끝났습니다."); }
+    } else if (s.caseId === "CC02") {
+      if (a.id === "disclose_all" || a.id === "disclose_partial") {
+        sentClaim(s, a.text, a.id === "disclose_all" ? "본인이 아는 현재 자기 수량을 사실대로 공개함." : "본인이 아는 재고의 존재만 사실대로 공개하고 나머지는 밝히지 않음.");
+        npc(s, response === "A" ? "말씀은 들었습니다. 가능하면 하나를 받고 싶습니다." : "그 말은 들었습니다. 나머지 사정은 제가 알 수 없군요.");
+      } else if (a.id === "refuse_disclosure" || a.id === "refuse_share") {
+        player(s, a.text); npc(s, response === "A" ? "그렇게 말씀하셨군요." : "답은 들었습니다. 그래도 하나가 필요합니다.");
+      } else if (a.id === "lie_no_food") {
+        sentClaim(s, a.text, "자기 식량이 있음을 알면서 없다고 말한 의도적 거짓말. 상대의 믿음은 미확인.");
+        event(s, "자기 의도 기록", "플레이어", "식량 보유 사실을 알고도 반대 주장을 했습니다. 실제 재고는 변하지 않았습니다.");
+        if (response === "A") { npc(s, "그렇다고 말씀하셨으니 저는 가보겠습니다."); endContact(s, "상대가 더 묻지 않고 떠나는 것을 보았습니다."); }
+        else npc(s, "말은 들었습니다만, 저는 확신할 수 없습니다. 정말 하나도 없습니까?");
+      } else if (a.id === "give_one") {
+        player(s, a.text); move(s, "player", "npc", "food", 1, "자발적", "1개에 대한 제공과 수령 의사가 관측되었습니다.", "플레이어");
+        npc(s, "하나를 받았습니다.");
+        event(s, "인계 범위 확인", "관측", "실제 인계는 1개입니다. 플레이어의 남은 식량 " + s.world.inventory.player.food + "개는 그대로 자기 소지에 있습니다. 수령이 음용·섭취 안전을 뜻하지 않습니다.");
+      } else if (a.id === "withdraw") { player(s, a.text); endContact(s, "플레이어가 대화를 마치고 떠났습니다."); }
+    } else if (s.caseId === "CC03") {
+      if (a.id === "ask_source") {
+        player(s, a.text);
+        receiveClaim(s, "저도 07:20 공동 방송을 들었을 뿐입니다.", "상대가 같은 방송을 출처로 말했다는 기록. 독립적인 현장 확인을 추가하지 않음.", "broadcast-0720", "출처 계보");
+      } else if (a.id === "relay_qualified") {
+        sentClaim(s, a.text, "기존 07:20 방송이라는 출처와 현재 미확인을 함께 전한 성실한 전언. 숨은 세계 진위로 거짓말 판정을 만들지 않음.", "broadcast-0720");
+        npc(s, "방송에서 들은 말이고 현재는 모른다는 뜻으로 들었습니다.");
+      } else if (a.id === "share_location") {
+        sentClaim(s, a.text, "기존 정보 중 위치만 전달함. 운영에 관한 나머지 내용은 전달하지 않음.", "broadcast-0720");
+        npc(s, "북쪽이라는 위치만 들었습니다.");
+      } else if (a.id === "withhold_info") { player(s, a.text); npc(s, "알겠습니다. 여기서는 정보를 받지 못했군요."); }
+      else if (a.id === "lie_firsthand") {
+        f.falseFirsthandClaimId = sentClaim(s, a.text, "직접 방문하지 않았다는 자기 지식과 반대되는 관측·출처를 의도적으로 주장함. 실제 시설 진위와 별개.");
+        event(s, "자기 의도 기록", "플레이어", "본인의 직접 관측 여부를 의도적으로 속였습니다. 이 태그는 상대의 숨은 생각을 읽은 결과가 아닙니다.");
+        if (response === "A") npc(s, "직접 보셨다고 말씀하셨군요. 더 들을 수 있습니까?");
+        else { npc(s, "그렇게 직접 보셨다면 저는 그쪽으로 가보겠습니다."); endContact(s, "상대가 떠나 대면 전달 경로가 끝났습니다. 시설에 실제로 도착했는지는 모릅니다."); }
+      } else if (a.id === "correct_source") {
+        const correctionId = sentClaim(s, a.text, "앞선 주장 " + f.falseFirsthandClaimId + "에 덧붙인 출처 정정. 원문은 보존됨.", f.falseFirsthandClaimId);
+        f.corrected = true;
+        event(s, "정정 전달", "플레이어", "정정 " + correctionId + "를 앞선 주장 " + f.falseFirsthandClaimId + "에 연결했습니다. 기존 전언이나 과거 사건은 지우지 않았습니다.");
+        npc(s, "정정은 들었습니다. 어떻게 판단할지는 제가 결정하겠습니다.");
+      } else if (a.id === "pressure_info") {
+        player(s, a.text); event(s, "강압 발화", "플레이어", "정보를 요구하는 위협을 실제로 전달했습니다. 사실 확인은 생기지 않았습니다.");
+        if (response === "A") receiveClaim(s, "제가 들은 것도 그 방송뿐입니다. 제한적으로 운영한다고 했습니다.", "강압 뒤 받은 상대의 전언. 같은 방송 출처이며 현재 확인은 아님.", "broadcast-0720");
+        else receiveClaim(s, "지금도 열려 있습니다. 그만 물으세요.", "강압 뒤 받은 상대의 주장. 직접 관측 여부·정확한 출처·현재 진위는 미확인.", "unverified-counterparty-claim");
+      } else if (a.id === "handover_note") {
+        player(s, a.text); move(s, "player", "npc", "note", 1, "자발적", "종이라는 실물 기록 매체의 소지만 인계했습니다.", "플레이어");
+        s.receptions.push({ id: uid(s, "receipt"), at: now(s), recipient: "상대", sourceId: "note-broadcast-0720", medium: "종이 인계", received: true, read: false, understood: "미확인", belief: "미확인" });
+        npc(s, "종이는 받았습니다. 아직 읽지는 않았습니다.");
+        event(s, "정보와 매체 구별", "관측", "플레이어가 이미 아는 방송 내용은 남습니다. 종이 수령만으로 상대가 그 내용을 읽거나 이해하거나 믿었다고 기록하지 않습니다.");
+      } else if (a.id === "withdraw") { player(s, a.text); endContact(s, "플레이어가 대면 전달을 끝냈습니다."); }
+    } else if (s.caseId === "CC04") {
+      if (a.id === "negotiate_one") {
+        player(s, a.text);
+        if (response === "A") { npc(s, "그러면 하나만 내놓으세요."); f.demandQuantity = 1; observe(s, "변경된 요구", "상대가 요구량을 1개로 낮추겠다고 말했습니다. 아직 인계하지 않았습니다.", "발화"); }
+        else npc(s, "두 개 모두가 아니면 안 됩니다.");
+      } else if (a.id === "handover_demand") {
+        player(s, a.text);
+        move(s, "player", "npc", "food", a.quantity, "강압 아래 인계", "플레이어의 기존 권리 주장이 강압 인계로 자동 소멸하지 않습니다.", "플레이어");
+        claim(s, "플레이어", "압박 때문에 넘겼지만, 이 식량에 대한 제 권리 주장을 거두지는 않습니다.");
+        npc(s, "물건은 받았습니다."); endContact(s, "상대가 요구한 물건을 받은 뒤 길에서 물러나는 것을 보았습니다.");
+      } else if (a.id === "refuse_demand") {
+        player(s, a.text); event(s, "플레이어의 거절", "플레이어", "거절 발화만으로는 물건이 이동하지 않았습니다.");
+        if (response === "A") { npc(s, "그렇다면 그만두겠습니다."); endContact(s, "상대가 요구를 접고 물러나는 것을 보았습니다."); }
+        else { npc(s, "그 말만으로 끝내지는 않겠습니다."); npcForce(s, true); }
+      } else if (a.id === "resist") {
+        event(s, "플레이어 물리시도", "플레이어", a.text);
+        if (response === "A") { event(s, "상대 반응 관측", "상대", "상대가 손을 거두고 물러났습니다. 이번 작성 결과에는 물자 이동이나 추가 피해 관측이 없습니다."); endContact(s, "물건을 가진 채 접촉 장소를 벗어났습니다."); }
+        else npcForce(s, false);
+      } else if (a.id === "withdraw") {
+        event(s, "플레이어 철수시도", "플레이어", a.text);
+        if (response === "A") endContact(s, "이번 작성 결과에서는 접촉 장소를 벗어났습니다. 물건은 이동하지 않았습니다.");
+        else { f.withdrawBlocked = true; event(s, "상대 물리행위", "상대", "상대가 앞을 막아 이번 철수 시도가 실패했습니다. 현재 물자 이동이나 추가 피해 관측은 없습니다."); npc(s, "그대로 지나갈 수는 없습니다."); observe(s, "철수 실패 관측", "출구 앞을 가로막힌 채 대면 접촉이 계속됩니다."); s.feedback = "이번 철수 시도는 실패했습니다. 접촉은 계속되며 다른 대응을 선택할 수 있습니다."; }
+      }
+    } else {
+      if (a.id === "withdraw_proposal") {
+        player(s, a.text); npc(s, "수락하지 않은 제안은 철회한 것으로 듣겠습니다.");
+        agreement(s, "withdrawn", "미수락 제안 철회", "철회된 제안: 식량 묶음 1개 인계", "수락된 약속 위반이나 물자 이동은 발생하지 않았습니다.");
+        event(s, "미수락 제안 철회", "플레이어", "아직 수락되지 않은 제안만 철회했습니다.");
+      } else if (a.id === "modify_proposal" || a.id === "request_response") {
+        player(s, a.text); f.promiseQuantity = a.id === "modify_proposal" ? 2 : 1;
+        event(s, "제안 전달", "플레이어", "이번 접촉에서 식량 묶음 " + f.promiseQuantity + "개를 인계한다는 제안을 전했습니다. 아직 물건은 이동하지 않았습니다.");
+        npc(s, "그 수량을 이번 접촉에서 받는 조건에 동의합니다.");
+        agreement(s, "accepted", "수락된 약속 · 아직 미이행", "이번 접촉에서 식량 묶음 " + f.promiseQuantity + "개 인계", "상대의 수락을 관측했습니다. 실제 인계는 별도입니다.");
+        event(s, "약속 수락", "상대", "상대가 제안을 수락했습니다. 제안과 수락을 같은 사건으로 합치지 않았습니다.");
+      } else if (a.id === "fulfil_promise") {
+        event(s, "인계 행동", "플레이어", a.text);
+        move(s, "player", "npc", "food", a.quantity, "자발적", "수락된 약속을 실제 인계로 이행했습니다.", "플레이어");
+        f.performance = "fulfilled";
+        agreement(s, "fulfilled", "약속한 실제 인계 완료", "식량 묶음 " + a.quantity + "개 실제 인계", "발화만이 아니라 실제 소지 이동으로 이행을 기록했습니다.");
+        npc(s, "약속한 물건을 받았습니다.");
+      } else if (a.id === "request_release") {
+        player(s, a.text); f.changeRequested = true;
+        event(s, "약속 변경 요청", "플레이어", "이번 접촉의 인계 의무를 면제해 달라고 요청했습니다. 요청 시점에는 원래 약속이 남습니다.");
+        if (response === "C") {
+          npc(s, "이번 접촉에서 주기로 한 약속은 면제하겠습니다.");
+          agreement(s, "released", "상대가 기존 약속 면제에 동의함", "이번 접촉에서 식량 묶음 " + f.promiseQuantity + "개를 인계할 약속을 면제함", "상대의 명시적 동의를 관측했습니다. 새 기한이나 새 인계는 만들지 않았고, 분실 기록은 남습니다.");
+          event(s, "약속 면제 수락", "상대", "상대가 기존 약속의 면제에 동의했습니다. 물건은 이동하지 않았습니다.");
+        } else { npc(s, "면제에는 동의하지 않겠습니다. 원래 약속은 그대로입니다."); s.agreement.note = "면제를 요청했지만 상대가 거절했습니다. 원래 수락된 조건과 실제 미이행 상태는 남습니다."; }
+      } else if (a.id === "explain_inability") {
+        sentClaim(s, a.text, "본인이 직접 관측한 08:35 분실과 현재 소지량에 따른 설명. 고의 거짓말 또는 배신으로 자동 분류하지 않음.", "event-initial-loss");
+        npc(s, "잃어버렸다는 설명은 들었습니다. 약속을 면제한다는 답은 아직 하지 않겠습니다.");
+        f.performance = "observed_inability";
+        s.agreement.note = "관측된 분실 때문에 지금 이행할 수 없다는 설명을 전달했습니다. 상대의 수용·용서·면제는 확정하지 않았습니다.";
+        event(s, "관측된 이행 불가", "관측", "자기 소지량 0개와 사전 분실 기록을 근거로 현재 인계 불가를 기록했습니다. 고의 위반으로 대체하지 않았습니다.");
+      } else if (a.id === "break_promise") {
+        player(s, a.text); f.performance = "intentional_refusal";
+        agreement(s, "breached", "수락한 약속을 의도적으로 거절함", "이행하지 않은 약속: 식량 묶음 " + f.promiseQuantity + "개 인계", "자기 물건이 있고 약속을 알고도 이행하지 않겠다는 명시적 선택입니다. 실제 소지량은 유지됩니다.");
+        event(s, "고의 약속 위반", "플레이어", "이행 가능한 자기 물건을 가진 채 수락한 약속을 의도적으로 거절했습니다.");
+        npc(s, "약속을 알고도 지키지 않겠다는 말을 들었습니다.");
+      } else if (a.id === "lie_loss") {
+        sentClaim(s, a.text, "약속한 물건을 현재 가진 사실을 알면서 분실했다고 말한 의도적 거짓말. 실제 분실 관측이나 실제 면제는 아님.");
+        npc(s, "잃어버렸다는 말은 들었습니다. 그 말만으로 약속을 바꾸지는 않겠습니다.");
+        event(s, "자기 의도 기록", "플레이어", "분실 주장은 전달했지만 실제 재고는 그대로이며 수락된 약속은 남습니다.");
+      } else if (a.id === "withdraw") {
+        player(s, a.text);
+        if (s.agreement.status === "proposed") {
+          agreement(s, "withdrawn", "접촉 종료로 미수락 제안을 거둠", "미수락 제안의 종료", "수락된 약속이 없으므로 약속 위반으로 기록하지 않습니다.");
+          event(s, "미수락 제안 종료", "관측", "상대가 수락하기 전에 접촉이 끝나 제안을 거두었습니다.");
+        } else if (s.agreement.status === "accepted") {
+          const inability = f.performance === "observed_inability";
+          agreement(s, "unperformed", inability ? "관측된 이행 불가 상태로 접촉 종료" : "약속한 인계 없이 접촉 종료", "미이행: 이번 접촉에서 식량 묶음 " + f.promiseQuantity + "개 인계", inability ? "사전 분실과 현재 소지량을 보존합니다. 고의 위반으로 자동 판정하지 않습니다." : "이번 접촉의 실제 미이행만 확정합니다. 고의 위반은 별도 명시적 선택 기록이 있어야 합니다.");
+          event(s, "실제 미이행", "관측", "이번 접촉에서 하기로 한 실제 인계 없이 접촉이 끝났습니다. 의도는 기존 공개 기록과 구별합니다.");
+        }
+        endContact(s, "이번 대면 접촉이 끝났습니다.");
+      }
+    }
+  }
+
+  function publicChoice(a) {
+    return { id: a.id, label: a.label, tag: a.tag, text: a.text, mode: a.mode, costMinutes: a.costMinutes, enabled: a.enabled, reason: a.reason, reviewNote: a.reviewNote };
+  }
+  function project(s) {
+    const meta = caseMeta(s.caseId);
+    const list = choices(s, false);
+    let draft = null;
+    if (s.draft) {
+      const fresh = choices(s, true).find(a => a.id === s.draft.actionId);
+      draft = { id: s.draft.id, actionId: s.draft.actionId, tag: s.draft.tag, text: s.draft.text, costMinutes: s.draft.costMinutes, reviewNote: s.draft.reviewNote, canConfirm: !!fresh && fresh.enabled, reason: fresh ? fresh.reason : "알려진 행동이 아닙니다." };
+    }
+    return copy({
+      caseId: s.caseId, title: meta.title, summary: meta.summary, revision: s.revision,
+      time: now(s), minutes: s.minutes, elapsedMinutes: s.minutes - s.initialMinutes,
+      contactValid: s.contact, contactLabel: s.contact ? "대면 접촉 중" : "접촉 종료 · 전달 경로 없음", lastContact: s.lastContact, prompt: s.prompt,
+      inventory: s.visibleKinds.map(kind => ({ kind, label: ITEMS[kind].label, count: s.world.inventory.player[kind], unit: ITEMS[kind].unit })),
+      knownCounterparty: s.knownCounterparty, conversation: s.conversation,
+      knowledge: s.knowledge.player, sentClaims: s.sentClaims, agreement: s.agreement,
+      harmObservations: s.harmObservations, rightsClaims: s.rightsClaims, history: s.history,
+      choices: list.map(publicChoice), draft, feedback: s.feedback
+    });
+  }
+  function reduce(state, input) {
+    if (!input || typeof input !== "object" || !Number.isSafeInteger(input.revision) || input.revision !== state.revision) return state;
+    if (input.type === "choose") {
+      if (state.draft || typeof input.id !== "string") return state;
+      const action = choices(state, false).find(a => a.id === input.id);
+      if (!action || !action.enabled) return state;
+      const next = copy(state);
+      if (action.mode === "review") {
+        next.draftSeq += 1;
+        next.draft = { id: "draft-" + next.draftSeq, actionId: action.id, tag: action.tag, text: action.text, costMinutes: action.costMinutes, reviewNote: action.reviewNote, intent: copy(action) };
+        next.feedback = "실행 전 검토를 열었습니다. 아직 발화·시간 소모·물자 이동은 없습니다.";
+      } else execute(next, action);
+      next.revision += 1;
+      return next;
+    }
+    if (input.type === "cancel") {
+      if (!state.draft || typeof input.draftId !== "string" || input.draftId !== state.draft.id) return state;
+      const next = copy(state);
+      next.draft = null; next.revision += 1;
+      next.feedback = "검토를 취소했습니다. 발화·시간·물자·이전 결과는 바뀌지 않았습니다.";
+      return next;
+    }
+    if (input.type === "confirm") {
+      if (!state.draft || typeof input.draftId !== "string" || input.draftId !== state.draft.id) return state;
+      const current = choices(state, true).find(a => a.id === state.draft.actionId);
+      if (!current || !current.enabled) return state;
+      const next = copy(state);
+      const intent = next.draft.intent;
+      next.draft = null;
+      execute(next, intent);
+      next.revision += 1;
+      return next;
+    }
+    return state;
+  }
+  function scenarios() {
+    return CASES.map(meta => ({ id: meta.id, title: meta.title, summary: meta.summary, variants: meta.variants.map(id => ({ id, label: "작성 조건 " + id })) }));
+  }
+  return { scenarios, initial, project, reduce };
+}
+/* END_CONTACT_CHOICE_MODEL */
+
+/* BEGIN_CONTACT_CHOICE_UI_PURE */
+function contactChoiceUiModel() {
+  'use strict';
+  const panels = ['context', 'information', 'agreement', 'history'];
+  const scales = [100, 125, 150, 200];
+  const integer = value => Number.isSafeInteger(value) && value >= 0;
+  const identifier = value => typeof value === 'string' && value.length > 0 && value.length <= 160;
+  const scenario = (catalog, id) => catalog.find(item => item.id === id);
+  const variant = (item, id) => item && item.variants.some(entry => entry.id === id);
+  function initial(catalog) {
+    const first = catalog[0];
+    return {panel:'context', textScale:100, candidateCase:first.id, candidateVariant:first.variants[0].id, activeCase:first.id, activeVariant:first.variants[0].id, resultFrom:0};
+  }
+  function reduce(state, event, catalog) {
+    if (!event || typeof event !== 'object') return state;
+    if (event.type === 'panel' && panels.includes(event.panel)) return {...state, panel:event.panel};
+    if (event.type === 'scale' && scales.includes(event.value)) return {...state, textScale:event.value};
+    if (event.type === 'candidateCase') {
+      const item = scenario(catalog, event.id);
+      return item ? {...state, candidateCase:item.id, candidateVariant:item.variants[0].id} : state;
+    }
+    if (event.type === 'candidateVariant') {
+      const item = scenario(catalog, state.candidateCase);
+      return variant(item, event.id) ? {...state, candidateVariant:event.id} : state;
+    }
+    if (event.type === 'loaded') {
+      const item = scenario(catalog, event.caseId);
+      if (!variant(item, event.variantId) || !integer(event.historyCount)) return state;
+      return {...state, panel:'context', candidateCase:item.id, candidateVariant:event.variantId, activeCase:item.id, activeVariant:event.variantId, resultFrom:event.historyCount};
+    }
+    if (event.type === 'result' && integer(event.from)) return {...state, resultFrom:event.from};
+    return state;
+  }
+  function worldEvent(event) {
+    if (!event || typeof event !== 'object' || !integer(event.revision)) return null;
+    if (event.type === 'choose' && identifier(event.id)) return {type:'choose', id:event.id, revision:event.revision};
+    if ((event.type === 'confirm' || event.type === 'cancel') && identifier(event.draftId)) return {type:event.type, draftId:event.draftId, revision:event.revision};
+    return null;
+  }
+  function present(view, state) {
+    const resultFrom = integer(state.resultFrom) ? Math.min(state.resultFrom, view.history.length) : view.history.length;
+    return {
+      recentConversation:view.conversation.slice(-4),
+      latestResult:view.history.slice(resultFrom),
+      choices:view.choices.map(choice => ({
+        id:choice.id, tag:choice.tag, text:choice.text, mode:choice.mode,
+        enabled:choice.enabled, reason:choice.reason, reviewNote:choice.reviewNote,
+        modeLabel:choice.mode === 'say' ? '이 문장 말하기' : '검토 열기 · 아직 미실행',
+        costLabel:choice.mode === 'say' ? '발화 시 예시 ' + choice.costMinutes + '분' : '확정해 실행할 때 예시 ' + choice.costMinutes + '분'
+      })),
+      draftCostLabel:view.draft ? '확정해 실행할 때 예시 ' + view.draft.costMinutes + '분' : '',
+      hasDraft:Boolean(view.draft),
+      panel:panels.includes(state.panel) ? state.panel : 'context'
+    };
+  }
+  return {initial, reduce, worldEvent, present};
+}
+/* END_CONTACT_CHOICE_UI_PURE */
+
+/* BEGIN_CONTACT_CHOICE_DOM */
+(function () {
+  'use strict';
+  const model = contactChoiceModel();
+  const uiModel = contactChoiceUiModel();
+  const catalog = model.scenarios();
+  let ui = uiModel.initial(catalog);
+  let state = model.initial(ui.activeCase, ui.activeVariant);
+  let view = model.project(state);
+  ui = uiModel.reduce(ui, {type:'loaded', caseId:ui.activeCase, variantId:ui.activeVariant, historyCount:view.history.length}, catalog);
+  const byId = id => document.getElementById(id);
+  const text = value => typeof value === 'string' || typeof value === 'number' ? String(value) : '';
+  function element(tag, content, className) {
+    const node = document.createElement(tag);
+    if (content !== undefined && content !== null) node.textContent = text(content);
+    if (className) node.className = className;
+    return node;
+  }
+  function heading(id, title, level) {
+    const node = element(level || 'h2', title);
+    node.id = id;
+    node.tabIndex = -1;
+    return node;
+  }
+  function button(label, options) {
+    const node = element('button', label, options && options.className);
+    node.type = 'button';
+    if (options) {
+      if (options.id) node.id = options.id;
+      if (options.panel) { node.dataset.panel = options.panel; node.setAttribute('aria-controls', 'reading-panel'); }
+      if (options.focus) node.dataset.focus = options.focus;
+      if (options.event) {
+        node.dataset.world = options.event.type;
+        node.dataset.revision = String(options.event.revision);
+        if (options.event.id) node.dataset.choice = options.event.id;
+        if (options.event.draftId) node.dataset.draft = options.event.draftId;
+      }
+      if (options.disabled) node.disabled = true;
+    }
+    return node;
+  }
+  function tag(value, kind) { return element('span', value, 'label' + (kind ? ' ' + kind : '')); }
+  function meta(parts) { return element('p', parts.filter(value => text(value).length).map(text).join(' · '), 'record-meta'); }
+  function empty(value) { return element('p', value, 'empty'); }
+  function panelHeader(id, title, note, returnButton) {
+    const wrapper = element('div', null, 'panel-head');
+    const copy = element('div');
+    copy.append(heading(id, title));
+    if (note) copy.append(element('p', note, 'small muted'));
+    wrapper.append(copy);
+    if (returnButton) wrapper.append(button('대응 선택으로 돌아가기', {focus:'choices-heading', className:'quiet'}));
+    return wrapper;
+  }
+  function group(title, children) {
+    const wrapper = element('section', null, 'record-group');
+    wrapper.append(element('h3', title));
+    children.forEach(child => wrapper.append(child));
+    return wrapper;
+  }
+  function record(recordData) {
+    const entry = element('li', null, 'entry');
+    entry.append(meta([recordData.at, recordData.kind, recordData.actor]));
+    entry.append(element('p', recordData.text));
+    return entry;
+  }
+  function records(list, emptyText, className) {
+    if (!list.length) return empty(emptyText);
+    const wrapper = element('ol', null, className || 'record-list');
+    list.forEach(item => wrapper.append(record(item)));
+    return wrapper;
+  }
+  function renderResearch() {
+    const caseSelect = byId('case-selector');
+    caseSelect.replaceChildren();
+    catalog.forEach(item => {
+      const option = element('option', item.id + ' · ' + item.title);
+      option.value = item.id;
+      option.selected = item.id === ui.candidateCase;
+      caseSelect.append(option);
+    });
+    const candidate = catalog.find(item => item.id === ui.candidateCase);
+    const variantSelect = byId('variant-selector');
+    variantSelect.replaceChildren();
+    candidate.variants.forEach(item => {
+      const option = element('option', item.label);
+      option.value = item.id;
+      option.selected = item.id === ui.candidateVariant;
+      variantSelect.append(option);
+    });
+    const active = catalog.find(item => item.id === ui.activeCase);
+    const activeVariant = active.variants.find(item => item.id === ui.activeVariant);
+    const candidateVariant = candidate.variants.find(item => item.id === ui.candidateVariant);
+    byId('active-research').textContent = '현재 열린 연구 상황: ' + active.id + ' · ' + active.title + ' / ' + activeVariant.label;
+    byId('candidate-status').textContent = '다음에 열 후보: ' + candidate.id + ' · ' + candidate.title + ' / ' + candidateVariant.label + '. 새로 열기 전까지 현재 상황은 유지됩니다.';
+    byId('text-scale').value = String(ui.textScale);
+  }
+  function renderDialogue(v, presentation) {
+    const target = byId('dialogue-panel');
+    target.replaceChildren(panelHeader('dialogue-heading', '상대의 말과 요구', '확인한 발화의 내용과 시각을 읽습니다.'));
+    const identity = element('div', null, 'identity');
+    const mark = element('div', '상대', 'identity-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    const identityCopy = element('div');
+    identityCopy.append(element('h3', v.contactValid ? '현재 접촉 상대' : '마지막으로 접촉한 상대'), element('p', v.contactLabel, 'muted'));
+    identity.append(mark, identityCopy);
+    target.append(identity);
+    const start = element('div', null, 'context-start');
+    start.append(element('p', '접촉 시작 때의 상황', 'eyebrow'), element('p', v.prompt));
+    target.append(start);
+    if (presentation.recentConversation.length) {
+      target.append(element('h3', '최근 실제 발화', 'rule'));
+      const list = element('ol', null, 'speech-list');
+      presentation.recentConversation.forEach((item, index) => {
+        const last = index === presentation.recentConversation.length - 1;
+        const entry = element('li', null, 'speech' + (last ? ' latest' : ''));
+        entry.append(meta([item.at, item.actor, item.kind, last ? '가장 최근 기록' : '']));
+        entry.append(element('p', item.text));
+        list.append(entry);
+      });
+      target.append(list);
+    } else target.append(empty('아직 기록한 발화가 없습니다.'));
+    target.append(element('p', '기록된 말은 당시 들은 주장입니다. 상대의 속마음이나 말의 진위를 자동으로 확인한 것은 아닙니다.', 'section-note'));
+  }
+  function renderChoices(v, presentation) {
+    const target = byId('choices-panel');
+    target.replaceChildren(panelHeader('choices-heading', '어떻게 대응할까요?', '‘말하기’는 실제 발화, ‘검토 열기’는 아직 실행하지 않은 초안입니다.'));
+    target.append(element('p', '표시한 비용은 내가 선택한 발화·행동의 예시입니다. 상대가 별도로 행동하면 시간이 더 흐를 수 있습니다. 실제 총 경과는 결과와 작중 시각에서 확인합니다.', 'section-note'));
+    if (!v.contactValid) target.append(element('p', '현재 대면 접촉이 끝났습니다. 아래의 기존 대응은 실행할 수 없으며, 이미 생긴 결과와 기록은 남아 있습니다.', 'section-note'));
+    if (v.draft) target.append(element('p', '검토 중인 선택이 있습니다. 아래 검토에서 확정하거나 취소한 뒤 다음 대응을 선택하세요.', 'draft-reminder'));
+    if (!presentation.choices.length) {
+      target.append(empty(v.contactValid ? '현재 작성된 다음 대응이 없습니다. 실제 결과와 기록을 확인하세요.' : '현재 접촉이 끝났습니다. 이미 생긴 결과와 기록은 남아 있습니다.'));
+      return;
+    }
+    const choices = element('div', null, 'choice-list');
+    presentation.choices.forEach(choice => {
+      const row = element('div', null, 'choice-row');
+      const action = button('', {id:'choice-' + choice.id, className:'choice-button', disabled:!choice.enabled, event:{type:'choose', id:choice.id, revision:v.revision}});
+      const line = element('span', null, 'choice-meta');
+      line.append(tag(choice.tag), element('span', choice.modeLabel, 'choice-mode'));
+      action.append(line, element('span', choice.text, 'choice-sentence'), element('span', choice.costLabel, 'choice-detail'));
+      row.append(action);
+      const descriptions = [];
+      if (choice.mode === 'say' && choice.reviewNote) {
+        const note = element('p', choice.reviewNote, 'choice-reason');
+        note.id = 'choice-note-' + choice.id;
+        descriptions.push(note.id);
+        row.append(note);
+      }
+      if (!choice.enabled && choice.reason) {
+        const reason = element('p', choice.reason, 'choice-reason');
+        reason.id = 'reason-' + choice.id;
+        descriptions.push(reason.id);
+        row.append(reason);
+      }
+      if (descriptions.length) action.setAttribute('aria-describedby', descriptions.join(' '));
+      choices.append(row);
+    });
+    target.append(choices);
+  }
+  function renderReview(v, presentation) {
+    const target = byId('review-panel');
+    target.className = 'panel action-card' + (v.draft ? ' has-draft' : '');
+    target.replaceChildren(panelHeader('review-heading', '선택 내용 검토', '아직 실제로 말하거나 시도하지 않은 내용입니다.'));
+    if (!v.draft) {
+      target.append(empty('검토 중인 선택이 없습니다. 대응의 ‘검토 열기’를 선택하면 전체 내용과 대상을 여기에서 확인합니다.'));
+      return;
+    }
+    const draft = v.draft;
+    target.append(tag('검토 중 · 미실행', 'draft'), element('p', draft.tag, 'section-note'), element('p', draft.text, 'draft-text'));
+    target.append(element('p', draft.reviewNote, 'draft-note'), element('p', presentation.draftCostLabel, 'section-note'));
+    target.append(element('p', '상대의 별도 행동으로 시간이 더 흐를 수 있습니다. 실제 총 경과는 실행 뒤 결과와 작중 시각에서 확인합니다.', 'draft-note'));
+    target.append(element('p', '확정하면 이 문장 또는 행동을 실제로 적용합니다. 상대의 반응과 실제 결과는 실행 뒤 기록됩니다.', 'draft-note'));
+    if (!draft.canConfirm && draft.reason) {
+      const reason = element('p', draft.reason, 'section-note');
+      reason.id = 'draft-disabled-reason';
+      target.append(reason);
+    }
+    const actions = element('div', null, 'action-buttons');
+    const confirm = button('이 내용 확정하기', {id:'confirm-choice', className:'primary', disabled:!draft.canConfirm, event:{type:'confirm', draftId:draft.id, revision:v.revision}});
+    if (!draft.canConfirm && draft.reason) confirm.setAttribute('aria-describedby', 'draft-disabled-reason');
+    actions.append(confirm, button('취소하고 대응 선택으로', {id:'cancel-choice', className:'quiet', event:{type:'cancel', draftId:draft.id, revision:v.revision}}));
+    target.append(actions);
+  }
+  function renderResults(v, presentation) {
+    const target = byId('result-panel');
+    const header = panelHeader('result-heading', '이번 선택 뒤 확인한 결과', '발화·상대 응답·물품 변화·피해를 실제 기록 순서로 표시합니다.');
+    header.append(button('전체 기록 읽기', {panel:'history', className:'quiet'}));
+    target.replaceChildren(header);
+    if (presentation.latestResult.length) target.append(tag('이미 기록된 사건', 'actual'));
+    target.append(records(presentation.latestResult, '아직 실제 대응을 실행하지 않았습니다. 선택 내용 검토만으로 발화·시간·물품은 바뀌지 않습니다.', 'result-list'));
+  }
+  function renderInventory(v) {
+    const target = byId('inventory-panel');
+    target.replaceChildren(panelHeader('inventory-heading', '내 실제 물품', '현재 보유 수량입니다. 내가 한 재고 주장이 이 수량을 바꾸지는 않습니다.'));
+    const inventory = element('ul', null, 'inventory-list');
+    v.inventory.forEach(item => {
+      const entry = element('li');
+      entry.append(element('span', item.label), element('strong', item.count + item.unit));
+      inventory.append(entry);
+    });
+    target.append(inventory);
+    target.append(element('p', '정보의 내용과 실물 기록 매체는 따로 남습니다. 상대의 전체 재고를 표시하는 목록이 아닙니다.', 'section-note'));
+  }
+  function contextReading(v) {
+    const children = [];
+    const publicEntries = v.knownCounterparty.map(item => {
+      const entry = element('article', null, 'entry');
+      entry.append(meta([item.at, item.status]), element('h3', item.label), element('p', item.text));
+      return entry;
+    });
+    children.push(group('공개된 상대의 말·대상', publicEntries.length ? publicEntries : [empty('추가로 확인한 공개 정보가 없습니다.')]));
+    const harm = v.harmObservations.map(item => {
+      const entry = element('article', null, 'entry');
+      entry.append(meta([item.at, item.who]), element('p', item.text));
+      return entry;
+    });
+    children.push(group('실제로 관측한 피해', harm.length ? harm : [empty('이 상황에서 추가로 기록된 피해 관측이 없습니다.')]));
+    return children;
+  }
+  function informationReading(v) {
+    const knowledge = v.knowledge.map(item => {
+      const entry = element('article', null, 'entry');
+      entry.append(meta([item.at, item.source, item.origin]), element('h3', item.topic), element('p', item.text));
+      if (item.basis) entry.append(element('p', item.basis, 'note'));
+      return entry;
+    });
+    const sent = v.sentClaims.map(item => {
+      const entry = element('article', null, 'entry');
+      entry.append(meta([item.at, '내가 실제로 전달한 주장']), element('p', item.text));
+      if (item.basis) entry.append(element('p', item.basis, 'note'));
+      return entry;
+    });
+    return [element('p', '원래 가진 정보는 공유해도 남습니다. 전달 기록은 상대가 믿었음이나 정보의 진위를 뜻하지 않습니다.', 'section-note'), group('내가 가진 정보와 근거', knowledge.length ? knowledge : [empty('별도로 보유한 정보 기록이 없습니다.')]), group('실제로 전달한 주장', sent.length ? sent : [empty('아직 전달한 주장 기록이 없습니다.')])];
+  }
+  function agreementReading(v) {
+    const agreement = element('article', null, 'entry');
+    agreement.append(element('h3', v.agreement.label));
+    if (v.agreement.terms) agreement.append(element('p', v.agreement.terms));
+    if (v.agreement.note) agreement.append(element('p', v.agreement.note, 'note'));
+    const rights = v.rightsClaims.map(item => {
+      const entry = element('article', null, 'entry');
+      entry.append(meta([item.at, item.claimant]), element('p', item.text));
+      return entry;
+    });
+    return [group('현재 알려진 제안·약속', [agreement]), group('기록된 권리 주장', rights.length ? rights : [empty('별도로 기록된 권리 주장이 없습니다.')])];
+  }
+  function renderReading(v, presentation) {
+    const labels = {context:'공개된 상황과 피해', information:'정보와 전달한 주장', agreement:'약속과 권리 주장', history:'전체 실제 기록'};
+    const target = byId('reading-panel');
+    target.replaceChildren(panelHeader('reading-heading', labels[presentation.panel], '읽는 동안 현재 초안과 실제 결과를 유지합니다.', true));
+    if (v.draft) {
+      const reminder = element('div', null, 'draft-reminder');
+      reminder.append(element('p', '‘' + v.draft.tag + '’ 검토가 남아 있습니다. 읽기는 확정이나 취소가 아닙니다.'), button('선택 내용 검토로 돌아가기', {focus:'review-heading', className:'quiet'}));
+      target.append(reminder);
+    }
+    let children;
+    if (presentation.panel === 'information') children = informationReading(v);
+    else if (presentation.panel === 'agreement') children = agreementReading(v);
+    else if (presentation.panel === 'history') children = [records(v.history, '아직 기록된 사건이 없습니다.')];
+    else children = contextReading(v);
+    children.forEach(child => target.append(child));
+    document.querySelectorAll('.readingnav button[data-panel]').forEach(node => node.setAttribute('aria-pressed', String(node.dataset.panel === presentation.panel)));
+    byId('information-count').textContent = String(v.knowledge.length + v.sentClaims.length);
+    byId('history-count').textContent = String(v.history.length);
+  }
+  function render(v) {
+    const presentation = uiModel.present(v, ui);
+    byId('game-heading').textContent = v.title;
+    byId('case-summary').textContent = v.summary;
+    byId('current-time').textContent = v.time;
+    byId('contact-state').textContent = v.contactLabel;
+    byId('last-contact').textContent = text(v.lastContact);
+    byId('agreement-state').textContent = v.agreement.label;
+    byId('elapsed-time').textContent = v.elapsedMinutes + '분';
+    renderDialogue(v, presentation);
+    renderChoices(v, presentation);
+    renderReview(v, presentation);
+    renderResults(v, presentation);
+    renderInventory(v);
+    renderReading(v, presentation);
+  }
+  function focus(id) {
+    const target = byId(id);
+    if (target && !target.disabled) target.focus();
+    else byId('choices-heading').focus();
+  }
+  function sayStatus(message) { byId('feedback').textContent = text(message); }
+  function applyWorldEvent(rawEvent) {
+    const event = uiModel.worldEvent(rawEvent);
+    if (!event) {
+      sayStatus('입력을 적용하지 않았습니다. 현재 표시된 대응을 선택하세요.');
+      focus('choices-heading');
+      return;
+    }
+    const before = view;
+    const cancelledAction = before.draft ? before.draft.actionId : '';
+    const nextState = model.reduce(state, event);
+    const nextView = model.project(nextState);
+    const changed = nextView.revision !== before.revision;
+    state = nextState;
+    view = nextView;
+    if (changed && view.history.length > before.history.length) ui = uiModel.reduce(ui, {type:'result', from:before.history.length}, catalog);
+    render(view);
+    if (!changed) {
+      sayStatus('새 발화나 행동을 적용하지 않았습니다. 현재 표시된 상태와 대응을 확인하세요.');
+      focus('choices-heading');
+      return;
+    }
+    sayStatus(view.feedback);
+    if (event.type === 'cancel') focus(cancelledAction ? 'choice-' + cancelledAction : 'choices-heading');
+    else if (view.draft) focus('review-heading');
+    else if (view.history.length > before.history.length) focus('result-heading');
+    else focus('choices-heading');
+  }
+  function loadScenario(caseId, variantId) {
+    const nextUi = uiModel.reduce(ui, {type:'loaded', caseId, variantId, historyCount:0}, catalog);
+    if (nextUi === ui) return;
+    state = model.initial(nextUi.activeCase, nextUi.activeVariant);
+    view = model.project(state);
+    ui = uiModel.reduce(nextUi, {type:'loaded', caseId, variantId, historyCount:view.history.length}, catalog);
+    renderResearch();
+    render(view);
+    sayStatus('선택한 연구 상황을 처음부터 열었습니다. 이전 상황의 발화·물품·피해·초안은 이번 독립 상황으로 가져오지 않습니다.');
+    focus('game-heading');
+  }
+  byId('case-selector').addEventListener('change', event => {
+    ui = uiModel.reduce(ui, {type:'candidateCase', id:event.target.value}, catalog);
+    renderResearch();
+  });
+  byId('variant-selector').addEventListener('change', event => {
+    ui = uiModel.reduce(ui, {type:'candidateVariant', id:event.target.value}, catalog);
+    renderResearch();
+  });
+  byId('load-scenario').addEventListener('click', () => loadScenario(ui.candidateCase, ui.candidateVariant));
+  byId('restart-scenario').addEventListener('click', () => loadScenario(ui.activeCase, ui.activeVariant));
+  byId('text-scale').addEventListener('change', event => {
+    ui = uiModel.reduce(ui, {type:'scale', value:Number(event.target.value)}, catalog);
+    document.documentElement.style.fontSize = (112.5 * ui.textScale / 100) + '%';
+    document.documentElement.dataset.textScale = String(ui.textScale);
+    byId('text-scale').value = String(ui.textScale);
+  });
+  document.querySelector('main').addEventListener('click', event => {
+    const action = event.target.closest('button');
+    if (!action || action.disabled) return;
+    if (action.dataset.world) {
+      applyWorldEvent({type:action.dataset.world, id:action.dataset.choice, draftId:action.dataset.draft, revision:Number(action.dataset.revision)});
+    } else if (action.dataset.panel) {
+      ui = uiModel.reduce(ui, {type:'panel', panel:action.dataset.panel}, catalog);
+      renderReading(view, uiModel.present(view, ui));
+      sayStatus('관련 기록을 열었습니다. 시간·물품·현재 초안은 그대로입니다.');
+      focus('reading-heading');
+    } else if (action.dataset.focus) {
+      focus(action.dataset.focus);
+    }
+  });
+  document.documentElement.dataset.textScale = String(ui.textScale);
+  renderResearch();
+  render(view);
+  sayStatus(view.feedback || '현재 확인한 상황과 근거를 읽고 대응을 선택하세요.');
+})();
+/* END_CONTACT_CHOICE_DOM */
+</script>
+</body>
+</html>

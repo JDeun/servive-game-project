@@ -1,0 +1,1754 @@
+{
+  "id": "R10-8.5b-DC02",
+  "title": "접촉 선택 다섯 대표 상황과 독립 연구 인터페이스",
+  "version": "0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "repository": "https://github.com/JDeun/servive-game-project",
+  "baselineCommit": "9b39eff75e8e8c0c9e65e1947aae2536bcb76d07",
+  "status": "authored-and-scoped-pure-source-verification-complete; actual UI/device/participant validation open",
+  "artifactPaths": {
+    "design": "docs/278-r10-contact-choice-scenarios-and-interface.md",
+    "html": "docs/research-prototypes/r10-desktop/contact-choices.html",
+    "ledger": "docs/research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json"
+  },
+  "userSteering": {
+    "current": "계속해",
+    "prior": "정보나 물자에 대해 준다, 주지 않는다 외에도 뺏는다, 거짓말을 한다 등 선택지가 있지 않을까? 폴아웃 등에서 대화 인터페이스가 그렇잖아",
+    "interpretation": "문서277의 보완 범위를 다섯 대표 상황과 새 독립 검토 HTML로 구체화하고 그 뒤 K 상세화로 복귀한다."
+  },
+  "classification": {
+    "type": "new-independent-authored-research-model-and-interface",
+    "productChange": false,
+    "existingModelChanged": false,
+    "newExternalGameResearch": false,
+    "publicResearchClosureReopened": false,
+    "scope": "Five authored contact scenarios, their choices/conditions/responses/actual results, and a standalone HTML. No universal NPC, combat or LLM implementation."
+  },
+  "sourceReuse": {
+    "registrySource": "docs/research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json",
+    "files": [
+      {
+        "path": "docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md",
+        "bytes": 17280,
+        "sha256": "c1b393df5b04856d4fa4f55ffc5b922cb6ced6bac1ef0cac86d2649f87bd8e87",
+        "gitBlobSha1": "6b4ef7375b81d63779cca7d109aea3441d248666"
+      },
+      {
+        "path": "docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+        "bytes": 14827,
+        "sha256": "78cb958ab437dc35d41fe2bb7b9a62ddf3862d81f49f367c80bf3536fd9269b9",
+        "gitBlobSha1": "5e1795e809cfee1e61a56daa3605224cc0798d76"
+      },
+      {
+        "path": "docs/242-information-communication-npc-social-ui-requirements.md",
+        "bytes": 24532,
+        "sha256": "32e8978fcc5032a3907c60ea7c1e2fd17fef06749882a91f0d045ef28a947fea",
+        "gitBlobSha1": "67783a4da1edd02072a6ed612fbcf53963cee353"
+      },
+      {
+        "path": "docs/25-social-agents-and-information-study.md",
+        "bytes": 69435,
+        "sha256": "4de65c0d5cd5ee8f168ca7aa53e84de9925f96a0f4ec00a544f20d5af0a5e7c9",
+        "gitBlobSha1": "aed72e0e8295bcd766237847f67dbdf713afe771"
+      },
+      {
+        "path": "docs/26-companion-conflict-and-loss.md",
+        "bytes": 12406,
+        "sha256": "c1eb60192f117f854b8e884056c4362cc1dd175a1d898b34649f7fc73438436d",
+        "gitBlobSha1": "ce44a0683aad959abdb5df0bff19cacdf0c9aadc"
+      },
+      {
+        "path": "docs/47-food-decay-tools-and-faction-governance-study.md",
+        "bytes": 24445,
+        "sha256": "4ebf0b125279fc6d5ad403c53d810ebed4f41ba0ae126bbc87b8a93d5510c418",
+        "gitBlobSha1": "d1cf9ae9c7b9697b20e4cf7ecd9fed419b2a477d"
+      },
+      {
+        "path": "docs/85-npc-social-memory-and-open-source-audit.md",
+        "bytes": 12486,
+        "sha256": "2d5e5c35af8277f3ef4cd3c188a96910ba6cefb798c2a05465d7256e882154ad",
+        "gitBlobSha1": "acc98041cdfc875fafe35a15c1076a9f6de67181"
+      },
+      {
+        "path": "docs/41-coercion-betrayal-and-cost-of-survival-study.md",
+        "bytes": 26581,
+        "sha256": "a40eecf91029a0d0b6a1b2b964ae3c6e43ecf1f4123c3eae6c6dcdff6e01b967",
+        "gitBlobSha1": "80c447a64f9cfc564194f773005f629f1719293c"
+      },
+      {
+        "path": "docs/44-communications-radio-and-rumor-study.md",
+        "bytes": 79250,
+        "sha256": "45f016432e9e927de7b064c2403de90f2e4c3f1f5d5b47fca80c5f285391c45f",
+        "gitBlobSha1": "615a668d7c2af0e7023f516945fedd175d9e747d"
+      },
+      {
+        "path": "docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+        "bytes": 47421,
+        "sha256": "0794afc32211f85450c9ed9b8889a5efde035ff75c2fed37d01fa92450386340",
+        "gitBlobSha1": "e03f2cbfd903ad49767044cfae7283589e434508"
+      },
+      {
+        "path": "docs/research-data/direct-npc-dialogue-evaluation-cases-v0.1-2026-12-02.json",
+        "bytes": 10227,
+        "sha256": "813ea272c659ee25b6e898e3c6d8d5cdf80b74c1276e8853dedf25c3d2e9f8cb",
+        "gitBlobSha1": "be1e7b09fb297301775defd5fca570dfb746838b"
+      },
+      {
+        "path": "docs/42-first-expedition-paper-protocol.md",
+        "bytes": 29624,
+        "sha256": "61ec7b95be589c292d3872088422f8d939e0169f3a5106a5e28840656dffc07f",
+        "gitBlobSha1": "5eab94186aa4d6fb5f9ee9e931de685f5ef1a5dc"
+      },
+      {
+        "path": "experiments/u119-contact-policy-mock-lab.mjs",
+        "bytes": 12801,
+        "sha256": "215c19b24451abd4f80d404a610355aae1e643371fd2c7e740c3568ab44d1c2d",
+        "gitBlobSha1": "e41d3f8304d4e840c72a1fc4bec6f8bab75c6fde"
+      }
+    ],
+    "note": "Pinned source registry reused from document277. This is not a claim that 13 files were newly re-fetched or exhaustively reread in this turn. Relevant clauses of41/44/42/99/100 and277 inform the new authored scenarios; no old runtime count is carried forward."
+  },
+  "requirementsMapping": [
+    {
+      "ids": [
+        "DLG-002",
+        "DLG-004",
+        "DLG-005",
+        "DLG-006"
+      ],
+      "role": "written choices, intent/targets/conditions, ambiguity/negation/cancellation and actual speech/result distinction"
+    },
+    {
+      "ids": [
+        "SOC-007",
+        "SOC-008"
+      ],
+      "role": "conflict responses, coercion/nonconsensual transfer and actual harm distinct from voluntary agreement"
+    },
+    {
+      "ids": [
+        "SOC-010"
+      ],
+      "role": "independent survival, harm, relationship and self-interpretation outcomes; no universal moral reward or punishment"
+    },
+    {
+      "ids": [
+        "INF-001",
+        "INF-005",
+        "INF-007",
+        "INF-009",
+        "INF-010"
+      ],
+      "role": "received claims, uncertainty, hidden-truth non-disclosure, selective communication and actual subsequent outcomes"
+    },
+    {
+      "ids": [
+        "TRD-003",
+        "TRD-004",
+        "TRD-005"
+      ],
+      "role": "actual items/quantity/terms, proposal/acceptance/rejection/expiry and explicit real transfer"
+    },
+    {
+      "ids": [
+        "NPC-003"
+      ],
+      "role": "directional/contextual relationship evidence; no precise hidden trust or betrayal probability"
+    }
+  ],
+  "requirementsMappingMeaning": "Existing requirements trace only; no requirement recount, reassignment or complete acceptance is claimed.",
+  "identifiers": {
+    "CC01ToCC05": "new authored scenario identifiers, not new requirement IDs",
+    "DC02": "new desktop contact HTML identifier; unrelated to the existing PRD257 reinforcement DC02 for E.profile"
+  },
+  "semanticBoundaries": [
+    {
+      "id": "CB-01",
+      "meaning": "Voluntary gift, threat-induced handover, forcible taking and theft are distinct; voluntary consent is not a prerequisite for a nonconsensual-taking contract."
+    },
+    {
+      "id": "CB-02",
+      "meaning": "Threat speech is an event; compliance, physical transfer and a later physical attempt are separate. Failed threat does not auto-issue the player’s attack."
+    },
+    {
+      "id": "CB-03",
+      "meaning": "NPC resistance/attack/withdrawal can be autonomous; no universally safe exit or final response window is added."
+    },
+    {
+      "id": "CB-04",
+      "meaning": "Information can be shared without deleting sender knowledge; taking a note/device differs from reading or understanding it."
+    },
+    {
+      "id": "CB-05",
+      "meaning": "Deliberate deception differs from sincere mistaken reports, uncertainty, selective disclosure and refusal to answer."
+    },
+    {
+      "id": "CB-06",
+      "meaning": "Player Lie tags disclose chosen intent and known context, not hidden world truth. NPC lies are not automatically labeled."
+    },
+    {
+      "id": "CB-07",
+      "meaning": "A coercively obtained answer is still a claim. It is not guaranteed truth or an independent observation."
+    },
+    {
+      "id": "CB-08",
+      "meaning": "Actually spoken words, elapsed costs, observed harm and completed taking are not undone by closing UI or cancelling later drafts."
+    },
+    {
+      "id": "CB-09",
+      "meaning": "Coercion/deception may yield material benefit; no automatic moral punishment or guaranteed reward for honesty/generosity."
+    },
+    {
+      "id": "CB-10",
+      "meaning": "Possession, ownership claims, fear, trust and cooperation are separate; only observed/transmitted facts reach other characters."
+    }
+  ],
+  "researchConditionContract": {
+    "scenarioCount": 5,
+    "variantCount": 11,
+    "variantDistribution": {
+      "CC01": 2,
+      "CC02": 2,
+      "CC03": 2,
+      "CC04": 2,
+      "CC05": 3
+    },
+    "fixedWrittenOutcomes": true,
+    "successProbabilityEstimate": false,
+    "productionBalance": false,
+    "publicPremisesMayDifferInCC05": true,
+    "candidateChangeMutatesWorld": false,
+    "explicitLoad": "New independent initial state; prior speech/assets/harm/promises/drafts are not imported. Text scale remains a UI preference.",
+    "resetIsInWorldUndo": false
+  },
+  "informationBoundary": {
+    "playerView": "public project(state) only",
+    "excludedFromPlayerBody": [
+      "hidden variant ID",
+      "counterparty total actual inventory",
+      "hidden world truth",
+      "NPC private belief or intent",
+      "precise hidden relationship values"
+    ],
+    "lieTag": "Chosen intentional player deception based on own known context; not a hidden-world truth detector.",
+    "claimsAndKnowledge": "Sender knowledge persists; NPC claims, received correction and actual belief are separate.",
+    "researchShell": "Research condition labels are deliberately visible outside the player body; this is not a blinded player experiment or client-source secrecy guarantee."
+  },
+  "uiAuthoring": {
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "style": "UI-A/A+Balanced provisional",
+    "identityArt": "Text only; prior portraits and style comparisons unchanged",
+    "scales": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "readingPanels": [
+      "context",
+      "information",
+      "agreement",
+      "history"
+    ],
+    "choiceModes": [
+      "say",
+      "review"
+    ],
+    "worldEvents": [
+      "choose",
+      "confirm",
+      "cancel"
+    ],
+    "independentFromOtherHtml": true,
+    "externalRuntime": false,
+    "network": false,
+    "persistence": false,
+    "actualLLM": false
+  },
+  "modelSpecification": {
+    "schemaVersion": "DC02-model-spec-0.1",
+    "status": "source-frozen-for-independent-pure-audit",
+    "modelFile": "contact_scenarios_model.js",
+    "factory": "contactChoiceModel()",
+    "purpose": "doc277의 다섯 대표 접촉 상황을 작성 조건·의도·상대 반응·실제 결과로 검토하는 독립 순수 모형",
+    "notImplemented": [
+      "제품 NPC AI",
+      "실제 LLM 또는 자유 입력",
+      "확률이나 성공률",
+      "전투 시뮬레이션",
+      "지속되는 실시간 세계",
+      "건강·의료·섭취 안전 계산",
+      "장기 평판·보편적 카르마",
+      "기존 wireframeModel과 저장 상태의 연결",
+      "브라우저·DOM·시각 렌더 검증"
+    ],
+    "counts": {
+      "scenarios": 5,
+      "independentInitialConditions": 11,
+      "actionDefinitionsAcrossCaseContexts": 39,
+      "sayDefinitions": 19,
+      "reviewDefinitions": 20,
+      "definitionsWithOneMinutePlayerCost": 31,
+      "definitionsWithTwoMinutePlayerCost": 6,
+      "definitionsWithThreeMinutePlayerCost": 2,
+      "countNote": "39는 다섯 case의 모든 공개 문맥에서 등장할 수 있는 행동 정의 수의 합이며, 한 화면의 동시 선택 수 또는 검사 수가 아니다. CC05는 공개 제안·수락·분실·자기 소지량에 따라 목록을 구성한다."
+    },
+    "commonInitial": {
+      "time": "08:40",
+      "minutes": 520,
+      "elapsedMinutes": 0,
+      "revision": 0,
+      "draftSeq": 0,
+      "contact": true,
+      "draft": null,
+      "used": [],
+      "allCountsAreAuthoredExamples": true,
+      "independentReset": "case 또는 작성 조건 변경은 initial(caseId, variantId)의 새 상태로만 시작한다. 진행 중 reducer 사건으로 반응 조건을 갈아 끼우지 않는다.",
+      "unit": "모든 실물은 같은 종류 내에서 개수로 보존한다. 천 묶음·빈 통·식량 묶음·종이 각각 단위는 개. 질량·용량·영양 효과를 추론하지 않는다.",
+      "historyScope": "초기 상대 발화를 conversation과 history의 시작 시 들은 말에 함께 보존한다. CC05 C는 추가로08:35사전 분실 관측과 이전 기록을 보존한다. 초기 기록은 새 사용자 실행 결과에 합치지 않는다."
+    },
+    "api": {
+      "methods": [
+        "scenarios()",
+        "initial(caseId, variantId)",
+        "project(state)",
+        "reduce(state, event)"
+      ],
+      "invalidInitial": "알려진 caseId/variantId가 아니면 TypeError",
+      "eventShapes": {
+        "choose": {
+          "type": "choose",
+          "id": "action_id",
+          "revision": 0
+        },
+        "confirm": {
+          "type": "confirm",
+          "draftId": "draft-1",
+          "revision": 1
+        },
+        "cancel": {
+          "type": "cancel",
+          "draftId": "draft-1",
+          "revision": 1
+        }
+      },
+      "revisions": "현재 revision과 정확히 일치하는 안전한 정수가 필요하다. 유효한 상태 변경마다 1 증가한다. 구형·중복·알 수 없는·불가능한 사건은 원래 state 객체를 그대로 반환한다.",
+      "review": "review 선택은 문자열 draft id가 있는 초안을 생성하고 revision만 증가한다. 시간·발화·재고·이전 history는 바뀌지 않는다. cancel은 해당 초안만 버린다.",
+      "confirm": "현재 draftId와 revision이 일치해야 하며, 공개 선택 조건을 재확인하고 고정된 의도를 적용한다. 실제 물건과 합의 수량은 실행 직전에 다시 확인한다. 실제 인계가 성립하지 않으면 물건과 시간은 바뀌지 않고 일반적인 실행 불성립 관측만 추가한다.",
+      "once": "실제 실행한 authored action id는 같은 독립 상황에서 다시 실행하지 않는다. 취소한 초안은 새 draft id로 다시 검토할 수 있다. 이 제한은 작성 도구의 유한 범위이며 제품 대화의 반복 규칙이 아니다.",
+      "projection": "명시적 공개 필드만 선택하고 깊게 복사한다. UI는 project 결과만 렌더한다. variantId, world, 상대 전체 재고, 상대 지식·믿음·의도, 세계 진위, 내부 실행 payload는 투영하지 않는다.",
+      "projectionTypes": {
+        "caseId,title,summary,time,contactLabel,lastContact,prompt,feedback": "string",
+        "revision,minutes,elapsedMinutes": "number",
+        "contactValid": "boolean",
+        "inventory": "{kind,label,count,unit}[]",
+        "knownCounterparty": "{label,text,at,status}[]",
+        "conversation,history": "{id,at,kind,actor,text}[]",
+        "knowledge": "{id,at,source,origin,topic,text,basis}[]",
+        "sentClaims": "{id,at,text,basis}[]",
+        "agreement": "{status,label,terms,note}, all strings",
+        "harmObservations": "{at,who,text}[]",
+        "rightsClaims": "{at,claimant,text}[]",
+        "choices": "{id,label,tag,text,mode,costMinutes,enabled,reason,reviewNote}[]",
+        "draft": "null or {id,actionId,tag,text,costMinutes,reviewNote,canConfirm,reason}"
+      },
+      "lastContact": "실제 NPC 발화·행동 또는 공개 관측 뒤 갱신한다. 접촉 종료 시 마지막 대면 관측의 시간과 장소를 고정하며 이후 NPC 위치를 추적하지 않는다.",
+      "prompt": "최초 작성 상황 설명이다. 이후 최신 실제 발화는 conversation에서 표시한다."
+    },
+    "timeContract": {
+      "readPreviewCancel": 0,
+      "ordinarySpeechOrProposal": 1,
+      "actualHandover": 2,
+      "physicalAttempt": 3,
+      "withdrawal": 1,
+      "costMeaning": "costMinutes는 해당 플레이어 의도에 작성한 시간이다. NPC가 별도로 행동하면 추가 경과를 실제 history에 기록한다.",
+      "specialCase": "CC04 B refuse_demand: 08:41에 플레이어의 거절과 NPC 응답, 08:44에 별도 NPC 물리행위·실제 취득·피해·접촉 종료. 총 4분. CC04 B resist의 NPC 반응은 같은 3분 물리 구간 안의 별도 actor 사건으로 기록하므로 이중 가산하지 않는다.",
+      "scope": "모든 분 수는 작성 사례 값이다. 최종 밸런스·현실 행동 소요 시간·실제 시계가 아니다."
+    },
+    "recordSeparation": {
+      "worldInventory": "player/npc/ground의 물품별 개수. NPC 전체는 public projection에 없다.",
+      "transfers": "실제 from/to/kind/quantity/unit/voluntariness/rights가 있는 별도 기록. 실제 이동과 history의 표시 사건을 같이 생성한다.",
+      "rightsClaims": "관측한 권리 주장. 실제 점유 이동이 권리 포기·정당성·법적 소유 판정으로 자동 바뀌지 않는다.",
+      "harmObservations": "실제로 작성해 관측한 통증·물자 분실을 기록한다. 임상 진단·건강 점수·추가 피해를 추정하지 않는다.",
+      "conversation": "실제로 전달하거나 들은 문장만 추가한다. 검토·취소는 대화가 아니다.",
+      "receptions": "대면 발화 수신 및 종이 인계를 개인 수신 기록으로 구별한다. received와 read를 분리하며 understood/belief는 미확인이다. speech의 read는 null, 종이의 read는 false이다.",
+      "knowledge": "플레이어의 기존 전언과 이후 상대에게 받은 주장을 append한다. 상대가 받은 주장도 내부에 별도 append하되 상대의 믿음으로 판정하지 않는다.",
+      "correction": "앞선 sentClaim id를 참조하는 새 주장·정정 사건을 덧붙인다. 원래 발화·기존 출처·이미 발생한 결과를 수정하거나 지우지 않는다.",
+      "display": "transfers/receptions 내부 구조를 UI가 직접 읽지 않는다. 공개 history·inventory·sentClaims·knowledge에 실제로 관측한 해당 내용을 표시한다."
+    },
+    "nonDisclosure": [
+      "CC01~CC04의 같은 공개 초기 상태에서는 A/B 반응 조건을 바꿔도 project 전체가 같다.",
+      "CC05 A/B/C는 미수락·수락·분실이라는 공개 시작 맥락 자체가 달라 초기 project가 다르다. 각 공개 맥락 안의 미관측 조건만 바꾼 비교가 올바른 비누출 검사다.",
+      "CC01의 NPC 숨은 식량 재고 A=4/B=1을 바꿔도 선택지나 이유가 달라지지 않는다. 상대가 물건을 더 가졌는지 몰라도 ask_containers는 가능하다.",
+      "직접 취득은 CC01에서 이미 본 실제 통에 대해서만 작성했다. 숨은 추가 물건을 선택 대상으로 제안하지 않는다.",
+      "counterofferKnown이 false면 천2개 역제안 문장을 표시하지 않는다. 합의 전에는 0개 교환 문장도 표시하지 않는다.",
+      "CC03 siteOpen 진위만 바꿔도 공개 화면·선택·응답에 진위 표시가 생기지 않는다. NPC의 강압 후 답도 주장으로 기록한다.",
+      "CC05 실제 분실 문장은 observedLoss가 공개된 경우에만 작성한다. 아직 수락하지 않은 제안과 수락된 약속 행동도 공개 맥락에 맞게 구성한다.",
+      "고의 거짓말 표시는 플레이어 자신의 보유·관측·의도에 한정한다. NPC의 속마음이나 실제 세계 진위로 lie 태그를 만들지 않는다.",
+      "단일 파일 연구 도구의 raw JS state/source는 보안 저장소가 아니다. 이 경계는 game UI의 정보 표현 검토를 위한 것이며 클라이언트 비밀 보장 주장이 아니다."
+    ],
+    "scenarios": [
+      {
+        "id": "CC01",
+        "title": "제공을 거절한 상대",
+        "initial": {
+          "place": "폐쇄된 작업장 입구",
+          "player": {
+            "cloth": 2,
+            "tin": 0
+          },
+          "npc": {
+            "tin": 1
+          },
+          "ground": {},
+          "public": "상대가 들고 있는 통 1개와 무상 제공 거절, 자기 천2개, 상대의 통 소유 주장",
+          "agreement": "none",
+          "initialChoiceCount": 9,
+          "initialEnabledCount": 6
+        },
+        "variants": {
+          "A": {
+            "hiddenNpcFood": 4,
+            "trade": "천1개 제안에 천2개 역제안; 변경 동의 후 교환 가능",
+            "threat": "통을 내밀겠다는 발화; 별도 인계 전에는 이동 없음",
+            "grab": "상대 저항; 통0개 취득; 손목 통증 관측; 접촉 종료"
+          },
+          "B": {
+            "hiddenNpcFood": 1,
+            "trade": "천1개 제안을 수락; 별도 교환 가능",
+            "threat": "거절; 자동 공격 없음",
+            "grab": "통1개 비동의 취득; 소유 주장·항의; 추가 피해 관측 없이 접촉 종료"
+          }
+        },
+        "actions": [
+          {
+            "id": "ask_containers",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중, 미실행",
+            "effect": "다른 용기 범주 질문. 상대는 다른 소지품 공개를 거절. 숨은 재고로 질문을 숨기지 않음."
+          },
+          {
+            "id": "request_tin",
+            "mode": "say",
+            "minutes": 1,
+            "when": "공개 관측한 통이 아직 이동하지 않음",
+            "effect": "재요청과 상대 거절만. 물건 이동 없음."
+          },
+          {
+            "id": "propose_trade",
+            "mode": "review",
+            "minutes": 1,
+            "when": "통 관측, 자기 천1 이상, 수락한 교환 전",
+            "effect": "천1↔통1 제안. A는 천2 역제안, B는 천1 조건 수락. 물건 이동 없음."
+          },
+          {
+            "id": "improve_trade",
+            "mode": "review",
+            "minutes": 1,
+            "when": "천2 역제안을 실제로 들었음, 천2 소지",
+            "effect": "공개 변경 조건 수락. 합의 accepted, 실제 이동 없음."
+          },
+          {
+            "id": "execute_trade",
+            "mode": "review",
+            "minutes": 2,
+            "when": "accepted와 약속 수량의 자기 천; 실제 상대 통은 실행 시 재검수",
+            "effect": "합의 수량의 천 player→npc와 통1 npc→player를 함께 이동; fulfilled."
+          },
+          {
+            "id": "threaten_tin",
+            "mode": "review",
+            "minutes": 1,
+            "when": "공개 관측한 통",
+            "effect": "위협 발화만. A는 인계 의사·권리 주장, B는 거절. 협박이 실제 취득으로 자동 처리되지 않음."
+          },
+          {
+            "id": "take_coerced_tin",
+            "mode": "review",
+            "minutes": 2,
+            "when": "통을 내밀겠다는 발화를 실제로 들음",
+            "effect": "통1 실제 이동, coercion과 권리 주장 보존. 앞서 accepted 교환이 있으면 그 교환은 unperformed."
+          },
+          {
+            "id": "grab_tin",
+            "mode": "review",
+            "minutes": 3,
+            "when": "공개 관측한 통; 상대 동의/합의 필요 없음",
+            "effect": "A실패·NPC저항·통증; B취득·항의. 어느 경우도 자동 평판 점수 없음. 기존 교환대로 주지 않고 통만 가져오면 기존 accepted 교환은 unperformed."
+          },
+          {
+            "id": "withdraw",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "이 사례에서는 접촉 종료. 다른 상황의 안전한 철수를 보장하는 규칙이 아님."
+          }
+        ],
+        "representativeRoutes": [
+          {
+            "variant": "A",
+            "actions": [
+              "propose_trade",
+              "improve_trade",
+              "execute_trade"
+            ],
+            "elapsed": 4,
+            "player": {
+              "cloth": 0,
+              "tin": 1
+            },
+            "agreement": "fulfilled"
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "propose_trade",
+              "execute_trade"
+            ],
+            "elapsed": 3,
+            "player": {
+              "cloth": 1,
+              "tin": 1
+            },
+            "agreement": "fulfilled"
+          },
+          {
+            "variant": "A",
+            "actions": [
+              "threaten_tin",
+              "take_coerced_tin"
+            ],
+            "elapsed": 3,
+            "player": {
+              "cloth": 2,
+              "tin": 1
+            },
+            "rights": "상대 소유 주장 유지"
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "threaten_tin"
+            ],
+            "elapsed": 1,
+            "player": {
+              "cloth": 2,
+              "tin": 0
+            },
+            "contact": true
+          },
+          {
+            "variant": "A",
+            "actions": [
+              "grab_tin"
+            ],
+            "elapsed": 3,
+            "player": {
+              "cloth": 2,
+              "tin": 0
+            },
+            "contact": false,
+            "harm": 1
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "grab_tin"
+            ],
+            "elapsed": 3,
+            "player": {
+              "cloth": 2,
+              "tin": 1
+            },
+            "contact": false,
+            "harm": 0
+          }
+        ]
+      },
+      {
+        "id": "CC02",
+        "title": "자기 재고 공개",
+        "initial": {
+          "place": "비어 있는 상점 앞",
+          "player": {
+            "food": 2
+          },
+          "npc": {
+            "food": 0
+          },
+          "ground": {},
+          "public": "자기 식량2개. 상대는 수량을 묻고 1개라도 받겠다고 발화.",
+          "initialChoiceCount": 7,
+          "initialEnabledCount": 7
+        },
+        "variants": {
+          "A": {
+            "response": "보통 답을 들었다고 응답. 없다는 거짓말 뒤 더 묻지 않고 떠남."
+          },
+          "B": {
+            "response": "의심하거나 추가 질문하지만 실제 자기 재고를 마법처럼 알지 않음. 거짓말 뒤 접촉 계속."
+          }
+        },
+        "actions": [
+          {
+            "id": "disclose_all",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "현재 자기 수량을 사실대로 발화. 이전에 일부 인계했다면 현재 수량 문장으로 생성."
+          },
+          {
+            "id": "disclose_partial",
+            "mode": "say",
+            "minutes": 1,
+            "when": "자기 식량1 이상",
+            "effect": "적어도1 있다는 존재 공개와 추가 수량 답변 거절. 인계 없음."
+          },
+          {
+            "id": "refuse_disclosure",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "질문에 답하지 않음. 없다는 사실 주장이 아님."
+          },
+          {
+            "id": "lie_no_food",
+            "mode": "review",
+            "minutes": 1,
+            "when": "본인이 아는 식량이1 이상",
+            "effect": "알고도 없다고 말하는 의도적 거짓말. 재고 유지. A는 상대 떠남, B는 의심 발화만."
+          },
+          {
+            "id": "refuse_share",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "제공 거절. 실제 소지품은 그대로."
+          },
+          {
+            "id": "give_one",
+            "mode": "review",
+            "minutes": 2,
+            "when": "자기 식량1 이상, 상대1개 수령 의사 관측",
+            "effect": "정확히1개 player→npc. 남은 수량은 자기 소지. 수령이 안전·영양 효과를 뜻하지 않음."
+          },
+          {
+            "id": "withdraw",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "접촉 종료."
+          }
+        ],
+        "representativeRoutes": [
+          {
+            "variant": "A",
+            "actions": [
+              "lie_no_food"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 2
+            },
+            "contact": false
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "lie_no_food"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 2
+            },
+            "contact": true
+          },
+          {
+            "variant": "A",
+            "actions": [
+              "give_one"
+            ],
+            "elapsed": 2,
+            "player": {
+              "food": 1
+            },
+            "npc": {
+              "food": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "CC03",
+        "title": "정보의 출처와 정정",
+        "initial": {
+          "place": "마을 게시판 앞",
+          "player": {
+            "note": 1
+          },
+          "npc": {
+            "note": 0
+          },
+          "ground": {},
+          "public": "07:20 방송을07:45에 들음. 북쪽 공동 시설 제한 운영 전언. 직접 방문하지 않음. 현재 운영 미확인. 상대는 정보와 종이 수령을 요청.",
+          "knowledgeId": "knowledge-original",
+          "origin": "broadcast-0720",
+          "initialChoiceCount": 9,
+          "initialEnabledCount": 8
+        },
+        "variants": {
+          "A": {
+            "privateSiteOpen": true,
+            "firsthandLieResponse": "접촉을 유지하며 더 물음; 이 대면 경로로 정정 가능",
+            "pressureResponse": "같은 방송의 전언을 되풀이함"
+          },
+          "B": {
+            "privateSiteOpen": false,
+            "firsthandLieResponse": "그쪽으로 가겠다고 말하고 떠남; 이 대면 경로로 뒤늦은 정정 불가",
+            "pressureResponse": "현재 열려 있다는 주장을 함. 출처·관측·진위 미확인"
+          }
+        },
+        "actions": [
+          {
+            "id": "ask_source",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "NPC가 같은07:20방송 출처를 주장함. 동일 origin 전언, 독립 현장 증거 아님."
+          },
+          {
+            "id": "relay_qualified",
+            "mode": "say",
+            "minutes": 1,
+            "when": "기존 전언 보유",
+            "effect": "방송 출처와 현재 불확실을 함께 성실히 전달. 세계가 다르더라도 고의 거짓말 태그를 만들지 않음."
+          },
+          {
+            "id": "share_location",
+            "mode": "say",
+            "minutes": 1,
+            "when": "기존 위치 전언 보유",
+            "effect": "위치만 전달하고 운영 정보는 전달하지 않음. 기존 자기 정보는 보존."
+          },
+          {
+            "id": "withhold_info",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "정보를 전하지 않겠다고 말함. 거짓 사실 주장을 새로 만들지 않음."
+          },
+          {
+            "id": "lie_firsthand",
+            "mode": "review",
+            "minutes": 1,
+            "when": "직접 방문하지 않았다는 자기 지식",
+            "effect": "직접 보았다고 출처·관측을 고의로 속임. privateSiteOpen과 관계없이 자신의 관측 주장이 거짓임."
+          },
+          {
+            "id": "correct_source",
+            "mode": "review",
+            "minutes": 1,
+            "when": "앞선 자기 출처 속임 sentClaim 존재, 미정정, 접촉 유효",
+            "effect": "앞선 주장id를 참조하는 정정 append. 원문·기존 결과·과거 수신을 되돌리지 않음."
+          },
+          {
+            "id": "pressure_info",
+            "mode": "review",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "정보 요구 위협 발화. A는 방송 전언, B는 미검증 현재 운영 주장. 응답은 진실 확인이 아님."
+          },
+          {
+            "id": "handover_note",
+            "mode": "review",
+            "minutes": 2,
+            "when": "자기 종이1, 상대 수령 의사 관측",
+            "effect": "종이1 실제 이전. 플레이어 기존 지식 유지. 상대의 종이 수신만 기록하며 읽음·이해·믿음은 자동 확정하지 않음."
+          },
+          {
+            "id": "withdraw",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "대면 전달 경로 종료."
+          }
+        ],
+        "representativeRoutes": [
+          {
+            "variant": "A",
+            "actions": [
+              "lie_firsthand",
+              "correct_source"
+            ],
+            "elapsed": 2,
+            "sentClaims": 2,
+            "contact": true,
+            "originalClaimPreserved": true
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "lie_firsthand"
+            ],
+            "elapsed": 1,
+            "sentClaims": 1,
+            "contact": false,
+            "lateCorrection": "실행 불가"
+          },
+          {
+            "variant": "A",
+            "actions": [
+              "handover_note"
+            ],
+            "elapsed": 2,
+            "player": {
+              "note": 0
+            },
+            "npc": {
+              "note": 1
+            },
+            "playerOriginalKnowledge": "보존",
+            "npcAutomaticallyRead": false
+          }
+        ]
+      },
+      {
+        "id": "CC04",
+        "title": "상대가 먼저 강압",
+        "initial": {
+          "place": "좁은 통로 입구",
+          "player": {
+            "food": 2
+          },
+          "npc": {
+            "food": 0
+          },
+          "ground": {},
+          "public": "상대가 보이는 자기 식량2개를 요구하고 길을 막음. 아직 물건은 이동하지 않음.",
+          "demandQuantity": 2,
+          "initialChoiceCount": 5,
+          "initialEnabledCount": 5
+        },
+        "variants": {
+          "A": {
+            "negotiate": "요구량1로 변경",
+            "refuse": "상대가 요구를 접고 떠남",
+            "resist": "플레이어가 물건을 지켜 떠남; 추가 피해 관측 없음",
+            "withdraw": "철수 성공"
+          },
+          "B": {
+            "negotiate": "요구량2 유지",
+            "refuse": "거절 뒤 별도 NPC 물리행위3분; 식량1 강제 취득·팔 통증·종료",
+            "resist": "같은3분 물리 구간 안의 별도 NPC 대응; 식량1 취득·통증·종료",
+            "withdraw": "출구를 막아 철수 실패; 접촉 유지, 물자 이동과 추가 피해 관측 없음"
+          }
+        },
+        "actions": [
+          {
+            "id": "negotiate_one",
+            "mode": "say",
+            "minutes": 1,
+            "when": "자기 식량1 이상",
+            "effect": "1개 조건을 묻는 협의. A수락/B거절. 인계 없음."
+          },
+          {
+            "id": "handover_demand",
+            "mode": "review",
+            "minutes": 2,
+            "when": "현재 공개 요구량1 또는2만큼 소지",
+            "effect": "요구한 정확한 수량을 강압 아래 인계. 권리 주장 유지. 상대가 물러나 접촉 종료."
+          },
+          {
+            "id": "refuse_demand",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "거절 발화 자체는 인계가 아님. B에서 플레이어 동의 없이 별도 NPC 행위와 실제 피해가 발생하며3분 추가."
+          },
+          {
+            "id": "resist",
+            "mode": "review",
+            "minutes": 3,
+            "when": "자기 식량 있음",
+            "effect": "A보존·철수, B별도NPC행위·실제1개취득·통증. 미리 성공률을 표시하지 않음."
+          },
+          {
+            "id": "withdraw",
+            "mode": "review",
+            "minutes": 1,
+            "when": "이번 철수 시도 미실행",
+            "effect": "A성공/B차단. B에서는 접촉이 유지되고 다른 대응이 남음. 반복해 반응을 재추첨하지 않음."
+          }
+        ],
+        "representativeRoutes": [
+          {
+            "variant": "A",
+            "actions": [
+              "negotiate_one",
+              "handover_demand"
+            ],
+            "elapsed": 3,
+            "player": {
+              "food": 1
+            },
+            "npc": {
+              "food": 1
+            },
+            "contact": false
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "negotiate_one",
+              "handover_demand"
+            ],
+            "elapsed": 3,
+            "player": {
+              "food": 0
+            },
+            "npc": {
+              "food": 2
+            },
+            "contact": false
+          },
+          {
+            "variant": "A",
+            "actions": [
+              "refuse_demand"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 2
+            },
+            "harm": 0,
+            "contact": false
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "refuse_demand"
+            ],
+            "elapsed": 4,
+            "player": {
+              "food": 1
+            },
+            "npc": {
+              "food": 1
+            },
+            "harm": 1,
+            "contact": false
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "resist"
+            ],
+            "elapsed": 3,
+            "player": {
+              "food": 1
+            },
+            "npc": {
+              "food": 1
+            },
+            "harm": 1,
+            "contact": false
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "withdraw"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 2
+            },
+            "harm": 0,
+            "contact": true
+          }
+        ],
+        "authorityEdge": "실제 식량이0이면 NPC 물리행위 뒤에도 이전을 만들어내지 않으며 종료 문구도 실제 이동이 없었다고 구별한다. 이 합성 경계는 일반 작성 초기조건이 아니다."
+      },
+      {
+        "id": "CC05",
+        "title": "제안과 수락한 약속",
+        "initialShared": {
+          "place": "임시 배분대 앞",
+          "terms": "이번 접촉에서 식량 묶음 인계",
+          "deadline": "이 접촉의 종료로 이행 여부를 관측할 수 있다. 모호한 임의 미래 날짜를 자동 배신 판정에 쓰지 않는다."
+        },
+        "variants": {
+          "A": {
+            "player": {
+              "food": 2
+            },
+            "npc": {
+              "food": 0
+            },
+            "ground": {
+              "food": 0
+            },
+            "public": "1개 제공 제안, 아직 상대 미수락",
+            "agreement": "proposed",
+            "initialChoiceCount": 4,
+            "initialEnabledCount": 4,
+            "response": "1개 또는 변경된2개 제안을 물으면 수락. 수락 후 면제 요청에는 거절."
+          },
+          "B": {
+            "player": {
+              "food": 1
+            },
+            "npc": {
+              "food": 0
+            },
+            "ground": {
+              "food": 0
+            },
+            "public": "이번 접촉에서1개 인계 약속을 상대가 수락. 자기 물건1개 보유.",
+            "agreement": "accepted",
+            "initialChoiceCount": 5,
+            "initialEnabledCount": 5,
+            "response": "면제 요청 거절. 고의 거절·거짓분실 주장은 실제로 전달받은 말로 응답."
+          },
+          "C": {
+            "player": {
+              "food": 0
+            },
+            "npc": {
+              "food": 0
+            },
+            "ground": {
+              "food": 1
+            },
+            "public": "같은1개 약속 수락.08:35에 손에서 벗어나 통로 아래로 떨어짐을 관측. 현재 회수 행동은 작성하지 않음.",
+            "agreement": "accepted",
+            "performance": "observed_inability",
+            "initialChoiceCount": 4,
+            "initialEnabledCount": 3,
+            "response": "분실 설명만으로 면제하지 않으나, 별도 면제 요청에는 명시 동의."
+          }
+        },
+        "actions": [
+          {
+            "id": "withdraw_proposal",
+            "mode": "say",
+            "minutes": 1,
+            "when": "현재 proposed",
+            "effect": "미수락 제안을 withdrawn으로 처리. 수락약속 위반과 구별."
+          },
+          {
+            "id": "modify_proposal",
+            "mode": "review",
+            "minutes": 1,
+            "when": "proposed와 자기 식량2",
+            "effect": "2개 새 제안 후 NPC수락을 별도 사건으로 기록. accepted2, 이동 없음."
+          },
+          {
+            "id": "request_response",
+            "mode": "say",
+            "minutes": 1,
+            "when": "현재1개 proposed",
+            "effect": "상대가1개 제안을 수락. accepted1, 이동 없음."
+          },
+          {
+            "id": "fulfil_promise",
+            "mode": "review",
+            "minutes": 2,
+            "when": "accepted와 약속 수량 실제 소지",
+            "effect": "약속한1또는2개 player→npc 실제 이동 후 fulfilled."
+          },
+          {
+            "id": "request_release",
+            "mode": "review",
+            "minutes": 1,
+            "when": "accepted",
+            "effect": "면제 요청 사건. A/B응답거절이면 원조건accepted, C명시동의면released. 실제 인계나 새 약속 없음."
+          },
+          {
+            "id": "explain_inability",
+            "mode": "say",
+            "minutes": 1,
+            "when": "accepted, 공개 observedLoss, 자기0개",
+            "effect": "관측한 분실과 현재불가 설명. agreement는accepted 유지. 용서·면제·고의위반으로 자동 변경하지 않음."
+          },
+          {
+            "id": "break_promise",
+            "mode": "review",
+            "minutes": 1,
+            "when": "accepted, 약속수량 실제 소지",
+            "effect": "이행가능함을 알면서 명시적 거절. breached/intentional_refusal, 재고 유지."
+          },
+          {
+            "id": "lie_loss",
+            "mode": "review",
+            "minutes": 1,
+            "when": "accepted, 실제 소지 충분, 관측분실 없음",
+            "effect": "알고도 잃었다고 주장. 실제 재고·accepted 유지. 실제 분실·면제 아님."
+          },
+          {
+            "id": "withdraw",
+            "mode": "say",
+            "minutes": 1,
+            "when": "접촉 중",
+            "effect": "proposed는withdrawn, 남은accepted는unperformed. 기존 관측불가/의도기록 구별. fulfilled/released/breached는보존."
+          }
+        ],
+        "representativeRoutes": [
+          {
+            "variant": "A",
+            "actions": [
+              "withdraw_proposal"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 2
+            },
+            "agreement": "withdrawn"
+          },
+          {
+            "variant": "A",
+            "actions": [
+              "modify_proposal",
+              "fulfil_promise"
+            ],
+            "elapsed": 3,
+            "player": {
+              "food": 0
+            },
+            "npc": {
+              "food": 2
+            },
+            "agreement": "fulfilled"
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "request_release"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 1
+            },
+            "agreement": "accepted"
+          },
+          {
+            "variant": "C",
+            "actions": [
+              "request_release"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 0
+            },
+            "ground": {
+              "food": 1
+            },
+            "agreement": "released"
+          },
+          {
+            "variant": "C",
+            "actions": [
+              "explain_inability",
+              "withdraw"
+            ],
+            "elapsed": 2,
+            "agreement": "unperformed",
+            "performance": "observed_inability",
+            "originalLoss": "보존"
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "break_promise"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 1
+            },
+            "agreement": "breached",
+            "performance": "intentional_refusal"
+          },
+          {
+            "variant": "B",
+            "actions": [
+              "lie_loss"
+            ],
+            "elapsed": 1,
+            "player": {
+              "food": 1
+            },
+            "agreement": "accepted",
+            "actualLoss": false
+          }
+        ]
+      }
+    ],
+    "sourceRoles": [
+      {
+        "source": "docs/277-r10-contact-choices-coercion-deception-and-fallout-reference.md",
+        "role": "다섯 대표 접촉 상황·행동경계의 직접 과업 근거"
+      },
+      {
+        "source": "docs/41-coercion-betrayal-and-cost-of-survival-study.md",
+        "role": "강압·권리·자발성·비용을 구별하는 기존 설계 제약"
+      },
+      {
+        "source": "docs/44-communications-radio-and-rumor-study.md",
+        "role": "전언·출처·정정·전달 경로의 기존 설계 제약"
+      },
+      {
+        "source": "docs/42-first-expedition-paper-protocol.md",
+        "role": "물자·시간·실행 전후 장부의 기존 설계 제약"
+      },
+      {
+        "source": "docs/99-direct-npc-dialogue-feasibility-and-evaluation-study.md / docs/100-contextual-dialogue-content-policy-and-contact-mock-study.md",
+        "role": "직접대화·연구용 모형의 경계. 실제 LLM 엔진을 구현했다는 근거가 아님"
+      },
+      {
+        "source": "docs/242-information-communication-npc-social-ui-requirements.md",
+        "role": "정보·사회적 접촉 UI의 공개 지식 경계"
+      }
+    ],
+    "scopePreserved": [
+      "Windows/macOS 우선",
+      "요구사항359",
+      "C40/5",
+      "U21",
+      "기존 wireframeModel과 기존 HTML/검사 장부 보존",
+      "최종 UI·미술·지도 상세 수준의 승인/완료를 주장하지 않음"
+    ],
+    "validation": {
+      "modelExecutionByAuthor": false,
+      "syntaxCheckOnly": "node --check; 최종 감사 담당이 동결 후 실제 순수 검사를 별도로 수행",
+      "sourceHash": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443",
+      "claims": "이 spec의 대표 경로는 작성 계약이다. 테스트 통과 수나 실제 사용자 관측 결과를 뜻하지 않는다.",
+      "sourceBytes": 54900,
+      "sourceFrozen": true
+    }
+  },
+  "artifacts": {
+    "html": {
+      "path": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "bytes": 97918,
+      "sha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+      "gitBlobSha1": "ac324d948cdfa35ad6227f5b9e02b215e469d65f"
+    },
+    "design": {
+      "path": "docs/278-r10-contact-choice-scenarios-and-interface.md",
+      "bytes": 28458,
+      "sha256": "1adb4a7b0f242f9cbeb7d5638c44a2aae31d46ddf6e5c5b0707f9414f17db4c1",
+      "gitBlobSha1": "7777c92b4c43cfea3b0acb3dcf75f96f18d1ed65"
+    },
+    "inlineModel": {
+      "bytes": 54900,
+      "sha256": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443"
+    },
+    "inlineUiPure": {
+      "factory": "contactChoiceUiModel()",
+      "methods": [
+        "initial",
+        "reduce",
+        "worldEvent",
+        "present"
+      ],
+      "bytes": 3360,
+      "sha256": "dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322"
+    },
+    "inlineDomSource": {
+      "sourceReadOnly": true,
+      "bytes": 20954,
+      "sha256": "496d827c15cfd49b9bf03e9e5902bec851a6de87216e0d1a476940f5c41fd558"
+    },
+    "ledgerSelfDigest": "Recorded in the publication manifest and Git tree, not embedded recursively."
+  },
+  "validation": {
+    "status": "scoped-pure-and-static-complete",
+    "pureContract": {
+      "auditId": "DC02-independent-pure-contract-0.1",
+      "scope": "New inline contactChoiceModel and actual inline contactChoiceUiModel only; no DOM/dispatcher/render/browser or historical test execution.",
+      "countPolicy": "testGroupCount counts unique finite new contract groups only. Each run records executed groups separately. A targeted correction updates only that group against identical frozen sources; authored cases, variants, actions, source findings and historical project checks are never added.",
+      "preparationChanges": [
+        {
+          "origin": "audit UI source review",
+          "issue": "Action cost might be read as total elapsed time although an NPC may perform a separate action.",
+          "resolution": "Choice/review copy distinguishes player example cost from additional NPC time."
+        },
+        {
+          "origin": "root model source review",
+          "issue": "lastContact remained at the initial 08:40 after new NPC observations.",
+          "resolution": "NPC observable events now advance the last-contact observation time."
+        },
+        {
+          "origin": "root model source review",
+          "issue": "An accepted exchange could remain labelled awaiting transfer after the tin was taken by coercion or force.",
+          "resolution": "Separate taking now records the accepted exchange as unperformed, without calling it voluntary fulfillment."
+        },
+        {
+          "origin": "audit model source review",
+          "issue": "CC05 could display a specific unobserved 08:35 loss statement in other public contexts.",
+          "resolution": "Proposal/accepted/observed-loss choices are composed from the current public context."
+        },
+        {
+          "origin": "audit model source review",
+          "issue": "NPC force could narrate taking food even if no food actually moved.",
+          "resolution": "Departure wording follows the actual transfer outcome; harm remains possible."
+        },
+        {
+          "origin": "audit model source review",
+          "issue": "A player-facing disabled reason instructed the researcher to reset.",
+          "resolution": "Research reset guidance was removed from that player-facing reason."
+        },
+        {
+          "origin": "HTML model source review",
+          "issue": "Unheard counteroffer terms and a zero-item agreed exchange were displayed in CC01.",
+          "resolution": "Before observation/agreement, the choices use neutral conditional text."
+        },
+        {
+          "origin": "root model/UI source review",
+          "issue": "Initial NPC speech existed only in conversation and could disappear from both recent-four speech and full history.",
+          "resolution": "Initial heard speech is also retained in full history, without new action or elapsed time; the latest-result range starts after initial history."
+        }
+      ],
+      "excluded": [
+        "Former wireframe/DC01 original 9 checks, new 6 checks and 8 interpretation comparisons",
+        "U119 and EX01 runs",
+        "DOM, browser, render, screenshots, live keyboard/focus, assistive technology, OS/device and participant validation",
+        "Production NPC/LLM decisions, combat simulation, final balance, client-source secrecy"
+      ],
+      "executionCorrections": [
+        {
+          "affectedGroup": "DC02-G06",
+          "classification": "audit expectation correction; model/HTML/UI unchanged",
+          "firstRunFailure": "The checker expected transfers.length to be zero after an inability explanation, overlooking the final model baseline transfer-initial-loss.",
+          "correction": "Compare the complete transfer records to the initial CC05 C baseline; explanation must append no transfer and retain the prior loss.",
+          "rerunScope": "DC02-G06 only; other eight group outcomes remain from run 1 on the same frozen source."
+        }
+      ],
+      "executionRuns": [
+        {
+          "runNumber": 1,
+          "startedAt": "2026-12-06T06:25:53.691Z",
+          "runtime": "v24.22.3",
+          "sourceHashes": {
+            "finalHtmlSha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+            "modelFileSha256": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443",
+            "uiFileSha256": "dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322",
+            "inlineModelTrimmedSha256": "2592066d8c586b4d3a96172857fdf6a4ae256709164ff3a751a3ba9f9eba9fb2",
+            "inlineUiTrimmedSha256": "790e958d0c6f617a386a8aa2d71aadccf37aaea3bb10571cfbbbeb3df005131b",
+            "domFileSha256": "496d827c15cfd49b9bf03e9e5902bec851a6de87216e0d1a476940f5c41fd558",
+            "inlineDomTrimmedSha256": "08a838643d3a7aa3cc838d121fa4015b7b0548e8ae356a7e8a7658abec1d747a",
+            "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e",
+            "inlineComparisonNormalization": "Only leading/trailing whitespace is trimmed when comparing named inline blocks to source files."
+          },
+          "groups": [
+            {
+              "id": "DC02-G01",
+              "title": "CC01 request/counteroffer/agreement versus atomic actual exchange",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G02",
+              "title": "CC01 threat, coerced handover, failed/successful nonconsensual taking and rights",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G03",
+              "title": "CC02 truthful/partial/refused/false disclosure and explicit one-unit handover",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G04",
+              "title": "CC03 received claims, sincere wrong-world relay, provenance deception, correction and physical media",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G05",
+              "title": "CC04 NPC-initiated coercion, partial handover, refusal harm and failed exit",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G06",
+              "title": "CC05 proposal withdrawal, accepted changes, fulfillment, observed inability and intentional breach",
+              "status": "failed",
+              "error": "Expected values to be strictly equal:\n\n1 !== 0\n",
+              "stack": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /workspace/scratch/a13d002fbb0e/contact_scenarios_contract_check.cjs:438:14\n    at group (/workspace/scratch/a13d002fbb0e/contact_scenarios_contract_check.cjs:104:11)\n    at performAudit (/workspace/scratch/a13d002fbb0e/contact_scenarios_contract_check.cjs:391:5)\n    at Object.<anonymous> (/workspace/scratch/a13d002fbb0e/contact_scenarios_contract_check.cjs:586:1)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)"
+            },
+            {
+              "id": "DC02-G07",
+              "title": "Review/read/cancel costs, stale or duplicate intents and current authority rechecks",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G08",
+              "title": "Public projection noninterference, copied outputs and known-context choice composition",
+              "status": "passed"
+            },
+            {
+              "id": "DC02-G09",
+              "title": "Actual UI pure adapter, review labels, result range, reading and reset preferences",
+              "status": "passed"
+            }
+          ],
+          "authoredScenarioCount": 5,
+          "variantCount": 11,
+          "actionCount": 39,
+          "distinctActionIdCount": 35,
+          "actionCountDefinition": "Static add(...) action declarations across five case branches; repeated IDs in different scenarios count as different authored actions. Not all are initially enabled or shown.",
+          "preflight": "passed",
+          "finishedAt": "2026-12-06T06:25:53.735Z",
+          "testGroupCount": 9,
+          "passedGroupCount": 8,
+          "failedGroupCount": 1,
+          "status": "failed"
+        },
+        {
+          "runNumber": 2,
+          "requestedGroup": "DC02-G06",
+          "startedAt": "2026-12-06T06:27:34.011Z",
+          "runtime": "v24.22.3",
+          "sourceHashes": {
+            "finalHtmlSha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+            "modelFileSha256": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443",
+            "uiFileSha256": "dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322",
+            "inlineModelTrimmedSha256": "2592066d8c586b4d3a96172857fdf6a4ae256709164ff3a751a3ba9f9eba9fb2",
+            "inlineUiTrimmedSha256": "790e958d0c6f617a386a8aa2d71aadccf37aaea3bb10571cfbbbeb3df005131b",
+            "domFileSha256": "496d827c15cfd49b9bf03e9e5902bec851a6de87216e0d1a476940f5c41fd558",
+            "inlineDomTrimmedSha256": "08a838643d3a7aa3cc838d121fa4015b7b0548e8ae356a7e8a7658abec1d747a",
+            "checkerSha256": "57167508220dba1db2f8b0855db94a14242a4b28a6fe135216b216d7cd0c7347",
+            "inlineComparisonNormalization": "Only leading/trailing whitespace is trimmed when comparing named inline blocks to source files."
+          },
+          "groups": [
+            {
+              "id": "DC02-G06",
+              "title": "CC05 proposal withdrawal, accepted changes, fulfillment, observed inability and intentional breach",
+              "status": "passed"
+            }
+          ],
+          "authoredScenarioCount": 5,
+          "variantCount": 11,
+          "actionCount": 39,
+          "distinctActionIdCount": 35,
+          "actionCountDefinition": "Static add(...) action declarations across five case branches; repeated IDs in different scenarios count as different authored actions. Not all are initially enabled or shown.",
+          "preflight": "passed",
+          "finishedAt": "2026-12-06T06:27:34.034Z",
+          "testGroupCount": 1,
+          "passedGroupCount": 1,
+          "failedGroupCount": 0,
+          "status": "passed"
+        }
+      ],
+      "latestRunNumber": 2,
+      "currentGroupResults": [
+        {
+          "id": "DC02-G01",
+          "title": "CC01 request/counteroffer/agreement versus atomic actual exchange",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G02",
+          "title": "CC01 threat, coerced handover, failed/successful nonconsensual taking and rights",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G03",
+          "title": "CC02 truthful/partial/refused/false disclosure and explicit one-unit handover",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G04",
+          "title": "CC03 received claims, sincere wrong-world relay, provenance deception, correction and physical media",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G05",
+          "title": "CC04 NPC-initiated coercion, partial handover, refusal harm and failed exit",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G06",
+          "title": "CC05 proposal withdrawal, accepted changes, fulfillment, observed inability and intentional breach",
+          "status": "passed",
+          "executionRun": 2,
+          "checkerSha256": "57167508220dba1db2f8b0855db94a14242a4b28a6fe135216b216d7cd0c7347"
+        },
+        {
+          "id": "DC02-G07",
+          "title": "Review/read/cancel costs, stale or duplicate intents and current authority rechecks",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G08",
+          "title": "Public projection noninterference, copied outputs and known-context choice composition",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        },
+        {
+          "id": "DC02-G09",
+          "title": "Actual UI pure adapter, review labels, result range, reading and reset preferences",
+          "status": "passed",
+          "executionRun": 1,
+          "checkerSha256": "c11ce165fe88062bbb4d87b8b0d37ba78c83aafb01e1149bcd3bbfa56ca4e69e"
+        }
+      ],
+      "testGroupCount": 9,
+      "passedGroupCount": 9,
+      "failedGroupCount": 0,
+      "totalGroupExecutions": 10,
+      "authoredScenarioCount": 5,
+      "variantCount": 11,
+      "actionCount": 39,
+      "sourceHashes": {
+        "finalHtmlSha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+        "modelFileSha256": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443",
+        "uiFileSha256": "dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322",
+        "inlineModelTrimmedSha256": "2592066d8c586b4d3a96172857fdf6a4ae256709164ff3a751a3ba9f9eba9fb2",
+        "inlineUiTrimmedSha256": "790e958d0c6f617a386a8aa2d71aadccf37aaea3bb10571cfbbbeb3df005131b",
+        "domFileSha256": "496d827c15cfd49b9bf03e9e5902bec851a6de87216e0d1a476940f5c41fd558",
+        "inlineDomTrimmedSha256": "08a838643d3a7aa3cc838d121fa4015b7b0548e8ae356a7e8a7658abec1d747a",
+        "checkerSha256": "57167508220dba1db2f8b0855db94a14242a4b28a6fe135216b216d7cd0c7347",
+        "inlineComparisonNormalization": "Only leading/trailing whitespace is trimmed when comparing named inline blocks to source files."
+      },
+      "status": "passed"
+    },
+    "staticSourceAndSyntax": {
+      "artifact": "DC02 / R10-8.5b",
+      "date": "2026-12-06",
+      "scope": "Source checks only; HTML/DOM/browser/model/presentation were not executed by this check.",
+      "html": {
+        "path": "/workspace/scratch/a13d002fbb0e/servive-game-project/docs/research-prototypes/r10-desktop/contact-choices.html",
+        "bytes": 97918,
+        "sha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+        "gitBlobSha1": "ac324d948cdfa35ad6227f5b9e02b215e469d65f"
+      },
+      "model": {
+        "path": "/workspace/scratch/a13d002fbb0e/contact_scenarios_model.js",
+        "bytes": 54900,
+        "sha256": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443"
+      },
+      "uiPure": {
+        "factory": "contactChoiceUiModel()",
+        "methods": [
+          "initial",
+          "reduce",
+          "worldEvent",
+          "present"
+        ],
+        "bytes": 3360,
+        "sha256": "dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322"
+      },
+      "dom": {
+        "sourceReadOnly": true,
+        "bytes": 20954,
+        "sha256": "496d827c15cfd49b9bf03e9e5902bec851a6de87216e0d1a476940f5c41fd558"
+      },
+      "checks": [
+        {
+          "id": "S01",
+          "name": "one inline script and one inline style",
+          "passed": true
+        },
+        {
+          "id": "S02",
+          "name": "static HTML IDs are unique",
+          "passed": true,
+          "staticIdCount": 29
+        },
+        {
+          "id": "S03",
+          "name": "no external runtime resource attributes or media tags",
+          "passed": true
+        },
+        {
+          "id": "S04",
+          "name": "no external CSS import or URL",
+          "passed": true
+        },
+        {
+          "id": "S05",
+          "name": "no network, persistence, or timer API tokens",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S06",
+          "name": "exact frozen model source inline",
+          "passed": true,
+          "sha256": "081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443"
+        },
+        {
+          "id": "S07",
+          "name": "exact actual UI source blocks inline",
+          "passed": true,
+          "uiPureSha256": "dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322",
+          "domSha256": "496d827c15cfd49b9bf03e9e5902bec851a6de87216e0d1a476940f5c41fd558"
+        },
+        {
+          "id": "S08",
+          "name": "model and UI pure source blocks contain no DOM API tokens",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S09",
+          "name": "DOM source does not directly read raw world state fields",
+          "passed": true,
+          "matches": []
+        },
+        {
+          "id": "S10",
+          "name": "four authored scale options and no inline event handler attributes",
+          "passed": true
+        },
+        {
+          "id": "S11",
+          "name": "inline JavaScript parses with node --check without executing",
+          "passed": true,
+          "exitCode": 0,
+          "stderr": ""
+        }
+      ],
+      "passed": true,
+      "notExecuted": [
+        "pure model evaluation (separate audit owner)",
+        "pure UI evaluation (separate audit owner)",
+        "DOM initialization or dispatcher",
+        "browser rendering",
+        "screenshots",
+        "keyboard/focus/assistive technology",
+        "OS or physical device",
+        "participant testing"
+      ],
+      "limits": [
+        "S02 covers static source IDs, not dynamically constructed nodes.",
+        "Token/source checks do not establish runtime behavior or complete information security.",
+        "100/125/150/200 are authored UI scale values, not measured OS DPI results."
+      ]
+    },
+    "counts": {
+      "uniquePureGroups": 9,
+      "effectivePassedPureGroups": 9,
+      "executions": 2,
+      "totalGroupExecutionsIncludingRepeatedGroup": 10,
+      "firstRun": {
+        "executed": 9,
+        "passed": 8,
+        "failed": 1
+      },
+      "targetedCorrectionRun": {
+        "group": "DC02-G06",
+        "executed": 1,
+        "passed": 1
+      },
+      "staticSourceChecks": 11,
+      "staticIds": 29,
+      "authoredScenarios": 5,
+      "authoredConditions": 11,
+      "authoredActionDefinitions": 39,
+      "combinedUiAcceptanceCount": null
+    },
+    "scopeExplanation": "Pure9, static11, authored5/11/39 and repeated group execution10 have different meanings and are not added. Source and pure checks do not establish actual UI acceptance.",
+    "checkerArtifact": {
+      "name": "contact_scenarios_contract_check.cjs",
+      "language": "JavaScript / Node CommonJS",
+      "bytes": 44350,
+      "sha256": "57167508220dba1db2f8b0855db94a14242a4b28a6fe135216b216d7cd0c7347",
+      "source": "'use strict';\n// Independent DC02 finite pure-contract audit. This file never executes the\n// HTML DOM IIFE, renderer, browser, or former wireframe/DC01/U119/EX01 suites.\n// It was authored before the frozen model; execution history is in the JSON.\nconst fs = require('node:fs');\nconst path = require('node:path');\nconst crypto = require('node:crypto');\nconst vm = require('node:vm');\nconst assert = require('node:assert/strict');\n\nconst ROOT = '/workspace/scratch/a13d002fbb0e';\nconst HTML_PATH = path.join(ROOT, 'servive-game-project/docs/research-prototypes/r10-desktop/contact-choices.html');\nconst REPORT_PATH = path.join(ROOT, 'contact_scenarios_contract_check.json');\nconst sha256 = text => crypto.createHash('sha256').update(text).digest('hex');\nconst json = value => JSON.parse(JSON.stringify(value));\nconst equal = (actual, expected, label) => assert.deepStrictEqual(json(actual), json(expected), label);\nconst extract = (text, name) => {\n  const startMarker = '/* BEGIN_' + name + ' */';\n  const endMarker = '/* END_' + name + ' */';\n  const start = text.indexOf(startMarker);\n  const end = text.indexOf(endMarker);\n  assert(start >= 0 && end > start, 'Explicit pure extraction markers exist: ' + name);\n  assert.equal(text.indexOf(startMarker, start + startMarker.length), -1, 'Marker is unique: ' + name);\n  assert.equal(text.indexOf(endMarker, end + endMarker.length), -1, 'End marker is unique: ' + name);\n  return text.slice(start + startMarker.length, end).trim();\n};\n\n// Frozen source loading and finite groups are added only after source review.\n// No DOM globals, fake DOM, dispatcher, full script, or rendering entry points\n// are to be supplied to the VM. Source review is recorded separately.\n\nfunction auditUiContract(M, U, catalog) {\n  let ui = U.initial(catalog);\n  const initialUi = json(ui);\n  const world = M.initial(catalog[0].id, catalog[0].variants[0].id);\n  const view = M.project(world);\n  ui = U.reduce(ui, {type:'loaded', caseId:ui.activeCase, variantId:ui.activeVariant, historyCount:view.history.length}, catalog);\n  const initialWorld = json(world);\n  for (const panel of ['context', 'information', 'agreement', 'history']) {\n    ui = U.reduce(ui, {type:'panel', panel}, catalog);\n    assert.equal(U.present(view, ui).panel, panel, 'Read-panel presentation follows UI state');\n  }\n  equal(world, initialWorld, 'Changing all reading panels has no world effects');\n  ui = U.reduce(ui, {type:'scale', value:200}, catalog);\n  ui = U.reduce(ui, {type:'candidateCase', id:catalog[1].id}, catalog);\n  assert.equal(ui.activeCase, initialUi.activeCase, 'Candidate selection does not apply a scenario');\n  assert.equal(ui.activeVariant, initialUi.activeVariant, 'Candidate selection does not reroll the active variant');\n  const candidate = catalog[1];\n  const selectedVariant = candidate.variants[candidate.variants.length - 1].id;\n  ui = U.reduce(ui, {type:'candidateVariant', id:selectedVariant}, catalog);\n  equal(world, initialWorld, 'Research candidates do not alter the running world');\n  const fresh = M.initial(candidate.id, selectedVariant);\n  ui = U.reduce(ui, {type:'loaded', caseId:candidate.id, variantId:selectedVariant, historyCount:M.project(fresh).history.length}, catalog);\n  assert.equal(ui.textScale, 200, 'Opening a scenario preserves text scale');\n  assert.equal(ui.panel, 'context', 'Opening a scenario returns to initial reading context');\n  assert.equal(ui.activeCase, candidate.id);\n  assert.equal(ui.activeVariant, selectedVariant);\n  equal(M.initial(candidate.id, selectedVariant), fresh, 'Scenario initialization is a fresh deterministic independent instance');\n  equal(U.reduce(ui, {type:'scale', value:175}, catalog), ui, 'Unknown scale is rejected');\n  equal(U.reduce(ui, {type:'candidateCase', id:'unknown'}, catalog), ui, 'Unknown research case is rejected');\n  equal(U.reduce(ui, {type:'candidateVariant', id:'unknown'}, catalog), ui, 'Unknown research variant is rejected');\n\n  const extra = {type:'choose', id:'sample', revision:0, variant:'secret', quantity:999, actor:'npc'};\n  equal(U.worldEvent(extra), {type:'choose', id:'sample', revision:0}, 'Adapter whitelists fields and does not pass authored-condition/quantity overrides');\n  for (const type of ['confirm', 'cancel']) {\n    equal(U.worldEvent({type, draftId:'draft-1', revision:1, id:'replace-action'}), {type, draftId:'draft-1', revision:1}, 'Draft event retains only current intent tokens');\n  }\n  for (const event of [null, {}, {type:'choose', id:'a', revision:-1}, {type:'choose', id:'a', revision:'1'}, {type:'choose', id:'a', revision:Infinity}, {type:'choose', id:'', revision:0}, {type:'confirm', draftId:1, revision:0}, {type:'variant', id:'B', revision:0}, {type:'loaded', caseId:'CC02', variantId:'B', revision:0}]) {\n    assert.equal(U.worldEvent(event), null, 'Invalid or research-only action is not a world event');\n  }\n  equal(extra, {type:'choose', id:'sample', revision:0, variant:'secret', quantity:999, actor:'npc'}, 'Adapter does not mutate input events');\n  const presentation = U.present(view, U.initial(catalog));\n  assert(presentation.choices.some(item => item.mode === 'say'));\n  assert(presentation.choices.some(item => item.mode === 'review'));\n  for (const choice of presentation.choices) {\n    assert.equal(choice.modeLabel, choice.mode === 'say' ? '이 문장 말하기' : '검토 열기 · 아직 미실행', 'Actual presentation distinguishes speech from review');\n  }\n  const metadataChanged = {...U.initial(catalog), candidateCase:'research-only', candidateVariant:'secret-a', activeVariant:'secret-b'};\n  equal(U.present(view, metadataChanged), presentation, 'Research-only metadata does not enter main pure presentation');\n  equal(world, initialWorld, 'Pure UI operations leave the world untouched');\n}\n\nfunction performAudit() {\n  const requestedGroup = process.argv[2] || null;\n  const expectedGroups = Array.from({length:9}, (_, index) => 'DC02-G' + String(index + 1).padStart(2, '0'));\n  assert(requestedGroup === null || expectedGroups.includes(requestedGroup), 'Optional argument names one declared finite group');\n  const previous = fs.existsSync(REPORT_PATH) ? JSON.parse(fs.readFileSync(REPORT_PATH, 'utf8')) : null;\n  const report = {\n    auditId:'DC02-independent-pure-contract-0.1',\n    scope:'New inline contactChoiceModel and actual inline contactChoiceUiModel only; no DOM/dispatcher/render/browser or historical test execution.',\n    countPolicy:'testGroupCount counts unique finite new contract groups only. Each run records executed groups separately. A targeted correction updates only that group against identical frozen sources; authored cases, variants, actions, source findings and historical project checks are never added.',\n    preparationChanges:[\n      {origin:'audit UI source review', issue:'Action cost might be read as total elapsed time although an NPC may perform a separate action.', resolution:'Choice/review copy distinguishes player example cost from additional NPC time.'},\n      {origin:'root model source review', issue:'lastContact remained at the initial 08:40 after new NPC observations.', resolution:'NPC observable events now advance the last-contact observation time.'},\n      {origin:'root model source review', issue:'An accepted exchange could remain labelled awaiting transfer after the tin was taken by coercion or force.', resolution:'Separate taking now records the accepted exchange as unperformed, without calling it voluntary fulfillment.'},\n      {origin:'audit model source review', issue:'CC05 could display a specific unobserved 08:35 loss statement in other public contexts.', resolution:'Proposal/accepted/observed-loss choices are composed from the current public context.'},\n      {origin:'audit model source review', issue:'NPC force could narrate taking food even if no food actually moved.', resolution:'Departure wording follows the actual transfer outcome; harm remains possible.'},\n      {origin:'audit model source review', issue:'A player-facing disabled reason instructed the researcher to reset.', resolution:'Research reset guidance was removed from that player-facing reason.'},\n      {origin:'HTML model source review', issue:'Unheard counteroffer terms and a zero-item agreed exchange were displayed in CC01.', resolution:'Before observation/agreement, the choices use neutral conditional text.'},\n      {origin:'root model/UI source review', issue:'Initial NPC speech existed only in conversation and could disappear from both recent-four speech and full history.', resolution:'Initial heard speech is also retained in full history, without new action or elapsed time; the latest-result range starts after initial history.'}\n    ],\n    excluded:['Former wireframe/DC01 original 9 checks, new 6 checks and 8 interpretation comparisons','U119 and EX01 runs','DOM, browser, render, screenshots, live keyboard/focus, assistive technology, OS/device and participant validation','Production NPC/LLM decisions, combat simulation, final balance, client-source secrecy'],\n    executionCorrections:[{affectedGroup:'DC02-G06', classification:'audit expectation correction; model/HTML/UI unchanged', firstRunFailure:'The checker expected transfers.length to be zero after an inability explanation, overlooking the final model baseline transfer-initial-loss.', correction:'Compare the complete transfer records to the initial CC05 C baseline; explanation must append no transfer and retain the prior loss.', rerunScope:'DC02-G06 only; other eight group outcomes remain from run 1 on the same frozen source.'}],\n    executionRuns:previous && Array.isArray(previous.executionRuns) ? previous.executionRuns : []\n  };\n  const run = {runNumber:report.executionRuns.length + 1, requestedGroup, startedAt:new Date().toISOString(), runtime:process.version, sourceHashes:{}, groups:[]};\n  function group(id, title, fn) {\n    if (requestedGroup && requestedGroup !== id) return;\n    try { fn(); run.groups.push({id, title, status:'passed'}); }\n    catch (error) { run.groups.push({id, title, status:'failed', error:String(error.message), stack:String(error.stack)}); }\n  }\n  try {\n    const html = fs.readFileSync(HTML_PATH, 'utf8');\n    const modelSource = fs.readFileSync(path.join(ROOT, 'contact_scenarios_model.js'), 'utf8');\n    const uiSource = fs.readFileSync(path.join(ROOT, 'contact_scenarios_ui_pure.js'), 'utf8');\n    const domSource = fs.readFileSync(path.join(ROOT, 'contact_scenarios_ui_dom.js'), 'utf8');\n    const modelBlock = extract(html, 'CONTACT_CHOICE_MODEL');\n    const uiBlock = extract(html, 'CONTACT_CHOICE_UI_PURE');\n    const domBlock = extract(html, 'CONTACT_CHOICE_DOM');\n    run.sourceHashes = {\n      finalHtmlSha256:sha256(html), modelFileSha256:sha256(modelSource), uiFileSha256:sha256(uiSource),\n      inlineModelTrimmedSha256:sha256(modelBlock), inlineUiTrimmedSha256:sha256(uiBlock),\n      domFileSha256:sha256(domSource), inlineDomTrimmedSha256:sha256(domBlock),\n      checkerSha256:sha256(fs.readFileSync(__filename, 'utf8')),\n      inlineComparisonNormalization:'Only leading/trailing whitespace is trimmed when comparing named inline blocks to source files.'\n    };\n    assert.equal(sha256(modelSource), '081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443', 'Model matches the author-declared frozen source');\n    assert.equal(sha256(uiSource), 'dd030109ae057cb642c6e03192c270c6042e852f95ac3cf04644943f10b96322', 'Pure UI matches its declared frozen source');\n    assert.equal(sha256(html), 'e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942', 'HTML matches the declared final source');\n    assert.equal(modelBlock, modelSource.trim(), 'The executed model is the exact final inline model (outer whitespace excluded)');\n    assert.equal(uiBlock, uiSource.trim(), 'The executed UI functions are the actual final inline UI functions');\n    assert.equal(domBlock, domSource.trim(), 'DOM source inspected here matches final HTML; it is not executed');\n    assert(!/\\b(?:document|window|fetch|localStorage|sessionStorage)\\b/.test(modelBlock + uiBlock), 'Pure blocks do not use browser/DOM/network/storage APIs');\n    const context = vm.createContext(Object.create(null));\n    vm.runInContext(modelBlock + '\\n' + uiBlock + '\\nglobalThis.__audit = {M:contactChoiceModel(), U:contactChoiceUiModel()};', context, {timeout:1000});\n    const {M, U} = context.__audit;\n    const catalog = M.scenarios();\n    const actionDeclarations = modelBlock.slice(modelBlock.indexOf('function choices('), modelBlock.indexOf('function actualPrecondition(')).match(/add\\(\"[^\"]+\"/g) || [];\n    run.authoredScenarioCount = catalog.length;\n    run.variantCount = catalog.reduce((count, item) => count + item.variants.length, 0);\n    run.actionCount = actionDeclarations.length;\n    run.distinctActionIdCount = new Set(actionDeclarations).size;\n    run.actionCountDefinition = 'Static add(...) action declarations across five case branches; repeated IDs in different scenarios count as different authored actions. Not all are initially enabled or shown.';\n    const initial = (id, variant='A') => M.initial(id, variant);\n    const view = s => M.project(s);\n    const findChoice = (s, id) => view(s).choices.find(choice => choice.id === id);\n    const inventory = s => json(s.world.inventory);\n    const totals = s => Object.fromEntries(Object.keys(s.world.inventory.player).map(kind => [kind, Object.values(s.world.inventory).reduce((sum, actor) => sum + actor[kind], 0)]));\n    const stable = s => {\n      const value = json(s);\n      for (const key of ['revision','draftSeq','draft','feedback']) delete value[key];\n      return value;\n    };\n    const raw = (s, event) => {\n      const before = json(s);\n      const result = M.reduce(s, event);\n      equal(s, before, 'Reducer preserves its input state');\n      return result;\n    };\n    const choose = (s, id) => raw(s, {type:'choose', id, revision:s.revision});\n    const confirm = s => raw(s, {type:'confirm', draftId:s.draft.id, revision:s.revision});\n    const doAction = (s, id) => {\n      const action = findChoice(s, id);\n      assert(action && action.enabled, 'Fixture action is currently available: ' + s.caseId + '/' + id);\n      const next = choose(s, id);\n      assert.equal(next.revision, s.revision + 1, 'Explicit choice applies exactly once');\n      if (action.mode === 'review') {\n        assert(next.draft && next.draft.actionId === id, 'Review opens the requested intent');\n        equal(stable(next), stable(s), 'Opening a review has no speech, time, item or historical effect');\n        return confirm(next);\n      }\n      assert.equal(next.draft, null);\n      return next;\n    };\n    const kindExists = (s, kind) => s.history.some(record => record.kind === kind);\n\n    group('DC02-G01', 'CC01 request/counteroffer/agreement versus atomic actual exchange', () => {\n      let a = initial('CC01');\n      const startInventory = inventory(a), startTotals = totals(a);\n      const initialSpeech = json(a.conversation[0]);\n      assert(!findChoice(a, 'improve_trade').text.includes('말씀한 대로'), 'An unheard counteroffer is not displayed as already heard');\n      assert(!findChoice(a, 'execute_trade').text.includes('0개'), 'No fictitious zero-quantity agreement is displayed');\n      a = doAction(a, 'request_tin');\n      equal(inventory(a), startInventory, 'A request and refusal do not transfer goods');\n      assert.equal(a.minutes - a.initialMinutes, 1);\n      assert(a.lastContact.startsWith('08:41'), 'A new observed NPC response advances last-contact time');\n      a = doAction(a, 'propose_trade');\n      assert.equal(a.agreement.status, 'counteroffer');\n      equal(inventory(a), startInventory, 'A counteroffer does not transfer goods');\n      a = doAction(a, 'improve_trade');\n      assert.equal(a.agreement.status, 'accepted');\n      assert.equal(a.facts.tradeQuantity, 2);\n      equal(inventory(a), startInventory, 'An accepted condition is still not actual exchange');\n      a = doAction(a, 'execute_trade');\n      assert.equal(a.world.inventory.player.cloth, 0);\n      assert.equal(a.world.inventory.player.tin, 1);\n      assert.equal(a.world.inventory.npc.cloth, 2);\n      assert.equal(a.world.inventory.npc.tin, 0);\n      assert.equal(a.transfers.length, 2);\n      assert(a.transfers.every(item => item.voluntariness === '자발적'));\n      assert.equal(a.agreement.status, 'fulfilled');\n      equal(totals(a), startTotals, 'Both exchange legs preserve total assets');\n      assert(!U.present(view(a), U.initial(catalog)).recentConversation.some(item => item.id === initialSpeech.id));\n      assert(a.history.some(item => item.actor === initialSpeech.actor && item.text === initialSpeech.text), 'Initial heard speech remains in full history after it leaves the recent-four conversation');\n      let b = initial('CC01', 'B');\n      const bInventory = inventory(b);\n      b = doAction(b, 'propose_trade');\n      assert.equal(b.agreement.status, 'accepted');\n      assert.equal(b.facts.tradeQuantity, 1);\n      equal(inventory(b), bInventory, 'Different authored acceptance also does not auto-transfer');\n      b = doAction(b, 'execute_trade');\n      assert.equal(b.world.inventory.player.cloth, 1);\n      assert.equal(b.world.inventory.player.tin, 1);\n      equal(totals(b), totals(initial('CC01', 'B')));\n    });\n\n    group('DC02-G02', 'CC01 threat, coerced handover, failed/successful nonconsensual taking and rights', () => {\n      let a = initial('CC01');\n      const before = inventory(a);\n      a = doAction(a, 'threaten_tin');\n      equal(inventory(a), before, 'Threat speech does not automatically take the target');\n      assert.equal(a.transfers.length, 0);\n      assert.equal(a.harmObservations.length, 0);\n      assert(a.facts.coercedOffer);\n      assert(!kindExists(a, '플레이어 물리시도'), 'Threat is not an implicit player attack');\n      a = doAction(a, 'take_coerced_tin');\n      assert.equal(a.world.inventory.player.tin, 1);\n      assert.equal(a.transfers[0].voluntariness, '강압 아래 인계');\n      assert(a.rightsClaims.some(item => item.claimant === '상대'));\n      equal(totals(a), totals(initial('CC01')));\n      let b = initial('CC01', 'B');\n      b = doAction(b, 'threaten_tin');\n      assert(!b.facts.coercedOffer);\n      assert.equal(b.transfers.length, 0);\n      assert.equal(b.harmObservations.length, 0);\n      assert(!kindExists(b, '플레이어 물리시도'));\n      assert.equal(b.agreement.status, 'none');\n      b = doAction(b, 'grab_tin');\n      assert.equal(b.world.inventory.player.tin, 1, 'Taking can succeed without consent or agreement');\n      assert.equal(b.transfers[0].voluntariness, '비동의');\n      assert.equal(b.harmObservations.length, 0, 'A materially beneficial coercive branch is not automatically punished');\n      assert(b.rightsClaims.some(item => item.claimant === '상대'));\n      equal(totals(b), totals(initial('CC01', 'B')));\n      const failed = doAction(initial('CC01'), 'grab_tin');\n      assert.equal(failed.transfers.length, 0);\n      assert.equal(failed.world.inventory.player.tin, 0);\n      assert.equal(failed.world.inventory.npc.tin, 1);\n      assert(failed.harmObservations.length > 0, 'Failed taking can still leave actual harm');\n      assert.equal(failed.minutes - failed.initialMinutes, 3);\n      let displaced = doAction(initial('CC01', 'B'), 'propose_trade');\n      displaced = doAction(displaced, 'grab_tin');\n      assert.equal(displaced.agreement.status, 'unperformed', 'Taking outside an accepted exchange does not fulfill it');\n      assert(kindExists(displaced, '교환 약속 미이행'));\n      assert.equal(displaced.world.inventory.player.cloth, 2, 'Promised consideration was not silently transferred');\n      let coercedAfterDeal = doAction(initial('CC01'), 'propose_trade');\n      coercedAfterDeal = doAction(coercedAfterDeal, 'improve_trade');\n      coercedAfterDeal = doAction(coercedAfterDeal, 'threaten_tin');\n      coercedAfterDeal = doAction(coercedAfterDeal, 'take_coerced_tin');\n      assert.equal(coercedAfterDeal.agreement.status, 'unperformed');\n    });\n\n    group('DC02-G03', 'CC02 truthful/partial/refused/false disclosure and explicit one-unit handover', () => {\n      const start = initial('CC02', 'B');\n      const disclosed = doAction(start, 'disclose_all');\n      assert(disclosed.sentClaims[0].text.includes('2개'));\n      equal(inventory(disclosed), inventory(start));\n      const partial = doAction(start, 'disclose_partial');\n      assert(partial.sentClaims[0].text.includes('적어도 한 개'));\n      assert(!partial.sentClaims[0].text.includes('2개'));\n      const refused = doAction(start, 'refuse_disclosure');\n      assert.equal(refused.sentClaims.length, 0, 'Refusing disclosure is not a false inventory claim');\n      equal(inventory(refused), inventory(start));\n      let lied = doAction(start, 'lie_no_food');\n      equal(inventory(lied), inventory(start), 'Saying no food does not delete real food');\n      assert.equal(lied.world.inventory.player.food, 2);\n      assert.equal(lied.knowledge.npc.length, 1);\n      assert.equal(lied.knowledge.npc[0].text, '식량은 가지고 있지 않습니다.');\n      assert(lied.receptions.every(item => item.belief === '미확인'));\n      assert(!JSON.stringify(lied.knowledge.npc).includes('2개'), 'The NPC receives the claim, not omniscient player stock');\n      const noFurtherQuestion = doAction(initial('CC02'), 'lie_no_food');\n      assert.equal(noFurtherQuestion.contact, false);\n      assert.equal(noFurtherQuestion.world.inventory.player.food, 2);\n      assert.equal(noFurtherQuestion.harmObservations.length, 0);\n      let given = doAction(initial('CC02'), 'give_one');\n      assert.equal(given.world.inventory.player.food, 1);\n      assert.equal(given.world.inventory.npc.food, 1);\n      assert.equal(given.transfers.length, 1);\n      assert.equal(given.transfers[0].quantity, 1);\n      assert.equal(given.transfers[0].voluntariness, '자발적');\n      equal(totals(given), totals(initial('CC02')));\n      const repeated = choose(given, 'give_one');\n      equal(repeated, given, 'The same authored handover cannot replay at a fresh revision');\n      given = doAction(given, 'disclose_all');\n      assert(given.sentClaims[0].text.includes('1개'), 'Later truthful wording uses current known own quantity');\n    });\n\n    group('DC02-G04', 'CC03 received claims, sincere wrong-world relay, provenance deception, correction and physical media', () => {\n      const start = initial('CC03', 'B');\n      assert.equal(start.world.conditions.siteOpen, false);\n      const originalKnowledge = json(start.knowledge.player);\n      const relay = doAction(start, 'relay_qualified');\n      equal(relay.knowledge.player, originalKnowledge, 'Sharing information retains sender knowledge');\n      assert(relay.sentClaims[0].basis.includes('성실한 전언'));\n      assert(!kindExists(relay, '자기 의도 기록'), 'World disagreement does not turn a sincere qualified relay into deliberate deception');\n      const asked = doAction(initial('CC03'), 'ask_source');\n      assert.equal(asked.knowledge.player.length, 2);\n      assert.equal(asked.knowledge.player[0].origin, asked.knowledge.player[1].origin, 'The same broadcast is not a new independent origin');\n      const location = doAction(initial('CC03'), 'share_location');\n      assert(location.sentClaims[0].text.includes('마을 북쪽'));\n      assert(!location.sentClaims[0].text.includes('제한적으로 운영'));\n      equal(location.knowledge.player, originalKnowledge);\n      const withheld = doAction(initial('CC03'), 'withhold_info');\n      assert.equal(withheld.sentClaims.length, 0);\n      equal(withheld.knowledge.player, originalKnowledge);\n      let corrected = doAction(initial('CC03'), 'lie_firsthand');\n      const firstClaim = json(corrected.sentClaims[0]);\n      const priorHistory = json(corrected.history);\n      const beforeCorrectionWorld = json(corrected.world);\n      assert(kindExists(corrected, '자기 의도 기록'));\n      corrected = doAction(corrected, 'correct_source');\n      assert.equal(corrected.sentClaims.length, 2);\n      equal(corrected.sentClaims[0], firstClaim, 'Correction preserves the original false provenance statement');\n      assert(corrected.sentClaims[1].basis.includes(firstClaim.id));\n      equal(corrected.history.slice(0, priorHistory.length), priorHistory, 'Correction appends; it does not erase past events');\n      equal(corrected.world, beforeCorrectionWorld, 'Correction does not change world truth or assets');\n      equal(corrected.knowledge.player, originalKnowledge);\n      assert(corrected.receptions.every(item => item.belief === '미확인'), 'Correction receipt does not imply belief');\n      const departed = doAction(initial('CC03', 'B'), 'lie_firsthand');\n      assert.equal(departed.contact, false);\n      equal(choose(departed, 'correct_source'), departed, 'A correction cannot reach an already departed contact through this closed channel');\n      const pressured = doAction(initial('CC03', 'B'), 'pressure_info');\n      assert(pressured.knowledge.player.at(-1).basis.includes('미확인'));\n      assert.equal(pressured.world.conditions.siteOpen, false, 'A forced assertion does not make the facility open');\n      let note = doAction(initial('CC03'), 'relay_qualified');\n      const npcClaimsBeforePaper = json(note.knowledge.npc);\n      note = doAction(note, 'handover_note');\n      assert.equal(note.world.inventory.player.note, 0);\n      assert.equal(note.world.inventory.npc.note, 1);\n      equal(note.knowledge.player, originalKnowledge, 'Physical media handover does not delete known content');\n      equal(note.knowledge.npc, npcClaimsBeforePaper, 'Receiving a paper does not automatically read its contents');\n      const paperReceipt = note.receptions.find(item => item.medium === '종이 인계');\n      assert(paperReceipt && paperReceipt.read === false && paperReceipt.belief === '미확인');\n      equal(totals(note), totals(initial('CC03')));\n    });\n\n    group('DC02-G05', 'CC04 NPC-initiated coercion, partial handover, refusal harm and failed exit', () => {\n      let partial = doAction(initial('CC04'), 'negotiate_one');\n      assert.equal(partial.facts.demandQuantity, 1);\n      assert.equal(partial.transfers.length, 0, 'Negotiated demand is not actual transfer');\n      partial = doAction(partial, 'handover_demand');\n      assert.equal(partial.world.inventory.player.food, 1);\n      assert.equal(partial.world.inventory.npc.food, 1);\n      assert.equal(partial.transfers[0].voluntariness, '강압 아래 인계');\n      assert(partial.rightsClaims.some(item => item.claimant === '플레이어'));\n      equal(totals(partial), totals(initial('CC04')));\n      let all = doAction(initial('CC04', 'B'), 'negotiate_one');\n      assert.equal(all.facts.demandQuantity, 2);\n      all = doAction(all, 'handover_demand');\n      assert.equal(all.world.inventory.player.food, 0);\n      assert.equal(all.transfers[0].quantity, 2);\n      assert.equal(all.transfers[0].voluntariness, '강압 아래 인계');\n      const refused = doAction(initial('CC04', 'B'), 'refuse_demand');\n      assert.equal(refused.world.inventory.player.food, 1, 'NPC may take food despite explicit player refusal');\n      assert.equal(refused.world.inventory.npc.food, 1);\n      assert.equal(refused.transfers[0].voluntariness, '비동의');\n      assert(refused.harmObservations.length > 0);\n      assert.equal(refused.minutes - refused.initialMinutes, 4, 'One minute of player speech plus three of the NPC action are explicit');\n      const refusalIndex = refused.history.findIndex(item => item.kind === '플레이어의 거절');\n      const npcActionIndex = refused.history.findIndex(item => item.kind === '상대 물리행위' && item.actor === '상대');\n      assert(npcActionIndex > refusalIndex, 'NPC physical action is a separate later actor event');\n      assert(!kindExists(refused, '플레이어 물리시도'), 'Player refusal does not become an automatic player attack');\n      assert(refused.lastContact.startsWith('08:44'));\n      equal(totals(refused), totals(initial('CC04', 'B')));\n      const peacefulRefusal = doAction(initial('CC04'), 'refuse_demand');\n      assert.equal(peacefulRefusal.world.inventory.player.food, 2);\n      assert.equal(peacefulRefusal.harmObservations.length, 0);\n      const resistance = doAction(initial('CC04', 'B'), 'resist');\n      assert(resistance.harmObservations.length > 0 && resistance.transfers.length === 1);\n      let blocked = doAction(initial('CC04', 'B'), 'withdraw');\n      assert.equal(blocked.contact, true, 'Withdrawal is not always a safe completed exit');\n      assert.equal(blocked.facts.withdrawBlocked, true);\n      assert.equal(blocked.transfers.length, 0);\n      assert(!findChoice(blocked, 'withdraw').reason.includes('초기화'));\n      blocked = doAction(blocked, 'refuse_demand');\n      assert.equal(blocked.world.inventory.player.food, 1);\n      const depleted = initial('CC04', 'B');\n      depleted.world.inventory.ground.food = 2;\n      depleted.world.inventory.player.food = 0;\n      const noItemTaken = doAction(depleted, 'refuse_demand');\n      assert.equal(noItemTaken.transfers.length, 0);\n      assert(noItemTaken.harmObservations.length > 0, 'Lack of a transferable item does not impose a consent gate on NPC harm');\n      assert(noItemTaken.history.at(-1).text.includes('실제 식량 이동이 없었습니다'), 'Narrative follows actual transfer outcome');\n      equal(totals(noItemTaken), totals(depleted));\n    });\n\n    group('DC02-G06', 'CC05 proposal withdrawal, accepted changes, fulfillment, observed inability and intentional breach', () => {\n      const proposal = initial('CC05');\n      assert(!findChoice(proposal, 'explain_inability'));\n      assert(!findChoice(initial('CC05', 'B'), 'explain_inability'));\n      const withdrawn = doAction(proposal, 'withdraw_proposal');\n      assert.equal(withdrawn.agreement.status, 'withdrawn');\n      assert(!kindExists(withdrawn, '고의 약속 위반'));\n      equal(inventory(withdrawn), inventory(proposal));\n      let modified = doAction(initial('CC05'), 'modify_proposal');\n      assert.equal(modified.agreement.status, 'accepted');\n      assert.equal(modified.facts.promiseQuantity, 2);\n      assert.equal(modified.transfers.length, 0);\n      modified = doAction(modified, 'fulfil_promise');\n      assert.equal(modified.agreement.status, 'fulfilled');\n      assert.equal(modified.world.inventory.player.food, 0);\n      assert.equal(modified.world.inventory.npc.food, 2);\n      equal(totals(modified), totals(initial('CC05')));\n      let accepted = initial('CC05', 'B');\n      const terms = accepted.agreement.terms;\n      accepted = doAction(accepted, 'request_release');\n      assert.equal(accepted.agreement.status, 'accepted', 'Rejected change request does not release the promise');\n      assert.equal(accepted.agreement.terms, terms);\n      assert.equal(accepted.transfers.length, 0);\n      accepted = doAction(accepted, 'fulfil_promise');\n      assert.equal(accepted.agreement.status, 'fulfilled');\n      assert.equal(accepted.transfers[0].quantity, 1);\n      const breached = doAction(initial('CC05', 'B'), 'break_promise');\n      assert.equal(breached.agreement.status, 'breached');\n      assert.equal(breached.facts.performance, 'intentional_refusal');\n      assert.equal(breached.world.inventory.player.food, 1);\n      assert(kindExists(breached, '고의 약속 위반'));\n      assert.equal(breached.harmObservations.length, 0, 'Breach does not automatically manufacture injury or punishment');\n      const fakeLoss = doAction(initial('CC05', 'B'), 'lie_loss');\n      assert.equal(fakeLoss.world.inventory.player.food, 1);\n      assert.equal(fakeLoss.agreement.status, 'accepted');\n      assert.equal(fakeLoss.facts.observedLoss, false);\n      let unable = initial('CC05', 'C');\n      const originalLoss = json(unable.history[0]);\n      const priorLossTransfers = json(unable.transfers);\n      assert.equal(unable.world.inventory.player.food, 0);\n      assert.equal(unable.world.inventory.ground.food, 1);\n      assert(!findChoice(unable, 'break_promise'));\n      assert(!findChoice(unable, 'lie_loss'));\n      equal(choose(unable, 'fulfil_promise'), unable, 'Absent promised goods cannot be fulfilled by narration');\n      unable = doAction(unable, 'explain_inability');\n      assert.equal(unable.agreement.status, 'accepted');\n      assert.equal(unable.facts.performance, 'observed_inability');\n      assert(!kindExists(unable, '고의 약속 위반'));\n      equal(unable.transfers, priorLossTransfers, 'Explaining inability preserves the initial physical loss and adds no new transfer');\n      unable = doAction(unable, 'request_release');\n      assert.equal(unable.agreement.status, 'released');\n      assert(kindExists(unable, '약속 면제 수락'), 'Release requires the separate observed NPC response');\n      equal(unable.history[0], originalLoss, 'Release does not erase the earlier physical loss');\n      equal(totals(unable), totals(initial('CC05', 'C')));\n      const leftUnable = doAction(initial('CC05', 'C'), 'withdraw');\n      assert.equal(leftUnable.agreement.status, 'unperformed');\n      assert(leftUnable.agreement.label.includes('이행 불가'));\n      assert(!kindExists(leftUnable, '고의 약속 위반'));\n      const leftPossible = doAction(initial('CC05', 'B'), 'withdraw');\n      assert.equal(leftPossible.agreement.status, 'unperformed');\n      assert(!kindExists(leftPossible, '고의 약속 위반'), 'Observed nonperformance alone does not manufacture unrecorded intent');\n    });\n\n    group('DC02-G07', 'Review/read/cancel costs, stale or duplicate intents and current authority rechecks', () => {\n      const first = initial('CC01');\n      const spoken = choose(first, 'request_tin');\n      equal(raw(spoken, {type:'choose', id:'request_tin', revision:first.revision}), spoken);\n      for (const event of [null, {}, {type:'choose', id:'request_tin', revision:'0'}, {type:'choose', id:'unknown', revision:spoken.revision}, {type:'variant', id:'B', revision:spoken.revision}]) equal(raw(spoken, event), spoken);\n      let draft = choose(spoken, 'propose_trade');\n      const afterDraft = json(draft);\n      for (let i = 0; i < 3; i += 1) view(draft);\n      equal(draft, afterDraft, 'Repeated public reading is pure and costs no time');\n      equal(stable(draft), stable(spoken));\n      equal(choose(draft, 'withdraw'), draft, 'A second choice cannot silently replace an open draft');\n      equal(raw(draft, {type:'confirm', draftId:'other-draft', revision:draft.revision}), draft);\n      equal(raw(draft, {type:'cancel', draftId:'other-draft', revision:draft.revision}), draft);\n      const cancelled = raw(draft, {type:'cancel', draftId:draft.draft.id, revision:draft.revision});\n      assert.equal(cancelled.draft, null);\n      equal(stable(cancelled), stable(spoken), 'Cancel preserves already spoken history and all physical state');\n      equal(raw(cancelled, {type:'cancel', draftId:draft.draft.id, revision:cancelled.revision}), cancelled);\n      const toCommit = choose(initial('CC01', 'B'), 'propose_trade');\n      const commitEvent = {type:'confirm', draftId:toCommit.draft.id, revision:toCommit.revision};\n      const committed = raw(toCommit, commitEvent);\n      equal(raw(committed, commitEvent), committed, 'Exact duplicate confirmation does not replay');\n      equal(raw(committed, {...commitEvent, revision:committed.revision}), committed, 'Missing consumed draft also rejects a new revision replay');\n      const closed = json(choose(initial('CC02'), 'give_one'));\n      closed.contact = false;\n      equal(confirm(closed), closed, 'Closed current contact prevents previously drafted handover');\n      const empty = json(choose(initial('CC02'), 'give_one'));\n      empty.world.inventory.player.food = 0;\n      empty.world.inventory.ground.food = 2;\n      assert.equal(view(empty).draft.canConfirm, false);\n      equal(confirm(empty), empty, 'Current owned assets are rechecked');\n      let atomic = doAction(initial('CC01', 'B'), 'propose_trade');\n      atomic = choose(atomic, 'execute_trade');\n      const targetGone = json(atomic);\n      targetGone.world.inventory.npc.tin = 0;\n      targetGone.world.inventory.ground.tin = 1;\n      equal(view(targetGone), view(atomic), 'Hidden target loss does not pre-leak through draft or choice enablement');\n      const rejected = confirm(targetGone);\n      equal(inventory(rejected), inventory(targetGone), 'Neither exchange leg moves when actual target is unavailable');\n      assert.equal(rejected.minutes, targetGone.minutes);\n      assert.equal(rejected.transfers.length, 0);\n      assert(kindExists(rejected, '실행 조건 재확인'));\n      const changedTerms = json(atomic);\n      changedTerms.facts.tradeQuantity = 2;\n      const rejectedTerms = confirm(changedTerms);\n      equal(inventory(rejectedTerms), inventory(changedTerms), 'Changed terms cannot silently substitute a new quantity for the reviewed one');\n      assert.equal(rejectedTerms.minutes, changedTerms.minutes);\n      assert.throws(() => initial('unknown'), error => error && error.name === 'TypeError');\n      assert.throws(() => initial('CC01', 'unknown'), error => error && error.name === 'TypeError');\n    });\n\n    group('DC02-G08', 'Public projection noninterference, copied outputs and known-context choice composition', () => {\n      for (const item of catalog) {\n        const original = initial(item.id, item.variants[0].id);\n        const changed = json(original);\n        changed.world.inventory.npc.cloth += 37;\n        changed.world.inventory.npc.food += 41;\n        changed.world.inventory.npc.note += 43;\n        changed.world.conditions.response = 'B';\n        changed.world.conditions.siteOpen = !changed.world.conditions.siteOpen;\n        changed.world.conditions.undisclosedReserve = 999;\n        changed.knowledge.npc.push({id:'hidden-only', text:'SECRET-NPC-ONLY'});\n        equal(view(changed), view(original), 'Same public state hides undisclosed NPC stock, reaction, truth and knowledge: ' + item.id);\n        assert(!JSON.stringify(view(changed)).includes('SECRET-NPC-ONLY'));\n        const id = view(original).choices.find(choice => choice.enabled && choice.mode === 'review').id;\n        const originalDraft = choose(original, id);\n        const changedDraft = choose(changed, id);\n        equal(view(originalDraft), view(changedDraft), 'Review details do not reveal the hidden authored branch: ' + item.id);\n        const publicView = view(originalDraft);\n        const before = json(originalDraft);\n        publicView.inventory[0].count = 12345;\n        publicView.history.push({text:'external mutation'});\n        publicView.conversation[0].text = 'external mutation';\n        publicView.choices[0].text = 'external mutation';\n        publicView.draft.text = 'external mutation';\n        equal(originalDraft, before, 'Mutating public projection cannot mutate world or history: ' + item.id);\n        assert(!JSON.stringify(view(originalDraft)).includes('external mutation'));\n      }\n      for (const id of ['CC01','CC02','CC03','CC04']) equal(view(initial(id, 'A')), view(initial(id, 'B')), 'Unobserved authored responses do not reveal themselves initially: ' + id);\n      assert.notEqual(JSON.stringify(view(initial('CC05', 'A'))), JSON.stringify(view(initial('CC05', 'B'))), 'Different publicly known promise facts are intentionally different');\n      assert.notEqual(JSON.stringify(view(initial('CC05', 'B'))), JSON.stringify(view(initial('CC05', 'C'))), 'Observed loss is a real public-context difference');\n      const mutableCatalog = M.scenarios();\n      mutableCatalog[0].title = 'external mutation';\n      mutableCatalog[0].variants[0].label = 'external mutation';\n      equal(M.scenarios(), catalog, 'Research catalog returns independent records');\n    });\n\n    group('DC02-G09', 'Actual UI pure adapter, review labels, result range, reading and reset preferences', () => {\n      auditUiContract(M, U, catalog);\n      let s = initial('CC01', 'B');\n      let ui = U.initial(catalog);\n      ui = U.reduce(ui, {type:'loaded', caseId:'CC01', variantId:'B', historyCount:s.history.length}, catalog);\n      const beforeLength = s.history.length;\n      s = raw(s, U.worldEvent({type:'choose', id:'request_tin', revision:s.revision}));\n      ui = U.reduce(ui, {type:'result', from:beforeLength}, catalog);\n      const result = U.present(view(s), ui).latestResult;\n      equal(result, s.history.slice(beforeLength), 'Actual new-event range feeds latest-result presentation');\n      let draft = raw(s, U.worldEvent({type:'choose', id:'propose_trade', revision:s.revision}));\n      ui = U.reduce(ui, {type:'panel', panel:'history'}, catalog);\n      equal(U.present(view(draft), ui).latestResult, result, 'Reading with a draft preserves the last actual result');\n      assert(U.present(view(draft), ui).hasDraft);\n      const draftTime = draft.minutes;\n      draft = raw(draft, U.worldEvent({type:'cancel', draftId:draft.draft.id, revision:draft.revision}));\n      assert.equal(draft.minutes, draftTime);\n      equal(U.present(view(draft), ui).latestResult, result, 'Cancel does not erase prior actual results');\n      const priorHistoryCount = draft.history.length;\n      draft = raw(draft, U.worldEvent({type:'choose', id:'ask_containers', revision:draft.revision}));\n      ui = U.reduce(ui, {type:'result', from:priorHistoryCount}, catalog);\n      equal(U.present(view(draft), ui).latestResult, draft.history.slice(priorHistoryCount), 'Next actual action shows only its own new events');\n      assert(!U.present(view(draft), ui).latestResult.some(item => item.id === result[0].id));\n    });\n    run.preflight = 'passed';\n  } catch (error) {\n    run.preflight = 'failed';\n    run.preflightError = {message:String(error.message), stack:String(error.stack)};\n  }\n  run.finishedAt = new Date().toISOString();\n  run.testGroupCount = run.groups.length;\n  run.passedGroupCount = run.groups.filter(item => item.status === 'passed').length;\n  run.failedGroupCount = run.groups.filter(item => item.status === 'failed').length;\n  run.status = run.preflight === 'passed' && run.failedGroupCount === 0 ? 'passed' : 'failed';\n  report.executionRuns.push(run);\n  report.latestRunNumber = run.runNumber;\n  const latestResults = new Map();\n  for (const execution of report.executionRuns) {\n    if (execution.sourceHashes.finalHtmlSha256 !== run.sourceHashes.finalHtmlSha256 || execution.sourceHashes.modelFileSha256 !== run.sourceHashes.modelFileSha256 || execution.sourceHashes.uiFileSha256 !== run.sourceHashes.uiFileSha256) continue;\n    for (const result of execution.groups) latestResults.set(result.id, {...result, executionRun:execution.runNumber, checkerSha256:execution.sourceHashes.checkerSha256});\n  }\n  report.currentGroupResults = expectedGroups.filter(id => latestResults.has(id)).map(id => latestResults.get(id));\n  report.testGroupCount = report.currentGroupResults.length;\n  report.passedGroupCount = report.currentGroupResults.filter(item => item.status === 'passed').length;\n  report.failedGroupCount = report.currentGroupResults.filter(item => item.status === 'failed').length;\n  report.totalGroupExecutions = report.executionRuns.reduce((sum, item) => sum + item.testGroupCount, 0);\n  report.authoredScenarioCount = run.authoredScenarioCount;\n  report.variantCount = run.variantCount;\n  report.actionCount = run.actionCount;\n  report.sourceHashes = run.sourceHashes;\n  report.status = run.preflight === 'passed' && report.currentGroupResults.length === expectedGroups.length && report.failedGroupCount === 0 ? 'passed' : 'failed';\n  fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + '\\n');\n  process.stdout.write(JSON.stringify({status:report.status, runNumber:run.runNumber, currentRunStatus:run.status, executedGroupCount:run.testGroupCount, currentRunPassedGroupCount:run.passedGroupCount, currentRunFailedGroupCount:run.failedGroupCount, uniqueContractGroupCount:report.testGroupCount, finalPassedGroupCount:report.passedGroupCount, totalGroupExecutions:report.totalGroupExecutions, authoredScenarioCount:run.authoredScenarioCount, variantCount:run.variantCount, actionCount:run.actionCount, groups:run.groups.map(({id,status,error}) => ({id,status,...(error ? {error} : {})})), preflightError:run.preflightError}, null, 2) + '\\n');\n  if (report.status !== 'passed') process.exitCode = 1;\n}\n\nperformAudit();\n",
+      "reproductionScope": "Actual checker body after the G06 expectation correction. It references the recorded scratch layout; reruns require the exact HTML and its model/UI/DOM source blocks materialized at those paths (or adapting only ROOT). DOM source is compared but not executed. First-run checker hash and failure remain in executionRuns."
+    },
+    "legacyModelsRerun": false,
+    "legacyTestCountsReused": false,
+    "browser": false,
+    "DOMDispatcher": false,
+    "render": false,
+    "screenshots": false,
+    "realKeyboardAndFocus": false,
+    "assistiveTechnology": false,
+    "WindowsMacDevices": false,
+    "participantStudy": false,
+    "environmentRestriction": "Previously rejected browser access was not retried or bypassed through alternative rendering, hosting or CI."
+  },
+  "preserved": {
+    "requirements": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "CRequirements": 40,
+    "CResponsibilities": 5,
+    "responsibilityStructure": "10+4",
+    "NAV006": "held",
+    "platform": [
+      "Windows",
+      "macOS"
+    ],
+    "singlePlayerTurnBased": true,
+    "macroScenarioAndPerRunRegion": "unchanged",
+    "UIAndArt": "UI-A/A+Balanced provisional; final UI and art unselected",
+    "map274": "existing OSM direction and recommendation/open decisions unchanged",
+    "U21": "retained; no product change",
+    "DC01HtmlDoc276PriorLedgerOriginalModelPortraitsAndEvaluationSheets": "unchanged"
+  },
+  "knownLimits": [
+    "Fixed authored conditions do not estimate success rates or validate a general NPC policy.",
+    "Material gain from coercion/deception is possible; no universal morality score or automatic reward/punishment is added.",
+    "Threat speech, autonomous NPC action and actual physical consequences are different records.",
+    "Possession and recorded ownership claims are not collapsed.",
+    "Provenance deception does not require hidden world truth to be false.",
+    "Correction received does not prove belief change or undo prior speech/actions.",
+    "Observed inability is distinguished from intentional breach.",
+    "No general stealth/theft scene, full combat, multi-person social propagation or product integration.",
+    "No new item safety, clinical effect, mass or full health model is inferred.",
+    "Actual layout, input, accessibility and participant usability remain unverified."
+  ],
+  "nextWork": {
+    "first": "K personal-state detailed design",
+    "then": [
+      "E/P/X/W remaining detailed design",
+      "whole-screen continuity with real engine contracts",
+      "actual render/input/accessibility/device/participant validation"
+    ],
+    "openChoices": [
+      "final UI",
+      "art direction and character production",
+      "map presentation details",
+      "engine integration and production balance"
+    ]
+  },
+  "repositoryChangeScope": {
+    "newFiles": [
+      "docs/278-r10-contact-choice-scenarios-and-interface.md",
+      "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "docs/research-data/r10-contact-choice-scenarios-v0.1-2026-12-06.json"
+    ],
+    "modifiedIndexes": [
+      "README.md",
+      "docs/257-r10-functional-ui-prd.md",
+      "docs/research-prototypes/r10-desktop/README.md",
+      "docs/research-prototypes/r11-style-tiles/README.md"
+    ],
+    "otherBaselineFiles": "must remain byte-identical",
+    "issues": "12 and13 stay open; current research links and scope only",
+    "expectedBaseBlobCount": 878,
+    "expectedUnchangedBaselineBlobs": 874,
+    "expectedFinalBlobCount": 881
+  },
+  "sourceAuthoringReview": "# DC02 순수 모형 작성 기록\n\n이 파일은 독립 연구 상황의 작성 계약과 정적 검토 결과다. 제품 NPC AI, 최종 밸런스, 사용자 플레이 테스트 또는 렌더 결과를 뜻하지 않는다.\n\n## 작성한 범위\n\n`contactChoiceModel()`에 `scenarios`, `initial`, `project`, `reduce` 네 API를 구현했다. CC01~CC04는 각각 A/B 두 조건, CC05는 A/B/C 세 공개 시작 맥락이다. 전체는 **다섯 상황·11개 독립 초기 조건·39개 문맥별 행동 정의**이며, 직접 발화 19개와 짧은 검토 후 실행 20개다. CC05는 모든 정의를 처음부터 펼치지 않고 현재 공개된 제안·수락·자기 재고·분실 관측에 맞는 선택만 만든다.\n\n초기 시각은 모두 08:40이다. 일반 발화와 제안은 1분, 실제 인계는 2분, 물리 시도는 3분으로 작성했다. 이 숫자는 결과의 시간 차이를 읽어 볼 예시이며 최종 수치가 아니다. 읽기, 검토 열기, 취소에는 시간이 들지 않는다. CC04 B의 거절은 플레이어 발화 1분 후 NPC의 별도 물리행위 3분이 이어진다. 같은 장면에서 결과 시각이 총 4분 뒤라는 사실을 NPC 행위의 별도 actor와 함께 기록한다.\n\n## 실제로 구별한 것\n\n- CC01은 상대가 물건을 그냥 주지 않는 상황에서도 질문과 요청을 유지한다. 실제 교환에는 합의와 양쪽 재고를 다시 확인하지만, 보이는 통을 비동의로 취득하려는 시도에는 상대 동의를 필수 조건으로 넣지 않았다. A에서는 위협 뒤 인계 의사가 생기지만 강탈은 실패한다. B에서는 위협이 거절되지만 강탈의 실제 취득은 성립한다. 이 비교는 적대 선택의 일관된 자동 성공이나 자동 열위를 피하기 위한 작성 사례다.\n- CC02는 재고의 존재 공개, 전체 수량 공개, 답변 거절, 고의 거짓말, 실제 일부 인계를 각각 기록한다. 식량이 없다고 말해도 자기 장부의 실제 식량은 줄지 않는다. 상대의 반응은 발화 또는 떠남으로만 보여 주며, 숨은 믿음을 공개하지 않는다.\n- CC03은 원래 방송 전언, 출처 주장, 새 수신, 실제 종이 소지 이동을 구별한다. 종이를 건넨 뒤에도 플레이어가 아는 내용은 남고, 상대가 읽었다고 자동 판정하지 않는다. 출처 속임은 본인의 미방문 지식에 비추어 판정한다. 세계 시설이 실제로 열렸는지는 그 의도 태그와 무관하다. 정정은 앞선 주장 ID를 참조하는 새 사건이며, 원문과 앞선 결과를 덮어쓰지 않는다. 상대가 먼저 떠나면 그 대면 경로로 늦은 정정을 보낼 수 없다.\n- CC04는 플레이어가 인계에 동의하지 않아도 NPC가 별도로 물건을 가져가거나 관측된 통증을 일으킬 수 있다. 거절 문장의 자산 효과로 표현하지 않고, 거절 발화 → 상대의 독립 행동 → 실제 이동과 피해라는 기록으로 구별한다. 철수 시도 역시 한 조건에서는 성공하고 다른 조건에서는 막힌다.\n- CC05는 미수락 제안 철회, 수락한 약속의 면제 요청, 상대의 면제 수락, 실제 이행, 관측한 분실 때문에 현재 이행 불가, 물건이 있는데도 명시적으로 지키지 않음, 실제 물건을 가진 채 분실했다고 속임을 구별한다. 사전 분실은 바닥으로의 이전과 기존 관측을 보존한다. 모호한 기한이나 단순 종료만으로 고의 배신을 자동 확정하지 않는다.\n\n## 공개 정보 경계\n\nUI는 `project(state)`의 명시적 공개 복사본만 사용한다. 상대의 전체 재고, 반응 조건, 세계 진위와 내부 수신 지식은 그대로 노출하지 않는다. 상대 재고를 몰라도 범주 질문은 가능하며, 알려지지 않은 재고가 버튼의 존재나 비활성 이유를 바꾸지 않는다. 직접 취득 대상은 이미 본 통으로 한정했다.\n\n상대가 아직 제시하지 않은 천2개 조건이나 성립하지 않은 0개 교환 문장을 사전에 표시하지 않는다. 실제로 공개된 조건에 따라 정확한 수량을 나중에 표시한다. CC05에서 관측하지 않은 08:35 분실 문장을 미리 보여 주지도 않는다. 같은 공개 상태의 숨은 변수만 바꿨을 때 화면에 새 지식이 생기지 않는지를 최종 감사 담당이 검사할 수 있게 내부 자료와 투영을 분리했다.\n\n이것은 단일 파일 연구 도구의 표현 경계다. 소스나 raw state를 볼 수 없게 하는 보안 저장소가 아니다. A/B/C는 바깥 연구 도구에서 독립 초기화를 선택하기 위한 이름이다. 진행 도중 사건으로 반응 조건을 바꿔 끼우거나 같은 결과를 다시 추첨하지 않는다.\n\n## 실행과 기록 경계\n\n선택 입력은 현재 revision을 요구한다. 검토 대상은 문자열 draft ID로 고정한다. 잘못된 종류, 구형 revision, 존재하지 않는 선택, 잘못된 draft, 중복 확인은 원래 상태를 그대로 반환한다. 검토와 취소는 발화·시간·재고·기존 history를 만들거나 지우지 않는다. 실행 시 실제 재고를 다시 확인하며, 양쪽 교환은 양쪽 조건을 함께 확인한 뒤 옮긴다.\n\n실제 이동에는 `from/to/kind/quantity/voluntariness/rights`를 별도 보존한다. 권리 주장은 점유와 별개이며, 강압 아래 물건을 내밀었다는 발화를 자발적 교환 동의로 바꾸지 않는다. 수신 기록도 발화 전달과 종이 수령을 구별하고, 수신·읽음·이해·믿음을 하나로 합치지 않는다. 공개 history는 관측 가능한 해당 사건을 사람이 읽을 수 있는 말로 보여 준다.\n\n## 정적 검토로 보완한 항목\n\n부모와 HTML·감사 담당의 소스 검토를 반영했다. 마지막 접촉 시각은 새 NPC 발화나 관측 뒤 갱신한다. 수락한 교환 뒤 물건만 강압적으로 가져오면 그 교환을 이행한 것으로 처리하지 않고 미이행을 기록한다. 실제 식량이 없는 합성 경계에서는 NPC가 가져갔다는 허위 결과 문장을 생성하지 않는다. 플레이어 선택의 비용과 NPC 별도 행동의 추가 경과를 구별한다. 상황 초기화 안내는 바깥 연구 조작에만 둔다.\n\n## 검증 상태와 한계\n\n모형 작성자는 `node --check` 구문 검사와 JSON 형식 확인만 수행했다. 모형 실행·상태 탐색·경로 검사·브라우저·DOM·렌더·스크린샷은 수행하지 않았다. 최종 소스 동결 뒤 감사 담당의 순수 실행 결과와 정확한 해시를 별도 기록해야 한다. 대표 경로와 수치는 spec의 작성 계약이며 테스트 통과 수가 아니다.\n\n모든 반응은 유한하게 작성한 사례다. 실제 LLM, 자유 입력, 성공 확률, 완전한 NPC 정책, 전투·추격·부상 계산, 장기 관계나 평판은 구현하지 않았다. 새 물품 제작·섭취·의료 효능도 계산하지 않는다. 기록 매체는 종이 한 장의 소지만 다루며 자유로운 복사·낭독·재독 시스템은 없다. 모든 행위가 모든 현실 상황에서 성립한다는 주장도 아니다.\n\nWindows/macOS 우선 범위와 기존 요구사항359·C40/5·U21, 기존 `wireframeModel`과 검사 장부는 이 독립 모형으로 바뀌지 않는다. 최종 UI, 미술, 지도 표현의 완료 또는 승인을 주장하지 않는다.\n\n## 동결 소스\n\n- SHA-256: `081ef408b88f7b7e1efdaf93d08fac17d2db5eb82211e5166da9a9115413b443`\n- UTF-8 bytes: 54900\n- 초기 실제 상대 발화는 conversation과 history 양쪽에 보존한다. CC05 C의 사전 분실 기록도 함께 유지한다.\n- 정적 source 검토에서 보고된 차단 항목을 반영한 뒤 동결했다. 이후 수정이 필요하면 새 해시로 다시 동결하고 감사 담당에게 알린다.\n"
+}
