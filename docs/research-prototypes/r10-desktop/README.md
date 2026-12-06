@@ -1,6 +1,6 @@
 # R10 데스크톱 상세 화면 설계 가안
 
-**NPC 템플릿·의도 우선 보강:** [283 설계](../../283-r10-npc-templates-and-intent-first-dialogue.md) · [대조 자료](../../research-data/npc-template-intent-design-v0.1-2026-12-06.json). 공통 역할/판단/표현 템플릿과 NPC별 실제 상태를 구별한다. 자유 입력의 의도·슬롯→규칙→작성 응답부터 비교하고, C/D는 후속으로 유지한다.282의 네 카드는 표현 예시이며 전수 NPC 집필 지침이 아니다. 기존 분류 라벨의 정규화 후보를 작성했으며 현재 여덟 HTML·자유 입력 미연결 상태는 그대로다. 실제 모델/분류기·화면 검증을 추가하지 않았다.
+**NPC 의도·슬롯·행동·응답 대응표:** [284 설계](../../284-r10-dialogue-intent-action-response-mapping.md) · [공통 목록](../../research-data/dialogue-intent-registry-v0.1-2026-12-06.json) · [전체 대응](../../research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json).283의 공통 템플릿·B 우선 원칙을 KD24+DC02의39개 선택에 연결했다. 발화20개 후보·행동6개 계열·응답24개 역할을 수기로 작성했으며 review20개=발화11/행동9를 구별한다. 실제 자유 입력/모델·게임 실행을 추가하지 않았고 기존 여덟 HTML과 장부는 그대로다. 다음은 B의 구체 문맥 바인딩이며 화면 트랙은 X/W를 유지한다.
 
 **현행 초기 진입·준비 상세 가안:** [DEP01 HTML](entry-preparation.html) · [설계281](../../281-r10-desktop-entry-preparation-detailed-design.md) · [장부](../../research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). 조건 선택E·준비 후보/배치P와 실제 시작L을 한 파일 안에서 연결한다. 준비와 실제 자산, 현재 검토와 수정, 시작 미지원 조건·복원 미지원을 구별한다. 원본 모형과 기존 LLM 연결279를 유지한다. 다음은 설정·지원X와 종료·복기W다.
 

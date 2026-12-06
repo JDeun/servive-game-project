@@ -1,5 +1,7 @@
 # R10-8.5e — NPC 공통 템플릿과 의도 분류 중심의 대화 설계
 
+**후속 대응표:** [284](284-r10-dialogue-intent-action-response-mapping.md)와 [공통 목록](research-data/dialogue-intent-registry-v0.1-2026-12-06.json)·[전체63행 대응](research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json)에서 아래 원칙을 구체화했다. 발화20개 후보·실제 행동6개 계열·응답24개 역할과 타입/주체/수량/수명주기 경계를 작성했다. 보충2행은 별도 작성 예시이며 실제 모델·게임 실행 결과가 아니다. 아래 기존 본문·근거는 그대로 보존하고 현재 대응 상세는284를 따른다.
+
 2026-12-06 · Asia/Seoul · 기준 `c61875a3d9463e4afc82aeb263635fc16efab9d9`
 
 [기존 해석·비교99](99-direct-npc-dialogue-feasibility-and-evaluation-study.md) · [연결 계약279](279-r10-llm-dialogue-handoff-and-ui-contract.md) · [표현 기준282](282-r10-npc-persona-voice-and-llm-response-design.md) · [대조·정규화 자료](research-data/npc-template-intent-design-v0.1-2026-12-06.json)

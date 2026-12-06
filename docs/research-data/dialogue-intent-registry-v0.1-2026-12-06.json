@@ -1,0 +1,1428 @@
+{
+  "id": "R10-8.5f-dialogue-registry",
+  "version": "research-0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "97d467293e467918fa36a5c4df6bb833c7d7c2c4",
+  "status": "Finite research interface/mapping draft; no production API registration, parser, NPC decision engine or model integration.",
+  "priority": "B interpretation → existing policy/authority → shared authored response; C/D remain later comparisons",
+  "executionEnabled": false,
+  "ownership": {
+    "appBoundContext": [
+      "run/contact/participant references",
+      "revision",
+      "public and self-known referent allowlist",
+      "actually received offer/claim/event references"
+    ],
+    "interpreterProposes": [
+      "speech units with registered intent candidates",
+      "typed slots and source spans",
+      "negation/quotation/conditional links",
+      "ambiguities and unsupported portions"
+    ],
+    "appValidates": [
+      "registered support",
+      "slot types/ranges/referents",
+      "context revision and actual capabilities",
+      "input policy and necessary confirmation"
+    ],
+    "authorityWrites": [
+      "actual speech and receipt events",
+      "NPC responses/physical actions",
+      "resource/time/commitment/relationship events",
+      "request receipt/outcome status"
+    ],
+    "rendererReads": [
+      "approved response plan",
+      "public effect/claim references",
+      "shared expression style"
+    ]
+  },
+  "interpretationStates": {
+    "proposed": "candidate exists, not accepted",
+    "needs_clarification": "interpreter proposes missing or ambiguous meaning",
+    "unknown": "no reliable supported meaning selected"
+  },
+  "applicationValidationStates": {
+    "ready_for_review": "required semantics resolved; not executed",
+    "needs_clarification": "app requires detail before submission",
+    "invalid": "invalid quantity/unit/structure; preserve original and request correction",
+    "unsupported": "meaning/path outside registered current support",
+    "policy_blocked": "existing content/authority boundary blocks this input",
+    "stale": "context/contact revision is no longer eligible"
+  },
+  "stateRule": "All state labels are research candidates. Model confidence/resolved/JSON-valid is not app approval. Actual request/delivery status comes from existing authority records, never model-issued state patches.",
+  "slotTypes": {
+    "bound_ref": "Application-issued allowed reference token. No invented world ID; referent role and ownership checked.",
+    "mention": "known_ref OR unverified textual mention; an unknown place/person may be discussed as a claim without creating or secretly resolving an entity.",
+    "transfer_quantity": "Positive count plus catalog-defined unit for these count-based samples. Missing/null requests clarification. Do not convert bottle to litres without definition. Negative values remain invalid.",
+    "claim_quantity": "An asserted content value may be zero/qualitative; do not apply positive transfer-quantity rules to a claim or infer actual stock.",
+    "terms": "Typed performer/beneficiary and give/receive terms; current acceptance/basis is app-owned.",
+    "time_constraint": "Original phrase anchored to game time; unresolved date/time stays unresolved; wall time and token latency are not game time.",
+    "claim": "Attributed content/claimed source/certainty/disclosure; actual evidence and deliberate-deception eligibility are separately validated. No hidden-world truth field.",
+    "social_content": "Supported speech meaning with optional known event or unverified memory mention; no automatic relationship points.",
+    "actor_ref": "Allowed current participant reference with independent speaker, addressee, performer and beneficiary roles.",
+    "reference_or_topic": "Tagged known allowed reference OR attributed unverified topic mention; no implicit world lookup.",
+    "catalog_unit": "Unit token from the referenced item catalog; original displayed unit remains recorded separately.",
+    "open_proposal_terms": "Initial proposal with explicitly open fields; can elicit clarification but cannot authorize an underspecified physical act.",
+    "condition": "Restricted supported conditional predicate with original text scope and game context; not executable arbitrary code.",
+    "epistemic_qualifier": "Claimed certainty/directness and reported uncertainty, never a hidden truth label.",
+    "disclosure_scope": "Supported topic plus disclosed/withheld fields; no implied absence of inventory or knowledge.",
+    "deception_qualifier": "Intentional/none/unknown qualifier justified only by explicit intent or permitted self-known evidence.",
+    "question": "Attributed interrogative content and requested answer scope.",
+    "requested_field": "Supported answer field within the topic, including provenance and proposal_decision.",
+    "semantic_qualifier": "Restricted supported purpose or scope linked to a registered speech act.",
+    "reply_target_kind": "Research candidates: request | demand | proposal | commitment.",
+    "reply_decision": "Research candidates: accept | refuse | defer; effects depend on target kind and lifecycle.",
+    "amendment_operation": "Research candidates: change | release; change requires replacement terms.",
+    "threat_content": "Original explicit threat content or source-authored implicit menace; invented violent consequences are forbidden."
+  },
+  "slotDefinitions": {
+    "item_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed ItemRef in the relevant actor/observed context. Physical eligibility remains authority-owned.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "protected_item_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed ItemRef in the relevant actor/observed context. Physical eligibility remains authority-owned.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "proposal_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed ProposalRef; speech reference may resolve to current or known proposal, but withdrawal effect requires eligible pending status.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "commitment_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Known CommitmentRef/AgreementRef with actual lifecycle read separately. A model cannot overwrite status.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "agreement_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Known CommitmentRef/AgreementRef with actual lifecycle read separately. A model cannot overwrite status.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "obligation_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed ProposalRef OR CommitmentRef. The name does not assert accepted status; request_completion may contain a disputed presupposition.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "prior_claim_ref": {
+      "typeRef": "reference_or_topic",
+      "bindingOwner": "application_or_attributed_mention",
+      "constraint": "Known received statement/question or unambiguous in-contact topic. Execution link to a prior event requires an actual allowed reference.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "question_ref": {
+      "typeRef": "reference_or_topic",
+      "bindingOwner": "application_or_attributed_mention",
+      "constraint": "Known received statement/question or unambiguous in-contact topic. Execution link to a prior event requires an actual allowed reference.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "utterance_ref_or_topic": {
+      "typeRef": "reference_or_topic",
+      "bindingOwner": "application_or_attributed_mention",
+      "constraint": "Known received statement/question or unambiguous in-contact topic. Execution link to a prior event requires an actual allowed reference.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "event_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Optional permitted known event/evidence. Absence is not repaired by inventing a past event or hidden lookup.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "evidence_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Optional permitted known event/evidence. Absence is not repaired by inventing a past event or hidden lookup.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "contact_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Current allowed contact/exit context and revision, supplied by application; no model-issued global context.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "exit_context_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Current allowed contact/exit context and revision, supplied by application; no model-issued global context.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "related_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "terms_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "reply_target_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "basis_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "offer_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "threat_or_action_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "target_ref": {
+      "typeRef": "bound_ref",
+      "bindingOwner": "application",
+      "constraint": "Allowed reference with checked role/kind/lifecycle. Requested, accepted, coercive and observed bases remain distinguishable.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "requested_performer": {
+      "typeRef": "actor_ref",
+      "bindingOwner": "application",
+      "constraint": "An allowed participant with explicit role and direction. Speaker P does not imply performer P; recipient of speech is not necessarily beneficiary.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "beneficiary": {
+      "typeRef": "actor_ref",
+      "bindingOwner": "application",
+      "constraint": "An allowed participant with explicit role and direction. Speaker P does not imply performer P; recipient of speech is not necessarily beneficiary.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "from_actor": {
+      "typeRef": "actor_ref",
+      "bindingOwner": "application",
+      "constraint": "An allowed participant with explicit role and direction. Speaker P does not imply performer P; recipient of speech is not necessarily beneficiary.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "to_actor": {
+      "typeRef": "actor_ref",
+      "bindingOwner": "application",
+      "constraint": "An allowed participant with explicit role and direction. Speaker P does not imply performer P; recipient of speech is not necessarily beneficiary.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "quantity": {
+      "typeRef": "transfer_quantity",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Positive integer count in these countable samples. Null -> clarification; negative/invalid stays invalid. No abs(), guessed default or implicit unit conversion.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "unit": {
+      "typeRef": "catalog_unit",
+      "bindingOwner": "application",
+      "constraint": "Catalog-defined unit corresponding to item_ref; retain original display phrase separately when wording differs. No inferred conversion.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "offer_terms": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Typed one or more term items: performer, beneficiary, item/action, quantity+unit where applicable, conditions and time. References must bind before effect; proposal acceptance remains separate.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "receive_terms": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Typed one or more term items: performer, beneficiary, item/action, quantity+unit where applicable, conditions and time. References must bind before effect; proposal acceptance remains separate.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "obligation_terms": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Typed one or more term items: performer, beneficiary, item/action, quantity+unit where applicable, conditions and time. References must bind before effect; proposal acceptance remains separate.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "from_terms": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Typed one or more term items: performer, beneficiary, item/action, quantity+unit where applicable, conditions and time. References must bind before effect; proposal acceptance remains separate.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "to_terms": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Typed one or more term items: performer, beneficiary, item/action, quantity+unit where applicable, conditions and time. References must bind before effect; proposal acceptance remains separate.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "replacement_terms": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Typed one or more term items: performer, beneficiary, item/action, quantity+unit where applicable, conditions and time. References must bind before effect; proposal acceptance remains separate.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "companionship_terms": {
+      "typeRef": "open_proposal_terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Initial invitation can leave destination/time open; record open fields and allow NPC follow-up. Actual movement requires the later action contract.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "condition": {
+      "typeRef": "condition",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Preserve conditional scope, actor and predicate; no new world fact or arbitrary evaluator execution.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "time_constraint": {
+      "typeRef": "time_constraint",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Retain original phrase and game-time anchor; missing date/anchor remains unresolved. No host-clock or model-latency time charge.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "claim": {
+      "typeRef": "claim",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Attributed content and claimed provenance, including uncertainty/quotation/zero quantity. Do not convert assertion to hidden-world truth or state patch.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "correction_claim": {
+      "typeRef": "claim",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Attributed content and claimed provenance, including uncertainty/quotation/zero quantity. Do not convert assertion to hidden-world truth or state patch.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "explanation_claim": {
+      "typeRef": "claim",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Attributed content and claimed provenance, including uncertainty/quotation/zero quantity. Do not convert assertion to hidden-world truth or state patch.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "claimed_source": {
+      "typeRef": "mention",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Preserve asserted source; actual received evidence/source lineage is separately bound. Claiming firsthand does not create observation evidence.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "certainty": {
+      "typeRef": "epistemic_qualifier",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Speaker’s expressed certainty/directness only. Not authoritative probability or truth.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "disclosure_scope": {
+      "typeRef": "disclosure_scope",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Exactly disclosed/withheld topic or fields. Refusing to disclose does not assert zero stock or prove knowledge.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "declared_deception": {
+      "typeRef": "deception_qualifier",
+      "bindingOwner": "player_intent_then_application",
+      "constraint": "Explicitly indicated or supported by allowed actor self-knowledge; unknown stays unknown. No oracle comparison with hidden NPC/world facts and no automatic correction of intentional lies.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "question": {
+      "typeRef": "question",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Preserve question scope and target; text about an unknown thing may remain an unverified mention.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "topic_ref": {
+      "typeRef": "reference_or_topic",
+      "bindingOwner": "application_or_attributed_mention",
+      "constraint": "Allowed known topic reference OR unverified textual topic; no entity creation or hidden resolution.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "requested_field": {
+      "typeRef": "requested_field",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Supported field/topic such as provenance or proposal_decision. Asking for a decision is not the player accepting it.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "evidence_request": {
+      "typeRef": "question",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "What evidence/source is being requested; does not grant access to private evidence.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "destination_mention": {
+      "typeRef": "mention",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Known allowed reference OR unverified text; memory mention is not proof, destination mention is not an executable route.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "topic_mention": {
+      "typeRef": "mention",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Known allowed reference OR unverified text; memory mention is not proof, destination mention is not an executable route.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "memory_mention": {
+      "typeRef": "mention",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Known allowed reference OR unverified text; memory mention is not proof, destination mention is not an executable route.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "social_content": {
+      "typeRef": "social_content",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Supported intended apology, gratitude or small talk, with negation/counterfactual scope preserved. No fabricated event or relationship effect.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "purpose": {
+      "typeRef": "semantic_qualifier",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Supported purpose/scope within the current speech. Do not create a new action family from an arbitrary string.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "requested_scope": {
+      "typeRef": "semantic_qualifier",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Supported purpose/scope within the current speech. Do not create a new action family from an arbitrary string.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "asserted_status": {
+      "typeRef": "claim",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Speaker-attributed lifecycle assertion, e.g. already accepted; actual AgreementStatus is read from authority and never overwritten.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "target_kind": {
+      "typeRef": "reply_target_kind",
+      "bindingOwner": "application",
+      "constraint": "One of request, demand, proposal, commitment after reference resolution. A commitment refusal is not a pending rejection.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "decision": {
+      "typeRef": "reply_decision",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "accept/refuse/defer; target kind and actual lifecycle determine the contract. Intentional breach requires its existing awareness/capacity/explicit-refusal evidence.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "operation": {
+      "typeRef": "amendment_operation",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "change/release. change requires replacement_terms; accepted-term release remains a request until legitimate counterpart decision.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "demand": {
+      "typeRef": "terms",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "Explicit requested conduct/item/information and target, preserving quantity/condition where stated; coercion does not guarantee compliance.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    },
+    "stated_consequence": {
+      "typeRef": "threat_content",
+      "bindingOwner": "interpreter_then_application",
+      "constraint": "The actual stated or explicitly confirmed threat content. Preserve implicit menace as implicit if authored; do not invent a violent consequence.",
+      "candidateMissing": "Explicitly retain missing/ambiguous values; do not invent a token or default."
+    }
+  },
+  "slotNotation": "Declarative semantic types and binding instructions; neither a production JSON Schema nor executable validation code. Crosswalk values marked context_binding are instructions/fixture aliases, not actual runtime IDs.",
+  "conditionalRequirements": [
+    {
+      "when": "ask_information.requested_field=proposal_decision",
+      "requires": [
+        "related_ref: current known ProposalRef"
+      ],
+      "rule": "Bind the particular proposal being asked about. This does not impose a real-world reference on all information questions."
+    },
+    {
+      "when": "amend_terms.operation=change",
+      "requires": [
+        "replacement_terms"
+      ],
+      "rule": "Accepted terms persist until legitimate amendment; pending revision retains actor authority."
+    },
+    {
+      "when": "respond_proposal.target_kind=commitment and decision=refuse",
+      "requires": [
+        "actual lifecycle",
+        "awareness/capacity evidence where the source branch requires it"
+      ],
+      "rule": "Do not label loss/inability or ordinary contact end as intentional breach without existing evidence."
+    },
+    {
+      "when": "request_completion",
+      "requires": [
+        "resolved referenced proposal or commitment for a determinate request"
+      ],
+      "rule": "The speaker may wrongly assert acceptance. Dispute can be expressed in speech; any actual fulfilment separately requires a valid accepted basis."
+    },
+    {
+      "when": "physical action_request",
+      "requires": [
+        "actual allowed refs",
+        "current revision/access/resources",
+        "existing actor-specific action preconditions"
+      ],
+      "rule": "No natural-language execution route is added in this document."
+    },
+    {
+      "when": "share_claim or explain_past_action includes declared_deception",
+      "requires": [
+        "explicit player intent or allowed self-known evidence"
+      ],
+      "rule": "Do not infer deception solely from a hidden world fact. Preserve mistaken reports as distinct."
+    }
+  ],
+  "speechIntents": [
+    {
+      "id": "request_item",
+      "labelKo": "물자 요청",
+      "lane": "speech",
+      "requiredSlots": [
+        "item_ref",
+        "quantity",
+        "unit"
+      ],
+      "optionalSlots": [
+        "condition"
+      ],
+      "contractRef": "C_REQUEST",
+      "responseActs": [
+        "accept_terms",
+        "decline",
+        "counter_terms",
+        "ask_detail",
+        "defer",
+        "offer_terms"
+      ],
+      "guardNote": "Quantity/item ambiguity requires clarification before a determinate transfer request; a request is not transfer.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "propose_trade",
+      "labelKo": "교환 제안",
+      "lane": "speech",
+      "requiredSlots": [
+        "offer_terms",
+        "receive_terms"
+      ],
+      "optionalSlots": [
+        "condition",
+        "time_constraint"
+      ],
+      "contractRef": "C_TRADE",
+      "responseActs": [
+        "accept_terms",
+        "decline",
+        "counter_terms",
+        "ask_detail"
+      ],
+      "guardNote": "Preserve sender/recipient and both sides. Agreement and actual exchange are separate.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "withdraw_proposal",
+      "labelKo": "미수락 제안 철회",
+      "lane": "speech",
+      "requiredSlots": [
+        "proposal_ref"
+      ],
+      "optionalSlots": [],
+      "contractRef": "C_WITHDRAW",
+      "responseActs": [
+        "acknowledge",
+        "decline",
+        "ask_detail"
+      ],
+      "guardNote": "Only an eligible unaccepted proposal can be withdrawn this way. An accepted commitment is not erased.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "propose_promise",
+      "labelKo": "조건부 약속 제안",
+      "lane": "speech",
+      "requiredSlots": [
+        "obligation_terms"
+      ],
+      "optionalSlots": [
+        "condition",
+        "time_constraint"
+      ],
+      "contractRef": "C_PROMISE",
+      "responseActs": [
+        "accept_terms",
+        "decline",
+        "counter_terms",
+        "ask_detail"
+      ],
+      "guardNote": "Bind who would owe what to whom. A proposed future obligation is not its acceptance or completion.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "ask_information",
+      "labelKo": "정보·상태 질문",
+      "lane": "speech",
+      "requiredSlots": [
+        "question"
+      ],
+      "optionalSlots": [
+        "topic_ref",
+        "requested_field",
+        "evidence_request",
+        "related_ref"
+      ],
+      "contractRef": "C_INFORMATION",
+      "responseActs": [
+        "answer_claim",
+        "decline_disclosure",
+        "ask_detail",
+        "defer",
+        "no_reply",
+        "accept_terms",
+        "decline",
+        "counter_terms"
+      ],
+      "guardNote": "Unknown places/people may remain unverified mentions; do not resolve via hidden world or expose private facts. A proposal_decision inquiry may elicit a new NPC acceptance/refusal under the existing proposal lifecycle; it is not merely a factual lookup.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "share_claim",
+      "labelKo": "주장·정보 전달",
+      "lane": "speech",
+      "requiredSlots": [
+        "claim"
+      ],
+      "optionalSlots": [
+        "claimed_source",
+        "evidence_ref",
+        "certainty",
+        "disclosure_scope",
+        "declared_deception",
+        "purpose"
+      ],
+      "contractRef": "C_CLAIM",
+      "responseActs": [
+        "acknowledge",
+        "answer_claim",
+        "ask_detail",
+        "no_reply",
+        "request_terms",
+        "state_intention",
+        "maintain_terms",
+        "defer"
+      ],
+      "guardNote": "A received claim is not world truth or shared belief. Partial/false claims preserve real inventory and provenance.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "share_correction",
+      "labelKo": "기존 주장 정정 전달",
+      "lane": "speech",
+      "requiredSlots": [
+        "prior_claim_ref",
+        "correction_claim"
+      ],
+      "optionalSlots": [
+        "claimed_source",
+        "certainty"
+      ],
+      "contractRef": "C_CORRECTION",
+      "responseActs": [
+        "acknowledge",
+        "ask_detail",
+        "answer_claim",
+        "state_intention"
+      ],
+      "guardNote": "Preserve earlier claim/effects and actual sender/recipient; new correction may itself be a report or belief.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "apologize",
+      "labelKo": "사과 발화",
+      "lane": "speech",
+      "requiredSlots": [
+        "social_content"
+      ],
+      "optionalSlots": [
+        "event_ref",
+        "memory_mention"
+      ],
+      "contractRef": "C_SOCIAL",
+      "responseActs": [
+        "social_reply",
+        "acknowledge",
+        "decline",
+        "no_reply"
+      ],
+      "guardNote": "A delivered apology does not automatically establish fault, forgiveness, compensation or relation gain.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "reference_memory",
+      "labelKo": "관련 경험 언급",
+      "lane": "speech",
+      "requiredSlots": [
+        "memory_mention"
+      ],
+      "optionalSlots": [
+        "event_ref",
+        "purpose"
+      ],
+      "contractRef": "C_MEMORY",
+      "responseActs": [
+        "acknowledge",
+        "answer_claim",
+        "ask_detail",
+        "no_reply"
+      ],
+      "guardNote": "Only a known permitted event binds an actual reference; an unsupported claim of help does not create past help.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "explain_past_action",
+      "labelKo": "과거 행동·미이행 설명",
+      "lane": "speech",
+      "requiredSlots": [
+        "explanation_claim"
+      ],
+      "optionalSlots": [
+        "event_ref",
+        "commitment_ref",
+        "declared_deception"
+      ],
+      "contractRef": "C_EXPLANATION",
+      "responseActs": [
+        "acknowledge",
+        "ask_detail",
+        "decline",
+        "no_reply",
+        "maintain_terms",
+        "defer"
+      ],
+      "guardNote": "Explanation is a claim, not proof or automatic release; do not force a mere observed accident into player wrongdoing.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "propose_companionship",
+      "labelKo": "동행 제안",
+      "lane": "speech",
+      "requiredSlots": [
+        "companionship_terms"
+      ],
+      "optionalSlots": [
+        "destination_mention",
+        "time_constraint"
+      ],
+      "contractRef": "C_COMPANIONSHIP",
+      "responseActs": [
+        "accept_terms",
+        "decline",
+        "counter_terms",
+        "ask_detail"
+      ],
+      "guardNote": "An initial invitation may have open terms, leading to NPC clarification. Acceptance is not arrival or group control.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "small_talk",
+      "labelKo": "지원되는 일상 대화",
+      "lane": "speech",
+      "requiredSlots": [
+        "social_content"
+      ],
+      "optionalSlots": [
+        "topic_mention"
+      ],
+      "contractRef": "C_SOCIAL",
+      "responseActs": [
+        "social_reply",
+        "ask_detail",
+        "decline",
+        "no_reply"
+      ],
+      "guardNote": "Actual delivered small talk can have authored speech effects/time; not a zero-effect parser noop.",
+      "sourceBasis": "99 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "request_completion",
+      "labelKo": "상대에게 이행 요청",
+      "lane": "speech",
+      "requiredSlots": [
+        "obligation_ref",
+        "requested_performer",
+        "beneficiary"
+      ],
+      "optionalSlots": [
+        "requested_scope",
+        "asserted_status",
+        "destination_mention"
+      ],
+      "contractRef": "C_COMPLETION_REQUEST",
+      "responseActs": [
+        "acknowledge",
+        "decline",
+        "ask_detail",
+        "defer",
+        "answer_claim",
+        "offer_terms",
+        "maintain_terms"
+      ],
+      "guardNote": "The speaker may wrongly claim acceptance; that claim can be delivered and disputed without granting it authority. A valid transfer requires its own actual accepted basis and actor-specific validation. Never alias this speech to player direct transfer.",
+      "sourceBasis": "KD20; 98 §4.1–4.2; 279 §3.2",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "ask_clarification",
+      "labelKo": "상대 발언의 뜻 되묻기",
+      "lane": "speech",
+      "requiredSlots": [
+        "utterance_ref_or_topic",
+        "question"
+      ],
+      "optionalSlots": [],
+      "contractRef": "C_CLARIFICATION",
+      "responseActs": [
+        "answer_claim",
+        "ask_detail",
+        "decline_disclosure"
+      ],
+      "guardNote": "A real speech act with a recipient; separate from the interpreter asking the player to resolve an unsent draft.",
+      "sourceBasis": "99 clarify concept; 100 §2; 283 §3.1",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "respond_proposal",
+      "labelKo": "요청·제안·의무에 대한 응답",
+      "lane": "speech",
+      "requiredSlots": [
+        "reply_target_ref",
+        "target_kind",
+        "decision"
+      ],
+      "optionalSlots": [],
+      "contractRef": "C_REPLY",
+      "responseActs": [
+        "acknowledge",
+        "counter_terms",
+        "decline",
+        "no_reply",
+        "accept_terms",
+        "request_terms",
+        "state_intention",
+        "maintain_terms"
+      ],
+      "guardNote": "Target kind=request/demand/proposal/commitment and decision=accept/refuse/defer. Refusing an accepted duty is not rejecting a pending proposal or cancelling it.",
+      "sourceBasis": "98 §4; DC02 improve_trade/refuse_share/refuse_demand/break_promise",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "amend_terms",
+      "labelKo": "조건 변경·면제 요청",
+      "lane": "speech",
+      "requiredSlots": [
+        "terms_ref",
+        "operation"
+      ],
+      "optionalSlots": [
+        "replacement_terms"
+      ],
+      "contractRef": "C_AMEND",
+      "responseActs": [
+        "accept_terms",
+        "decline",
+        "counter_terms",
+        "ask_detail",
+        "maintain_terms",
+        "request_terms"
+      ],
+      "guardNote": "operation=change/release. Pending proposal revision differs from requesting change/release of an accepted obligation; original accepted terms persist unless legitimate change occurs.",
+      "sourceBasis": "DC02 modify_proposal/request_release; 277/278/279",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "refuse_disclosure",
+      "labelKo": "정보 공개 거절",
+      "lane": "speech",
+      "requiredSlots": [
+        "disclosure_scope"
+      ],
+      "optionalSlots": [
+        "question_ref"
+      ],
+      "contractRef": "C_DISCLOSURE",
+      "responseActs": [
+        "acknowledge",
+        "ask_detail",
+        "decline",
+        "no_reply",
+        "request_terms"
+      ],
+      "guardNote": "Refusal does not assert zero stock or disclose withheld content. Acknowledging knowledge also requires an approved claim.",
+      "sourceBasis": "DC02 refuse_disclosure/withhold_info; 277/278/279",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "threaten",
+      "labelKo": "강압적 요구·위협 발화",
+      "lane": "speech",
+      "requiredSlots": [
+        "demand",
+        "stated_consequence"
+      ],
+      "optionalSlots": [
+        "condition"
+      ],
+      "contractRef": "C_THREAT",
+      "responseActs": [
+        "decline",
+        "counter_terms",
+        "answer_claim",
+        "no_reply",
+        "offer_terms",
+        "preserve_rights",
+        "state_intention",
+        "request_terms"
+      ],
+      "guardNote": "Preserve who is speaking/threatening and quotation scope. Threat speech is not attack or successful taking; separate NPC reactions may produce actual events.",
+      "sourceBasis": "DC02 threaten_tin/pressure_info; 277/278/279",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "close_contact",
+      "labelKo": "접촉 종료 의사 발화",
+      "lane": "speech",
+      "requiredSlots": [
+        "contact_ref"
+      ],
+      "optionalSlots": [],
+      "contractRef": "C_CLOSE",
+      "responseActs": [
+        "acknowledge",
+        "end_contact",
+        "no_reply"
+      ],
+      "guardNote": "Closing a conversation does not promise a successful physical exit or erase accepted obligations; blocked exit is a separate action request.",
+      "sourceBasis": "DC02 CC01/02/03/05 withdraw; 277/278",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    },
+    {
+      "id": "thank",
+      "labelKo": "감사 발화",
+      "lane": "speech",
+      "requiredSlots": [
+        "social_content"
+      ],
+      "optionalSlots": [
+        "event_ref",
+        "memory_mention"
+      ],
+      "contractRef": "C_SOCIAL",
+      "responseActs": [
+        "social_reply",
+        "acknowledge",
+        "no_reply"
+      ],
+      "guardNote": "Acknowledge gratitude without inventing help, debt, relation points or gifts.",
+      "sourceBasis": "98 §4 explicitly includes gratitude",
+      "runtimeBinding": "not_implemented; semantic research contract only"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C_REQUEST",
+      "sourceBasis": "99 §3.1; KD01–03/19; CC01 request_tin",
+      "meaning": "Delivered request→NPC policy response. No transfer merely from a request or an offer to give.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_TRADE",
+      "sourceBasis": "99 §3.1; KD04/08; CC01 propose_trade",
+      "meaning": "Proposal/counteroffer/acceptance retain actual terms; a separately valid physical exchange performs ownership movement.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_WITHDRAW",
+      "sourceBasis": "KD05; CC05 withdraw_proposal",
+      "meaning": "Validate current pending proposal and actor authority; accepted commitments require a different lifecycle branch.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_PROMISE",
+      "sourceBasis": "KD06; 98/99/279",
+      "meaning": "Proposal retains performer/beneficiary/time/condition; actual acceptance and fulfilment have separate records.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_INFORMATION",
+      "sourceBasis": "KD09/16/22; CC01 ask_containers; CC03 ask_source; CC05 request_response",
+      "meaning": "Respond only from NPC-permitted knowledge and disclosure. Proposal-decision inquiry does not make player accept terms. When the NPC now decides an eligible pending proposal, record actual acceptance/refusal through its existing lifecycle; do not invent a hidden past acceptance.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_CLAIM",
+      "sourceBasis": "KD15/18/23; CC02 disclosure/lie; CC03 information/deception",
+      "meaning": "Actual delivery records a claim/receipt and provenance. Sender retains knowledge; hidden truth and stock remain separate.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_CORRECTION",
+      "sourceBasis": "KD17; CC03 correct_source",
+      "meaning": "Link actual earlier claim/report and new correction; retain original and downstream effects.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_SOCIAL",
+      "sourceBasis": "KD10/12; 98 §4 gratitude/apology/small talk",
+      "meaning": "Deliver supported social act, allow NPC refusal or silence, preserve explicit authored costs and policy effects.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_MEMORY",
+      "sourceBasis": "KD11; 98/99",
+      "meaning": "Resolve only permitted known evidence; absent memory can remain a claim, not a newly created past event.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_EXPLANATION",
+      "sourceBasis": "KD14; 279",
+      "meaning": "Treat account of past conduct as a claim; preserve current promise/resource state and actual events.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_COMPANIONSHIP",
+      "sourceBasis": "KD12/13; 99",
+      "meaning": "NPC may refuse or seek details. No automatic party membership, movement, supplies or control.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_COMPLETION_REQUEST",
+      "sourceBasis": "KD20; 98/99/279",
+      "meaning": "Resolve the referenced proposal/commitment and preserve asserted acceptance as a claim. Actual pending state does not by itself forbid an intelligible speech request; the NPC may dispute the premise. Any transfer requires separate actual acceptance, actor, quantity, access and lifecycle validation.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_CLARIFICATION",
+      "sourceBasis": "99 clarify; 283 §3.1",
+      "meaning": "Player asks about delivered utterance/topic. Distinct from pre-delivery interpretation clarification UI.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_REPLY",
+      "sourceBasis": "DC02 improve_trade/refuse_share/refuse_demand/break_promise",
+      "meaning": "Apply response to exact request/proposal/demand/accepted duty. Preserve coercion and any separate NPC autonomous response.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_AMEND",
+      "sourceBasis": "DC02 modify_proposal/request_release",
+      "meaning": "Pending proposal update versus accepted obligation amendment/release request. No unilateral accepted-term rewrite.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_DISCLOSURE",
+      "sourceBasis": "DC02 refuse_disclosure/withhold_info",
+      "meaning": "Deliver refusal within allowed public scope without inventing inventory absence or hidden content.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_THREAT",
+      "sourceBasis": "DC02 threaten_tin/pressure_info; 277/279",
+      "meaning": "Record actual threat speech when valid. NPC compliance/refusal is separate; no implicit player attack/taking.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    },
+    {
+      "id": "C_CLOSE",
+      "sourceBasis": "DC02 nonphysical withdraw cases",
+      "meaning": "Record actual conversation end under current context; preserve outstanding commitments and distinguish physical exit constraints.",
+      "runtimeBinding": "descriptive existing contract, not callable endpoint"
+    }
+  ],
+  "physicalActionFamilies": [
+    {
+      "id": "execute_exchange",
+      "requiredSlots": [
+        "agreement_ref",
+        "from_terms",
+        "to_terms"
+      ],
+      "guard": "Current agreed terms, both actual participants, access and quantities; no duplicate execution.",
+      "effect": "Actual bilateral exchange or actual refusal/failure record.",
+      "sourceChoices": [
+        "CC01/execute_trade"
+      ],
+      "lane": "action_request",
+      "runtimeBinding": "research mapping to existing fixed examples; no new natural-language execution"
+    },
+    {
+      "id": "transfer_item",
+      "requiredSlots": [
+        "from_actor",
+        "to_actor",
+        "item_ref",
+        "quantity",
+        "unit",
+        "basis_ref"
+      ],
+      "guard": "Actual sender/recipient, available quantity/access and current basis; preserve coercion or promise fulfilment rather than inventing a voluntary gift.",
+      "effect": "One actual one-way item movement when valid; handing over a note does not transfer the sender’s knowledge or prove recipient reading.",
+      "sourceChoices": [
+        "CC02/give_one",
+        "CC03/handover_note",
+        "CC04/handover_demand",
+        "CC05/fulfil_promise"
+      ],
+      "lane": "action_request",
+      "runtimeBinding": "research mapping to existing fixed examples; no new natural-language execution"
+    },
+    {
+      "id": "receive_offered_item",
+      "requiredSlots": [
+        "offer_ref",
+        "from_actor",
+        "to_actor",
+        "item_ref",
+        "quantity",
+        "unit"
+      ],
+      "guard": "Actually received offer and current target/access; preserve coercion and earlier obligations.",
+      "effect": "Receive the actually offered object; not automatic acceptance or a freely consensual trade.",
+      "sourceChoices": [
+        "CC01/take_coerced_tin"
+      ],
+      "lane": "action_request",
+      "runtimeBinding": "research mapping to existing fixed examples; no new natural-language execution"
+    },
+    {
+      "id": "take_without_consent",
+      "requiredSlots": [
+        "target_ref",
+        "item_ref",
+        "quantity",
+        "unit"
+      ],
+      "guard": "Current directly accessible authored target and supported attempt; do not require voluntary trade consent or guarantee success.",
+      "effect": "Actual attempted taking and separately recorded acquisition/failure/injury/rights/contact events.",
+      "sourceChoices": [
+        "CC01/grab_tin"
+      ],
+      "lane": "action_request",
+      "runtimeBinding": "research mapping to existing fixed examples; no new natural-language execution"
+    },
+    {
+      "id": "resist_taking",
+      "requiredSlots": [
+        "threat_or_action_ref",
+        "protected_item_ref"
+      ],
+      "guard": "Current supported coercion/attempt and actual item to protect; no assumed win.",
+      "effect": "Actual resistance and separately recorded reactions/observed consequences.",
+      "sourceChoices": [
+        "CC04/resist"
+      ],
+      "lane": "action_request",
+      "runtimeBinding": "research mapping to existing fixed examples; no new natural-language execution"
+    },
+    {
+      "id": "attempt_exit",
+      "requiredSlots": [
+        "contact_ref",
+        "exit_context_ref"
+      ],
+      "guard": "Current supported physical exit attempt; distinguish already observed blocked route and current alternatives.",
+      "effect": "Exit may fail and contact continue; not a speech-only close_contact.",
+      "sourceChoices": [
+        "CC04/withdraw"
+      ],
+      "lane": "action_request",
+      "runtimeBinding": "research mapping to existing fixed examples; no new natural-language execution"
+    }
+  ],
+  "responseTemplates": [
+    {
+      "id": "answer_claim",
+      "speaker": "npc",
+      "pattern": "{approved_claim}",
+      "requiredApprovedFields": [
+        "approved_claim"
+      ],
+      "guard": "Use approved claim/source/certainty; no truth oracle.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "ask_detail",
+      "speaker": "npc",
+      "pattern": "{approved_question}",
+      "requiredApprovedFields": [
+        "approved_question"
+      ],
+      "guard": "An actual NPC clarification is a delivered utterance, not pre-send UI.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "accept_terms",
+      "speaker": "npc",
+      "pattern": "말씀하신 {terms_summary}에 동의합니다.",
+      "requiredApprovedFields": [
+        "terms_summary"
+      ],
+      "guard": "Use only after actual appropriate acceptance; not actual transfer.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "decline",
+      "speaker": "npc",
+      "pattern": "{approved_refusal}",
+      "requiredApprovedFields": [
+        "approved_refusal"
+      ],
+      "guard": "Preserve what is refused and approved disclosure; do not reveal a hidden reason or erase an existing duty.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "counter_terms",
+      "speaker": "npc",
+      "pattern": "{terms_summary} 조건은 어떻습니까?",
+      "requiredApprovedFields": [
+        "terms_summary"
+      ],
+      "guard": "An actual proposed alternative, not acceptance or fulfilment.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "defer",
+      "speaker": "npc",
+      "pattern": "{approved_deferral}",
+      "requiredApprovedFields": [
+        "approved_deferral"
+      ],
+      "guard": "Preserve whether the NPC has not decided or chooses not to answer yet, and the deferred topic. No new deadline, promise or waiting time from the template.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "acknowledge",
+      "speaker": "npc",
+      "pattern": "{approved_acknowledgement}",
+      "requiredApprovedFields": [
+        "approved_acknowledgement"
+      ],
+      "guard": "Preserve the received content, provenance, scope and uncertainty when required. Receipt is not belief, agreement, forgiveness or world truth.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "decline_disclosure",
+      "speaker": "npc",
+      "pattern": "{approved_disclosure_refusal}",
+      "requiredApprovedFields": [
+        "approved_disclosure_refusal"
+      ],
+      "guard": "Preserve the refused disclosure scope. Does not itself establish whether private information exists.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "social_reply",
+      "speaker": "npc",
+      "pattern": "{approved_social_reply}",
+      "requiredApprovedFields": [
+        "approved_social_reply"
+      ],
+      "guard": "Approved gratitude/apology/small-talk reaction; no extra promise or relation change.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "end_contact",
+      "speaker": "npc",
+      "pattern": "대화는 여기까지 하겠습니다.",
+      "requiredApprovedFields": [],
+      "guard": "Only if actually chosen/delivered; no guaranteed physical escape.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "no_reply",
+      "speaker": "npc",
+      "pattern": null,
+      "requiredApprovedFields": [],
+      "guard": "An approved absence of reply; never use to hide a backend outage as NPC behavior.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "report_effect",
+      "speaker": "npc",
+      "pattern": "{approved_observed_effect}",
+      "requiredApprovedFields": [
+        "approved_observed_effect"
+      ],
+      "guard": "Only actual known effect; not success inferred from a request/acceptance.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "request_terms",
+      "speaker": "npc",
+      "pattern": "{approved_request}",
+      "requiredApprovedFields": [
+        "approved_request"
+      ],
+      "guard": "An actual NPC request retains requested item/action, quantity and participants. No implied player acceptance or automatic transfer.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "offer_terms",
+      "speaker": "npc",
+      "pattern": "{approved_offer}",
+      "requiredApprovedFields": [
+        "approved_offer"
+      ],
+      "guard": "An NPC offer or expressed willingness to hand over retains terms and coercion. No actual transfer merely from this utterance.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "preserve_rights",
+      "speaker": "npc",
+      "pattern": "{approved_rights_claim}",
+      "requiredApprovedFields": [
+        "approved_rights_claim"
+      ],
+      "guard": "Retain the NPC’s expressed ownership/rights claim as an attributed claim, not an authoritative legal or ownership adjudication.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "state_intention",
+      "speaker": "npc",
+      "pattern": "{approved_intention}",
+      "requiredApprovedFields": [
+        "approved_intention"
+      ],
+      "guard": "Retain approved self-owned intention or decision stance, including judging, stopping, continuing, leaving or moving. Intention does not itself settle truth or execute movement, taking or violence.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "maintain_terms",
+      "speaker": "npc",
+      "pattern": "{approved_retained_terms}",
+      "requiredApprovedFields": [
+        "approved_retained_terms"
+      ],
+      "guard": "State existing applicable terms only when known and approved; do not create a new promise, deadline, penalty or release.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "clarify_input",
+      "speaker": "system",
+      "pattern": "{missing_detail_question}",
+      "requiredApprovedFields": [
+        "missing_detail_question"
+      ],
+      "guard": "Unsent interpretation clarification; no fictional NPC receipt/cost.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "invalid_input",
+      "speaker": "system",
+      "pattern": "{public_correction_message}",
+      "requiredApprovedFields": [
+        "public_correction_message"
+      ],
+      "guard": "Explain invalid/missing semantics without disclosing hidden state; no silent quantity fixes.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "unsupported_input",
+      "speaker": "system",
+      "pattern": "{supported_path_guidance}",
+      "requiredApprovedFields": [
+        "supported_path_guidance"
+      ],
+      "guard": "No registered path; not an NPC refusal. Offer a valid fixed choice when available.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "policy_blocked",
+      "speaker": "system",
+      "pattern": "{allowed_scope_message}",
+      "requiredApprovedFields": [
+        "allowed_scope_message"
+      ],
+      "guard": "Existing100 input policy handling, not a new hidden gameplay punishment.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "stale_or_unavailable",
+      "speaker": "system",
+      "pattern": "{delivery_status_message}",
+      "requiredApprovedFields": [
+        "delivery_status_message"
+      ],
+      "guard": "Report known undelivered/stale condition; unknown submission outcome uses result_pending instead.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "result_pending",
+      "speaker": "system",
+      "pattern": "결과를 확인하고 있습니다.",
+      "requiredApprovedFields": [],
+      "guard": "Query the same request; no automatic replay or assumption of no effect.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    },
+    {
+      "id": "actual_result",
+      "speaker": "outcome",
+      "pattern": "{recorded_effect_summary}",
+      "requiredApprovedFields": [
+        "recorded_effect_summary"
+      ],
+      "guard": "Read actual authority event; not an NPC statement or regenerated history.",
+      "status": "manually authored reusable semantic template; not generated output or adopted UX copy"
+    }
+  ],
+  "responseRule": "Choose an ordered list of acts selected by actual NPC policy/authority, not a single lossy generic reply. Fill approved mandatory content/source/scope/terms slots and maintain disclosure limits. Acknowledgement may be followed by a new request; an offer may retain a rights claim. Intention is separate from action. No_reply is not an outage. Post-effect wording fallback does not repeat effects. No style × intent × NPC Cartesian materialization.",
+  "compoundRule": {
+    "representation": "restricted semantic units with order/conditions/quotation and an overall original utterance",
+    "beforeDelivery": "Do not silently dispatch a supported subpart of a mixed unsupported/ambiguous utterance; ask the player to confirm the intended supported revision first.",
+    "afterCommittedPart": "If execution is staged and later conditions fail, preserve already committed actual speech/effects; do not pretend the whole utterance was never delivered.",
+    "cost": "Use existing authored action/time contract; do not add cost once per NLP label automatically.",
+    "limits": "Only supported bounded combinations; exact production cap not selected."
+  },
+  "guards": [
+    "NPC template reuse does not share private inventory/memory",
+    "Review/say are UI confirmation modes, not speech versus physical lanes",
+    "request_completion preserves performer/beneficiary and never aliases to direct player transfer",
+    "respond_proposal target_kind separates pending rejection from refusal to fulfil an accepted duty",
+    "amend_terms distinguishes pending revision from accepted amendment/release consent",
+    "unknown claims may remain unverified text; references for executable actions must bind to permitted real targets",
+    "intent interpretation must not depend on hidden NPC stock",
+    "deception/withholding/partial claim and an honestly mistaken report remain distinguishable",
+    "same request ID lookup on unknown outcome; no duplicate resource/time/effects"
+  ],
+  "provenanceCounts": {
+    "retained99SocialIntentCandidates": 12,
+    "explicitlyAddedResearchNormalizationCandidates": 8,
+    "speechIntentCandidates": 20,
+    "physicalActionFamilies": 6,
+    "npcResponseTemplates": 17,
+    "systemTemplates": 6,
+    "outcomeTemplates": 1
+  },
+  "notPerformed": [
+    "model inference",
+    "natural language classification",
+    "runtime policy/engine execution",
+    "schema conformance of an actual model output",
+    "browser/DOM/render",
+    "participant evaluation",
+    "actual template-copy UX evaluation",
+    "product code or endpoint registration"
+  ]
+}
