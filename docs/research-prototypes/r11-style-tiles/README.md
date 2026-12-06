@@ -1,5 +1,7 @@
 # R11 동일 상황 UI 스타일 비교판
 
+**접촉 선택의 표현 보완:** [277 협상·기만·강압·비동의 취득](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md). 기존 가해/피해·정보 선택 범위를 전체 대사/행동 문장과 의도 표식으로 드러내는 후속 비교안을 작성했다. 플레이어의 의도적 거짓말 표식과 NPC의 숨은 진위 판정을 구분한다. 현재 협의 교환 표본의 대표성 보완이며, 최종 스타일 선택이나 기존 비교판·초상·평가표 변경은 아니다.
+
 **인물·접촉 상세 가안 연결:** [R10 DC01](../r10-desktop/people-contact.html) · [설계276](../../276-r10-desktop-people-contact-detailed-design.md). VD04의 인물 식별·현재 접촉·마지막 확인과 동의/인계 구분을 원본 WF06의 데스크톱 흐름으로 작성했다. 이번 상세 시안은 문자 식별을 사용하며 기존 초상3개·비교 HTML·이미지·빈 평가표는 보존한다. 원본의 사전 작성 대화 해석은 별도 연구 영역이며 실제 발화/모델 호출이 아니다. 최종 UI/ART 미선정, A+Balanced/UI-A 임시 기준·U21과 실제 렌더/사용자 검증 미실행을 유지한다.
 
 **통신·정보 상세 가안 연결:** [R10 DN01](../r10-desktop/communications-information.html) · [설계275](../../275-r10-desktop-communications-information-detailed-design.md). VD03/VD05의 받은 기록·정책·청취 구분을 원본 WF05의 데스크톱 작업 흐름으로 작성했다. 정정 주장을 원문과 비교하고 미수신 내용은 유지한다. [지도 표현274](../../274-r10-map-representation-scope.md)는 지도 상세도와 UI/ART 표면 문법을 구분한 권고다. 최종 방향을 선택하거나 기존 비교 HTML·이미지·빈 평가표를 변경하지 않았다. DN01 실제 렌더/사용자 검증은 미실행이며 A+Balanced/UI-A 임시 기준과 U21을 유지한다.

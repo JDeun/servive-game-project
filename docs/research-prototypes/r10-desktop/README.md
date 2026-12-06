@@ -1,5 +1,7 @@
 # R10 데스크톱 상세 화면 설계 가안
 
+**접촉 선택 보완 우선:** [277](../../277-r10-contact-choices-coercion-deception-and-fallout-reference.md) · [범위 대조](../../research-data/r10-contact-choice-coverage-v0.1-2026-12-06.json). 협박·강탈·기만·정보 은폐는 기존 연구 범위이며 DC01의 협력적 교환 표본만으로 대표되지 않는다. 대화 중심의 선택 문구·알려진 조건·발화/반응/실제 결과를 먼저 보완한 뒤 K 상세화로 이어간다. 아래 HTML은 그대로이며 새 선택이 이미 동작한다는 뜻이 아니다.
+
 2026-12-06 · Windows / macOS · [현재 장소 설계271](../../271-r10-desktop-current-place-detailed-design.md) · [소지품 설계272](../../272-r10-desktop-inventory-detailed-design.md) · [지도·이동 설계273](../../273-r10-desktop-map-movement-detailed-design.md) · [통신·정보 설계275](../../275-r10-desktop-communications-information-detailed-design.md) · [인물·접촉 설계276](../../276-r10-desktop-people-contact-detailed-design.md)
 
 | 시안 | 파일 | 범위 |
@@ -147,4 +149,4 @@ DI01은 원본 모형과 실제 순수 표시·입력 경로를 별도로 검토
 
 [기능 PRD257](../../257-r10-functional-ui-prd.md) · [방향 비교269](../../269-r11-design-direction-comparison-and-evaluation-plan.md) · [추가조사 결론270](../../270-desktop-ui-research-closure-and-platform-scope.md) · [기존 다섯 스타일 비교판](../r11-style-tiles/README.md) · [원본 R10 와이어프레임](../r10-wireframe/index.html)
 
-DL01 현재 장소, DI01 소지품, DM01 지도·이동, DN01 통신·정보, DC01 인물·접촉의 가안을 작성했다. 다음은 독립 개인 상태 K의 현재 단서·마지막 관측·서로 다른 필요와 지원 행동/실제 결과 상세 화면이다. 이후 시작·준비·설정·종료/복기 및 전체 연결을 이어간다. 지도 표현의 후속 범위는274를 따른다.
+DL01 현재 장소, DI01 소지품, DM01 지도·이동, DN01 통신·정보, DC01 인물·접촉의 가안을 작성했다. 다음은277의 접촉 선택 대표 상황을 보완하여 협상·기만·강압·비동의 취득과 정보 전달의 폭을 구체화한다. 그 뒤 독립 개인 상태 K의 현재 단서·마지막 관측·서로 다른 필요와 지원 행동/실제 결과 상세 화면, 시작·준비·설정·종료/복기 및 전체 연결을 이어간다. 지도 표현의 후속 범위는274를 따른다.
