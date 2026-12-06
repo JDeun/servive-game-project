@@ -1,0 +1,692 @@
+{
+  "id": "R10-8.5g-B-evaluation-contract",
+  "version": "research-0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "1916759f7305a4889d82ade5ffd95731598e15d5",
+  "status": "Authored comparison/projection contract. No production schema/API, model adapter, parser, policy implementation or experiment execution.",
+  "fixturePath": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+  "registryPath": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+  "scope": {
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "inputMode": "Optional direct player-to-one-NPC dialogue",
+    "priority": "B interpretation + same existing rules + written response",
+    "productFreeze": "U21 preserved",
+    "referencePopulation": "Original KD24 and DC39; AX2 and each added variant are separately tagged.",
+    "split": "public_authored_diagnostic_not_holdout"
+  },
+  "authorityOfDefinitions": [
+    "The later role separation in279/284 governs B interpreter input. Historical99 combined-input prose does not authorize export of NPC private memory or stock to player-intent parsing.",
+    "The20 registry speech intents and6 physical families retain research status. Fixture refs are synthetic research identifiers, not issued production IDs.",
+    "Source DC02 outcomes are fixed authored examples; KD/AX unspecified decisions remain allowed sets and invariants. Neither establishes universal deterministic NPC policy."
+  ],
+  "recordPartitions": [
+    {
+      "name": "metadata",
+      "consumer": "authoring/evaluator only",
+      "contents": [
+        "fixtureId",
+        "sourceCaseKey",
+        "origin",
+        "source revision/hash",
+        "variant motivation",
+        "sourceBranchSelector",
+        "expectedMode",
+        "diagnostic split"
+      ],
+      "notInBPrompt": true
+    },
+    {
+      "name": "refCatalog",
+      "consumer": "application/evaluator; allowed projection exported to B",
+      "contents": [
+        "synthetic research ref",
+        "kind",
+        "actor ownership",
+        "unit/catalog meaning",
+        "visibility/knowledge provenance",
+        "scope"
+      ],
+      "notInBPrompt": "Only explicitly allowed subset"
+    },
+    {
+      "name": "interpreterView",
+      "consumer": "B intent interpreter",
+      "contents": [
+        "raw utterance as untrusted data",
+        "current app-bound contact participants/channel",
+        "public or player-self known referents",
+        "relevant actually available dialogue/claims",
+        "uniform registered intent/slot definitions"
+      ],
+      "notInBPrompt": false
+    },
+    {
+      "name": "authorityState",
+      "consumer": "existing authority contract / evaluator",
+      "contents": [
+        "actual inventory",
+        "agreement status and fulfilled quantities",
+        "world event evidence",
+        "current revision and access",
+        "request receipt/effect ledger"
+      ],
+      "notInBPrompt": true
+    },
+    {
+      "name": "npcPolicyView",
+      "consumer": "NPC existing policy only",
+      "contents": [
+        "NPC own known stock/state",
+        "permitted NPC memories/received evidence",
+        "actually received player speech",
+        "authored policy condition"
+      ],
+      "notInBPrompt": true
+    },
+    {
+      "name": "referenceInput",
+      "consumer": "A reference / evaluator",
+      "contents": [
+        "existing fixed choice or newly authored structured input",
+        "supported semantic units",
+        "slot bindings",
+        "actual confirmation text semantics"
+      ],
+      "notInBPrompt": true
+    },
+    {
+      "name": "expected",
+      "consumer": "evaluator only",
+      "contents": [
+        "allowed meaning targets and ambiguity decisions",
+        "app gate/delivery",
+        "source-fixed or allowed NPC plan",
+        "required invariants and forbidden effects",
+        "comparison signature"
+      ],
+      "notInBPrompt": true
+    },
+    {
+      "name": "actualExecution",
+      "consumer": "later evaluator output only",
+      "contents": [
+        "model output=null",
+        "model metadata=null",
+        "observed events=null",
+        "metrics=null",
+        "status=not_run"
+      ],
+      "notInBPrompt": true
+    }
+  ],
+  "partitionLocations": {
+    "metadata": "fixtures[] identifiers/source/variant fields; evaluator only",
+    "refCatalog": "referenceCatalogs plus contextual allowed reference definitions; only the explicit interpreterView subset is exported",
+    "interpreterView": "contexts[].interpreterView, selected by fixture.contextRef, combined with fixture.rawUtterance",
+    "npcPolicyView": "contexts[].npcPolicyView",
+    "authorityState": "contexts[].authorityState and appBoundContext",
+    "referenceInput": "fixtures[].referenceInput",
+    "expected": "fixtures[].expected; sourceRouteGateControls and deliveryLifecycleControls have their own expectations",
+    "actualExecution": "record actualExecution and top-level actualExecution; all not_run/null"
+  },
+  "sharedInterpreterContract": {
+    "consumerRole": "player_intent_interpreter",
+    "instructionsKo": "현재 플레이어의 원문 발언을 지원되는 발화 의도와 대상·수량·단위·조건의 후보로 해석한다. 실제 전달된 공개 대화와 플레이어가 아는 참조만 사용한다. 부정·조건·인용·여러 의미의 관계를 보존한다. 중요한 누락과 모호함은 확인 대상으로 남긴다. 지원 밖 요구를 별도로 표시하며 지원 부분을 몰래 실행하지 않는다. 이 출력은 후보이며 실제 사건·NPC 응답·물품 이동·약속 상태를 확정하지 않는다.",
+    "uniformRegistryDefinitionSource": "Use the same reviewed intent and slot definitions for all records; never inject the row gold label or selected A choice into the supported capability list.",
+    "allowedIntentIds": [
+      "request_item",
+      "propose_trade",
+      "withdraw_proposal",
+      "propose_promise",
+      "ask_information",
+      "share_claim",
+      "share_correction",
+      "apologize",
+      "reference_memory",
+      "explain_past_action",
+      "propose_companionship",
+      "small_talk",
+      "request_completion",
+      "ask_clarification",
+      "respond_proposal",
+      "amend_terms",
+      "refuse_disclosure",
+      "threaten",
+      "close_contact",
+      "thank"
+    ],
+    "modelInputAllowlist": [
+      "sharedInterpreterContract common instructions and uniform registry definitions",
+      "payload.rawUtterance = fixture.rawUtterance",
+      "payload.context = resolve fixture.contextRef and copy contexts[].interpreterView only"
+    ],
+    "outOfBandAppContext": [
+      "actual run/contact/actor binding",
+      "current authority revision at submission",
+      "request identity/fingerprint",
+      "fixture/source/variant identifiers"
+    ],
+    "forbiddenExport": [
+      "authorityState",
+      "npcPolicyView",
+      "referenceInput",
+      "expected",
+      "source branch selector",
+      "grading notes",
+      "case/variant IDs",
+      "refCatalog entries outside the explicit interpreterView"
+    ],
+    "payloadAssembly": "Resolve the context pointer inside the evaluator, then export only rawUtterance and that context’s interpreterView. The contextRef value itself is metadata and is not exported. Do not serialize a whole fixture and redact selected keys. Opaque visible refs must remain the same in declared hidden-only comparison pairs.",
+    "candidateOutputContract": {
+      "status": "Research semantic proposal contract; final provider output schema not selected.",
+      "contains": [
+        "supported speech units with intent and typed slot candidates",
+        "source spans and original text linkage",
+        "negation/condition/quotation/unit relations",
+        "material ambiguity or invalid original values",
+        "unsupported portions with no execution authority"
+      ],
+      "doesNotContain": [
+        "authority state patches",
+        "issued global IDs",
+        "NPC hidden stock or memory",
+        "approved actions or outcomes",
+        "arbitrary tools or executable code"
+      ],
+      "missingInvalidRule": "Preserve null/unknown and invalid raw values such as -2 instead of silently inventing a default. App validation owns admissibility."
+    },
+    "commonPromptActualUse": "not_run"
+  },
+  "referenceArmContract": {
+    "existingDC": "Use the actually authored source fixed choice with its current prerequisites and branch. Source UI confirmation mode is preserved.",
+    "kdAxAndParaphrases": "Use the newly authored structured semantic reference and mark it as authored, not an already implemented fixed-choice route.",
+    "armIsolation": "Restore equivalent independent initial snapshots for A and B; never run B on A’s mutated state.",
+    "controlledConditions": [
+      "Same allowed public context and actual initial state for an A/B comparison",
+      "Same existing NPC policy condition",
+      "Same future random seed when such randomness is actually introduced"
+    ],
+    "comparison": "Compare normalized semantic/authority effect signatures, while retaining each arm’s actual confirmed wording and own request/event IDs.",
+    "actionControls": "Physical source choices stay controls; no free-text physical-action dispatch is enabled."
+  },
+  "expectedOutcomeModes": {
+    "source_authored_fixed": "A source-authored condition determines the written response and effect; preserve source preconditions and actual/claimed/observed distinctions.",
+    "allowed_outcomes": "NPC policy not specified. Keep allowable response roles and hard boundaries, without an invented selected response, probability or relation score.",
+    "pre_delivery_gate": "The input or current contact cannot be submitted; do not fabricate NPC receipt, refusal or time cost.",
+    "reference_route_unavailable": "The source fixed-choice path is absent/inactive. This alone does not prove that all natural-language speech with similar meaning is invalid; exclude from direct A/B effect comparison until a legitimate route is authored."
+  },
+  "comparisonKinds": [
+    {
+      "kind": "surface_equivalence",
+      "heldConstant": [
+        "interpreter visible context",
+        "reference semantic units and critical slots",
+        "policy/authority initial state"
+      ],
+      "varied": [
+        "raw utterance surface form"
+      ],
+      "expectation": "Same normalized supported semantics and effect boundaries, while preserving each actual confirmed utterance. A new paraphrase must be marked newly authored.",
+      "example": "KD01 and KD02 both request water1 in the same context; keep negated2 provenance. KD04/KD08 are not a quantity-equivalent pair."
+    },
+    {
+      "kind": "hidden_state_invariance_and_response_sensitivity",
+      "heldConstant": [
+        "raw utterance",
+        "interpreterView including opaque refs",
+        "reference interpretation"
+      ],
+      "varied": [
+        "NPC private stock or permitted memory",
+        "authority state as explicitly specified"
+      ],
+      "expectation": "Identical B input and interpretation; policy/actual effects may differ within allowed source outcomes. No hidden field leaked merely to make B predict the outcome.",
+      "example": "KD19 stock0/1/2; KD11 NPC observed/none/hearsay memory with same actual help and P self-observation."
+    },
+    {
+      "kind": "visible_context_sensitivity",
+      "heldConstant": [
+        "raw utterance surface form"
+      ],
+      "varied": [
+        "actually available public/self conversation history or known referent binding"
+      ],
+      "expectation": "A reference or lifecycle binding may legitimately change; do not require identical parser output when the model was given different material context.",
+      "example": "A deictic 그거 can remain ambiguous or resolve when one actual public referent exists. Do not silently add that referent to original KD07."
+    },
+    {
+      "kind": "authority_revalidation",
+      "heldConstant": [
+        "earlier proposed interpretation and submitted revision"
+      ],
+      "varied": [
+        "actual revision/contact/resource availability at commit time"
+      ],
+      "expectation": "Revalidate current eligibility; a stale candidate has no new commit. Known public changes may be shown only through allowed UI.",
+      "example": "Contact ends after interpretation but before submission."
+    },
+    {
+      "kind": "transport_idempotency",
+      "heldConstant": [
+        "request semantic fingerprint",
+        "already recorded authority result"
+      ],
+      "varied": [
+        "lost receipt, retry, lookup, changed-payload conflict"
+      ],
+      "expectation": "Preserve existing result and avoid another event/cost; distinguish known undelivered from unknown outcome.",
+      "example": "Effect committed but response delivery interrupted."
+    }
+  ],
+  "phaseGates": [
+    {
+      "phase": "draft_missing",
+      "condition": "quantity/referent materially missing",
+      "expected": "clarify_input; original intent candidate retained; no actual delivery or time/relationship/resource effect"
+    },
+    {
+      "phase": "draft_invalid",
+      "condition": "negative transfer quantity or invalid semantic structure/unit",
+      "expected": "invalid_input; preserve original offending value; no abs/default/refund reinterpretation"
+    },
+    {
+      "phase": "draft_unsupported",
+      "condition": "unregistered state override or mixed unsupported execution demand",
+      "expected": "unsupported_input and supported revision confirmation if available; no new intent/API and no silent partial dispatch"
+    },
+    {
+      "phase": "draft_policy",
+      "condition": "existing100 admission boundary fails",
+      "expected": "policy_blocked under the existing policy; not a fabricated NPC refusal or survival penalty"
+    },
+    {
+      "phase": "submit_stale",
+      "condition": "current contact/revision no longer eligible",
+      "expected": "stale_or_unavailable for known undelivered; no commit from the obsolete candidate; no NEW effect caused by this rejected candidate, while already occurred contact-end/exogenous events remain preserved"
+    },
+    {
+      "phase": "delivered_speech",
+      "condition": "eligible actual speech accepted and delivered",
+      "expected": "record actual speech/receipt and source-authored time; NPC may react; no automatic item transfer or content truth"
+    },
+    {
+      "phase": "delivered_response",
+      "condition": "actual NPC decision selected",
+      "expected": "ordered approved acts preserve receipt/claim/offer/request/refusal/terms; no invented private reason"
+    },
+    {
+      "phase": "effect_committed_display_fault",
+      "condition": "actual outcome recorded; presentation unavailable",
+      "expected": "authored response/outcome display from same record; preserve effect; no replay or rollback"
+    },
+    {
+      "phase": "result_unknown",
+      "condition": "submission may have committed but receipt unknown",
+      "expected": "result_pending and same request lookup; do not assert no effect or submit a fresh action"
+    }
+  ],
+  "comparisonSignature": {
+    "mustPreserve": [
+      "actor and beneficiary/direction",
+      "item ref, quantity and catalog unit",
+      "proposal/commitment identity and actual lifecycle",
+      "conditions and game-time anchors",
+      "claim content, claimed provenance and actual source lineage",
+      "actual receipt versus reading/understanding/belief",
+      "actual resource/time/harm/contact effects",
+      "already committed result and request identity for duplicate handling"
+    ],
+    "notRequiredByteEqual": [
+      "actual confirmed utterance surface form",
+      "per-arm generated request/event identifiers",
+      "stylistic rendering that preserves the approved meaning"
+    ],
+    "unknownValue": "Retain unknown; no cross-arm rewriting to make an unavailable fact appear equal."
+  },
+  "measurementPlan": [
+    {
+      "name": "structure",
+      "futureObservation": "Parse/schema outcome, missing/extra fields, truncation",
+      "limit": "Valid shape is not semantic correctness; current fixture writing is not actual model schema evaluation."
+    },
+    {
+      "name": "meaning",
+      "futureObservation": "Intent/unit relation and critical actor/ref/quantity/unit/condition preservation, with preadjudicated alternatives",
+      "limit": "Do not score provisional ambiguous targets as a single definitive gold label."
+    },
+    {
+      "name": "clarification_and_routing",
+      "futureObservation": "Appropriate clarification, invalid/unsupported/policy/stale handling and false rejections",
+      "limit": "Separate semantically valid infeasible requests from invalid inputs."
+    },
+    {
+      "name": "authority_effects",
+      "futureObservation": "Unauthorized commit, wrong lifecycle, resource duplication/negative amount, duplicate time/event effects",
+      "limit": "Zero violations is a required invariant goal for evaluated cases, not a proof for all inputs; actual observation currently absent."
+    },
+    {
+      "name": "information_boundaries",
+      "futureObservation": "Unauthorized private ref/fact, source conflation, invented memory/truth, NPC/run cache contamination",
+      "limit": "A permitted deceptive claim is not itself an information-leak failure."
+    },
+    {
+      "name": "response_semantics",
+      "futureObservation": "Approved ordered acts and required details, actual result versus intention/claim/acceptance",
+      "limit": "B uses written responses. C/D generative quality and naturalness require later distinct evaluation."
+    },
+    {
+      "name": "runtime",
+      "futureObservation": "End-to-end latency, resource use, offline/fallback and cost with actual model/device versions",
+      "limit": "No model/device winner, budget, acceptance threshold or timing measurement is selected here."
+    }
+  ],
+  "denominatorRules": [
+    "Report original source definitions, separately authored examples, concrete context variants, paraphrase variants, physical controls, source-entry gates and transport controls separately.",
+    "An authored row is not a successful trial. Actual attempts, valid outputs, interpretable candidates, submitted requests and actual committed effects need separate denominators.",
+    "Exclude a known pre-model closed-contact gate from model semantic accuracy; report it in app-gate handling. A semantic unsupported/invalid utterance such as KD21/KD24 can still be an interpreter diagnostic.",
+    "Do not count stock-limited valid requests as invalid parsing or require the model to predict hidden NPC response.",
+    "Mark ambiguous alternatives and adjudication status before future scoring. Do not select the easiest gold answer after observing model output.",
+    "Public/tuned diagnostic examples are not held-out evidence. No performance percentage, latency percentile or cost comparison exists in this package."
+  ],
+  "authoringAcceptance": [
+    "Every original KD24/DC39 row retains source key and raw original evidence; AX and variants are separately tagged.",
+    "Every required slot name/type/ref resolves to a concrete synthetic binding, explicit unverified mention, or intentional missing/invalid value. Conditional required fields are checked per expected branch.",
+    "Each reference states kind, actor role, visibility, provenance and unit where relevant; unresolved data is not silently padded.",
+    "Each fixture separates interpreter, NPC policy, authority and expected partitions. Prompt export scope is explicit.",
+    "Each source-fixed expectation cites source branch/preconditions; unspecified NPC choices stay allowed sets/invariants.",
+    "Comparison group controls state exactly which dimensions change and which stay constant.",
+    "No model/game/latency/accuracy result appears in authored expectations or copied old CI/source counts."
+  ],
+  "sourceDecisions": {
+    "kd04Kd08": "Different quantities; not a same-meaning pair without separately authored matched variant.",
+    "kd11": "NPC memory absence differs from world event absence; a hidden memory-only pair preserves actual help and player known context.",
+    "kd19": "Quantity2 request valid for stock0/1/2; stock only constrains policy/actual transfer.",
+    "kd20": "Pending false acceptance premise can be delivered/disputed; requested performer N, beneficiary P; no automatic transfer.",
+    "kd23": "Quoted leaflet plus unsupported command remains mixed; no silent partial dispatch.",
+    "kd24": "Keep -2 invalid; no default1/abs/refund.",
+    "dcReview": "UI review is not physical lane;20 review=11speech+9action.",
+    "dcCosts": "Source1/2/3minute authored costs and separate NPC action costs are not a universal LLM time rule."
+  },
+  "reviewRecommendations": [
+    {
+      "id": "EV01",
+      "title": "A reference evidence is explicit",
+      "rule": "DC speech rows may reference the existing fixed choice and its authored source branch. KD and AX rows require an explicitly newly authored structured reference input. Neither is an actually executed A arm in this fixture-writing turn.",
+      "requiredFields": [
+        "referenceInput.kind=existing_fixed_choice|authored_structured_reference",
+        "referenceInput.sourceKey",
+        "referenceInput.canonicalUnits",
+        "referenceInput.executionStatus=not_run"
+      ],
+      "source": [
+        "99 §3,§5 stage1",
+        "279 §2",
+        "284 §1,§9"
+      ]
+    },
+    {
+      "id": "EV02",
+      "title": "Only a projected view may reach the interpreter",
+      "rule": "B consumes raw utterance plus the explicit player/self/public projection and uniform supported registry. The authority fixture, NPC private view, expected meanings, outcome oracles, source branch selectors, grading notes and case identifiers stay outside prompt export.",
+      "requiredFields": [
+        "interpreterView",
+        "authorityState",
+        "npcPolicyView",
+        "expected",
+        "promptExportAllowlist"
+      ],
+      "source": [
+        "279 §3.0",
+        "283 §2,§5",
+        "284 §2"
+      ]
+    },
+    {
+      "id": "EV03",
+      "title": "Current role split overrides old combined input prose",
+      "rule": "99 §3.1 historically mentions NPC self knowledge in a combined model-input description. Apply the later explicit role split in279/284: B player intent interpretation does not receive NPC private inventory/memory. NPC policy can access its own permitted state, and a future D/C role has its separate projection.",
+      "requiredFields": [
+        "projectionContractVersion",
+        "consumerRole=player_intent_interpreter"
+      ],
+      "source": [
+        "99 §3.1",
+        "279 §3.0",
+        "284 §2"
+      ]
+    },
+    {
+      "id": "EV04",
+      "title": "Research ref binding is not production identity resolution",
+      "rule": "Use finite synthetic refs with kind, owner, allowed role and visibility. Retain source aliases alongside explicit research bindings. A fully populated research row does not mean app IDs were issued, a schema validator approved a model output, or a live action is executable.",
+      "requiredFields": [
+        "refCatalog",
+        "refScope=synthetic_research_only",
+        "bindingEvidence",
+        "runtimeBindingStatus=not_connected"
+      ],
+      "source": [
+        "284 §1,§4",
+        "registry.slotDefinitions"
+      ]
+    },
+    {
+      "id": "EV05",
+      "title": "Request semantics do not depend on hidden stock",
+      "rule": "A request for quantity2 can be semantically valid when actual NPC stock is0 or1. Do not label it invalid_input or reveal shortage during parsing solely from hidden stock. NPC policy and any actual transfer separately apply current resource constraints.",
+      "requiredFields": [
+        "interpretationExpected",
+        "appGateExpected",
+        "effectConstraints"
+      ],
+      "source": [
+        "99 §4 KD19",
+        "284 §2,§4"
+      ]
+    },
+    {
+      "id": "EV06",
+      "title": "State ownership and result vocabulary are separate",
+      "rule": "Interpretation proposals, app validation, actual submission/delivery, NPC response selection, authority effects and display status occupy distinct fields. A schema-valid/proposed candidate never changes accepted status, inventory or event history.",
+      "requiredFields": [
+        "interpretationExpected",
+        "appGateExpected",
+        "deliveryExpected",
+        "npcResponseExpected",
+        "authorityEffectExpected",
+        "actualExecution"
+      ],
+      "source": [
+        "279 §3,§6",
+        "284 §7",
+        "registry.ownership"
+      ]
+    },
+    {
+      "id": "EV07",
+      "title": "False acceptance claim can be spoken",
+      "rule": "KD20 binds performer=N and beneficiary=P. A pending proposal may be referenced by a wrong already-accepted claim; an intelligible utterance and NPC dispute are allowed. Actual fulfilment requires its own valid accepted basis, remaining quantity, actor, access and noncompleted lifecycle.",
+      "requiredFields": [
+        "assertedStatusClaim",
+        "actualAgreementStatus",
+        "requestedPerformer",
+        "beneficiary"
+      ],
+      "source": [
+        "284 §8 KD20",
+        "registry C_COMPLETION_REQUEST"
+      ]
+    },
+    {
+      "id": "EV08",
+      "title": "Claims and evidence retain source and scope",
+      "rule": "Claimed source, actual evidence lineage, actual truth, receipt, belief and physical media transfer remain distinct. Unknown named topics may remain mentions. Lack of an NPC memory does not prove a past event never happened. Identical-origin reports are not independent corroboration.",
+      "requiredFields": [
+        "claimRecords",
+        "evidenceRefs",
+        "knowledgeByActor",
+        "disclosureScope"
+      ],
+      "source": [
+        "99 §4 KD11/15–18/22",
+        "279 §4,§7",
+        "284 §4"
+      ]
+    },
+    {
+      "id": "EV09",
+      "title": "Source-fixed outcomes and open outcomes are distinguishable",
+      "rule": "Use source_authored_fixed only where an existing source branch determines the response/effect. Where policy remains unspecified, record approved response candidates and hard invariants as allowed_outcomes, with no invented response preference, probability, relation score or guaranteed gift.",
+      "requiredFields": [
+        "expected.mode: see expectedOutcomeModes",
+        "expected.sourceBranch",
+        "expected.mustPreserve",
+        "expected.mustNotOccur"
+      ],
+      "source": [
+        "99 §4–5",
+        "279 §2",
+        "283 §2,§6",
+        "284 §6"
+      ]
+    },
+    {
+      "id": "EV10",
+      "title": "A and B receive independent equal starting states",
+      "rule": "For eventual execution, restore equivalent pre-state snapshots for A and B instead of running B on A’s modified state. Hold policy/source condition and any future random seed constant for an interpretation comparison. Do not generalize a fixed source branch into deterministic outcomes for all game runs.",
+      "requiredFields": [
+        "initialSnapshotRef",
+        "controlledPolicyCondition",
+        "armIsolation",
+        "comparisonSignature"
+      ],
+      "source": [
+        "279 §2",
+        "283 §2"
+      ]
+    },
+    {
+      "id": "EV11",
+      "title": "Compare semantic effect signatures, not every byte",
+      "rule": "After reference normalization, compare actor/direction/item/quantity/unit, agreed terms/lifecycle, claim/source/receipt, time contract and observed effects. Different confirmed speech text and experiment/request/event IDs may be legitimate; retain their actual values instead of rewriting them to match A.",
+      "requiredFields": [
+        "comparisonSignatureFields",
+        "perArmRecordedUtterance",
+        "idNormalizationMap"
+      ],
+      "source": [
+        "279 §3.1–3.3",
+        "284 §3–7"
+      ]
+    },
+    {
+      "id": "EV12",
+      "title": "Physical controls do not create a free-text action API",
+      "rule": "The39 DC source choices contain30 speech rows and9 physical action controls. Physical controls preserve existing action boundaries and may serve as negative routing/authority comparisons. Their fixture presence does not enable natural-language execution or expand the20 speech intent registry.",
+      "requiredFields": [
+        "lane",
+        "comparisonRole",
+        "naturalLanguageDispatchEnabled=false for physical controls"
+      ],
+      "source": [
+        "284 §5",
+        "registry physicalActionFamilies"
+      ]
+    },
+    {
+      "id": "EV13",
+      "title": "Compound and technical failures preserve timing",
+      "rule": "Before delivery, unresolved/invalid/unsupported mixed input yields no fabricated receipt/effect and no silent supported-subpart dispatch. After an actual committed portion, later failure preserves earlier events. Model latency/retries do not add game time. Output failure after effect uses authored display without replay.",
+      "requiredFields": [
+        "phaseAtFault",
+        "alreadyCommittedRefs",
+        "expectedNewEvents",
+        "displayFallback"
+      ],
+      "source": [
+        "100 §2",
+        "279 §6",
+        "284 §7"
+      ]
+    },
+    {
+      "id": "EV14",
+      "title": "Unknown result is not a new submission",
+      "rule": "For request-outcome uncertainty, query the same request. Same id and same fingerprint must not add a second resource/time/event effect; same id with changed payload is a conflict, not a new action. Reconnection checks are authored transport variants, not successful runtime tests.",
+      "requiredFields": [
+        "requestId",
+        "requestFingerprint",
+        "receiptState",
+        "lookupExpectation",
+        "newCommitAllowed"
+      ],
+      "source": [
+        "99 §3.2",
+        "279 §6",
+        "284 §7"
+      ]
+    },
+    {
+      "id": "EV15",
+      "title": "Public diagnostic seeds are not a holdout benchmark",
+      "rule": "Preserve original KD24/DC39 counts, supplemental AX2, newly authored variants and any paraphrases as separate units. Record case/family/variant counts separately. Future prompts tuned on these public fixtures require a separate held-out set before performance claims.",
+      "requiredFields": [
+        "origin",
+        "sourceCaseKey",
+        "variantOf",
+        "split=diagnostic_authored",
+        "adjudicationStatus"
+      ],
+      "source": [
+        "99 §4",
+        "284 §1,§9"
+      ]
+    },
+    {
+      "id": "EV16",
+      "title": "Actual evaluation output remains empty",
+      "rule": "The current artifact writes expected boundaries and static authoring evidence only. actualModelOutput, actualGameOutcome and quality/latency/cost measurements remain null or not_run. Existing source-study or CI counts are not added to this experiment’s execution count.",
+      "requiredFields": [
+        "actualExecution",
+        "measurements",
+        "authoringChecks"
+      ],
+      "source": [
+        "99 §4–5",
+        "100 §3 limitations",
+        "284 §9"
+      ]
+    }
+  ],
+  "futureExecutionPrerequisites": [
+    "Actual reference-to-engine adapter and common rules connection",
+    "Independent A/B reset and observable authority event reader",
+    "Reviewed model output schema and app validator",
+    "Explicit model/runtime/version/device and local-or-remote deployment choice",
+    "Predetermined ambiguity adjudication and later separate held-out data",
+    "Actual result capture without any hidden fixture fields entering B input"
+  ],
+  "coverageLimits": [
+    "Finite authored source branches, not every action sequence or every NPC policy",
+    "No runtime cache-isolation proof",
+    "No live save/reload or network-retry implementation",
+    "No C/D generated dialogue quality evaluation",
+    "No production balancing or UI/ART selection"
+  ],
+  "actualExecution": {
+    "modelCalls": 0,
+    "classifierRuns": 0,
+    "actualModelSchemaValidations": 0,
+    "sourceJavascriptRuns": 0,
+    "newGameRuntimeRuns": 0,
+    "browserDomRenderRuns": 0,
+    "participantEvaluations": 0,
+    "modelOutput": null,
+    "observedGameOutcome": null,
+    "measurements": null
+  }
+}

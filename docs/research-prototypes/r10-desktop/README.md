@@ -1,6 +1,6 @@
 # R10 데스크톱 상세 화면 설계 가안
 
-**NPC 의도·슬롯·행동·응답 대응표:** [284 설계](../../284-r10-dialogue-intent-action-response-mapping.md) · [공통 목록](../../research-data/dialogue-intent-registry-v0.1-2026-12-06.json) · [전체 대응](../../research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json).283의 공통 템플릿·B 우선 원칙을 KD24+DC02의39개 선택에 연결했다. 발화20개 후보·행동6개 계열·응답24개 역할을 수기로 작성했으며 review20개=발화11/행동9를 구별한다. 실제 자유 입력/모델·게임 실행을 추가하지 않았고 기존 여덟 HTML과 장부는 그대로다. 다음은 B의 구체 문맥 바인딩이며 화면 트랙은 X/W를 유지한다.
+**B 대화 비교용 구체 문맥:** [285 설계](../../285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md) · [문맥 자료](../../research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json) · [평가 계약](../../research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json).284의 대응을 원본63개+AX2와 필요한 상태/문구 변형에 연결했다.95개 작성 인스턴스=해석 후보80/행동 대조15, 별도 진입 가드8·전달 상태6이며41개 문맥을 재사용한다. 기존 고정 선택A와 KD의 새 구조화A를 구별하고, NPC 비공개 상태·기대값을 B 해석기 입력에서 제외한다. 여덟 HTML·기존 장부에 실제 모델/자유 입력/제품 어댑터를 추가하지 않았으며 새 게임/화면 실행도0회다. 다음은 독립 비교 어댑터 연결, 별도 화면 트랙은 X/W다.
 
 **현행 초기 진입·준비 상세 가안:** [DEP01 HTML](entry-preparation.html) · [설계281](../../281-r10-desktop-entry-preparation-detailed-design.md) · [장부](../../research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). 조건 선택E·준비 후보/배치P와 실제 시작L을 한 파일 안에서 연결한다. 준비와 실제 자산, 현재 검토와 수정, 시작 미지원 조건·복원 미지원을 구별한다. 원본 모형과 기존 LLM 연결279를 유지한다. 다음은 설정·지원X와 종료·복기W다.
 

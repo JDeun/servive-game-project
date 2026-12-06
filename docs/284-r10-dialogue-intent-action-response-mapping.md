@@ -1,5 +1,7 @@
 # R10 — 대화 의도·슬롯·행동 계약·공통 응답 대응표 v0.1
 
+**후속 구체 문맥·평가 계약:** [285](285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md)와 [문맥 자료](research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json)·[평가 계약](research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json)에서 아래 대응을 합성 참조·단위·약속/지식 상태에 연결했다.95개 작성 비교 인스턴스(해석 후보80/행동 대조15), 별도 진입 가드8·전달 상태6이며 모델/게임 실행 결과가 아니다. 아래 원문·등록 후보·63행 대응 이력은 보존하며, 현재 비교 문맥과 다음 어댑터 작업은285를 따른다.
+
 2026-12-06 KST · R10-8.5f · Windows / macOS · [템플릿 우선 설계283](283-r10-npc-templates-and-intent-first-dialogue.md) · [의도·슬롯·응답 목록](research-data/dialogue-intent-registry-v0.1-2026-12-06.json) · [전체 사례 대응 자료](research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json)
 
 **공통 NPC 템플릿을 재사용하고, 플레이어의 의도·대상·수량·조건을 기존 게임 계약에 연결하는 대응표를 작성했다.** 기존 KD01~KD24와 DC02의 39개 문맥별 선택을 모두 포함한다. NPC별 전용 장문 페르소나나 대본을 추가하지 않는다. 각 NPC의 실제 자원·지식·관계·기억은 공통 템플릿과 구별한다.
