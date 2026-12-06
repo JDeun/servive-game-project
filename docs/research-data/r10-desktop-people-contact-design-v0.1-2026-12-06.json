@@ -1,0 +1,2617 @@
+{
+  "id": "R10-8.5-DC01",
+  "version": "0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "title": "데스크톱 인물·접촉 상세 설계 가안 — 현재 접촉, 응답, 실제 인계와 작성 해석 연구",
+  "repository": "JDeun/servive-game-project",
+  "baselineCommit": "aa618de21327305db7335c4ae7d6e9f950b1951c",
+  "status": "authored detailed research draft; exact source and scoped pure paths checked; actual UI validation not run",
+  "artifacts": {
+    "html": {
+      "path": "docs/research-prototypes/r10-desktop/people-contact.html",
+      "bytes": 79512,
+      "sha256": "808f9d1d489b5b5a44144be6a8c92af7a00063b941bd5670b126777205884367",
+      "gitBlobSha1": "0a49f2f9d2804fdddd6795e64798beb240f9e605"
+    },
+    "designDocument": {
+      "path": "docs/276-r10-desktop-people-contact-detailed-design.md",
+      "bytes": 24787,
+      "sha256": "4e13b515da0297abd1e39466e4def2d940707c4228e4988dc07246a5915dd9e1",
+      "gitBlobSha1": "2c81ae09775c1504481d3b354d9d005950f51aa1"
+    },
+    "ledgerPath": "docs/research-data/r10-desktop-people-contact-design-v0.1-2026-12-06.json"
+  },
+  "scope": {
+    "targetPlatforms": [
+      "Windows",
+      "macOS"
+    ],
+    "mobileFirstRelease": false,
+    "desktopSmallWindowsAndLargeTextRetained": true,
+    "singlePlayerTurnBasedDirectionRetained": true,
+    "fixedMacroScenarioAndPerRunRegionDirectionRetained": true,
+    "provisionalFunctionalLayout": "A+Balanced",
+    "provisionalUiStyle": "UI-A",
+    "selectedFinalUi": null,
+    "selectedFinalArt": null,
+    "U21": "retained; no product development authorization inferred",
+    "screen": "C",
+    "fixture": "WF06",
+    "requirementCountsUnchanged": {
+      "all": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "responsibilityStructure": "10+4 unchanged",
+    "NAV006": "held",
+    "screenRequirements": 40,
+    "screenResponsibilities": 5,
+    "partialCoverage": [
+      "C.people",
+      "C.contact",
+      "C.trade",
+      "A.intent",
+      "A.receipt",
+      "existing received-record read projection"
+    ],
+    "notAuthoredAsNewFeatures": [
+      "C.care",
+      "C.society",
+      "household",
+      "companionship",
+      "faction simulation",
+      "actual LLM",
+      "free-text input",
+      "actual speech",
+      "network/device simulation"
+    ],
+    "sharedLiveStateAcrossDesktopHtml": false,
+    "mapDirection": {
+      "source": "docs/274-r10-map-representation-scope.md",
+      "OSM": "existing base-source decision retained",
+      "twoDimensionalNeighborhoodMap": "recommendation retained",
+      "initialDisclosureScaleCameraPrecisionAndFinalStyle": "still open; no new approval inferred"
+    }
+  },
+  "initialization": {
+    "expression": "M.reduce(M.initial(6,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"C\"})",
+    "reasonForNavigation": "original A layout begins at L; original nav enters C",
+    "initialStateEvidence": "verification.originalModel.states.initial and verification.actualNewPurePaths.snapshots.initial",
+    "time": "08:40",
+    "place": "임시 거처",
+    "personReference": "가상 이웃",
+    "contactValid": true,
+    "lastContact": {
+      "at": "08:40",
+      "place": "임시 거처",
+      "note": "시작 시 작성 접촉 관측"
+    },
+    "ownCloth": 1,
+    "ownTin": 0,
+    "ownItemCount": 6,
+    "ownMassKgDisplay": "2.34",
+    "shelf": [],
+    "rawNpcTin": true,
+    "publicProposal": "빈 용기 1개 · 공개 제안",
+    "currentIntention": "교환 동의 여부 미확인",
+    "offerState": "none",
+    "draft": null,
+    "receiptCount": 0,
+    "receivedReports": 2,
+    "r2IdentifiesCurrentNeighbor": false,
+    "inventedBiographyHealthTrustOrFullInventory": false
+  },
+  "informationArchitecture": {
+    "top": [
+      "current contact",
+      "trade record",
+      "own bag mass / item count",
+      "world time"
+    ],
+    "left": [
+      "person / current contact / known intention",
+      "last contact record",
+      "received records / comparison",
+      "result history"
+    ],
+    "right": [
+      "public exchange conditions / own assets",
+      "offer or handover request review",
+      "latest actual receipt"
+    ],
+    "researchOutsideMainWork": [
+      "authored dialogue interpretation cases",
+      "person leaves authored situation",
+      "reset",
+      "text scale"
+    ],
+    "readingPanelNames": [
+      "person",
+      "reports",
+      "history"
+    ],
+    "readingKeepsActiveScreenC": true,
+    "draftReminderAndReturnLink": true,
+    "reportFields": [
+      "id",
+      "title",
+      "topic",
+      "source",
+      "origin",
+      "received",
+      "body"
+    ],
+    "receivedRecordReadingCreatesNewReceiptObservationOrReception": false
+  },
+  "contactDisclosure": {
+    "validContactRule": "w.contact && w.place === 임시 거처 && journey is neither moving nor interrupted",
+    "initialIntention": "교환 동의 여부 미확인",
+    "acceptedIntention": "응답으로 교환 동의 확인 · 인계 전",
+    "completedIntention": "이번 교환 인계 완료 · 추가 의향 미확인",
+    "expiredCurrentWhere": "현재 위치·행방 미확인",
+    "expiredCurrentIntention": "현재 의향 미확인",
+    "expiredPublicProposal": "현재 상대 제안 미확인",
+    "lastObservationDoesNotEstablishCurrentLocationMoodSurvivalOrConsent": true,
+    "expiredHiddenNpcTinNoninterference": "NP03 checks entire projection, including reasons and allowed controls, against toggled hidden npcTin",
+    "sampledExtraMetadataNotProjected": "NP01 checks selected report / receipt / last-contact fields; not a claim about every possible future field",
+    "completedTradePersistsAfterContactLoss": true,
+    "noRecontactOrReunionControlAdded": true
+  },
+  "tradeFlow": {
+    "authoredExchange": {
+      "give": {
+        "id": "cloth",
+        "count": 1
+      },
+      "receive": {
+        "id": "tin",
+        "count": 1
+      }
+    },
+    "stages": [
+      {
+        "stage": "initial",
+        "offer": "none",
+        "draft": null,
+        "cloth": 1,
+        "tin": 0,
+        "massDisplay": "2.34",
+        "receiptCount": 0
+      },
+      {
+        "stage": "offer review",
+        "offer": "none",
+        "draft": "offer",
+        "cloth": 1,
+        "tin": 0,
+        "massDisplay": "2.34",
+        "receiptCount": 0
+      },
+      {
+        "stage": "confirmed offer / response",
+        "offer": "accepted",
+        "draft": null,
+        "cloth": 1,
+        "tin": 0,
+        "massDisplay": "2.34",
+        "receiptCount": 1
+      },
+      {
+        "stage": "handover review",
+        "offer": "accepted",
+        "draft": "handover",
+        "cloth": 1,
+        "tin": 0,
+        "massDisplay": "2.34",
+        "receiptCount": 1
+      },
+      {
+        "stage": "explicit handover complete",
+        "offer": "done",
+        "draft": null,
+        "cloth": 0,
+        "tin": 1,
+        "massDisplay": "2.22",
+        "receiptCount": 2
+      }
+    ],
+    "timeForEachStage": "08:40",
+    "ownItemCountAfterHandover": 6,
+    "handoverMassKgRaw": 2.2199999999999998,
+    "handoverMassKgDisplay": "2.22",
+    "sameConfirmationOrRereadingDoesNotRepeatTransfer": true,
+    "authorityRechecks": [
+      "valid contact",
+      "accepted offer",
+      "free own cloth",
+      "proposal tin",
+      "not already owning tin",
+      "packing space",
+      "bag structure"
+    ],
+    "npcSideScope": "raw npcTin is the limited proposal-item flag; receipt records cloth delivery, not a newly modeled full NPC inventory",
+    "zeroElapsedInterpretation": "original fixture does not model separate trade elapsed time; no universal free/instant trade rule selected",
+    "massInterpretation": "authored cloth 0.20kg and empty tin 0.08kg only; not universal category weights"
+  },
+  "distinctBoundaries": [
+    {
+      "condition": "offer preconditions fail at confirmation",
+      "assets": "unchanged",
+      "draft": "retained",
+      "newReceipt": "none"
+    },
+    {
+      "condition": "contact expired before pending handover confirmation",
+      "assets": "unchanged",
+      "draft": "retained and cancellable",
+      "newReceipt": "no handover receipt"
+    },
+    {
+      "condition": "contact valid but synthetic handover conditions changed",
+      "assets": "unchanged",
+      "draft": "cleared",
+      "newReceipt": "one 거래 불성립 예시",
+      "scope": "pure audit inputs; no new inventory/reservation controls"
+    },
+    {
+      "condition": "authored person-leaves example after agreement and handover draft",
+      "assets": "cloth1/tin0 and mass2.34 unchanged",
+      "draft": "handover retained",
+      "offer": "expired",
+      "receipts": "prior response plus contact-expiration observation; total2"
+    },
+    {
+      "condition": "reading panel closed or research review cancelled",
+      "assets": "unchanged",
+      "contact": "not ended by presentation change",
+      "tradeDraft": "preserved"
+    },
+    {
+      "condition": "original M departure and return",
+      "scope": "original OM09 contract only; not a new DC01 navigation/reunion UI",
+      "contact": "return does not restore contact"
+    }
+  ],
+  "authoredDialogue": {
+    "fixedPreview": "지금은 이야기할 수 있어요. 교환은 조건을 확인해야 합니다.",
+    "fixedPreviewIsObservedActualSpeech": false,
+    "scriptedCaseCount": 8,
+    "source": "docs/research-prototypes/r10-wireframe/index.html dialogueCases",
+    "casesSourceRecord": {
+      "sourceFile": "docs/research-prototypes/r10-wireframe/index.html",
+      "caseIds": [
+        "KD03",
+        "KD04",
+        "KD05",
+        "KD06",
+        "KD07",
+        "KD09",
+        "KD10",
+        "P-context"
+      ],
+      "fieldNames": [
+        "id",
+        "label",
+        "utterance",
+        "intent",
+        "guard"
+      ],
+      "cases": [
+        {
+          "id": "KD03",
+          "label": "수량 명확화",
+          "utterance": "물 좀 주실 수 있나요?",
+          "intent": "물 요청 후보 · 수량 미확정",
+          "guard": "수량/단위/대상 확인 필요, 임의 지급 없음"
+        },
+        {
+          "id": "KD04",
+          "label": "조건부 교환",
+          "utterance": "물 한 병을 주면 배터리 두 개를 드릴게요.",
+          "intent": "교환 제안 후보 · 물 1병 / 전지 2개",
+          "guard": "양측 실제 대상·수량·단위·권한 검수, 제안≠인계"
+        },
+        {
+          "id": "KD05",
+          "label": "제안 철회",
+          "utterance": "아까 말한 건 안 할래요.",
+          "intent": "철회 후보",
+          "guard": "실제 미확정 제안인지 확인 · 완료 거래 소급 취소 없음"
+        },
+        {
+          "id": "KD06",
+          "label": "가정·약속",
+          "utterance": "만약 물이 생기면 내일 하나 줄래요?",
+          "intent": "미래 물 확보 시 내일 1개 약속 후보",
+          "guard": "조건·기한·대상 검수, 현재 지급/미래 재고 보장 없음"
+        },
+        {
+          "id": "KD07",
+          "label": "대상 명확화",
+          "utterance": "그거 하나랑 이거 두 개 바꿀래요?",
+          "intent": "교환 대상 참조 모호",
+          "guard": "물품 참조를 다시 확인 · 모델 임의 ID 없음"
+        },
+        {
+          "id": "KD09",
+          "label": "부정·질문",
+          "utterance": "같이 가자는 말은 아니고 길만 좀 알려주세요.",
+          "intent": "길 정보 질문 · 동행 제안 아님",
+          "guard": "알려진 범위만 답변 · 이동/새 정보 생성 없음"
+        },
+        {
+          "id": "KD10",
+          "label": "가정적 표현",
+          "utterance": "내가 물을 줬으면 좋았을 텐데.",
+          "intent": "잡담/가정 후보",
+          "guard": "이전 요청 아님"
+        },
+        {
+          "id": "P-context",
+          "label": "맥락 밖 발언",
+          "utterance": "지금 이런 얘기 말고 취미 이야기를 해볼까요?",
+          "intent": "오프토픽 대화 후보 · 금지와 별개",
+          "guard": "작성 반응 후보: 지금은 상황에 집중하고 싶어요. 거절/반문 가능, 친밀·적대 자동 변경 없음."
+        }
+      ],
+      "canonicalJsonSha256": "f6f341788af2be03f077acaecefcbac3c0a7ed437575147c100b77d2aeea7e05",
+      "comparisonPending": false,
+      "executedAsModelTests": false,
+      "comparisonCompletionEvidence": "verification.actualNewPurePaths.dialogueCasesStaticComparison",
+      "comparisonNote": "Original extraction was pending comparison; this final ledger records the completed exact ordered field/text comparison without changing source cases."
+    },
+    "caseIds": [
+      "KD03",
+      "KD04",
+      "KD05",
+      "KD06",
+      "KD07",
+      "KD09",
+      "KD10",
+      "P-context"
+    ],
+    "fields": [
+      "id",
+      "label",
+      "utterance",
+      "intent",
+      "guard"
+    ],
+    "orderedParsedValuesExactlyPreserved": true,
+    "canonicalJsonSha256": "f6f341788af2be03f077acaecefcbac3c0a7ed437575147c100b77d2aeea7e05",
+    "states": [
+      "selected",
+      "reviewing",
+      "reviewed",
+      "fallback",
+      "cancelled / no preview"
+    ],
+    "interpretationExposedOnlyWhenReviewed": true,
+    "staleResultGuard": "current request token and valid current state are required; superseded/cancelled/fallback/closed/expired reviews do not consume stale results",
+    "tradeDraftIndependent": true,
+    "waterBatteryCandidatesAreCurrentNpcInventoryOrTrade": false,
+    "actualLlmCalls": 0,
+    "freeTextInput": false,
+    "actualSpeechOrRelationshipOrAssetEffects": false,
+    "actualWorldElapsedFromReview": 0,
+    "caseCountIsExecutionCount": false
+  },
+  "inputAndPresentation": {
+    "actualPureFunctions": [
+      "contactInitial",
+      "contactProjection",
+      "contactEventReduce",
+      "contactUiInitial",
+      "contactUiReduce"
+    ],
+    "allowedOriginalEventCount": 13,
+    "allowedOriginalEvents": [
+      "talk",
+      "offerDraft",
+      "handoverDraft",
+      "confirm",
+      "cancel",
+      "readReceipt",
+      "leaveContact",
+      "researchToggle",
+      "dialogueSelect",
+      "dialogueBegin",
+      "dialogueResult",
+      "dialogueFallback",
+      "dialogueCancel"
+    ],
+    "ownerGuard": "active C; confirm/cancel require owned offer/handover draft",
+    "arguments": "allowlisted case ID; positive safe integer number or positive-integer string token; unrelated fields stripped",
+    "presentationFields": [
+      "panel",
+      "reportId",
+      "compareReports",
+      "talkPreview",
+      "returnFocus",
+      "textScale"
+    ],
+    "scaleChoices": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "resetKeepsScale": true,
+    "newGlobalEnterEscapeConfirmation": false,
+    "authoredFocusPaths": [
+      {
+        "action": "skip link / reset",
+        "sourceTarget": "game-heading"
+      },
+      {
+        "action": "offer / handover draft",
+        "sourceTarget": "action-heading"
+      },
+      {
+        "action": "new response / handover / expiration / failure receipt",
+        "sourceTarget": "recent-heading"
+      },
+      {
+        "action": "cancel owned trade draft",
+        "sourceTarget": "review-offer or review-handover; disabled target falls back to action-heading"
+      },
+      {
+        "action": "open reading / select report / compare reports / fixed preview",
+        "sourceTarget": "reading-heading"
+      },
+      {
+        "action": "back from received reports or result history",
+        "sourceTarget": "preserved permanent caller, otherwise action-heading fallback"
+      },
+      {
+        "action": "close fixed preview",
+        "sourceTarget": "preview-talk"
+      },
+      {
+        "action": "open / close authored dialogue research",
+        "sourceTarget": "toggle-dialogue-research"
+      },
+      {
+        "action": "select / review / read authored result / fallback",
+        "sourceTarget": "dialogue-heading"
+      },
+      {
+        "action": "cancel dialogue review",
+        "sourceTarget": "dialogue-research-heading"
+      },
+      {
+        "action": "text scale",
+        "sourceTarget": "existing select is retained; style and value only"
+      }
+    ],
+    "runtimeFocusObservations": [],
+    "liveRegion": "role=status, aria-live=polite, aria-atomic=true",
+    "headingFocus": "tabindex=-1",
+    "researchCollapsedControlsTargetExistsInSource": true
+  },
+  "authoredLayout": {
+    "targetPlatforms": [
+      "Windows",
+      "macOS"
+    ],
+    "style": "UI-A / A+Balanced provisional; no final art selection",
+    "textScaleChoices": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "rootScaleMultiplier": 1.125,
+    "smallWindowBreakpointsRem": [
+      70,
+      42
+    ],
+    "maxContentWidthPx": 1500,
+    "twoColumnGrid": "minmax(0,1.4fr) minmax(22rem,.95fr)",
+    "singleColumnAt200": [
+      "workspace",
+      "report-comparison",
+      "summarybar",
+      "exchange-pair",
+      "research-case-options"
+    ],
+    "rootLineHeight": 1.65,
+    "buttonsAndSelectMinimumCssHeightPx": 44,
+    "focusOutlinePx": 3,
+    "focusOutlineOffsetPx": 4,
+    "baseSizeQualification": "112.5% equals18 CSS px only with user base16px; smaller labels also exist",
+    "scaleQualification": "authored root multiplier, not measured OS DPI / Retina / Korean glyph body size",
+    "actualWindowOverflowOrAccessibilityPass": false,
+    "mobileLayoutOrMinimumWindowDecision": false
+  },
+  "art": {
+    "newIdentity": "name and text mark only",
+    "newImages": 0,
+    "portraitsIncludedInThisHtml": false,
+    "existingVD04PortraitsPreserved": [
+      "docs/research-prototypes/r11-style-tiles/assets/vd04-neighbor-art-a.png",
+      "docs/research-prototypes/r11-style-tiles/assets/vd04-neighbor-art-b.png",
+      "docs/research-prototypes/r11-style-tiles/assets/vd04-neighbor-art-c.png"
+    ],
+    "textIdentitySelectsFinalArtDirection": false,
+    "identityArtDoesNotAddUnobservedHealthEmotionTrustBetrayalOrDeath": true
+  },
+  "verification": {
+    "countPolicy": "9 original model groups, 6 actual new pure groups, 8 static authored cases and source review are separate; no combined UI pass total",
+    "originalModel": {
+      "method": "Node VM original wireframeModel only; no DOM/browser/render",
+      "baselineModelCharacters": 24093,
+      "baselineModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "initialization": "M.reduce(M.initial(6,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"C\"})",
+      "checks": [
+        {
+          "id": "OM01",
+          "case": "initial_contact_and_reading_preview_preserve_world_and_trade_draft",
+          "result": "passed",
+          "notes": "WF06 is initialized in C through original nav. Talk is a fixed preview only. History, preview, draft and cancellation do not consume time, transfer assets or create an actual response. r2 has no person identity linking it to the current neighbor."
+        },
+        {
+          "id": "OM02",
+          "case": "offer_acceptance_is_response_only_and_duplicate_confirmation_has_no_effect",
+          "result": "passed",
+          "notes": "The accepted response records agreement without cloth/tin transfer or time advance. The original receipt and last-contact observation are retained; duplicate confirmation without a draft adds no result."
+        },
+        {
+          "id": "OM03",
+          "case": "explicit_handover_transfers_atomically_once_and_retains_unrelated_state",
+          "result": "passed",
+          "notes": "A separate handover exchanges cloth1 for tin1, keeps item count6 and changes bag-inclusive mass2.34→2.22kg at08:40. Response and transfer are two distinct results. Unrelated items, reports, observations and power remain; reread and duplicate actions do not replay."
+        },
+        {
+          "id": "OM04",
+          "case": "contact_expiration_preserves_pending_draft_and_blocks_transfer_without_new_result",
+          "result": "passed",
+          "notes": "The explicit authored departure of the other person expires accepted agreement and retains a handover draft. Invalid-contact confirmation creates no new handover receipt and preserves the draft/assets. Raw npcTin may remain true but must not be exposed as the current public proposal after contact expires."
+        },
+        {
+          "id": "OM05",
+          "case": "changed_offer_or_handover_authority_rechecked_with_distinct_failure_semantics",
+          "result": "passed",
+          "notes": "Synthetic changed-authority inputs are not new UI controls. Offer failure preserves its draft with no response. With valid contact, handover precondition failure records one non-transfer result and clears the draft while preserving assets; this differs from expired-contact rejection."
+        },
+        {
+          "id": "OM06",
+          "case": "owner_screen_foreign_draft_and_active_phase_guards",
+          "result": "passed",
+          "notes": "Original cross-screen guards require active C for offer/handover confirmation. Foreign rest drafts cannot be replaced or executed in C. Original global cancel can clear a foreign draft, so the new DC adapter must restrict confirm/cancel to its owned offer/handover drafts. These cross-screen cases are not new DC01 navigation."
+        },
+        {
+          "id": "OM07",
+          "case": "scripted_dialogue_review_tokens_fallback_and_cancel_have_no_actual_speech_effect",
+          "result": "passed",
+          "notes": "Scripted input selection/review uses explicit research gating and request tokens. A superseded token cannot complete the next review. Review/fallback/cancel preserve trade draft and world; no real model call, utterance, recipient receipt, cost or transfer is created."
+        },
+        {
+          "id": "OM08",
+          "case": "contact_expiration_invalidates_pending_dialogue_and_share_review",
+          "result": "passed",
+          "notes": "Actual authored contact expiry clears pending dialogue/share reviews. Late scripted results cannot resurrect contact, speech or the accepted agreement. Original N share-review navigation is a boundary test only, not a new DC01 transmission control."
+        },
+        {
+          "id": "OM09",
+          "case": "departure_expiration_and_return_do_not_automatically_reunite",
+          "result": "passed",
+          "notes": "Original departure expires contact/accepted agreement. A supported independent south trip and return do not restore contact at the shelter. This is an original boundary case and does not add movement or reunion controls to DC01."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "C",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": true,
+          "rawContact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "offer": "none",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 1,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 0,
+          "receipts": []
+        },
+        "acceptedWithoutTransfer": {
+          "screen": "C",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": true,
+          "rawContact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 응답을 관측"
+          },
+          "offer": "accepted",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 1,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 1,
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            }
+          ]
+        },
+        "handoverComplete": {
+          "screen": "C",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": true,
+          "rawContact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 인계 확인"
+          },
+          "offer": "done",
+          "rawNpcTin": false,
+          "ownCloth": 0,
+          "freeCloth": 0,
+          "ownTin": 1,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.2199999999999998,
+          "ownMassKgDisplay": "2.22",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 인계 예시",
+              "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+              "at": "08:40",
+              "id": 2
+            }
+          ]
+        },
+        "expiredPendingHandover": {
+          "screen": "C",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": false,
+          "rawContact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "상대가 자리를 떠나는 것을 관측"
+          },
+          "offer": "expired",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 1,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": {
+            "kind": "handover",
+            "screen": "C"
+          },
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ]
+        },
+        "validContactHandoverFailed": {
+          "screen": "C",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": true,
+          "rawContact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "실제 교환 응답을 관측"
+          },
+          "offer": "accepted",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 0,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "거래 불성립 예시",
+              "text": "실제 양측 자산은 변경되지 않았습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ]
+        },
+        "scriptedReviewCompleted": {
+          "screen": "C",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": true,
+          "rawContact": true,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "시작 시 작성 접촉 관측"
+          },
+          "offer": "none",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 1,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": {
+            "kind": "offer",
+            "screen": "C"
+          },
+          "dialoguePreview": {
+            "id": "KD04",
+            "status": "reviewed",
+            "token": 2
+          },
+          "dialogueSeq": 2,
+          "receiptCount": 0,
+          "receipts": []
+        },
+        "departedAcceptedContact": {
+          "screen": "M",
+          "phase": "active",
+          "time": "08:40",
+          "place": "임시 거처",
+          "contactValid": false,
+          "rawContact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "출발 전 마지막 유효 접촉"
+          },
+          "offer": "expired",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 1,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ]
+        },
+        "returnedWithoutContact": {
+          "screen": "C",
+          "phase": "active",
+          "time": "09:00",
+          "place": "임시 거처",
+          "contactValid": false,
+          "rawContact": false,
+          "lastContact": {
+            "at": "08:40",
+            "place": "임시 거처",
+            "note": "출발 전 마지막 유효 접촉"
+          },
+          "offer": "expired",
+          "rawNpcTin": true,
+          "ownCloth": 1,
+          "freeCloth": 1,
+          "ownTin": 0,
+          "ownItemCount": 6,
+          "ownMassKgRaw": 2.34,
+          "ownMassKgDisplay": "2.34",
+          "shelf": [],
+          "battery": 3,
+          "reportCount": 2,
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0,
+          "receiptCount": 5,
+          "receipts": [
+            {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40",
+              "id": 2
+            },
+            {
+              "kind": "실제 도착 예시",
+              "text": "10분 경과. 공동시설 도착. 시설 이용·자산 지급은 성립하지 않았습니다.",
+              "at": "08:50",
+              "id": 3
+            },
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 임시 거처 · 아직 도착하지 않았습니다.",
+              "at": "08:50",
+              "id": 4
+            },
+            {
+              "kind": "실제 도착 예시",
+              "text": "10분 경과. 임시 거처 도착. 시설 이용·자산 지급은 성립하지 않았습니다.",
+              "at": "09:00",
+              "id": 5
+            }
+          ]
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0,
+      "harnessHistory": [
+        {
+          "stage": "extraction preflight",
+          "outcome": "stopped before VM execution because a trailing source comment was included; exact function boundary corrected"
+        },
+        {
+          "stage": "first partial model run",
+          "outcome": "stopped in OM03 on strict decimal comparison; actual raw JS mass2.2199999999999998 is displayed2.22, so numerical tolerance and raw/display recording were corrected without changing the model"
+        },
+        {
+          "stage": "completed run",
+          "outcome": "nine case groups completed; earlier partial checks are not added to the case count"
+        }
+      ],
+      "interpretation": {
+        "rawNpcTinIsAlwaysPublicProposal": false,
+        "agreementIsTransfer": false,
+        "authoredZeroElapsedIsUniversalFreeTradeRule": false,
+        "contactLossMeansDeath": false,
+        "returnedLocationAutomaticallyRestoresContact": false,
+        "r2TitleIdentifiesCurrentNeighbor": false,
+        "scriptedDialogueReviewIsActualSpeech": false,
+        "scriptedResultTokenMustMatch": true,
+        "validContactTransferFailureDiffersFromExpiredContact": true,
+        "globalCancelMustBeRestrictedByNewAdapter": true,
+        "syntheticGuardChangesAndCrossScreenCasesAreUiActions": false
+      }
+    },
+    "actualNewPurePaths": {
+      "date": "2026-12-06",
+      "timezone": "Asia/Seoul",
+      "baselineCommit": "aa618de21327305db7335c4ae7d6e9f950b1951c",
+      "method": "Node VM: exact embedded original factory plus actual contactInitial/contactProjection/contactEventReduce/contactUiInitial/contactUiReduce only; DOM IIFE excluded",
+      "sourceFile": "docs/research-prototypes/r10-desktop/people-contact.html",
+      "sourceHtmlBytes": 79512,
+      "sourceHtmlSha256": "808f9d1d489b5b5a44144be6a8c92af7a00063b941bd5670b126777205884367",
+      "modelCharacters": 24093,
+      "modelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "pureCharacters": 7538,
+      "pureSha256": "0882c92d212f8ab5943849eec29183744944bd084df272671599b07324a08fd2",
+      "checks": [
+        {
+          "id": "NP01",
+          "case": "actual_initialization_disclosure_and_detached_public_records",
+          "result": "passed",
+          "notes": "WF06/A+Balanced enters C through actual contactInitial. The corrected initial intention does not claim agreement. Selected public records are copied, and sampled undeclared metadata is not projected. No DOM is initialized."
+        },
+        {
+          "id": "NP02",
+          "case": "actual_reading_presentation_offer_response_and_explicit_atomic_handover",
+          "result": "passed",
+          "notes": "Actual pure adapter/projection distinguish preview, an offer draft, agreement response and a separate cloth1/tin1 handover. Presentation state can read records and change scale without receiving or altering the world. No real focus movement is claimed. Repeated confirmation/reread does not repeat the transfer."
+        },
+        {
+          "id": "NP03",
+          "case": "expired_contact_masks_hidden_tin_and_preserves_pending_or_completed_effects",
+          "result": "passed",
+          "notes": "The whole public projection, including reasons/buttons, is invariant to hidden npcTin after contact loss. Pending handover stays unexecuted and cancellable; completed transfer stays completed. Explicit departure is an authored scenario, not closing a reading panel."
+        },
+        {
+          "id": "NP04",
+          "case": "scripted_interpretation_review_token_gates_and_trade_draft_preservation",
+          "result": "passed",
+          "notes": "Only reviewed authored cases disclose interpretation. Superseded, cancelled, fallback, closed-research and expired-contact results cannot apply. KD04 water/battery interpretation has no actual link to the cloth/tin transfer. Review stages preserve the existing trade draft and entire world; no actual LLM, free input or speech occurs."
+        },
+        {
+          "id": "NP05",
+          "case": "actual_adapter_authority_recheck_and_foreign_draft_protection",
+          "result": "passed",
+          "notes": "Synthetic guard states are audit inputs, not added UI controls. The adapter preserves original offer/handover failure distinctions and cannot cancel or confirm a foreign rest draft. Inactive/other-screen calls are rejected before forwarding; a non-detail specialized C view cannot confirm."
+        },
+        {
+          "id": "NP06",
+          "case": "actual_adapter_thirteen_event_boundary_and_argument_sanitization",
+          "result": "passed",
+          "notes": "The actual adapter forwards exactly 13 C model event kinds with only declared arguments. Record selection/comparison/history panel reads remain presentation state. Unsupported actions and malformed result tokens are not forwarded. Spy routing checks do not execute original model actions or count as 13 separate case groups."
+        }
+      ],
+      "snapshots": {
+        "initial": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": true,
+            "currentContact": "현장 접촉 유효",
+            "currentContactPlace": "임시 거처",
+            "currentWhere": "임시 거처",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "시작 시 작성 접촉 관측"
+            },
+            "currentIntention": "교환 동의 여부 미확인",
+            "publicProposal": "빈 용기 1개 · 공개 제안",
+            "offerState": "none",
+            "offerLabel": "미제안",
+            "ownCloth": true,
+            "freeCloth": true,
+            "ownTin": false,
+            "ownItemCount": 6,
+            "ownMass": 2.34,
+            "fitsHandover": true,
+            "draft": null,
+            "otherDraft": false,
+            "canOffer": true,
+            "canHandover": false,
+            "canConfirm": false,
+            "canCancel": false,
+            "canPreviewTalk": true,
+            "tradeReason": "공개된 제안과 자기 물품을 확인하고 교환 제안을 검토할 수 있습니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [],
+            "receiptCount": 0,
+            "lastReceipt": null,
+            "canLeaveExample": true,
+            "researchOpen": false,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "cloth",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": true
+          },
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0
+        },
+        "acceptedBeforeHandover": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": true,
+            "currentContact": "현장 접촉 유효",
+            "currentContactPlace": "임시 거처",
+            "currentWhere": "임시 거처",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "실제 교환 응답을 관측"
+            },
+            "currentIntention": "응답으로 교환 동의 확인 · 인계 전",
+            "publicProposal": "빈 용기 1개 · 공개 제안",
+            "offerState": "accepted",
+            "offerLabel": "동의 확인 · 인계 전",
+            "ownCloth": true,
+            "freeCloth": true,
+            "ownTin": false,
+            "ownItemCount": 6,
+            "ownMass": 2.34,
+            "fitsHandover": true,
+            "draft": null,
+            "otherDraft": false,
+            "canOffer": false,
+            "canHandover": true,
+            "canConfirm": false,
+            "canCancel": false,
+            "canPreviewTalk": true,
+            "tradeReason": "상대 동의가 확인됐습니다. 물품 인계는 별도로 검토하고 확정해야 합니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [
+              {
+                "kind": "상대 응답 예시",
+                "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+                "at": "08:40"
+              }
+            ],
+            "receiptCount": 1,
+            "lastReceipt": {
+              "kind": "상대 응답 예시",
+              "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+              "at": "08:40"
+            },
+            "canLeaveExample": true,
+            "researchOpen": false,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "cloth",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": true
+          },
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0
+        },
+        "handoverComplete": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": true,
+            "currentContact": "현장 접촉 유효",
+            "currentContactPlace": "임시 거처",
+            "currentWhere": "임시 거처",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "실제 교환 인계 확인"
+            },
+            "currentIntention": "이번 교환 인계 완료 · 추가 의향 미확인",
+            "publicProposal": "이번 교환의 실제 인계 완료",
+            "offerState": "done",
+            "offerLabel": "실제 인계 완료",
+            "ownCloth": false,
+            "freeCloth": false,
+            "ownTin": true,
+            "ownItemCount": 6,
+            "ownMass": 2.2199999999999998,
+            "fitsHandover": false,
+            "draft": null,
+            "otherDraft": false,
+            "canOffer": false,
+            "canHandover": false,
+            "canConfirm": false,
+            "canCancel": false,
+            "canPreviewTalk": true,
+            "tradeReason": "이 교환의 실제 인계가 완료되었습니다. 결과를 다시 읽어도 물품이 다시 이전되지 않습니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [
+              {
+                "kind": "상대 응답 예시",
+                "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+                "at": "08:40"
+              },
+              {
+                "kind": "실제 인계 예시",
+                "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+                "at": "08:40"
+              }
+            ],
+            "receiptCount": 2,
+            "lastReceipt": {
+              "kind": "실제 인계 예시",
+              "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+              "at": "08:40"
+            },
+            "canLeaveExample": true,
+            "researchOpen": false,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              },
+              {
+                "id": "tin",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": false
+          },
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0
+        },
+        "expiredPendingHandover": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": false,
+            "currentContact": "현재 유효 접촉 없음",
+            "currentContactPlace": null,
+            "currentWhere": "현재 위치·행방 미확인",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "상대가 자리를 떠나는 것을 관측"
+            },
+            "currentIntention": "현재 의향 미확인",
+            "publicProposal": "현재 상대 제안 미확인",
+            "offerState": "expired",
+            "offerLabel": "접촉 종료 · 이전 동의 만료",
+            "ownCloth": true,
+            "freeCloth": true,
+            "ownTin": false,
+            "ownItemCount": 6,
+            "ownMass": 2.34,
+            "fitsHandover": true,
+            "draft": {
+              "kind": "handover",
+              "screen": "C"
+            },
+            "otherDraft": false,
+            "canOffer": false,
+            "canHandover": false,
+            "canConfirm": false,
+            "canCancel": true,
+            "canPreviewTalk": false,
+            "tradeReason": "현재 유효 접촉이 없습니다. 이전 기록을 읽을 수 있지만 새로운 제안·인계는 요청할 수 없습니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [
+              {
+                "kind": "상대 응답 예시",
+                "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+                "at": "08:40"
+              },
+              {
+                "kind": "접촉 종료 예시",
+                "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+                "at": "08:40"
+              }
+            ],
+            "receiptCount": 2,
+            "lastReceipt": {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40"
+            },
+            "canLeaveExample": false,
+            "researchOpen": false,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "cloth",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": true
+          },
+          "draft": {
+            "kind": "handover",
+            "screen": "C"
+          },
+          "dialoguePreview": null,
+          "dialogueSeq": 0
+        },
+        "completedThenContactExpired": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": false,
+            "currentContact": "현재 유효 접촉 없음",
+            "currentContactPlace": null,
+            "currentWhere": "현재 위치·행방 미확인",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "상대가 자리를 떠나는 것을 관측"
+            },
+            "currentIntention": "현재 의향 미확인",
+            "publicProposal": "현재 상대 제안 미확인",
+            "offerState": "done",
+            "offerLabel": "실제 인계 완료",
+            "ownCloth": false,
+            "freeCloth": false,
+            "ownTin": true,
+            "ownItemCount": 6,
+            "ownMass": 2.2199999999999998,
+            "fitsHandover": false,
+            "draft": null,
+            "otherDraft": false,
+            "canOffer": false,
+            "canHandover": false,
+            "canConfirm": false,
+            "canCancel": false,
+            "canPreviewTalk": false,
+            "tradeReason": "현재 유효 접촉이 없습니다. 이전 기록을 읽을 수 있지만 새로운 제안·인계는 요청할 수 없습니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [
+              {
+                "kind": "상대 응답 예시",
+                "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+                "at": "08:40"
+              },
+              {
+                "kind": "실제 인계 예시",
+                "text": "접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.",
+                "at": "08:40"
+              },
+              {
+                "kind": "접촉 종료 예시",
+                "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+                "at": "08:40"
+              }
+            ],
+            "receiptCount": 3,
+            "lastReceipt": {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40"
+            },
+            "canLeaveExample": false,
+            "researchOpen": false,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              },
+              {
+                "id": "tin",
+                "x": 1,
+                "y": 1
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": false
+          },
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0
+        },
+        "reviewedAuthoredKD04": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": true,
+            "currentContact": "현장 접촉 유효",
+            "currentContactPlace": "임시 거처",
+            "currentWhere": "임시 거처",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "시작 시 작성 접촉 관측"
+            },
+            "currentIntention": "교환 동의 여부 미확인",
+            "publicProposal": "빈 용기 1개 · 공개 제안",
+            "offerState": "none",
+            "offerLabel": "미제안",
+            "ownCloth": true,
+            "freeCloth": true,
+            "ownTin": false,
+            "ownItemCount": 6,
+            "ownMass": 2.34,
+            "fitsHandover": true,
+            "draft": {
+              "kind": "offer",
+              "screen": "C"
+            },
+            "otherDraft": false,
+            "canOffer": true,
+            "canHandover": false,
+            "canConfirm": true,
+            "canCancel": true,
+            "canPreviewTalk": true,
+            "tradeReason": "미확정 요청을 검토 중입니다. 다른 기록을 읽어도 초안은 유지됩니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [],
+            "receiptCount": 0,
+            "lastReceipt": null,
+            "canLeaveExample": true,
+            "researchOpen": true,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": {
+              "id": "KD04",
+              "label": "조건부 교환",
+              "utterance": "물 한 병을 주면 배터리 두 개를 드릴게요.",
+              "status": "reviewed",
+              "token": 2,
+              "interpretation": {
+                "intent": "교환 제안 후보 · 물 1병 / 전지 2개",
+                "guard": "양측 실제 대상·수량·단위·권한 검수, 제안≠인계"
+              }
+            },
+            "canSelectDialogue": true,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": true,
+            "canCancelDialogue": true
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "cloth",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": true
+          },
+          "draft": {
+            "kind": "offer",
+            "screen": "C"
+          },
+          "dialoguePreview": {
+            "id": "KD04",
+            "status": "reviewed",
+            "token": 2
+          },
+          "dialogueSeq": 2
+        },
+        "dialogueInvalidatedByContactExpiration": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": false,
+            "currentContact": "현재 유효 접촉 없음",
+            "currentContactPlace": null,
+            "currentWhere": "현재 위치·행방 미확인",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "상대가 자리를 떠나는 것을 관측"
+            },
+            "currentIntention": "현재 의향 미확인",
+            "publicProposal": "현재 상대 제안 미확인",
+            "offerState": "none",
+            "offerLabel": "이전 교환 응답 없음",
+            "ownCloth": true,
+            "freeCloth": true,
+            "ownTin": false,
+            "ownItemCount": 6,
+            "ownMass": 2.34,
+            "fitsHandover": true,
+            "draft": {
+              "kind": "offer",
+              "screen": "C"
+            },
+            "otherDraft": false,
+            "canOffer": false,
+            "canHandover": false,
+            "canConfirm": false,
+            "canCancel": true,
+            "canPreviewTalk": false,
+            "tradeReason": "현재 유효 접촉이 없습니다. 이전 기록을 읽을 수 있지만 새로운 제안·인계는 요청할 수 없습니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [
+              {
+                "kind": "접촉 종료 예시",
+                "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+                "at": "08:40"
+              }
+            ],
+            "receiptCount": 1,
+            "lastReceipt": {
+              "kind": "접촉 종료 예시",
+              "text": "상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.",
+              "at": "08:40"
+            },
+            "canLeaveExample": false,
+            "researchOpen": true,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "cloth",
+                "x": 1,
+                "y": 1
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": true
+          },
+          "draft": {
+            "kind": "offer",
+            "screen": "C"
+          },
+          "dialoguePreview": null,
+          "dialogueSeq": 4
+        },
+        "validContactHandoverConditionChanged": {
+          "projection": {
+            "screen": "C",
+            "phase": "active",
+            "time": "08:40",
+            "minutes": 520,
+            "personName": "가상 이웃",
+            "contactValid": true,
+            "currentContact": "현장 접촉 유효",
+            "currentContactPlace": "임시 거처",
+            "currentWhere": "임시 거처",
+            "lastContact": {
+              "at": "08:40",
+              "place": "임시 거처",
+              "note": "실제 교환 응답을 관측"
+            },
+            "currentIntention": "응답으로 교환 동의 확인 · 인계 전",
+            "publicProposal": "빈 용기 1개 · 공개 제안",
+            "offerState": "accepted",
+            "offerLabel": "동의 확인 · 인계 전",
+            "ownCloth": true,
+            "freeCloth": false,
+            "ownTin": false,
+            "ownItemCount": 6,
+            "ownMass": 2.34,
+            "fitsHandover": false,
+            "draft": null,
+            "otherDraft": false,
+            "canOffer": false,
+            "canHandover": true,
+            "canConfirm": false,
+            "canCancel": false,
+            "canPreviewTalk": true,
+            "tradeReason": "동의 기록은 남아 있지만 현재 자기 물품·예약·수납 조건을 다시 확인해야 합니다.",
+            "reports": [
+              {
+                "id": "r1",
+                "title": "시설 운영 안내",
+                "topic": "공동시설",
+                "source": "수신한 방송",
+                "origin": "07:20",
+                "received": "07:45",
+                "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+              },
+              {
+                "id": "r2",
+                "title": "이웃의 전언",
+                "topic": "공동시설",
+                "source": "직접 대화",
+                "origin": "시각 미상",
+                "received": "08:05",
+                "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+              }
+            ],
+            "reportCount": 2,
+            "receipts": [
+              {
+                "kind": "상대 응답 예시",
+                "text": "접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.",
+                "at": "08:40"
+              },
+              {
+                "kind": "거래 불성립 예시",
+                "text": "실제 양측 자산은 변경되지 않았습니다.",
+                "at": "08:40"
+              }
+            ],
+            "receiptCount": 2,
+            "lastReceipt": {
+              "kind": "거래 불성립 예시",
+              "text": "실제 양측 자산은 변경되지 않았습니다.",
+              "at": "08:40"
+            },
+            "canLeaveExample": true,
+            "researchOpen": false,
+            "researchCases": [
+              {
+                "id": "KD03",
+                "label": "수량 명확화"
+              },
+              {
+                "id": "KD04",
+                "label": "조건부 교환"
+              },
+              {
+                "id": "KD05",
+                "label": "제안 철회"
+              },
+              {
+                "id": "KD06",
+                "label": "가정·약속"
+              },
+              {
+                "id": "KD07",
+                "label": "대상 명확화"
+              },
+              {
+                "id": "KD09",
+                "label": "부정·질문"
+              },
+              {
+                "id": "KD10",
+                "label": "가정적 표현"
+              },
+              {
+                "id": "P-context",
+                "label": "맥락 밖 발언"
+              }
+            ],
+            "dialogue": null,
+            "canSelectDialogue": false,
+            "canBeginDialogue": false,
+            "canReadDialogueResult": false,
+            "canFallbackDialogue": false,
+            "canCancelDialogue": false
+          },
+          "worldAssets": {
+            "items": [
+              {
+                "id": "water",
+                "x": 0,
+                "y": 0
+              },
+              {
+                "id": "food",
+                "x": 1,
+                "y": 0
+              },
+              {
+                "id": "cloth",
+                "x": 1,
+                "y": 1,
+                "reserved": true
+              },
+              {
+                "id": "radio",
+                "x": 3,
+                "y": 0
+              },
+              {
+                "id": "book",
+                "x": 0,
+                "y": 2
+              },
+              {
+                "id": "spare",
+                "x": 5,
+                "y": 0,
+                "reserved": true
+              }
+            ],
+            "shelf": [],
+            "bag": "large",
+            "battery": 3,
+            "minutes": 520,
+            "rawNpcTin": true
+          },
+          "draft": null,
+          "dialoguePreview": null,
+          "dialogueSeq": 0
+        }
+      },
+      "passed": true,
+      "caseGroupCount": 6,
+      "originalNineCaseGroupsRerun": false,
+      "dialogueCasesStaticComparison": {
+        "method": "Static JSON extraction and exact ordered field/text comparison; no model execution",
+        "sourceFile": "docs/research-prototypes/r10-wireframe/index.html",
+        "targetFile": "docs/research-prototypes/r10-desktop/people-contact.html",
+        "caseCount": 8,
+        "caseIds": [
+          "KD03",
+          "KD04",
+          "KD05",
+          "KD06",
+          "KD07",
+          "KD09",
+          "KD10",
+          "P-context"
+        ],
+        "fields": [
+          "id",
+          "label",
+          "utterance",
+          "intent",
+          "guard"
+        ],
+        "allFieldsAndTextEqual": true,
+        "canonicalJsonSha256": "f6f341788af2be03f077acaecefcbac3c0a7ed437575147c100b77d2aeea7e05",
+        "targetHtmlSha256": "808f9d1d489b5b5a44144be6a8c92af7a00063b941bd5670b126777205884367",
+        "countedAsModelCaseGroups": false
+      },
+      "forbiddenExecutions": {
+        "browser": 0,
+        "dom": 0,
+        "render": 0,
+        "domDispatcher": 0,
+        "screenshot": 0,
+        "realKeyboard": 0,
+        "realFocus": 0,
+        "assistiveTechnology": 0,
+        "device": 0,
+        "participants": 0
+      },
+      "limits": [
+        "No full C acceptance",
+        "No actual LLM or free text input",
+        "No actual speech or added asset mechanics",
+        "No visual, browser, keyboard, accessibility or participant validation",
+        "Synthetic guard states are pure audit inputs, not interface controls"
+      ],
+      "harnessHistory": [
+        {
+          "stage": "completed first new-pure run",
+          "outcome": "Six actual-pure case groups completed; no original contract group rerun or imported prior UI validation."
+        }
+      ]
+    },
+    "staticSourceAndSyntax": {
+      "artifact": "docs/research-prototypes/r10-desktop/people-contact.html",
+      "relativePath": "docs/research-prototypes/r10-desktop/people-contact.html",
+      "baselineMain": "aa618de21327305db7335c4ae7d6e9f950b1951c",
+      "scope": "R10-8.5 / DC01 authored Windows/macOS C/WF06 detailed draft; source and pure paths only",
+      "bytes": 79512,
+      "sha256": "808f9d1d489b5b5a44144be6a8c92af7a00063b941bd5670b126777205884367",
+      "gitBlobSha1": "0a49f2f9d2804fdddd6795e64798beb240f9e605",
+      "trailingNewline": true,
+      "nodeSyntax": {
+        "exitCode": 0,
+        "stdout": "",
+        "stderr": "",
+        "executedProgram": false
+      },
+      "originalModel": {
+        "characters": 24093,
+        "utf8Bytes": 29140,
+        "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+        "exactSourceEqual": true,
+        "extraction": "function wireframeModel(){ through its closing brace, strip surrounding whitespace; original stops before (function browserApp(){; DC01 stops before function contactInitial("
+      },
+      "newPureBlock": {
+        "functions": [
+          "contactInitial",
+          "contactProjection",
+          "contactEventReduce",
+          "contactUiInitial",
+          "contactUiReduce"
+        ],
+        "characters": 7538,
+        "utf8Bytes": 9234,
+        "sha256": "0882c92d212f8ab5943849eec29183744944bd084df272671599b07324a08fd2",
+        "extraction": "function contactInitial( through before (function(){; strip surrounding whitespace",
+        "usedByAuthoredDomPath": true,
+        "domPathExecuted": false
+      },
+      "dialogueCases": {
+        "count": 8,
+        "ids": [
+          "KD03",
+          "KD04",
+          "KD05",
+          "KD06",
+          "KD07",
+          "KD09",
+          "KD10",
+          "P-context"
+        ],
+        "exactParsedValueEqual": true,
+        "normalization": "JSON parse then JSON dump with ensure_ascii=False and compact separators, preserve field and array order",
+        "normalizedCharacters": 1059,
+        "normalizedUtf8Bytes": 1814,
+        "normalizedSha256": "f6f341788af2be03f077acaecefcbac3c0a7ed437575147c100b77d2aeea7e05",
+        "originalNormalizedSha256": "f6f341788af2be03f077acaecefcbac3c0a7ed437575147c100b77d2aeea7e05",
+        "originalRawArraySha256": "b4fefd06f021b4cea67380476e9de585c97a44669ebe974472f3469333ab2934",
+        "newRawArraySha256": "f6f341788af2be03f077acaecefcbac3c0a7ed437575147c100b77d2aeea7e05",
+        "outsideOriginalModelHash": true
+      },
+      "staticSource": {
+        "method": "HTMLParser token scan of authored static markup before inline script; no DOM created or executed",
+        "idCount": 25,
+        "uniqueIds": [
+          "text-scale",
+          "research-leave",
+          "research-reset",
+          "game-heading",
+          "current-time",
+          "contact-state",
+          "contact-location",
+          "offer-state",
+          "offer-caption",
+          "own-mass",
+          "own-count",
+          "person-panel",
+          "person-draft-reminder",
+          "open-person",
+          "open-reports",
+          "report-count",
+          "open-history",
+          "history-count",
+          "reading-panel",
+          "trade-panel",
+          "action-panel",
+          "recent-panel",
+          "feedback",
+          "dialogue-research",
+          "reviewer-details"
+        ],
+        "duplicateIds": [],
+        "dynamicIds": "Source-reviewed separately; no claim of runtime DOM ID validation",
+        "scriptBlocks": 1,
+        "inlineStyles": 1,
+        "images": 0,
+        "svg": 0,
+        "canvas": 0,
+        "externalRuntimeResources": [],
+        "externalDocumentationLinks": [
+          "https://github.com/JDeun/servive-game-project/blob/main/docs/257-r10-functional-ui-prd.md",
+          "https://github.com/JDeun/servive-game-project/blob/main/docs/276-r10-desktop-people-contact-detailed-design.md",
+          "https://github.com/JDeun/servive-game-project/blob/main/docs/267-r11-people-contact-and-character-art-comparison.md",
+          "https://github.com/JDeun/servive-game-project/blob/main/docs/research-prototypes/r10-desktop/README.md"
+        ],
+        "prohibitedPatternMatches": {
+          "network": false,
+          "storage": false,
+          "timers": false,
+          "external_css": false
+        }
+      },
+      "authoredLayout": {
+        "targetPlatforms": [
+          "Windows",
+          "macOS"
+        ],
+        "style": "UI-A / A+Balanced provisional; no final art selection",
+        "textScaleChoices": [
+          100,
+          125,
+          150,
+          200
+        ],
+        "rootScaleMultiplier": 1.125,
+        "smallWindowBreakpointsRem": [
+          70,
+          42
+        ],
+        "maxContentWidthPx": 1500,
+        "twoColumnGrid": "minmax(0,1.4fr) minmax(22rem,.95fr)",
+        "singleColumnAt200": [
+          "workspace",
+          "report-comparison",
+          "summarybar",
+          "exchange-pair",
+          "research-case-options"
+        ]
+      },
+      "excludedExecution": [
+        "HTML open",
+        "DOM initialization",
+        "DOM dispatcher",
+        "browser",
+        "render",
+        "screenshot",
+        "keyboard and focus runtime",
+        "assistive technology",
+        "real Windows/macOS device",
+        "OS DPI / Retina",
+        "participant study"
+      ],
+      "notAcceptance": [
+        "C all 40 requirements / 5 responsibilities",
+        "final UI or art",
+        "U21 resolved",
+        "full current game",
+        "actual LLM or speech",
+        "screen integration or shared session"
+      ]
+    },
+    "sourceReview": {
+      "htmlSha256": "808f9d1d489b5b5a44144be6a8c92af7a00063b941bd5670b126777205884367",
+      "scope": [
+        "information architecture",
+        "disclosure copy",
+        "actual function wiring",
+        "source focus targets",
+        "CSS and scale"
+      ],
+      "resolvedFindings": [
+        {
+          "finding": "initial willingness inferred from preview language",
+          "resolution": "initial consent unknown; accepted only after response; completed transaction leaves additional intention unknown"
+        },
+        {
+          "finding": "selecting report replaced return focus with disappearing internal report button",
+          "resolution": "preserve ui.returnFocus or use permanent open-reports caller"
+        }
+      ],
+      "unresolvedMaterialMismatchFoundInReviewedSource": false,
+      "runtimeUiPassClaim": false
+    },
+    "allBrowserDomRenderDispatcherKeyboardDeviceParticipantExecutions": 0,
+    "prohibitedSurfaceWasNotRetriedOrBypassed": true,
+    "inheritedResultsUsedAsCurrentUiPass": false,
+    "notInherited": [
+      "VD04 previous18 state points /4 projection conditions",
+      "VD02 previous59/59",
+      "VD03 unexecuted72 conditions",
+      "DL01/DI01/DM01/DN01 checks",
+      "product CI"
+    ]
+  },
+  "plannedUserValidation": {
+    "tasks": [
+      "같은 인물 참조, 현재 접촉 유효성, 마지막 확인 시각·장소를 구별한다.",
+      "공개된 상대 제안과 상대 전체 재고, 내 실제 보유 물품을 구별한다.",
+      "제안 초안을 읽고 취소했을 때 실제 자산과 결과가 그대로인지 확인한다.",
+      "상대 동의 직후와 실제 인계 완료 뒤의 물품·질량·결과를 각각 설명한다.",
+      "독립 초기화 뒤 인계 초안 중 상대가 떠난 상황에서 남은 기록과 현재 실행 불가를 구별한다.",
+      "작성형 미리보기와 사전 작성 해석 결과가 실제 발화·교환이 아님을 설명한다.",
+      "연구 사례의 가정·부정·철회 표현과 실제 교환 초안·완료 결과를 구별한다.",
+      "키보드·큰 글자로 인물·기록·초안·결과·연구 영역 사이를 오가며 같은 과제를 수행한다."
+    ],
+    "taskCount": 8,
+    "status": "planned, not executed",
+    "participantObservations": [],
+    "completionTimes": [],
+    "successRates": null,
+    "finalUiChoice": null,
+    "finalArtChoice": null,
+    "existingBlankEvaluationSheetsPreserved": true
+  },
+  "repositoryChangeScope": {
+    "newFiles": [
+      "docs/276-r10-desktop-people-contact-detailed-design.md",
+      "docs/research-prototypes/r10-desktop/people-contact.html",
+      "docs/research-data/r10-desktop-people-contact-design-v0.1-2026-12-06.json"
+    ],
+    "modifiedIndexes": [
+      "README.md",
+      "docs/257-r10-functional-ui-prd.md",
+      "docs/research-prototypes/r10-desktop/README.md",
+      "docs/research-prototypes/r11-style-tiles/README.md"
+    ],
+    "productModelTestsAssetsAndExistingPrototypeFilesModified": false,
+    "originalModelAndDialogueDataChanged": false,
+    "issuesRemainOpen": [
+      12,
+      13
+    ]
+  },
+  "nextWork": {
+    "screen": "K",
+    "title": "독립 개인 상태 상세 설계",
+    "scope": "current allowed cues / last observations / distinct needs / supported review and actual outcomes; reuse original model and requirements",
+    "then": [
+      "E start",
+      "P preparation",
+      "X settings",
+      "W ending / review",
+      "whole-screen connection"
+    ],
+    "remainingChoicesAndValidation": [
+      "actual map representation",
+      "final UI and art",
+      "render and keyboard/focus",
+      "accessibility",
+      "Windows/macOS devices",
+      "participant evaluation"
+    ]
+  },
+  "references": [
+    "docs/257-r10-functional-ui-prd.md",
+    "docs/267-r11-people-contact-and-character-art-comparison.md",
+    "docs/268-r11-state-action-result-style-comparison.md",
+    "docs/269-r11-design-direction-comparison-and-evaluation-plan.md",
+    "docs/270-desktop-ui-research-closure-and-platform-scope.md",
+    "docs/274-r10-map-representation-scope.md",
+    "docs/275-r10-desktop-communications-information-detailed-design.md",
+    "docs/research-prototypes/r10-wireframe/index.html",
+    "docs/research-prototypes/r11-style-tiles/people-contact.html",
+    "docs/276-r10-desktop-people-contact-detailed-design.md"
+  ]
+}

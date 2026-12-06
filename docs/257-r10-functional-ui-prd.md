@@ -1,5 +1,7 @@
 # R10 — 기능적 UI PRD v0.1 (화면 배분 기준선 검토안)
 
+**2026-12-06 인물·접촉 상세 가안 연결:** [DC01 설계276](276-r10-desktop-people-contact-detailed-design.md) · [HTML](research-prototypes/r10-desktop/people-contact.html). C/WF06의 현재 접촉·마지막 확인, 교환 제안·상대 응답·별도 실제 인계와 사전 작성 대화 해석을 구체화했다. C.people/C.contact/C.trade의 제한된 표본이며 C의40개 요구사항·5개 책임 전체 인수, 돌봄·사회 기능이나 실제 발화/LLM 구현은 아니다. UI-A/A+Balanced 임시 기준·미술 미선정·NAV-006 보류·U21과 기존 지도 표현274의 권고/미정을 유지한다. 실제 화면·실기기·참가자 검증은 미실행이다.
+
 **2026-12-06 통신·정보 상세 가안 연결:** [DN01 설계275](275-r10-desktop-communications-information-detailed-design.md) · [HTML](research-prototypes/r10-desktop/communications-information.html). N/WF05의 실제 받은 기록·원문/정정 주장, 정책 초안/확정과 별도 청취·실제 결과를 구체화했다. N.report/N.device/N.compare 및 제한된 결과 이력 표본이며 N의25개 요구사항·4개 책임 전체 인수나 자동 운용·실제 송수신 구현은 아니다. [지도 표현274](274-r10-map-representation-scope.md)는 기존 OSM 결정과 2D 생활권 지도 권고를 구분하며 최종 표현·초기 공개량을 승인하지 않는다. UI-A/A+Balanced 임시 기준·미술 미선정·NAV-006 보류·U21 유지. 실제 화면/실기기/참가자 검증은 미실행이다.
 
 **2026-12-06 지도·이동 상세 가안 연결:** [DM01 설계273](273-r10-desktop-map-movement-detailed-design.md) · [HTML](research-prototypes/r10-desktop/map-movement.html). M/WF04의 선택·출발 초안·실제 요청과 관측/받은 기록·구간 진행·중단·도착을 구체화했다. M.map/M.route/M.travel 및 관련 기록 읽기의 제한된 표본이며 M의25개 요구사항·4개 책임 전체 인수, N 작업의 소유 변경이나 실제 지리 통합은 아니다. UI-A/A+Balanced 임시 기준·최종 미술 미선정·NAV-006 보류·U21 유지. 브라우저/실기기/참가자 검증은 미실행이다.
