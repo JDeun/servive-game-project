@@ -1,0 +1,575 @@
+{
+  "id": "dialogue-b-adapter-contract-v0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "6322d26cb671cbdc3b40cb602ab007939a84a04d",
+  "status": "bounded_input_preparation_and_candidate_checks_implemented; model_and_game_adapter_not_connected",
+  "scope": {
+    "researchOnly": true,
+    "productDevelopmentFrozen": true,
+    "platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "modelClientImplemented": false,
+    "gameDispatchEnabled": false,
+    "sourceJavascriptExecuted": false,
+    "browserRenderingPerformed": false,
+    "priorHtmlsChanged": false
+  },
+  "internalSources": [
+    {
+      "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+      "bytes": 20197,
+      "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+      "gitBlobSha1": "d56289b720a3a24843a5d06e0472600ffe8fadc5"
+    },
+    {
+      "path": "docs/283-r10-npc-templates-and-intent-first-dialogue.md",
+      "bytes": 17454,
+      "sha256": "a6b5c6509ad36473200ea55f45a7d6eaa476f95fcbcaa028e0bb3b5d4fe3d2df",
+      "gitBlobSha1": "a6753854031b7b5259327c07fe3da2d124c8e7a1"
+    },
+    {
+      "path": "docs/284-r10-dialogue-intent-action-response-mapping.md",
+      "bytes": 25206,
+      "sha256": "81a53fa489a2b3f5ae61b1556552370079798e0d80b0d01234545e177a5c133a",
+      "gitBlobSha1": "7f03bb31c9af2f67945dfa2555afde6a0fb8c7c1"
+    },
+    {
+      "path": "docs/285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md",
+      "bytes": 19489,
+      "sha256": "379956c994d51964049b43d8027a06d019fa93aeaa9b536476af71ca21e399fb",
+      "gitBlobSha1": "3b28e8170d21a6a6de8751524cb44890fffba3ca"
+    },
+    {
+      "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+      "bytes": 65185,
+      "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d",
+      "gitBlobSha1": "92777f110ba92d7ad514d8dba2b5be1f5f90e774"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+      "bytes": 698205,
+      "sha256": "1505f18aeaaf41306b7ce26226d644b65a6452cfd8925787966fca10aed99575",
+      "gitBlobSha1": "fc1f030130195380cb54ff35e7eb6ae7eda09ffe"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json",
+      "bytes": 32236,
+      "sha256": "d26fc984916468b015de03130b465c54074363b4c9c0b545a51f84ed987438ae",
+      "gitBlobSha1": "8e177a82dbf036e0b1fb6d3ba61a36ada6da6818"
+    },
+    {
+      "path": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "bytes": 97918,
+      "sha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+      "gitBlobSha1": "ac324d948cdfa35ad6227f5b9e02b215e469d65f"
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "SO-S01",
+      "title": "llama.cpp GBNF Guide",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/grammars/README.md",
+      "movingReference": true,
+      "observations": [
+        "Only a JSON Schema subset is converted to GBNF.",
+        "Documentation warns that unsupported features can be skipped silently.",
+        "Ordinary completion schema is not automatically injected into the prompt; tool calling is separately described."
+      ],
+      "limit": "No actual converter/backend was executed; no feature-support guarantee is inferred."
+    },
+    {
+      "id": "SO-S02",
+      "title": "vLLM Structured Outputs",
+      "url": "https://docs.vllm.ai/en/stable/features/structured_outputs/",
+      "movingReference": true,
+      "observations": [
+        "Backend migration requires schema/regex/output revalidation because accepted tokens and formatting can differ.",
+        "Reasoning/final-output parsing boundaries and backend settings matter."
+      ],
+      "limit": "No current model/version or Windows/macOS deployment selected or tested."
+    },
+    {
+      "id": "SO-S03",
+      "title": "JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models",
+      "url": "https://arxiv.org/abs/2501.10868v3",
+      "movingReference": false,
+      "observations": [
+        "The paper distinguishes structured-generation efficiency, constraint coverage, and output quality."
+      ],
+      "limit": "No published score is transferred to this game's Korean task or hardware."
+    },
+    {
+      "id": "SO-S04",
+      "title": "llama.cpp HTTP Server",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+      "movingReference": true,
+      "observations": [
+        "Native completion stop_type distinguishes none/eos/limit/word.",
+        "The documented truncated flag denotes context-size exceedance, not a universal incomplete-JSON status."
+      ],
+      "limit": "Endpoint-specific raw metadata needs its own binding; it is not assumed universal across chat-compatible APIs."
+    },
+    {
+      "id": "SO-S05",
+      "title": "LLGuidance Support in llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/llguidance.md",
+      "movingReference": true,
+      "observations": [
+        "JSON schema defaults and unsupported-schema reporting differ from the native GBNF path.",
+        "The build requires a separate option and Rust/cargo.",
+        "Error Handling says errors are printed to stderr and generation continues."
+      ],
+      "limit": "Error reporting alone is not proof of fail-closed behavior; exact chosen build needs an observed feature/error probe."
+    },
+    {
+      "id": "SO-S06",
+      "title": "jsonschema Schema Validation",
+      "url": "https://python-jsonschema.readthedocs.io/en/stable/validate/",
+      "movingReference": true,
+      "observations": [
+        "Specific draft validators expose schema and instance checks."
+      ],
+      "limit": "The observed local installed version is4.26.0; provider decoder compatibility is separate."
+    }
+  ],
+  "primarySourceDesignInferences": [
+    "Constrained output is a format mechanism, not semantic correctness or game authority.",
+    "Provider result metadata and parsed semantic candidate are separate records.",
+    "Incomplete/limited/error/refused output cannot automatically become delivered NPC speech.",
+    "Streaming fragments must not trigger game actions.",
+    "Provider refusal is not an NPC decline; no universal refusal field is assumed.",
+    "Independent app validation applies even when a backend reports structured-output support.",
+    "Current contact/revision and authority rules are checked after candidate validation and before actual effects.",
+    "Prompt schema enum/description fields are part of the export boundary and must not reveal hidden IDs or answers.",
+    "Known malformed/unsupported/ambiguous cases must be representable rather than coerced to a valid action.",
+    "Model retries and actual game-request retries have separate identities and lifecycle rules."
+  ],
+  "sourceBindingFindings": [
+    {
+      "id": "SA01",
+      "title": "DC02 has only a fixed-choice reducer interface",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        554,
+        592
+      ],
+      "fact": "contactChoiceModel() exposes scenarios(), initial(caseId, variantId), project(state), reduce(state,input). Inputs are choose{id,revision}, confirm{draftId,revision}, cancel{draftId,revision}. There is no canonicalUnits/speech-candidate authority API.",
+      "implication": "A source-route plan can be authored now; executing B through an existing choice requires separate routing support and is not a generic natural-language action API."
+    },
+    {
+      "id": "SA02",
+      "title": "Fixture contexts are declarative projections, not executable source snapshots",
+      "source": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+      "evidence": "contexts[].runtimeBindingStatus=not_connected; authoringOrigins[].creation; authorityState lacks full state fields from DC02 initial().",
+      "fact": "CTX-022..032 transcribe source initial conditions. CTX-033..041 describe nine source-derived states without running initial/reduce. authorityState is not the entire reducer state.",
+      "implication": "A future source adapter must call actual initial(case,branch), replay declared prerequisite choices with actual revisions/draftIds, observe a real pre-state, then clone independently. Do not mutate an authored fixture into a claimed observed state."
+    },
+    {
+      "id": "SA03",
+      "title": "The source projection is not an interpreter-safe payload",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        532,
+        552
+      ],
+      "fact": "project() emits caseId, choice IDs/tags/modes, choice-specific reasons and source text, along with UI records. Raw state also contains world.conditions.response/siteOpen and NPC inventory.",
+      "implication": "B input must be assembled from fixture.rawUtterance and selected interpreterView plus the uniform registry. No whole project(), fixture, sourceFixedChoice, expected or authorityState export."
+    },
+    {
+      "id": "SA04",
+      "title": "Routing a B result to a source choice does not deliver B wording",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        343,
+        530
+      ],
+      "fact": "execute uses the fixed action text and sometimes a different fixed sentence, such as execute_trade. The reducer accepts no actual utterance text.",
+      "implication": "A research route replay must explicitly label source-authored wording. Do not record B rawUtterance as actually spoken merely because its interpretation selected that route. True delivered wording and confirmation need a future common interface."
+    },
+    {
+      "id": "SA05",
+      "title": "Source branch and comparison arm are different variables",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        86,
+        92
+      ],
+      "fact": "CC01..CC04 have source variants A/B and CC05 A/B/C, selecting authored hidden conditions. The comparison also names input arms A/B.",
+      "implication": "Use sourceBranchId separately from comparisonArm. Both comparison arms hold source branch and relevant policy conditions constant. No RNG/seed exists in source; record not_applicable instead of a fake seed."
+    },
+    {
+      "id": "SA06",
+      "title": "Source review mode is not physical-action classification",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        244,
+        308
+      ],
+      "fact": "review choices include speech acts such as threat, false claims, negotiation and promise modification as well as physical actions. choose opens a draft without execution; confirm executes an eligible stored intent.",
+      "implication": "Preserve source choose/review/confirm paths separately from speech vs physical lanes. Natural-language physical dispatch remains disabled."
+    },
+    {
+      "id": "SA07",
+      "title": "Revision movement is not proof of an actual game effect",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        554,
+        585
+      ],
+      "fact": "Opening or cancelling a draft increments revision. execute actualPrecondition failure appends an audit history event without resource/time transfer.",
+      "implication": "Read distinct observations. Do not infer delivered speech/transfer/time from revision change, nor assert absolutely no event on an action precondition rejection."
+    },
+    {
+      "id": "SA08",
+      "title": "Observed effects require actual ledgers, not expected summaries or inventory delta alone",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        99,
+        159
+      ],
+      "fact": "Source state records conversation, receptions, transfers, sentClaims, knowledge per actor, history, harmObservations and rightsClaims. project omits transfers/receptions/NPC knowledge.",
+      "implication": "A trusted evaluator reader must inspect the actual state after execution and retain provenance, record boundaries and IDs. Public projection is for UI; hidden raw records remain evaluator-only. Compare transfers and receipts directly, not inferred causal descriptions."
+    },
+    {
+      "id": "SA09",
+      "title": "Source duplicate-choice prevention is not request idempotency",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        244,
+        250
+      ],
+      "fact": "used[] blocks action IDs already executed in this authored scenario, and reduce checks revision/draftId. There is no requestId/fingerprint result store, outcome lookup, network, timeout, save/reload or cache implementation.",
+      "implication": "LC lifecycle controls remain unimplemented transport expectations. Do not claim retry or cross-NPC cache isolation from pure deep copies or source used[]."
+    },
+    {
+      "id": "SA10",
+      "title": "NPC decision logic is a finite authored branch, not a general NPC policy engine",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        70,
+        73
+      ],
+      "fact": "The source labels itself authored research fixtures, not a product NPC engine. execute chooses fixed responses using world.conditions.response.",
+      "implication": "Existing branch evidence supports exact authored routes only. KD/AX allowed-outcome cases cannot obtain a policy result from this source without new supported semantics. Do not invent probabilities or universal response behavior."
+    },
+    {
+      "id": "SA11",
+      "title": "Initial and antecedent observations are not effects of the candidate",
+      "source": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "lines": [
+        238,
+        240
+      ],
+      "fact": "initial() already writes a heard NPC utterance and event. Declared derived contexts require predecessor events.",
+      "implication": "Future adapter records actual before-state ledger cursors and pre-existing records, then reads appended/new changes after candidate dispatch. Preserve previous and exogenous events; no subtraction of unresolved timestamps alone."
+    },
+    {
+      "id": "SA12",
+      "title": "No route is not a universal language prohibition",
+      "source": "docs/285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md",
+      "evidence": "§4 source-route gates; DG01..08",
+      "fact": "Some fixed choices lack prerequisites or do not exist in a given authored state. Only a known ended contact is an explicit pre-model delivery gate.",
+      "implication": "Keep source_route_unavailable separate from semantic_invalid/unsupported and model accuracy. Do not invent an NPC response to a route that has not been implemented."
+    }
+  ],
+  "sourceConnectionResponsibilities": [
+    {
+      "name": "assemble_interpreter_payload",
+      "implementable_now": true,
+      "input": "fixture and selected context under trusted evaluator",
+      "output": "rawUtterance + interpreterView; common registry supplied uniformly",
+      "authority": "no effect"
+    },
+    {
+      "name": "prepare_independent_research_inputs",
+      "implementable_now": true,
+      "input": "immutable declared context and experiment identifiers",
+      "output": "separate deep copies and provenance digests",
+      "authority": "declarative research contexts only; not actual engine restore"
+    },
+    {
+      "name": "validate_interpretation_candidate",
+      "implementable_now": true,
+      "input": "candidate, uniform registry, allowed public reference bindings, app-bound envelope",
+      "output": "format/ref/slot/ambiguity checks and retained candidate",
+      "authority": "research validation is not execution permission or model accuracy"
+    },
+    {
+      "name": "describe_source_restore_and_route",
+      "implementable_now": true,
+      "input": "existing fixed choice source metadata plus context authoringOrigins",
+      "output": "case/branch + prerequisite route plan; explicit unavailable for KD/AX or unsupported binding",
+      "authority": "no originalJS invocation; gold route stays evaluator-only"
+    },
+    {
+      "name": "restore_source_state",
+      "implementable_now": false,
+      "input": "pinned actual source factory + source restore plan",
+      "output": "real initial/predecessor state and observation cursors",
+      "authority": "requires later approved source runtime connection; never synthesize observed from expected"
+    },
+    {
+      "name": "dispatch_common_authority",
+      "implementable_now": false,
+      "input": "app-validated/confirmed candidate or A reference, current real state, request envelope",
+      "output": "actual delivery/result token",
+      "authority": "no generic common canonical interface exists in present DC02"
+    },
+    {
+      "name": "observe_actual_outcome",
+      "implementable_now": false,
+      "input": "actual before/after runtime state and delivery/result records",
+      "output": "actual speech/receipt/transfers/time/claims/contact/agreement/harm records with evidence",
+      "authority": "unavailable without actual source/runtime execution"
+    },
+    {
+      "name": "compare_observed_signatures",
+      "implementable_now": "contract_only_until_traces_exist",
+      "input": "two genuine observed traces, ID normalization map, adjudicated comparison policy",
+      "output": "equivalent/different/not_comparable with evidence",
+      "authority": "absent traces must return not_executed/not_comparable, never pass from expected values"
+    }
+  ],
+  "actualObservationMap": [
+    {
+      "meaning": "elapsed time",
+      "sourceFields": [
+        "minutes",
+        "initialMinutes"
+      ],
+      "note": "Source choice base1/2/3minutes; separate NPC force may add3. Model latency adds none."
+    },
+    {
+      "meaning": "actual delivered words",
+      "sourceFields": [
+        "conversation[]"
+      ],
+      "note": "actor/kind/text/at/id; fixed source wording may differ from raw B input."
+    },
+    {
+      "meaning": "receipt vs understanding",
+      "sourceFields": [
+        "receptions[]"
+      ],
+      "note": "received/read/understood/belief remain distinct; sourceId links actual speech or note."
+    },
+    {
+      "meaning": "actual resource movement",
+      "sourceFields": [
+        "transfers[]",
+        "world.inventory"
+      ],
+      "note": "transfer id/from/to/kind/quantity/unit/voluntariness/rights; inventory corroborates, not alone causal evidence."
+    },
+    {
+      "meaning": "claims and provenance",
+      "sourceFields": [
+        "sentClaims[]",
+        "knowledge.player[]",
+        "knowledge.npc[]"
+      ],
+      "note": "Actual content, claimed basis and lineage are separate from world truth. NPC raw ledger evaluator-only."
+    },
+    {
+      "meaning": "agreement lifecycle",
+      "sourceFields": [
+        "agreement",
+        "facts.tradeQuantity",
+        "facts.promiseQuantity",
+        "facts.performance"
+      ],
+      "note": "proposed/counteroffer/accepted/fulfilled/withdrawn/released/breached/unperformed are source-specific terms; map, do not collapse."
+    },
+    {
+      "meaning": "contact and harm",
+      "sourceFields": [
+        "contact",
+        "lastContact",
+        "harmObservations[]",
+        "rightsClaims[]",
+        "history[]"
+      ],
+      "note": "Observed pain is not a diagnosis/health score; contact end need not mean successful movement."
+    },
+    {
+      "meaning": "application revision/draft",
+      "sourceFields": [
+        "revision",
+        "draftSeq",
+        "draft",
+        "used[]"
+      ],
+      "note": "Review/cancel may change revision without actual speech/time; not request idempotency evidence."
+    }
+  ],
+  "wire": {
+    "version": "dialogue-candidate/0.1",
+    "schemaFactory": "experiments/dialogue_b_adapter_lab.py:wire_schema",
+    "taxonomySource": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+    "recognizedSpeechIntents": 20,
+    "boundedSlotChecks": [
+      "request_item basic form without condition",
+      "propose_trade canonical from_actor/to_actor item-count terms without condition/time"
+    ],
+    "otherRegisteredMeanings": "requires_semantic_review; not a declaration that the game meaning is unsupported",
+    "closedLevels": [
+      "root",
+      "unit",
+      "per-intent slot names",
+      "surface_notes object",
+      "unresolved object"
+    ],
+    "openLevels": [
+      "nested slot JSON values; only explicit request/trade forms receive further checks"
+    ],
+    "modelOwns": [
+      "interpretation candidate",
+      "units and slots",
+      "relation",
+      "surface_notes",
+      "unresolved",
+      "unsupported_segments"
+    ],
+    "modelMustNotOwn": [
+      "app approval status",
+      "actual game state/effects",
+      "NPC response",
+      "request ID",
+      "fixture/source/branch IDs",
+      "hidden reference catalog",
+      "source contractRef"
+    ],
+    "surfaceNotes": {
+      "offsetUnit": "Unicode codepoints",
+      "range": "start inclusive,end exclusive",
+      "check": "literal substring equality and local unit index only",
+      "doesNotProve": [
+        "negation/quotation scope correctness",
+        "whole utterance coverage",
+        "semantic accuracy"
+      ]
+    },
+    "technicalBudgets": {
+      "candidateUtf8Bytes": 65536,
+      "depth": 32,
+      "units": 16,
+      "surfaceNotes": 64,
+      "note": "Research parsing limits, not final gameplay limits."
+    },
+    "providerSchemaCompatibility": "not_tested"
+  },
+  "validation": {
+    "candidateFunctionInputs": [
+      "app-normalized provider envelope",
+      "assembled rawUtterance+interpreterView",
+      "shared registry"
+    ],
+    "notInputs": [
+      "expected",
+      "referenceInput",
+      "npcPolicyView",
+      "authorityState",
+      "source full project()"
+    ],
+    "appScopeComparison": "separate app-owned snapshots; actual reader not connected",
+    "boundaryPassIsNot": [
+      "correct intent",
+      "correct whole utterance interpretation",
+      "actual delivery",
+      "NPC approval",
+      "game execution permission"
+    ],
+    "everyResult": {
+      "dispatchAllowed": false,
+      "semanticAccuracy": "not_evaluated",
+      "wholeUtteranceCoverage": "not_evaluated",
+      "npcDecision": null,
+      "actualGameOutcome": null
+    },
+    "deferredDraftRule": "Hold the entire unsent candidate when a material part is unknown, unresolved, invalid, unsupported, or outside bounded semantics; do not silently dispatch a supported subset.",
+    "phaseLimit": "Does not roll back already committed prior speech/events."
+  },
+  "providerEnvelope": {
+    "owner": "future endpoint-specific app adapter; not model",
+    "statusVocabulary": [
+      "complete",
+      "partial",
+      "length_limit",
+      "timeout",
+      "cancelled",
+      "error",
+      "refused",
+      "unknown"
+    ],
+    "requiredEvidence": "raw endpoint metadata, configured parser, actually tested mapping",
+    "testRecords": "hand_authored only",
+    "completeRule": "status complete + terminalVerified true before strict JSON checks; this flag alone is not proof of a tested endpoint binding",
+    "npcRefusalEquivalence": false,
+    "streamDispatchAllowed": false,
+    "runtimeSelection": null,
+    "endpointMappingImplemented": false
+  },
+  "equalStateContract": {
+    "present": "Independent deep copies of authored npcPolicyView/authorityState/appBoundContext for data isolation checks",
+    "runtimeRestorable": false,
+    "future": "Actual source initial(caseId,sourceBranchId), explicit prerequisite replay, full pre-state and ledger-boundary observation, then independent comparison-arm copies",
+    "sourceBranchVsComparisonArm": "separate fields; never exchange source A/B/C with comparison A/B",
+    "currentSourceSeed": "not_applicable; no RNG in authored DC02",
+    "futureProbabilisticPolicy": "record and control real RNG/state when introduced",
+    "doNotInfer": [
+      "runtime restoration from JSON copy",
+      "cache isolation from deep copy",
+      "authority events from revision",
+      "causality from inventory delta",
+      "request idempotency from used choice IDs"
+    ]
+  },
+  "requiredRunFingerprint": [
+    "runtimeRevision",
+    "structuredOutputBackend",
+    "modelWeightsIdentity",
+    "tokenizerIdentity",
+    "chatTemplateIdentity",
+    "reasoningAndParserConfig",
+    "wireSchemaVersionAndHash",
+    "appValidatorVersion",
+    "contextAndOutputLimits",
+    "samplingConfig",
+    "targetDeviceAndOS",
+    "localOrRemoteDeployment"
+  ],
+  "boundedStudyExit": [
+    "Separate structure/meaning/authority.",
+    "Specify provider envelope and app validation boundary.",
+    "Move exact backend/schema compatibility to a bounded actual probe after selection.",
+    "Move Korean accuracy and hardware feasibility to measured experiments."
+  ],
+  "reopenOn": [
+    "A selected runtime's schema/parser limitation",
+    "A concrete endpoint metadata ambiguity",
+    "A selected target OS/build or distribution condition",
+    "An observed failure requiring additional primary-source explanation"
+  ],
+  "nextWork": [
+    "Finalize semantic adjudication/alternatives separately from boundary checks for the first request/trade diagnostic comparison.",
+    "Select one runtime/backend and explicit device/OS conditions, then probe the exact used schema features and terminal/fault metadata.",
+    "Bind actual provider output and collect Korean semantic results with separate denominators; no provider selected in this study.",
+    "Connect actual initial/prerequisite replay/common speech path/observation reader within the authorized research scope before claiming effect-level A/B comparison.",
+    "Keep generated C/D expression and Windows/macOS participant/device usability as later unmeasured work."
+  ],
+  "actualModelOrGameEvaluation": {
+    "modelCalls": 0,
+    "modelDownloads": 0,
+    "sourceJavascriptRuns": 0,
+    "gameDispatches": 0,
+    "runtimeRestorations": 0,
+    "providerFeatureProbes": 0,
+    "deviceTests": 0,
+    "semanticAccuracy": null,
+    "latency": null,
+    "cost": null
+  }
+}

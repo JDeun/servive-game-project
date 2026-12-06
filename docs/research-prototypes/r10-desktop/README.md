@@ -1,6 +1,6 @@
 # R10 데스크톱 상세 화면 설계 가안
 
-**B 대화 비교용 구체 문맥:** [285 설계](../../285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md) · [문맥 자료](../../research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json) · [평가 계약](../../research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json).284의 대응을 원본63개+AX2와 필요한 상태/문구 변형에 연결했다.95개 작성 인스턴스=해석 후보80/행동 대조15, 별도 진입 가드8·전달 상태6이며41개 문맥을 재사용한다. 기존 고정 선택A와 KD의 새 구조화A를 구별하고, NPC 비공개 상태·기대값을 B 해석기 입력에서 제외한다. 여덟 HTML·기존 장부에 실제 모델/자유 입력/제품 어댑터를 추가하지 않았으며 새 게임/화면 실행도0회다. 다음은 독립 비교 어댑터 연결, 별도 화면 트랙은 X/W다.
+**B 대화 입력 준비·검수 연구:** [286 설계](../../286-r10-dialogue-b-adapter-and-validation-study.md) · [연결 계약](../../research-data/dialogue-b-adapter-contract-v0.1-2026-12-06.json) · [검사 기록](../../research-data/dialogue-b-adapter-evidence-v0.1-2026-12-06.json) · [연구 도구](../../../experiments/dialogue_b_adapter_lab.py).285의80개 해석 후보를 허용 문맥으로 준비하고15개 행동 대조를 제외한다.37개 수기 코드 검사는20개 의도 이름·기본 요청/교환의 제한 검수와 자료 격리에 관한 결과다. 실제 모델·원본JS·엔진 복원·화면 실행은 이번 비교에서0회다. 고정 선택 ID 대응만으로 자유 발언이 전달되지는 않으며 공통 실행/실제 관측 연결은 남는다. 기존 여덟 HTML·장부·미술을 유지하며 별도 화면 트랙은 X/W다.
 
 **현행 초기 진입·준비 상세 가안:** [DEP01 HTML](entry-preparation.html) · [설계281](../../281-r10-desktop-entry-preparation-detailed-design.md) · [장부](../../research-data/r10-desktop-entry-preparation-design-v0.1-2026-12-06.json). 조건 선택E·준비 후보/배치P와 실제 시작L을 한 파일 안에서 연결한다. 준비와 실제 자산, 현재 검토와 수정, 시작 미지원 조건·복원 미지원을 구별한다. 원본 모형과 기존 LLM 연결279를 유지한다. 다음은 설정·지원X와 종료·복기W다.
 

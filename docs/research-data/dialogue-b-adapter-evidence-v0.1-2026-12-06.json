@@ -1,0 +1,490 @@
+{
+  "id": "dialogue-b-adapter-evidence-v0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "6322d26cb671cbdc3b40cb602ab007939a84a04d",
+  "kind": "actual_local_research_tool_checks_on_authored_synthetic_data",
+  "commands": [
+    "python experiments/dialogue_b_adapter_lab.py --output-dir <scratch-output-directory>",
+    "python experiments/dialogue_b_adapter_checks.py --report <scratch-report-path>"
+  ],
+  "checks": {
+    "kind": "bounded_research_code_checks",
+    "python": "3.12.16",
+    "jsonschema": "4.26.0",
+    "unittestMethods": 37,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "subtestsAreNotIndependentModelTrials": true,
+    "inputPayloadRowsChecked": 80,
+    "physicalControlsExcluded": 15,
+    "authoredProjectionCopyPairsChecked": 95,
+    "modelCalls": 0,
+    "sourceJavascriptRuns": 0,
+    "gameDispatches": 0,
+    "runtimeRestorations": 0,
+    "browserOrDeviceRuns": 0,
+    "modelAccuracy": null,
+    "modelLatency": null
+  },
+  "testMethodNames": [
+    "test_01_all_80_inputs_match_authored_hashes",
+    "test_02_all_15_physical_controls_refuse_export",
+    "test_03_hidden_and_gold_injection_does_not_change_payload",
+    "test_04_export_is_an_independent_copy",
+    "test_05_all_95_declared_copies_isolate_data_only",
+    "test_06_registry_names_have_no_per_case_or_action_definitions",
+    "test_07_basic_request_is_boundary_pass_only",
+    "test_08_hidden_stock_does_not_change_request_validation",
+    "test_09_missing_quantity_requires_clarification",
+    "test_10_null_quantity_preserved",
+    "test_11_negative_quantity_not_repaired",
+    "test_12_boolean_string_zero_and_fraction_counts_rejected",
+    "test_13_non_finite_and_duplicate_json_rejected",
+    "test_14_hidden_or_wrong_kind_ref_rejected",
+    "test_15_unit_not_converted",
+    "test_16_exchange_preserves_both_legs",
+    "test_17_wrong_exchange_direction_rejected",
+    "test_18_deictic_unknown_terms_require_clarification",
+    "test_19_conditions_and_time_are_legal_but_deferred",
+    "test_20_lifecycle_claim_is_not_actual_acceptance",
+    "test_21_open_companionship_is_not_invalid",
+    "test_22_mixed_unsupported_has_no_partial_submission",
+    "test_23_multi_unit_is_not_split_and_executed",
+    "test_24_unknown_meaning_not_fabricated",
+    "test_25_authority_fields_and_physical_intents_rejected",
+    "test_26_provider_faults_are_not_npc_refusals",
+    "test_27_complete_metadata_does_not_repair_truncated_json",
+    "test_28_app_scope_is_checked_separately",
+    "test_29_boundary_pass_cannot_prove_negation_understanding",
+    "test_30_no_fixture_or_context_mutation_during_validation",
+    "test_31_dc_visible_items_work_without_source_ids",
+    "test_32_unsupported_nested_terms_are_preserved_for_review",
+    "test_33_quoted_surface_is_preserved_but_not_semantically_approved",
+    "test_34_wrong_source_span_rejected",
+    "test_35_literal_span_match_is_not_meaning_proof",
+    "test_36_incomplete_or_invalid_app_binding_is_not_scope_pass",
+    "test_37_lone_surrogates_and_float_span_indices_rejected"
+  ],
+  "preparation": {
+    "kind": "input_preparation_only",
+    "inputRows": 80,
+    "excludedPhysicalControls": 15,
+    "allPayloadHashesMatchAuthoredBundle": true,
+    "commonContractSha256": "2c248a50cb632589c2fefeed8be0481acb481004d207c16426682d8d7e843e16",
+    "wireSchemaSha256": "98553dd2e383aa1999ec97261edbd6a3d98485a77c011af673218c4551b6bac5",
+    "modelCalls": 0,
+    "gameDispatches": 0,
+    "runtimeRestorations": 0,
+    "providerSchemaCompatibility": "not_tested",
+    "modelAccuracy": null
+  },
+  "files": [
+    {
+      "path": "experiments/dialogue_b_adapter_lab.py",
+      "bytes": 21006,
+      "sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+      "gitBlobSha1": "02193e539758daad134cb026bf030f3e68a14193"
+    },
+    {
+      "path": "experiments/dialogue_b_adapter_checks.py",
+      "bytes": 17059,
+      "sha256": "d8ccff321764d9fe29fce3bfe0ddfb71e371691050f7d645b760acedbc1cc3c2",
+      "gitBlobSha1": "69f2bf539dc5c2827a16ec36281987159db49c5c"
+    },
+    {
+      "path": "docs/286-r10-dialogue-b-adapter-and-validation-study.md",
+      "bytes": 16927,
+      "sha256": "82db7610c1c186c9c008ea879f76b1a7e2b1074141f2861285ae9b15f9b22612",
+      "gitBlobSha1": "b806aeeecc260f0497e375a36277e0f84b906b3b"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-adapter-contract-v0.1-2026-12-06.json",
+      "bytes": 26215,
+      "sha256": "190802fb0f8a5036e0d62fd30749c7cc25620d4949ff45a62fd97fe48a9931bb",
+      "gitBlobSha1": "6bc8035162f033dbe4163652763bf3251f70a952"
+    }
+  ],
+  "pinnedInputFiles": [
+    {
+      "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+      "bytes": 20197,
+      "sha256": "4572277180e9eb8ed72d3d27efcffb0aec839b3a98e9c3af50e396fa06ff3899",
+      "gitBlobSha1": "d56289b720a3a24843a5d06e0472600ffe8fadc5"
+    },
+    {
+      "path": "docs/283-r10-npc-templates-and-intent-first-dialogue.md",
+      "bytes": 17454,
+      "sha256": "a6b5c6509ad36473200ea55f45a7d6eaa476f95fcbcaa028e0bb3b5d4fe3d2df",
+      "gitBlobSha1": "a6753854031b7b5259327c07fe3da2d124c8e7a1"
+    },
+    {
+      "path": "docs/284-r10-dialogue-intent-action-response-mapping.md",
+      "bytes": 25206,
+      "sha256": "81a53fa489a2b3f5ae61b1556552370079798e0d80b0d01234545e177a5c133a",
+      "gitBlobSha1": "7f03bb31c9af2f67945dfa2555afde6a0fb8c7c1"
+    },
+    {
+      "path": "docs/285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md",
+      "bytes": 19489,
+      "sha256": "379956c994d51964049b43d8027a06d019fa93aeaa9b536476af71ca21e399fb",
+      "gitBlobSha1": "3b28e8170d21a6a6de8751524cb44890fffba3ca"
+    },
+    {
+      "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+      "bytes": 65185,
+      "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d",
+      "gitBlobSha1": "92777f110ba92d7ad514d8dba2b5be1f5f90e774"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+      "bytes": 698205,
+      "sha256": "1505f18aeaaf41306b7ce26226d644b65a6452cfd8925787966fca10aed99575",
+      "gitBlobSha1": "fc1f030130195380cb54ff35e7eb6ae7eda09ffe"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json",
+      "bytes": 32236,
+      "sha256": "d26fc984916468b015de03130b465c54074363b4c9c0b545a51f84ed987438ae",
+      "gitBlobSha1": "8e177a82dbf036e0b1fb6d3ba61a36ada6da6818"
+    },
+    {
+      "path": "docs/research-prototypes/r10-desktop/contact-choices.html",
+      "bytes": 97918,
+      "sha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+      "gitBlobSha1": "ac324d948cdfa35ad6227f5b9e02b215e469d65f"
+    }
+  ],
+  "exportArtifacts": [
+    {
+      "name": "model-inputs.jsonl",
+      "bytes": 107722,
+      "sha256": "f4a2544b5ed355880833b7913b9bd71997ec00657006cbb77c572fb2378076e1",
+      "reproducibleFromTool": true,
+      "providerEligible": true
+    },
+    {
+      "name": "common-contract.json",
+      "bytes": 18301,
+      "sha256": "0e43434f8b6df9d9bba5a2e7cfc38bbbdcac02e7edb6f2216ac97dcdece4e459",
+      "reproducibleFromTool": true,
+      "providerEligible": true
+    },
+    {
+      "name": "wire-schema.json",
+      "bytes": 14949,
+      "sha256": "527a9870153fe294837a3cbc077d14b6dad4ec40d0b650fd3cf7aaf30875fe1b",
+      "reproducibleFromTool": true,
+      "providerEligible": true
+    },
+    {
+      "name": "evaluator-index-private.json",
+      "bytes": 14668,
+      "sha256": "3f52aa7bf1fac403fe91aa7ef0a1ed1535a142257a214646ff305d923b84b0e6",
+      "reproducibleFromTool": true,
+      "providerEligible": false
+    },
+    {
+      "name": "preparation-summary.json",
+      "bytes": 465,
+      "sha256": "f535b84f136204cfb3ba03fd1c4ea5593c721ea744c60f0ec4f05262749ccb9b",
+      "reproducibleFromTool": true,
+      "providerEligible": false
+    }
+  ],
+  "readOnlyCodeReview": {
+    "id": "dialogue_adapter_code_review",
+    "reviewMode": "read_only_source_review; no module/model/game/browser execution",
+    "observedFile": "experiments/dialogue_b_adapter_lab.py",
+    "observedSha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+    "observedBytes": 21006,
+    "sourceBaseline": "6322d26cb671cbdc3b40cb602ab007939a84a04d",
+    "findings": [
+      {
+        "id": "ACR01",
+        "severity": "medium",
+        "status": "resolved_by_source_followup",
+        "locations": [
+          "wire_schema.unit_branches",
+          "wire_schema.relation",
+          "common_contract.rules",
+          "validate_candidate signature"
+        ],
+        "finding": "The envelope cannot explicitly preserve source linkage and negation/quotation/counterfactual provenance required by the existing candidateOutputContract. relation has no quoted value and resource unit fields contain only intentId/slots. The common instructions request preservation but provide no appropriate dedicated output field. validate_candidate does not receive rawUtterance, so exact source linkage checks are not possible.",
+        "sourceBasis": [
+          "285 §2,§3",
+          "evaluationContract.sharedInterpreterContract.candidateOutputContract.contains",
+          "evaluationContract.comparisonKinds same-meaning example KD01/KD02"
+        ],
+        "concreteExamples": [
+          "KD02 needs quantity1 plus the negated2 provenance; putting negated2 in the actual quantity field changes the request.",
+          "KD18 has quoted attribution; nested claim evidence may capture part, but the model envelope has no uniform quotation relation.",
+          "KD10 counterfactual and KD23 quoted unsupported suffix require distinct scope."
+        ],
+        "recommendedFix": "Add a closed nonexecuting source/qualifier field supporting unit index, allowed qualifier kind and text/span, and pass rawUtterance to a bounded linkage check if implemented. Alternatively explicitly label this envelope a partial shape incapable of representing these relations and defer corresponding candidates; do not call it a complete output contract for all80 inputs. Preserve semantic accuracy/wholeUtteranceCoverage not_evaluated even when exact text spans match.",
+        "executionRisk": "No dispatch exists; this is a research representation/claim-accuracy gap.",
+        "resolution": "Resolved by closed surface_notes with unit_index/kind/start/end/text, quoted relation, rawUtterance+context-only payload argument and exact Unicode-codepoint [start,end) text linkage. Non-meaning qualifiers are deferred and semanticAccuracy/wholeUtteranceCoverage remain not_evaluated."
+      },
+      {
+        "id": "ACR02",
+        "severity": "medium",
+        "status": "resolved_by_source_followup",
+        "locations": [
+          "APP_SCOPE_FIELDS",
+          "check_app_scope"
+        ],
+        "finding": "The scope comparator checks key presence and equality but not binding value completeness/types. It reports scope_checks_passed when all six binding fields are None in captured/current and current.contact_valid=True. Empty strings and Boolean revisions also have no typed rejection.",
+        "sourceBasis": [
+          "registry.ownership.appBoundContext",
+          "285 §2 appBoundContext and §6 stale candidate controls"
+        ],
+        "concreteCounterexample": {
+          "captured": {
+            "run_ref": null,
+            "contact_ref": null,
+            "actor_ref": null,
+            "npc_ref": null,
+            "channel": null,
+            "contact_revision": null
+          },
+          "current": {
+            "run_ref": null,
+            "contact_ref": null,
+            "actor_ref": null,
+            "npc_ref": null,
+            "channel": null,
+            "contact_revision": null,
+            "contact_valid": true
+          },
+          "observedByInspection": "scope_checks_passed despite absent identity bindings"
+        },
+        "recommendedFix": "For the selected research app observation format, validate nonempty reference/channel strings and a non-Boolean nonnegative integer revision (or explicitly selected revision type). Missing/ill-typed values should produce binding_incomplete/invalid_binding before equality. Keep the limitation that a supplied value check is not a live state read.",
+        "executionRisk": "No dispatch exists; incorrect positive research scope-check result.",
+        "resolution": "Resolved by nonempty string binding checks, non-Boolean nonnegative integer revision, distinct actors and captured contact_valid validation before equality. Live-reader-not-connected qualification preserved."
+      },
+      {
+        "id": "ACR03",
+        "severity": "low",
+        "status": "resolved_by_source_followup",
+        "locations": [
+          "strict_candidate_json pending traversal",
+          "result candidate retention"
+        ],
+        "finding": "Escaped unpaired Unicode surrogates survive json.loads, while UTF-8 serialization with ensure_ascii=False subsequently fails. Checking UTF-8 length before decode does not reject an ASCII JSON escape such as \\ud800.",
+        "sourceBasis": [
+          "wire original-output preservation and UTF-8 artifact conventions"
+        ],
+        "concreteExample": "JSON string \"\\ud800\" decodes to a Python surrogate string and fails utf-8 encoding. A candidate can place it inside unresolved.text or unsupported_segments.",
+        "recommendedFix": "During strict decoded traversal, require all decoded keys/strings to encode as UTF-8, rejecting unpaired surrogates without replacement. This is output robustness, not game policy.",
+        "executionRisk": "Potential diagnostic serialization failure only; no game execution.",
+        "resolution": "Resolved by UTF-8 encoding checks on decoded JSON keys and string values. The finite-float traversal also rejects 1e999 overflow."
+      }
+    ],
+    "positiveConfirmations": [
+      "Only request_item and basic propose_trade proceed to bounded checks; the other18 registered intents are held, not executed.",
+      "Registered condition/time optional slots are retained and deferred, not silently discarded.",
+      "quantity uses type(value) is int, so bool and floats are rejected; negative and zero are invalid without abs/default conversion.",
+      "Null required transfer fields produce needs_clarification; no nested all-null ban is applied to unimplemented companionship.",
+      "Expected/referenceInput/authorityState/NPC policy are absent from candidate validator arguments; only visible resource ref paths are read.",
+      "KD visible item units are restricted to allowed_item_refs; all current DC rows with unit are the authored item-01..04 item refs, not observation handles.",
+      "Basic trade validates speaker-to-addressee offer and reverse receive; it never reads hidden or actual inventories.",
+      "Multiunit/non-single relation candidates are held. Invalid/missing parts hold the whole candidate. There is no subset execution.",
+      "Every result declares dispatchAllowed=False and semanticAccuracy/wholeUtteranceCoverage not_evaluated.",
+      "prepare assembles rawUtterance and interpreterView and checks original payload hashes; physical controls excluded, evaluator index written separately.",
+      "clone_declared_context is explicitly tagged runtimeRestorable=False; no claim of real game reset.",
+      "Provider completeness and terminalVerified metadata are explicitly synthetic/unconnected, not proof of live provider support."
+    ],
+    "knownRootPlannedFixes": [
+      {
+        "item": "nonfinite float from 1e999/Infinity overflow",
+        "status": "finite float traversal now present; resolved by source inspection"
+      }
+    ],
+    "executions": {
+      "modelCalls": 0,
+      "gameCalls": 0,
+      "browserCalls": 0,
+      "reviewedModuleRuns": 0,
+      "stdlibProbe": "json.loads escaped surrogate behavior only; no project code executed"
+    },
+    "approval": "bounded_source_review_complete_no_open_findings",
+    "followup": {
+      "observedFile": "experiments/dialogue_b_adapter_lab.py",
+      "observedSha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+      "observedBytes": 21006,
+      "reviewScope": "re-read changed candidate envelope, strict JSON decoder, raw-text linkage, defer rules, app scope checks and common instructions; no project module execution",
+      "remainingFindingIds": [],
+      "result": "No remaining issue in this bounded source-review scope. Not an execution/test/provider/model/game correctness certification."
+    },
+    "hashProvenance": {
+      "initialFindingRead": "Earlier source read; pre-fix bytes were not archived and no pre-fix hash is claimed.",
+      "reportWriteHash": "Root edits had already landed when the first report hash was sampled. It is the same as the subsequent fully reread followup hash.",
+      "authoritativeReviewDisposition": "Use followup.observedSha256 with resolved statuses and remainingFindingIds=[]."
+    }
+  },
+  "readOnlyIntegratedSourceReview": {
+    "id": "dialogue-adapter-integrated-source-review-2026-12-06",
+    "status": "completed_narrow_read_only_review_no_findings",
+    "baselineCommit": "6322d26cb671cbdc3b40cb602ab007939a84a04d",
+    "scope": [
+      "completion versus missing binding",
+      "actual spoken wording",
+      "declarative snapshots versus source state",
+      "zero resource/time effects versus audit records",
+      "idempotency/cache limits",
+      "fixture/expected/observed provenance"
+    ],
+    "filesObserved": [
+      {
+        "path": "docs/286-r10-dialogue-b-adapter-and-validation-study.md",
+        "sha256": "08a0287c270149f19fe3bfddc78b6948aa6b88a82c5c29da151a6b808d12a0f8",
+        "bytes": 16602
+      },
+      {
+        "path": "experiments/dialogue_b_adapter_lab.py",
+        "sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+        "bytes": 21006
+      },
+      {
+        "path": "docs/research-prototypes/r10-desktop/contact-choices.html",
+        "sha256": "e5daf3a353a7ca88311e9b4349f08002ee19c93491cc230194a187b8804c4942",
+        "bytes": 97918
+      }
+    ],
+    "findings": [],
+    "confirmations": [
+      {
+        "id": "IR01",
+        "topic": "Completion versus disconnected runtime",
+        "status": "consistent",
+        "evidence": [
+          "286 lead and §1/§5/§6",
+          "lab module docstring",
+          "lab.result() dispatchAllowed=false, actualGameOutcome=null",
+          "lab.prepare() modelCalls/gameDispatches/runtimeRestorations=0"
+        ],
+        "assessment": "Research preparation and bounded validation are explicitly implemented; model/game/backend/observed-effect connections remain unimplemented. No source dispatch function exists."
+      },
+      {
+        "id": "IR02",
+        "topic": "Actual B wording",
+        "status": "consistent",
+        "evidence": [
+          "286 §4 second row",
+          "286 §5 common speech/action binding and actual result comparison",
+          "source execute() 343..530"
+        ],
+        "assessment": "Document preserves the distinction between parsed B raw input and fixed source utterance. It does not claim that mapping to choice ID delivers the B original."
+      },
+      {
+        "id": "IR03",
+        "topic": "Declarative copy versus runtime restore",
+        "status": "consistent",
+        "evidence": [
+          "286 §1 fifth row, §4 fourth row, §5 first two rows, §6 second bullet",
+          "lab.clone_declared_context() 360..365"
+        ],
+        "assessment": "Copies only the authored npcPolicyView/authorityState/appBoundContext into independent data objects and explicitly runtimeRestorable=false. Source snapshot restore and prerequisite replay remain missing."
+      },
+      {
+        "id": "IR04",
+        "topic": "Zero resource/time effects versus audit records",
+        "status": "consistent",
+        "evidence": [
+          "286 §4 revision and precondition-recheck rows",
+          "source reduce() 554..585",
+          "source execute() 344..347"
+        ],
+        "assessment": "No conflation of revision changes with gameplay effects, or source action rejection with zero audit/history records."
+      },
+      {
+        "id": "IR05",
+        "topic": "Idempotency and cache claims",
+        "status": "consistent",
+        "evidence": [
+          "286 §4 used[] row, §5 final paragraph, §6 second bullet",
+          "lab.check_app_scope() 340..357"
+        ],
+        "assessment": "Pure equality/staleness checks do not claim backend result lookup, request fingerprint idempotency, save/network recovery or cache isolation."
+      },
+      {
+        "id": "IR06",
+        "topic": "Expected and observation provenance",
+        "status": "consistent",
+        "evidence": [
+          "286 §5 final paragraph",
+          "lab.validate_candidate(provider,payload,registry)",
+          "lab.assemble_payload()",
+          "lab.result()"
+        ],
+        "assessment": "No expected-to-observed copying; validator has no authority/expected arguments; actualGameOutcome remains null. Model raw inputs are assembled from the permitted projection."
+      },
+      {
+        "id": "IR07",
+        "topic": "Source branch and comparison arm",
+        "status": "consistent",
+        "evidence": [
+          "286 §4 final paragraphs",
+          "source initial() world.conditions.response and CASES"
+        ],
+        "assessment": "Distinguishes source authored A/B/C branches from A/B comparison input arms and does not invent a seed for deterministic source."
+      },
+      {
+        "id": "IR08",
+        "topic": "Limited semantic coverage",
+        "status": "consistent",
+        "evidence": [
+          "286 §3.2/§3.3",
+          "lab.validate_candidate() bounded request/trade checks and deferred branches"
+        ],
+        "assessment": "20 intent names are not described as20 fully implemented semantics. boundary_checks_passed explicitly carries no execution permission or semantic accuracy."
+      }
+    ],
+    "execution": {
+      "sourceJavascriptRuns": 0,
+      "researchToolRuns": 0,
+      "browserDomRenderRuns": 0,
+      "modelCalls": 0,
+      "repoFileEdits": 0
+    },
+    "notReviewed": [
+      "external source statements and bibliographic freshness",
+      "final evidence artifact and37-test outcome",
+      "all parser/schema corner cases",
+      "actual model performance",
+      "actual source/runtime dispatch"
+    ],
+    "note": "Read current document/code source only. Passing this narrow source-claim review is not execution, semantic correctness, security proof or final research completion."
+  },
+  "reviewScopeNote": "The source review excluded external literature and final test evidence. Root added the paragraph recording37 completed tests after that snapshot; exact final file hashes above supersede reviewed document hashes for publication.",
+  "scope": {
+    "testCandidateOrigin": "hand_authored",
+    "actualProviderOutputObserved": false,
+    "full20IntentSemanticValidator": false,
+    "boundedResourceIntentForms": 2,
+    "perCaseInterpretationAccuracy": null,
+    "providerSchemaCompatibility": "not_tested",
+    "actualStateRestoration": "not_connected",
+    "sourceRouteReplay": "not_run",
+    "gameOrModelClientPresent": false
+  },
+  "denominators": [
+    "37 unittest methods; loops/subtests are not independent model trials",
+    "80 prepared model-payload rows; no model invocation",
+    "15 physical controls excluded",
+    "95 authored projection copy pairs; no engine restoration",
+    "source-only audit12 findings; no source execution"
+  ],
+  "unmeasured": [
+    "actual Korean semantic accuracy",
+    "real model schema adherence",
+    "context/cache isolation in a running provider",
+    "request outcome/idempotency persistence",
+    "general NPC policy",
+    "actual game effects",
+    "Windows/macOS operation",
+    "user usability",
+    "C/D response generation"
+  ]
+}
