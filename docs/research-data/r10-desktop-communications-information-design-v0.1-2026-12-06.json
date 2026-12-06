@@ -1,0 +1,1531 @@
+{
+  "schemaVersion": "0.1",
+  "id": "R10-8.4-DN01",
+  "title": "데스크톱 통신·정보 상세 화면 설계 가안",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "repository": "JDeun/servive-game-project",
+  "baselineCommit": "1c54613f2273313f40816c503756e6884b0251c8",
+  "status": "authored_design_draft_with_source_and_pure_function_checks",
+  "artifacts": {
+    "html": {
+      "path": "docs/research-prototypes/r10-desktop/communications-information.html",
+      "bytes": 71277,
+      "sha256": "d07e7e1474d56adceb5533adb510a898c6e802b75eb45d038f60852c29066bd4",
+      "gitBlob": "b4c2c9f782d32fb36083e30e6d2121ea694191e8"
+    },
+    "document": {
+      "path": "docs/275-r10-desktop-communications-information-detailed-design.md"
+    },
+    "ledger": {
+      "path": "docs/research-data/r10-desktop-communications-information-design-v0.1-2026-12-06.json"
+    },
+    "entryPoint": {
+      "path": "docs/research-prototypes/r10-desktop/README.md"
+    },
+    "parallelMapScopeDocument": {
+      "path": "docs/274-r10-map-representation-scope.md"
+    }
+  },
+  "scope": {
+    "firstReleasePlatforms": [
+      "Windows",
+      "macOS"
+    ],
+    "mobileReleaseIncluded": false,
+    "smallDesktopWindowAndLargeTextRetained": true,
+    "singlePlayerTurnBasedScopePreserved": true,
+    "workingFunctionalLayout": "A+Balanced",
+    "workingVisualGrammar": "UI-A",
+    "workingDirectionsAreProvisional": true,
+    "finalUiSelection": null,
+    "finalArtSelection": null,
+    "newArtAssets": [],
+    "u21ProductDevelopmentFreezePreserved": true,
+    "newProductFeaturesImplemented": false,
+    "requirementOwnership": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37,
+      "screenAndSharedResponsibilities": "10+4",
+      "reassignedIds": []
+    },
+    "nav006StillHeld": true,
+    "scenario": "independent WF05 detailed research draft",
+    "sharedActiveRunWithDl01Di01Dm01": false,
+    "communicationRequirements": 25,
+    "communicationResponsibilities": 4,
+    "fullCommunicationsAcceptanceComplete": false,
+    "actualNetworkDeviceChannelTransmissionOrLlmIntegrated": false,
+    "automaticScheduledOrConditionalListeningAdded": false,
+    "realTimeListeningProgressTimerOrQueueAdded": false,
+    "runtimeNetworkStorageOrExternalAssetsAdded": false,
+    "previousComparisonFilesAndEvaluationRecordsPreserved": true
+  },
+  "parallelMapClarification": {
+    "userQuestion": "계속하자. 근데 지도의 표현은 어느정도로 할거야? 약도야 아니면 차량 네비게이션 정도야?",
+    "document": "docs/274-r10-map-representation-scope.md",
+    "existingOsmSourceSelectionAuthorized": true,
+    "newRecommendation": "실제 도로·건물의 공간 관계를 읽을 수 있는 2D 생활권 지도",
+    "visualDetailAnalogy": "일반 지도 앱의 2D 보기와 가까운 상세도",
+    "knowledgeConstraint": "허용 지도 지식·과거 관측·받은 기록과 현재 작중 상태를 구별한다.",
+    "dm01CardOverviewIsFinalMapLevel": false,
+    "newRecommendationApprovedByUser": false,
+    "unresolved": [
+      "초기 지리 공개량/친숙함",
+      "안개와 정보 상태 표현",
+      "구체 축척/확대 입력",
+      "카메라·UI/ART",
+      "거리·예상시간",
+      "구간 중 위치 정밀도"
+    ],
+    "newMapRendererDataOrArtCreated": false,
+    "existingMapHtmlChanged": false,
+    "externalResearchOrGisExecutionAdded": false,
+    "sourceReviewImportantMismatchFound": false,
+    "references": [
+      "docs/220-geographic-release-architecture-and-source-reacquisition-study.md",
+      "docs/221-geographic-quality-and-region-package-scope-study.md",
+      "docs/257-r10-functional-ui-prd.md",
+      "docs/273-r10-desktop-map-movement-detailed-design.md"
+    ]
+  },
+  "sourceModel": {
+    "path": "docs/research-prototypes/r10-wireframe/index.html",
+    "function": "wireframeModel",
+    "characters": 24093,
+    "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+    "modified": false,
+    "initialization": "M.reduce(M.initial(5,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"N\"})",
+    "initializationReason": "A 배치는 L에서 시작한다. 원본 nav로 N에 진입한다.",
+    "actualPureFunctions": [
+      "commInitial",
+      "commProjection",
+      "commEventReduce",
+      "commUiInitial",
+      "commUiReduce"
+    ],
+    "pureBlockSha256": "05b1b876a36b1eea6d1b843205e5549e243ab8ae66660ba8d135890e2a5da470",
+    "pureBlockRawSha256": "1c526373e488879433973406a1347ba1bbe53c63ca493ae3ea2f9341a8348865",
+    "pureBlockHashNormalization": "trim leading/trailing whitespace; raw source was executed without DOM",
+    "forwardedModelEvents": [
+      "policy",
+      "listenDraft",
+      "confirm",
+      "cancel",
+      "report",
+      "compareReport",
+      "clearCompare",
+      "reportMode",
+      "readReceipt"
+    ],
+    "presentationState": {
+      "panel": "reports",
+      "returnFocus": null,
+      "textScale": 100
+    },
+    "modelOwns": [
+      "received records",
+      "report selection",
+      "comparison selection",
+      "report classification",
+      "policy/listen draft",
+      "committed policy",
+      "clock and battery",
+      "actual receipts"
+    ],
+    "presentationOwns": [
+      "reading panel",
+      "return focus",
+      "text scale"
+    ],
+    "presentationResetRetainsTextScale": true,
+    "originalGlobalCancelRestrictedToOwnedDraftsByNewAdapter": true,
+    "originalReviewAndCrossScreenEventsExposed": false,
+    "originalOnlyReviewedEvents": [
+      "reviewReport",
+      "inspectReport",
+      "reportBack",
+      "nav"
+    ],
+    "syntheticAuthorityGuardCasesAreUiActions": false
+  },
+  "initialSummary": {
+    "screen": "N",
+    "phase": "active",
+    "time": "08:40",
+    "minutes": 520,
+    "hasRadio": true,
+    "deviceName": "수신기",
+    "deviceCapability": "수신 전용",
+    "battery": 3,
+    "batteryCapacityDemo": 4,
+    "batteryDisplayUnit": "데모 단위",
+    "committedPolicy": "수동 확인",
+    "rawCandidatePolicy": "수동 확인",
+    "displayedPolicyCandidate": null,
+    "draft": null,
+    "selectedReportId": "r1",
+    "comparisonReportId": null,
+    "reportMode": "수신 순서",
+    "reportCount": 2,
+    "reports": [
+      {
+        "id": "r1",
+        "title": "시설 운영 안내",
+        "topic": "공동시설",
+        "source": "수신한 방송",
+        "origin": "07:20",
+        "received": "07:45",
+        "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+      },
+      {
+        "id": "r2",
+        "title": "이웃의 전언",
+        "topic": "공동시설",
+        "source": "직접 대화",
+        "origin": "시각 미상",
+        "received": "08:05",
+        "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+      }
+    ],
+    "receiptCount": 0,
+    "existingReportSources": [
+      "수신한 방송",
+      "직접 대화"
+    ],
+    "allReceivedRecordsAreRadioBroadcasts": false,
+    "catalogInitialPowerDescriptionUsedAsLivePower": false,
+    "setupRegionSeasonActorPromotedToActiveFacts": false
+  },
+  "informationHierarchy": {
+    "header": [
+      "작중 시각",
+      "실제 기기 보유/수신 전용",
+      "현재 전원",
+      "확정된 운용 정책"
+    ],
+    "left": [
+      "실제 받은 기록 목록",
+      "수신 순서/주제별 분류",
+      "선택 기록·다른 받은 기록 비교",
+      "정정 대상으로 지목한 원문/정정 주장 연결",
+      "처리 결과 이력"
+    ],
+    "right": [
+      "수신기 운용과 정책 초안",
+      "별도 정책/청취 요청 검토",
+      "최근 실제 결과"
+    ],
+    "readingPanels": [
+      "reports",
+      "history"
+    ],
+    "readingPanelNames": {
+      "reports": "기록 상세·비교",
+      "history": "처리 결과 이력"
+    },
+    "rightPanelNames": [
+      "수신기 운용",
+      "요청 검토",
+      "최근 결과"
+    ],
+    "draftReminderLocations": [
+      "below received-record list",
+      "reading panel"
+    ],
+    "draftReturnTarget": "action-heading",
+    "currentPolicyCandidateSource": "actual policy draft.value; null when no policy draft",
+    "latestReceivedListOrder": "reverse original received-record array; display order only",
+    "topicGroupingSource": "original record.topic; unknown subject remains separate",
+    "receiptCountIncludes": [
+      "policy settings",
+      "actual listening"
+    ],
+    "receiptCountEqualsReceivedRecordCountByDefinition": false,
+    "mapOrPlaceRouteCardsRendered": false
+  },
+  "interactionSemantics": {
+    "readingSelectionComparisonClassificationConsumeTimeOrPower": false,
+    "draftOrCancellationConsumesTimeOrPower": false,
+    "policySelectionCreatesDraft": true,
+    "policySelectionImmediatelyChangesCommittedPolicy": false,
+    "policyCancellationRestoresRawCandidateToCommittedPolicy": true,
+    "sameKindPolicyDraftCanBeExplicitlyEdited": true,
+    "policyAndListenDraftsOverwriteEachOther": false,
+    "foreignDraftCanBeConfirmedOrCancelledFromDnAdapter": false,
+    "policyConfirmationEffects": {
+      "clockChange": 0,
+      "powerChange": 0,
+      "newReports": 0,
+      "newReceipts": 1,
+      "automaticListening": false
+    },
+    "samePolicyExplicitConfirmationCreatesPolicyReceipt": true,
+    "listeningReviewConditions": [
+      "active N",
+      "radio present",
+      "committed manual policy",
+      "battery greater than zero",
+      "no incompatible draft"
+    ],
+    "listenConfirmationRechecksCurrentConditions": true,
+    "successfulAuthoredListenEffects": {
+      "minutes": 5,
+      "powerDemoUnits": 1,
+      "receivedFragments": 1,
+      "newReceipts": 1,
+      "selectsActualReceivedRecord": true
+    },
+    "authoredListenCostIsFinalUniversalRule": false,
+    "actionConfirmationProducesImmediateAuthoredResult": true,
+    "intermediateListeningPhasePauseResumeOrRealTimeProgress": false,
+    "futureReceivedTextPreviewedInProductUi": false,
+    "duplicateConfirmationOrRereadReplaysEffect": false,
+    "batteryZeroPermitsNewListening": false,
+    "batteryZeroOrDeviceAbsenceErasesReceivedKnowledge": false,
+    "researchResetMeaning": "independent WF05 state reset retaining text scale; not product undo or save restore"
+  },
+  "receivedInformationBoundary": {
+    "preservedFields": [
+      "id",
+      "title",
+      "topic",
+      "source",
+      "origin",
+      "received",
+      "body",
+      "corrects when actually present"
+    ],
+    "originalTextAndTimesAreImmutableUnderReading": true,
+    "directConversationIsPlayerFacilityObservation": false,
+    "unknownSubjectFragmentAutomaticallyBecomesFacilityEvidence": false,
+    "correctionRelationshipSource": "corrects on actual received record",
+    "correctionRelationshipEstablishesTruth": false,
+    "latestOrOfficialSourceEstablishesCurrentTruth": false,
+    "correctionReplacesOriginal": false,
+    "exactNewFacilityTimeReceived": false,
+    "unreceivedContextOrOriginalReconstructed": false,
+    "missingReferencedOriginalBehavior": "state that the original is not present among received records; do not reconstruct",
+    "comparisonChoices": "other actual received records only",
+    "originalCorrectionShortcuts": "forward and reverse links derived only from received corrects relationships",
+    "comparisonShortcutWhenActive": "비교 닫기 with aria-pressed=true",
+    "samePhraseRecordsAtDifferentReceivedTimesDeduplicated": false,
+    "hiddenSetupFutureBroadcastOrPrivateTruthMetadataProjected": false,
+    "privateMetadataDifferenceChangesFullPublicProjection": false,
+    "syntheticChangedDeviceConditionsAreHiddenWorldTruthLeaks": false,
+    "lastReceiptReportLinkScope": "authored WF05 latest listening receipt matched to actual-reception source and received time; no general causal graph or arbitrary history linkage implemented"
+  },
+  "independentReviewScenarios": [
+    {
+      "id": "DN01-direct-listening",
+      "name": "초기화 후 정책 변경 없이 세 번 청취",
+      "startsFromFreshWf05": true,
+      "states": [
+        {
+          "stage": "initial",
+          "clock": "08:40",
+          "battery": 3,
+          "reports": 2,
+          "receipts": 0,
+          "selectedReport": "r1"
+        },
+        {
+          "stage": "first_listen",
+          "clock": "08:45",
+          "battery": 2,
+          "reports": 3,
+          "receipts": 1,
+          "selectedReport": "r12",
+          "topic": "대상 미확인",
+          "origin": "미상"
+        },
+        {
+          "stage": "second_listen",
+          "clock": "08:50",
+          "battery": 1,
+          "reports": 4,
+          "receipts": 2,
+          "selectedReport": "r13",
+          "topic": "공동시설",
+          "corrects": "r1",
+          "exactNewTimeKnown": false
+        },
+        {
+          "stage": "third_listen",
+          "clock": "08:55",
+          "battery": 0,
+          "reports": 5,
+          "receipts": 3,
+          "selectedReport": "r14",
+          "topic": "대상 미확인"
+        }
+      ],
+      "oldReportsItemsPlaceAndObservationsPreserved": true,
+      "additionalRequestAtZeroPowerHasNoEffect": true,
+      "receiptBreakdown": {
+        "policy": 0,
+        "listening": 3,
+        "total": 3
+      }
+    },
+    {
+      "id": "DN01-policy-then-listening",
+      "name": "미사용·수동 확인 정책 확정 후 청취",
+      "startsFromFreshWf05": true,
+      "policyStages": [
+        {
+          "committedPolicy": "미사용",
+          "clock": "08:40",
+          "battery": 3,
+          "reports": 2,
+          "receipts": 1,
+          "listeningAvailable": false
+        },
+        {
+          "committedPolicy": "수동 확인",
+          "clock": "08:40",
+          "battery": 3,
+          "reports": 2,
+          "receipts": 2,
+          "listeningAvailable": true
+        }
+      ],
+      "threeListenClockBatteryReportCountsSameAsIndependentDirectFlow": true,
+      "finalClock": "08:55",
+      "finalBattery": 0,
+      "finalReportCount": 5,
+      "receiptBreakdown": {
+        "policy": 2,
+        "listening": 3,
+        "total": 5
+      },
+      "initialReportsCountedAsNewPolicyResults": false
+    }
+  ],
+  "authoredLayout": {
+    "maximumWidthCssPx": 1500,
+    "rootFontSizePercent": 112.5,
+    "rootLineHeight": 1.65,
+    "referenceRootPxIfBrowserBase16": 18,
+    "allLabelsOrMeasuredKoreanGlyphsAtLeast18Px": false,
+    "wideWorkspaceColumns": "minmax(0,1.4fr) minmax(22rem,.95fr)",
+    "wideWorkspaceGapRem": 1.35,
+    "workspaceSingleColumnAtMaxRem": 70,
+    "summaryFactsAndReportComparisonStackAtMaxRem": 42,
+    "textScalePercentOptions": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "textScaleMultipliesAuthoredRootPercent": true,
+    "at200Percent": [
+      "workspace single column",
+      "report comparison single column"
+    ],
+    "summaryAlwaysSingleColumnAt200Percent": false,
+    "reusedPlaceRouteCssMeansThoseElementsRendered": false,
+    "measuredViewportOverflowOrOsDpiResult": null,
+    "isMobileScopeExpansion": false
+  },
+  "authoredInputAndFocus": {
+    "method": "source review only; no DOM or keyboard execution",
+    "nativeButtonsSelectAndHeadingAnchors": true,
+    "newGlobalEnterOrEscapeActionShortcuts": false,
+    "flows": [
+      {
+        "action": "policy_or_listen_review",
+        "focus": "action-heading"
+      },
+      {
+        "action": "policy_or_listen_success",
+        "focus": "recent-heading"
+      },
+      {
+        "action": "listening_success_reading_panel",
+        "focus": "reports panel selects newly received record; focus remains recent-heading"
+      },
+      {
+        "action": "cancel_policy_draft",
+        "focus": "policy-manual or policy-unused matching previous draft"
+      },
+      {
+        "action": "cancel_listen_draft",
+        "focus": "review-listen"
+      },
+      {
+        "action": "select_compare_or_clear_comparison",
+        "focus": "reading-heading"
+      },
+      {
+        "action": "report_classification",
+        "focus": "original mode button; inbox-heading when no origin"
+      },
+      {
+        "action": "reading_or_receipt_history",
+        "focus": "reading-heading"
+      },
+      {
+        "action": "return_from_history",
+        "focus": "stored caller ID when present; otherwise open-reports"
+      },
+      {
+        "action": "missing_disabled_or_hidden_target",
+        "focus": "action-heading"
+      },
+      {
+        "action": "research_reset",
+        "focus": "game-heading; text scale retained"
+      }
+    ],
+    "focusVisibilityOrAssistiveTechnologyVerified": false
+  },
+  "communicationsResponsibilityCoverage": [
+    {
+      "owner": "N.report",
+      "status": "partial research sample",
+      "authored": "실제 받은 원문/대상/출처/시각과 선택·분류·정정 관계",
+      "remaining": "전체 정보 범위·지원 전달·다른 매체·세계 출력과 개인 수신의 인수"
+    },
+    {
+      "owner": "N.device",
+      "status": "partial research sample",
+      "authored": "수신 전용 기기·현재 전원·수동 확인/미사용 정책·별도 청취",
+      "remaining": "정기/조건 기반 운용·담당/충돌/재평가·채널·연락·출력/전달/응답"
+    },
+    {
+      "owner": "N.compare",
+      "status": "partial research sample",
+      "authored": "기존 기록과 원문/정정 주장 비교·미수신 보존",
+      "remaining": "같은/독립 원천·상충/중복·지원 새 확인 전체 사례"
+    },
+    {
+      "owner": "N.history",
+      "status": "limited result history only",
+      "authored": "정책/청취 결과와 재열람",
+      "remaining": "수면 중 수신 공백·후속 실제 결과·종료 후 복기 연결"
+    }
+  ],
+  "verification": {
+    "originalPureModel": {
+      "method": "Node VM original wireframeModel only; no DOM/browser/render",
+      "baselineModelCharacters": 24093,
+      "baselineModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "initialization": "M.reduce(M.initial(5,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"N\"})",
+      "checks": [
+        {
+          "id": "OM01",
+          "case": "read_classify_compare_and_review_preserve_world_and_draft",
+          "result": "passed",
+          "notes": "Existing reports, classification, comparison and review markers preserve actual world, timestamps, received text and pending policy draft. Review markers are presentation records, not truth or belief changes."
+        },
+        {
+          "id": "OM02",
+          "case": "policy_candidate_cancel_and_commit_are_not_listening",
+          "result": "passed",
+          "notes": "Candidate differs from committed policy; cancel restores candidate only. Unused/manual confirmations add one policy receipt each without clock, battery or report changes. Committed unused blocks listening. Duplicate confirmation does not replay."
+        },
+        {
+          "id": "OM03",
+          "case": "explicit_first_listen_consumes_once_and_preserves_actual_received_scope",
+          "result": "passed",
+          "notes": "Draft and cancel consume nothing. Separate confirmation spends5min and1 demo power unit, adds one incomplete r12 fragment with unknown subject/origin and one receipt, and selects the received report. Original reports, observations, items and place remain. Duplicate/reread do not replay."
+        },
+        {
+          "id": "OM04",
+          "case": "received_correction_preserves_original_and_exhaustion_blocks_next_listen",
+          "result": "passed",
+          "notes": "Second explicit listen yields r13 correction claim about r1 but no exact new operating time; original r1 remains. Comparison/review do not establish truth. Third listen yields r14 fragment at08:55 and power0; subsequent request/confirm/reread consume or append nothing."
+        },
+        {
+          "id": "OM05",
+          "case": "policy_and_listening_drafts_cannot_overwrite_each_other",
+          "result": "passed",
+          "notes": "Pending listen prevents policy replacement; pending policy prevents listen draft despite current manual policy. Explicit same-kind policy editing is supported, including requesting the already committed policy; this still yields a policy receipt without listening."
+        },
+        {
+          "id": "OM06",
+          "case": "owner_screen_and_changed_device_conditions_are_rechecked",
+          "result": "passed",
+          "notes": "N draft cannot confirm in M; returning to N permits actual listening. Synthetic radio removal, battery exhaustion or actual policy change after draft reject listening without costs/records and preserve draft. Policy confirmation also rechecks radio presence. Existing reports remain readable without device. Synthetic changes are not DN01 controls."
+        },
+        {
+          "id": "OM07",
+          "case": "related_report_reading_preserves_foreign_draft_and_returns_to_owner",
+          "result": "passed",
+          "notes": "Original inspectReport/reportBack from L preserves a rest draft and world. N policy/listen creation and confirmation cannot replace or execute it. These original cross-screen guards are not DN01 navigation controls. Original global cancel can clear foreign drafts, so the new adapter must restrict cancel to owned policy/listen drafts."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "N",
+          "time": "08:40",
+          "place": "임시 거처",
+          "hasRadio": true,
+          "battery": 3,
+          "committedPolicy": "수동 확인",
+          "candidatePolicy": "수동 확인",
+          "draft": null,
+          "selectedReport": "r1",
+          "comparisonReport": null,
+          "reportMode": "수신 순서",
+          "reportReview": {},
+          "reportCount": 2,
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 0,
+          "receipts": [],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "itemMassKg": 2.34
+        },
+        "policyUnused": {
+          "screen": "N",
+          "time": "08:40",
+          "place": "임시 거처",
+          "hasRadio": true,
+          "battery": 3,
+          "committedPolicy": "미사용",
+          "candidatePolicy": "미사용",
+          "draft": null,
+          "selectedReport": "r1",
+          "comparisonReport": null,
+          "reportMode": "수신 순서",
+          "reportReview": {},
+          "reportCount": 2,
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 1,
+          "receipts": [
+            {
+              "kind": "운용 정책 변경 예시",
+              "text": "정책: 미사용. 아직 가동·소비·수신이 발생하지 않았습니다.",
+              "at": "08:40",
+              "id": 1
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "itemMassKg": 2.34
+        },
+        "policyManualAgain": {
+          "screen": "N",
+          "time": "08:40",
+          "place": "임시 거처",
+          "hasRadio": true,
+          "battery": 3,
+          "committedPolicy": "수동 확인",
+          "candidatePolicy": "수동 확인",
+          "draft": null,
+          "selectedReport": "r1",
+          "comparisonReport": null,
+          "reportMode": "수신 순서",
+          "reportReview": {},
+          "reportCount": 2,
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "운용 정책 변경 예시",
+              "text": "정책: 미사용. 아직 가동·소비·수신이 발생하지 않았습니다.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "운용 정책 변경 예시",
+              "text": "정책: 수동 확인. 아직 가동·소비·수신이 발생하지 않았습니다.",
+              "at": "08:40",
+              "id": 2
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "itemMassKg": 2.34
+        },
+        "firstListen": {
+          "screen": "N",
+          "time": "08:45",
+          "place": "임시 거처",
+          "hasRadio": true,
+          "battery": 2,
+          "committedPolicy": "수동 확인",
+          "candidatePolicy": "수동 확인",
+          "draft": null,
+          "selectedReport": "r12",
+          "comparisonReport": null,
+          "reportMode": "수신 순서",
+          "reportReview": {},
+          "reportCount": 3,
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:45",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            }
+          ],
+          "receiptCount": 1,
+          "receipts": [
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:45",
+              "id": 1
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "itemMassKg": 2.34
+        },
+        "secondListenCorrection": {
+          "screen": "N",
+          "time": "08:50",
+          "place": "임시 거처",
+          "hasRadio": true,
+          "battery": 1,
+          "committedPolicy": "수동 확인",
+          "candidatePolicy": "수동 확인",
+          "draft": null,
+          "selectedReport": "r13",
+          "comparisonReport": "r1",
+          "reportMode": "수신 순서",
+          "reportReview": {
+            "r13": "재검토"
+          },
+          "reportCount": 4,
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:45",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            },
+            {
+              "id": "r13",
+              "title": "시설 안내 정정 조각",
+              "topic": "공동시설",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:50",
+              "body": "이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",
+              "corrects": "r1"
+            }
+          ],
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:45",
+              "id": 1
+            },
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:50",
+              "id": 2
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "itemMassKg": 2.34
+        },
+        "thirdListenExhausted": {
+          "screen": "N",
+          "time": "08:55",
+          "place": "임시 거처",
+          "hasRadio": true,
+          "battery": 0,
+          "committedPolicy": "수동 확인",
+          "candidatePolicy": "수동 확인",
+          "draft": null,
+          "selectedReport": "r14",
+          "comparisonReport": "r1",
+          "reportMode": "수신 순서",
+          "reportReview": {
+            "r13": "재검토"
+          },
+          "reportCount": 5,
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:45",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            },
+            {
+              "id": "r13",
+              "title": "시설 안내 정정 조각",
+              "topic": "공동시설",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:50",
+              "body": "이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",
+              "corrects": "r1"
+            },
+            {
+              "id": "r14",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:55",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            }
+          ],
+          "receiptCount": 3,
+          "receipts": [
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:45",
+              "id": 1
+            },
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:50",
+              "id": 2
+            },
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:55",
+              "id": 3
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "itemMassKg": 2.34
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0,
+      "interpretation": {
+        "policyCommitIsListening": false,
+        "policyCandidateIsCommittedPolicy": false,
+        "firstUnknownSubjectFragmentIsFacilityEvidence": false,
+        "receivedCorrectionReplacesOriginal": false,
+        "latestReportIsConfirmedTruth": false,
+        "reviewMarkerChangesBelief": false,
+        "readWithoutDeviceErasesKnowledge": false,
+        "syntheticGuardChangesAreUiActions": false,
+        "originalCrossScreenTestsAreNewNavigationControls": false,
+        "globalCancelMustBeRestrictedByNewAdapter": true,
+        "demonstrationPowerUnitsAreMeasuredBatteryPercent": false
+      }
+    },
+    "actualNewPurePaths": {
+      "scope": "actual DN01 commInitial/commProjection/commEventReduce/commUiInitial/commUiReduce; no DOM or render",
+      "sourceFile": "docs/research-prototypes/r10-desktop/communications-information.html",
+      "sourceFileSha256": "d07e7e1474d56adceb5533adb510a898c6e802b75eb45d038f60852c29066bd4",
+      "pureBlockSha256": "05b1b876a36b1eea6d1b843205e5549e243ab8ae66660ba8d135890e2a5da470",
+      "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "originalModelCharacters": 24093,
+      "checks": [
+        {
+          "id": "NP01",
+          "case": "initial_disclosed_device_and_received_records_are_detached",
+          "result": "passed",
+          "notes": "Actual WF05→N initialization; known radio capability, live3/4 demo power, committed manual policy and two existing reports. No future correction, hidden fixture/setup or false location output. Nested record copies do not mutate model."
+        },
+        {
+          "id": "NP02",
+          "case": "policy_listen_foreign_drafts_and_reading_presentation_stay_separate",
+          "result": "passed",
+          "notes": "Pending unused policy differs from committed manual; report selection/comparison/classification and history/200%/presentation reset preserve model world and draft. Policy/listen cannot overwrite each other. Adapter rejects confirm/cancel of a foreign rest draft while its received records remain readable. Presentation reset retains scale."
+        },
+        {
+          "id": "NP03",
+          "case": "actual_policy_results_and_three_listens_preserve_fragment_and_correction_scope",
+          "result": "passed",
+          "notes": "Actual adapter projects policy-only results separately from received records. Independent direct listens yield08:45/r12,08:50/r13 correction claim,08:55/r14 with power2/1/0 and report3/4/5. Original text/times, items and observations remain. Correction links derive only from received corrects; reverse comparison works. Duplicate/reread/exhausted next request do not replay."
+        },
+        {
+          "id": "NP04",
+          "case": "current_conditions_rechecked_and_unreceived_or_hidden_metadata_not_projected",
+          "result": "passed",
+          "notes": "Missing radio/zero power/committed unused after a pending listen disable public confirmation and are rechecked by original authority without cost or receipt. Policy confirmation rechecks device presence. Existing reports stay readable. Different unexposed setup/fixture/north flag/future broadcast/private truth metadata produce identical full public projections. These are synthetic guard states, not new UI controls."
+        },
+        {
+          "id": "NP05",
+          "case": "actual_adapter_whitelist_owner_guard_and_argument_scope",
+          "result": "passed",
+          "notes": "Exactly nine supported event types forwarded with only allowed arguments. Invalid report IDs remain ineffective under original authority; unknown types/invalid values/foreign screen/inactive phase rejected. No navigation, review marker, transmission, map, reset or direct battery/time override event is exposed. Extra properties cannot alter five-minute/one-unit listening."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "N",
+          "phase": "active",
+          "time": "08:40",
+          "hasRadio": true,
+          "battery": 3,
+          "batteryCapacityDemo": 4,
+          "confirmedPolicy": "수동 확인",
+          "policyCandidate": null,
+          "draft": null,
+          "otherDraft": false,
+          "canReviewPolicy": true,
+          "canReviewListen": true,
+          "canConfirm": false,
+          "canCancel": false,
+          "reportMode": "수신 순서",
+          "selectedReportId": "r1",
+          "comparisonReportId": null,
+          "correctionTarget": null,
+          "correctionClaims": [],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "reportCount": 2,
+          "receipts": [],
+          "receiptCount": 0,
+          "lastReceiptReportId": null
+        },
+        "firstListen": {
+          "screen": "N",
+          "phase": "active",
+          "time": "08:45",
+          "hasRadio": true,
+          "battery": 2,
+          "batteryCapacityDemo": 4,
+          "confirmedPolicy": "수동 확인",
+          "policyCandidate": null,
+          "draft": null,
+          "otherDraft": false,
+          "canReviewPolicy": true,
+          "canReviewListen": true,
+          "canConfirm": false,
+          "canCancel": false,
+          "reportMode": "수신 순서",
+          "selectedReportId": "r12",
+          "comparisonReportId": null,
+          "correctionTarget": null,
+          "correctionClaims": [],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:45",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            }
+          ],
+          "reportCount": 3,
+          "receipts": [
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:45"
+            }
+          ],
+          "receiptCount": 1,
+          "lastReceiptReportId": "r12"
+        },
+        "secondListenCorrection": {
+          "screen": "N",
+          "phase": "active",
+          "time": "08:50",
+          "hasRadio": true,
+          "battery": 1,
+          "batteryCapacityDemo": 4,
+          "confirmedPolicy": "수동 확인",
+          "policyCandidate": null,
+          "draft": null,
+          "otherDraft": false,
+          "canReviewPolicy": true,
+          "canReviewListen": true,
+          "canConfirm": false,
+          "canCancel": false,
+          "reportMode": "수신 순서",
+          "selectedReportId": "r13",
+          "comparisonReportId": "r1",
+          "correctionTarget": {
+            "id": "r1",
+            "title": "시설 운영 안내",
+            "topic": "공동시설",
+            "source": "수신한 방송",
+            "origin": "07:20",
+            "received": "07:45",
+            "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+          },
+          "correctionClaims": [],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:45",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            },
+            {
+              "id": "r13",
+              "title": "시설 안내 정정 조각",
+              "topic": "공동시설",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:50",
+              "body": "이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",
+              "corrects": "r1"
+            }
+          ],
+          "reportCount": 4,
+          "receipts": [
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:45"
+            },
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:50"
+            }
+          ],
+          "receiptCount": 2,
+          "lastReceiptReportId": "r13"
+        },
+        "thirdListenExhausted": {
+          "screen": "N",
+          "phase": "active",
+          "time": "08:55",
+          "hasRadio": true,
+          "battery": 0,
+          "batteryCapacityDemo": 4,
+          "confirmedPolicy": "수동 확인",
+          "policyCandidate": null,
+          "draft": null,
+          "otherDraft": false,
+          "canReviewPolicy": true,
+          "canReviewListen": false,
+          "canConfirm": false,
+          "canCancel": false,
+          "reportMode": "수신 순서",
+          "selectedReportId": "r14",
+          "comparisonReportId": "r13",
+          "correctionTarget": null,
+          "correctionClaims": [],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            },
+            {
+              "id": "r12",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:45",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            },
+            {
+              "id": "r13",
+              "title": "시설 안내 정정 조각",
+              "topic": "공동시설",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:50",
+              "body": "이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",
+              "corrects": "r1"
+            },
+            {
+              "id": "r14",
+              "title": "추가 수신 조각",
+              "topic": "대상 미확인",
+              "source": "실제 수신 예시",
+              "origin": "미상",
+              "received": "08:55",
+              "body": "“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."
+            }
+          ],
+          "reportCount": 5,
+          "receipts": [
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:45"
+            },
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:50"
+            },
+            {
+              "kind": "실제 청취 예시",
+              "text": "5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.",
+              "at": "08:55"
+            }
+          ],
+          "receiptCount": 3,
+          "lastReceiptReportId": "r14"
+        },
+        "policySequenceWithoutListening": {
+          "screen": "N",
+          "phase": "active",
+          "time": "08:40",
+          "hasRadio": true,
+          "battery": 3,
+          "batteryCapacityDemo": 4,
+          "confirmedPolicy": "수동 확인",
+          "policyCandidate": null,
+          "draft": null,
+          "otherDraft": false,
+          "canReviewPolicy": true,
+          "canReviewListen": true,
+          "canConfirm": false,
+          "canCancel": false,
+          "reportMode": "수신 순서",
+          "selectedReportId": "r1",
+          "comparisonReportId": null,
+          "correctionTarget": null,
+          "correctionClaims": [],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "reportCount": 2,
+          "receipts": [
+            {
+              "kind": "운용 정책 변경 예시",
+              "text": "정책: 미사용. 아직 가동·소비·수신이 발생하지 않았습니다.",
+              "at": "08:40"
+            },
+            {
+              "kind": "운용 정책 변경 예시",
+              "text": "정책: 수동 확인. 아직 가동·소비·수신이 발생하지 않았습니다.",
+              "at": "08:40"
+            }
+          ],
+          "receiptCount": 2,
+          "lastReceiptReportId": null
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0,
+      "adapterReview": {
+        "method": "actual pure adapter executed; DOM dispatcher/render/focus source-read only",
+        "allowedEvents": [
+          "policy",
+          "listenDraft",
+          "confirm",
+          "cancel",
+          "report",
+          "compareReport",
+          "clearCompare",
+          "reportMode",
+          "readReceipt"
+        ],
+        "modelScreen": "N",
+        "modelOwnsReceivedSelectionComparisonAndClassification": true,
+        "presentationOwnsPanelScaleAndReturnFocus": true,
+        "confirmAndCancelRestrictedToOwnedPolicyOrListenDraft": true,
+        "unknownReportIdsRecheckedByOriginalAuthority": true,
+        "futureRecordOrTruthMetadataProjected": false,
+        "focusVerified": false
+      },
+      "interpretation": {
+        "originalCaseGroups": 7,
+        "newPureCaseGroups": 5,
+        "combineIntoUiTestCount": false,
+        "syntheticGuardStatesAreUiActions": false,
+        "originalReviewMarkersAndCrossScreenCasesAreNewUiControls": false,
+        "policyResultsAreReceivedReports": false,
+        "demoPowerIsRealBatteryPercent": false,
+        "currentPolicyChangeIsListening": false,
+        "latestRecordOrCorrectionIsVerifiedTruth": false,
+        "previousBrowserChecksApplicable": false
+      },
+      "pureBlockRawSha256": "1c526373e488879433973406a1347ba1bbe53c63ca493ae3ea2f9341a8348865",
+      "pureBlockHashNormalization": "trim leading/trailing whitespace; raw source was executed without DOM"
+    },
+    "staticHtml": {
+      "bytes": 71277,
+      "sha256": "d07e7e1474d56adceb5533adb510a898c6e802b75eb45d038f60852c29066bd4",
+      "gitBlob": "b4c2c9f782d32fb36083e30e6d2121ea694191e8",
+      "staticHtmlIds": 25,
+      "duplicateStaticIds": 0,
+      "externalRuntimeDependencies": [],
+      "modelCharacters": 24093,
+      "modelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "pureBlockSha256": "05b1b876a36b1eea6d1b843205e5549e243ab8ae66660ba8d135890e2a5da470",
+      "pureBlockExtraction": "function commInitial through immediately before DOM IIFE, stripped surrounding whitespace",
+      "browserDomRenderExecutions": 0,
+      "javascriptSyntax": "Node --check passed; parsing only",
+      "usesCurrentWorldBatteryNotCatalogPowerString": true,
+      "samePolicyConfirmationCanProduceReceiptWithoutChangingPolicy": true,
+      "foreignDraftConfirmCancelRejectedByAdapter": true,
+      "futureCorrectionOrUnreceivedContentExposedByPublicProjection": false,
+      "modelEventWhitelist": [
+        "policy",
+        "listenDraft",
+        "confirm",
+        "cancel",
+        "report",
+        "compareReport",
+        "clearCompare",
+        "reportMode",
+        "readReceipt"
+      ]
+    },
+    "sourceReview": {
+      "scope": [
+        "information hierarchy",
+        "copy",
+        "received-original and correction links",
+        "input dispatch wiring",
+        "focus targets",
+        "authored CSS"
+      ],
+      "importantMismatchFound": false,
+      "domOrRenderExecuted": false
+    },
+    "caseGroupsReportedSeparately": {
+      "original": 7,
+      "newActualPurePaths": 5,
+      "combinedUiPassCount": null
+    },
+    "hashNormalizationClarification": {
+      "rawExecutedPureBlockSha256": "1c526373e488879433973406a1347ba1bbe53c63ca493ae3ea2f9341a8348865",
+      "normalizedPureBlockSha256": "05b1b876a36b1eea6d1b843205e5549e243ab8ae66660ba8d135890e2a5da470",
+      "normalization": "trim leading/trailing whitespace only",
+      "modelOrFunctionRerunForLabelNormalization": false,
+      "additionalCasesFromNormalization": 0
+    },
+    "unexecuted": {
+      "browser": 0,
+      "dom": 0,
+      "render": 0,
+      "domDispatcher": 0,
+      "screenshots": 0,
+      "keyboard": 0,
+      "focusBehavior": 0,
+      "assistiveTechnology": 0,
+      "windowsDevice": 0,
+      "macOsDevice": 0,
+      "participants": 0
+    },
+    "environmentAccessRestrictionRespected": true,
+    "restrictionBypassOrAlternativeRendererAttempted": false,
+    "priorVd02_59Of59Inherited": false,
+    "priorVd03_72PlannedConditionsClaimedPassed": false,
+    "vd05Dl01Di01Dm01ChecksInheritedAsDn01UiPasses": false,
+    "existingProductCiValidatesDn01Html": false,
+    "existingEvaluationCsvUpdated": false
+  },
+  "plannedUserReview": {
+    "status": "planned_not_executed",
+    "tasks": [
+      {
+        "id": "DN-UR01",
+        "task": "현재 전원·확정 정책과 받은 방송/전언2건을 구별한다."
+      },
+      {
+        "id": "DN-UR02",
+        "task": "미사용 정책 초안을 둔 채 기록을 비교하고 현재 확정 정책을 찾는다."
+      },
+      {
+        "id": "DN-UR03",
+        "task": "정책 설정과 별도 청취가 바꾼 시각·전원·기록을 구별한다."
+      },
+      {
+        "id": "DN-UR04",
+        "task": "첫 조각의 대상·앞뒤 내용·원시각에서 미확인 부분을 찾는다."
+      },
+      {
+        "id": "DN-UR05",
+        "task": "정정 주장과 원문을 비교하고 정확한 새 이용 시간은 미수신임을 설명한다."
+      },
+      {
+        "id": "DN-UR06",
+        "task": "현재 시각·수신시각·원시각을 구별하고 과거 원문을 재열람한다."
+      },
+      {
+        "id": "DN-UR07",
+        "task": "전원0에서 새 청취와 기존 기록 읽기의 차이를 확인한다."
+      },
+      {
+        "id": "DN-UR08",
+        "task": "키보드·큰 글자로 상세·초안·결과·호출 위치를 오간다."
+      }
+    ],
+    "actualObservations": [],
+    "participants": 0,
+    "measuredDuration": null,
+    "successRate": null,
+    "finalUiSelection": null,
+    "finalArtSelection": null
+  },
+  "nextWork": {
+    "nextScreen": "C 인물·접촉",
+    "scope": [
+      "현재 접촉과 마지막 접촉",
+      "상대 응답과 실제 인계",
+      "알려진 조건",
+      "사전 작성 대화 해석 사례"
+    ],
+    "newLiveLlmDialogueOrTransmissionEngine": false,
+    "later": [
+      "독립 개인 상태 K",
+      "시작·준비·설정·종료/복기",
+      "전체 화면 연결",
+      "지도 상세 표현 후보",
+      "최종 UI·미술 방향 선정",
+      "실제 화면·입력·사용자 검증"
+    ],
+    "generalReferenceResearchReopened": false,
+    "issuesToKeepOpen": [
+      12,
+      13
+    ]
+  },
+  "references": [
+    "docs/257-r10-functional-ui-prd.md",
+    "docs/266-r11-information-map-style-comparison.md",
+    "docs/268-r11-state-action-result-style-comparison.md",
+    "docs/269-r11-design-direction-comparison-and-evaluation-plan.md",
+    "docs/270-desktop-ui-research-closure-and-platform-scope.md",
+    "docs/271-r10-desktop-current-place-detailed-design.md",
+    "docs/272-r10-desktop-inventory-detailed-design.md",
+    "docs/273-r10-desktop-map-movement-detailed-design.md",
+    "docs/274-r10-map-representation-scope.md"
+  ]
+}
