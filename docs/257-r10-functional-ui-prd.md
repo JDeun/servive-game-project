@@ -1,5 +1,7 @@
 # R10 — 기능적 UI PRD v0.1 (화면 배분 기준선 검토안)
 
+**2026-12-06 소지품 상세 가안 연결:** [DI01 설계272](272-r10-desktop-inventory-detailed-design.md) · [HTML](research-prototypes/r10-desktop/inventory.html). I/WF03의 실제 가방·물품 상세·배치 초안과 확정/취소·결과를 원본 모형으로 구체화했다. I.grid/I.detail 및 제한된 I.transfer 표본이며 I의61개 요구사항·11개 책임 전체 인수나 소유 변경이 아니다. A+Balanced/UI-A 임시 기준과 NAV-006 보류, U21을 유지한다. 실제 브라우저/실기기/참가자 검증은 미실행이다.
+
 **2026-12-06 상세 화면 가안 연결:** [DL01 현재 장소 설계271](271-r10-desktop-current-place-detailed-design.md) · [HTML](research-prototypes/r10-desktop/current-place.html). L/WF02의 현재 상태·기존 관측·관련 읽기·휴식 검토/확정/결과를 구체화했다. A+Balanced/UI-A는 임시 기준이며 본 PRD의 사용자 승인·전체 수용 상태를 변경하지 않는다. L의34개 요구사항 전체 완료나 소유 재배정이 아니며, 브라우저/실기기/참가자 확인은 미실행이다.
 
 **2026-12-06 사용자 플랫폼 확정:** 1차 대상은 **Windows·macOS 데스크톱**이다. [추가조사 결론270](270-desktop-ui-research-closure-and-platform-scope.md)을 현행 보충 기준으로 적용한다. 모바일 전용 탐색·터치는 이번 범위에서 제외한다. 아래 “좁은 화면”은 작은 데스크톱 창·큰 글자/배율 조건에서도 핵심 과제에 접근한다는 뜻으로 유지한다. 10+4 책임/268 표시 후보, NAV-006 등 보류 분류와 A+Balanced 잠정 상태는 바꾸지 않는다. 플랫폼 확정은 최종 화면·엔진/스토어·최소 OS/CPU·사용성 인수 또는 U21 해제가 아니다.

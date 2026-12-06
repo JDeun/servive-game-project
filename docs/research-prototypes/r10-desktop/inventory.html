@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ko" data-text-scale="100">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>R10-8.2 · 데스크톱 소지품 화면 설계 가안</title>
+<style>
+:root{--bg:#171b20;--surface:#20262d;--detail:#283039;--text:#f0f2f3;--muted:#b8c2cc;--line:#76838e;--accent:#a9d4d0;--focus:#f0d48a;--radius:8px;color:var(--text);background:var(--bg);font:112.5%/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}button,select{font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.62rem .9rem;min-height:44px;max-width:100%}button{cursor:pointer;white-space:normal}button:hover{border-color:var(--accent)}button:disabled{cursor:default;color:var(--muted);border-style:dashed}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible,[tabindex="-1"]:focus{outline:3px solid var(--focus);outline-offset:4px}button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);box-shadow:inset 0 -3px var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:#171b20;font-weight:750}button.quiet{background:transparent}button.full{width:100%}a{color:var(--accent)}h1,h2,h3,p,dl,dd{margin:0}h1{font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.25;letter-spacing:-.04em}h2{font-size:1.15rem;line-height:1.4}h3{font-size:1.05rem;line-height:1.45}p+p{margin-top:.7rem}small,.small{font-size:.82rem}.muted{color:var(--muted)}.eyebrow{font-size:.75rem;color:var(--muted);letter-spacing:.08em}time,.numeric{font-variant-numeric:tabular-nums}.wrap{max-width:1500px;margin-inline:auto;padding:1.2rem clamp(.75rem,2.5vw,2rem) 2rem}.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-200%);padding:.65rem 1rem;background:var(--surface);z-index:4}.skip:focus{transform:none}.researchbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-bottom:1rem}.researchbar .name{font-size:.9rem;font-weight:650}.researchbar p+p{margin-top:.12rem}.research-tools{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem}.research-tools label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:.2rem}.research-tools button,.research-tools select{font-size:.8rem;padding:.45rem .7rem}.game{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}.placebar{padding:1.5rem;display:flex;justify-content:space-between;gap:1.25rem;align-items:start;flex-wrap:wrap;border-bottom:1px solid var(--line)}.placebar h1{margin:.3rem 0 .45rem}.place-subtitle{color:var(--muted);font-size:.85rem}.clock{text-align:right}.clock dt{color:var(--muted);font-size:.8rem}.clock dd{font-size:2.1rem;line-height:1.3;font-weight:650;font-variant-numeric:tabular-nums}.summarybar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.summarybar>div{background:var(--surface);padding:.85rem 1.25rem;min-width:0}.summarybar dt{color:var(--muted);font-size:.78rem}.summarybar dd{font-size:1rem;font-weight:650;margin-top:.15rem}.summarybar small{display:block;color:var(--muted);font-weight:400;font-size:.75rem;margin-top:.15rem}.workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(21rem,.9fr);gap:1.35rem;padding:1.5rem;align-items:start}.storage,.side{min-width:0;display:grid;gap:1rem}.panel{background:var(--detail);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;min-width:0}.panel-head{display:flex;align-items:start;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.85rem}.panel-head .small{margin-top:.25rem}.label{font-size:.72rem;line-height:1.3;display:inline-block;padding:.3rem .5rem;border:1px solid var(--line);border-radius:3px;color:var(--muted)}.label.draft{border:2px dashed var(--focus);color:var(--focus)}.label.current{border:2px solid var(--line);color:var(--text)}.label.recorded{border:3px double var(--line)}.label.reserved{border:3px double var(--line);color:var(--text)}.item-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.item-list button{text-align:left;min-width:0;font-size:.88rem;padding:.6rem .65rem}.item-list button small{display:block;color:var(--muted);font-size:.73rem;font-weight:400}.source-items{border-top:1px solid var(--line);padding-top:.85rem;margin-top:1rem}.source-items h3{font-size:.92rem;margin-bottom:.5rem}.source-items .item-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr))}.grid-help{font-size:.85rem;color:var(--muted);margin-bottom:.8rem}.grid-wrap{overflow-x:auto;padding:6px;margin:.5rem -4px .7rem;max-width:calc(100% + 8px)}.grid{display:grid;grid-template-columns:repeat(6,minmax(4.25rem,1fr));grid-template-rows:repeat(4,5rem);gap:3px;position:relative;isolation:isolate}.cell{padding:.2rem;border:1px dashed var(--line);border-radius:0;font-size:.7rem;color:var(--muted);background:var(--bg);position:relative;min-width:0}.cell.occupied{color:transparent}.cell:focus-visible{z-index:4;background:transparent;outline-offset:-3px}.object{pointer-events:none;z-index:1;border:1px solid var(--line);border-radius:5px;background:var(--surface);display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;padding:.25rem;font-size:.85rem;line-height:1.35;overflow-wrap:anywhere;min-width:0}.object.selected{border:3px solid var(--accent);color:var(--accent);font-weight:700}.object.reserved{border-style:double;border-width:4px}.object small{font-size:.67rem;margin-top:.2rem;color:var(--muted);font-weight:500}.preview{pointer-events:none;z-index:2;display:flex;align-items:flex-start;justify-content:flex-end;border:3px dashed var(--focus);background:repeating-linear-gradient(135deg,transparent 0 9px,#f0d48a26 9px 12px)}.preview span{background:var(--bg);color:var(--focus);font-size:.7rem;padding:.15rem .25rem;line-height:1.3}.legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;font-size:.75rem;color:var(--muted)}.legend b{font-weight:650;color:var(--text)}.readingnav{display:flex;gap:.5rem;flex-wrap:wrap}.readingnav button{flex:1 1 auto;font-size:.85rem;padding:.5rem .7rem}.facts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);gap:.55rem .85rem;font-size:.88rem}.facts dt{color:var(--muted)}.facts dd{font-weight:550}.rule{border-top:1px solid var(--line);padding-top:.85rem;margin-top:.85rem}.read-note{font-size:.81rem;color:var(--muted);margin-top:.85rem}.selected-name{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}.selected-name h3{font-size:1.2rem}.detail-note{background:var(--surface);border-left:3px solid var(--line);padding:.75rem .85rem;font-size:.88rem;margin-top:.85rem}.back{font-size:.8rem;padding:.4rem .6rem}.draft-reminder{border:2px dashed var(--focus);border-radius:var(--radius);padding:.75rem .85rem;font-size:.83rem;color:var(--text)}.draft-reminder a{display:inline-block;margin-top:.2rem}.action-card{border-top:3px solid var(--accent)}.action-card.has-draft{border:2px dashed var(--focus)}.draft-route{margin:.7rem 0;padding:.85rem;background:var(--surface);border:1px solid var(--line)}.draft-route p+p{margin-top:.35rem}.draft-route strong{font-size:1.05rem}.actions{display:grid;gap:.55rem;margin-top:1rem}.entry{padding:.9rem;background:var(--surface);border:3px double var(--line);border-radius:var(--radius);font-size:.9rem}.entry time{color:var(--muted);font-size:.8rem}.entry h3{margin:.4rem 0}.empty{color:var(--muted);font-size:.88rem;padding:.5rem 0}.receipt-list{list-style:none;padding:0;margin:0}.receipt-list li+li{margin-top:.8rem}.feedback{border-top:1px solid var(--line);padding:.8rem 1.5rem;background:var(--bg);font-size:.83rem;color:var(--muted);min-height:3.4rem}.reviewer{margin-top:1rem;border:1px solid var(--line);border-radius:var(--radius);font-size:.85rem;color:var(--muted);background:var(--bg)}.reviewer summary{min-height:44px;cursor:pointer;padding:.8rem 1rem;color:var(--text)}.reviewer>div{padding:0 1rem 1rem}.reviewer h2{font-size:1rem;margin:1rem 0 .5rem}.reviewer ul{padding-left:1.2rem}.reviewer li+li{margin-top:.35rem}[hidden]{display:none!important}
+@media(max-width:70rem){.workspace{grid-template-columns:minmax(0,1fr)}.clock{text-align:left}.side{gap:1rem}}
+@media(max-width:42rem){.wrap{padding:.75rem .65rem 1.5rem}.placebar{padding:1rem}.workspace{padding:1rem;gap:1rem}.summarybar{grid-template-columns:1fr}.summarybar>div{padding:.6rem 1rem;display:grid;grid-template-columns:1fr 1.4fr;gap:.5rem}.summarybar dd{margin:0}.item-list{grid-template-columns:repeat(2,minmax(0,1fr))}.facts{grid-template-columns:1fr;gap:.2rem}.facts dd{padding-bottom:.45rem}.feedback{padding:.75rem 1rem}.panel{padding:.9rem}}
+:root[data-text-scale="200"] .workspace{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#game-heading">소지품으로 건너뛰기</a>
+<div class="wrap">
+<header class="researchbar" aria-label="연구 시안 도구">
+  <div><p class="eyebrow">R10-8.2 · DI01</p><p class="name">데스크톱 소지품 화면 설계 가안</p><p class="small muted">Windows · macOS / UI-A 임시 기준</p></div>
+  <div class="research-tools"><div><label for="text-scale">글자·UI 크기</label><select id="text-scale"><option value="100">100%</option><option value="125">125%</option><option value="150">150%</option><option value="200">200%</option></select></div><button type="button" id="research-reset">연구 상황 초기화</button></div>
+</header>
+<main class="game" aria-labelledby="game-heading">
+  <header class="placebar"><div><p class="eyebrow" id="place-name">임시 거처</p><h1 id="game-heading" tabindex="-1">소지품</h1><p class="place-subtitle">물품의 현재 위치와 상태를 읽고, 배치를 검토합니다.</p></div><dl class="clock"><dt>작중 시각</dt><dd><time id="current-time">08:40</time></dd></dl></header>
+  <dl class="summarybar" aria-label="현재 가방 상태"><div><dt>가방 포함 질량</dt><dd><span id="bag-mass" class="numeric">2.34 kg</span><small id="bag-limit">가방 구조 한도 3 kg · 개인 운반 능력 미평가</small></dd></div><div><dt>실제 격자 점유</dt><dd><span id="bag-used" class="numeric">13 / 24칸</span><small id="bag-size">여행용 배낭 · 6열 4행</small></dd></div><div><dt>현재 가방 속 물품</dt><dd><span id="bag-count">비예약 5 · 예약 1개</span><small>실제 사용 조건은 물품별로 확인합니다.</small></dd></div></dl>
+  <div class="workspace">
+    <section class="storage" aria-label="물품 선택과 가방 배치">
+      <section class="panel" aria-labelledby="items-heading"><header class="panel-head"><div><h2 id="items-heading" tabindex="-1">물품 선택</h2><p class="small muted">선택하면 현재 위치와 상태를 읽습니다.</p></div><span class="label current">현재 보유·접근</span></header><div id="bag-items" class="item-list" role="group" aria-label="가방 속 물품"></div><div class="source-items"><h3>현장에서 접근 가능한 물품</h3><div id="source-items" class="item-list" role="group" aria-label="현장 접근 물품"></div><p class="read-note">현장 접근과 소유·사용권은 별개입니다.</p></div></section>
+      <section class="panel" aria-labelledby="grid-heading"><header class="panel-head"><div><h2 id="grid-heading" tabindex="-1">가방의 실제 배치</h2><p class="small muted" id="grid-bag-name">여행용 배낭</p></div><span class="label current">실제 점유</span></header><p class="grid-help" id="grid-help">물품을 고른 뒤 놓을 <strong>왼쪽 위 칸</strong>을 지정합니다. 확정 전에는 실제 배치가 유지됩니다.</p><div class="grid-wrap"><div id="bag-grid" class="grid" role="group" aria-label="여행용 배낭 6열 4행" aria-describedby="grid-help grid-keyboard"></div></div><div class="legend"><span><b>물품 블록</b> 실제 점유</span><span><b>굵은 선·선택</b> 조회 대상</span><span><b>이중선·예약</b> 자유 배치 불가</span><span><b>빗금·초안</b> 미확정</span></div><p class="read-note" id="grid-keyboard">Tab으로 격자 진입 · 방향키·Home·End로 칸 이동 · Enter/Space로 지정 · Tab으로 나가기. 폭이 부족하면 격자 안에서 좌우로 스크롤합니다.</p><p class="read-note rule" id="bag-breakdown"></p></section>
+      <div id="storage-draft-reminder" class="draft-reminder" hidden></div>
+    </section>
+    <aside class="side" aria-label="선택 물품과 배치 검토">
+      <nav class="readingnav" aria-label="관련 내용 열람"><button type="button" id="open-detail" data-panel="detail" aria-controls="reading-panel" aria-pressed="true">선택 물품</button><button type="button" id="open-history" data-panel="history" aria-controls="reading-panel" aria-pressed="false">배치 결과 이력 <span id="history-count">0</span></button></nav>
+      <section id="reading-panel" class="panel" aria-labelledby="reading-heading"></section>
+      <section id="action-panel" class="panel action-card" aria-labelledby="action-heading"></section>
+      <section id="recent-panel" class="panel" aria-labelledby="recent-heading"></section>
+    </aside>
+  </div>
+  <div class="feedback"><p id="feedback" role="status" aria-live="polite" aria-atomic="true">물품을 선택하고 현재 위치와 상태를 확인하세요.</p></div>
+</main>
+<details class="reviewer" id="reviewer-details"><summary>검토자용 · 설계 가정과 확인 범위</summary><div>
+  <p>소지품 I/WF03의 물품 조회·가방 격자·배치 초안·확정/취소·결과를 구체화한 연구 시안입니다. I의61개 요구사항 전체나 실제 제품을 완성한 것은 아닙니다. A+Balanced/UI-A를 임시 사용하며 UI-B/C와 ART-A/B/C의 최종 선택은 열려 있습니다. 별도 미술 자산은 없습니다.</p>
+  <h2>고정 상황과 규칙</h2><ul><li>원본 wireframeModel을 그대로 재사용합니다. WF03을 생성한 뒤 원본 탐색으로 I에 진입합니다. 현재08:40, 임시 거처, 여행용 배낭6×4, 가방 포함2.34kg, 구조한도3kg, 비예약5/예약1, 현장 빈용기1개입니다.</li><li>조회 대상과 미확정 초안 대상은 별개입니다. 초안 중 다른 물품을 읽어도 초안·실제 점유·질량·원천은 유지됩니다. 예약물품은 조회할 수 있으나 자유 배치 대상이 아닙니다.</li><li>격자 칸 지정은 조회 중인 물품의 좌상단 배치 후보를 만듭니다. 점유 칸의 물품을 조회하는 조작이 아닙니다. 확정은 현재 조건을 다시 검수하며, 기존 실제 위치는 그전까지 유지됩니다.</li><li>원본 예시는 배치 확정 시 작중 시간을 늘리지 않습니다. 이 시간 처리와3kg 한도는 실제 제품의 비용·개인 운반 능력을 확정한 값이 아닙니다. 같은 좌표를 확정해도 원본은 위치 갱신 결과를 남기며, 이를 추가 이동·시간 소모로 표시하지 않습니다.</li><li>현장 빈용기의 이전은 원본 모형의 지원 예시입니다. 현장 접근이나 가방 배치를 소유·사용권의 완전한 판정으로 다루지 않습니다.</li></ul>
+  <h2>지원하지 않는 범위</h2><p>회전·자동정리·새 전역 단축키·사용/섭취·수리·조리·분해·처분·용기 내용물 분리/합치기·장비 전환·다른 가방·실제 권리 판정은 이 가안에 추가하지 않았습니다. 원본에 없는 지역·계절·날씨·건강·수면 비율도 만들지 않았습니다. NAV-006 보류와 U21은 유지합니다.</p>
+  <p>연구 초기화는 이 독립 고정 상황을 다시 만듭니다. 현재 장소 DL01과 실제 회차/초안을 공유하거나 저장을 복원하는 기능이 아닙니다. 글자·UI 크기는 이 HTML의 표현 배율이며 초기화 뒤에도 유지됩니다. OS DPI·Retina·물리 픽셀이나 한글 몸체 높이 측정 결과가 아닙니다.</p>
+  <p>원본/새 순수 함수 검토와 실제 UI 검증은 구분합니다. 새 브라우저·DOM/렌더·키보드·초점·보조공학·기기·참가자 검증 및 HTML 스크린샷은 미실행입니다. 과거 VD02의 제한된59/59를 이 HTML의 검증으로 이월하지 않습니다. 실제 네트워크·서버·저장·LLM·타이머와 연결하지 않습니다.</p>
+  <p><a href="https://github.com/JDeun/servive-game-project/blob/main/docs/257-r10-functional-ui-prd.md">기능적 UI PRD</a> · <a href="https://github.com/JDeun/servive-game-project/blob/main/docs/272-r10-desktop-inventory-detailed-design.md">소지품 상세 설계</a> · <a href="https://github.com/JDeun/servive-game-project/blob/main/docs/research-prototypes/r10-desktop/current-place.html">현재 장소 DL01 자료</a></p>
+</div></details>
+</div>
+<script>
+function wireframeModel(){
+  "use strict";
+  const names={E:"회차 선택",P:"초기 준비",L:"현재 장소",M:"지도·이동",K:"개인 상태",I:"소지품",N:"통신·정보",C:"인물·관계",W:"종료·복기",X:"설정"};
+  const fixtureNames=["새 회차·준비","현재 장소·상태","인벤토리·활용","지도·이동·시설","라디오·정보","NPC·거래","종료·재도전","설정·오류"];
+  const tasks=["지역과 가방을 선택하고 준비품 배치를 검토합니다. 시작 수락 전에 실제 회차는 없습니다.","현재 장소의 물품과 개인 상태, 사용 조건을 비교합니다. 지원 예시 휴식의 결과를 확인할 수 있습니다.","물품을 선택한 뒤 빈 칸을 지정하고 초안 확정/취소를 비교합니다. 예약 물품과 실제 자유량도 확인합니다.","오래된 시설 보고를 읽고 경로를 계획합니다. 출발·중단·대체 경로·도착의 실제 예시를 구분합니다.","가동 정책을 선택하고 별도의 수동 확인 요청을 보냅니다. 실제 소모와 받은 방송만 확인합니다.","작성형 대화와 거래 제안을 검토합니다. 합의만으로 자산이 바뀌지 않는지 확인합니다.","이미 종료된 회차의 원인과 질문형 힌트를 확인하고 독립 새 회차를 선택합니다.","배치 초안을 보존한 채 설정에 접근하고, 접수 거절/결과 조회를 확인합니다."];
+  const catalog={
+    water:{name:"물병",w:1,h:2,mass:.45,detail:"내용물 300mL / 용기 명목 500mL · 이용 조건 미평가"},
+    food:{name:"통조림",w:2,h:1,mass:.35,detail:"밀봉 · 보관 이력 일부 미확인"},
+    cloth:{name:"접은 천",w:2,h:1,mass:.2,detail:"건조 관측 · 현재 자유 사용 가능"},
+    radio:{name:"수신기",w:2,h:2,mass:.4,detail:"수신 전용 · 전원 3/4 (데모 단위)"},
+    book:{name:"수첩",w:1,h:2,mass:.15,detail:"기록 매체 · 이미 읽은 내용과 물리 소유 분리"},
+    tin:{name:"빈 용기",w:1,h:1,mass:.08,detail:"내용물 없음 · 용기 자체는 존재"},
+    spare:{name:"보조 전지",w:1,h:1,mass:.09,detail:"실제 작업 예약 상태 · 자유 사용 불가"}
+  };
+  const prepPrice={water:20,food:25,cloth:10,radio:35,book:10,tin:5,spare:10};
+  const clone=x=>JSON.parse(JSON.stringify(x));
+  const bagSpec={small:{name:"천 배낭",w:5,h:4,mass:.4,limit:2.0},large:{name:"여행용 배낭",w:6,h:4,mass:.7,limit:3.0}};
+  const newWorld=()=>({minutes:520,place:"임시 거처",waterNeed:"갈증",fatigue:"피로",bag:"large",items:[{id:"water",x:0,y:0},{id:"food",x:1,y:0},{id:"cloth",x:1,y:1},{id:"radio",x:3,y:0},{id:"book",x:0,y:2},{id:"spare",x:5,y:0,reserved:true}],shelf:["tin"],npcTin:false,northBlocked:false,observations:[{key:"임시 거처",at:"08:40",note:"시작 위치의 현장 관측"}],battery:3,policy:"수동 확인",reports:[{id:"r1",title:"시설 운영 안내",topic:"공동시설",source:"수신한 방송",origin:"07:20",received:"07:45",body:"공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."},{id:"r2",title:"이웃의 전언",topic:"공동시설",source:"직접 대화",origin:"시각 미상",received:"08:05",body:"공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."}],journey:"idle",destination:null,route:"북쪽 연결",travelElapsed:0,offer:"none",contact:true,lastContact:{at:"08:40",place:"임시 거처",note:"시작 시 작성 접촉 관측"},receipts:[],ended:false,runId:1});
+  const firstScreen=(layout,peer)=>layout==="B"?"M":layout==="C"?peer:"L";
+  function initial(fixture=1,layout="A",peer="L",grouping="balanced"){
+    const n=Math.max(1,Math.min(8,Number(fixture)||1)),w=newWorld();
+    const phase=n===1?"pre":n===7?"ended":"active";
+    if(n===6){w.shelf=[];w.npcTin=true;}
+    if(phase==="ended"){w.ended=true;w.place="임시 거처";w.receipts=[{kind:"종료",text:"작성된 실제 회차 종료 예시: 회차 종료가 확정됨. 세부 원인은 기록에서 확인되지 않음.",at:clock(w.minutes),id:1}];}
+    return {fixture:n,layout,peer,grouping:["balanced","compact","specialized"].includes(grouping)?grouping:"balanced",subView:{I:"base",C:"base"},gridFocus:{P:{x:0,y:0},I:{x:0,y:0}},phase,screen:phase==="pre"?"E":phase==="ended"?"W":firstScreen(layout,peer),world:w,setup:{region:"가상 주거지",season:"겨울",actor:"가상 민간인",bag:"large",items:[{id:"water",x:0,y:0},{id:"food",x:1,y:0},{id:"cloth",x:1,y:1}]},draft:null,selected:"water",report:"r1",compareReport:null,historyExpanded:false,detailViews:{},detailOpen:{},researchOpen:{},reportReturn:null,returnFocus:null,prepCompare:false,prepPolicy:"fixed",placeScope:"현장",mapScope:"전체",reportMode:"수신 순서",reportReview:{},shareReview:null,dialoguePreview:null,dialogueSeq:0,contactHistoryOpen:false,target:"공동시설",route:"북쪽 연결",policy:"수동 확인",settings:{large:false,mute:false},returnScreen:null,message:"연구용 고정 상황입니다. 화면을 열어도 작중 상태는 바뀌지 않습니다.",requestSeq:0};
+  }
+  const mass=(items,bag)=>items.reduce((n,i)=>n+catalog[i.id].mass,bagSpec[bag].mass);
+  const cost=items=>items.reduce((n,i)=>n+prepPrice[i.id],0);
+  const accessibleShelf=w=>w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted"?w.shelf:[];
+  const validContact=w=>w.contact&&w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted";
+  function validPlacement(items,bag,id,x,y){
+    const spec=bagSpec[bag],item=catalog[id];
+    if(!item||!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x+item.w>spec.w||y+item.h>spec.h)return false;
+    return !items.some(i=>i.id!==id&&x<i.x+catalog[i.id].w&&x+item.w>i.x&&y<i.y+catalog[i.id].h&&y+item.h>i.y);
+  }
+  const validBag=(items,bag)=>items.every(i=>validPlacement(items,bag,i.id,i.x,i.y))&&mass(items,bag)<=bagSpec[bag].limit+1e-9;
+  function findSpace(items,bag,id){
+    const b=bagSpec[bag];
+    for(let y=0;y<b.h;y++)for(let x=0;x<b.w;x++)if(validPlacement(items,bag,id,x,y))return {id,x,y};
+    return null;
+  }
+  function reduce(old,evt){
+    if(evt.type==="reset")return initial(evt.fixture??old.fixture,evt.layout??old.layout,evt.peer??old.peer,evt.grouping??old.grouping);
+    const s=clone(old),w=s.world;
+    const msg=t=>s.message=t;
+    const receipt=(kind,t)=>{s.requestSeq++;w.receipts.push({kind,text:t,at:clock(w.minutes),id:s.requestSeq});msg(kind+" — "+t);};
+    const isActive=()=>s.phase==="active";
+    const pre=()=>s.phase==="pre";
+    const allowed=()=>pre()?["E","P","X"]:s.phase==="ended"?["W","X"]:["L","M","K","I","N","C","X"];
+    const activeScreen=screen=>isActive()&&s.screen===screen;
+    const specialized=s.grouping==="specialized",special=owner=>specialized&&s.subView[owner]==="detail";
+    const contactWork=()=>!specialized||special("C"),inventoryGrid=()=>!special("I");
+    const activeGrid=()=>pre()&&s.screen==="P"||activeScreen("I")&&inventoryGrid();
+    const gridPoint=(x,y)=>{const b=bagSpec[pre()?s.setup.bag:w.bag];return Number.isInteger(x)&&Number.isInteger(y)&&x>=0&&y>=0&&x<b.w&&y<b.h;};
+    const researchCasesVisible=()=>!specialized||s.screen==="I"&&special("I")||s.screen==="C"&&!special("C")||!["I","C"].includes(s.screen);
+    const edit=(kind,detail={})=>{if(s.draft&&s.draft.kind!==kind){msg("기존 초안을 먼저 확정하거나 취소하세요. 기존 초안은 유지됩니다.");return false;}s.draft={kind,screen:s.screen,...detail};msg("미확정 초안 · 실제 상태는 그대로입니다.");return true;};
+    const blocked=()=>msg("현재 단계 또는 알려진 조건에서는 이 조작을 적용하지 않습니다.");
+    switch(evt.type){
+      case "specialView":
+        if(isActive()&&specialized&&["I","C"].includes(s.screen)&&["base","detail"].includes(evt.value)){s.subView[s.screen]=evt.value;if(s.screen==="I"&&evt.value==="detail")s.researchOpen.I=true;msg("세분 작업면 전환 · 실제 상태/대상/초안 불변");}else blocked();break;
+      case "draftReturn":
+        if(isActive()&&specialized&&s.draft&&["place","offer","handover"].includes(s.draft.kind)){
+          const owner=s.draft.kind==="place"?"I":"C";s.screen=owner;s.subView[owner]=owner==="I"?"base":"detail";s.reportReturn=null;s.returnScreen=null;s.returnFocus=null;msg("확정할 원래 작업면 복귀 · 실제 상태/초안 불변");
+        }else blocked();break;
+      case "nav":
+        if(!allowed().includes(evt.screen))return old;
+        if(evt.screen==="X"&&s.screen!=="X"){s.returnScreen=s.screen;s.returnFocus=evt.originKey||null;}
+        else if(s.screen==="X"&&evt.screen!=="X"){if(s.returnScreen==="N"&&evt.screen!=="N")s.reportReturn=null;s.returnScreen=null;s.returnFocus=null;}
+        if(s.screen==="N"&&!["N","X"].includes(evt.screen))s.reportReturn=null;
+        s.screen=evt.screen;msg("화면 조회 · 실제 상태와 기존 초안 유지");break;
+      case "back":
+        if(s.screen==="X"&&s.returnScreen&&allowed().includes(s.returnScreen)){s.screen=s.returnScreen;s.returnScreen=null;s.returnFocus=null;msg("호출한 작업 맥락으로 복귀");}
+        break;
+      case "setting":
+        if(s.screen!=="X")return old;
+        if(evt.key==="large"||evt.key==="mute"){s.settings[evt.key]=!s.settings[evt.key];msg("표현 설정만 변경되었습니다.");}break;
+      case "setup":
+        if(!pre()||s.screen!=="E")return old;
+        if(evt.key==="region"&&["가상 주거지","가상 읍면"].includes(evt.value)||evt.key==="season"&&["겨울","여름"].includes(evt.value)||evt.key==="actor"&&["가상 민간인","가상 기술직"].includes(evt.value))s.setup[evt.key]=evt.value;
+        msg("준비 조건 초안 · 아직 회차가 생성되지 않았습니다.");break;
+      case "bag":
+        if(!pre()||s.screen!=="P"||!bagSpec[evt.value])return old;
+        if(!validBag(s.setup.items,evt.value)){msg("가방 변경 불가: 현재 배치/질량 제약을 먼저 해결하세요.");break;}
+        s.setup.bag=evt.value;const b=bagSpec[evt.value],p=s.gridFocus.P;s.gridFocus.P={x:Math.min(p.x,b.w-1),y:Math.min(p.y,b.h-1)};msg("준비 가방 초안만 변경되었습니다.");break;
+      case "prepToggle":{
+        if(!pre()||s.screen!=="P"||!catalog[evt.id])return old;
+        const list=s.setup.items;
+        if(list.some(x=>x.id===evt.id)){s.setup.items=list.filter(x=>x.id!==evt.id);msg("준비 선택에서 제외했습니다.");break;}
+        const pos=findSpace(list,s.setup.bag,evt.id);
+        if(!pos||cost(list)+prepPrice[evt.id]>100||mass([...list,pos],s.setup.bag)>bagSpec[s.setup.bag].limit+1e-9){msg("준비 초안에 추가할 수 없습니다. 예산·공간·질량을 각각 확인하세요.");break;}
+        list.push(pos);msg("준비 후보를 배치했습니다. 실제 지급 전입니다.");break;}
+      case "select":
+        if(!((pre()&&s.screen==="P")||activeScreen("I")&&inventoryGrid()))return old;
+        if(catalog[evt.id]){s.selected=evt.id;msg("대상 조회 · 실제 위치와 기존 초안은 유지됩니다.");}break;
+      case "gridFocus":
+        if(activeGrid()&&gridPoint(evt.x,evt.y))s.gridFocus[s.screen]={x:evt.x,y:evt.y};
+        else return old;
+        break;
+      case "cell":{
+        if(!activeGrid()||!gridPoint(evt.x,evt.y))return old;
+        s.gridFocus[s.screen]={x:evt.x,y:evt.y};
+        const list=pre()?s.setup.items:w.items,bag=pre()?s.setup.bag:w.bag;
+        const item=list.find(i=>i.id===s.selected);
+        if(pre()&&!item||!pre()&&!item&&!accessibleShelf(w).includes(s.selected)||item?.reserved){msg("현재 선택 대상은 이 배치 작업의 자유 대상이 아닙니다.");break;}
+        const shapeOK=validPlacement(list,bag,s.selected,evt.x,evt.y), next=list.filter(i=>i.id!==s.selected).concat({id:s.selected,x:evt.x,y:evt.y});const massOK=mass(next,bag)<=bagSpec[bag].limit+1e-9;
+        if(edit(pre()?"prepPlace":"place",{id:s.selected,x:evt.x,y:evt.y,valid:shapeOK&&massOK,reason:!shapeOK?"경계 또는 기존 점유 충돌":!massOK?"가방 질량 한도 초과":"배치 후보 유효"})&&!(shapeOK&&massOK))msg("배치 초안 불가: "+s.draft.reason);break;}
+      case "cancel":
+        s.draft=null;s.policy=w.policy;msg("미확정 선택 취소 · 실제 위치·시간·자원 불변");break;
+      case "startDraft":if(pre()&&s.screen==="P")edit("start");else blocked();break;
+      case "restDraft":if(isActive()&&["L","K"].includes(s.screen)&&w.place==="임시 거처"&&w.journey!=="moving"&&w.journey!=="interrupted")edit("rest");else blocked();break;
+      case "target":if(activeScreen("M")){if(!["공동시설","임시 거처"].includes(evt.value))return old;s.target=evt.value;msg("목적지 조회/선택 · 기존 확정 경로와 초안은 그대로입니다. 새 출발 초안으로 수정할 수 있습니다.");}break;
+      case "route":if(activeScreen("M")&&["북쪽 연결","남쪽 연결"].includes(evt.value)){s.route=evt.value;msg("경로 비교 · 기존 출발 초안은 명시적으로 수정할 때까지 유지됩니다.");}break;
+      case "travelDraft":
+        if(activeScreen("M")&&w.journey!=="moving"&&s.target!==w.place&&!(w.northBlocked&&s.route==="북쪽 연결"))edit("travel",{target:s.target,route:s.route});else blocked();break;
+      case "travelStep":
+        if(activeScreen("M")&&w.journey==="moving"){
+          w.minutes+=10;w.travelElapsed=(w.travelElapsed||0)+10;
+          if(w.route==="북쪽 연결"){w.northBlocked=true;w.place="이동 구간";w.journey="interrupted";w.observations.push({key:"북쪽 연결",at:clock(w.minutes),note:"현장에서 통행 제한 관측 · 도착하지 않음"});receipt("실제 중단 예시","10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.");}
+          else{w.place=w.destination;w.journey="arrived";w.observations.push({key:w.place,at:clock(w.minutes),note:"도착 확인 · 내부/이용 조건 미확인"});receipt("실제 도착 예시","10분 경과. "+w.place+" 도착. 시설 이용·자산 지급은 성립하지 않았습니다.");}
+        }else blocked();break;
+      case "report":
+        if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)){s.report=evt.id;if(s.compareReport===evt.id)s.compareReport=null;msg("기존 보고 열람 · 새 수신 없음");}break;
+      case "compareReport":if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)&&evt.id!==s.report){s.compareReport=s.compareReport===evt.id?null:evt.id;msg("이미 수신한 기록 비교 · 새 수신/작중 시간 없음");}break;
+      case "clearCompare":s.compareReport=null;msg("비교 닫기 · 기존 기록 유지");break;
+      case "mapScope":if(activeScreen("M")&&["전체","목적지 확대"].includes(evt.value)){s.mapScope=evt.value;msg("지도 조회 범위 변경 · 발견/위치/시간 불변");}break;
+      case "reportMode":if(activeScreen("N")&&["수신 순서","주제별"].includes(evt.value)){s.reportMode=evt.value;msg("기존 수신 기록의 분류만 변경");}break;
+      case "inspectReport":if(isActive()&&["L","M","N"].includes(s.screen)&&w.reports.some(r=>r.id===evt.id)){if(s.screen!=="N")s.reportReturn={screen:s.screen,key:evt.originKey||null};s.screen="N";s.report=evt.id;if(s.compareReport===evt.id)s.compareReport=null;msg("기존 보고 직접 열람 · 새 수신/작중 시간 없음");}break;
+      case "reportBack":if(activeScreen("N")&&s.reportReturn&&["L","M"].includes(s.reportReturn.screen)){s.screen=s.reportReturn.screen;s.reportReturn=null;msg("보고를 호출한 작업으로 복귀 · 실제 상태와 초안 불변");}break;
+      case "researchToggle":if(isActive()&&["L","M","K","I","N","C"].includes(s.screen)){s.researchOpen[s.screen]=!s.researchOpen[s.screen];msg("독립 연구 사례 표시만 변경 · 실제 회차 불변");}break;
+      case "reviewReport":if(activeScreen("N")&&w.reports.some(r=>r.id===evt.id)&&["보류","재검토","미표시"].includes(evt.value)){if(evt.value==="미표시")delete s.reportReview[evt.id];else s.reportReview[evt.id]=evt.value;msg("화면 검토 표지만 변경 · 실제 수신/믿음/작중 행동 불변");}break;
+      case "shareReview":if(activeScreen("N")&&validContact(w)&&w.reports.some(r=>r.id===evt.id)){s.shareReview={id:evt.id,target:"가상 이웃",channel:"직접 대화",status:"검토만"};msg("받은 기록의 전달 후보 검토 · 실제 발화/수신/이전 없음");}else blocked();break;
+      case "shareClose":if(activeScreen("N")){s.shareReview=null;msg("전달 검토 닫기 · 실제 발화 없음");}break;
+      case "dialogueSelect":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&["KD03","KD04","KD05","KD06","KD07","KD09","KD10","P-context"].includes(evt.id)){s.dialogueSeq++;s.dialoguePreview={id:evt.id,status:"selected",token:s.dialogueSeq};msg("작성 입력 사례 선택 · 실제 자연어 추론/발화 없음");}else blocked();break;
+      case "dialogueBegin":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&s.dialoguePreview?.status==="selected"){s.dialoguePreview.status="reviewing";msg("추론 대기 화면의 작성 모형 · 실제 작중 시간 없음");}else blocked();break;
+      case "dialogueResult":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&s.dialoguePreview?.status==="reviewing"&&String(s.dialoguePreview.token)===String(evt.token)){s.dialoguePreview.status="reviewed";msg("사전 작성 해석 결과 조회 · 실제 모델/발화/실행 없음");}else blocked();break;
+      case "dialogueFallback":if(activeScreen("C")&&contactWork()&&s.researchOpen.C&&validContact(w)&&["selected","reviewing","reviewed"].includes(s.dialoguePreview?.status)){s.dialoguePreview.status="fallback";msg("작성형 경로로 전환 · 미확정 해석의 실제 효과 없음");}else blocked();break;
+      case "dialogueCancel":if(activeScreen("C")){s.dialoguePreview=null;msg("미확정 대화 검토 취소 · 실제 시간/관계/자산 불변");}break;
+      case "contactHistory":if(activeScreen("C")){s.contactHistoryOpen=!s.contactHistoryOpen;msg("기존 접촉·교환 결과 조회 · 재실행 없음");}break;
+      case "prepCompare":if(pre()&&s.screen==="P"){s.prepCompare=!s.prepCompare;msg("초기 준비 정책 비교 · 실제 후보/예산/회차 불변");}break;
+      case "prepPolicy":if(pre()&&s.screen==="P"&&s.prepCompare&&["fixed","bounded"].includes(evt.value)){s.prepPolicy=evt.value;msg("과거 작성 비교 정책 조회 · 재추첨 미실행");}break;
+      case "placeScope":if(activeScreen("L")&&["현장","관측 이력"].includes(evt.value)){s.placeScope=evt.value;msg("실제 기존 관측의 조회 범위 선택 · 조사/자산 지급 없음");}break;
+      case "detailOpen":{const owners={"purpose":"I","work":"I","vehicle":"M","service":"L","people":"C","contents":"I","equipment":"I","health":"K","relations":"C","care":"C","society":"C","transferSocial":"C","comms":"N","infoSources":"N","shelter":"L","environment":"L","nature":"L","mobility":"M","loss":"I"};if(isActive()&&researchCasesVisible()&&s.researchOpen[s.screen]&&owners[evt.group]===s.screen){s.detailOpen[s.screen]=s.detailOpen[s.screen]===evt.group?null:evt.group;msg("독립 연구 사례 열람 · 현재 회차 상태 불변");}break;}
+      case "detailView":{
+        const groups={"purpose":["I",3],"work":["I",4],"vehicle":["M",4],"service":["L",3],"people":["C",4],"contents":["I",5],"equipment":["I",4],"health":["K",3],"relations":["C",4],"care":["C",4],"society":["C",6],"transferSocial":["C",3],"comms":["N",4],"infoSources":["N",3],"shelter":["L",4],"environment":["L",4],"nature":["L",4],"mobility":["M",4],"loss":["I",4]};const g=groups[evt.group],i=Number(evt.value);
+        if(isActive()&&researchCasesVisible()&&s.researchOpen[s.screen]&&g&&s.screen===g[0]&&s.detailOpen[s.screen]===evt.group&&Number.isInteger(i)&&i>=0&&i<g[1]){s.detailViews={...s.detailViews,[evt.group]:i};msg("독립 작성 사례 기록 비교 · 실제 회차 상태/초안/시각/재고 불변");}
+        break;}
+      case "toggleHistory":if(!pre()){s.historyExpanded=!s.historyExpanded;msg("확정 결과 이력 조회 · 재실행 없음");}break;
+      case "policy":if(activeScreen("N")&&["수동 확인","미사용"].includes(evt.value)&&w.items.some(i=>i.id==="radio")){if(edit("policy",{value:evt.value}))s.policy=evt.value;}break;
+      case "listenDraft":if(activeScreen("N")&&w.policy==="수동 확인"&&w.battery>0&&w.items.some(i=>i.id==="radio"))edit("listen");else blocked();break;
+      case "talk":if(activeScreen("C")&&contactWork()&&validContact(w)){msg("작성형 대화 미리보기 (실제 발화/비용 없음): “지금은 이야기할 수 있어요. 교환은 조건을 확인해야 합니다.” 실제 물품 이전 없음.");}else blocked();break;
+      case "offerDraft":if(activeScreen("C")&&contactWork()&&validContact(w)&&w.npcTin&&w.offer==="none"&&w.items.some(i=>i.id==="cloth"&&!i.reserved)&&!w.items.some(i=>i.id==="tin"))edit("offer");else blocked();break;
+      case "handoverDraft":if(activeScreen("C")&&contactWork()&&validContact(w)&&w.npcTin&&w.offer==="accepted")edit("handover");else blocked();break;
+      case "leaveContact":if(activeScreen("C")&&contactWork()&&validContact(w)){w.lastContact={at:clock(w.minutes),place:w.place,note:"상대가 자리를 떠나는 것을 관측"};w.contact=false;s.dialoguePreview=null;s.shareReview=null;if(w.offer==="accepted")w.offer="expired";receipt("접촉 종료 예시","상대가 자리를 떠났습니다. 이전 합의를 실행할 수 없습니다.");}break;
+      case "retry":
+        if(s.phase!=="ended"||s.screen!=="W")return old;
+        {const next=initial(1,s.layout,s.peer,s.grouping);next.world.runId=w.runId+1;next.fixture=s.fixture;next.message="새 회차 준비입니다. 종료 회차의 지식·자산·기록을 이월하지 않습니다.";return next;}
+      case "forfeitDraft":if(activeScreen("X"))edit("forfeit");else blocked();break;
+      case "errorExample":
+        if(isActive()&&s.fixture===8&&s.screen==="X"){receipt("접수 거절 예시","관련 조건 재검수가 필요합니다. 실제 시간·자산은 변경되지 않았습니다.");}else blocked();break;
+      case "confirm":{
+        const d=s.draft;if(!d){blocked();break;}
+        const domain={prepPlace:["P","pre"],start:["P","pre"],place:["I","active"],rest:[s.screen,"active"],travel:["M","active"],policy:["N","active"],listen:["N","active"],offer:["C","active"],handover:["C","active"],forfeit:["X","active"]}[d.kind];
+        if(!domain||s.screen!==domain[0]||s.phase!==domain[1]||d.kind==="rest"&&!["L","K"].includes(s.screen)){blocked();break;}
+        if(d.kind==="place"&&!inventoryGrid()||["offer","handover"].includes(d.kind)&&!contactWork()){msg("확정할 원래 작업면으로 돌아가세요. 실제 상태는 불변입니다.");break;}
+        if(d.kind==="prepPlace"||d.kind==="place"){
+          const list=pre()?s.setup.items:w.items,bag=pre()?s.setup.bag:w.bag,item=list.find(i=>i.id===d.id);
+          if(!validPlacement(list,bag,d.id,d.x,d.y)||item?.reserved||!item&&(pre()||!accessibleShelf(w).includes(d.id))){msg("배치 거절 · 기존 물품은 유지됩니다.");break;}
+          const next=list.filter(i=>i.id!==d.id).concat({...item,id:d.id,x:d.x,y:d.y});
+          if(!validBag(next,bag)){msg("배치 거절 · 현재 공간/질량 제약 불충족");break;}
+          if(pre()){s.setup.items=next;msg("준비 초안 배치만 반영했습니다.");}
+          else{w.items=next;w.shelf=w.shelf.filter(id=>id!==d.id);receipt("실제 이전 예시",catalog[d.id].name+"의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.");}
+        }else if(d.kind==="start"){
+          if(!validBag(s.setup.items,s.setup.bag)||cost(s.setup.items)>100||s.setup.items.length===0){msg("시작 거절 예시: 유효한 준비 구성을 확인하세요. 실제 회차는 시작되지 않았습니다.");break;}
+          const id=w.runId,fresh=newWorld();fresh.runId=id;fresh.bag=s.setup.bag;fresh.items=clone(s.setup.items);fresh.shelf=fresh.items.some(i=>i.id==="tin")?[]:["tin"];fresh.reports=[];fresh.battery=fresh.items.some(i=>i.id==="radio")?3:0;fresh.region=s.setup.region;fresh.season=s.setup.season;fresh.actor=s.setup.actor;fresh.receipts=[{kind:"실제 시작 예시",text:"준비 초안에서 새 회차가 확정되었습니다.",at:clock(fresh.minutes),id:1}];s.requestSeq=1;s.compareReport=null;s.historyExpanded=false;
+          s.world=fresh;s.phase="active";s.screen=firstScreen(s.layout,s.peer);s.reportReturn=null;s.returnFocus=null;s.researchOpen={};s.selected=fresh.items[0]?.id??"water";msg("실제 시작 예시 · "+fresh.region+" / "+fresh.season+" (회차 중 고정)");
+        }else if(d.kind==="rest"){
+          if(w.place!=="임시 거처"||w.journey==="moving"||w.journey==="interrupted"){blocked();break;}w.minutes+=20;w.fatigue="부담 완화 관측";receipt("실제 휴식 예시","20분 경과, 활동 부담 완화. 수면 부족과 수분 필요는 별개입니다.");
+        }else if(d.kind==="travel"){
+          if(w.journey==="moving"||d.target===w.place||w.northBlocked&&d.route==="북쪽 연결"){blocked();break;}
+          w.journey="moving";w.destination=d.target;w.route=d.route;w.travelElapsed=0;if(w.contact)w.lastContact={at:clock(w.minutes),place:w.place,note:"출발 전 마지막 유효 접촉"};w.contact=false;s.dialoguePreview=null;s.shareReview=null;if(w.offer==="accepted")w.offer="expired";receipt("출발 요청 수락 예시","목적지 "+d.target+" · 아직 도착하지 않았습니다.");
+        }else if(d.kind==="policy"){
+          if(!w.items.some(i=>i.id==="radio")){blocked();break;}w.policy=d.value;s.policy=w.policy;receipt("운용 정책 변경 예시","정책: "+w.policy+". 아직 가동·소비·수신이 발생하지 않았습니다.");
+        }else if(d.kind==="listen"){
+          if(w.policy!=="수동 확인"||w.battery<=0||!w.items.some(i=>i.id==="radio")){blocked();break;}
+          w.minutes+=5;w.battery--;const id="r"+(w.reports.length+10);
+          const correction=s.fixture===5&&w.reports.some(r=>r.id==="r1")&&w.reports.some(r=>r.source==="실제 수신 예시")&&!w.reports.some(r=>r.corrects==="r1");
+          w.reports.push(correction?{id,title:"시설 안내 정정 조각",topic:"공동시설",source:"실제 수신 예시",origin:"미상",received:clock(w.minutes),body:"이전 시설 운영 안내 중 이용 시간 조건을 정정한다는 방송 조각. 정확한 새 이용 시간은 수신하지 못했습니다.",corrects:"r1"}:{id,title:"추가 수신 조각",topic:"대상 미확인",source:"실제 수신 예시",origin:"미상",received:clock(w.minutes),body:"“… 일부 기능만 이용 가능합니다.” 앞뒤 내용은 수신하지 못했습니다."});s.report=id;receipt("실제 청취 예시","5분 경과, 전원 1 데모 단위 사용. 실제 받은 조각 1건만 추가.");
+        }else if(d.kind==="offer"){
+          if(!validContact(w)||!w.npcTin||w.offer!=="none"||!w.items.some(i=>i.id==="cloth"&&!i.reserved)||w.items.some(i=>i.id==="tin")){blocked();break;}w.offer="accepted";w.lastContact={at:clock(w.minutes),place:w.place,note:"실제 교환 응답을 관측"};receipt("상대 응답 예시","접은 천과 빈 용기 교환에 동의. 아직 양쪽 물품 이전 없음.");
+        }else if(d.kind==="handover"){
+          const cloth=w.items.find(i=>i.id==="cloth"&&!i.reserved),rest=w.items.filter(i=>i.id!=="cloth"),pos=findSpace(rest,w.bag,"tin");
+          if(!validContact(w)||!w.npcTin||w.offer!=="accepted"||!cloth||w.items.some(i=>i.id==="tin")||!pos||!validBag([...rest,pos],w.bag)){if(!validContact(w)){msg("유효 접촉 종료 · 실제 인계 요청을 실행하지 않았습니다.");break;}receipt("거래 불성립 예시","실제 양측 자산은 변경되지 않았습니다.");s.draft=null;break;}
+          w.items=[...rest,pos];w.npcTin=false;w.offer="done";w.lastContact={at:clock(w.minutes),place:w.place,note:"실제 교환 인계 확인"};receipt("실제 인계 예시","접은 천 1개 전달, 빈 용기 1개 수령. 같은 인계 결과 재실행 없음.");
+        }else if(d.kind==="forfeit"){
+          w.ended=true;s.phase="ended";s.screen="W";s.returnScreen=null;s.returnFocus=null;s.reportReturn=null;s.dialoguePreview=null;s.shareReview=null;receipt("실제 종료 예시","명시 포기 요청의 종료 결과입니다. 활성 회차 재개 없음.");
+        }
+        s.draft=null;break;}
+      case "readReceipt":if(!pre()&&w.receipts.length)s.historyExpanded=true;msg(w.receipts.length?"기존 결과 재조회 · 재실행하지 않습니다.":"아직 확정된 결과가 없습니다.");break;
+      default:return old;
+    }
+    return s;
+  }
+  function clock(minutes){return String(Math.floor(minutes/60)%24).padStart(2,"0")+":"+String(minutes%60).padStart(2,"0");}
+  return {names,fixtureNames,tasks,catalog,prepPrice,bagSpec,initial,reduce,mass,cost,validPlacement,validBag,clock,accessibleShelf,validContact};
+}
+
+// Pure projection and input boundaries used by the authored DOM path.
+function inventoryInitial(model){return model.reduce(model.initial(3,"A","L","balanced"),{type:"nav",screen:"I"});}
+function inventoryProjection(s,model){
+  const w=s.world,copy=value=>JSON.parse(JSON.stringify(value)),bag=model.bagSpec[w.bag];
+  const active=s.phase==="active"&&s.screen==="I"&&(s.grouping!=="specialized"||s.subView.I!=="detail");
+  const accessible=model.accessibleShelf(w),carriedMass=model.mass(w.items,w.bag);
+  const describe=(id,actual)=>{const d=model.catalog[id];if(!d)return null;return {id,name:d.name,width:d.w,height:d.h,mass:d.mass,detail:d.detail,location:actual?"bag":accessible.includes(id)?"source":"unavailable",x:actual?.x??null,y:actual?.y??null,reserved:!!actual?.reserved};};
+  const items=w.items.map(i=>describe(i.id,i)),sources=accessible.map(id=>describe(id,null));
+  const selected=describe(s.selected,w.items.find(i=>i.id===s.selected));
+  const validate=(id,x,y)=>{
+    if(!active)return {valid:false,reason:"현재 작업에서 배치를 확정할 수 없습니다."};
+    const item=w.items.find(i=>i.id===id);
+    if(!model.catalog[id]||item?.reserved||!item&&!accessible.includes(id))return {valid:false,reason:"현재 선택 대상은 이 배치 작업의 자유 대상이 아닙니다."};
+    if(!model.validPlacement(w.items,w.bag,id,x,y))return {valid:false,reason:"경계 또는 기존 점유 충돌"};
+    const next=w.items.filter(i=>i.id!==id).concat({...item,id,x,y});
+    if(!model.validBag(next,w.bag))return {valid:false,reason:"현재 공간·질량 제약 불충족"};
+    return {valid:true,reason:"배치 후보 유효"};
+  };
+  let draft=null;
+  if(s.draft?.kind==="place"){
+    const d=s.draft,def=model.catalog[d.id],item=w.items.find(i=>i.id===d.id),check=validate(d.id,d.x,d.y);
+    if(def)draft={id:d.id,name:def.name,x:d.x,y:d.y,width:def.w,height:def.h,originalValid:!!d.valid,originalReason:d.reason,currentValid:check.valid,currentReason:check.reason,source:item?{kind:"bag",x:item.x,y:item.y}:{kind:accessible.includes(d.id)?"source":"unavailable",x:null,y:null},candidateMass:carriedMass+(item?0:def.mass)};
+  }
+  const receipts=w.receipts.map(r=>({kind:r.kind,text:r.text,at:r.at}));
+  return {screen:s.screen,phase:s.phase,time:model.clock(w.minutes),minutes:w.minutes,place:w.place,bag:{name:bag.name,width:bag.w,height:bag.h,emptyMass:bag.mass,structureLimit:bag.limit,carriedMass,itemMass:carriedMass-bag.mass,usedCells:w.items.reduce((n,i)=>n+model.catalog[i.id].w*model.catalog[i.id].h,0),totalCells:bag.w*bag.h,itemCount:items.length,reservedCount:items.filter(i=>i.reserved).length,nonReservedCount:items.filter(i=>!i.reserved).length},items,sources,selected,selectedId:s.selected,selectedCanPlace:active&&!!selected&&selected.location!=="unavailable"&&!selected.reserved,draft,otherDraft:!!s.draft&&s.draft.kind!=="place",canConfirm:!!draft?.currentValid,canCancel:!!draft,focus:copy(s.gridFocus.I),receipts,receiptCount:receipts.length,lastReceipt:copy(receipts.at(-1)||null)};
+}
+function inventoryEventReduce(state,event,model){
+  if(!event)return state;
+  if(event.type==="select")return model.reduce(state,{type:"select",id:event.id});
+  if(event.type==="gridFocus"||event.type==="cell")return model.reduce(state,{type:event.type,x:event.x,y:event.y});
+  if(["cancel","confirm","readReceipt"].includes(event.type))return model.reduce(state,{type:event.type});
+  return state;
+}
+function inventoryUiInitial(){return {panel:"detail",returnFocus:null,textScale:100};}
+function inventoryUiReduce(old,event){
+  const next={...old};
+  if(event.type==="panel"&&["detail","history"].includes(event.panel)){next.panel=event.panel;next.returnFocus=event.panel==="detail"?null:(event.origin||old.returnFocus);}
+  else if(event.type==="scale"&&[100,125,150,200].includes(Number(event.value)))next.textScale=Number(event.value);
+  else if(event.type==="reset")return {...inventoryUiInitial(),textScale:old.textScale};
+  return next;
+}
+(function(){
+"use strict";
+const M=wireframeModel(),copy=x=>JSON.parse(JSON.stringify(x)),byId=id=>document.getElementById(id);
+const esc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let state=inventoryInitial(M),ui=inventoryUiInitial();
+const coords=(x,y)=>(x+1)+"열 "+(y+1)+"행",kg=n=>Number(n.toFixed(2))+" kg";
+const position=(x,y,w=1,h=1)=>"grid-column:"+(x+1)+"/span "+w+";grid-row:"+(y+1)+"/span "+h;
+const contains=(item,x,y)=>x>=item.x&&x<item.x+item.width&&y>=item.y&&y<item.y+item.height;
+function button(label,id,command,attrs=""){return '<button type="button" id="'+id+'" data-command="'+command+'" '+attrs+'>'+esc(label)+'</button>';}
+function facts(rows){return '<dl class="facts">'+rows.map(([name,value])=>'<dt>'+esc(name)+'</dt><dd>'+esc(value)+'</dd>').join("")+'</dl>';}
+function focus(id){const element=byId(id);if(element&&!element.disabled&&!element.closest("[hidden]"))element.focus();}
+function receiptMarkup(r){return '<article class="entry"><time>'+esc(r.at)+'</time><h3>'+(r.kind==="실제 이전 예시"?"배치 결과":"처리 결과")+'</h3><p>'+esc(r.text)+'</p></article>';}
+function draftReminder(v){return v.draft?'<span>'+esc(v.draft.name)+' 배치 검토 중 · '+'미확정'+(v.canConfirm?'':' · 조건 확인 필요')+'</span><br><a href="#action-heading">검토 내용으로 이동</a>':"";}
+function renderItems(v){
+  const itemButton=item=>'<button type="button" id="item-'+esc(item.id)+'" data-item="'+esc(item.id)+'" aria-pressed="'+(v.selectedId===item.id)+'">'+esc(item.name)+'<small>'+(item.location==="source"?"현장 접근":item.reserved?"예약 · 자유 배치 불가":"가방 · 비예약")+'</small></button>';
+  byId("bag-items").innerHTML=v.items.map(itemButton).join("");
+  byId("source-items").innerHTML=v.sources.length?v.sources.map(itemButton).join(""):'<p class="empty">현재 접근 가능한 현장 물품이 없습니다.</p>';
+}
+function renderGrid(v){
+  let cells="";
+  for(let y=0;y<v.bag.height;y++)for(let x=0;x<v.bag.width;x++){
+    const item=v.items.find(i=>contains(i,x,y)),preview=v.draft?.currentValid&&contains(v.draft,x,y);
+    const label=coords(x,y)+": "+(item?item.name+(item.reserved?" · 예약":""):"빈 칸")+(item?.id===v.selectedId?" / 조회 대상":"")+(preview?" / "+v.draft.name+" 배치 초안":"");
+    cells+='<button type="button" class="cell '+(item?"occupied":"")+'" id="cell-'+x+'-'+y+'" data-x="'+x+'" data-y="'+y+'" tabindex="'+(x===v.focus.x&&y===v.focus.y?0:-1)+'" style="'+position(x,y)+'" aria-label="'+esc(label)+'">'+(x+1)+','+(y+1)+'</button>';
+  }
+  for(const item of v.items)cells+='<div aria-hidden="true" class="object '+(item.id===v.selectedId?"selected ":"")+(item.reserved?"reserved":"")+'" style="'+position(item.x,item.y,item.width,item.height)+'">'+esc(item.name)+(item.reserved?'<small>'+(item.id===v.selectedId?'선택 · ':'')+"예약</small>":item.id===v.selectedId?'<small>선택</small>':'')+'</div>';
+  if(v.draft?.currentValid)cells+='<div aria-hidden="true" class="preview" style="'+position(v.draft.x,v.draft.y,v.draft.width,v.draft.height)+'"><span>'+esc(v.draft.name)+'<br>미확정 초안</span></div>';
+  byId("bag-grid").innerHTML=cells;
+  byId("bag-grid").setAttribute("aria-label",v.bag.name+" "+v.bag.width+"열 "+v.bag.height+"행");
+  byId("grid-bag-name").textContent=v.bag.name;
+  byId("bag-breakdown").textContent="가방 자체 "+kg(v.bag.emptyMass)+" · 휴대 물품 "+kg(v.bag.itemMass)+" · 현장 접근 물품 "+v.sources.length+"개";
+  byId("storage-draft-reminder").hidden=!v.draft;byId("storage-draft-reminder").innerHTML=draftReminder(v);
+}
+function renderReading(v){
+  let body="";
+  if(ui.panel==="history"){
+    body='<header class="panel-head"><div><h2 id="reading-heading" tabindex="-1">배치 결과 이력</h2><p class="small muted">기록 당시 시각 · 현재 '+esc(v.time)+'</p></div>'+button("선택 물품으로 돌아가기","reading-back","back",'class="quiet back"')+'</header>'+(v.receipts.length?'<ol class="receipt-list">'+v.receipts.slice().reverse().map(r=>'<li>'+receiptMarkup(r)+'</li>').join("")+'</ol>':'<p class="empty">아직 확정된 배치 결과가 없습니다.</p>')+'<p class="read-note">기록을 다시 읽어도 물품은 다시 이전되지 않습니다.</p>';
+  }else{
+    const item=v.selected;
+    body='<header class="panel-head"><div><h2 id="reading-heading" tabindex="-1">조회 중인 물품</h2><p class="small muted">현재 실제 위치와 알려진 상태</p></div>'+button("목록으로 돌아가기","item-back","items",'class="quiet back"')+'</header>';
+    if(item){
+      const location=item.location==="bag"?"가방 · "+coords(item.x,item.y):item.location==="source"?"현장에서 접근 가능":"현재 접근 범위 밖";
+      body+='<div class="selected-name"><h3>'+esc(item.name)+'</h3><span class="label '+(item.reserved?"reserved":"current")+'">'+(item.reserved?"예약":"조회 대상")+'</span></div>'+facts([["실제 위치",location],["격자 점유",item.width+" × "+item.height+"칸"],["물품 질량",kg(item.mass)],["배치 조건",item.reserved?"예약 · 자유 배치 불가":v.selectedCanPlace?"배치 후보 지정 가능":"현재 배치 대상 아님"]])+'<p class="detail-note">'+esc(item.detail)+'</p>';
+      if(item.id==="water")body+='<p class="read-note">실제 내용량 300mL · 용기 명목 용량 500mL. 이용 적합성은 미평가입니다.</p>';
+      if(item.id==="tin")body+='<p class="read-note">내용물 없음 · 용기 자체는 존재합니다.</p>';
+      body+='<p class="read-note rule">'+(item.location==="bag"?"현재 휴대 중입니다. 소유·사용권의 상세 조건은 확인되지 않았습니다.":item.location==="source"?"현장에서 접근할 수 있는 물품입니다. 실제 이전과 소유·사용권은 구별합니다.":"현재 접근 범위 밖입니다. 물품 설명과 현재 접근 조건은 구별합니다.")+'</p>';
+    }else body+='<p class="empty">조회할 물품을 선택하세요.</p>';
+  }
+  if(v.draft)body+='<div class="draft-reminder rule">'+draftReminder(v)+'</div>';
+  byId("reading-panel").innerHTML=body;
+}
+function renderAction(v){
+  const panel=byId("action-panel");panel.classList.toggle("has-draft",!!v.draft);
+  if(v.draft){
+    const d=v.draft,origin=d.source.kind==="bag"?"가방 · "+coords(d.source.x,d.source.y):d.source.kind==="source"?"현장 접근 물품":"현재 접근 범위 밖";
+    panel.innerHTML='<header class="panel-head"><h2 id="action-heading" tabindex="-1">배치 검토</h2><span class="label draft">미확정</span></header><div class="draft-route"><p class="small muted">초안 대상</p><p><strong>'+esc(d.name)+'</strong></p><p>'+esc(origin)+' → 가방 · '+esc(coords(d.x,d.y))+'</p></div>'+facts([["현재 가방 포함 질량",kg(v.bag.carriedMass)],["확정 시 후보 질량",kg(d.candidateMass)],["배치 조건",d.currentReason]])+(v.selectedId!==d.id?'<p class="read-note">지금 조회 중인 '+esc(v.selected?.name||"다른 물품")+'과 이 초안의 대상은 다릅니다. 확정 대상은 '+esc(d.name)+'입니다.</p>':"")+'<p class="read-note">'+(d.currentValid?'실제 위치와 원래 점유는 확정 전까지 유지됩니다.':'이 후보는 확정할 수 없습니다. 물품과 칸을 다시 지정하거나 초안을 취소하세요.')+'</p><div class="actions">'+button(d.name+" 배치 확정","confirm-placement","confirm",'class="primary"'+(!v.canConfirm?' disabled':""))+button("배치 검토 취소","cancel-placement","cancel",'class="quiet"')+'</div>';
+  }else{
+    panel.innerHTML='<header class="panel-head"><h2 id="action-heading" tabindex="-1">배치 검토</h2><span class="label current">초안 없음</span></header><p class="empty">'+(v.otherDraft?"다른 미확정 요청을 먼저 확인하세요.":v.selected?.reserved?"예약된 물품은 읽을 수 있지만 자유 배치 대상은 아닙니다.":"물품을 선택한 뒤 격자에서 놓을 왼쪽 위 칸을 지정하세요.")+'</p><p class="read-note">조회만으로 실제 위치나 가방 질량이 바뀌지 않습니다.</p><div class="rule"><a href="#grid-heading">가방 배치로 이동</a></div>';
+  }
+}
+function renderRecent(v){
+  byId("recent-panel").innerHTML='<header class="panel-head"><h2 id="recent-heading" tabindex="-1">최근 결과</h2><span class="label recorded">'+(v.lastReceipt?"기록됨":"기록 없음")+'</span></header>'+(v.lastReceipt?receiptMarkup(v.lastReceipt)+'<p class="read-note">기록 시각 '+esc(v.lastReceipt.at)+' · 현재 시각 '+esc(v.time)+'</p><div class="rule">'+button("배치 결과 이력 보기","read-receipt","readReceipt",'class="quiet full"')+'</div>':'<p class="empty">아직 확정된 배치 결과가 없습니다.</p>');
+}
+function applyScale(){document.documentElement.dataset.textScale=String(ui.textScale);document.documentElement.style.fontSize=String(ui.textScale*1.125)+"%";byId("text-scale").value=String(ui.textScale);}
+function render(target,message){
+  const v=inventoryProjection(state,M);
+  byId("place-name").textContent=v.place;byId("current-time").textContent=v.time;byId("bag-mass").textContent=kg(v.bag.carriedMass);byId("bag-limit").textContent="가방 구조 한도 "+kg(v.bag.structureLimit)+" · 개인 운반 능력 미평가";byId("bag-used").textContent=v.bag.usedCells+" / "+v.bag.totalCells+"칸";byId("bag-size").textContent=v.bag.name+" · "+v.bag.width+"열 "+v.bag.height+"행";byId("bag-count").textContent="비예약 "+v.bag.nonReservedCount+" · 예약 "+v.bag.reservedCount+"개";byId("history-count").textContent=String(v.receiptCount);
+  document.querySelectorAll("[data-panel]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.panel===ui.panel)));
+  renderItems(v);renderGrid(v);renderReading(v);renderAction(v);renderRecent(v);applyScale();
+  if(message)byId("feedback").textContent=message;
+  if(target)focus(target);
+}
+function dispatch(event,origin){
+  const before=state;state=inventoryEventReduce(state,event,M);if(state===before)return copy(state);
+  let target=origin||"action-heading",message="현재 배치를 확인하고 있습니다.";
+  if(event.type==="select"){
+    ui=inventoryUiReduce(ui,{type:"panel",panel:"detail"});target="reading-heading";message=(M.catalog[state.selected]?.name||"선택 물품")+"의 현재 위치와 상태를 읽고 있습니다."+(state.draft?" 기존 배치 초안은 유지됩니다.":"");
+  }else if(state.world.receipts.length>before.world.receipts.length){target="recent-heading";message="배치 결과가 기록되었습니다. 현재 시각은 "+M.clock(state.world.minutes)+"입니다.";}
+  else if(event.type==="cell"){
+    if(state.draft&&JSON.stringify(state.draft)!==JSON.stringify(before.draft)){target="action-heading";message=state.draft.valid?M.catalog[state.draft.id].name+"의 미확정 배치입니다. 실제 위치는 유지됩니다.":"배치 후보를 확인하세요. "+state.draft.reason;}
+    else{message=state.message;target=origin||"grid-heading";}
+  }else if(event.type==="cancel"){const p=state.gridFocus.I;target="cell-"+p.x+"-"+p.y;message="배치 검토를 취소했습니다. 실제 위치·시간·자원은 유지됩니다.";}
+  else if(event.type==="readReceipt"){ui=inventoryUiReduce(ui,{type:"panel",panel:"history",origin:origin||"read-receipt"});target="reading-heading";message=state.world.receipts.length?"기존 배치 결과를 다시 읽고 있습니다.":"아직 확정된 배치 결과가 없습니다.";}
+  else if(event.type==="confirm"){message="현재 조건에서 배치를 확정하지 않았습니다. 기존 물품은 유지됩니다.";}
+  else{message="현재 배치를 확인하고 있습니다.";}
+  render(target,message);return copy(state);
+}
+function openPanel(panel,origin){
+  if(!["detail","history"].includes(panel))return copy(ui);
+  ui=inventoryUiReduce(ui,{type:"panel",panel,origin:origin||"open-"+panel});render("reading-heading",panel==="history"?"기존 배치 결과를 읽고 있습니다.":"선택한 물품의 현재 위치와 상태를 읽고 있습니다.");return copy(ui);
+}
+function setScale(value){ui=inventoryUiReduce(ui,{type:"scale",value});applyScale();return copy(ui);}
+function reset(){state=inventoryInitial(M);ui=inventoryUiReduce(ui,{type:"reset"});render("game-heading","연구 상황을 처음 상태로 되돌렸습니다. 글자·UI 크기는 유지됩니다.");return copy(state);}
+document.addEventListener("click",event=>{
+  const node=event.target.closest("button");if(!node||node.disabled)return;
+  if(node.dataset.item){dispatch({type:"select",id:node.dataset.item},node.id);return;}
+  if(node.classList.contains("cell")){dispatch({type:"cell",x:Number(node.dataset.x),y:Number(node.dataset.y)},node.id);return;}
+  if(node.dataset.panel){openPanel(node.dataset.panel,node.id);return;}
+  const command=node.dataset.command;
+  if(command==="back"){const restore=ui.returnFocus;ui=inventoryUiReduce(ui,{type:"panel",panel:"detail"});render(restore||"open-detail","선택한 물품으로 돌아왔습니다.");}
+  else if(command==="items"){focus("item-"+state.selected);byId("feedback").textContent="물품 목록으로 돌아왔습니다. 기존 초안은 유지됩니다.";}
+  else if(command)dispatch({type:command},node.id);
+});
+byId("bag-grid").addEventListener("keydown",event=>{
+  const node=event.target.closest(".cell");if(!node||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.isComposing)return;
+  let x=Number(node.dataset.x),y=Number(node.dataset.y);const bag=M.bagSpec[state.world.bag];
+  if(event.key==="ArrowRight")x++;else if(event.key==="ArrowLeft")x--;else if(event.key==="ArrowDown")y++;else if(event.key==="ArrowUp")y--;else if(event.key==="Home")x=0;else if(event.key==="End")x=bag.w-1;else return;
+  event.preventDefault();x=Math.max(0,Math.min(bag.w-1,x));y=Math.max(0,Math.min(bag.h-1,y));
+  state=inventoryEventReduce(state,{type:"gridFocus",x,y},M);node.tabIndex=-1;const next=byId("cell-"+state.gridFocus.I.x+"-"+state.gridFocus.I.y);if(next){next.tabIndex=0;next.focus();}
+});
+byId("text-scale").addEventListener("change",event=>setScale(event.target.value));
+byId("research-reset").addEventListener("click",reset);
+render();
+window.desktopI={snapshot:()=>copy(state),publicView:()=>copy(inventoryProjection(state,M)),presentation:()=>copy(ui),dispatch:event=>dispatch(event),openPanel,setScale,reset,model:M,modelSource:wireframeModel.toString(),initial:inventoryInitial,projection:inventoryProjection,eventReducer:inventoryEventReduce,presentationReducer:inventoryUiReduce,configuration:()=>({fixture:3,layout:"A",grouping:"balanced",initialNavigation:"I",uiStyle:"a",selectedFinalUi:null,selectedFinalArt:null,implementedScreen:"I",relatedPanelsAreReadOnly:true})};
+})();
+</script>
+</body>
+</html>

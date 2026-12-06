@@ -1,0 +1,1118 @@
+{
+  "schemaVersion": "0.1",
+  "id": "R10-8.2-DI01",
+  "title": "데스크톱 소지품 화면 설계 가안",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "repository": "JDeun/servive-game-project",
+  "baselineCommit": "9840cf45bd843f6c06d8253b6b344d0cb157d339",
+  "status": "authored_design_draft_with_source_and_pure_function_checks",
+  "artifacts": {
+    "html": {
+      "path": "docs/research-prototypes/r10-desktop/inventory.html",
+      "bytes": 64966,
+      "sha256": "5fc042baa3db32d92bdbaef30e99ee6dde431598739403a015addf5d179e5b7f",
+      "gitBlobSha": "e102b1e42102e4e848e864c5391a8ffb6cc64229"
+    },
+    "design": "docs/272-r10-desktop-inventory-detailed-design.md",
+    "readme": "docs/research-prototypes/r10-desktop/README.md",
+    "ledger": "docs/research-data/r10-desktop-inventory-design-v0.1-2026-12-06.json"
+  },
+  "scope": {
+    "firstReleasePlatforms": [
+      "Windows",
+      "macOS"
+    ],
+    "platformStatus": "user_confirmed",
+    "mobileFirstRelease": false,
+    "smallDesktopWindowsAndLargeText": "authored design conditions; actual device/render checks pending",
+    "workSurface": "I",
+    "fixture": "WF03",
+    "purpose": "실제 물품·조회 상세·배치 초안·확정 결과의 구별",
+    "wholeInventoryRequirements": 61,
+    "wholeInventoryResponsibilities": 11,
+    "wholeInventoryAcceptanceComplete": false,
+    "primaryResponsibilities": [
+      "I.grid",
+      "I.detail",
+      "limited I.transfer",
+      "A.intent",
+      "A.receipt",
+      "T.nav",
+      "T.compare"
+    ],
+    "workingLayout": "A",
+    "workingGrouping": "balanced",
+    "workingUiStyle": "UI-A",
+    "selectedFinalFunctionalBaseline": null,
+    "selectedFinalUiStyle": null,
+    "selectedFinalArtStyle": null,
+    "selectedFinalCombination": null,
+    "genericContinueMeansFinalSelection": false,
+    "productDevelopmentFreeze": "U21 maintained",
+    "newArtOrFontAssets": 0,
+    "newGeneralReferenceResearch": false,
+    "unchangedRequirementCounts": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37
+    },
+    "unchangedResponsibilityCounts": {
+      "screens": 10,
+      "common": 4
+    },
+    "navigationShortcutDeferral": "NAV-006 retained; no rotation, auto-arrange or new global shortcuts",
+    "independentOfDL01ActiveState": true,
+    "crossFileActiveRunOrSaveIntegration": false
+  },
+  "sourceModel": {
+    "function": "wireframeModel",
+    "characters": 24093,
+    "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+    "originalPath": "docs/research-prototypes/r10-wireframe/index.html",
+    "alsoIdenticalIn": "docs/research-prototypes/r10-desktop/current-place.html",
+    "referenceForVisualVocabulary": "docs/research-prototypes/r11-style-tiles/inventory.html",
+    "vd02ReducerReused": false,
+    "choiceReason": "Reuse original kg-based phase/screen/draft/source/reservation/confirmation guards, rather than the separately reduced VD02 model.",
+    "initialization": "M.reduce(M.initial(3,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"I\"})",
+    "ruleChanges": 0,
+    "allowedAdapterInputs": [
+      "select",
+      "gridFocus",
+      "cell",
+      "cancel",
+      "confirm",
+      "readReceipt"
+    ],
+    "pureFunctionsUsedInDomPath": [
+      "inventoryInitial",
+      "inventoryProjection",
+      "inventoryEventReduce",
+      "inventoryUiInitial",
+      "inventoryUiReduce"
+    ],
+    "pureBlockSha256": "b8615bf91f2abdc98761efffd88eccca9aa9c05e4c6a7a21666600c34e662050",
+    "candidateValidityUsesCurrentAuthority": [
+      "active I screen",
+      "supported grid context",
+      "existing actual item or accessible source",
+      "reservation",
+      "validPlacement",
+      "validBag"
+    ],
+    "researchReset": "original WF03 then nav I; presentation reset with scale retained",
+    "zeroMinutePlacementIsFinalProductRule": false,
+    "sameCoordinateNewDraftConfirmation": "original model can record a new location-update result; no new movement/time claim added"
+  },
+  "initialSummary": {
+    "time": "08:40",
+    "place": "임시 거처",
+    "bag": "여행용 배낭",
+    "columns": 6,
+    "rows": 4,
+    "emptyBagMassKg": 0.7,
+    "itemMassKg": 1.64,
+    "totalMassKg": 2.34,
+    "structureLimitKg": 3,
+    "heldItemCount": 6,
+    "nonReservedCount": 5,
+    "reservedCount": 1,
+    "usedCells": 13,
+    "totalCells": 24,
+    "accessibleSourceItemCount": 1,
+    "accessibleSourceItem": "tin",
+    "selectedItem": "water",
+    "draft": null,
+    "receiptCount": 0,
+    "nonReservedMeansAllPurposeUsable": false,
+    "structureLimitMeansPersonalCapacity": false,
+    "accessibleMeansOwnership": false,
+    "gridAreaConvertedToLiters": false,
+    "waterActualContentMl": 300,
+    "waterNominalCapacityMl": 500,
+    "waterUseSuitability": "not evaluated",
+    "shelfInterpretedAsPhysicalFurniture": false,
+    "reservationOwnerOrTaskInvented": false,
+    "setupRegionSeasonActorProjectedAsActiveFacts": false
+  },
+  "informationHierarchy": [
+    {
+      "region": "current context",
+      "content": "place/time and current bag mass/occupancy/non-reserved-reserved counts"
+    },
+    {
+      "region": "item sources",
+      "content": "held items and accessible local-source items in separate lists"
+    },
+    {
+      "region": "actual grid",
+      "content": "6×4 actual footprints; selected and reserved labels; separate valid-draft overlay"
+    },
+    {
+      "region": "reading",
+      "content": "selected item details or existing placement history"
+    },
+    {
+      "region": "pending action",
+      "content": "draft item name/source/destination/current eligibility/candidate mass; explicit confirm/cancel"
+    },
+    {
+      "region": "recent result",
+      "content": "original result body/time; display title mapped to 배치 결과"
+    },
+    {
+      "region": "research perimeter",
+      "content": "reset/scale/scope/links; not product capabilities"
+    }
+  ],
+  "interactionSemantics": {
+    "selectedItemAndDraftItemAreIndependent": true,
+    "selectingAnotherItemPreservesDraftAndWorld": true,
+    "cellActivation": "Specify the top-left corner of the selected item; not inspect the item under the cell.",
+    "newExplicitCellCanReplaceSameKindDraft": true,
+    "actualFootprintRemainsUntilConfirmed": true,
+    "validDraftVisual": "hatched/dashed outline with item name and 미확정 초안",
+    "invalidDraftVisual": "reason and disabled confirm; actual items remain",
+    "reservedItemCanBeInspected": true,
+    "reservedPlacementCanReplaceExistingWaterDraft": false,
+    "confirmButtonNamesDraftItem": true,
+    "confirmRechecksRatherThanTrustsStoredValid": true,
+    "draftReminderLocations": [
+      "storage side",
+      "reading detail/history"
+    ],
+    "draftReturnAnchor": "#action-heading",
+    "historyAndScaleChangeWorld": false,
+    "receiptTitleMap": {
+      "실제 이전 예시": "배치 결과"
+    },
+    "receiptKindBodyTimePreservedInModel": true,
+    "unavailableDetailCopy": "현재 접근 범위 밖입니다. 물품 설명과 현재 접근 조건은 구별합니다."
+  },
+  "independentReviewScenarios": [
+    {
+      "id": "IS01",
+      "name": "move existing water",
+      "start": "initial WF03 in I",
+      "destinationOneBased": {
+        "column": 6,
+        "row": 3
+      },
+      "footprint": "1×2; rows3–4 in column6",
+      "beforeConfirm": {
+        "actualWaterColumn": 1,
+        "actualWaterRow": 1,
+        "massKg": 2.34,
+        "usedCells": 13,
+        "sourceCount": 1,
+        "time": "08:40"
+      },
+      "afterConfirm": {
+        "actualWaterColumn": 6,
+        "actualWaterRow": 3,
+        "massKg": 2.34,
+        "heldItems": 6,
+        "usedCells": 13,
+        "sourceCount": 1,
+        "time": "08:40",
+        "receipts": 1
+      }
+    },
+    {
+      "id": "IS02",
+      "name": "transfer existing local tin",
+      "requiresIndependentReset": true,
+      "reason": "IS01 confirmed water occupies column6 row4 too.",
+      "destinationOneBased": {
+        "column": 6,
+        "row": 4
+      },
+      "beforeConfirm": {
+        "massKg": 2.34,
+        "heldItems": 6,
+        "usedCells": 13,
+        "sourceCount": 1
+      },
+      "afterConfirm": {
+        "massKg": 2.42,
+        "heldItems": 7,
+        "usedCells": 14,
+        "sourceCount": 0,
+        "time": "08:40",
+        "receipts": 1
+      }
+    }
+  ],
+  "authoredLayout": {
+    "measurementStatus": "source_values_not_render_measurements",
+    "maxWidthCssPx": 1500,
+    "wideLayout": "left item lists/grid; right detail/history/action/recent result",
+    "workspaceColumns": "minmax(0,1.4fr) minmax(21rem,.9fr)",
+    "oneColumnAt": "max-width:70rem",
+    "smallWindowReflowAt": "max-width:42rem",
+    "rootFontPercent": 112.5,
+    "lineHeight": 1.65,
+    "nominalRootCssPxIfBrowserDefault16": 18,
+    "allTextAtLeast18CssPx": false,
+    "actualKoreanGlyphHeightMeasured": false,
+    "scaleOptions": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "scaleMeaning": "multiply the authored root reference",
+    "scale200ForcesOneColumn": true,
+    "gridColumns": 6,
+    "gridRows": 4,
+    "gridColumnMinRem": 4.25,
+    "gridRowRem": 5,
+    "gridGapCssPx": 3,
+    "gridGeometryPreservedAtNarrowWidths": true,
+    "gridInternalHorizontalScroll": "authored overflow-x:auto",
+    "actualDocumentOrGridOverflowMeasured": false,
+    "externalImagesOrScripts": false,
+    "fixedBottomActionBar": false
+  },
+  "authoredInputAndFocus": {
+    "nativeControls": [
+      "button",
+      "select",
+      "details/summary",
+      "anchor"
+    ],
+    "gridRovingTabStop": true,
+    "gridLocalNavigationKeys": [
+      "ArrowLeft",
+      "ArrowRight",
+      "ArrowUp",
+      "ArrowDown",
+      "Home",
+      "End"
+    ],
+    "nativeActivation": [
+      "Enter",
+      "Space"
+    ],
+    "tabExitsGrid": true,
+    "modifiedOrComposingKeydownIgnored": [
+      "Alt",
+      "Ctrl",
+      "Meta",
+      "Shift",
+      "isComposing"
+    ],
+    "globalEnterEscapeActions": false,
+    "focusTargets": [
+      {
+        "after": "item selection",
+        "target": "reading-heading"
+      },
+      {
+        "after": "changed placement candidate",
+        "target": "action-heading"
+      },
+      {
+        "after": "unavailable/reserved attempt without changed draft",
+        "target": "origin cell or grid-heading"
+      },
+      {
+        "after": "cancel",
+        "target": "current gridFocus.I cell"
+      },
+      {
+        "after": "confirmed result",
+        "target": "recent-heading"
+      },
+      {
+        "after": "history open",
+        "target": "reading-heading"
+      },
+      {
+        "after": "history return",
+        "target": "origin button or open-detail"
+      },
+      {
+        "after": "return to item list",
+        "target": "selected item button"
+      },
+      {
+        "after": "research reset",
+        "target": "game-heading"
+      }
+    ],
+    "statusAnnouncement": "role=status; aria-live=polite; aria-atomic=true",
+    "actualKeyboardFocusOrAssistiveTechnologyVerified": false,
+    "actualImeTextInputValidation": "not performed; no editable text input in this draft"
+  },
+  "inventoryResponsibilityCoverage": [
+    {
+      "group": "I.grid",
+      "status": "partial",
+      "present": "single bag actual occupancy/selection/reservation/draft/confirmation",
+      "remaining": "nested containers, ancestor limits, wear/attach, overload resolution, full acceptance"
+    },
+    {
+      "group": "I.transfer",
+      "status": "limited original example",
+      "present": "existing accessible tin into bag",
+      "remaining": "withdraw/store/drop/recover, partial amounts, rights, loss/partial completion"
+    },
+    {
+      "group": "I.detail",
+      "status": "partial",
+      "present": "seven fixed definitions, actual location/size/mass/known descriptions",
+      "remaining": "many actual instances and independent conditions/observations/rights"
+    },
+    {
+      "group": "I.food",
+      "status": "limited description",
+      "present": "water actual/nominal amounts and canned-food state",
+      "remaining": "transfer amounts/consume/cook/preserve"
+    },
+    {
+      "group": "I.wear",
+      "status": "not implemented",
+      "present": "no wear action",
+      "remaining": "wear/remove/layers/fit and destination"
+    },
+    {
+      "group": "I.energy",
+      "status": "limited description",
+      "present": "receiver demo power text; reserved battery",
+      "remaining": "connection/change/operation/shared-source costs"
+    },
+    {
+      "group": "I.purpose",
+      "status": "read only",
+      "present": "original item descriptions",
+      "remaining": "supported purpose/tools/target/role/consumption"
+    },
+    {
+      "group": "I.maintenance",
+      "status": "reservation boundary only",
+      "present": "reserved item cannot be freely placed",
+      "remaining": "inspect/maintain/repair/refill/WIP/partial result"
+    },
+    {
+      "group": "I.salvage",
+      "status": "not implemented",
+      "present": "no salvage action",
+      "remaining": "finite output/residue/functions/destination/clearance"
+    },
+    {
+      "group": "I.care",
+      "status": "not implemented",
+      "present": "no kit/care action",
+      "remaining": "actual subcomponents/quantities/supported purpose"
+    },
+    {
+      "group": "I.media",
+      "status": "limited description",
+      "present": "physical notebook versus acquired knowledge",
+      "remaining": "actual reading/access/rights/lifecycle"
+    }
+  ],
+  "verification": {
+    "originalPureModel": {
+      "method": "Node VM pure original state model only; no DOM/browser/render",
+      "baselineModelCharacters": 24093,
+      "baselineModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "initialization": "M.reduce(M.initial(3,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"I\"})",
+      "checks": [
+        {
+          "id": "OM01",
+          "case": "draft_selection_and_cancel",
+          "result": "passed",
+          "notes": "Selected tin and draft water stay separate; world unchanged until confirmation."
+        },
+        {
+          "id": "OM02",
+          "case": "occupied_overflow_and_outside_anchor",
+          "result": "passed",
+          "notes": "Occupied destination and overflowing item footprint make invalid drafts; out-of-grid anchor is rejected; no item loss/result."
+        },
+        {
+          "id": "OM03",
+          "case": "reserved_item_and_preserved_other_draft",
+          "result": "passed",
+          "notes": "Reserved spare cannot create a placement draft or replace the existing water draft."
+        },
+        {
+          "id": "OM04",
+          "case": "existing_item_move_and_duplicate_confirm",
+          "result": "passed",
+          "notes": "Water moves to 6th column/3rd row; identity/count/mass/time and other items preserved; duplicate confirmation adds no result."
+        },
+        {
+          "id": "OM05",
+          "case": "existing_source_transfer_and_result_reread",
+          "result": "passed",
+          "notes": "One existing tin moves from accessible source to bag; source1→0, items6→7, mass2.34→2.42kg, time08:40; reread/duplicate do not repeat."
+        },
+        {
+          "id": "OM06",
+          "case": "owner_screen_confirm_guard",
+          "result": "passed",
+          "notes": "Original I draft cannot be confirmed in X; valid return to I permits confirmation. DI01 itself exposes no X navigation."
+        },
+        {
+          "id": "OM07",
+          "case": "confirmation_rechecks_changed_authority_conditions",
+          "result": "passed",
+          "notes": "Synthetic guard inputs only: new reservation or removed source after draft rejects confirmation. These external changes are not new DI01 user actions."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "I",
+          "time": "08:40",
+          "massKg": 2.34,
+          "items": 6,
+          "free": 5,
+          "reserved": 1,
+          "usedCells": 13,
+          "shelf": [
+            "tin"
+          ],
+          "selected": "water",
+          "draft": null,
+          "receiptCount": 0,
+          "lastReceipt": null
+        },
+        "draftWhileAnotherItemSelected": {
+          "screen": "I",
+          "time": "08:40",
+          "massKg": 2.34,
+          "items": 6,
+          "free": 5,
+          "reserved": 1,
+          "usedCells": 13,
+          "shelf": [
+            "tin"
+          ],
+          "selected": "tin",
+          "draft": {
+            "kind": "place",
+            "screen": "I",
+            "id": "water",
+            "x": 5,
+            "y": 2,
+            "valid": true,
+            "reason": "배치 후보 유효"
+          },
+          "receiptCount": 0,
+          "lastReceipt": null
+        },
+        "movedExistingWater": {
+          "screen": "I",
+          "time": "08:40",
+          "massKg": 2.34,
+          "items": 6,
+          "free": 5,
+          "reserved": 1,
+          "usedCells": 13,
+          "shelf": [
+            "tin"
+          ],
+          "selected": "water",
+          "draft": null,
+          "receiptCount": 1,
+          "lastReceipt": {
+            "kind": "실제 이전 예시",
+            "text": "물병의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+            "at": "08:40",
+            "id": 1
+          }
+        },
+        "transferredTin": {
+          "screen": "I",
+          "time": "08:40",
+          "massKg": 2.42,
+          "items": 7,
+          "free": 6,
+          "reserved": 1,
+          "usedCells": 14,
+          "shelf": [],
+          "selected": "tin",
+          "draft": null,
+          "receiptCount": 1,
+          "lastReceipt": {
+            "kind": "실제 이전 예시",
+            "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+            "at": "08:40",
+            "id": 1
+          }
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0
+    },
+    "actualNewPurePaths": {
+      "scope": "actual DI01 inventoryInitial, inventoryProjection, inventoryEventReduce, inventoryUiInitial, inventoryUiReduce; no DOM or render",
+      "sourceFile": "docs/research-prototypes/r10-desktop/inventory.html",
+      "sourceFileSha256": "5fc042baa3db32d92bdbaef30e99ee6dde431598739403a015addf5d179e5b7f",
+      "pureBlockSha256": "b8615bf91f2abdc98761efffd88eccca9aa9c05e4c6a7a21666600c34e662050",
+      "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "originalModelCharacters": 24093,
+      "checks": [
+        {
+          "id": "NP01",
+          "case": "initial_public_projection_and_detached_outputs",
+          "result": "passed",
+          "notes": "Actual original navigation yields I; disclosed inventory counts/masses match; no added profile/environment facts; nested outputs do not mutate model."
+        },
+        {
+          "id": "NP02",
+          "case": "selected_item_draft_and_presentation_independence",
+          "result": "passed",
+          "notes": "Tin detail and water draft stay distinct; history/200%/grid focus preserve world and draft; cancel leaves selected tin and world intact; presentation reset retains scale."
+        },
+        {
+          "id": "NP03",
+          "case": "invalid_reserved_and_current_confirmation_eligibility",
+          "result": "passed",
+          "notes": "Collision/overflow cannot confirm; reserved selection does not overwrite water draft; actual canConfirm rechecks reservation, source and screen. Changed-authority states are synthetic guard inputs, not authored UI actions."
+        },
+        {
+          "id": "NP04",
+          "case": "confirmed_draft_target_and_transfer_result_projection",
+          "result": "passed",
+          "notes": "Water draft confirms despite tin being inspected; output/receipt names correct target; duplicate/reread do not replay; existing tin source moves to bag with mass/source/count deltas."
+        },
+        {
+          "id": "NP05",
+          "case": "actual_input_adapter_whitelist_and_argument_scope",
+          "result": "passed",
+          "notes": "Only select/gridFocus/cell/cancel/confirm/readReceipt forwarded; unrelated event types and outside grid anchor/focus rejected; unforwarded properties cannot change world."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "I",
+          "phase": "active",
+          "time": "08:40",
+          "minutes": 520,
+          "place": "임시 거처",
+          "bag": {
+            "name": "여행용 배낭",
+            "width": 6,
+            "height": 4,
+            "emptyMass": 0.7,
+            "structureLimit": 3,
+            "carriedMass": 2.34,
+            "itemMass": 1.64,
+            "usedCells": 13,
+            "totalCells": 24,
+            "itemCount": 6,
+            "reservedCount": 1,
+            "nonReservedCount": 5
+          },
+          "items": [
+            {
+              "id": "water",
+              "name": "물병",
+              "width": 1,
+              "height": 2,
+              "mass": 0.45,
+              "detail": "내용물 300mL / 용기 명목 500mL · 이용 조건 미평가",
+              "location": "bag",
+              "x": 0,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "food",
+              "name": "통조림",
+              "width": 2,
+              "height": 1,
+              "mass": 0.35,
+              "detail": "밀봉 · 보관 이력 일부 미확인",
+              "location": "bag",
+              "x": 1,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "cloth",
+              "name": "접은 천",
+              "width": 2,
+              "height": 1,
+              "mass": 0.2,
+              "detail": "건조 관측 · 현재 자유 사용 가능",
+              "location": "bag",
+              "x": 1,
+              "y": 1,
+              "reserved": false
+            },
+            {
+              "id": "radio",
+              "name": "수신기",
+              "width": 2,
+              "height": 2,
+              "mass": 0.4,
+              "detail": "수신 전용 · 전원 3/4 (데모 단위)",
+              "location": "bag",
+              "x": 3,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "book",
+              "name": "수첩",
+              "width": 1,
+              "height": 2,
+              "mass": 0.15,
+              "detail": "기록 매체 · 이미 읽은 내용과 물리 소유 분리",
+              "location": "bag",
+              "x": 0,
+              "y": 2,
+              "reserved": false
+            },
+            {
+              "id": "spare",
+              "name": "보조 전지",
+              "width": 1,
+              "height": 1,
+              "mass": 0.09,
+              "detail": "실제 작업 예약 상태 · 자유 사용 불가",
+              "location": "bag",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "sources": [
+            {
+              "id": "tin",
+              "name": "빈 용기",
+              "width": 1,
+              "height": 1,
+              "mass": 0.08,
+              "detail": "내용물 없음 · 용기 자체는 존재",
+              "location": "source",
+              "x": null,
+              "y": null,
+              "reserved": false
+            }
+          ],
+          "selected": {
+            "id": "water",
+            "name": "물병",
+            "width": 1,
+            "height": 2,
+            "mass": 0.45,
+            "detail": "내용물 300mL / 용기 명목 500mL · 이용 조건 미평가",
+            "location": "bag",
+            "x": 0,
+            "y": 0,
+            "reserved": false
+          },
+          "selectedId": "water",
+          "selectedCanPlace": true,
+          "draft": null,
+          "otherDraft": false,
+          "canConfirm": false,
+          "canCancel": false,
+          "focus": {
+            "x": 0,
+            "y": 0
+          },
+          "receipts": [],
+          "receiptCount": 0,
+          "lastReceipt": null
+        },
+        "selectedTinWithWaterDraft": {
+          "screen": "I",
+          "phase": "active",
+          "time": "08:40",
+          "minutes": 520,
+          "place": "임시 거처",
+          "bag": {
+            "name": "여행용 배낭",
+            "width": 6,
+            "height": 4,
+            "emptyMass": 0.7,
+            "structureLimit": 3,
+            "carriedMass": 2.34,
+            "itemMass": 1.64,
+            "usedCells": 13,
+            "totalCells": 24,
+            "itemCount": 6,
+            "reservedCount": 1,
+            "nonReservedCount": 5
+          },
+          "items": [
+            {
+              "id": "water",
+              "name": "물병",
+              "width": 1,
+              "height": 2,
+              "mass": 0.45,
+              "detail": "내용물 300mL / 용기 명목 500mL · 이용 조건 미평가",
+              "location": "bag",
+              "x": 0,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "food",
+              "name": "통조림",
+              "width": 2,
+              "height": 1,
+              "mass": 0.35,
+              "detail": "밀봉 · 보관 이력 일부 미확인",
+              "location": "bag",
+              "x": 1,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "cloth",
+              "name": "접은 천",
+              "width": 2,
+              "height": 1,
+              "mass": 0.2,
+              "detail": "건조 관측 · 현재 자유 사용 가능",
+              "location": "bag",
+              "x": 1,
+              "y": 1,
+              "reserved": false
+            },
+            {
+              "id": "radio",
+              "name": "수신기",
+              "width": 2,
+              "height": 2,
+              "mass": 0.4,
+              "detail": "수신 전용 · 전원 3/4 (데모 단위)",
+              "location": "bag",
+              "x": 3,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "book",
+              "name": "수첩",
+              "width": 1,
+              "height": 2,
+              "mass": 0.15,
+              "detail": "기록 매체 · 이미 읽은 내용과 물리 소유 분리",
+              "location": "bag",
+              "x": 0,
+              "y": 2,
+              "reserved": false
+            },
+            {
+              "id": "spare",
+              "name": "보조 전지",
+              "width": 1,
+              "height": 1,
+              "mass": 0.09,
+              "detail": "실제 작업 예약 상태 · 자유 사용 불가",
+              "location": "bag",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            }
+          ],
+          "sources": [
+            {
+              "id": "tin",
+              "name": "빈 용기",
+              "width": 1,
+              "height": 1,
+              "mass": 0.08,
+              "detail": "내용물 없음 · 용기 자체는 존재",
+              "location": "source",
+              "x": null,
+              "y": null,
+              "reserved": false
+            }
+          ],
+          "selected": {
+            "id": "tin",
+            "name": "빈 용기",
+            "width": 1,
+            "height": 1,
+            "mass": 0.08,
+            "detail": "내용물 없음 · 용기 자체는 존재",
+            "location": "source",
+            "x": null,
+            "y": null,
+            "reserved": false
+          },
+          "selectedId": "tin",
+          "selectedCanPlace": true,
+          "draft": {
+            "id": "water",
+            "name": "물병",
+            "x": 5,
+            "y": 2,
+            "width": 1,
+            "height": 2,
+            "originalValid": true,
+            "originalReason": "배치 후보 유효",
+            "currentValid": true,
+            "currentReason": "배치 후보 유효",
+            "source": {
+              "kind": "bag",
+              "x": 0,
+              "y": 0
+            },
+            "candidateMass": 2.34
+          },
+          "otherDraft": false,
+          "canConfirm": true,
+          "canCancel": true,
+          "focus": {
+            "x": 4,
+            "y": 3
+          },
+          "receipts": [],
+          "receiptCount": 0,
+          "lastReceipt": null
+        },
+        "transferredTin": {
+          "screen": "I",
+          "phase": "active",
+          "time": "08:40",
+          "minutes": 520,
+          "place": "임시 거처",
+          "bag": {
+            "name": "여행용 배낭",
+            "width": 6,
+            "height": 4,
+            "emptyMass": 0.7,
+            "structureLimit": 3,
+            "carriedMass": 2.42,
+            "itemMass": 1.72,
+            "usedCells": 14,
+            "totalCells": 24,
+            "itemCount": 7,
+            "reservedCount": 1,
+            "nonReservedCount": 6
+          },
+          "items": [
+            {
+              "id": "water",
+              "name": "물병",
+              "width": 1,
+              "height": 2,
+              "mass": 0.45,
+              "detail": "내용물 300mL / 용기 명목 500mL · 이용 조건 미평가",
+              "location": "bag",
+              "x": 0,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "food",
+              "name": "통조림",
+              "width": 2,
+              "height": 1,
+              "mass": 0.35,
+              "detail": "밀봉 · 보관 이력 일부 미확인",
+              "location": "bag",
+              "x": 1,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "cloth",
+              "name": "접은 천",
+              "width": 2,
+              "height": 1,
+              "mass": 0.2,
+              "detail": "건조 관측 · 현재 자유 사용 가능",
+              "location": "bag",
+              "x": 1,
+              "y": 1,
+              "reserved": false
+            },
+            {
+              "id": "radio",
+              "name": "수신기",
+              "width": 2,
+              "height": 2,
+              "mass": 0.4,
+              "detail": "수신 전용 · 전원 3/4 (데모 단위)",
+              "location": "bag",
+              "x": 3,
+              "y": 0,
+              "reserved": false
+            },
+            {
+              "id": "book",
+              "name": "수첩",
+              "width": 1,
+              "height": 2,
+              "mass": 0.15,
+              "detail": "기록 매체 · 이미 읽은 내용과 물리 소유 분리",
+              "location": "bag",
+              "x": 0,
+              "y": 2,
+              "reserved": false
+            },
+            {
+              "id": "spare",
+              "name": "보조 전지",
+              "width": 1,
+              "height": 1,
+              "mass": 0.09,
+              "detail": "실제 작업 예약 상태 · 자유 사용 불가",
+              "location": "bag",
+              "x": 5,
+              "y": 0,
+              "reserved": true
+            },
+            {
+              "id": "tin",
+              "name": "빈 용기",
+              "width": 1,
+              "height": 1,
+              "mass": 0.08,
+              "detail": "내용물 없음 · 용기 자체는 존재",
+              "location": "bag",
+              "x": 5,
+              "y": 3,
+              "reserved": false
+            }
+          ],
+          "sources": [],
+          "selected": {
+            "id": "tin",
+            "name": "빈 용기",
+            "width": 1,
+            "height": 1,
+            "mass": 0.08,
+            "detail": "내용물 없음 · 용기 자체는 존재",
+            "location": "bag",
+            "x": 5,
+            "y": 3,
+            "reserved": false
+          },
+          "selectedId": "tin",
+          "selectedCanPlace": true,
+          "draft": null,
+          "otherDraft": false,
+          "canConfirm": false,
+          "canCancel": false,
+          "focus": {
+            "x": 5,
+            "y": 3
+          },
+          "receipts": [
+            {
+              "kind": "실제 이전 예시",
+              "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+              "at": "08:40"
+            }
+          ],
+          "receiptCount": 1,
+          "lastReceipt": {
+            "kind": "실제 이전 예시",
+            "text": "빈 용기의 실제 위치가 갱신되었습니다. 다른 물품은 그대로입니다.",
+            "at": "08:40"
+          }
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0,
+      "adapterReview": {
+        "method": "actual pure input adapter executed; DOM dispatcher/render/focus only read",
+        "allowedEvents": [
+          "select",
+          "gridFocus",
+          "cell",
+          "cancel",
+          "confirm",
+          "readReceipt"
+        ],
+        "modelScreen": "I",
+        "presentationStateSeparate": true,
+        "keyboardSource": "grid-local Arrow/Home/End, original gridFocus event; native Enter/Space activation; no new global shortcut",
+        "focusVerified": false
+      },
+      "interpretation": {
+        "originalModelCaseGroups": 7,
+        "newPureCaseGroups": 5,
+        "combineIntoUiTestCount": false,
+        "syntheticGuardCasesAreUiActions": false,
+        "previousVd02BrowserPassesApplicable": false
+      }
+    },
+    "finalSourceIdentification": {
+      "bytes": 64966,
+      "sha256": "5fc042baa3db32d92bdbaef30e99ee6dde431598739403a015addf5d179e5b7f",
+      "gitBlob": "e102b1e42102e4e848e864c5391a8ffb6cc64229",
+      "staticHtmlIds": 28,
+      "duplicateStaticIds": 0,
+      "modelCharacters": 24093,
+      "modelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "browserDomRenderExecutions": 0
+    },
+    "finalHtmlMatchesExecutedPureCheckSource": true,
+    "originalAndNewCasesCountedSeparately": true,
+    "rawOriginalStatesFreeFieldMeaning": "number of non-reserved item instances; not all-purpose usable quantity",
+    "syntheticGuardConditionsAreNewUiActions": false,
+    "sourceReview": {
+      "importantContractIssueRemaining": false,
+      "informationHierarchyAndCopy": "reviewed",
+      "inputAndFocusTargets": "source only",
+      "javascriptSyntax": "node --check passed"
+    },
+    "sourceFixesBeforeFinalChecks": [
+      "unavailable item copy separated from accessible local source",
+      "Shift modifier ignored with Alt/Ctrl/Meta/composition to retain original grid navigation boundary"
+    ],
+    "browserExecutions": 0,
+    "domExecutions": 0,
+    "renderExecutions": 0,
+    "htmlScreenshots": 0,
+    "windowsDeviceSessions": 0,
+    "macosDeviceSessions": 0,
+    "participants": 0,
+    "browserRestriction": "not retried or bypassed",
+    "vd02Past59ChecksApplyHere": false,
+    "dl01ChecksApplyHere": false,
+    "existingProductCiValidatesThisHtml": false,
+    "existingStyleComparisonHtmlChanged": false,
+    "existingEvaluationSheetChanged": false
+  },
+  "plannedUserReview": {
+    "status": "prepared_not_executed",
+    "observations": [],
+    "tasks": [
+      "Distinguish actual held items, accessible sources, non-reservation and purpose-specific use conditions.",
+      "Inspect tin while retaining a water draft; identify actual, selected and pending targets.",
+      "Explain what cancel/collision/reservation changes and preserves.",
+      "Compare existing-item rearrangement and source-to-bag transfer using independent initial states.",
+      "Distinguish rereading a result from explicitly confirming a new draft.",
+      "Repeat with keyboard/larger text, inspect visibility and valid returns between grid/detail/draft/result."
+    ]
+  },
+  "nextWork": {
+    "screen": "M",
+    "focus": "map/movement and related information comparison",
+    "distinctions": [
+      "selected destination versus actual place",
+      "past observation versus current information",
+      "route draft versus actual departure/progress/arrival"
+    ],
+    "reuse": [
+      "VD03",
+      "VD05",
+      "DL01/DI01 read/draft/result/return patterns"
+    ],
+    "broaderGeneralResearchRequiredFirst": false
+  },
+  "references": [
+    "docs/257-r10-functional-ui-prd.md",
+    "docs/264-r11-inventory-style-comparison.md",
+    "docs/269-r11-design-direction-comparison-and-evaluation-plan.md",
+    "docs/270-desktop-ui-research-closure-and-platform-scope.md",
+    "docs/271-r10-desktop-current-place-detailed-design.md"
+  ]
+}
