@@ -1,5 +1,7 @@
 # R11 동일 상황 UI 스타일 비교판
 
+**지도·이동 상세 가안 연결:** [R10 DM01](../r10-desktop/map-movement.html) · [설계273](../../273-r10-desktop-map-movement-detailed-design.md). VD03/VD05의 선택·관측·실제 이동 구분을 바탕으로 원본 WF04의 데스크톱 작업 흐름을 상세화했다. 현재 선택·초안·수락 요청을 따로 읽고 공개 관측만으로 제한 정보를 표시한다. A+Balanced/UI-A는 임시 기준이며 기존 비교 HTML·이미지·빈 평가표와 과거 검사 기록은 보존한다. DM01의 브라우저/사용자 검증이나 최종 방향 선정은 미완료다.
+
 **소지품 상세 가안 연결:** [R10 DI01 소지품](../r10-desktop/inventory.html) · [설계272](../../272-r10-desktop-inventory-detailed-design.md). VD02의 동일 물품·선택/예약/초안 구분을 참고하고 R10 원본 모형을 그대로 재사용해 데스크톱 작업 흐름을 구체화했다. UI-A는 임시 표현이며 기존 VD02 파일과59/59 기록, 다섯 비교판·빈 평가표는 보존한다. DI01의 실제 브라우저·참가자 검증이나 최종 방향 선정은 미완료다.
 
 **연결된 상세 화면 가안:** [R10 DL01 현재 장소](../r10-desktop/current-place.html) · [설계271](../../271-r10-desktop-current-place-detailed-design.md) · [검토 안내](../r10-desktop/README.md). Windows·macOS의 현재 장소 판단·휴식 흐름을 A+Balanced/UI-A 임시 기준으로 구체화했다. 이 파일은 아래 다섯 스타일 비교판을 대체하거나 UI-A/미술의 최종 선택을 기록하지 않는다. 실제 사용자 평가·브라우저 검증 결과도 추가하지 않았다.

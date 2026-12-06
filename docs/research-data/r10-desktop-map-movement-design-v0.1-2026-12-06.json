@@ -1,0 +1,1369 @@
+{
+  "schemaVersion": "0.1",
+  "id": "R10-8.3-DM01",
+  "title": "데스크톱 지도·이동 상세 화면 설계 가안",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "repository": "JDeun/servive-game-project",
+  "baselineCommit": "a1967fa29b8c4194f5b9ecdfe4cfcdbce9d3d639",
+  "status": "authored_design_draft_with_source_and_pure_function_checks",
+  "artifacts": {
+    "html": {
+      "path": "docs/research-prototypes/r10-desktop/map-movement.html",
+      "bytes": 69103,
+      "sha256": "b511f8baa322374646dec745cf446adde57993d40a4b58428507b06a2f58bb17",
+      "gitBlob": "ebdba03a8187ae31861af128f34f3761d6bc44c9"
+    },
+    "document": {
+      "path": "docs/273-r10-desktop-map-movement-detailed-design.md"
+    },
+    "ledger": {
+      "path": "docs/research-data/r10-desktop-map-movement-design-v0.1-2026-12-06.json"
+    },
+    "entryPoint": {
+      "path": "docs/research-prototypes/r10-desktop/README.md"
+    }
+  },
+  "scope": {
+    "firstReleasePlatforms": [
+      "Windows",
+      "macOS"
+    ],
+    "mobileReleaseIncluded": false,
+    "smallDesktopWindowAndLargeTextRetained": true,
+    "workingFunctionalLayout": "A+Balanced",
+    "workingVisualGrammar": "UI-A",
+    "workingDirectionsAreProvisional": true,
+    "finalUiSelection": null,
+    "finalArtSelection": null,
+    "newArtAssets": [],
+    "u21ProductDevelopmentFreezePreserved": true,
+    "newProductFeaturesImplemented": false,
+    "singlePlayerTurnBasedScopePreserved": true,
+    "requirementOwnership": {
+      "total": 359,
+      "displayCandidates": 268,
+      "guardOnly": 54,
+      "held": 37,
+      "screenAndSharedResponsibilities": "10+4",
+      "reassignedIds": []
+    },
+    "nav006StillHeld": true,
+    "scenario": "independent WF04 detailed research draft",
+    "sharedActiveRunWithDl01Di01": false,
+    "mapRequirements": 25,
+    "mapResponsibilities": 4,
+    "fullMapAcceptanceComplete": false,
+    "actualOsmGpsGeographyIntegrated": false,
+    "liveLlmNetworkTimersOrStorageAdded": false,
+    "previousComparisonFilesAndEvaluationRecordsPreserved": true
+  },
+  "sourceModel": {
+    "path": "docs/research-prototypes/r10-wireframe/index.html",
+    "function": "wireframeModel",
+    "characters": 24093,
+    "sha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+    "modified": false,
+    "initialization": "M.reduce(M.initial(4,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"M\"})",
+    "initializationReason": "A 배치는 L에서 시작한다. 원본 nav로 M에 진입하며 peer만 M인 것을 진입으로 세지 않는다.",
+    "actualPureFunctions": [
+      "mapInitial",
+      "mapProjection",
+      "mapEventReduce",
+      "mapUiInitial",
+      "mapUiReduce"
+    ],
+    "pureBlockSha256": "47bc009304dbd0a53266a84c8df70bc469b61a073691923c123c96d603ea6c4f",
+    "forwardedModelEvents": [
+      "target",
+      "route",
+      "travelDraft",
+      "confirm",
+      "travelStep",
+      "cancel",
+      "readReceipt"
+    ],
+    "presentationState": {
+      "panel": "observations",
+      "reportId": "r1",
+      "compareReports": false,
+      "returnFocus": null,
+      "textScale": 100
+    },
+    "presentationResetRetainsTextScale": true,
+    "mapScopeExposedByDm01Adapter": false,
+    "originalMapScopeCheckInterpretation": "OM01의 mapScope는 원본 읽기 경계 검사이며 새 DM01 입력은 아니다.",
+    "syntheticAuthorityGuardCasesAreUiActions": false
+  },
+  "initialSummary": {
+    "screen": "M",
+    "phase": "active",
+    "time": "08:40",
+    "minutes": 520,
+    "rawWorldPlace": "임시 거처",
+    "currentKnownPlace": "임시 거처",
+    "journey": "idle",
+    "selectedDestination": "공동시설",
+    "selectedRoute": "북쪽 연결",
+    "rawWorldRoute": "북쪽 연결",
+    "acceptedDestination": null,
+    "acceptedRoute": null,
+    "requestElapsedMinutes": 0,
+    "elapsedLabelBeforeAcceptance": "기록 없음",
+    "draft": null,
+    "receiptCount": 0,
+    "observations": [
+      {
+        "key": "임시 거처",
+        "at": "08:40",
+        "note": "시작 위치의 현장 관측"
+      }
+    ],
+    "reports": [
+      {
+        "id": "r1",
+        "title": "시설 운영 안내",
+        "source": "수신한 방송",
+        "origin": "07:20",
+        "received": "07:45",
+        "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다.",
+        "topic": "공동시설"
+      },
+      {
+        "id": "r2",
+        "title": "이웃의 전언",
+        "source": "직접 대화",
+        "origin": "시각 미상",
+        "received": "08:05",
+        "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인.",
+        "topic": "공동시설"
+      }
+    ],
+    "directNorthRestrictionObservation": null,
+    "reportSourceDirectConversationIsPlayerFacilityObservation": false,
+    "setupRegionSeasonActorPromotedToActiveFacts": false
+  },
+  "informationHierarchy": {
+    "left": [
+      "알려진 두 장소·두 경로 선택",
+      "현재 살펴보는 목적지와 경로",
+      "현장 관측·받은 기록·이동 결과 읽기"
+    ],
+    "right": [
+      "미확정 출발 요청 검토",
+      "수락된 실제 이동과 이번 요청 경과",
+      "최근 실제 결과"
+    ],
+    "threeIndependentContexts": [
+      {
+        "name": "현재 살펴보는 선택",
+        "source": "state.target/route",
+        "meaning": "목적지·경로를 조회한다. 초안과 수락 요청을 바꾸지 않는다."
+      },
+      {
+        "name": "미확정 출발 초안",
+        "source": "draft.target/route",
+        "meaning": "명시한 출발 검토의 대상이다. 선택이 바뀌어도 유지하며 취소할 수 있다."
+      },
+      {
+        "name": "실제 이동 요청",
+        "source": "world.destination/route/journey/travelElapsed",
+        "meaning": "원본이 수락한 요청이다. 실제 구간 실행과 결과로만 갱신한다."
+      }
+    ],
+    "readingPanels": [
+      "observations",
+      "reports",
+      "history"
+    ],
+    "reportComparison": "WF04의 받은 두 기록을 대상·출처·원시각·수신시각·본문 그대로 비교한다.",
+    "reportOwnership": "N.report 허용 읽기를 M에 투영하며 N의 작업 소유와 ID를 재배정하지 않는다."
+  },
+  "publicInformationBoundary": {
+    "overviewForm": "two place-selection cards and two route-selection cards; text-only known connections overview",
+    "geographicSvgOrMapDrawing": false,
+    "distanceScaleCoordinatesTerrainOrUnseenAreaRendering": false,
+    "zoomControls": false,
+    "preciseMovingPin": false,
+    "etaRemainingTimeProgressPercentOrSafetyScore": false,
+    "cumulativeTravelWidget": false,
+    "currentPlaceMarkerRule": "moving/interrupted 상태에서는 currentKnownPlace=null. 그 외에만 실제 장소를 현재 장소로 표시한다.",
+    "movingLocationLabel": "이동 중 · 세부 위치 미확인",
+    "interruptedLocationLabel": "이동 구간 · 세부 위치 미확인",
+    "rawWorldPlaceDuringMovingIsCurrentLocation": false,
+    "lastObservationShownSeparately": true,
+    "initialRawDefaultRouteIsAcceptedRoute": false,
+    "northRestrictionEvidence": {
+      "key": "북쪽 연결",
+      "note": "현장에서 통행 제한 관측 · 도착하지 않음",
+      "time": "retained from actual observation"
+    },
+    "projectionAndPublicEligibilityReadNorthBlocked": false,
+    "samePublicRecordsDifferentInternalFlagProduceIdenticalProjection": true,
+    "authoritativeModelRechecksInternalConditions": true,
+    "requestAffordanceGuaranteesAcceptance": false,
+    "refusalInventsObservationOrUnknownReason": false,
+    "absenceOfRestrictionRecordMeansSafe": false,
+    "facilityArrivalProvesSouthRouteSafe": false,
+    "directObservationOfAbsenceScenarioIncluded": false,
+    "unobservedFieldsFilledFromSetupOrArt": false
+  },
+  "interactionSemantics": {
+    "readSelectDraftAndCancelConsumeTime": false,
+    "selectionAloneChangesExistingDraft": false,
+    "selectionAloneChangesAcceptedRequest": false,
+    "acceptanceConsumesTime": false,
+    "acceptanceMeansArrival": false,
+    "acceptedRequestUses": "draft destination and route, independent of current selection",
+    "explicitSegmentMinutes": 10,
+    "explicitSegmentDurationIsEta": false,
+    "newAcceptedRequestResetsRequestElapsedToZero": true,
+    "newRequestPreservesClockObservationsReportsAndPriorResults": true,
+    "cancelMeaning": "미확정 출발 검토만 취소한다. 수락된 이동이나 이미 지난 시간·관측을 되돌리지 않는다.",
+    "cancelStopsAcceptedJourney": false,
+    "manualStopPauseOrResumeControlAdded": false,
+    "postInterruptionAlternateRoute": "new explicit departure request, not resume",
+    "arrivalGrantsItemsOrFacilityRights": false,
+    "arrivalObservesInteriorOrStock": false,
+    "historicalRereadUpdatesObservationTime": false,
+    "rereadDuplicateConfirmOrStepAfterArrivalReplaysResult": false,
+    "researchResetMeaning": "independent WF04 state reset retaining presentation scale; not a product undo/save restore"
+  },
+  "independentReviewScenarios": [
+    {
+      "id": "DM01-main",
+      "name": "북쪽 중단 뒤 남쪽 새 요청",
+      "steps": [
+        {
+          "stage": "initial_and_draft",
+          "clock": "08:40",
+          "journey": "idle",
+          "currentKnownPlace": "임시 거처",
+          "acceptedRoute": null,
+          "requestElapsedMinutes": 0,
+          "receipts": 0
+        },
+        {
+          "stage": "north_accepted",
+          "clock": "08:40",
+          "journey": "moving",
+          "currentKnownPlace": null,
+          "acceptedRoute": "북쪽 연결",
+          "requestElapsedMinutes": 0,
+          "receipts": 1
+        },
+        {
+          "stage": "north_segment_interrupted",
+          "clock": "08:50",
+          "journey": "interrupted",
+          "currentKnownPlace": null,
+          "rawWorldPlace": "이동 구간",
+          "acceptedRoute": "북쪽 연결",
+          "requestElapsedMinutes": 10,
+          "receipts": 2,
+          "newObservation": {
+            "key": "북쪽 연결",
+            "at": "08:50",
+            "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+          }
+        },
+        {
+          "stage": "south_draft",
+          "clock": "08:50",
+          "journey": "interrupted",
+          "acceptedRoute": "북쪽 연결",
+          "requestElapsedMinutes": 10,
+          "receipts": 2
+        },
+        {
+          "stage": "south_new_request_accepted",
+          "clock": "08:50",
+          "journey": "moving",
+          "currentKnownPlace": null,
+          "acceptedRoute": "남쪽 연결",
+          "requestElapsedMinutes": 0,
+          "receipts": 3
+        },
+        {
+          "stage": "south_segment_arrived",
+          "clock": "09:00",
+          "journey": "arrived",
+          "currentKnownPlace": "공동시설",
+          "acceptedRoute": "남쪽 연결",
+          "requestElapsedMinutes": 10,
+          "receipts": 4,
+          "newObservation": {
+            "key": "공동시설",
+            "at": "09:00",
+            "note": "도착 확인 · 내부/이용 조건 미확인"
+          }
+        }
+      ],
+      "receiptBreakdown": {
+        "accepted": 2,
+        "interrupted": 1,
+        "arrived": 1,
+        "total": 4
+      },
+      "sumOfTwoExecutedSegmentsMinutes": 20,
+      "sumIsReviewDerivationNotRenderedWidget": true,
+      "currentRequestElapsedAtEnd": 10,
+      "oldShelterObservationRetainedAt": "08:40",
+      "oldNorthObservationRetainedAt": "08:50",
+      "existingReportTimesAndBodiesPreserved": true,
+      "itemsAndBatteryUnchanged": true
+    },
+    {
+      "id": "DM01-direct-return",
+      "name": "초기화 후 독립 남쪽 직행과 새 귀환 요청",
+      "startsFromFreshWf04": true,
+      "directSouthArrivalClock": "08:50",
+      "northObservationInvented": false,
+      "newReturnRequestTarget": "임시 거처",
+      "newReturnRequestRoute": "남쪽 연결",
+      "returnArrivalClock": "09:00",
+      "returnIsIndependentExplicitRequest": true,
+      "authoredRouteOutcomeIsFinalGameRule": false
+    }
+  ],
+  "authoredLayout": {
+    "maximumWidthCssPx": 1500,
+    "rootFontSizePercent": 112.5,
+    "rootLineHeight": 1.65,
+    "referenceRootPxIfBrowserBase16": 18,
+    "allLabelsOrMeasuredKoreanGlyphsAtLeast18Px": false,
+    "wideWorkspaceColumns": "minmax(0,1.4fr) minmax(22rem,.95fr)",
+    "wideWorkspaceGapRem": 1.35,
+    "workspaceSingleColumnAtMaxRem": 70,
+    "placeRouteAndReportComparisonSingleColumnAtMaxRem": 42,
+    "textScalePercentOptions": [
+      100,
+      125,
+      150,
+      200
+    ],
+    "textScaleMultipliesAuthoredRootPercent": true,
+    "at200Percent": [
+      "workspace single column",
+      "place cards single column",
+      "route cards single column",
+      "report comparison single column"
+    ],
+    "measuredViewportOverflowOrOsDpiResult": null,
+    "isMobileScopeExpansion": false
+  },
+  "authoredInputAndFocus": {
+    "method": "source review only; no DOM or keyboard execution",
+    "nativeButtonsForSelectionsAndActions": true,
+    "newGlobalEnterOrEscapeActionShortcuts": false,
+    "flows": [
+      {
+        "action": "target_or_route_selection",
+        "focus": "valid original selection button"
+      },
+      {
+        "action": "travel_draft",
+        "focus": "action-heading"
+      },
+      {
+        "action": "departure_accepted",
+        "focus": "progress-heading"
+      },
+      {
+        "action": "segment_interrupted_or_arrived",
+        "focus": "recent-heading"
+      },
+      {
+        "action": "cancel_draft",
+        "focus": "review-travel when available, otherwise action-heading"
+      },
+      {
+        "action": "reading_report_or_comparison",
+        "focus": "reading-heading"
+      },
+      {
+        "action": "return_from_reading",
+        "focus": "stored caller ID when present, otherwise open-observations; selected target missing, disabled or hidden falls back to action-heading"
+      },
+      {
+        "action": "research_reset",
+        "focus": "game-heading; retain scale"
+      }
+    ],
+    "draftReturnLinkAuthored": true,
+    "focusVisibilityOrAssistiveTechnologyVerified": false
+  },
+  "mapResponsibilityCoverage": [
+    {
+      "owner": "M.map",
+      "status": "partial research sample",
+      "authored": "두 장소·연결 개요, 현재/선택과 실제 관측·받은 정보의 구분",
+      "remaining": "개인 지도·미발견/부재·실제 지리·검색/확대 전체 인수"
+    },
+    {
+      "owner": "M.route",
+      "status": "partial research sample",
+      "authored": "두 경로 조회와 출발 초안·명시 요청",
+      "remaining": "하중·환경·노면·동행·이동 지원·차량·실제 경로 계산"
+    },
+    {
+      "owner": "M.vehicle",
+      "status": "not authored in scenario",
+      "authored": null,
+      "remaining": "접근/사용권·좌석·화물·동력·탑승·부대 기능의 독립 조건"
+    },
+    {
+      "owner": "M.travel",
+      "status": "partial research sample",
+      "authored": "출발 수락·10분 구간·중단·새 요청·도착·결과",
+      "remaining": "다른 지원 방식·실제 비용·회항/재개·부분 결과 전체 계약"
+    }
+  ],
+  "verification": {
+    "originalPureModel": {
+      "method": "Node VM original wireframeModel only; no DOM/browser/render",
+      "baselineModelCharacters": 24093,
+      "baselineModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "initialization": "M.reduce(M.initial(4,\"A\",\"L\",\"balanced\"),{type:\"nav\",screen:\"M\"})",
+      "checks": [
+        {
+          "id": "OM01",
+          "case": "read_selection_draft_and_cancel",
+          "result": "passed",
+          "notes": "Map scope/target/route are reads; selection changes preserve existing draft and world; cancellation does not move or consume time."
+        },
+        {
+          "id": "OM02",
+          "case": "accepted_request_uses_draft_not_current_selection",
+          "result": "passed",
+          "notes": "North/community draft accepted despite selected south/shelter; clock and observations unchanged. Raw place remains last confirmed shelter; moving must not be shown as currently at shelter. Duplicate confirm adds no result."
+        },
+        {
+          "id": "OM03",
+          "case": "actual_north_segment_interruption_and_recorded_block",
+          "result": "passed",
+          "notes": "One step consumes 10 minutes, records north restriction at08:50 and stops before arrival; another step cannot advance interrupted state; recorded north route cannot be newly requested."
+        },
+        {
+          "id": "OM04",
+          "case": "new_south_request_resets_elapsed_arrives_and_preserves_history",
+          "result": "passed",
+          "notes": "New accepted request resets request elapsed to0 at08:50; next10-minute segment arrives09:00. Total two segments20min differs from request10min. Old08:40/08:50 observations/reports remain; no facility use or item grant; reread/duplicate/extra step do not replay."
+        },
+        {
+          "id": "OM05",
+          "case": "direct_south_and_supported_return_are_distinct_requests",
+          "result": "passed",
+          "notes": "Independent direct south arrives08:50 without inventing a north observation. Current-place target cannot create travel draft. Explicit south return to shelter is a new request and records actual09:00 arrival."
+        },
+        {
+          "id": "OM06",
+          "case": "screen_authority_and_cancel_is_not_stop",
+          "result": "passed",
+          "notes": "Travel draft cannot confirm in N; original M return allows it. Cancel after acceptance does not stop journey. Offscreen step does not advance. These are original guards, not extra DM01 UI actions."
+        },
+        {
+          "id": "OM07",
+          "case": "hidden_changed_authority_rechecked_without_new_observation",
+          "result": "passed",
+          "notes": "Synthetic internal flag change after draft rejects authoritative confirmation without travel/time/result/new observation. Public projection must not use this flag to reveal unknown restriction in advance."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "M",
+          "time": "08:40",
+          "rawWorldPlace": "임시 거처",
+          "journey": "idle",
+          "selectedDestination": "공동시설",
+          "selectedRoute": "북쪽 연결",
+          "draft": null,
+          "acceptedDestination": null,
+          "acceptedRoute": null,
+          "currentRequestElapsedMinutes": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 0,
+          "receipts": [],
+          "battery": 3,
+          "itemMassKg": 2.34,
+          "rawWorldRoute": "북쪽 연결"
+        },
+        "acceptedNorthWhileAnotherSelection": {
+          "screen": "M",
+          "time": "08:40",
+          "rawWorldPlace": "임시 거처",
+          "journey": "moving",
+          "selectedDestination": "임시 거처",
+          "selectedRoute": "남쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "북쪽 연결",
+          "currentRequestElapsedMinutes": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 1,
+          "receipts": [
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40",
+              "id": 1
+            }
+          ],
+          "battery": 3,
+          "itemMassKg": 2.34,
+          "rawWorldRoute": "북쪽 연결"
+        },
+        "interruptedNorth": {
+          "screen": "M",
+          "time": "08:50",
+          "rawWorldPlace": "이동 구간",
+          "journey": "interrupted",
+          "selectedDestination": "공동시설",
+          "selectedRoute": "북쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "북쪽 연결",
+          "currentRequestElapsedMinutes": 10,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 2,
+          "receipts": [
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 중단 예시",
+              "text": "10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.",
+              "at": "08:50",
+              "id": 2
+            }
+          ],
+          "battery": 3,
+          "itemMassKg": 2.34,
+          "rawWorldRoute": "북쪽 연결"
+        },
+        "acceptedSouthAfterInterruption": {
+          "screen": "M",
+          "time": "08:50",
+          "rawWorldPlace": "이동 구간",
+          "journey": "moving",
+          "selectedDestination": "공동시설",
+          "selectedRoute": "남쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "남쪽 연결",
+          "currentRequestElapsedMinutes": 0,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 3,
+          "receipts": [
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 중단 예시",
+              "text": "10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.",
+              "at": "08:50",
+              "id": 2
+            },
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:50",
+              "id": 3
+            }
+          ],
+          "battery": 3,
+          "itemMassKg": 2.34,
+          "rawWorldRoute": "남쪽 연결"
+        },
+        "arrivedAfterDetour": {
+          "screen": "M",
+          "time": "09:00",
+          "rawWorldPlace": "공동시설",
+          "journey": "arrived",
+          "selectedDestination": "공동시설",
+          "selectedRoute": "남쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "남쪽 연결",
+          "currentRequestElapsedMinutes": 10,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            },
+            {
+              "key": "공동시설",
+              "at": "09:00",
+              "note": "도착 확인 · 내부/이용 조건 미확인"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "receiptCount": 4,
+          "receipts": [
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40",
+              "id": 1
+            },
+            {
+              "kind": "실제 중단 예시",
+              "text": "10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.",
+              "at": "08:50",
+              "id": 2
+            },
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:50",
+              "id": 3
+            },
+            {
+              "kind": "실제 도착 예시",
+              "text": "10분 경과. 공동시설 도착. 시설 이용·자산 지급은 성립하지 않았습니다.",
+              "at": "09:00",
+              "id": 4
+            }
+          ],
+          "battery": 3,
+          "itemMassKg": 2.34,
+          "rawWorldRoute": "남쪽 연결"
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0,
+      "interpretation": {
+        "rawWorldPlaceIsNotAlwaysCurrentLocation": true,
+        "travelElapsedIsCurrentRequestNotCumulative": true,
+        "restrictionDisplayMustUseObservedEvidence": true,
+        "syntheticGuardStatesAreNewUiActions": false,
+        "actualVehiclesOrOsmIntegrated": false
+      }
+    },
+    "actualNewPurePaths": {
+      "scope": "actual DM01 mapInitial/mapProjection/mapEventReduce/mapUiInitial/mapUiReduce; no DOM or render",
+      "sourceFile": "docs/research-prototypes/r10-desktop/map-movement.html",
+      "sourceFileSha256": "b511f8baa322374646dec745cf446adde57993d40a4b58428507b06a2f58bb17",
+      "pureBlockSha256": "47bc009304dbd0a53266a84c8df70bc469b61a073691923c123c96d603ea6c4f",
+      "originalModelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "originalModelCharacters": 24093,
+      "checks": [
+        {
+          "id": "NP01",
+          "case": "initial_disclosed_projection_and_detached_outputs",
+          "result": "passed",
+          "notes": "Actual WF04→M initialization; accepted route/destination absent initially; direct observation and two reports separated; no hidden flag/profile/ETA fields; nested output copies cannot mutate model."
+        },
+        {
+          "id": "NP02",
+          "case": "selection_draft_and_reading_presentation_independence",
+          "result": "passed",
+          "notes": "Selected shelter/south differs from retained facility/north draft; canReview and canConfirm apply to different selections. Reports/comparison/200%/presentation reset preserve world/draft; cancel changes only draft and retains selection."
+        },
+        {
+          "id": "NP03",
+          "case": "actual_accepted_interrupted_detour_arrival_and_reread_projection",
+          "result": "passed",
+          "notes": "Moving/interrupted expose no current-place pin; accepted route independent of selection.08:40→08:50→09:00 with new request elapsed reset0 then10; four results include two acceptances. Old observations/reports preserved; duplicate/reread/extra step do not replay."
+        },
+        {
+          "id": "NP04",
+          "case": "hidden_flag_noninterference_and_authoritative_recheck",
+          "result": "passed",
+          "notes": "Same disclosed observations with opposite internal northBlocked flag yield identical full projection, including buttons, both before and after recorded evidence. Hidden authority can refuse a pending request without exposing a new observation/result. Record objects are detached."
+        },
+        {
+          "id": "NP05",
+          "case": "actual_adapter_whitelist_and_argument_scope",
+          "result": "passed",
+          "notes": "Only target/route/travelDraft/confirm/travelStep/cancel/readReceipt forwarded; no nav/listen/mapScope/manual stop. Invalid targets/routes and extra properties do not invent state or alter the ten-minute original step. Independent direct south arrives08:50 without a north observation."
+        }
+      ],
+      "states": {
+        "initial": {
+          "screen": "M",
+          "phase": "active",
+          "time": "08:40",
+          "minutes": 520,
+          "locationLabel": "임시 거처",
+          "currentKnownPlace": "임시 거처",
+          "latestObservation": {
+            "key": "임시 거처",
+            "at": "08:40",
+            "note": "시작 위치의 현장 관측"
+          },
+          "journey": "idle",
+          "journeyLabel": "미출발",
+          "hasRequest": false,
+          "acceptedDestination": null,
+          "acceptedRoute": null,
+          "tripElapsed": 0,
+          "selectedDestination": "공동시설",
+          "selectedRoute": "북쪽 연결",
+          "places": [
+            {
+              "name": "임시 거처",
+              "isCurrent": true,
+              "isSelected": false,
+              "lastObservation": {
+                "key": "임시 거처",
+                "at": "08:40",
+                "note": "시작 위치의 현장 관측"
+              },
+              "reportCount": 0
+            },
+            {
+              "name": "공동시설",
+              "isCurrent": false,
+              "isSelected": true,
+              "lastObservation": null,
+              "reportCount": 2
+            }
+          ],
+          "routes": [
+            {
+              "name": "북쪽 연결",
+              "isSelected": true,
+              "restrictionRecord": null
+            },
+            {
+              "name": "남쪽 연결",
+              "isSelected": false,
+              "restrictionRecord": null
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "reportCount": 2,
+          "receipts": [],
+          "receiptCount": 0,
+          "lastReceipt": null,
+          "northRestrictionRecord": null,
+          "draft": null,
+          "otherDraft": false,
+          "canReview": true,
+          "canConfirm": false,
+          "canTravelStep": false,
+          "reviewReason": "알고 있는 조건을 바탕으로 출발 요청을 검토합니다. 실제 처리는 요청 시 다시 확인합니다.",
+          "nextSegmentMinutes": 10
+        },
+        "selectedShelterSouthWithNorthFacilityDraft": {
+          "time": "08:40",
+          "locationLabel": "임시 거처",
+          "currentKnownPlace": "임시 거처",
+          "journey": "idle",
+          "hasRequest": false,
+          "selectedDestination": "임시 거처",
+          "selectedRoute": "남쪽 연결",
+          "draft": {
+            "kind": "travel",
+            "target": "공동시설",
+            "route": "북쪽 연결"
+          },
+          "acceptedDestination": null,
+          "acceptedRoute": null,
+          "tripElapsed": 0,
+          "northRestrictionRecord": null,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "receiptCount": 0,
+          "lastReceipt": null,
+          "canReview": false,
+          "canConfirm": true,
+          "canTravelStep": false
+        },
+        "acceptedNorth": {
+          "time": "08:40",
+          "locationLabel": "이동 중 · 세부 위치 미확인",
+          "currentKnownPlace": null,
+          "journey": "moving",
+          "hasRequest": true,
+          "selectedDestination": "임시 거처",
+          "selectedRoute": "남쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "북쪽 연결",
+          "tripElapsed": 0,
+          "northRestrictionRecord": null,
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            }
+          ],
+          "receiptCount": 1,
+          "lastReceipt": {
+            "kind": "출발 요청 수락 예시",
+            "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+            "at": "08:40"
+          },
+          "canReview": false,
+          "canConfirm": false,
+          "canTravelStep": true
+        },
+        "interruptedNorth": {
+          "time": "08:50",
+          "locationLabel": "이동 구간 · 세부 위치 미확인",
+          "currentKnownPlace": null,
+          "journey": "interrupted",
+          "hasRequest": true,
+          "selectedDestination": "임시 거처",
+          "selectedRoute": "남쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "북쪽 연결",
+          "tripElapsed": 10,
+          "northRestrictionRecord": {
+            "key": "북쪽 연결",
+            "at": "08:50",
+            "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+          },
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            }
+          ],
+          "receiptCount": 2,
+          "lastReceipt": {
+            "kind": "실제 중단 예시",
+            "text": "10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.",
+            "at": "08:50"
+          },
+          "canReview": true,
+          "canConfirm": false,
+          "canTravelStep": false
+        },
+        "acceptedSouth": {
+          "time": "08:50",
+          "locationLabel": "이동 중 · 세부 위치 미확인",
+          "currentKnownPlace": null,
+          "journey": "moving",
+          "hasRequest": true,
+          "selectedDestination": "공동시설",
+          "selectedRoute": "남쪽 연결",
+          "draft": null,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "남쪽 연결",
+          "tripElapsed": 0,
+          "northRestrictionRecord": {
+            "key": "북쪽 연결",
+            "at": "08:50",
+            "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+          },
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            }
+          ],
+          "receiptCount": 3,
+          "lastReceipt": {
+            "kind": "출발 요청 수락 예시",
+            "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+            "at": "08:50"
+          },
+          "canReview": false,
+          "canConfirm": false,
+          "canTravelStep": true
+        },
+        "arrivedAfterDetour": {
+          "screen": "M",
+          "phase": "active",
+          "time": "09:00",
+          "minutes": 540,
+          "locationLabel": "공동시설",
+          "currentKnownPlace": "공동시설",
+          "latestObservation": {
+            "key": "공동시설",
+            "at": "09:00",
+            "note": "도착 확인 · 내부/이용 조건 미확인"
+          },
+          "journey": "arrived",
+          "journeyLabel": "도착 확인",
+          "hasRequest": true,
+          "acceptedDestination": "공동시설",
+          "acceptedRoute": "남쪽 연결",
+          "tripElapsed": 10,
+          "selectedDestination": "공동시설",
+          "selectedRoute": "남쪽 연결",
+          "places": [
+            {
+              "name": "임시 거처",
+              "isCurrent": false,
+              "isSelected": false,
+              "lastObservation": {
+                "key": "임시 거처",
+                "at": "08:40",
+                "note": "시작 위치의 현장 관측"
+              },
+              "reportCount": 0
+            },
+            {
+              "name": "공동시설",
+              "isCurrent": true,
+              "isSelected": true,
+              "lastObservation": {
+                "key": "공동시설",
+                "at": "09:00",
+                "note": "도착 확인 · 내부/이용 조건 미확인"
+              },
+              "reportCount": 2
+            }
+          ],
+          "routes": [
+            {
+              "name": "북쪽 연결",
+              "isSelected": false,
+              "restrictionRecord": {
+                "key": "북쪽 연결",
+                "at": "08:50",
+                "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+              }
+            },
+            {
+              "name": "남쪽 연결",
+              "isSelected": true,
+              "restrictionRecord": null
+            }
+          ],
+          "observations": [
+            {
+              "key": "임시 거처",
+              "at": "08:40",
+              "note": "시작 위치의 현장 관측"
+            },
+            {
+              "key": "북쪽 연결",
+              "at": "08:50",
+              "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+            },
+            {
+              "key": "공동시설",
+              "at": "09:00",
+              "note": "도착 확인 · 내부/이용 조건 미확인"
+            }
+          ],
+          "reports": [
+            {
+              "id": "r1",
+              "title": "시설 운영 안내",
+              "topic": "공동시설",
+              "source": "수신한 방송",
+              "origin": "07:20",
+              "received": "07:45",
+              "body": "공동시설이 제한적으로 운영된다는 안내. 현재 재고와 개인 이용권은 확인되지 않았다."
+            },
+            {
+              "id": "r2",
+              "title": "이웃의 전언",
+              "topic": "공동시설",
+              "source": "직접 대화",
+              "origin": "시각 미상",
+              "received": "08:05",
+              "body": "공동시설 입구를 보았다는 전언. 실제 운영 조건은 미확인."
+            }
+          ],
+          "reportCount": 2,
+          "receipts": [
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:40"
+            },
+            {
+              "kind": "실제 중단 예시",
+              "text": "10분 경과. 현장에서 통행 제한을 관측했습니다. 목적지에 도착하지 않았습니다.",
+              "at": "08:50"
+            },
+            {
+              "kind": "출발 요청 수락 예시",
+              "text": "목적지 공동시설 · 아직 도착하지 않았습니다.",
+              "at": "08:50"
+            },
+            {
+              "kind": "실제 도착 예시",
+              "text": "10분 경과. 공동시설 도착. 시설 이용·자산 지급은 성립하지 않았습니다.",
+              "at": "09:00"
+            }
+          ],
+          "receiptCount": 4,
+          "lastReceipt": {
+            "kind": "실제 도착 예시",
+            "text": "10분 경과. 공동시설 도착. 시설 이용·자산 지급은 성립하지 않았습니다.",
+            "at": "09:00"
+          },
+          "northRestrictionRecord": {
+            "key": "북쪽 연결",
+            "at": "08:50",
+            "note": "현장에서 통행 제한 관측 · 도착하지 않음"
+          },
+          "draft": null,
+          "otherDraft": false,
+          "canReview": false,
+          "canConfirm": false,
+          "canTravelStep": false,
+          "reviewReason": "조회한 목적지가 현재 확인 위치와 같습니다.",
+          "nextSegmentMinutes": 10
+        }
+      },
+      "passed": true,
+      "browserDomRenderExecutions": 0,
+      "adapterReview": {
+        "method": "actual pure input adapter executed; DOM dispatcher/render/focus source-read only",
+        "allowedEvents": [
+          "target",
+          "route",
+          "travelDraft",
+          "confirm",
+          "travelStep",
+          "cancel",
+          "readReceipt"
+        ],
+        "modelScreen": "M",
+        "readingStateSeparate": true,
+        "publicEligibilityUsesObservedRestriction": true,
+        "privateFlagReadOutsideOriginalModel": false,
+        "focusVerified": false
+      },
+      "interpretation": {
+        "originalCaseGroups": 7,
+        "newPureCaseGroups": 5,
+        "combineIntoUiTestCount": false,
+        "syntheticGuardStatesAreUiActions": false,
+        "rawInitialWorldRouteIsAcceptedRoute": false,
+        "publicAffordanceIsAuthoritativeSuccessGuarantee": false,
+        "cumulativeTimeOrEtaOrZoomRendered": false,
+        "previousBrowserChecksApplicable": false
+      }
+    },
+    "staticHtml": {
+      "bytes": 69103,
+      "sha256": "b511f8baa322374646dec745cf446adde57993d40a4b58428507b06a2f58bb17",
+      "gitBlob": "ebdba03a8187ae31861af128f34f3761d6bc44c9",
+      "staticHtmlIds": 32,
+      "duplicateStaticIds": 0,
+      "externalRuntimeDependencies": [],
+      "modelCharacters": 24093,
+      "modelSha256": "14a632b9305c440b978b5b73efab6ad6fdfa75b839631cb9d39dce86da91b152",
+      "pureBlockSha256": "47bc009304dbd0a53266a84c8df70bc469b61a073691923c123c96d603ea6c4f",
+      "publicProjectionReadsNorthBlocked": false,
+      "browserDomRenderExecutions": 0
+    },
+    "javascriptSyntax": {
+      "status": "passed",
+      "method": "Node --check on authored inline JavaScript; parsing only"
+    },
+    "sourceReview": {
+      "scope": [
+        "information hierarchy",
+        "copy",
+        "event dispatch wiring",
+        "focus targets",
+        "authored CSS"
+      ],
+      "importantMismatchFound": false,
+      "domOrRenderExecuted": false
+    },
+    "originalObservationFieldClarification": {
+      "rawWorldRoute": "records the raw default route",
+      "acceptedRoute": "null until an actual accepted request exists",
+      "initialAcceptedRoute": null,
+      "modelRerunForFieldLabelCorrection": false,
+      "additionalTestCountFromCorrection": 0
+    },
+    "caseGroupsReportedSeparately": {
+      "original": 7,
+      "newActualPurePaths": 5,
+      "combinedUiPassCount": null
+    },
+    "unexecuted": {
+      "browser": 0,
+      "dom": 0,
+      "render": 0,
+      "screenshots": 0,
+      "keyboard": 0,
+      "focusBehavior": 0,
+      "assistiveTechnology": 0,
+      "windowsDevice": 0,
+      "macOsDevice": 0,
+      "participants": 0
+    },
+    "environmentAccessRestrictionRespected": true,
+    "restrictionBypassOrAlternativeRendererAttempted": false,
+    "priorVd02_59Of59Inherited": false,
+    "priorVd03_72PlannedConditionsClaimedPassed": false,
+    "dl01Di01ChecksInheritedAsDm01UiPasses": false,
+    "existingProductCiValidatesDm01Html": false,
+    "existingEvaluationCsvUpdated": false
+  },
+  "plannedUserReview": {
+    "status": "planned_not_executed",
+    "tasks": [
+      {
+        "id": "DM-UR01",
+        "task": "현재 위치, 마지막 장소 관측, 선택 목적지를 구별한다."
+      },
+      {
+        "id": "DM-UR02",
+        "task": "북쪽 초안 뒤 남쪽을 살펴보고 실제 확정 대상 경로를 설명한다."
+      },
+      {
+        "id": "DM-UR03",
+        "task": "받은 방송·이웃 전언의 대상/출처/시각과 현장 관측을 구별한다."
+      },
+      {
+        "id": "DM-UR04",
+        "task": "출발 수락 직후 경과·위치·도착 여부를 설명한다."
+      },
+      {
+        "id": "DM-UR05",
+        "task": "북쪽 중단의 지난 시간과 관측을 읽고 남쪽 새 요청의 경과 초기화를 구별한다."
+      },
+      {
+        "id": "DM-UR06",
+        "task": "도착 후 확인한 내용과 미확인 시설 조건을 설명한다."
+      },
+      {
+        "id": "DM-UR07",
+        "task": "과거 기록 재열람이 이동이나 관측 갱신을 반복하지 않는지 확인한다."
+      },
+      {
+        "id": "DM-UR08",
+        "task": "키보드와 큰 글자로 동일 과제를 수행하며 관련 읽기와 원래 작업 사이를 오간다."
+      }
+    ],
+    "actualObservations": [],
+    "participants": 0,
+    "measuredDuration": null,
+    "successRate": null,
+    "finalUiSelection": null,
+    "finalArtSelection": null
+  },
+  "nextWork": {
+    "nextScreen": "N 통신·정보",
+    "scope": [
+      "기기 조건",
+      "운용 정책 후보/확정",
+      "별도 청취",
+      "새로 받은 조각",
+      "원문과 정정 주장 비교"
+    ],
+    "reuse": [
+      "WF05",
+      "VD03",
+      "VD05"
+    ],
+    "newAutomaticListeningRealTransmissionOrLlm": false,
+    "later": [
+      "인물·접촉 C",
+      "독립 개인 상태 K",
+      "시작·준비·설정·종료/복기",
+      "전체 화면 연결",
+      "UI·미술 방향 선정",
+      "실제 화면·입력·사용자 검증"
+    ],
+    "generalReferenceResearchReopened": false,
+    "issuesToKeepOpen": [
+      12,
+      13
+    ]
+  },
+  "references": [
+    "docs/257-r10-functional-ui-prd.md",
+    "docs/266-r11-information-map-style-comparison.md",
+    "docs/268-r11-state-action-result-style-comparison.md",
+    "docs/269-r11-design-direction-comparison-and-evaluation-plan.md",
+    "docs/270-desktop-ui-research-closure-and-platform-scope.md",
+    "docs/271-r10-desktop-current-place-detailed-design.md",
+    "docs/272-r10-desktop-inventory-detailed-design.md"
+  ]
+}

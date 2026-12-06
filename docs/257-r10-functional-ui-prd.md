@@ -1,5 +1,7 @@
 # R10 — 기능적 UI PRD v0.1 (화면 배분 기준선 검토안)
 
+**2026-12-06 지도·이동 상세 가안 연결:** [DM01 설계273](273-r10-desktop-map-movement-detailed-design.md) · [HTML](research-prototypes/r10-desktop/map-movement.html). M/WF04의 선택·출발 초안·실제 요청과 관측/받은 기록·구간 진행·중단·도착을 구체화했다. M.map/M.route/M.travel 및 관련 기록 읽기의 제한된 표본이며 M의25개 요구사항·4개 책임 전체 인수, N 작업의 소유 변경이나 실제 지리 통합은 아니다. UI-A/A+Balanced 임시 기준·최종 미술 미선정·NAV-006 보류·U21 유지. 브라우저/실기기/참가자 검증은 미실행이다.
+
 **2026-12-06 소지품 상세 가안 연결:** [DI01 설계272](272-r10-desktop-inventory-detailed-design.md) · [HTML](research-prototypes/r10-desktop/inventory.html). I/WF03의 실제 가방·물품 상세·배치 초안과 확정/취소·결과를 원본 모형으로 구체화했다. I.grid/I.detail 및 제한된 I.transfer 표본이며 I의61개 요구사항·11개 책임 전체 인수나 소유 변경이 아니다. A+Balanced/UI-A 임시 기준과 NAV-006 보류, U21을 유지한다. 실제 브라우저/실기기/참가자 검증은 미실행이다.
 
 **2026-12-06 상세 화면 가안 연결:** [DL01 현재 장소 설계271](271-r10-desktop-current-place-detailed-design.md) · [HTML](research-prototypes/r10-desktop/current-place.html). L/WF02의 현재 상태·기존 관측·관련 읽기·휴식 검토/확정/결과를 구체화했다. A+Balanced/UI-A는 임시 기준이며 본 PRD의 사용자 승인·전체 수용 상태를 변경하지 않는다. L의34개 요구사항 전체 완료나 소유 재배정이 아니며, 브라우저/실기기/참가자 확인은 미실행이다.
