@@ -2,6 +2,8 @@
 
 2026-12-06 · Asia/Seoul · 기준 `17bb571467188b56ea5149da45cf9c594f338a90`
 
+**현행 추상화·우선순위 보강:** [283 공통 템플릿·의도 중심 설계](283-r10-npc-templates-and-intent-first-dialogue.md)를 함께 따른다. 아래 네 인물 카드는 표현 차이의 작성 예시이며 모든 NPC의 전용 장문 카드·대본을 수작업하거나 매 접촉 새 페르소나를 생성하는 제작 요구가 아니다. 공통 역할/판단/표현 정의와 소수 개인값·현재 상태를 조합하고,99의 B—플레이어 의도·슬롯 해석→기존 규칙→작성 응답—부터 검증한다. C/D는 그 이후 비교한다. 아래 원문과 이전 근거 장부는 당시 작성 이력으로 보존한다.
+
 [기존 LLM 연결279](279-r10-llm-dialogue-handoff-and-ui-contract.md) · [인물 연구55](55-autonomous-characters-beliefs-goals-and-decision-study.md) · [직접 대화98](98-integrated-technical-contracts-and-optional-dialogue-study.md) · [비교99](99-direct-npc-dialogue-feasibility-and-evaluation-study.md) · [작성 자료·근거](research-data/npc-persona-voice-design-v0.1-2026-12-06.json)
 
 **NPC의 응답 문장도 LLM으로 생성하는 C/D 방향을 유지하며, 기존 인물의 동기·가치·기억을 NPC별 한국어 발화 기준으로 연결한다.** 사용자의 “중년 군인에게 설정과 어울리지 않는 말투가 나오거나 모든 NPC가 딱딱하게 말하면 몰입을 해친다”는 질문에 대한 상세 보강이다. 새로운 페르소나 시스템의 최초 도입이나 실제 모델 탑재 완료가 아니다.
