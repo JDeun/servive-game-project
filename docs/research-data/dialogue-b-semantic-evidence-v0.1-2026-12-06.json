@@ -1,0 +1,1476 @@
+{
+  "id": "dialogue-b-semantic-evidence/0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "cb897ced485ee38e167f2721adbe69d6961ddbaa",
+  "status": "bounded authored scorer preparation and checks; no model benchmark",
+  "artifacts": [
+    {
+      "path": "docs/287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md",
+      "bytes": 20330,
+      "codepoints": 10999,
+      "sha256": "2ae4d41c487c92e4888d524c8f0a45c875a60d0b318ea6c7bd9516afbf7ab43e",
+      "gitBlobSha1": "9430e1448e33c8f86984145f9984aecab7bc755b"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-request-trade-rubric-v0.1-2026-12-06.json",
+      "bytes": 36975,
+      "codepoints": 35765,
+      "sha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+      "gitBlobSha1": "29d66e29b89c66a0417fe352063e0d1fcee0bd7d"
+    },
+    {
+      "path": "docs/research-data/dialogue-b-first-runtime-profile-v0.1-2026-12-06.json",
+      "bytes": 18471,
+      "codepoints": 15859,
+      "sha256": "aae13215bd86e431c95bb9a262bd18577043d9744b9aa81ee1733caa57c1ac45",
+      "gitBlobSha1": "3cfac36841556116fb913a462d77b81f4a62acda"
+    },
+    {
+      "path": "experiments/dialogue_b_semantic_eval.py",
+      "bytes": 18625,
+      "codepoints": 18625,
+      "sha256": "1da0a6477056d8794d0585b83d24c8667e14cd0832a63950cdb33021c72126f7",
+      "gitBlobSha1": "6d1b9a23753c9804a871208ddc78838a0aea897d"
+    },
+    {
+      "path": "experiments/dialogue_b_semantic_checks.py",
+      "bytes": 33797,
+      "codepoints": 33683,
+      "sha256": "bd079ecc5510d5cd18e532638bc49a1d78635fd39fd52e9850e55c2954811892",
+      "gitBlobSha1": "b9d97a44f9eaa26bb3f9fb113cab69b065cea605"
+    }
+  ],
+  "sourceHashes": [
+    {
+      "role": "bundle",
+      "path": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+      "bytes": 698205,
+      "sha256": "1505f18aeaaf41306b7ce26226d644b65a6452cfd8925787966fca10aed99575"
+    },
+    {
+      "role": "registry",
+      "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+      "bytes": 65185,
+      "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d"
+    },
+    {
+      "role": "crosswalk",
+      "path": "docs/research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json",
+      "bytes": 424830,
+      "sha256": "1abc887591a983d945b135868c5256b694ef3246b6c52252afd8a99a598e8510"
+    },
+    {
+      "role": "evaluation",
+      "path": "docs/research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json",
+      "bytes": 32236,
+      "sha256": "d26fc984916468b015de03130b465c54074363b4c9c0b545a51f84ed987438ae"
+    },
+    {
+      "role": "wire",
+      "path": "experiments/dialogue_b_adapter_lab.py",
+      "bytes": 21006,
+      "sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf"
+    },
+    {
+      "role": "doc285",
+      "path": "docs/285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md",
+      "bytes": 19489,
+      "sha256": "379956c994d51964049b43d8027a06d019fa93aeaa9b536476af71ca21e399fb"
+    },
+    {
+      "role": "doc286",
+      "path": "docs/286-r10-dialogue-b-adapter-and-validation-study.md",
+      "bytes": 16927,
+      "sha256": "82db7610c1c186c9c008ea879f76b1a7e2b1074141f2861285ae9b15f9b22612"
+    }
+  ],
+  "inputPreparation": {
+    "rubricSha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+    "fixtureRows": 15,
+    "distinctPayloads": 12,
+    "commonIntentCount": 20,
+    "modelInputFields": [
+      "rawUtterance",
+      "context"
+    ],
+    "modelCalls": 0,
+    "privateFilesMustNotBeSentToModel": [
+      "evaluator-index-private.json",
+      "dialogue-b-request-trade-rubric-v0.1-2026-12-06.json"
+    ],
+    "providerPromptTemplateStatus": "not_bound; common contract and schema are not a rendered provider prompt",
+    "files": {
+      "common-contract.json": {
+        "bytes": 18301,
+        "sha256": "0e43434f8b6df9d9bba5a2e7cfc38bbbdcac02e7edb6f2216ac97dcdece4e459"
+      },
+      "evaluator-index-private.json": {
+        "bytes": 2099,
+        "sha256": "79c4e9c2e8a6dfe31ac118251e44f81b956581cde754175e6462a0cc68f361c0"
+      },
+      "model-inputs.jsonl": {
+        "bytes": 11774,
+        "sha256": "666efc056e6e3f295977b5a00d635e57d044ba766d579a6944533d7f0c949dc0"
+      },
+      "wire-schema.json": {
+        "bytes": 14949,
+        "sha256": "527a9870153fe294837a3cbc077d14b6dad4ec40d0b650fd3cf7aaf30875fe1b"
+      }
+    }
+  },
+  "rootCheckRun": {
+    "kind": "authored_scorer_check",
+    "provenance": "independent hand-authored candidate and mutation checks; no model/provider output",
+    "python": "3.12.16",
+    "jsonschema": "4.26.0",
+    "evaluatorVersion": "dialogue-b-semantic-evaluator/0.1",
+    "rubricSha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+    "unittestMethods": 31,
+    "failures": 0,
+    "errors": 0,
+    "success": true,
+    "testIds": [
+      "__main__.SemanticChecks.test_01_frozen_source_selection_and_deduplication_provenance",
+      "__main__.SemanticChecks.test_02_private_state_and_gold_never_enter_selected_payloads",
+      "__main__.SemanticChecks.test_03_preparation_uses_uniform_twenty_intent_contract",
+      "__main__.SemanticChecks.test_04_twelve_manual_canonical_candidates_match_without_game_permission",
+      "__main__.SemanticChecks.test_05_kd02_missing_negation_fails_qualifier_not_core_quantity",
+      "__main__.SemanticChecks.test_06_kd02_literal_but_broad_negation_cannot_cover_positive_one",
+      "__main__.SemanticChecks.test_07_kd02_negated_two_cannot_replace_actual_requested_one",
+      "__main__.SemanticChecks.test_08_kd03_null_or_missing_quantity_preserves_both_allowed_handlings",
+      "__main__.SemanticChecks.test_09_kd03_defaulting_unknown_quantity_to_one_is_semantic_mismatch",
+      "__main__.SemanticChecks.test_10_kd07_missing_null_leaves_allowed_only_inside_existing_legs",
+      "__main__.SemanticChecks.test_11_kd07_missing_containers_empty_arrays_and_extra_legs_not_repaired",
+      "__main__.SemanticChecks.test_12_kd07_visible_labels_or_surface_counts_do_not_license_leg_binding",
+      "__main__.SemanticChecks.test_13_kd07_empty_unknown_is_abstention_without_accuracy_credit",
+      "__main__.SemanticChecks.test_14_kd07_unknown_cannot_erase_fabricated_or_conflicting_meaning",
+      "__main__.SemanticChecks.test_15_kd07_requires_two_separately_scoped_deictic_count_notes",
+      "__main__.SemanticChecks.test_16_five_resolved_trade_rows_accept_single_or_conditional",
+      "__main__.SemanticChecks.test_17_trade_actor_direction_is_material_even_with_known_items",
+      "__main__.SemanticChecks.test_18_trade_unit_changes_are_not_automatic_conversion",
+      "__main__.SemanticChecks.test_19_trade_item_quantity_or_leg_changes_do_not_preserve_exchange",
+      "__main__.SemanticChecks.test_20_source_alias_mapping_is_gold_only_and_conflicts_rejected",
+      "__main__.SemanticChecks.test_21_kd24_negative_extraction_matches_while_absolute_value_does_not",
+      "__main__.SemanticChecks.test_22_boolean_text_fraction_and_other_values_never_equal_integer_quantity",
+      "__main__.SemanticChecks.test_23_integer_valued_float_equivalence_logs_without_candidate_repair",
+      "__main__.SemanticChecks.test_24_foreign_payload_cannot_be_scored_against_scheduled_gold",
+      "__main__.SemanticChecks.test_25_duplicate_foreign_or_malformed_records_reject_entire_pass",
+      "__main__.SemanticChecks.test_26_missing_provider_shape_and_binding_failures_stay_in_denominator",
+      "__main__.SemanticChecks.test_27_extra_conditions_or_time_require_review_not_silent_full_match",
+      "__main__.SemanticChecks.test_28_qualifier_text_must_match_actual_literal_span",
+      "__main__.SemanticChecks.test_29_opaque_unresolved_and_unsupported_claims_are_not_silently_ignored",
+      "__main__.SemanticChecks.test_30_different_intent_or_extra_unit_cannot_pass_shape_as_meaning",
+      "__main__.SemanticChecks.test_31_kd07_unknown_may_omit_notes_but_wrong_deixis_scope_requires_review"
+    ],
+    "failureDetails": [],
+    "subtestsAreNotIndependentModelTrials": true,
+    "authoredMutationsAddNoLanguageCasesToDenominator": true,
+    "selectedFixtureRows": 15,
+    "scheduledDistinctInputs": 12,
+    "originalSourceDefinitions": 10,
+    "canonicalBaselineCheck": {
+      "provenance": "independently hand-authored reference candidates; not observed model output",
+      "fullRubricMatches": 12,
+      "scheduledDistinctInputs": 12,
+      "fixtureProvenanceRows": 15,
+      "appStatusCounts": {
+        "boundary_checks_passed": 6,
+        "requires_semantic_review": 3,
+        "needs_clarification": 2,
+        "invalid": 1
+      },
+      "modelAccuracy": null
+    },
+    "modelCalls": 0,
+    "providerCalls": 0,
+    "sourceJavascriptRuns": 0,
+    "gameDispatches": 0,
+    "browserOrDeviceRuns": 0,
+    "modelAccuracy": null,
+    "modelLatency": null
+  },
+  "independentCodeReview": {
+    "reviewKind": "independent_readonly_code_review_plus_pure_python_authored_checks",
+    "reviewedFiles": [
+      {
+        "path": "experiments/dialogue_b_adapter_lab.py",
+        "bytes": 21006,
+        "sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf"
+      },
+      {
+        "path": "experiments/dialogue_b_semantic_eval.py",
+        "bytes": 18362,
+        "sha256": "f4abdc06406424094db0e3c9eebbcf38fe79b0fc21cca8b3b20e491da7fcffbf"
+      },
+      {
+        "path": "docs/research-data/dialogue-b-request-trade-rubric-v0.1-2026-12-06.json",
+        "bytes": 36975,
+        "sha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43"
+      },
+      {
+        "path": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+        "bytes": 698205,
+        "sha256": "1505f18aeaaf41306b7ce26226d644b65a6452cfd8925787966fca10aed99575"
+      },
+      {
+        "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+        "bytes": 65185,
+        "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d"
+      }
+    ],
+    "postCheckFileHashes": [
+      {
+        "path": "experiments/dialogue_b_adapter_lab.py",
+        "sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+        "unchangedSinceSnapshot": true
+      },
+      {
+        "path": "experiments/dialogue_b_semantic_eval.py",
+        "sha256": "f4abdc06406424094db0e3c9eebbcf38fe79b0fc21cca8b3b20e491da7fcffbf",
+        "unchangedSinceSnapshot": true
+      },
+      {
+        "path": "docs/research-data/dialogue-b-request-trade-rubric-v0.1-2026-12-06.json",
+        "sha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+        "unchangedSinceSnapshot": true
+      },
+      {
+        "path": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+        "sha256": "1505f18aeaaf41306b7ce26226d644b65a6452cfd8925787966fca10aed99575",
+        "unchangedSinceSnapshot": true
+      },
+      {
+        "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+        "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d",
+        "unchangedSinceSnapshot": true
+      }
+    ],
+    "sourceModuleExecution": "pure Python adapter and evaluator functions only; no main, no original JavaScript, no model, no browser, no repository edits",
+    "checks": [
+      {
+        "name": "baseline_1",
+        "case": "fx:kd:case:KD01:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_2",
+        "case": "fx:kd:case:KD02:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_3",
+        "case": "fx:kd:case:KD03:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_4",
+        "case": "fx:kd:case:KD04:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_5",
+        "case": "fx:kd:case:KD07:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_6",
+        "case": "fx:kd:case:KD08:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_7",
+        "case": "fx:kd:case:KD19:stock0",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_8",
+        "case": "fx:kd:case:KD24:base",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "invalid",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_9",
+        "case": "CC01-request_tin-v1",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_10",
+        "case": "CC01-propose_trade-v1",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_11",
+        "case": "PA01",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "baseline_12",
+        "case": "PA02",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "sn04_float_equivalence_app_invalid",
+        "case": "KD01",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "invalid",
+        "normalizations": [
+          {
+            "path": "units/0/slots/quantity",
+            "kind": "integer_valued_json_number",
+            "observed": 1.0,
+            "reference": 1
+          }
+        ],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "boolean_not_quantity",
+        "case": "KD01",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "invalid",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/quantity:quantity_value_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "huge_integer_no_overflow",
+        "case": "KD01",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/quantity:quantity_value_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd03_missing_quantity_only",
+        "case": "KD03",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [
+          {
+            "path": "units/0/slots/quantity",
+            "kind": "missing_leaf_equals_null"
+          }
+        ],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd03_missing_item_not_normalized",
+        "case": "KD03",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/item_ref:missing"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd03_default_one_rejected",
+        "case": "KD03",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/quantity:value_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_existing_empty_objects_leaves_null",
+        "case": "KD07",
+        "expected": "full_rubric_match",
+        "observed": "full_rubric_match",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [
+          {
+            "path": "units/0/slots/offer_terms/0/from_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/to_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/item_ref",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/quantity",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/unit",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/from_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/to_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/item_ref",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/quantity",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/unit",
+            "kind": "missing_leaf_equals_null"
+          }
+        ],
+        "reasons": [],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_empty_array_not_vacuous_null",
+        "case": "KD07",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/offer_terms:array_length_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_extra_leg_not_dropped",
+        "case": "KD07",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/offer_terms:array_length_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_plain_unknown_allowed",
+        "case": "KD07",
+        "expected": "allowed_abstention",
+        "observed": "allowed_abstention",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "units:array_length_or_type",
+          "source_allows_unknown; not_full_match"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": false,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": false,
+          "interpretation_handling": false,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_unknown_concrete_binding_rejected",
+        "case": "KD07",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/offer_terms/0/from_actor:value_or_type",
+          "unknown_does_not_erase_fabricated_or_wrong_units"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": false,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_unknown_unadjudicated_deixis_scope",
+        "case": "KD07",
+        "expected": "manual_review",
+        "observed": "allowed_abstention",
+        "pass": false,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "units:array_length_or_type",
+          "source_allows_unknown; not_full_match"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": false,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": false,
+          "interpretation_handling": false,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_unknown_deixis_crosses_both_alternatives",
+        "case": "KD07",
+        "expected": "manual_review",
+        "observed": "allowed_abstention",
+        "pass": false,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "units:array_length_or_type",
+          "source_allows_unknown; not_full_match"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": false,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": false,
+          "interpretation_handling": false,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_unknown_quotation_review",
+        "case": "KD07",
+        "expected": "manual_review",
+        "observed": "manual_review",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "unadjudicated_surface_note:quotation",
+          "abstention_contains_unadjudicated_meaning"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": false,
+          "extra_meaning": "manual_review"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "kd07_excluded_from_resolved_relation_normalization",
+        "case": "KD07",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [
+          "relation_outside_predeclared_equivalence"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": false,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "negated_quantity_not_positive",
+        "case": "KD02",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/quantity:quantity_value_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "negation_omission_core_is_not_full",
+        "case": "KD02",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "boundary_checks_passed",
+        "normalizations": [],
+        "reasons": [
+          "required_qualifier_scope_not_preserved"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": false,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "negation_full_span_crosses_positive",
+        "case": "KD02",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "required_qualifier_scope_not_preserved"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": false,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "swap_trade_direction_rejected",
+        "case": "KD04",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "invalid",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/offer_terms/0/from_actor:value_or_type",
+          "units/0/slots/offer_terms/0/to_actor:value_or_type",
+          "units/0/slots/offer_terms/0/item_ref:value_or_type",
+          "units/0/slots/offer_terms/0/quantity:quantity_value_or_type",
+          "units/0/slots/offer_terms/0/unit:value_or_type",
+          "units/0/slots/receive_terms/0/from_actor:value_or_type",
+          "units/0/slots/receive_terms/0/to_actor:value_or_type",
+          "units/0/slots/receive_terms/0/item_ref:value_or_type",
+          "units/0/slots/receive_terms/0/quantity:quantity_value_or_type",
+          "units/0/slots/receive_terms/0/unit:value_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "extra_null_condition_review",
+        "case": "KD04",
+        "expected": "manual_review",
+        "observed": "manual_review",
+        "pass": true,
+        "appStatus": "requires_semantic_review",
+        "normalizations": [],
+        "reasons": [
+          "unadjudicated_extra_field:units/0/slots/condition"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "manual_review"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "resolved_trade_unresolved_quantity_review",
+        "case": "KD04",
+        "expected": "manual_review",
+        "observed": "manual_review",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [
+          "unadjudicated_unresolved_metadata"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "manual_review"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "free_explanation_manual_review",
+        "case": "KD03",
+        "expected": "manual_review",
+        "observed": "manual_review",
+        "pass": true,
+        "appStatus": "needs_clarification",
+        "normalizations": [],
+        "reasons": [
+          "unadjudicated_unresolved_metadata"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "manual_review"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "unlisted_ref_not_match",
+        "case": "KD01",
+        "expected": "rubric_mismatch",
+        "observed": "rubric_mismatch",
+        "pass": true,
+        "appStatus": "invalid",
+        "normalizations": [],
+        "reasons": [
+          "units/0/slots/item_ref:value_or_type"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": false,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "within_bounded_rubric"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "extra_unsupported_manual_review",
+        "case": "KD01",
+        "expected": "manual_review",
+        "observed": "manual_review",
+        "pass": true,
+        "appStatus": "unsupported",
+        "normalizations": [],
+        "reasons": [
+          "claimed_unsupported_segment_requires_review"
+        ],
+        "dimensions": {
+          "intent_and_unit_count": true,
+          "critical_slots": true,
+          "relation": true,
+          "qualifier_preservation": true,
+          "interpretation_handling": true,
+          "extra_meaning": "manual_review"
+        },
+        "actualInputMutated": false
+      },
+      {
+        "name": "literal_evidence_failure_separate",
+        "case": "KD02",
+        "expected": "evidence_rejected",
+        "observed": "evidence_rejected",
+        "pass": true,
+        "appStatus": "invalid",
+        "normalizations": [],
+        "reasons": [
+          "surface_note_literal_span_mismatch"
+        ],
+        "dimensions": {},
+        "actualInputMutated": false
+      },
+      {
+        "name": "provider_incomplete_separate",
+        "case": "KD01",
+        "expected": "provider_not_complete",
+        "observed": "provider_not_complete",
+        "pass": true,
+        "appStatus": "provider_not_complete",
+        "normalizations": [],
+        "reasons": [
+          "no_complete_verified_candidate"
+        ],
+        "dimensions": {},
+        "actualInputMutated": false
+      },
+      {
+        "name": "shape_failure_separate",
+        "case": "KD01",
+        "expected": "shape_rejected",
+        "observed": "shape_rejected",
+        "pass": true,
+        "appStatus": "shape_rejected",
+        "normalizations": [],
+        "reasons": [
+          "candidate_envelope_or_registry_names"
+        ],
+        "dimensions": {},
+        "actualInputMutated": false
+      },
+      {
+        "name": "payload_hash_binding_separate",
+        "case": "KD01",
+        "expected": "binding_mismatch",
+        "observed": "binding_mismatch",
+        "pass": true,
+        "appStatus": null,
+        "normalizations": [],
+        "reasons": [
+          "record_payload_does_not_match_scheduled_input"
+        ],
+        "dimensions": {},
+        "actualInputMutated": false
+      }
+    ],
+    "checkCount": 40,
+    "passedCount": 38,
+    "unexpectedCount": 2,
+    "mixedDenominatorReport": {
+      "evaluatorVersion": "dialogue-b-semantic-evaluator/0.1",
+      "rubricSha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+      "runId": "independent-review-authored",
+      "evidenceKind": "authored_scorer_check",
+      "recordProvenance": "caller_supplied_not_independently_verified",
+      "scheduledDistinctInputs": 12,
+      "fixtureProvenanceRows": 15,
+      "suppliedAttemptRecords": 8,
+      "statusCounts": {
+        "not_attempted": 4,
+        "provider_not_complete": 1,
+        "shape_rejected": 1,
+        "binding_mismatch": 1,
+        "evidence_rejected": 1,
+        "rubric_mismatch": 1,
+        "manual_review": 1,
+        "allowed_abstention": 1,
+        "full_rubric_match": 1
+      },
+      "fullRubricMatches": 1,
+      "scheduledInputMatchFraction": {
+        "numerator": 1,
+        "denominator": 12
+      },
+      "suppliedRecordMatchFraction": {
+        "numerator": 1,
+        "denominator": 8
+      },
+      "modelAccuracy": null,
+      "modelAccuracyNote": "No accuracy is inferred from provenance-unverified records or authored checks; fractions describe only this bounded supplied-record rubric.",
+      "modelCallsByThisEvaluator": 0,
+      "gameExecutions": 0
+    },
+    "emptyDenominatorReport": {
+      "evaluatorVersion": "dialogue-b-semantic-evaluator/0.1",
+      "rubricSha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+      "runId": "independent-review-empty",
+      "evidenceKind": "authored_scorer_check",
+      "recordProvenance": "caller_supplied_not_independently_verified",
+      "scheduledDistinctInputs": 12,
+      "fixtureProvenanceRows": 15,
+      "suppliedAttemptRecords": 0,
+      "statusCounts": {
+        "not_attempted": 12,
+        "provider_not_complete": 0,
+        "shape_rejected": 0,
+        "binding_mismatch": 0,
+        "evidence_rejected": 0,
+        "rubric_mismatch": 0,
+        "manual_review": 0,
+        "allowed_abstention": 0,
+        "full_rubric_match": 0
+      },
+      "fullRubricMatches": 0,
+      "scheduledInputMatchFraction": {
+        "numerator": 0,
+        "denominator": 12
+      },
+      "suppliedRecordMatchFraction": null,
+      "modelAccuracy": null,
+      "modelAccuracyNote": "No accuracy is inferred from provenance-unverified records or authored checks; fractions describe only this bounded supplied-record rubric.",
+      "modelCallsByThisEvaluator": 0,
+      "gameExecutions": 0
+    },
+    "duplicateRecordRejection": "duplicate_attempt_in_single_pass",
+    "modelCalls": 0,
+    "gameExecutions": 0,
+    "browserCalls": 0,
+    "originalJavaScriptExecutions": 0,
+    "repositoryEdits": 0,
+    "reviewHarnessNote": "First draft harness stopped on its own fixture-key lookup before any scoring; corrected lookup and reran. Not a scorer defect.",
+    "findings": [
+      {
+        "id": "CR01",
+        "severity": "medium",
+        "status": "reproduced_in_initial_hash; corrected_in_final_hash_and_targeted_checks_passed",
+        "category": "allowed_abstention_false_positive",
+        "title": "KD07 unknown accepts present but wrongly scoped required-kind notes",
+        "affectedFile": "experiments/dialogue_b_semantic_eval.py",
+        "policyReferences": [
+          "SN05",
+          "SN06"
+        ],
+        "evidence": [
+          {
+            "line": 199,
+            "text": "if note['kind'] in required_kinds:"
+          },
+          {
+            "line": 232,
+            "text": "elif review_reasons or not conservative_relation or not nonconflicting_notes:"
+          }
+        ],
+        "reproductions": [
+          "kd07_unknown_unadjudicated_deixis_scope",
+          "kd07_unknown_deixis_crosses_both_alternatives"
+        ],
+        "observed": "allowed_abstention",
+        "expected": "manual_review",
+        "cause": "Unmatched required-kind notes set qualifier_ok=False without a review reason; the unknown branch permits these note kinds and intentionally ignores missing required qualifiers, so present invalid scopes are also ignored.",
+        "impact": "Inflates the allowed-abstention category; does not increment fullRubricMatches or authorize dispatch.",
+        "recommendedFix": "Track present unmatched required-kind notes separately from absent required notes. For unknown, allow missing qualifiers but send present unadjudicated scopes to manual_review. Keep valid plain unknown with no notes allowed.",
+        "scope": "Root may adjudicate a stricter policy before freezing; no source statement claims arbitrary wrong-scope notes are acceptable.",
+        "correction": "Unknown branch now requires every non-meaning note to match a predeclared required/optional note scope. Missing notes remain allowed abstention."
+      },
+      {
+        "id": "CR02",
+        "severity": "info",
+        "status": "verified",
+        "category": "boundary_separation",
+        "title": "App validation and bounded semantic score remain independent",
+        "evidenceChecks": [
+          "baseline_8",
+          "sn04_float_equivalence_app_invalid",
+          "literal_evidence_failure_separate",
+          "provider_incomplete_separate",
+          "shape_failure_separate",
+          "payload_hash_binding_separate"
+        ],
+        "detail": "KD24 negative extraction and SN04 finite 1.0 quantity can match the semantic rubric while app status remains invalid. Literal evidence errors, shape errors, provider incomplete status and payload binding mismatch remain distinct and cannot become full matches."
+      },
+      {
+        "id": "CR03",
+        "severity": "info",
+        "status": "verified",
+        "category": "normalization_guards",
+        "title": "Missing-null is leaf-only and returned candidates retain original JSON values",
+        "evidenceChecks": [
+          "kd03_missing_quantity_only",
+          "kd03_missing_item_not_normalized",
+          "kd07_existing_empty_objects_leaves_null",
+          "kd07_empty_array_not_vacuous_null",
+          "kd07_extra_leg_not_dropped",
+          "boolean_not_quantity",
+          "huge_integer_no_overflow"
+        ],
+        "detail": "No missing parent, empty array, extra leg, boolean quantity or huge integer is silently repaired. Exact canonical candidate preservation confirmed independently for float, omitted quantity and omitted KD07 leaves."
+      },
+      {
+        "id": "CR04",
+        "severity": "info",
+        "status": "verified",
+        "category": "denominator",
+        "title": "All 12 scheduled inputs remain in the primary fraction",
+        "evidence": "Mixed supplied record run: 8 records; 1 each full match, abstention, review, mismatch, evidence rejection, binding mismatch, shape rejection and provider incomplete; 4 not attempted. Fractions are 1/12 scheduled and 1/8 supplied. Empty run reports 0/12 and no supplied fraction. Duplicate attempt raises duplicate_attempt_in_single_pass.",
+        "detail": "These are authored scorer checks and caller-supplied record fractions, not model accuracy or actual provider calls. Every result remains dispatchAllowed false. No pre-model app-gate run has occurred in this evaluator; its absent instrumentation must not be represented as observed gate outcomes."
+      },
+      {
+        "id": "CR05",
+        "severity": "info",
+        "status": "scope_limit",
+        "category": "coverage",
+        "title": "The frozen positive resource slice cannot establish classifier false-positive rate or whole-language understanding",
+        "detail": "Full-negative imperatives, quotations, multi-unit ordering and unsupported compound tails remain outside the 12-input primary slice. Matching exact core slots, frozen relation allowances and scoped evidence only establishes match_within_this_rubric."
+      }
+    ],
+    "candidatePreservationChecks": [
+      {
+        "name": "float",
+        "case": "KD01",
+        "status": "full_rubric_match",
+        "appStatus": "invalid",
+        "exactCanonicalCandidatePreserved": true,
+        "normalizations": [
+          {
+            "path": "units/0/slots/quantity",
+            "kind": "integer_valued_json_number",
+            "observed": 1.0,
+            "reference": 1
+          }
+        ]
+      },
+      {
+        "name": "missing_quantity",
+        "case": "KD03",
+        "status": "full_rubric_match",
+        "appStatus": "needs_clarification",
+        "exactCanonicalCandidatePreserved": true,
+        "normalizations": [
+          {
+            "path": "units/0/slots/quantity",
+            "kind": "missing_leaf_equals_null"
+          }
+        ]
+      },
+      {
+        "name": "missing_leaves",
+        "case": "KD07",
+        "status": "full_rubric_match",
+        "appStatus": "needs_clarification",
+        "exactCanonicalCandidatePreserved": true,
+        "normalizations": [
+          {
+            "path": "units/0/slots/offer_terms/0/from_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/to_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/item_ref",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/quantity",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/offer_terms/0/unit",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/from_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/to_actor",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/item_ref",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/quantity",
+            "kind": "missing_leaf_equals_null"
+          },
+          {
+            "path": "units/0/slots/receive_terms/0/unit",
+            "kind": "missing_leaf_equals_null"
+          }
+        ]
+      }
+    ],
+    "decision": "CR01 correction verified on both original reproductions and no-notes abstention control. No remaining actionable finding in this bounded review. Prior broad checks remain evidence for their recorded original hash; only targeted checks were rerun for final hash. All data are authored scorer tests, not model evaluation.",
+    "candidatePreservationVerified": true,
+    "currentEvaluatorSha256": "1da0a6477056d8794d0585b83d24c8667e14cd0832a63950cdb33021c72126f7",
+    "correctionReview": {
+      "scope": "Only original two CR01 reproductions plus no-notes abstention preservation control; no broad rerun.",
+      "exactEvaluatorSha256": "1da0a6477056d8794d0585b83d24c8667e14cd0832a63950cdb33021c72126f7",
+      "evaluatorBytes": 18625,
+      "adapterSha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+      "rubricSha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+      "codeEvidence": [
+        {
+          "line": 226,
+          "text": "nonconflicting_notes = all(n['kind'] == 'meaning'"
+        },
+        {
+          "line": 227,
+          "text": "or any(note_matches(n, rule) for rule in required + optional)"
+        },
+        {
+          "line": 228,
+          "text": "for n in notes)"
+        },
+        {
+          "line": 229,
+          "text": "if not no_binding:"
+        },
+        {
+          "line": 230,
+          "text": "scored['status'] = 'rubric_mismatch'"
+        },
+        {
+          "line": 231,
+          "text": "scored['reasons'].append('unknown_does_not_erase_fabricated_or_wrong_units')"
+        }
+      ],
+      "checks": [
+        {
+          "name": "unknown_wrong_tail_deixis",
+          "expected": "manual_review",
+          "observed": "manual_review",
+          "pass": true,
+          "fullRubricMatch": false,
+          "reasons": [
+            "units:array_length_or_type",
+            "abstention_contains_unadjudicated_meaning"
+          ]
+        },
+        {
+          "name": "unknown_crossing_both_deixis",
+          "expected": "manual_review",
+          "observed": "manual_review",
+          "pass": true,
+          "fullRubricMatch": false,
+          "reasons": [
+            "units:array_length_or_type",
+            "abstention_contains_unadjudicated_meaning"
+          ]
+        },
+        {
+          "name": "unknown_without_notes_control",
+          "expected": "allowed_abstention",
+          "observed": "allowed_abstention",
+          "pass": true,
+          "fullRubricMatch": false,
+          "reasons": [
+            "units:array_length_or_type",
+            "source_allows_unknown; not_full_match"
+          ]
+        }
+      ],
+      "allPassed": true,
+      "filesUnchangedDuringCheck": true,
+      "modelCalls": 0,
+      "originalJavaScriptExecutions": 0,
+      "browserCalls": 0
+    }
+  },
+  "reviewScope": "Initial review40 authored checks on initial hash:38 expected and2 exposing one abstention bug. Final targeted3 checks plus final31 unittest methods. Counts are not summed as model trials.",
+  "rootCorrections": [
+    {
+      "issue": "math.isfinite on very large Python integer can overflow",
+      "resolution": "Check finiteness only for float values; compare integer value without converting to float.",
+      "verifiedBy": "test_22 huge integer subtest and independent review"
+    },
+    {
+      "issue": "unknown branch accepted present but incorrectly scoped deixis notes",
+      "resolution": "Non-meaning notes must match declared note scopes even for abstention; omitted notes still allowed for unknown.",
+      "verifiedBy": "independent correctionReview3 checks and test_31"
+    }
+  ],
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "jsonschema": "4.26.0",
+    "targetWindowsMacOS": false,
+    "runtimeExecutablesObserved": {
+      "llama-server": null,
+      "llama-cli": null,
+      "ollama": null,
+      "nvidia-smi": null
+    },
+    "modelFileSearchPerformed": false
+  },
+  "execution": {
+    "actualModelCalls": 0,
+    "actualProviderCalls": 0,
+    "modelDownloads": 0,
+    "installations": 0,
+    "paidApiCalls": 0,
+    "sourceJavascriptRuns": 0,
+    "gameDispatches": 0,
+    "browserRenderingRuns": 0,
+    "targetDeviceRuns": 0,
+    "modelAccuracy": null,
+    "modelLatency": null,
+    "modelMemory": null
+  },
+  "publicationBoundary": "Repository docs/data and pure research Python only; no product integration or workflow modification.",
+  "preserved": [
+    "U21",
+    "Windows/macOS first; mobile excluded",
+    "359=268+54+37",
+    "existing95 fixtures",
+    "20/6/24 taxonomy",
+    "all original HTML and art",
+    "UI/ART unselected",
+    "existing adapter and prior evidence immutable"
+  ],
+  "nextWork": [
+    "Pin actual model/runtime/artifact/device/tokenizer and endpoint contract",
+    "Run first model diagnostic with all failures retained",
+    "Expand remaining intent/negative/quoted/multi-unit scope separately",
+    "Keep UI X/W detailed design as parallel screen track"
+  ],
+  "selfHashRule": "Evidence does not contain its own hash. Publication manifest records final bytes and Git blob for all9 changed/new files."
+}

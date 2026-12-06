@@ -1,0 +1,450 @@
+{
+  "schema_version": "npc-b-runtime-profile-draft-v1",
+  "profile_id": "npc-b-ko-llamacpp-qwen3-first-research-draft",
+  "prepared_date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "status": "draft_not_executable",
+  "decision_type": "first_research_condition_only",
+  "product_adoption": false,
+  "run_ready": false,
+  "purpose": "직접 1:1 NPC 대화 B 단계에서 한국어 플레이어 발화를 common 20 intent 및 슬롯으로 해석하는 첫 연구 조건을 기록한다.",
+  "scope": {
+    "target_platforms": [
+      "Windows",
+      "macOS"
+    ],
+    "dialogue_mode": "direct_one_to_one",
+    "pipeline_stage": "B_intent_and_slot_interpretation",
+    "model_output": "common_contract_interpretation_json",
+    "monetary_spend_budget": 0,
+    "npc_dialogue_generation": false,
+    "long_reasoning_generation": false,
+    "game_execution_or_state_mutation": false,
+    "mobile_evaluation": false
+  },
+  "evaluation_contract": {
+    "intent_vocabulary": {
+      "intent_count": 20,
+      "source_module": "experiments/dialogue_b_adapter_lab.py",
+      "source_module_sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf",
+      "function": "common_contract(registry)",
+      "serialized_export_filename": "common-contract.json",
+      "serialized_export_sha256": "0e43434f8b6df9d9bba5a2e7cfc38bbbdcac02e7edb6f2216ac97dcdece4e459",
+      "pin_status": "research_export_verified; provider_prompt_not_bound"
+    },
+    "research_rubric": {
+      "reference": "current_research_rubric_15_rows_12_unique_inputs",
+      "row_count": 15,
+      "unique_input_count": 12,
+      "artifact_path": "docs/research-data/dialogue-b-request-trade-rubric-v0.1-2026-12-06.json",
+      "artifact_sha256": "7319f6bed47de62322ccb09339bff1ee4007d3e6d17e03f65dfaa156b1e49f43",
+      "selection_manifest_sha256": "79c4e9c2e8a6dfe31ac118251e44f81b956581cde754175e6462a0cc68f361c0",
+      "pin_status": "pinned_before_model_observation",
+      "status": "research_diagnostic_not_product_acceptance",
+      "coverage_limit": "common 20 intent의 존재와 현재 15행 rubric이 검증하는 범위를 구분한다. 전체 20 intent 정확도가 측정된 것으로 확대 해석하지 않는다.",
+      "denominator_rule": "행 단위 결과와 고유 입력 단위 결과를 구분한다. 15행을 서로 독립적인 15개 입력으로 표시하지 않는다.",
+      "supersedes_previous_pool_for_this_profile": "이 profile의 현재 의미 평가 대상은 15행·12고유 입력 rubric이다. 기존 80 payload 후보 전체를 이 profile의 완료된 의미 채점 범위로 표시하지 않는다.",
+      "selection_manifest_export_filename": "evaluator-index-private.json",
+      "model_payload_export_sha256": "666efc056e6e3f295977b5a00d635e57d044ba766d579a6944533d7f0c949dc0"
+    },
+    "input_projection": "현행 B 계약의 player/self/public 투영. NPC 비밀 상태를 포함하지 않는다.",
+    "prompt_sha256": null,
+    "input_projection_sha256": "666efc056e6e3f295977b5a00d635e57d044ba766d579a6944533d7f0c949dc0",
+    "schema_sha256": "527a9870153fe294837a3cbc077d14b6dad4ec40d0b650fd3cf7aaf30875fe1b",
+    "output_parser_version": "doc286 strict_candidate_json and wire_schema pinned by module SHA-256",
+    "semantic_scorer_version": "dialogue-b-semantic-evaluator/0.1",
+    "runtime_failure_handling": "잘림, 종료 원인 불명, JSON/schema 실패, 생각 또는 tool 텍스트 혼입을 정상 해석이나 NPC 거절로 자동 변환하지 않는다. 원 응답과 실패 원인을 보존한다.",
+    "input_projection_hash_scope": "entire 12-row model-inputs.jsonl export; not a provider-rendered prompt",
+    "schema_hash_scope": "wire-schema.json research export; runtime decoder support untested",
+    "semantic_scorer_path": "experiments/dialogue_b_semantic_eval.py",
+    "semantic_scorer_sha256": "1da0a6477056d8794d0585b83d24c8667e14cd0832a63950cdb33021c72126f7"
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "role": "first_shared_desktop_research_runtime_candidate",
+    "selection_basis": "공식 문서의 Windows 및 macOS 빌드 경로를 근거로 공통 출발점으로 삼는다. 특정 기기의 동작·성능을 검증했다는 의미는 아니다.",
+    "version": null,
+    "commit": null,
+    "binary_path": null,
+    "binary_sha256": null,
+    "build_flags": null,
+    "compiler": null,
+    "backend": null,
+    "driver": null,
+    "threads": null,
+    "gpu_offload": null,
+    "endpoint": {
+      "base_url": null,
+      "route": null,
+      "protocol": null,
+      "response_schema_field": null,
+      "terminal_metadata_mapping": null,
+      "status": "unselected_unprobed"
+    },
+    "status": "uninstalled_and_unselected_build",
+    "source_ids": [
+      "S4",
+      "S5"
+    ]
+  },
+  "model_conditions": [
+    {
+      "condition_id": "first_research_qwen3_1_7b_q8_0",
+      "role": "first_research_condition",
+      "original_model_id": "Qwen/Qwen3-1.7B",
+      "original_model_revision": null,
+      "artifact_repository": "Qwen/Qwen3-1.7B-GGUF",
+      "artifact_publisher": "Qwen",
+      "artifact_provenance_class": "model_author_published_gguf_candidate",
+      "quantization_label": "Q8_0",
+      "artifact_revision": null,
+      "artifact_filename": null,
+      "artifact_bytes": null,
+      "artifact_sha256": null,
+      "license_card_label": "Apache-2.0",
+      "license_snapshot_sha256": null,
+      "notice_snapshot_sha256": null,
+      "selection_basis": "기존 doc99의 작은 후보 중 원 모델 제작자가 게시한 GGUF 경로를 사용 가능한 첫 연구 후보로 좁힌다. 성능 순위나 최소 사양 판정은 아니다.",
+      "korean_support_evidence": "Qwen3 공식 발표의 언어 목록에 Korean이 있다. 해당 artifact의 한국어 intent/slot 정확도는 미측정이다.",
+      "thinking_contract": {
+        "model_mode": "hybrid_thinking_and_nonthinking",
+        "required_behavior": "nonthinking",
+        "configuration_location": "application_or_chat_template_configuration",
+        "candidate_template_setting": {
+          "enable_thinking": false
+        },
+        "actual_runtime_flag": null,
+        "rendered_template_sha256": null,
+        "tokenizer_revision": null,
+        "configuration_status": "requires_pinned_runtime_and_template_probe",
+        "soft_switch_only_allowed": false,
+        "soft_switch_warning": "플레이어 문장에 /no_think를 붙이는 것만으로 동작을 고정하지 않는다.",
+        "parser_warning": "llama.cpp reasoning-format=none은 생각 내용을 content에 남기는 파서 모드이며 thinking 생성 OFF와 다르다."
+      },
+      "source_ids": [
+        "S1",
+        "S3",
+        "S5",
+        "S6"
+      ]
+    },
+    {
+      "condition_id": "single_comparator_qwen3_4b_instruct_2507_q8_0",
+      "role": "single_comparator",
+      "original_model_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "original_publisher": "Qwen",
+      "original_model_revision": null,
+      "artifact_repository": "ggml-org/Qwen3-4B-Instruct-2507-Q8_0-GGUF",
+      "artifact_publisher": "ggml-org",
+      "artifact_provenance_class": "runtime_project_published_conversion_candidate",
+      "artifact_provenance_warning": "Qwen 직접 게시 GGUF로 표시하지 않는다.",
+      "quantization_label": "Q8_0",
+      "artifact_filename": "qwen3-4b-instruct-2507-q8_0.gguf",
+      "artifact_revision": null,
+      "artifact_bytes": null,
+      "artifact_sha256": null,
+      "conversion_original_revision": null,
+      "converter_commit": null,
+      "conversion_command": null,
+      "conversion_calibration_metadata": null,
+      "license_card_label": "Apache-2.0",
+      "license_snapshot_sha256": null,
+      "notice_snapshot_sha256": null,
+      "selection_basis": "기존 doc99의 4B 비추론 전용 후보 한 개만 대조 조건으로 유지한다.",
+      "korean_support_evidence": "Qwen3 계열 Korean 지원 자료 및 해당 모델 카드의 다국어 설명을 근거로 후보에 남긴다. 해당 변형과 Q8_0 artifact의 한국어 intent/slot 정확도는 미측정이다.",
+      "thinking_contract": {
+        "model_mode": "nonthinking_only_per_official_model_card",
+        "required_behavior": "nonthinking",
+        "enable_thinking_false_required_by_model_card": false,
+        "rendered_template_sha256": null,
+        "tokenizer_revision": null,
+        "actual_runtime_configuration": null,
+        "configuration_status": "requires_selected_artifact_and_runtime_probe"
+      },
+      "source_ids": [
+        "S2",
+        "S3",
+        "S6",
+        "S8"
+      ]
+    }
+  ],
+  "sampling": {
+    "status": "unselected",
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "min_p": null,
+    "presence_penalty": null,
+    "repetition_penalty": null,
+    "seed": null,
+    "sampler_order": null,
+    "grammar_or_schema_decoding": null,
+    "stop_sequences": null,
+    "selection_rule": "runtime의 실제 sampler 및 schema 적용 경로를 확인한 뒤 gold 결과를 보기 전에 고정한다. 모델 카드 권장값을 이 과제의 최적값으로 간주하지 않는다."
+  },
+  "token_budget": {
+    "status": "unmeasured_unselected",
+    "context_tokens": null,
+    "max_output_tokens": null,
+    "actual_prompt_tokens_by_input": null,
+    "schema_tokens": null,
+    "rendered_template_overhead_tokens": null,
+    "budget_rule": "현재 common contract, prompt, schema와 12고유 입력을 선택한 tokenizer로 측정한 뒤 확정한다. doc99의 예시 context/output 값을 그대로 채택하지 않는다."
+  },
+  "target_device": {
+    "status": "unspecified",
+    "os": null,
+    "os_build": null,
+    "architecture": null,
+    "cpu": null,
+    "gpu": null,
+    "ram_bytes": null,
+    "vram_bytes": null,
+    "unified_memory_bytes": null,
+    "power_mode": null,
+    "background_load": null,
+    "known_environment_limit": "현재 관찰된 Linux x86_64 작업 환경은 Windows/macOS 실기기 증거가 아니다. 이 profile은 그 환경에서 모델을 실행하지 않았다."
+  },
+  "measurement_status": {
+    "intent_accuracy": "not_measured",
+    "slot_accuracy": "not_measured",
+    "schema_adherence": "not_measured",
+    "cold_latency": "not_measured",
+    "warm_latency": "not_measured",
+    "peak_memory": "not_measured",
+    "failure_rate": "not_measured",
+    "minimum_specification": "not_established",
+    "product_readiness": "not_established"
+  },
+  "comparison_constraints": [
+    "1.7B와 4B-Instruct-2507은 파라미터 크기뿐 아니라 post-training 및 모델 version도 다르다. 결과 차이를 파라미터 수만의 인과 효과로 해석하지 않는다.",
+    "Q8_0는 두 조건에 명시한 양자화 label이다. 원본 고정밀 weights와 동일한 artifact 또는 품질이라고 가정하지 않는다.",
+    "Q4 등으로 변경하면 새로운 연구 조건으로 기록하고 기존 한국어 의미 점수를 승계하지 않는다.",
+    "동일한 common 계약·입력 투영·rubric·의미 채점 규칙을 사용하며 runtime별 형식 및 종료 실패도 기록한다.",
+    "15행·12고유 입력은 현재 범위의 진단 연구 자료다. 전체 게임 발화나 모든 NPC에 일반화하지 않는다.",
+    "후보 비교 결과가 나오더라도 target device 조건을 기록하지 않은 속도·메모리·최소 사양 주장은 하지 않는다."
+  ],
+  "remaining_freeze_requirements": [
+    "원본 model revision, 실제 artifact revision·filename·bytes·SHA-256",
+    "4B 변환물의 원본 revision 및 converter 계보",
+    "runtime build, binary SHA-256, backend, endpoint와 terminal metadata mapping",
+    "tokenizer와 실제 rendered chat template hash 및 nonthinking 설정",
+    "schema·prompt·input projection·selection manifest hash",
+    "sampler, context/output token budget 및 stop 조건",
+    "실제 Windows/macOS 대상 장비 명세",
+    "핀 고정한 연구 schema/parser/scorer를 실제 provider 연결에 적용했는지 확인"
+  ],
+  "secondary_runtime_scope": {
+    "mlx_lm": "Apple silicon macOS 후속 비교 슬롯. 이번 공통 첫 profile에는 포함하지 않는다.",
+    "mlx_lm_source_ids": [
+      "S7"
+    ],
+    "vllm": "기존 doc286의 별도 serving/structured-output 비교 대상으로 유지하며 이번 첫 profile에는 포함하지 않는다. 여기서 최신 OS·하드웨어 호환성을 판정하지 않는다."
+  },
+  "execution_counters": {
+    "model_calls": 0,
+    "model_downloads": 0,
+    "model_installations": 0,
+    "paid_api_calls": 0,
+    "game_code_changes": 0,
+    "browser_actions": 0,
+    "monetary_spend": 0
+  },
+  "source_policy": {
+    "basis": "기존 doc99 후보를 공식 1차 자료로 재대조한 첫 연구 조건",
+    "checked_date": "2026-12-06",
+    "timezone": "Asia/Seoul",
+    "moving_page_warning": "main/master 열람은 실행할 immutable runtime/model revision 고정이 아니다.",
+    "root_verified_urls": true
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Qwen/Qwen3-1.7B-GGUF",
+      "url": "https://huggingface.co/Qwen/Qwen3-1.7B-GGUF",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn842678296view0",
+        "turn879582939view4",
+        "turn879582939view5"
+      ],
+      "claims": [
+        "Qwen 게시 GGUF 후보",
+        "Q8_0 후보 경로",
+        "Apache-2.0 카드 표시",
+        "soft thinking switch 및 sampler 권장과 주의"
+      ],
+      "does_not_establish": [
+        "한국어 intent/slot 정확도",
+        "실제 장비 성능",
+        "선택 파일의 고정 revision/hash"
+      ],
+      "rootVerifiedRefs": [
+        "turn256224311view0",
+        "turn577832493view3"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Qwen/Qwen3-4B-Instruct-2507",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn879582939view0",
+        "turn843179121view0"
+      ],
+      "claims": [
+        "Qwen의 4B 원 모델",
+        "Apache-2.0 카드 표시",
+        "nonthinking 전용",
+        "enable_thinking=False 불필요"
+      ],
+      "does_not_establish": [
+        "선택 변환 GGUF의 계보와 hash",
+        "우리 한국어 rubric 성능"
+      ],
+      "rootVerifiedRefs": [
+        "turn256224311view1",
+        "turn384120835view2"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Qwen3: Think Deeper, Act Faster",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn842678296view2",
+        "turn879582939view3",
+        "turn659906107view2"
+      ],
+      "claims": [
+        "Qwen3 계열 지원 언어에 Korean 포함",
+        "enable_thinking=False와 soft switch의 구별"
+      ],
+      "does_not_establish": [
+        "개별 model/quantization의 한국어 intent/slot 점수"
+      ],
+      "rootVerifiedRefs": [
+        "turn256224311view2",
+        "turn577832493view1",
+        "turn384120835view4"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "llama.cpp Build",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn842678296view4",
+        "turn879582939view6"
+      ],
+      "claims": [
+        "Windows 빌드 경로",
+        "macOS Metal 빌드 경로",
+        "backend별 빌드 경로"
+      ],
+      "does_not_establish": [
+        "모든 장비/OS 지원",
+        "제품 최소 사양",
+        "실제 모델 추론 성능"
+      ],
+      "rootVerifiedRefs": [
+        "turn256224311view4",
+        "turn384120835view3"
+      ]
+    },
+    {
+      "id": "S5",
+      "title": "llama.cpp server README",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn879582939view1",
+        "turn843179121view1"
+      ],
+      "claims": [
+        "chat-template-kwargs",
+        "reasoning on/off 설정",
+        "reasoning-format의 파서 의미",
+        "apply-template 기능"
+      ],
+      "does_not_establish": [
+        "미선택 build에서의 동일 flag 동작",
+        "우리 schema 지원과 종료 처리의 실제 성공"
+      ],
+      "rootVerifiedRefs": [
+        "turn256224311view3",
+        "turn577832493view2"
+      ]
+    },
+    {
+      "id": "S6",
+      "title": "Apache License Version 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn879582939view2",
+        "turn441643637view0"
+      ],
+      "claims": [
+        "권리부여 및 재배포 조건",
+        "라이선스와 필요한 표시 보존"
+      ],
+      "does_not_establish": [
+        "개별 확보 파일의 출처 확인",
+        "전체 게임 배포 조건의 완료"
+      ],
+      "rootVerifiedRefs": [
+        "turn384120835view0"
+      ]
+    },
+    {
+      "id": "S7",
+      "title": "MLX LM official README",
+      "url": "https://github.com/ml-explore/mlx-lm",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn659906107view0",
+        "turn441643637view1"
+      ],
+      "claims": [
+        "Apple silicon에서의 MLX 텍스트 생성·미세조정 package"
+      ],
+      "does_not_establish": [
+        "llama.cpp 대비 성능 우위",
+        "Windows 공통 runtime 적합성"
+      ],
+      "rootVerifiedRefs": [
+        "turn384120835view1"
+      ]
+    },
+    {
+      "id": "S8",
+      "title": "ggml-org Qwen3-4B-Instruct-2507 Q8_0 GGUF files",
+      "url": "https://huggingface.co/ggml-org/Qwen3-4B-Instruct-2507-Q8_0-GGUF/tree/main",
+      "checked_date": "2026-12-06",
+      "refs": [
+        "turn659906107view1",
+        "turn441643637view2"
+      ],
+      "claims": [
+        "ggml-org 게시자",
+        "qwen3-4b-instruct-2507-q8_0.gguf 파일명",
+        "Apache-2.0 표시",
+        "Qwen 직접 게시 GGUF와 구별할 출처"
+      ],
+      "does_not_establish": [
+        "정확한 원본 revision과 converter 계보",
+        "실제 파일 SHA-256",
+        "한국어 품질"
+      ],
+      "rootVerifiedRefs": [
+        "turn256224311view5"
+      ]
+    }
+  ],
+  "license_position": "두 원 모델의 Apache-2.0 카드 표기를 근거로 상업적 게임 연구 후보에 남긴다. 실제 확보한 weights·변환물·runtime의 라이선스와 필요한 저작권/NOTICE/변경 표시를 기록하기 전 배포 준비 완료로 표시하지 않는다."
+}

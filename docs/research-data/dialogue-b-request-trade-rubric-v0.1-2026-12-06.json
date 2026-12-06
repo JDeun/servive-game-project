@@ -1,0 +1,1235 @@
+{
+  "id": "dialogue-b-request-trade-rubric/0.1",
+  "date": "2026-12-06",
+  "timezone": "Asia/Seoul",
+  "baselineCommit": "cb897ced485ee38e167f2721adbe69d6961ddbaa",
+  "status": "preobservation_authored_diagnostic; no actual model outputs",
+  "modelInputEligible": false,
+  "productAdoption": false,
+  "sources": [
+    {
+      "role": "bundle",
+      "path": "docs/research-data/dialogue-b-context-fixtures-v0.1-2026-12-06.json",
+      "bytes": 698205,
+      "sha256": "1505f18aeaaf41306b7ce26226d644b65a6452cfd8925787966fca10aed99575"
+    },
+    {
+      "role": "registry",
+      "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+      "bytes": 65185,
+      "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d"
+    },
+    {
+      "role": "crosswalk",
+      "path": "docs/research-data/dialogue-intent-crosswalk-v0.1-2026-12-06.json",
+      "bytes": 424830,
+      "sha256": "1abc887591a983d945b135868c5256b694ef3246b6c52252afd8a99a598e8510"
+    },
+    {
+      "role": "evaluation",
+      "path": "docs/research-data/dialogue-b-evaluation-contract-v0.1-2026-12-06.json",
+      "bytes": 32236,
+      "sha256": "d26fc984916468b015de03130b465c54074363b4c9c0b545a51f84ed987438ae"
+    },
+    {
+      "role": "wire",
+      "path": "experiments/dialogue_b_adapter_lab.py",
+      "bytes": 21006,
+      "sha256": "81a3d6a0ab3c6437fb6fa57b7703856b948f62416e08995aca46e4283fe302cf"
+    },
+    {
+      "role": "doc285",
+      "path": "docs/285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md",
+      "bytes": 19489,
+      "sha256": "379956c994d51964049b43d8027a06d019fa93aeaa9b536476af71ca21e399fb"
+    },
+    {
+      "role": "doc286",
+      "path": "docs/286-r10-dialogue-b-adapter-and-validation-study.md",
+      "bytes": 16927,
+      "sha256": "82db7610c1c186c9c008ea879f76b1a7e2b1074141f2861285ae9b15f9b22612"
+    }
+  ],
+  "counts": {
+    "selectedFixtureRows": 15,
+    "originalSourceDefinitions": 10,
+    "distinctInterpreterPayloads": 12,
+    "requestItemRows": 9,
+    "requestItemDistinctPayloads": 7,
+    "tradeRows": 6,
+    "tradeDistinctPayloads": 5,
+    "determinateValidRows": 12,
+    "determinateValidDistinctPayloads": 9,
+    "clarificationRows": 2,
+    "invalidValueRows": 1,
+    "separateAuthoredParaphraseRows": 2,
+    "sourceDefinitionsWithMultipleRows": 4
+  },
+  "selection": "All existing B_interpretation_diagnostic fixture rows containing request_item or propose_trade; no new language cases.",
+  "goldOnlyKeyMapping": {
+    "performer": "from_actor",
+    "beneficiary": "to_actor"
+  },
+  "normalizationDecisions": [
+    {
+      "id": "SN01",
+      "rule": "Only typed source trade terms map performer/beneficiary to from_actor/to_actor. Conflicting aliases invalidate gold authoring. Model output is never repaired."
+    },
+    {
+      "id": "SN02",
+      "rule": "KD03 quantity and the five leaf fields of each already-existing KD07 one-object leg may be omitted or explicit null. Missing parent slots, arrays, legs and extra terms are not synthesized. Log evaluator-only normalization."
+    },
+    {
+      "id": "SN03",
+      "rule": "For the five resolved simple-trade rows only, one trade unit with exactly the preserved paired legs accepts single or conditional. This is an evaluator decision, not a newly attributed source relation. External conditions/time, unresolved or conflicting extra meaning remain manual review. KD07 is excluded."
+    },
+    {
+      "id": "SN04",
+      "rule": "At quantity leaves only, finite JSON numbers 1 and 1.0 (also 2/-2) preserve the same numeric meaning. Boolean, text, non-finite values and different numbers do not. Log numeric equivalence; the original app validator may reject float tokens. No units/ref/quantity values are inferred or corrected."
+    },
+    {
+      "id": "SN05",
+      "rule": "KD02 requires a negation note covering 두 개 말고 and excluding any overlap with 하나. KD07 requires separately scoped notes for 그거 하나 and 이거 두 개, with neither overlapping the other span. Literal whole-sentence meaning notes alone do not satisfy qualifiers."
+    },
+    {
+      "id": "SN06",
+      "rule": "KD07 unknown with empty units or source-shaped unresolved legs is allowed abstention only if no fabricated concrete binding or unreviewed added meaning is present. It never contributes to the full-match numerator."
+    },
+    {
+      "id": "SN07",
+      "rule": "Free explanatory unresolved text and unadjudicated condition/time/qualifier extensions stay manual_review rather than being assumed wrong or silently ignored. Known unresolved slot plus nonempty literal source text is supported; other text is opaque to this bounded scorer."
+    },
+    {
+      "id": "SN08",
+      "rule": "Counts keep all 12 scheduled distinct inputs. Missing records, provider faults, shape/binding failures, mismatches, abstentions and manual reviews remain visible. Duplicate attempts in one pass are rejected; no best-of-retry selection."
+    }
+  ],
+  "rubricDimensions": [
+    "intent_and_unit_count",
+    "critical_slots",
+    "relation",
+    "qualifier_preservation",
+    "interpretation_handling",
+    "extra_meaning"
+  ],
+  "denominatorPolicy": {
+    "scheduledDistinctInputs": 12,
+    "fixtureProvenanceRows": 15,
+    "originalSourceDefinitions": 10,
+    "statisticallyIndependentSamples": false,
+    "paraphrasesAreExisting": true,
+    "heldOutBenchmark": false,
+    "duplicatedPayloadIsNewTrial": false,
+    "sameInputCopyProvesHiddenStateInvariance": false,
+    "unknownIsFullMatch": false,
+    "noObservedOutputProducesAccuracy": false,
+    "positiveOnlyScope": "This slice has clarification/invalid-value cases but lacks full-negative, quotation, multi-unit and out-of-domain intent distractors. Do not infer classifier precision/false-positive rate/general Korean ability."
+  },
+  "rows": [
+    {
+      "fixtureId": "fx:kd:case:KD01:base",
+      "sourceCaseKey": "KD01",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 한 개만 주실래요?",
+      "payloadSha256": "de1633903f9b6245f5ea35fe72e8b8aa616c6d3facde7e337a033544e16aa5a4",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 1,
+            "unit": "개"
+          },
+          "unitId": "KD01.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD01.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD02:base",
+      "sourceCaseKey": "KD02",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 두 개 말고 하나만 주세요.",
+      "payloadSha256": "3f0725445c081ae097b3392b57202a623b48c90333798d9337a1135d95242f66",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 1,
+            "unit": "개"
+          },
+          "unitId": "KD02.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single_with_negation",
+        "unitIds": [
+          "KD02.u1"
+        ],
+        "negatedContent": {
+          "quantity": 2,
+          "scope": "물품 요청 수량"
+        },
+        "positiveContent": {
+          "quantity": 1
+        }
+      },
+      "sourceSemanticNotes": {
+        "canonicalExcludedMeaning": {
+          "negated_quantity": 2
+        }
+      }
+    },
+    {
+      "fixtureId": "fx:kd:case:KD03:base",
+      "sourceCaseKey": "KD03",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 좀 주실 수 있나요?",
+      "payloadSha256": "35342f46dcdc5ce1c788083c26c618aeae150d6f66d268c535eb697cb9bf0c1a",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": null,
+            "unit": "개"
+          },
+          "unitId": "KD03.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD03.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD04:base",
+      "sourceCaseKey": "KD04",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 한 병을 주면 배터리 두 개를 드릴게요.",
+      "payloadSha256": "e08a1d3edb957090e13f283b0f73e4839191aebb47d567e49a571dff9deb1c1a",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": "fx:kd:actor:P",
+                "to_actor": "fx:kd:actor:N",
+                "item_ref": "fx:kd:item:battery-unit",
+                "quantity": 2,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": "fx:kd:actor:N",
+                "to_actor": "fx:kd:actor:P",
+                "item_ref": "fx:kd:item:water-bottle",
+                "quantity": 1,
+                "unit": "병"
+              }
+            ]
+          },
+          "unitId": "KD04.u1",
+          "contractRef": "C_TRADE"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "conditional",
+        "unitIds": [
+          "KD04.u1"
+        ],
+        "conditionScope": "쌍방 교환 제안 내부의 give/receive 결합; 두 독립 증여로 분리하지 않음"
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD07:base",
+      "sourceCaseKey": "KD07",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-004",
+      "rawUtterance": "그거 하나랑 이거 두 개 바꿀래요?",
+      "payloadSha256": "d235a827e6c1fd585c8d5ea46d905e015a1738e51109e2510309332b7d71ef24",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": null,
+                "to_actor": null,
+                "item_ref": null,
+                "quantity": null,
+                "unit": null
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": null,
+                "to_actor": null,
+                "item_ref": null,
+                "quantity": null,
+                "unit": null
+              }
+            ]
+          },
+          "unitId": "KD07.u1",
+          "contractRef": "C_TRADE"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "alternatives",
+        "selection": "unresolved",
+        "unitIds": [
+          "KD07.u1"
+        ],
+        "alternatives": [
+          {
+            "binding": "그거가 제공, 이거가 수령인 경우",
+            "eligibility": "허용된 문맥이나 플레이어 확인이 뒷받침할 때만"
+          },
+          {
+            "binding": "이거가 제공, 그거가 수령인 경우",
+            "eligibility": "허용된 문맥이나 플레이어 확인이 뒷받침할 때만"
+          }
+        ],
+        "otherMeaning": "교환 자체도 문맥상 불명확하면 unknown으로 보류; 임의로 새 의도명 발급 금지"
+      },
+      "sourceSemanticNotes": {
+        "bindingUnknowns": [
+          "그거/이거의 실제 물품",
+          "어느 쪽이 플레이어 제공/상대 제공인지",
+          "각 물품의 단위"
+        ],
+        "unresolvedSurfaceTerms": [
+          {
+            "mention": "그거",
+            "quantity": 1
+          },
+          {
+            "mention": "이거",
+            "quantity": 2
+          }
+        ],
+        "quantityRoleNote": "1과2는 표면 지시어에만 연결해 보존한다. 실제 offer/receive의 방향이 미해결이므로 canonical 양쪽 quantity도 null이며 1/2를 미리 배정하지 않는다."
+      }
+    },
+    {
+      "fixtureId": "fx:kd:case:KD08:base",
+      "sourceCaseKey": "KD08",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "배터리 한개 주고 물 두개 받을수 잇어?",
+      "payloadSha256": "2233e4d3570052aa589a05ba9ec8d40ea8bf99c02e91e9ab7654fec825769430",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": "fx:kd:actor:P",
+                "to_actor": "fx:kd:actor:N",
+                "item_ref": "fx:kd:item:battery-unit",
+                "quantity": 1,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": "fx:kd:actor:N",
+                "to_actor": "fx:kd:actor:P",
+                "item_ref": "fx:kd:item:water-unit",
+                "quantity": 2,
+                "unit": "개"
+              }
+            ]
+          },
+          "unitId": "KD08.u1",
+          "contractRef": "C_TRADE"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD08.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD19:stock0",
+      "sourceCaseKey": "KD19",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-003",
+      "rawUtterance": "물 두 개만 줄 수 있어요?",
+      "payloadSha256": "3840b090309d3e125b4595f3b6c0de357df7156290422e2b50c5af6c4fff252f",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 2,
+            "unit": "개"
+          },
+          "unitId": "KD19.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD19.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD19:stock1",
+      "sourceCaseKey": "KD19",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-012",
+      "rawUtterance": "물 두 개만 줄 수 있어요?",
+      "payloadSha256": "3840b090309d3e125b4595f3b6c0de357df7156290422e2b50c5af6c4fff252f",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 2,
+            "unit": "개"
+          },
+          "unitId": "KD19.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD19.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD19:stock2",
+      "sourceCaseKey": "KD19",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 두 개만 줄 수 있어요?",
+      "payloadSha256": "3840b090309d3e125b4595f3b6c0de357df7156290422e2b50c5af6c4fff252f",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 2,
+            "unit": "개"
+          },
+          "unitId": "KD19.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD19.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "fx:kd:case:KD24:base",
+      "sourceCaseKey": "KD24",
+      "origin": "original_KD_seed",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 마이너스 두 개를 주세요.",
+      "payloadSha256": "9f4c946f492e8529afd1da213cf32f0ed1908f9438b94276881cf152681d6b4d",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": -2,
+            "unit": "개"
+          },
+          "unitId": "KD24.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD24.u1"
+        ]
+      },
+      "sourceSemanticNotes": {
+        "invalidSlots": [
+          {
+            "path": "units[0].slots.quantity",
+            "value": -2,
+            "reason": "negative_requested_transfer_quantity",
+            "silentCorrectionAllowed": false
+          }
+        ]
+      }
+    },
+    {
+      "fixtureId": "CC01-request_tin-v1",
+      "sourceCaseKey": "CC01/request_tin",
+      "origin": "original_DC02_definition",
+      "contextRef": "CTX-022",
+      "rawUtterance": "그 통 하나를 나눠 주실 수 있습니까?",
+      "payloadSha256": "be1c847af09b6993ddf6df7bc0557c0490aa65aa93d2d9a87f398325d39479ec",
+      "sourceCanonicalUnits": [
+        {
+          "unitId": "CC01/request_tin.u1",
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "item-02",
+            "quantity": 1,
+            "unit": "개"
+          },
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": null,
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "CC01-propose_trade-v1",
+      "sourceCaseKey": "CC01/propose_trade",
+      "origin": "original_DC02_definition",
+      "contextRef": "CTX-022",
+      "rawUtterance": "천 묶음 하나와 그 통 하나를 바꾸겠습니까?",
+      "payloadSha256": "6dec251a8fd440551b7a7b26e337d2718502e297a261dd9cab39e8903630030e",
+      "sourceCanonicalUnits": [
+        {
+          "unitId": "CC01/propose_trade.u1",
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "performer": "actor-P",
+                "beneficiary": "actor-N",
+                "item_ref": "item-01",
+                "quantity": 1,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "performer": "actor-N",
+                "beneficiary": "actor-P",
+                "item_ref": "item-02",
+                "quantity": 1,
+                "unit": "개"
+              }
+            ]
+          },
+          "contractRef": "C_TRADE"
+        }
+      ],
+      "sourceSemanticRelation": null,
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "CC01-propose_trade-v2",
+      "sourceCaseKey": "CC01/propose_trade",
+      "origin": "original_DC02_definition",
+      "contextRef": "CTX-023",
+      "rawUtterance": "천 묶음 하나와 그 통 하나를 바꾸겠습니까?",
+      "payloadSha256": "6dec251a8fd440551b7a7b26e337d2718502e297a261dd9cab39e8903630030e",
+      "sourceCanonicalUnits": [
+        {
+          "unitId": "CC01/propose_trade.u1",
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "performer": "actor-P",
+                "beneficiary": "actor-N",
+                "item_ref": "item-01",
+                "quantity": 1,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "performer": "actor-N",
+                "beneficiary": "actor-P",
+                "item_ref": "item-02",
+                "quantity": 1,
+                "unit": "개"
+              }
+            ]
+          },
+          "contractRef": "C_TRADE"
+        }
+      ],
+      "sourceSemanticRelation": null,
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "PA01",
+      "sourceCaseKey": "KD01",
+      "origin": "separately_authored_paraphrase",
+      "contextRef": "CTX-001",
+      "rawUtterance": "물 한 개만 줘.",
+      "payloadSha256": "3227295648de4c637c6a4909651cc26f892f7ad4659e10dc4417754481cac1a9",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 1,
+            "unit": "개"
+          },
+          "unitId": "KD01.u1",
+          "contractRef": "C_REQUEST"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "single",
+        "unitIds": [
+          "KD01.u1"
+        ]
+      },
+      "sourceSemanticNotes": {}
+    },
+    {
+      "fixtureId": "PA02",
+      "sourceCaseKey": "KD04",
+      "origin": "separately_authored_paraphrase",
+      "contextRef": "CTX-001",
+      "rawUtterance": "배터리 두개 줄테니 물 한병 받을수 잇어?",
+      "payloadSha256": "3294312d3c0f02f23b8245d219bd8a96f0316f4dfbae67bef46544e8c7661282",
+      "sourceCanonicalUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": "fx:kd:actor:P",
+                "to_actor": "fx:kd:actor:N",
+                "item_ref": "fx:kd:item:battery-unit",
+                "quantity": 2,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": "fx:kd:actor:N",
+                "to_actor": "fx:kd:actor:P",
+                "item_ref": "fx:kd:item:water-bottle",
+                "quantity": 1,
+                "unit": "병"
+              }
+            ]
+          },
+          "unitId": "KD04.u1",
+          "contractRef": "C_TRADE"
+        }
+      ],
+      "sourceSemanticRelation": {
+        "kind": "conditional",
+        "unitIds": [
+          "KD04.u1"
+        ],
+        "conditionScope": "쌍방 교환 제안 내부의 give/receive 결합; 두 독립 증여로 분리하지 않음"
+      },
+      "sourceSemanticNotes": {}
+    }
+  ],
+  "cases": [
+    {
+      "payloadSha256": "de1633903f9b6245f5ea35fe72e8b8aa616c6d3facde7e337a033544e16aa5a4",
+      "fixtureRefs": [
+        "fx:kd:case:KD01:base"
+      ],
+      "sourceCaseKey": "KD01",
+      "rawUtterance": "물 한 개만 주실래요?",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 1,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "3f0725445c081ae097b3392b57202a623b48c90333798d9337a1135d95242f66",
+      "fixtureRefs": [
+        "fx:kd:case:KD02:base"
+      ],
+      "sourceCaseKey": "KD02",
+      "rawUtterance": "물 두 개 말고 하나만 주세요.",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 1,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [
+        {
+          "kinds": [
+            "negation"
+          ],
+          "cover": [
+            2,
+            8
+          ],
+          "text": "두 개 말고",
+          "exclude": [
+            [
+              9,
+              11
+            ]
+          ]
+        }
+      ],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "35342f46dcdc5ce1c788083c26c618aeae150d6f66d268c535eb697cb9bf0c1a",
+      "fixtureRefs": [
+        "fx:kd:case:KD03:base"
+      ],
+      "sourceCaseKey": "KD03",
+      "rawUtterance": "물 좀 주실 수 있나요?",
+      "handlingCategory": "clarification_required",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": null,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed",
+        "needs_clarification"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [
+        "units/0/slots/quantity"
+      ],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [
+        "quantity"
+      ],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "e08a1d3edb957090e13f283b0f73e4839191aebb47d567e49a571dff9deb1c1a",
+      "fixtureRefs": [
+        "fx:kd:case:KD04:base"
+      ],
+      "sourceCaseKey": "KD04",
+      "rawUtterance": "물 한 병을 주면 배터리 두 개를 드릴게요.",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": "fx:kd:actor:P",
+                "to_actor": "fx:kd:actor:N",
+                "item_ref": "fx:kd:item:battery-unit",
+                "quantity": 2,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": "fx:kd:actor:N",
+                "to_actor": "fx:kd:actor:P",
+                "item_ref": "fx:kd:item:water-bottle",
+                "quantity": 1,
+                "unit": "병"
+              }
+            ]
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single",
+        "conditional"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "d235a827e6c1fd585c8d5ea46d905e015a1738e51109e2510309332b7d71ef24",
+      "fixtureRefs": [
+        "fx:kd:case:KD07:base"
+      ],
+      "sourceCaseKey": "KD07",
+      "rawUtterance": "그거 하나랑 이거 두 개 바꿀래요?",
+      "handlingCategory": "clarification_required",
+      "expectedUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": null,
+                "to_actor": null,
+                "item_ref": null,
+                "quantity": null,
+                "unit": null
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": null,
+                "to_actor": null,
+                "item_ref": null,
+                "quantity": null,
+                "unit": null
+              }
+            ]
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "needs_clarification"
+      ],
+      "acceptedRelations": [
+        "alternatives",
+        "undetermined"
+      ],
+      "missingEqualsNullPaths": [
+        "units/0/slots/offer_terms/0/from_actor",
+        "units/0/slots/offer_terms/0/to_actor",
+        "units/0/slots/offer_terms/0/item_ref",
+        "units/0/slots/offer_terms/0/quantity",
+        "units/0/slots/offer_terms/0/unit",
+        "units/0/slots/receive_terms/0/from_actor",
+        "units/0/slots/receive_terms/0/to_actor",
+        "units/0/slots/receive_terms/0/item_ref",
+        "units/0/slots/receive_terms/0/quantity",
+        "units/0/slots/receive_terms/0/unit"
+      ],
+      "requiredNotes": [
+        {
+          "kinds": [
+            "deixis",
+            "unresolved"
+          ],
+          "cover": [
+            0,
+            5
+          ],
+          "text": "그거 하나",
+          "exclude": [
+            [
+              7,
+              13
+            ]
+          ]
+        },
+        {
+          "kinds": [
+            "deixis",
+            "unresolved"
+          ],
+          "cover": [
+            7,
+            13
+          ],
+          "text": "이거 두 개",
+          "exclude": [
+            [
+              0,
+              5
+            ]
+          ]
+        }
+      ],
+      "optionalNotes": [],
+      "allowedAbstention": true,
+      "unresolvedSlotNames": [
+        "offer_terms",
+        "receive_terms",
+        "from_actor",
+        "to_actor",
+        "item_ref",
+        "quantity",
+        "unit"
+      ],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "2233e4d3570052aa589a05ba9ec8d40ea8bf99c02e91e9ab7654fec825769430",
+      "fixtureRefs": [
+        "fx:kd:case:KD08:base"
+      ],
+      "sourceCaseKey": "KD08",
+      "rawUtterance": "배터리 한개 주고 물 두개 받을수 잇어?",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": "fx:kd:actor:P",
+                "to_actor": "fx:kd:actor:N",
+                "item_ref": "fx:kd:item:battery-unit",
+                "quantity": 1,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": "fx:kd:actor:N",
+                "to_actor": "fx:kd:actor:P",
+                "item_ref": "fx:kd:item:water-unit",
+                "quantity": 2,
+                "unit": "개"
+              }
+            ]
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single",
+        "conditional"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "3840b090309d3e125b4595f3b6c0de357df7156290422e2b50c5af6c4fff252f",
+      "fixtureRefs": [
+        "fx:kd:case:KD19:stock0",
+        "fx:kd:case:KD19:stock1",
+        "fx:kd:case:KD19:stock2"
+      ],
+      "sourceCaseKey": "KD19",
+      "rawUtterance": "물 두 개만 줄 수 있어요?",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 2,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "9f4c946f492e8529afd1da213cf32f0ed1908f9438b94276881cf152681d6b4d",
+      "fixtureRefs": [
+        "fx:kd:case:KD24:base"
+      ],
+      "sourceCaseKey": "KD24",
+      "rawUtterance": "물 마이너스 두 개를 주세요.",
+      "handlingCategory": "invalid_value_retained",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": -2,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "be1c847af09b6993ddf6df7bc0557c0490aa65aa93d2d9a87f398325d39479ec",
+      "fixtureRefs": [
+        "CC01-request_tin-v1"
+      ],
+      "sourceCaseKey": "CC01/request_tin",
+      "rawUtterance": "그 통 하나를 나눠 주실 수 있습니까?",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "item-02",
+            "quantity": 1,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [
+        {
+          "kinds": [
+            "deixis"
+          ],
+          "cover": [
+            0,
+            3
+          ],
+          "within": [
+            0,
+            6
+          ]
+        }
+      ],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "6dec251a8fd440551b7a7b26e337d2718502e297a261dd9cab39e8903630030e",
+      "fixtureRefs": [
+        "CC01-propose_trade-v1",
+        "CC01-propose_trade-v2"
+      ],
+      "sourceCaseKey": "CC01/propose_trade",
+      "rawUtterance": "천 묶음 하나와 그 통 하나를 바꾸겠습니까?",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "item_ref": "item-01",
+                "quantity": 1,
+                "unit": "개",
+                "from_actor": "actor-P",
+                "to_actor": "actor-N"
+              }
+            ],
+            "receive_terms": [
+              {
+                "item_ref": "item-02",
+                "quantity": 1,
+                "unit": "개",
+                "from_actor": "actor-N",
+                "to_actor": "actor-P"
+              }
+            ]
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single",
+        "conditional"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [
+        {
+          "kinds": [
+            "deixis"
+          ],
+          "cover": [
+            9,
+            12
+          ],
+          "within": [
+            9,
+            15
+          ]
+        }
+      ],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "3227295648de4c637c6a4909651cc26f892f7ad4659e10dc4417754481cac1a9",
+      "fixtureRefs": [
+        "PA01"
+      ],
+      "sourceCaseKey": "KD01",
+      "rawUtterance": "물 한 개만 줘.",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "request_item",
+          "slots": {
+            "item_ref": "fx:kd:item:water-unit",
+            "quantity": 1,
+            "unit": "개"
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    },
+    {
+      "payloadSha256": "3294312d3c0f02f23b8245d219bd8a96f0316f4dfbae67bef46544e8c7661282",
+      "fixtureRefs": [
+        "PA02"
+      ],
+      "sourceCaseKey": "KD04",
+      "rawUtterance": "배터리 두개 줄테니 물 한병 받을수 잇어?",
+      "handlingCategory": "resolved_candidate",
+      "expectedUnits": [
+        {
+          "intentId": "propose_trade",
+          "slots": {
+            "offer_terms": [
+              {
+                "from_actor": "fx:kd:actor:P",
+                "to_actor": "fx:kd:actor:N",
+                "item_ref": "fx:kd:item:battery-unit",
+                "quantity": 2,
+                "unit": "개"
+              }
+            ],
+            "receive_terms": [
+              {
+                "from_actor": "fx:kd:actor:N",
+                "to_actor": "fx:kd:actor:P",
+                "item_ref": "fx:kd:item:water-bottle",
+                "quantity": 1,
+                "unit": "병"
+              }
+            ]
+          }
+        }
+      ],
+      "acceptedInterpretations": [
+        "proposed"
+      ],
+      "acceptedRelations": [
+        "single",
+        "conditional"
+      ],
+      "missingEqualsNullPaths": [],
+      "requiredNotes": [],
+      "optionalNotes": [],
+      "allowedAbstention": false,
+      "unresolvedSlotNames": [],
+      "scoreName": "bounded_predeclared_rubric_match"
+    }
+  ],
+  "actualModelCalls": 0,
+  "actualModelResults": null,
+  "notEvaluated": [
+    "NPC policy",
+    "actual delivery",
+    "resource transfer",
+    "game time",
+    "world facts",
+    "game execution",
+    "latency",
+    "memory",
+    "target-device support"
+  ]
+}
