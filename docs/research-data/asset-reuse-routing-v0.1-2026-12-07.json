@@ -1,0 +1,1087 @@
+{
+  "schemaVersion": "0.1",
+  "status": "research_design_candidate_no_production",
+  "basisCommit": "7dc432c4dd47f33de1e5c991ecbbd4fe4a3b0907",
+  "source": {
+    "path": "docs/research-data/current-asset-production-plan-v0.1-2026-12-07.json",
+    "blob": "79e55047d48a82214f33b7cdd8a2fff8b3b19ecf"
+  },
+  "policy": "Routing overlay only; source planning register remains authoritative. No new production assignments, counts, assets, approvals, features or world-state authority.",
+  "families": {
+    "VIS-01": {
+      "route": "fixed_scene_kit",
+      "boundary": "fixed viewpoint + reusable role templates; additional unique geometry only for meaningful spatial difference"
+    },
+    "VIS-02": {
+      "route": "bounded_overlay",
+      "boundary": "observed-state mask, anchor, light/weather shader or neutral fallback; compatibility and occlusion gate"
+    },
+    "VIS-03": {
+      "route": "identity_master_crop",
+      "boundary": "stable individual identity source, crop/resize derivatives; generic silhouette when unapproved"
+    },
+    "VIS-04": {
+      "route": "compatible_actor_attachment",
+      "boundary": "only compatible fixed pose, garment, bag and wear overlays; identity-specific exception if needed"
+    },
+    "VIS-05": {
+      "route": "functional_shape_master",
+      "boundary": "functional silhouette + bounded color/label/material variation; semantic distinctions explicit; same master across slots"
+    },
+    "VIS-06": {
+      "route": "vector_marker_family",
+      "boundary": "shared role geometry, distinct actionable classes, semantic text/legend; no hidden status"
+    },
+    "VIS-07": {
+      "route": "vector_style_recipe",
+      "boundary": "OSM geometry + shared styling and observation-derived overlays; source rights separate"
+    },
+    "VIS-08": {
+      "route": "ui_component_or_icon",
+      "boundary": "shared design tokens, vector symbols, parameterized component, optional nine-slice; no image text"
+    },
+    "VIS-09": {
+      "route": "existing_scene_and_identity",
+      "boundary": "reuse already admitted scene/portrait plus text; no mandatory independent cutscene"
+    },
+    "VIS-10": {
+      "route": "parameterized_motion",
+      "boundary": "code-driven state transitions; reduced-motion equivalent"
+    },
+    "AUD-01": {
+      "route": "ambience_loop_mix",
+      "boundary": "shared observed ambience loops, conditional mix/filter, loop points; no hidden source"
+    },
+    "AUD-02": {
+      "route": "action_cue_family",
+      "boundary": "shared material/action cue pool, modest pitch/volume variation only when meaning unchanged"
+    },
+    "AUD-03": {
+      "route": "semantic_ui_cue",
+      "boundary": "reuse by identical meaning only; reject/select/complete/received distinctions preserved"
+    },
+    "AUD-04": {
+      "route": "motif_sections",
+      "boundary": "reuse short motif with horizontal sections first, optional synchronized stems only if measured benefit; silence"
+    },
+    "AUD-05": {
+      "route": "text_first_voice_deferred",
+      "boundary": "text first; voice not required, no runtime generation assumed"
+    },
+    "TXT-01": {
+      "route": "localized_template",
+      "boundary": "reuse authored templates and actual observed fields; no baked text or new facts"
+    }
+  },
+  "modes": {
+    "base_master": "master_candidate_dedup_review",
+    "common_master": "shared_master_candidate",
+    "cue_master": "shared_audio_candidate",
+    "fallback_rule": "fallback_no_new_file_by_default",
+    "derived_rule": "parameter_or_shared_derivative",
+    "deferred_template": "defer_until_admitted",
+    "per_identity_template": "identity_bound_master_if_needed",
+    "style_rule": "parameter_rule_no_new_file_by_default",
+    "component_rule": "shared_component_no_new_file_by_default",
+    "reuse_rule": "reference_existing_no_new_file_by_default",
+    "template_rule": "shared_text_template"
+  },
+  "countsByOriginalMode": {
+    "base_master": 19,
+    "common_master": 31,
+    "cue_master": 20,
+    "fallback_rule": 3,
+    "derived_rule": 14,
+    "deferred_template": 5,
+    "per_identity_template": 2,
+    "style_rule": 9,
+    "component_rule": 8,
+    "reuse_rule": 5,
+    "template_rule": 4
+  },
+  "routes": [
+    {
+      "planningId": "scene.dwelling",
+      "route": "fixed_scene_kit",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.shared-common",
+      "route": "fixed_scene_kit",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.small-retail",
+      "route": "fixed_scene_kit",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.large-common-hall",
+      "route": "fixed_scene_kit",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.transit-public",
+      "route": "fixed_scene_kit",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.outdoor",
+      "route": "fixed_scene_kit",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.unknown",
+      "route": "fixed_scene_kit",
+      "disposition": "fallback_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.light-day",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.light-dusk-night",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.light-power",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.weather",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.residue",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.condition",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.prop",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "variant.actor",
+      "route": "bounded_overlay",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "scene.additional-role",
+      "route": "fixed_scene_kit",
+      "disposition": "defer_until_admitted",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.identity",
+      "route": "identity_master_crop",
+      "disposition": "identity_bound_master_if_needed",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.crop",
+      "route": "identity_master_crop",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.generic",
+      "route": "identity_master_crop",
+      "disposition": "fallback_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.full-body",
+      "route": "compatible_actor_attachment",
+      "disposition": "identity_bound_master_if_needed",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.wear",
+      "route": "compatible_actor_attachment",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.load",
+      "route": "compatible_actor_attachment",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.rest",
+      "route": "compatible_actor_attachment",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "actor.wear-traces",
+      "route": "compatible_actor_attachment",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.water-pack",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.ration",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.blanket",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.radio",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.flashlight",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.gloves",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.mat",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.aid-kit",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.daypack",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.battery-a",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.reusable-bottle",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.shears",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.dressing",
+      "route": "functional_shape_master",
+      "disposition": "master_candidate_dedup_review",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.other",
+      "route": "functional_shape_master",
+      "disposition": "defer_until_admitted",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "item.exports",
+      "route": "functional_shape_master",
+      "disposition": "parameter_or_shared_derivative",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.home",
+      "route": "vector_marker_family",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.retail",
+      "route": "vector_marker_family",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.community",
+      "route": "vector_marker_family",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.transit",
+      "route": "vector_marker_family",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.support",
+      "route": "vector_marker_family",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.other-service",
+      "route": "vector_marker_family",
+      "disposition": "defer_until_admitted",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "marker.vehicle",
+      "route": "vector_marker_family",
+      "disposition": "defer_until_admitted",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "map.base",
+      "route": "vector_style_recipe",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "map.knowledge",
+      "route": "vector_style_recipe",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "map.position",
+      "route": "vector_style_recipe",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "map.route",
+      "route": "vector_style_recipe",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "map.legend",
+      "route": "vector_style_recipe",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.shell",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.prepare",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.place",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.person",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.information",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.end",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.settings",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui.intent",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_component_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.time",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.place",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.route",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.inventory",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.person",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.needs",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.water",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.food",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.energy",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.health",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.observation",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.report",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.correction",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.unknown",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.selected",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.draft",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.reserved",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.accepted",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.complete",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.interrupted",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.warning",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.settings",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.save",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.help",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.audio",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "icon.retry",
+      "route": "ui_component_or_icon",
+      "disposition": "shared_master_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "presentation.entry",
+      "route": "existing_scene_and_identity",
+      "disposition": "reference_existing_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "presentation.relationship",
+      "route": "existing_scene_and_identity",
+      "disposition": "reference_existing_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "presentation.end",
+      "route": "existing_scene_and_identity",
+      "disposition": "reference_existing_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "motion.selection",
+      "route": "parameterized_motion",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "motion.result",
+      "route": "parameterized_motion",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "motion.reduced",
+      "route": "parameterized_motion",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "amb.room",
+      "route": "ambience_loop_mix",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "amb.outside",
+      "route": "ambience_loop_mix",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "amb.wind",
+      "route": "ambience_loop_mix",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "amb.rain",
+      "route": "ambience_loop_mix",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "amb.device",
+      "route": "ambience_loop_mix",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.move",
+      "route": "action_cue_family",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.transfer",
+      "route": "action_cue_family",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.drink",
+      "route": "action_cue_family",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.eat",
+      "route": "action_cue_family",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.equip",
+      "route": "action_cue_family",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.rest",
+      "route": "action_cue_family",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "sfx.contact",
+      "route": "action_cue_family",
+      "disposition": "reference_existing_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui-sound.select",
+      "route": "semantic_ui_cue",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui-sound.review",
+      "route": "semantic_ui_cue",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui-sound.admit",
+      "route": "semantic_ui_cue",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui-sound.reject",
+      "route": "semantic_ui_cue",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui-sound.complete",
+      "route": "semantic_ui_cue",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "ui-sound.received",
+      "route": "semantic_ui_cue",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "music.neutral",
+      "route": "motif_sections",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "music.tension",
+      "route": "motif_sections",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "music.relief",
+      "route": "motif_sections",
+      "disposition": "shared_audio_candidate",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "music.entry-end",
+      "route": "motif_sections",
+      "disposition": "reference_existing_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "music.silence",
+      "route": "motif_sections",
+      "disposition": "parameter_rule_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "voice.dialogue",
+      "route": "text_first_voice_deferred",
+      "disposition": "defer_until_admitted",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "voice.accessibility",
+      "route": "text_first_voice_deferred",
+      "disposition": "fallback_no_new_file_by_default",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "text.common",
+      "route": "localized_template",
+      "disposition": "shared_text_template",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "text.contact",
+      "route": "localized_template",
+      "disposition": "shared_text_template",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "text.captions",
+      "route": "localized_template",
+      "disposition": "shared_text_template",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    },
+    {
+      "planningId": "text.debrief",
+      "route": "localized_template",
+      "disposition": "shared_text_template",
+      "assetId": null,
+      "quantity": null,
+      "approved": false
+    }
+  ],
+  "illustrativeArithmetic": {
+    "visual": {
+      "flatOutputs": 64,
+      "layerUnitsFromDoc33": 20,
+      "flatRawRGBA8Bytes": 530841600,
+      "layerRawRGBA8Bytes": 45760512,
+      "assumptions": "4 base 1920x1080; 12 cropped 512x512 masks; 4 light/weather parameter rules negligible in this arithmetic; no mipmaps, padding, alpha overdraw, metadata; not disk/peak residency/quality measurement"
+    },
+    "audio": {
+      "seconds": 600,
+      "pcm48kHz24bitStereoBytes": 172800000,
+      "nominal128kbpsBytes": 9600000,
+      "assumptions": "CBR model, no container overhead; not measured nor a release duration"
+    }
+  },
+  "checks": {
+    "rows": true,
+    "unique": true,
+    "families": true,
+    "modes": true,
+    "noApproval": true,
+    "coverage": true
+  }
+}
