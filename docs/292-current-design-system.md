@@ -550,3 +550,100 @@ RGB는 sRGB 작업 공간을 우선 권고. 배경은 불투명 PNG 검토본, �
 | B09 · 5개 실제 원천 blob 일치 | 통과 |
 
 9/9 정적·산술 대조. 이번에 실제 미술·음악·음원 파일/프롬프트 실행·코드·새 HTML·사용자 평가·권리·비용/엔진 성능을 생성/측정하지 않았다. 색·크기·시간/음향 값은 신규 권고 후보로 작성했고 검증 통과 수를 실제 화면/음향/생산 품질로 확대하지 않는다. 16군/14책임/359요구 및 29 판단 행은 기존 소유/승인 지위를 유지한다.
+
+## 11. 에셋 제작 목록 — S1 선정 장부 v0.1 (2026-12-07)
+
+기준 `6ed0b4912dacf949226731aa184cbcae9b6fe4ca` · [구조화 제작 목록](research-data/current-asset-production-plan-v0.1-2026-12-07.json). §9~10의 명세 우선 및 작업 가이드에 따라 실제 **제작 항목 후보의 목록**을 작성했다. 구조화 파일이 planningId/사용 자리/근거/선정 조건/재사용·fallback의 단일 원천이다. 이 절은 요약만 두고 같은 레코드 전문을 반복하지 않는다. 최종 UI/ART/MVP·기능 승인/발주/개발 재개 전이며 원본/파생 파일을 제작하지 않는다.
+
+### 11.1 전체 범위와 수량 의미
+
+| 제작 책임군 | 계획 행 |
+|---|---:|
+| VIS-01 | 8 |
+| VIS-02 | 8 |
+| VIS-03 | 3 |
+| VIS-04 | 5 |
+| VIS-05 | 15 |
+| VIS-06 | 7 |
+| VIS-07 | 5 |
+| VIS-08 | 34 |
+| VIS-09 | 3 |
+| VIS-10 | 3 |
+| AUD-01 | 5 |
+| AUD-02 | 7 |
+| AUD-03 | 6 |
+| AUD-04 | 5 |
+| AUD-05 | 2 |
+| TXT-01 | 4 |
+| 합계 | 120 |
+
+| 작업 단위 | 행 |
+|---|---:|
+| `base_master` | 19 |
+| `fallback_rule` | 3 |
+| `derived_rule` | 14 |
+| `deferred_template` | 5 |
+| `per_identity_template` | 2 |
+| `common_master` | 31 |
+| `style_rule` | 9 |
+| `component_rule` | 8 |
+| `reuse_rule` | 5 |
+| `cue_master` | 20 |
+| `template_rule` | 4 |
+| 합계 | 120 |
+
+계획 행 120개는 실제 에셋 파일 120개라는 뜻이 아니다. 원본 후보, 인물별 template, 파생/재사용/공통 UI/지도 스타일, cue, 문구, fallback과 보류 항목을 구별한다. 실제 assetId·수량은 전부 null, 승인/제작 허가/materialized는 false. 기존 원본 이미지·음향은 [§8](#8-미결정-사항-감사-및-선택표본-제작-계획-2026-12-07)의 연구 표본으로 보존하며 제품 이용 승인 없이 이 목록의 완료 자산으로 집계하지 않는다.
+
+우선순위는 `common_candidate` 58행, `slice_candidate` 25행, `conditional` 32행, `later_selection` 5행. 공통 후보도 최종 선정 전이다. slice는 기존 좁은 비교 범위이며 첫 출시/MVP가 아니다. 조건부 항목은 실제 지원 및 사용 자리가 채택된 경우만, 보류 항목은 필요를 새로 입증할 때만 제작 대상으로 올린다.
+
+### 11.2 구체적으로 무엇이 필요한가
+
+| 영역 | 기존 목록에 명시한 제작 계획 |
+|---|---|
+| 배경 | 주거 내부, 공용/공동생활, 소형 상점, 넓은 공동 이용 공간, 교통/공공, 실외의 기본 원본 역할 6. 알려지지 않은 공간 fallback, 추가 장소 역할은 선정 후. 15개 기존 공간 맥락을 연결. |
+| 환경/상태 | 주간, 황혼/야간, 전원/부분 복구, 날씨, 잔류 흔적, 보이는 손상/회복, 실제 물품, 실제 인물의 8개 파생 역할. 필요한 조합만; 모든 상태의 레이어 파일 8개를 고정하지 않음. |
+| 인물 | 기준 identity/초상, 사용 자리 crop, 중립 표식, 조건부 전신 및 착용/부담/휴식/생활 흔적. 실제 인물 수·전신 수·복장 조합은 미선정. |
+| 물품 | 13 비교 구성별 형상 식별 후보와 정확한 definition/config ref. 파생 출력/나머지 물품은 공통 원본 재사용 및 지원 선정 후. |
+| 시설·차량/지도 | 5개 비교 시설 역할 표식, 기타 시설/차량은 추가 선택. 도로/건물/수계 스타일, 개인 지식, 위치, 경로, legend의 공통 지도 규칙. |
+| UI | 8개 재사용 컴포넌트 역할 묶음, 26개 의미 아이콘 후보. 실제 채택 시 같은 형태/기능의 중복 아이콘 합침. 기존 DS01/63 component/359요구 유지. |
+| 시작·종료/모션 | 시작·관계·종료 재사용 규칙, 선택/결과/감소 모션. 전용 컷신·엔딩별 이미지 필수 아님. |
+| 음악·음향 | 중립/긴장/회복의 공통 테마 3 역할, 시작/종료 재사용·침묵 규칙. 환경음5, 실제 행동음7 역할(1 재사용), UI/정보음6 후보. 실제 수신/결과/허용 상태만, 음성/TTS는 보류. |
+| 문구 | 공통 상태, 대화, 캡션, 종료·복기의 4 템플릿 책임. 기존 기능·대화·복기 계약이 원천. |
+
+13개 실제 비교 구성의 제작 후보는 291/U232 원문 `/configurations/i`에 일대일 연결했다. **기존 정본 443개 중 직접 개별 원본 후보로 매핑한 13개를 제외한 430개는 원래 처분대로 유지하고 직접 제작 할당을 하지 않는다.** 이 430개에 공통 공간/기능 표현이 적용될 수 있으나 실제 출시/지원 범위나 미지원 판정이 바뀐 것은 아니다. U225의 81 보조 검토 행도 별도 유지. 기존 원본 23 operation의 승인/활성/실행 flag false와 6 목적 묶음을 변경하지 않는다.
+
+| 비교 목적 | 직접 물품 후보 |
+|---|---|
+| S01 | 밀봉 물병, 재사용 물병 |
+| S02 | 포장 식량 |
+| S03 | 담요, 장갑, 매트 |
+| S04 | 수신기, 손전등, 교체형 A 전지 |
+| S05 | 배낭 |
+| S06 | 구급함, 구급 가위, 롤 드레싱 |
+
+14 작업공간/공통 책임의 63개 component를 실제 원래 ID로 목록의 표현 후보에 연결했다(총 525개 관계, 공통 텍스트·컴포넌트/재사용 포함). 이는 UI 기능별 요구 전부의 구현·인수나 각 화면에 목록의 모든 항목을 표시하라는 뜻이 아니다. asset list의 장면/아이콘/소리 자체로 기능을 활성화하지 않는다. 실제 화면 배치와 표현 승인 후 불필요한 관계를 제거한다.
+
+### 11.3 실제 제작량 확정 방법과 다음 결정
+
+1. S0~S1에서 사용자 UI/ART·카메라·음악 방향 및 게임 MVP/지원 데이터·사용 슬롯을 선정한다. 목록에서 필요한 planningId만 채택 검토하고 동일 master 공유 가능성을 확인한다.
+2. 고유 assetId/version·선정 source/template, 필요한 변형·호환, 사용 자리/크기·출력, 명시 캡션/권리를 확인한다. `base_master` 등 구체 후보라도 실제 원본 수량은 이 결정 이후에만 등록한다. per-identity/conditional/deferred의 수량을 임의 입력하지 않는다.
+3. S2는 제작 도구/엔진·실제 권리 및 납품·검수/비용 계획이다. 원본/파생/출력/실제 통합·검수의 작업 단위를 따로 계산한다. 에셋 목록을 제품의 world/instance, DB 또는 실제 파일 manifest로 사용하지 않는다.
+4. S3은 기존 사용자 방향대로 별도 요청/승인 이후 필요할 때만 실제 제작/비교한다. 전체 에셋을 선제 생성하거나 실제 그림/음악을 새로 만들지 않는다.
+
+### 11.4 실제 정적 검증
+
+| ID | 검사 | 결과 |
+|---|---|---|
+| AL01 | unique planning IDs and valid component refs | 통과 |
+| AL02 | 16 existing production responsibility families retained | 통과 |
+| AL03 | 63 components / 14 responsibilities have presentation mapping; 359 unchanged | 통과 |
+| AL04 | exact 13 comparison config identity + original pointer | 통과 |
+| AL05 | 13 configurations/23 operations remain inactive | 통과 |
+| AL06 | 443 canonical: 13 directly mapped comparison, 430 retained without direct production assignment | 통과 |
+| AL07 | all 15 original context rows link to scene candidate or neutral fallback | 통과 |
+| AL08 | six original support bundles cover 13 configs | 통과 |
+| AL09 | no approved assets, files or production counts; explicit dependency/fallback | 통과 |
+| AL10 | 5 source blob pins current base tree | 통과 |
+| AL11 | 3 musical roles + silence; voice deferred; no tracks generated | 통과 |
+
+11/11 통과. 5개 원천 blob metadata와 실제 ID/구성/맥락/승인 flag를 대조했다. 제품 실행, 원본 이미지·음향 렌더/청취, 권리·노동시간·비용·실기기/사용자 검증은 하지 않았다. 기존 자료/제품 코드/CI/에셋 생성·수정0. #13/#12/#14/#2의 실제 선택/인수와 U21 동결을 유지한다.

@@ -1,0 +1,4503 @@
+{
+  "schemaVersion": "0.1",
+  "title": "Asset production planning register (not asset manifest)",
+  "basisCommit": "6ed0b4912dacf949226731aa184cbcae9b6fe4ca",
+  "status": "planning_candidate_no_production_authorization",
+  "sourcePins": [
+    {
+      "key": "scope",
+      "path": "docs/research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json",
+      "gitBlob": "3f8a86c6d083d74d14714eb45be141e2ff70d110"
+    },
+    {
+      "key": "load",
+      "path": "docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json",
+      "gitBlob": "6dc3423cc95da41f474b381c736b92b3eecc9ee6"
+    },
+    {
+      "key": "prd",
+      "path": "docs/research-data/r10-functional-ui-prd-v0.1-2026-12-05.json",
+      "gitBlob": "dd673c6785efc891e587b0190b08ebbc65e9b879"
+    },
+    {
+      "key": "support",
+      "path": "docs/research-data/u239-first-support-selection-and-ration-review-v0.1-2026-12-04.json",
+      "gitBlob": "d441e2571aa54d043233cb4cca3ab3e22f533858"
+    },
+    {
+      "key": "ds",
+      "path": "docs/292-current-design-system.md",
+      "gitBlob": "1e4535655ebfca31a248bda1c24640def66597ba"
+    }
+  ],
+  "policy": {
+    "scope": "16 existing families; current 13-configuration/15-context comparison; all 443 definitions retained; no MVP selection or production",
+    "unit": "A planning row represents a role, base master candidate, parameterized per-identity template, derived rule, component/style/template rule, reuse/fallback or deferred template; never a materialized file count.",
+    "priorities": {
+      "common_candidate": "shared expression candidate, still dependent on accepted scope",
+      "slice_candidate": "narrow existing research comparison candidate, not first-release approval",
+      "conditional": "only when explicit feature/slot/state/source approved",
+      "later_selection": "do not fabricate; select later only if needed"
+    },
+    "fallback": "same authorized information via text, neutral representation or silence; no invented state",
+    "countRule": "actual distinct assetIds × required approved variants and export profiles, not definitions × world instances; count master, derivation, export, integration/QA separately; quantity null until scope+rights+tool/slot selection",
+    "approval": "S0/S1/S2 selection and separate S3 authorization per 292 §9–10; U21 unchanged"
+  },
+  "counts": {
+    "rows": 120,
+    "byFamily": {
+      "VIS-01": 8,
+      "VIS-02": 8,
+      "VIS-03": 3,
+      "VIS-04": 5,
+      "VIS-05": 15,
+      "VIS-06": 7,
+      "VIS-07": 5,
+      "VIS-08": 34,
+      "VIS-09": 3,
+      "VIS-10": 3,
+      "AUD-01": 5,
+      "AUD-02": 7,
+      "AUD-03": 6,
+      "AUD-04": 5,
+      "AUD-05": 2,
+      "TXT-01": 4
+    },
+    "byMode": {
+      "base_master": 19,
+      "fallback_rule": 3,
+      "derived_rule": 14,
+      "deferred_template": 5,
+      "per_identity_template": 2,
+      "common_master": 31,
+      "style_rule": 9,
+      "component_rule": 8,
+      "reuse_rule": 5,
+      "cue_master": 20,
+      "template_rule": 4
+    },
+    "byPriority": {
+      "slice_candidate": 25,
+      "common_candidate": 58,
+      "conditional": 32,
+      "later_selection": 5
+    },
+    "componentRefs": 525,
+    "directConfigCount": 13,
+    "canonicalUnassigned": 430,
+    "contexts": 15,
+    "approved": 0,
+    "materialized": 0,
+    "actualProductionQuantity": null
+  },
+  "rows": [
+    {
+      "planningId": "scene.dwelling",
+      "family": "VIS-01",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "주거 내부",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/3",
+          "/contexts/10"
+        ]
+      },
+      "dependency": "지원된 공간 역할 및 장면 슬롯 선정",
+      "rule": "§10.2/10.3/10.7: fixed 16:9, 2560×1440 master, 1920×1080 working export; no embedded text; 거실/거처의 평범한 생활 구조; 실제 방·재고를 단정하지 않음",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.shared-common",
+      "family": "VIS-01",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "공용·공동생활 공간",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/7",
+          "/contexts/8",
+          "/contexts/12",
+          "/contexts/14"
+        ]
+      },
+      "dependency": "지원된 공간 역할 및 장면 슬롯 선정",
+      "rule": "§10.2/10.3/10.7: fixed 16:9, 2560×1440 master, 1920×1080 working export; no embedded text; 공용실/거처의 공통 구조. 공동 이용/개별 지원 기능은 별도",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.small-retail",
+      "family": "VIS-01",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "소형 상점·판매 구역",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/2",
+          "/contexts/6",
+          "/contexts/9"
+        ]
+      },
+      "dependency": "지원된 공간 역할 및 장면 슬롯 선정",
+      "rule": "§10.2/10.3/10.7: fixed 16:9, 2560×1440 master, 1920×1080 working export; no embedded text; 일상 소매 공간; 선반 그림은 실제 품목·잔량 아님",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.large-common-hall",
+      "family": "VIS-01",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "넓은 공공·공동 이용 공간",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/0",
+          "/contexts/12",
+          "/contexts/13",
+          "/contexts/14"
+        ]
+      },
+      "dependency": "지원된 공간 역할 및 장면 슬롯 선정",
+      "rule": "§10.2/10.3/10.7: fixed 16:9, 2560×1440 master, 1920×1080 working export; no embedded text; 대피/공동 이용·체육 공간 후보. 실제 시설 운영과 수용 인원 분리",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.transit-public",
+      "family": "VIS-01",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "교통·공공 이용 장소",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/5",
+          "/contexts/11"
+        ]
+      },
+      "dependency": "지원된 공간 역할 및 장면 슬롯 선정",
+      "rule": "§10.2/10.3/10.7: fixed 16:9, 2560×1440 master, 1920×1080 working export; no embedded text; 역/공공 공간의 범용 외형. 실제 승차/통행/운영 보장 없음",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.outdoor",
+      "family": "VIS-01",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "생활권 실외·보행 공간",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/4"
+        ]
+      },
+      "dependency": "지원된 공간 역할 및 장면 슬롯 선정",
+      "rule": "§10.2/10.3/10.7: fixed 16:9, 2560×1440 master, 1920×1080 working export; no embedded text; 가상 골목/외부 공간; 실제 지도와 장면 외형은 별도",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.unknown",
+      "family": "VIS-01",
+      "mode": "fallback_rule",
+      "priority": "common_candidate",
+      "label": "알 수 없는 공간·장면 미연결",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/contexts/1"
+        ]
+      },
+      "dependency": "원본/관측 부족",
+      "rule": "중립 공간 표현 또는 그림 생략; 다른 장소의 상세 그림으로 대체하지 않음",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.light-day",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "주간 자연광",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "기준 배경·카메라 고정; 알려진 일광; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.light-dusk-night",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "황혼·야간 조명",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "해당 공개 시각 및 실제 관측 광원; 모든 그림을 암전시키지 않음; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.light-power",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "점등/정전/부분 복구",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "실제 확인된 기능만, 복구 예정≠복구; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.weather",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "비·눈·계절 변주",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "지원 환경과 호환된 장면에만; 비/눈의 실제 관측; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.residue",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "젖음·눈·생활 흔적",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "현재 강수와 잔류 상태를 분리, 날씨가 그쳤다고 자동 제거하지 않음; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.condition",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "보이는 제한·손상·회복",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "허용 관측 근거와 실제 상태만. 보이지 않는 위해·오염·사인 생성 금지; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.prop",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "실제 보이는 물품·시설 흔적",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "선정된 원본과 위치/anchor, 관측된 소유/설치의 변화만; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "variant.actor",
+      "family": "VIS-02",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "장면 속 인물 외형",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.2–10.3"
+      },
+      "dependency": "선정 scene master + 실제 허용 상태 + 호환 mask/variant",
+      "rule": "실제 허용 인물 위치·착용/자세 및 호환 anchor, 미확인 인물 생성 금지; 같은 원본의 재사용을 우선",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "scene.additional-role",
+      "family": "VIS-01",
+      "mode": "deferred_template",
+      "priority": "later_selection",
+      "label": "생활지원/의료·창고·작업장 등 미선정 공간",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.service",
+        "L.opportunity"
+      ],
+      "source": {
+        "designGuide": "292 §9.4"
+      },
+      "dependency": "추가 시설·지역·행동 지원이 선택될 때",
+      "rule": "기존 장면 역할로 충분하면 재사용; 실제 고유 공간 기능 차이가 필요할 때 새 원본",
+      "fallback": "중립 공간/장소명·관측 기록; 실제 내부/재고 추정 금지",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.identity",
+      "family": "VIS-03",
+      "mode": "per_identity_template",
+      "priority": "slice_candidate",
+      "label": "플레이어/개별 NPC 기준 초상·정체성 시트",
+      "components": [
+        "E.actor",
+        "C.people",
+        "C.contact",
+        "N.report",
+        "K.state"
+      ],
+      "source": {
+        "designGuide": "292 §10.4/10.7"
+      },
+      "dependency": "선정 인물·외형 identity, 사용 슬롯",
+      "rule": "1024×1024 기준 초상; 같은 인물의 목록/상세 crop. 인물 수 미정; 역할별 전량 초상 생성 금지",
+      "fallback": "중립 실루엣+이름/명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.crop",
+      "family": "VIS-03",
+      "mode": "derived_rule",
+      "priority": "common_candidate",
+      "label": "목록/대화/출처 초상 출력",
+      "components": [
+        "E.actor",
+        "C.people",
+        "C.contact",
+        "N.report",
+        "K.state"
+      ],
+      "source": {
+        "designGuide": "292 §10.4/10.7"
+      },
+      "dependency": "actor.identity + 실제 선택 슬롯",
+      "rule": "기존 48/96/240 논리 px 후보; 동일 원본에서 1x/2x 필요한 출력만",
+      "fallback": "이름/역할·기록",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.generic",
+      "family": "VIS-03",
+      "mode": "fallback_rule",
+      "priority": "common_candidate",
+      "label": "미관측·미제작 인물 중립 표식",
+      "components": [
+        "E.actor",
+        "C.people",
+        "C.society",
+        "N.report"
+      ],
+      "source": {
+        "designGuide": "292 §10.4"
+      },
+      "dependency": "원본/허용 identity 부족",
+      "rule": "무표정 중립 실루엣, 미확인 사망/적대 표현 금지",
+      "fallback": "텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.full-body",
+      "family": "VIS-04",
+      "mode": "per_identity_template",
+      "priority": "conditional",
+      "label": "전신 기준",
+      "components": [
+        "K.state",
+        "K.ability",
+        "I.wear",
+        "P.load",
+        "L.scene"
+      ],
+      "source": {
+        "designGuide": "292 §10.4/10.7"
+      },
+      "dependency": "전신 사용 자리 선택+identity",
+      "rule": "1024×1536, 전체 비례/착용 anchor 및 필요 alpha, 전신 필수 인물 수 미정",
+      "fallback": "초상+현재 상태/장비 목록",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.wear",
+      "family": "VIS-04",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "실제 의복·장갑·가방",
+      "components": [
+        "K.state",
+        "K.ability",
+        "K.rest",
+        "K.health",
+        "I.wear",
+        "L.scene",
+        "P.load"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/5",
+          "/configurations/8"
+        ]
+      },
+      "dependency": "전신/초상 원본+선정 표현·관측/호환",
+      "rule": "장착/착용 관측과 실제 호환 anchor, 동일 identity 및 실제 구성",
+      "fallback": "기준 초상/실루엣+명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.load",
+      "family": "VIS-04",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "휴대 부담 자세",
+      "components": [
+        "K.state",
+        "K.ability",
+        "K.rest",
+        "K.health",
+        "I.wear",
+        "L.scene",
+        "P.load"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/8"
+        ]
+      },
+      "dependency": "전신/초상 원본+선정 표현·관측/호환",
+      "rule": "같은 가방/물품과 실제 부담, 과장된 건강 추정 없음",
+      "fallback": "기준 초상/실루엣+명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.rest",
+      "family": "VIS-04",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "휴식·활동 자세",
+      "components": [
+        "K.state",
+        "K.ability",
+        "K.rest",
+        "K.health",
+        "I.wear",
+        "L.scene",
+        "P.load"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/2",
+          "/configurations/6"
+        ]
+      },
+      "dependency": "전신/초상 원본+선정 표현·관측/호환",
+      "rule": "실제 작업/휴식 관측, 동일 인물/배치",
+      "fallback": "기준 초상/실루엣+명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "actor.wear-traces",
+      "family": "VIS-04",
+      "mode": "derived_rule",
+      "priority": "conditional",
+      "label": "공개 젖음·구김·사용 흔적",
+      "components": [
+        "K.state",
+        "K.ability",
+        "K.rest",
+        "K.health",
+        "I.wear",
+        "L.scene",
+        "P.load"
+      ],
+      "source": {
+        "designGuide": "292 §10.4"
+      },
+      "dependency": "전신/초상 원본+선정 표현·관측/호환",
+      "rule": "관측된 상태만, 실제 질환/오염을 표현으로 판정하지 않음",
+      "fallback": "기준 초상/실루엣+명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "item.water-pack",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "밀봉 물병",
+      "components": [
+        "P.stock",
+        "P.grid",
+        "I.detail",
+        "I.grid",
+        "I.food",
+        "I.transfer"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/0"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 포장/내용물 분리, 용량·잔량/품질 텍스트",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U209.configuration.water-pack-500ml.v0.1",
+      "definitionRef": {
+        "id": "bottled-water.500ml",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.ration",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "포장 식량",
+      "components": [
+        "P.stock",
+        "P.grid",
+        "I.detail",
+        "I.grid",
+        "I.food"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/1"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 포장과 내용물·품질/실제 섭취를 분리",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.ration.A.v1",
+      "definitionRef": {
+        "id": "ready-food.dry-ration",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.blanket",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "담요",
+      "components": [
+        "P.stock",
+        "P.grid",
+        "I.detail",
+        "I.grid",
+        "K.rest"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/2"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 접은 침구 형상, 사용/보온·실제 효과는 데이터",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.blanket.A.v1",
+      "definitionRef": {
+        "id": "bedding.blanket",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.radio",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "수신기",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "I.energy",
+        "N.device"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/3"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 수신 전용 역할, 전지/채널/실제 수신 기록 구별",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.receiver-A.v1",
+      "definitionRef": {
+        "id": "receiver.radio",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.flashlight",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "손전등",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "I.energy",
+        "L.environment"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/4"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 전원·빛·현재 관측의 실제 효과 구별",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U209-energy-config.one-a-cell-flashlight",
+      "definitionRef": {
+        "id": "light.flashlight",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.gloves",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "장갑",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "I.wear",
+        "K.rest"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/5"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 착용·맞음·젖음/상태는 데이터",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.gloves.A.v1",
+      "definitionRef": {
+        "id": "accessory.gloves",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.mat",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "매트",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "K.rest",
+        "L.shelter"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/6"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 접은 형상, 실제 휴식 자리/점유와 구별",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.mat.A.v1",
+      "definitionRef": {
+        "id": "bedding.mat",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.aid-kit",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "구급함",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "I.care",
+        "C.care"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/7"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 함체와 실제 구성품, 치료 횟수/효과 미지원",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U214-kit-two-child-A",
+      "definitionRef": {
+        "id": "aid-kit.basic",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.daypack",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "배낭",
+      "components": [
+        "P.stock",
+        "P.grid",
+        "P.load",
+        "I.detail",
+        "I.grid",
+        "I.wear"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/8"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 외형과 내부 격자·개인 부담·실제 배치 분리",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.daypack.A.v1",
+      "definitionRef": {
+        "id": "carry-bag.daypack",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.battery-a",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "교체형 A 전지",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "I.energy"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/9"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 실제 호환·잔량 UI, 범용 충전 기능 아님",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U209-energy-config.replaceable-a",
+      "definitionRef": {
+        "id": "battery.a",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.reusable-bottle",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "재사용 물병",
+      "components": [
+        "P.stock",
+        "P.grid",
+        "I.detail",
+        "I.grid",
+        "I.food",
+        "I.transfer"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/10"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 물병과 실제 lot/잔량, 포장 물병과 시각 구별",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U209.configuration.reusable-water-bottle-750ml.v0.1",
+      "definitionRef": {
+        "id": "water-container.bottle",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.shears",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "구급 가위",
+      "components": [
+        "I.detail",
+        "I.grid",
+        "I.care"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/11"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 실제 구급함 자식·도구 표현, 의료 수행 미선정",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.kit-shears.A.v1",
+      "definitionRef": {
+        "id": "first-aid-tool.shears",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.dressing",
+      "family": "VIS-05",
+      "mode": "base_master",
+      "priority": "slice_candidate",
+      "label": "롤 드레싱",
+      "components": [
+        "I.detail",
+        "I.grid",
+        "I.care"
+      ],
+      "source": {
+        "pin": "load",
+        "pointers": [
+          "/configurations/12"
+        ]
+      },
+      "dependency": "해당 구성의 표현 승인 및 실제 사용 자리",
+      "rule": "§10.5/10.7: 512×512 transparent working master, preserve silhouette, actual grid/condition separate; 실제 구급함 자식/잔량, 치료/소모 효과 미선정",
+      "fallback": "기능군 표식+물품명/실제 grid 및 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null,
+      "configurationId": "U231.kit-roll.A.v1",
+      "definitionRef": {
+        "id": "dressing.roll",
+        "kind": "item_variant"
+      }
+    },
+    {
+      "planningId": "item.other",
+      "family": "VIS-05",
+      "mode": "deferred_template",
+      "priority": "later_selection",
+      "label": "나머지 아이템/산출물/구성품 외형",
+      "components": [
+        "P.stock",
+        "I.detail",
+        "I.grid",
+        "I.maintenance",
+        "I.salvage",
+        "I.purpose",
+        "I.media"
+      ],
+      "source": {
+        "designGuide": "292 §9.4/10.5"
+      },
+      "dependency": "정본·기능군에서 실제 지원 구성 추가 선택",
+      "rule": "먼저 기존 역할 실루엣/원본 재사용 가능성 판정. 실제 식별이 필요한 외형만 추가",
+      "fallback": "유형·기능명 및 승인된 상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "item.exports",
+      "family": "VIS-05",
+      "mode": "derived_rule",
+      "priority": "common_candidate",
+      "label": "인벤토리·상세·장착/장면 파생",
+      "components": [
+        "P.grid",
+        "I.grid",
+        "I.detail",
+        "I.wear",
+        "L.scene"
+      ],
+      "source": {
+        "designGuide": "292 §10.5/10.7"
+      },
+      "dependency": "선정 item master + 사용 자리 및 호환 anchor",
+      "rule": "실제 격자/좌표는 데이터, 크롭·스케일·출력 판본 별도; 잔량/상태 오버레이 재사용",
+      "fallback": "기본 아이콘+명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.home",
+      "family": "VIS-06",
+      "mode": "common_master",
+      "priority": "slice_candidate",
+      "label": "주거/거처 표식",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "실제 장소 역할과 현재 거점 구분; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.retail",
+      "family": "VIS-06",
+      "mode": "common_master",
+      "priority": "slice_candidate",
+      "label": "상업/물자 장소 표식",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "시설 역할과 현재 재고/영업 구분; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.community",
+      "family": "VIS-06",
+      "mode": "common_master",
+      "priority": "slice_candidate",
+      "label": "공공·공동 이용 표식",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "시설 역할과 실제 이용권/운영 구분; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.transit",
+      "family": "VIS-06",
+      "mode": "common_master",
+      "priority": "slice_candidate",
+      "label": "교통 시설 표식",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "장소 역할과 실제 수송/운행 구분; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.support",
+      "family": "VIS-06",
+      "mode": "common_master",
+      "priority": "slice_candidate",
+      "label": "지원·대피 시설 표식",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "실제 지급/대피 자격·수량 별도; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.other-service",
+      "family": "VIS-06",
+      "mode": "deferred_template",
+      "priority": "later_selection",
+      "label": "기타 선정 시설 역할 표식",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "정확히 지원된 추가 역할만; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "marker.vehicle",
+      "family": "VIS-06",
+      "mode": "deferred_template",
+      "priority": "later_selection",
+      "label": "차량 형태/구성 대표 외형",
+      "components": [
+        "M.vehicle",
+        "M.map",
+        "L.service",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "해당 장소/구성의 표현 지원 승인",
+      "rule": "지원 차량 선정 이후 차체/동력 구분, 실제 좌석/화물/연료는 UI; 공통 기능 실루엣, 명시 라벨 병기",
+      "fallback": "장소/차량 유형·상태 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "map.base",
+      "family": "VIS-07",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "도로·건물·수계/지형 스타일",
+      "components": [
+        "E.region",
+        "M.map",
+        "M.route",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "선정 지도 범위/renderer와 actorView",
+      "rule": "선정 OSM package의 vector class/style; 고정 전국 지도 그림 아님",
+      "fallback": "허용 장소 목록/경로·출처 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "map.knowledge",
+      "family": "VIS-07",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "지도 지식·미발견/과거 관측/전언",
+      "components": [
+        "E.region",
+        "M.map",
+        "M.route",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "선정 지도 범위/renderer와 actorView",
+      "rule": "기본 지리와 현재 관측·주장 분리. 미확인 전체를 안전/불가로 바꾸지 않음",
+      "fallback": "허용 장소 목록/경로·출처 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "map.position",
+      "family": "VIS-07",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "현재 위치·이동 중/마지막 위치",
+      "components": [
+        "E.region",
+        "M.map",
+        "M.route",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "선정 지도 범위/renderer와 actorView",
+      "rule": "표시 가능한 위치 정밀도와 출처·시각; 숨은 인물 위치 금지",
+      "fallback": "허용 장소 목록/경로·출처 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "map.route",
+      "family": "VIS-07",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "조회·초안·실제 수락 이동 경로",
+      "components": [
+        "E.region",
+        "M.map",
+        "M.route",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "선정 지도 범위/renderer와 actorView",
+      "rule": "같은 경로의 상태 분리, 이동/거리/도착은 권위 데이터",
+      "fallback": "허용 장소 목록/경로·출처 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "map.legend",
+      "family": "VIS-07",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "축척·기호·출처/판본",
+      "components": [
+        "E.region",
+        "M.map",
+        "M.route",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.5"
+      },
+      "dependency": "선정 지도 범위/renderer와 actorView",
+      "rule": "확대·읽기 대안과 사용 중인 자료 권리/고지; 확대=관측 아님",
+      "fallback": "허용 장소 목록/경로·출처 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.shell",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "작업공간·탐색·공통 요약",
+      "components": [
+        "E.run",
+        "E.scenario",
+        "E.region",
+        "E.actor",
+        "E.profile",
+        "H.status",
+        "H.goal",
+        "T.nav",
+        "T.help"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "E.run",
+          "E.scenario",
+          "E.region",
+          "E.actor",
+          "E.profile",
+          "H.status",
+          "H.goal",
+          "T.nav",
+          "T.help"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 탐색/현재 선택/작중 시각·목표·공통 프레임",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.prepare",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "준비·인벤토리·소지품",
+      "components": [
+        "P.stock",
+        "P.grid",
+        "P.load",
+        "P.confirm",
+        "I.detail",
+        "I.grid",
+        "I.transfer",
+        "I.food",
+        "I.wear",
+        "I.energy",
+        "I.purpose",
+        "I.maintenance",
+        "I.salvage",
+        "I.care",
+        "I.media"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "P.stock",
+          "P.grid",
+          "P.load",
+          "P.confirm",
+          "I.detail",
+          "I.grid",
+          "I.transfer",
+          "I.food",
+          "I.wear",
+          "I.energy",
+          "I.purpose",
+          "I.maintenance",
+          "I.salvage",
+          "I.care",
+          "I.media"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 공통 카드/격자·목록·선택/초안/예약·단위/상태",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.place",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "장소·시설·지도",
+      "components": [
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment",
+        "L.opportunity",
+        "M.map",
+        "M.route",
+        "M.travel",
+        "M.vehicle"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "L.scene",
+          "L.place",
+          "L.shelter",
+          "L.service",
+          "L.environment",
+          "L.opportunity",
+          "M.map",
+          "M.route",
+          "M.travel",
+          "M.vehicle"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 관측/장소·기능·지도·경로/실제 진행",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.person",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "인물·개인 상태·접촉",
+      "components": [
+        "K.state",
+        "K.ability",
+        "K.health",
+        "K.rest",
+        "K.psych",
+        "C.people",
+        "C.care",
+        "C.society",
+        "C.contact",
+        "C.trade"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "K.state",
+          "K.ability",
+          "K.health",
+          "K.rest",
+          "K.psych",
+          "C.people",
+          "C.care",
+          "C.society",
+          "C.contact",
+          "C.trade"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 공통 프로필/기록/상태·대사/동의·인계 구별",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.information",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "통신·출처·시각/비교",
+      "components": [
+        "N.device",
+        "N.report",
+        "N.compare",
+        "N.history",
+        "T.compare"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "N.device",
+          "N.report",
+          "N.compare",
+          "N.history",
+          "T.compare"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 개인 수신/전언/원시각·정정·기록",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.end",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "종료·복기/프로필",
+      "components": [
+        "W.end",
+        "W.debrief",
+        "W.profile",
+        "W.retry"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "W.end",
+          "W.debrief",
+          "W.profile",
+          "W.retry"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 권위 종료/원인/미확인·질문/해금·새 회차",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.settings",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "설정·지원·권한/저장",
+      "components": [
+        "X.settings",
+        "X.save",
+        "X.permissions",
+        "X.support",
+        "T.expression"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "X.settings",
+          "X.save",
+          "X.permissions",
+          "X.support",
+          "T.expression"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 접근성·효과/음량·저장/권한·권리·기기",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui.intent",
+      "family": "VIS-08",
+      "mode": "component_rule",
+      "priority": "common_candidate",
+      "label": "의도·진행·결과/확인·복구",
+      "components": [
+        "A.intent",
+        "A.progress",
+        "A.receipt",
+        "F.recovery",
+        "F.confirm"
+      ],
+      "source": {
+        "pin": "prd",
+        "componentIds": [
+          "A.intent",
+          "A.progress",
+          "A.receipt",
+          "F.recovery",
+          "F.confirm"
+        ]
+      },
+      "dependency": "최종 UI/ART·지원 화면 선택",
+      "rule": "DS01 토큰/공통 컴포넌트; 명시 요청/검토·접수/실패/부분 결과·복구",
+      "fallback": "기능 텍스트·동등 조작",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.time",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "시각",
+      "components": [
+        "H.status",
+        "A.progress",
+        "N.report"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.place",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "장소/현재 위치",
+      "components": [
+        "M.map",
+        "L.place"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.route",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "경로/이동",
+      "components": [
+        "M.route",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.inventory",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "가방/물품",
+      "components": [
+        "P.grid",
+        "I.grid"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.person",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "인물/접촉",
+      "components": [
+        "E.actor",
+        "C.people",
+        "C.contact"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.needs",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "개인 필요/부담",
+      "components": [
+        "K.state",
+        "K.ability",
+        "H.status"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.water",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "수분/물",
+      "components": [
+        "I.food",
+        "K.state"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.food",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "식량",
+      "components": [
+        "I.food",
+        "K.state"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.energy",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "전원/잔량",
+      "components": [
+        "I.energy",
+        "N.device"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.health",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "건강/지원",
+      "components": [
+        "K.health",
+        "I.care",
+        "C.care"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.observation",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "직접 관측",
+      "components": [
+        "L.scene",
+        "N.report"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.report",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "전언/받은 기록",
+      "components": [
+        "N.report",
+        "N.history"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.correction",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "정정/비교",
+      "components": [
+        "N.compare",
+        "T.compare"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.unknown",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "미확인",
+      "components": [
+        "W.debrief",
+        "N.report"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.selected",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "선택",
+      "components": [
+        "T.nav",
+        "P.grid"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.draft",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "초안",
+      "components": [
+        "A.intent",
+        "I.grid"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.reserved",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "예약",
+      "components": [
+        "I.transfer",
+        "I.grid"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.accepted",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "접수/대기",
+      "components": [
+        "A.receipt",
+        "A.progress"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.complete",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "실제 완료",
+      "components": [
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.interrupted",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "중단/실패",
+      "components": [
+        "A.receipt",
+        "F.recovery"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.warning",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "중요 확인",
+      "components": [
+        "F.confirm"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.settings",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "설정/접근성",
+      "components": [
+        "X.settings",
+        "T.expression"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.save",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "저장/복원",
+      "components": [
+        "X.save"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.help",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "도움/정보",
+      "components": [
+        "T.help",
+        "X.support"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.audio",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "음량/무음",
+      "components": [
+        "X.settings",
+        "N.device"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "icon.retry",
+      "family": "VIS-08",
+      "mode": "common_master",
+      "priority": "common_candidate",
+      "label": "새 회차",
+      "components": [
+        "W.retry",
+        "E.run"
+      ],
+      "source": {
+        "designGuide": "292 §10.6/10.7"
+      },
+      "dependency": "실제 의미/사용 자리 선택",
+      "rule": "24×24 SVG viewBox 후보, 2단위 stroke; 상태는 텍스트와 형태 병기",
+      "fallback": "명시 문구/접근 가능한 이름",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "presentation.entry",
+      "family": "VIS-09",
+      "mode": "reuse_rule",
+      "priority": "conditional",
+      "label": "회차 선택·시작의 정서",
+      "components": [
+        "E.scenario",
+        "E.run"
+      ],
+      "source": {
+        "designGuide": "292 §10.2/10.4"
+      },
+      "dependency": "승인된 장면/인물·실제 기록",
+      "rule": "기존 승인 장소/인물 자산과 명시 모드 사용, 별도 제목 삽화는 필요할 때",
+      "fallback": "기록과 문구",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "presentation.relationship",
+      "family": "VIS-09",
+      "mode": "reuse_rule",
+      "priority": "conditional",
+      "label": "관계·상실·회복",
+      "components": [
+        "C.people",
+        "C.contact",
+        "W.debrief"
+      ],
+      "source": {
+        "designGuide": "292 §10.2/10.4"
+      },
+      "dependency": "승인된 장면/인물·실제 기록",
+      "rule": "같은 identity/장소와 실제 확인된 관계/결과 기록; 행방 미확인≠사망",
+      "fallback": "기록과 문구",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "presentation.end",
+      "family": "VIS-09",
+      "mode": "reuse_rule",
+      "priority": "conditional",
+      "label": "종료·복기 배경",
+      "components": [
+        "W.end",
+        "W.debrief"
+      ],
+      "source": {
+        "designGuide": "292 §10.2/10.4"
+      },
+      "dependency": "승인된 장면/인물·실제 기록",
+      "rule": "기존 장소/인물 재사용 또는 중립 배경; 종료 유형별 전용 그림 강제 없음",
+      "fallback": "기록과 문구",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "motion.selection",
+      "family": "VIS-10",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "선택·상세 전환",
+      "components": [
+        "T.nav",
+        "T.compare",
+        "A.intent"
+      ],
+      "source": {
+        "designGuide": "292 §10.6"
+      },
+      "dependency": "실제 지원 UI·표현 설정",
+      "rule": "120~180ms 후보, 입력 차단/작중 시간 없음",
+      "fallback": "정지/명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "motion.result",
+      "family": "VIS-10",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "상태/실제 결과 전환",
+      "components": [
+        "A.progress",
+        "A.receipt",
+        "K.psych"
+      ],
+      "source": {
+        "designGuide": "292 §10.6"
+      },
+      "dependency": "실제 지원 UI·표현 설정",
+      "rule": "180~250ms 후보, 실제 결과 없으면 강조 없음",
+      "fallback": "정지/명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "motion.reduced",
+      "family": "VIS-10",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "모션 감소/정지",
+      "components": [
+        "X.settings",
+        "T.expression",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.6"
+      },
+      "dependency": "실제 지원 UI·표현 설정",
+      "rule": "0ms 동등 표현, 세계/정보/보상 동일",
+      "fallback": "정지/명시 상태",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "amb.room",
+      "family": "AUD-01",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실내 기본 환경음",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "선정 장소/허용 음향 상태",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; loop 후보; 실제로 들리는 실내의 조용한 공통 환경",
+      "fallback": "무음+필요한 캡션",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "amb.outside",
+      "family": "AUD-01",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "생활권 실외",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "선정 장소/허용 음향 상태",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; loop 후보; 실제 공개된 장소/외부 환경, 미관측 사건 금지",
+      "fallback": "무음+필요한 캡션",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "amb.wind",
+      "family": "AUD-01",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "바람",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "선정 장소/허용 음향 상태",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; loop 후보; 허용된 청각 환경과 호환 공간감",
+      "fallback": "무음+필요한 캡션",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "amb.rain",
+      "family": "AUD-01",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "비",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "선정 장소/허용 음향 상태",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; loop 후보; 현재 들리는 비/실내외 차폐, 실제 잔류 상태와 분리",
+      "fallback": "무음+필요한 캡션",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "amb.device",
+      "family": "AUD-01",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "시설·기기의 작동",
+      "components": [
+        "L.scene",
+        "L.environment",
+        "M.travel"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "선정 장소/허용 음향 상태",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; loop 후보; 실제 공개된 작동/수신기와 전원 상태, 기능 회복 단정 금지",
+      "fallback": "무음+필요한 캡션",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.move",
+      "family": "AUD-02",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실제 이동",
+      "components": [
+        "M.travel",
+        "A.progress",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 실제 이동 단계만; 경로 조회와 구분",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.transfer",
+      "family": "AUD-02",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실제 물품 이전",
+      "components": [
+        "I.transfer",
+        "A.receipt",
+        "C.trade"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 동일 source/destination receipt 1회, 예약/초안은 아님",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.drink",
+      "family": "AUD-02",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실제 섭취·물",
+      "components": [
+        "I.food",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 해당 목적/실제 섭취 승인 후만",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.eat",
+      "family": "AUD-02",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실제 섭취·식량",
+      "components": [
+        "I.food",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 섭취량/효과가 실제 승인될 때",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.equip",
+      "family": "AUD-02",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실제 착용/장비 사용",
+      "components": [
+        "I.wear",
+        "I.energy",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 실제 선택된 장비 단계·권위 결과, 미시 조작 반복 금지",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.rest",
+      "family": "AUD-02",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "실제 휴식/작업",
+      "components": [
+        "K.rest",
+        "A.progress",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 실제 진행/결과와 구분. 휴식 성공 자동 표현 금지",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "sfx.contact",
+      "family": "AUD-02",
+      "mode": "reuse_rule",
+      "priority": "conditional",
+      "label": "실제 인계/작업 완료",
+      "components": [
+        "C.trade",
+        "C.contact",
+        "I.purpose",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "해당 행동의 실제 승인/권위 stage 또는 receipt",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 같은 실제 인계는 transfer cue 재사용 가능",
+      "fallback": "텍스트/실제 결과",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui-sound.select",
+      "family": "AUD-03",
+      "mode": "cue_master",
+      "priority": "common_candidate",
+      "label": "조회·선택 UI",
+      "components": [
+        "T.nav",
+        "A.intent"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "승인 UI/결과 표현, 필요한 경우만",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 중립·선택적 입력 확인, 실제 성공 아님; 중요 정보는 캡션/텍스트",
+      "fallback": "무음+텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui-sound.review",
+      "family": "AUD-03",
+      "mode": "cue_master",
+      "priority": "common_candidate",
+      "label": "검토·취소 UI",
+      "components": [
+        "F.confirm",
+        "A.intent"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "승인 UI/결과 표현, 필요한 경우만",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 미확정 취소와 실행 중단 구분; 중요 정보는 캡션/텍스트",
+      "fallback": "무음+텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui-sound.admit",
+      "family": "AUD-03",
+      "mode": "cue_master",
+      "priority": "common_candidate",
+      "label": "접수·대기",
+      "components": [
+        "A.progress",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "승인 UI/결과 표현, 필요한 경우만",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 접수=완료 금지; 중요 정보는 캡션/텍스트",
+      "fallback": "무음+텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui-sound.reject",
+      "family": "AUD-03",
+      "mode": "cue_master",
+      "priority": "common_candidate",
+      "label": "접수 거절/기술 오류",
+      "components": [
+        "F.recovery",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "승인 UI/결과 표현, 필요한 경우만",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 실제 시도 실패와 구별; 중요 정보는 캡션/텍스트",
+      "fallback": "무음+텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui-sound.complete",
+      "family": "AUD-03",
+      "mode": "cue_master",
+      "priority": "common_candidate",
+      "label": "확정 완료",
+      "components": [
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "승인 UI/결과 표현, 필요한 경우만",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 실제 receipt에 한해 1회, 재조회 반복 금지; 중요 정보는 캡션/텍스트",
+      "fallback": "무음+텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "ui-sound.received",
+      "family": "AUD-03",
+      "mode": "cue_master",
+      "priority": "common_candidate",
+      "label": "실제 정보 수신",
+      "components": [
+        "N.report",
+        "N.device"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "승인 UI/결과 표현, 필요한 경우만",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 실제로 수신한 정보만; 중요 정보는 캡션/텍스트",
+      "fallback": "무음+텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "music.neutral",
+      "family": "AUD-04",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "중립 섹션",
+      "components": [
+        "E.run",
+        "L.scene",
+        "K.psych",
+        "W.end",
+        "W.debrief"
+      ],
+      "source": {
+        "designGuide": "292 §10.8"
+      },
+      "dependency": "공통 테마/작곡·정서 전환 선택",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 72 BPM/4/4·8/16마디 작업 후보, 공통 모티프, 여백·절제",
+      "fallback": "무음/환경음",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "music.tension",
+      "family": "AUD-04",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "긴장 섹션",
+      "components": [
+        "E.run",
+        "L.scene",
+        "K.psych",
+        "W.end",
+        "W.debrief"
+      ],
+      "source": {
+        "designGuide": "292 §10.8"
+      },
+      "dependency": "공통 테마/작곡·정서 전환 선택",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 72 BPM/4/4·8/16마디 작업 후보, 같은 모티프·제한 밀도/저음 변화, 공개 주관 상태",
+      "fallback": "무음/환경음",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "music.relief",
+      "family": "AUD-04",
+      "mode": "cue_master",
+      "priority": "conditional",
+      "label": "회복 섹션",
+      "components": [
+        "E.run",
+        "L.scene",
+        "K.psych",
+        "W.end",
+        "W.debrief"
+      ],
+      "source": {
+        "designGuide": "292 §10.8"
+      },
+      "dependency": "공통 테마/작곡·정서 전환 선택",
+      "rule": "§10.8/10.9: 48kHz/24bit PCM master candidate, cue/loop metadata; engine output pending; 72 BPM/4/4·8/16마디 작업 후보, 같은 모티프·완만한 화음/음역 개방, 실제 회복 과장 금지",
+      "fallback": "무음/환경음",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "music.entry-end",
+      "family": "AUD-04",
+      "mode": "reuse_rule",
+      "priority": "conditional",
+      "label": "시작·종료 음악",
+      "components": [
+        "E.run",
+        "E.scenario",
+        "W.end",
+        "W.debrief"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "실제 승인된 시작/종료와 음악 모드",
+      "rule": "중립/낮은 변주/무음 우선, 사망/포기의 승리음 금지; 별도 곡은 명시 필요 시",
+      "fallback": "무음",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "music.silence",
+      "family": "AUD-04",
+      "mode": "style_rule",
+      "priority": "common_candidate",
+      "label": "음악 휴지기·전환",
+      "components": [
+        "L.scene",
+        "K.psych",
+        "X.settings",
+        "T.expression"
+      ],
+      "source": {
+        "designGuide": "292 §10.8/10.9"
+      },
+      "dependency": "음악 설정·허용 공개 상태",
+      "rule": "1~2초 fade 후보, pause/재시작과 실제 행동 분리, 숨은 사실로 곡 변경 금지",
+      "fallback": "무음",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "voice.dialogue",
+      "family": "AUD-05",
+      "mode": "deferred_template",
+      "priority": "later_selection",
+      "label": "대사/낭독·방송 음성",
+      "components": [
+        "C.contact",
+        "N.device",
+        "N.report",
+        "X.settings"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "실제 음성/TTS 정책 및 권리 승인",
+      "rule": "텍스트 우선. 전체 NPC 녹음·미수신 방송·실존 음성 모사 기본 제외",
+      "fallback": "텍스트/캡션",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "voice.accessibility",
+      "family": "AUD-05",
+      "mode": "fallback_rule",
+      "priority": "common_candidate",
+      "label": "대체 읽기/자막",
+      "components": [
+        "C.contact",
+        "N.report",
+        "X.settings",
+        "T.expression"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "실제 선택한 접근성 지원",
+      "rule": "문자 접근 가능한 이름/캡션 유지. 낭독 엔진 미선정",
+      "fallback": "텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "text.common",
+      "family": "TXT-01",
+      "mode": "template_rule",
+      "priority": "common_candidate",
+      "label": "공통 문구·상태·도움·단위",
+      "components": [
+        "E.run",
+        "E.scenario",
+        "E.region",
+        "E.actor",
+        "E.profile",
+        "P.stock",
+        "P.grid",
+        "P.load",
+        "P.confirm",
+        "L.scene",
+        "L.place",
+        "L.shelter",
+        "L.service",
+        "L.environment",
+        "L.opportunity",
+        "M.map",
+        "M.route",
+        "M.travel",
+        "M.vehicle",
+        "K.state",
+        "K.ability",
+        "K.health",
+        "K.rest",
+        "K.psych",
+        "I.detail",
+        "I.grid",
+        "I.transfer",
+        "I.food",
+        "I.wear",
+        "I.energy",
+        "I.purpose",
+        "I.maintenance",
+        "I.salvage",
+        "I.care",
+        "I.media",
+        "N.device",
+        "N.report",
+        "N.compare",
+        "N.history",
+        "C.people",
+        "C.care",
+        "C.society",
+        "C.contact",
+        "C.trade",
+        "W.end",
+        "W.debrief",
+        "W.profile",
+        "W.retry",
+        "X.settings",
+        "X.save",
+        "X.permissions",
+        "X.support",
+        "H.status",
+        "H.goal",
+        "A.intent",
+        "A.progress",
+        "A.receipt",
+        "T.nav",
+        "T.compare",
+        "T.help",
+        "T.expression",
+        "F.recovery",
+        "F.confirm"
+      ],
+      "source": {
+        "designGuide": "292 §10.6"
+      },
+      "dependency": "기존 기능 PRD와 표시 허용 정보",
+      "rule": "UTF-8/공통 의미 템플릿, 실제 사실/출처/시각·주장/미확인 분리",
+      "fallback": "명시 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "text.contact",
+      "family": "TXT-01",
+      "mode": "template_rule",
+      "priority": "common_candidate",
+      "label": "인물 대화·시스템·인계의 문구",
+      "components": [
+        "C.contact",
+        "C.trade",
+        "C.people",
+        "N.report",
+        "A.receipt"
+      ],
+      "source": {
+        "designGuide": "292 §10.6"
+      },
+      "dependency": "283/284의 실제 지원된 응답 역할",
+      "rule": "공통 의미·템플릿, 실제 대사/동의/실제 결과 구별; LLM 품질은 별도",
+      "fallback": "작성 선택지와 기록",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "text.captions",
+      "family": "TXT-01",
+      "mode": "template_rule",
+      "priority": "common_candidate",
+      "label": "중요 음향·관측·접근성 캡션",
+      "components": [
+        "N.device",
+        "N.report",
+        "A.receipt",
+        "X.settings",
+        "T.expression"
+      ],
+      "source": {
+        "designGuide": "292 §10.9"
+      },
+      "dependency": "실제 허용된 cue/record",
+      "rule": "같은 사실의 캡션, 무음/대체 표현, 미관측 정보 금지",
+      "fallback": "명시 텍스트",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    },
+    {
+      "planningId": "text.debrief",
+      "family": "TXT-01",
+      "mode": "template_rule",
+      "priority": "common_candidate",
+      "label": "종료·복기·원인/질문/재도전",
+      "components": [
+        "W.end",
+        "W.debrief",
+        "W.profile",
+        "W.retry"
+      ],
+      "source": {
+        "designGuide": "292 §10.6"
+      },
+      "dependency": "215/216/289의 실제 권위 결과/공개 원인",
+      "rule": "원인/기여/미확인·질문형 힌트, 프로필과 실제 회차 분리",
+      "fallback": "미확인 및 기록 없음",
+      "status": "candidate_not_authorized",
+      "approved": false,
+      "productionAuthorized": false,
+      "materialized": false,
+      "assetId": null,
+      "quantity": null
+    }
+  ],
+  "contextLinks": [
+    {
+      "index": 0,
+      "key": "building_form/form.large-hall",
+      "planningIds": [
+        "scene.large-common-hall"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 1,
+      "key": "building_form/form.other-unknown",
+      "planningIds": [
+        "scene.unknown"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 2,
+      "key": "building_form/form.small-shop",
+      "planningIds": [
+        "scene.small-retail"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 3,
+      "key": "building_zone/zone.dwelling",
+      "planningIds": [
+        "scene.dwelling"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 4,
+      "key": "building_zone/zone.outdoor",
+      "planningIds": [
+        "scene.outdoor"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 5,
+      "key": "building_zone/zone.public-service",
+      "planningIds": [
+        "scene.transit-public"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 6,
+      "key": "building_zone/zone.retail",
+      "planningIds": [
+        "scene.small-retail"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 7,
+      "key": "building_zone/zone.shared-living",
+      "planningIds": [
+        "scene.shared-common"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 8,
+      "key": "facility/facility.community",
+      "planningIds": [
+        "scene.shared-common"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 9,
+      "key": "facility/facility.convenience",
+      "planningIds": [
+        "scene.small-retail"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 10,
+      "key": "facility/facility.home",
+      "planningIds": [
+        "scene.dwelling"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 11,
+      "key": "facility/facility.rail-station",
+      "planningIds": [
+        "scene.transit-public"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 12,
+      "key": "facility/facility.shelter",
+      "planningIds": [
+        "scene.shared-common",
+        "scene.large-common-hall"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 13,
+      "key": "facility/facility.sports",
+      "planningIds": [
+        "scene.large-common-hall"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    },
+    {
+      "index": 14,
+      "key": "building_zone/zone.common",
+      "planningIds": [
+        "scene.shared-common",
+        "scene.large-common-hall"
+      ],
+      "meaning": "context candidate mapping only; actual place/scene selection pending"
+    }
+  ],
+  "componentCoverage": [
+    {
+      "componentId": "E.run",
+      "workspace": "E",
+      "planningIds": [
+        "ui.shell",
+        "icon.retry",
+        "presentation.entry",
+        "music.neutral",
+        "music.tension",
+        "music.relief",
+        "music.entry-end",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "E.scenario",
+      "workspace": "E",
+      "planningIds": [
+        "ui.shell",
+        "presentation.entry",
+        "music.entry-end",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "E.region",
+      "workspace": "E",
+      "planningIds": [
+        "map.base",
+        "map.knowledge",
+        "map.position",
+        "map.route",
+        "map.legend",
+        "ui.shell",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "E.actor",
+      "workspace": "E",
+      "planningIds": [
+        "actor.identity",
+        "actor.crop",
+        "actor.generic",
+        "ui.shell",
+        "icon.person",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "E.profile",
+      "workspace": "E",
+      "planningIds": [
+        "ui.shell",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "P.stock",
+      "workspace": "P",
+      "planningIds": [
+        "item.water-pack",
+        "item.ration",
+        "item.blanket",
+        "item.radio",
+        "item.flashlight",
+        "item.gloves",
+        "item.mat",
+        "item.aid-kit",
+        "item.daypack",
+        "item.battery-a",
+        "item.reusable-bottle",
+        "item.other",
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "P.grid",
+      "workspace": "P",
+      "planningIds": [
+        "item.water-pack",
+        "item.ration",
+        "item.blanket",
+        "item.daypack",
+        "item.reusable-bottle",
+        "item.exports",
+        "ui.prepare",
+        "icon.inventory",
+        "icon.selected",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "P.load",
+      "workspace": "P",
+      "planningIds": [
+        "actor.full-body",
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "item.daypack",
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "P.confirm",
+      "workspace": "P",
+      "planningIds": [
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "L.scene",
+      "workspace": "L",
+      "planningIds": [
+        "scene.dwelling",
+        "scene.shared-common",
+        "scene.small-retail",
+        "scene.large-common-hall",
+        "scene.transit-public",
+        "scene.outdoor",
+        "scene.unknown",
+        "variant.light-day",
+        "variant.light-dusk-night",
+        "variant.light-power",
+        "variant.weather",
+        "variant.residue",
+        "variant.condition",
+        "variant.prop",
+        "variant.actor",
+        "scene.additional-role",
+        "actor.full-body",
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "item.exports",
+        "ui.place",
+        "icon.observation",
+        "amb.room",
+        "amb.outside",
+        "amb.wind",
+        "amb.rain",
+        "amb.device",
+        "music.neutral",
+        "music.tension",
+        "music.relief",
+        "music.silence",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "L.place",
+      "workspace": "L",
+      "planningIds": [
+        "scene.dwelling",
+        "scene.shared-common",
+        "scene.small-retail",
+        "scene.large-common-hall",
+        "scene.transit-public",
+        "scene.outdoor",
+        "scene.unknown",
+        "variant.light-day",
+        "variant.light-dusk-night",
+        "variant.light-power",
+        "variant.weather",
+        "variant.residue",
+        "variant.condition",
+        "variant.prop",
+        "variant.actor",
+        "scene.additional-role",
+        "marker.home",
+        "marker.retail",
+        "marker.community",
+        "marker.transit",
+        "marker.support",
+        "marker.other-service",
+        "marker.vehicle",
+        "ui.place",
+        "icon.place",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "L.shelter",
+      "workspace": "L",
+      "planningIds": [
+        "scene.dwelling",
+        "scene.shared-common",
+        "scene.small-retail",
+        "scene.large-common-hall",
+        "scene.transit-public",
+        "scene.outdoor",
+        "item.mat",
+        "ui.place",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "L.service",
+      "workspace": "L",
+      "planningIds": [
+        "scene.dwelling",
+        "scene.shared-common",
+        "scene.small-retail",
+        "scene.large-common-hall",
+        "scene.transit-public",
+        "scene.outdoor",
+        "variant.light-day",
+        "variant.light-dusk-night",
+        "variant.light-power",
+        "variant.weather",
+        "variant.residue",
+        "variant.condition",
+        "variant.prop",
+        "variant.actor",
+        "scene.additional-role",
+        "marker.home",
+        "marker.retail",
+        "marker.community",
+        "marker.transit",
+        "marker.support",
+        "marker.other-service",
+        "marker.vehicle",
+        "ui.place",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "L.environment",
+      "workspace": "L",
+      "planningIds": [
+        "scene.dwelling",
+        "scene.shared-common",
+        "scene.small-retail",
+        "scene.large-common-hall",
+        "scene.transit-public",
+        "scene.outdoor",
+        "scene.unknown",
+        "variant.light-day",
+        "variant.light-dusk-night",
+        "variant.light-power",
+        "variant.weather",
+        "variant.residue",
+        "variant.condition",
+        "variant.prop",
+        "variant.actor",
+        "item.flashlight",
+        "ui.place",
+        "amb.room",
+        "amb.outside",
+        "amb.wind",
+        "amb.rain",
+        "amb.device",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "L.opportunity",
+      "workspace": "L",
+      "planningIds": [
+        "scene.additional-role",
+        "ui.place",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "M.map",
+      "workspace": "M",
+      "planningIds": [
+        "marker.home",
+        "marker.retail",
+        "marker.community",
+        "marker.transit",
+        "marker.support",
+        "marker.other-service",
+        "marker.vehicle",
+        "map.base",
+        "map.knowledge",
+        "map.position",
+        "map.route",
+        "map.legend",
+        "ui.place",
+        "icon.place",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "M.route",
+      "workspace": "M",
+      "planningIds": [
+        "map.base",
+        "map.knowledge",
+        "map.position",
+        "map.route",
+        "map.legend",
+        "ui.place",
+        "icon.route",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "M.travel",
+      "workspace": "M",
+      "planningIds": [
+        "map.base",
+        "map.knowledge",
+        "map.position",
+        "map.route",
+        "map.legend",
+        "ui.place",
+        "icon.route",
+        "amb.room",
+        "amb.outside",
+        "amb.wind",
+        "amb.rain",
+        "amb.device",
+        "sfx.move",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "M.vehicle",
+      "workspace": "M",
+      "planningIds": [
+        "marker.home",
+        "marker.retail",
+        "marker.community",
+        "marker.transit",
+        "marker.support",
+        "marker.other-service",
+        "marker.vehicle",
+        "ui.place",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "K.state",
+      "workspace": "K",
+      "planningIds": [
+        "actor.identity",
+        "actor.crop",
+        "actor.full-body",
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "ui.person",
+        "icon.needs",
+        "icon.water",
+        "icon.food",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "K.ability",
+      "workspace": "K",
+      "planningIds": [
+        "actor.full-body",
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "ui.person",
+        "icon.needs",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "K.health",
+      "workspace": "K",
+      "planningIds": [
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "ui.person",
+        "icon.health",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "K.rest",
+      "workspace": "K",
+      "planningIds": [
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "item.blanket",
+        "item.gloves",
+        "item.mat",
+        "ui.person",
+        "sfx.rest",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "K.psych",
+      "workspace": "K",
+      "planningIds": [
+        "ui.person",
+        "motion.result",
+        "music.neutral",
+        "music.tension",
+        "music.relief",
+        "music.silence",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.detail",
+      "workspace": "I",
+      "planningIds": [
+        "item.water-pack",
+        "item.ration",
+        "item.blanket",
+        "item.radio",
+        "item.flashlight",
+        "item.gloves",
+        "item.mat",
+        "item.aid-kit",
+        "item.daypack",
+        "item.battery-a",
+        "item.reusable-bottle",
+        "item.shears",
+        "item.dressing",
+        "item.other",
+        "item.exports",
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.grid",
+      "workspace": "I",
+      "planningIds": [
+        "item.water-pack",
+        "item.ration",
+        "item.blanket",
+        "item.radio",
+        "item.flashlight",
+        "item.gloves",
+        "item.mat",
+        "item.aid-kit",
+        "item.daypack",
+        "item.battery-a",
+        "item.reusable-bottle",
+        "item.shears",
+        "item.dressing",
+        "item.other",
+        "item.exports",
+        "ui.prepare",
+        "icon.inventory",
+        "icon.draft",
+        "icon.reserved",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.transfer",
+      "workspace": "I",
+      "planningIds": [
+        "item.water-pack",
+        "item.reusable-bottle",
+        "ui.prepare",
+        "icon.reserved",
+        "sfx.transfer",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.food",
+      "workspace": "I",
+      "planningIds": [
+        "item.water-pack",
+        "item.ration",
+        "item.reusable-bottle",
+        "ui.prepare",
+        "icon.water",
+        "icon.food",
+        "sfx.drink",
+        "sfx.eat",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.wear",
+      "workspace": "I",
+      "planningIds": [
+        "actor.full-body",
+        "actor.wear",
+        "actor.load",
+        "actor.rest",
+        "actor.wear-traces",
+        "item.gloves",
+        "item.daypack",
+        "item.exports",
+        "ui.prepare",
+        "sfx.equip",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.energy",
+      "workspace": "I",
+      "planningIds": [
+        "item.radio",
+        "item.flashlight",
+        "item.battery-a",
+        "ui.prepare",
+        "icon.energy",
+        "sfx.equip",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.purpose",
+      "workspace": "I",
+      "planningIds": [
+        "item.other",
+        "ui.prepare",
+        "sfx.contact",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.maintenance",
+      "workspace": "I",
+      "planningIds": [
+        "item.other",
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.salvage",
+      "workspace": "I",
+      "planningIds": [
+        "item.other",
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.care",
+      "workspace": "I",
+      "planningIds": [
+        "item.aid-kit",
+        "item.shears",
+        "item.dressing",
+        "ui.prepare",
+        "icon.health",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "I.media",
+      "workspace": "I",
+      "planningIds": [
+        "item.other",
+        "ui.prepare",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "N.device",
+      "workspace": "N",
+      "planningIds": [
+        "item.radio",
+        "ui.information",
+        "icon.energy",
+        "icon.audio",
+        "ui-sound.received",
+        "voice.dialogue",
+        "text.common",
+        "text.captions"
+      ]
+    },
+    {
+      "componentId": "N.report",
+      "workspace": "N",
+      "planningIds": [
+        "actor.identity",
+        "actor.crop",
+        "actor.generic",
+        "ui.information",
+        "icon.time",
+        "icon.observation",
+        "icon.report",
+        "icon.unknown",
+        "ui-sound.received",
+        "voice.dialogue",
+        "voice.accessibility",
+        "text.common",
+        "text.contact",
+        "text.captions"
+      ]
+    },
+    {
+      "componentId": "N.compare",
+      "workspace": "N",
+      "planningIds": [
+        "ui.information",
+        "icon.correction",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "N.history",
+      "workspace": "N",
+      "planningIds": [
+        "ui.information",
+        "icon.report",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "C.people",
+      "workspace": "C",
+      "planningIds": [
+        "actor.identity",
+        "actor.crop",
+        "actor.generic",
+        "ui.person",
+        "icon.person",
+        "presentation.relationship",
+        "text.common",
+        "text.contact"
+      ]
+    },
+    {
+      "componentId": "C.care",
+      "workspace": "C",
+      "planningIds": [
+        "item.aid-kit",
+        "ui.person",
+        "icon.health",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "C.society",
+      "workspace": "C",
+      "planningIds": [
+        "actor.generic",
+        "ui.person",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "C.contact",
+      "workspace": "C",
+      "planningIds": [
+        "actor.identity",
+        "actor.crop",
+        "ui.person",
+        "icon.person",
+        "presentation.relationship",
+        "sfx.contact",
+        "voice.dialogue",
+        "voice.accessibility",
+        "text.common",
+        "text.contact"
+      ]
+    },
+    {
+      "componentId": "C.trade",
+      "workspace": "C",
+      "planningIds": [
+        "ui.person",
+        "sfx.transfer",
+        "sfx.contact",
+        "text.common",
+        "text.contact"
+      ]
+    },
+    {
+      "componentId": "W.end",
+      "workspace": "W",
+      "planningIds": [
+        "ui.end",
+        "presentation.end",
+        "music.neutral",
+        "music.tension",
+        "music.relief",
+        "music.entry-end",
+        "text.common",
+        "text.debrief"
+      ]
+    },
+    {
+      "componentId": "W.debrief",
+      "workspace": "W",
+      "planningIds": [
+        "ui.end",
+        "icon.unknown",
+        "presentation.relationship",
+        "presentation.end",
+        "music.neutral",
+        "music.tension",
+        "music.relief",
+        "music.entry-end",
+        "text.common",
+        "text.debrief"
+      ]
+    },
+    {
+      "componentId": "W.profile",
+      "workspace": "W",
+      "planningIds": [
+        "ui.end",
+        "text.common",
+        "text.debrief"
+      ]
+    },
+    {
+      "componentId": "W.retry",
+      "workspace": "W",
+      "planningIds": [
+        "ui.end",
+        "icon.retry",
+        "text.common",
+        "text.debrief"
+      ]
+    },
+    {
+      "componentId": "X.settings",
+      "workspace": "X",
+      "planningIds": [
+        "ui.settings",
+        "icon.settings",
+        "icon.audio",
+        "motion.reduced",
+        "music.silence",
+        "voice.dialogue",
+        "voice.accessibility",
+        "text.common",
+        "text.captions"
+      ]
+    },
+    {
+      "componentId": "X.save",
+      "workspace": "X",
+      "planningIds": [
+        "ui.settings",
+        "icon.save",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "X.permissions",
+      "workspace": "X",
+      "planningIds": [
+        "ui.settings",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "X.support",
+      "workspace": "X",
+      "planningIds": [
+        "ui.settings",
+        "icon.help",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "H.status",
+      "workspace": "H",
+      "planningIds": [
+        "ui.shell",
+        "icon.time",
+        "icon.needs",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "H.goal",
+      "workspace": "H",
+      "planningIds": [
+        "ui.shell",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "A.intent",
+      "workspace": "A",
+      "planningIds": [
+        "ui.intent",
+        "icon.draft",
+        "motion.selection",
+        "ui-sound.select",
+        "ui-sound.review",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "A.progress",
+      "workspace": "A",
+      "planningIds": [
+        "ui.intent",
+        "icon.time",
+        "icon.accepted",
+        "motion.result",
+        "sfx.move",
+        "sfx.rest",
+        "ui-sound.admit",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "A.receipt",
+      "workspace": "A",
+      "planningIds": [
+        "ui.intent",
+        "icon.accepted",
+        "icon.complete",
+        "icon.interrupted",
+        "motion.result",
+        "motion.reduced",
+        "sfx.move",
+        "sfx.transfer",
+        "sfx.drink",
+        "sfx.eat",
+        "sfx.equip",
+        "sfx.rest",
+        "sfx.contact",
+        "ui-sound.admit",
+        "ui-sound.reject",
+        "ui-sound.complete",
+        "text.common",
+        "text.contact",
+        "text.captions"
+      ]
+    },
+    {
+      "componentId": "T.nav",
+      "workspace": "T",
+      "planningIds": [
+        "ui.shell",
+        "icon.selected",
+        "motion.selection",
+        "ui-sound.select",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "T.compare",
+      "workspace": "T",
+      "planningIds": [
+        "ui.information",
+        "icon.correction",
+        "motion.selection",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "T.help",
+      "workspace": "T",
+      "planningIds": [
+        "ui.shell",
+        "icon.help",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "T.expression",
+      "workspace": "T",
+      "planningIds": [
+        "ui.settings",
+        "icon.settings",
+        "motion.reduced",
+        "music.silence",
+        "voice.accessibility",
+        "text.common",
+        "text.captions"
+      ]
+    },
+    {
+      "componentId": "F.recovery",
+      "workspace": "F",
+      "planningIds": [
+        "ui.intent",
+        "icon.interrupted",
+        "ui-sound.reject",
+        "text.common"
+      ]
+    },
+    {
+      "componentId": "F.confirm",
+      "workspace": "F",
+      "planningIds": [
+        "ui.intent",
+        "icon.warning",
+        "ui-sound.review",
+        "text.common"
+      ]
+    }
+  ],
+  "catalogueCoverage": {
+    "canonicalCount": 443,
+    "directConfigDefinitionKeys": [
+      "item_variant/bottled-water.500ml",
+      "item_variant/ready-food.dry-ration",
+      "item_variant/bedding.blanket",
+      "item_variant/receiver.radio",
+      "item_variant/light.flashlight",
+      "item_variant/accessory.gloves",
+      "item_variant/bedding.mat",
+      "item_variant/aid-kit.basic",
+      "item_variant/carry-bag.daypack",
+      "item_variant/battery.a",
+      "item_variant/water-container.bottle",
+      "item_variant/first-aid-tool.shears",
+      "item_variant/dressing.roll"
+    ],
+    "remainingCount": 430,
+    "remainingDispositionByKind": {
+      "building_form": 18,
+      "building_zone": 17,
+      "distribution_profile": 12,
+      "facility": 55,
+      "facility_assembly": 7,
+      "facility_group": 6,
+      "item_category": 12,
+      "item_component": 1,
+      "item_family": 55,
+      "item_variant": 172,
+      "mobility_service": 8,
+      "powertrain": 9,
+      "vehicle_body": 19,
+      "vehicle_variant": 39
+    },
+    "remainingByDisposition": {
+      "background_only": 7,
+      "core_context_review": 64,
+      "defer_conditional": 88,
+      "reference_only": 145,
+      "core_representation_review": 88,
+      "excluded_D24": 3,
+      "narrow_conditional_review": 7,
+      "output_only_review": 2,
+      "core_configuration_review": 24,
+      "layout_review_propulsion_deferred": 2
+    },
+    "remainingSetRule": "U225 /staticRows excluding directConfigDefinitionKeys, preserve every original disposition. No direct asset assignment or quantity inferred for remaining definitions; shared context roles may reference a subset.",
+    "unregisteredOrAuxiliary": "separate U225 services/proposals/tasks/techniques retained; not production IDs"
+  },
+  "validation": {
+    "checks": [
+      {
+        "id": "AL01",
+        "pass": true,
+        "detail": "unique planning IDs and valid component refs"
+      },
+      {
+        "id": "AL02",
+        "pass": true,
+        "detail": "16 existing production responsibility families retained"
+      },
+      {
+        "id": "AL03",
+        "pass": true,
+        "detail": "63 components / 14 responsibilities have presentation mapping; 359 unchanged"
+      },
+      {
+        "id": "AL04",
+        "pass": true,
+        "detail": "exact 13 comparison config identity + original pointer"
+      },
+      {
+        "id": "AL05",
+        "pass": true,
+        "detail": "13 configurations/23 operations remain inactive"
+      },
+      {
+        "id": "AL06",
+        "pass": true,
+        "detail": "443 canonical: 13 directly mapped comparison, 430 retained without direct production assignment"
+      },
+      {
+        "id": "AL07",
+        "pass": true,
+        "detail": "all 15 original context rows link to scene candidate or neutral fallback"
+      },
+      {
+        "id": "AL08",
+        "pass": true,
+        "detail": "six original support bundles cover 13 configs"
+      },
+      {
+        "id": "AL09",
+        "pass": true,
+        "detail": "no approved assets, files or production counts; explicit dependency/fallback"
+      },
+      {
+        "id": "AL10",
+        "pass": true,
+        "detail": "5 source blob pins current base tree"
+      },
+      {
+        "id": "AL11",
+        "pass": true,
+        "detail": "3 musical roles + silence; voice deferred; no tracks generated"
+      }
+    ],
+    "scope": "actual JSON ID/pointer/count/metadata comparison; no image/audio/engine/runtime/rights/user testing"
+  }
+}
