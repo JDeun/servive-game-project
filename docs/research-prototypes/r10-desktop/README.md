@@ -19,6 +19,8 @@ Windows/macOS · A+Balanced/UI-A 임시 기준 · [현행 프로젝트 기준](.
 
 ## 공통 검토
 
+[공통 디자인 시스템 후보292](../../292-current-design-system.md) · [DS01 표본](../r11-style-tiles/design-system.html). 8개 공통 계열과 X/W의 CSS 편차를 확인했으며 최종 UI/ART 선정 전에는 독립 HTML 원본을 유지한다.
+
 원본 모형/작성 자료와 실제 제품의 동작을 구별한다. 읽기/비교/미확정 취소는 세계 결과를 바꾸지 않으며 실제 실행은 명시 요청과 receipt로 확인한다. 비공개 상태·미지원 저장·기기/권한·LLM을 성공한 것처럼 표현하지 않는다. 별도 연구 초기화는 게임 내부 복원/되감기가 아니다.
 
 [269 디자인 비교](../../269-r11-design-direction-comparison-and-evaluation-plan.md) · [스타일 비교판](../r11-style-tiles/README.md) · [원본 와이어프레임](../r10-wireframe/index.html) · [279 대화 계약](../../279-r10-llm-dialogue-handoff-and-ui-contract.md) · [287 모델 채점 준비](../../287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md).
