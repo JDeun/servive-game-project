@@ -13,7 +13,7 @@
 
 **첫 범위 권고(채택 전):** [선정안300](300-first-release-scope-selection-proposal.md)은 도시 생활권 1개·고정 역사 1개·직접 조작 인물 1명과 소수 자율 NPC 안에서 준비→정보 비교→잔류/이동→유한 자원·협력/갈등→손실/회복→개인 종료·복기·최소 메타 연결을 권고한다. 첫 통합 표본과 실제 출시 인수를 구분하며, 차량·LLM·확장 돌봄·특수 과제는 개별 조건부, 여러 지역/무한 세계관의 실제 운용은 후속 권고다. 사계절·시간 진행과 기존 사용자 방향은 보존한다. [359/443/120 전수 장부](research-data/first-release-scope-selection-v0.1-2026-12-07.json)는 원래 지위와 첫 범위 권고를 분리하며 실행/제작 승인으로 사용하지 않는다.
 
-**첫 통합 작업안:** [300 §10~14](300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안)과 [구조화 제작 명세](research-data/first-integration-production-brief-v0.1-2026-12-07.json)에 서울시청 주변 기존 조사 범위·장소 역할 5개·직접 인물 1명과 자율 NPC 2명·추가 우선 역할 15개·운영 정책 9개·사용 자리 44곳을 연결했다. 실제 출시 지역·기간·개체/재고·원본/파일 수의 확정이 아니다. 원래 13개 구성에 추가할 물품 프로필 9개는 아직 exact configuration이 아니며, 실제 source object/접근·task/효과·메타 선택과 배포/권리 입력이 남아 있다.
+**첫 통합 작업안:** [300 §10~14](300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안)과 [구조화 제작 명세](research-data/first-integration-production-brief-v0.1-2026-12-07.json)에 서울시청 주변 기존 조사 범위·장소 역할 5개·직접 인물 1명과 자율 NPC 2명·추가 우선 역할 15개·운영 정책 9개·사용 자리 44곳을 연결했다. 실제 출시 지역·기간·개체/재고·원본/파일 수의 확정이 아니다. 후속 [작성 입력](research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)에서 추가9의 exact 후보·착의 관계·상자 개폐·위생 과제와 가상 달력/종료 fixture, 750mL 병 준비 구매 자격을 작성했다. 실제 source object/접근·유한 manifest·목적 시간/소모/효과·준비 가격과 배포/권리 입력은 남아 있다.
 
 참고: [D01~27 원문](03-decisions-and-open-questions.md), [헌장35](35-design-charter-and-success-criteria.md), [세계 구조146](146-fixed-macro-world-and-procedural-survival-architecture.md), [플랫폼270](270-desktop-ui-research-closure-and-platform-scope.md).
 
@@ -154,8 +154,8 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 |---|---|
 | [#13 R11](https://github.com/JDeun/servive-game-project/issues/13) | UI/ART·구조 실제 선택, 공통 디자인 시스템/생산·개별 자산 권리 및 실제 표현 검증 |
 | [#12 R10](https://github.com/JDeun/servive-game-project/issues/12) | 10개 독립 HTML 이후 전체 화면 연결·359 ID의 실제 선정/인수·실기기/사용자 검증. 독립 B 모델 실제 진단(파일·runtime·장비·토큰/종료/정확도/지연/메모리), 공통 실행/결과 reader |
-| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | [291 §5.1](291-current-data-specification.md#51-첫-통합-표본의-지원-프로필-작업안)의 기존 13개 구성+추가 물품 프로필 9개 작업안. 미정 8칸·실제 task/효과·초기 manifest·정적 적재/논리 스키마 선정·승인. 모든 미정 강제 수치화 금지 |
-| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | 선정 OSM 범위 실제 품질·region package/출처·가공·권리·위치/정보 검증. 공식 자료 일괄 취득 조건 제거, 필요한 보완만 |
+| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | [291 §5.2](291-current-data-specification.md#52-추가-9종의-정확-구성-후보와-목적-과제)의 기존13+새 exact 후보9. 원본 미정8칸은 보존하고 별도 저작 overlay8을 작성. 실제 목적 시간/소모/효과·초기 manifest·정적 적재/논리 스키마 선정·승인. 모든 미정 강제 수치화 금지 |
+| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | [221 §11](221-geographic-quality-and-region-package-scope-study.md#11-첫-통합-원천-객체-보존-확장과-취득-결과-2026-12-07)의 증거 보존 추출기. 두 실제 시도는 연결 실패·0 bytes; source object/접근·region package·품질/권리는 미검증. 공식 자료 일괄 취득 조건은 복원하지 않음 |
 | [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | T01~10 선정 범위 통합 및 실제 재현/권위·성능, P1 R6, P2 선행→P2-E 마지막→P3 별도 승인 |
 | [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | [300 §10~14](300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안)의 작업 지역/역할·정책·사용 자리 구체안 검토. 실제 역사/달력·종료·메타 선택, Windows/macOS runtime/스토어·배포/비용·생산 인수는 별도 |
 | [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | 종합 GDD/TDD·실제 인수/사용자 승인·U21 해제 판단. 전체 연구/제품 완료 아님 |

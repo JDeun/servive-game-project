@@ -293,3 +293,23 @@ OSM 기본 원천 채택에 따라 실제 지리에서 필요한 입력과 작�
 고정 입력11개와 JSON 포인터26개를 대조했다. 기존 역할·상태·권위 책임과 실제 집계의 정확 대응을 검토하고, 문서 사례4개는 모두 미실행으로 남겼다. §9의 28검사와 실제 원본 실행은 이전 증거이며 이번 사례의 실행 성공이나 실제 장소 인수로 합산하지 않는다. 실제 작중 접근 연결0·지역 패키지0, 새 카탈로그·제품 스키마·알고리즘·테스트·workflow0이다.
 
 최소 접근 책임의 정리는 이 절에서 마친다. 후속은 이 기준을 사용한 선정 OSM 지리 입력의 구성과 실제 패키지 품질·권리 검수이며, 같은 원칙을 설명하기 위한 문·출입구의 미세 모델이나 반복 집계 실험을 늘리지 않는다. OSM 기본 채택·조건부 보완, 기존 기후·카탈로그 조건, D26/D27·G06/G07/P1 R6·P2-E 마지막/P3·U21을 유지한다.
+
+## 11. 첫 통합 원천 객체 보존 확장과 취득 결과 (2026-12-07)
+
+[첫 통합 작성 입력](research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)의 `geographyAcquisition`에 기존 조사 범위의 실제 객체를 다시 취득하려는 실행 결과를 기록했다. 기존 U228은 집계만 출력하고 원본/개별 객체는 보존하지 않았다. 그 집계로 H/C/M/G/R의 source ID·좌표·마지막 접근을 만들 수 없어, [연구 커밋20536ca](https://github.com/JDeun/servive-game-project/commit/20536cabc1049fa1cf78fb7b0de718cc73f9f0c5)에 **명시 `--evidence-output` 옵션**과 stdlib helper를 추가했다.
+
+기본 집계 함수17개와 기존 native 경로의 계산은 보존했다. 선택 모드만 고정 원본의 해시 확인 뒤 확장 bbox에서 typed ID/version·좌표·필요한 범주 태그·way node 순서·공유 source node를 JSON과 manifest로 보존한다. 이름/주소/연락처·편집자 식별값과 임의 자유문자 태그는 내보내지 않는다. 원본 PBF/XML은 임시이며 개별 객체 증거 보존은 별도로 표시한다. 이는 원래 aggregate-only 계약이 이미 보존/공개를 승인했다는 주장이 아닌 이번 연구의 명시 확장이다.
+
+파생 지리 데이터에는 **© OpenStreetMap contributors / ODbL1.0**과 원천·추출 방법·코드 판본·해시를 함께 기록하도록 했다. [OSM 고지](https://www.openstreetmap.org/copyright), [ODbL1.0](https://opendatacommons.org/licenses/odbl/1-0/). 코드 전체 라이선스나 실제 제품 패키지 권리 인수는 변경하지 않는다. artifact의14일 보관은 영구 보존이 아니므로 성공 시 정확 파일과 manifest를 별도 검수/보존해야 한다.
+
+| 실제 실행 | 관측 결과 |
+|---|---|
+| [U228 run47812044169](https://github.com/JDeun/servive-game-project/actions/runs/47812044169), attempt1·2 | 같은 커밋/동결 URL·293269819 bytes·MD5/SHA256 조건. 두 시도 모두 `download_exit=7`, `bytes=0`, `source_verified=false`, `exact_source_acquisition_blocked` |
+| 기존 합성/원천 검수 | 각 시도에서 기본11·시설10·공유 노드 구조7 및 source pin7 통과 |
+| 새 helper | 합성 assert15 및 집계 불일치 거부 확인. 실제 원천 처리 성공의 증거가 아님 |
+| 원천/native/출력 | 원천 bytes·새 해시 검증·native 기존 집계 대조에 도달하지 못함. 객체 JSON/manifest·artifact 생성0 |
+| [Prototype checks](https://github.com/JDeun/servive-game-project/actions/runs/47812044160) | 기존 npm/browser 검사가 성공. 지리 원천/제품 통합 성공으로 합산하지 않음 |
+
+[Geofabrik 공식 목록](https://download.geofabrik.de/asia/south-korea/index.html)에는261201 판본이 표시됐으나 목록 조회는 해당 bytes 취득/해시 검증이 아니다. runner가 curl stderr를 별도 출력하지 않아 더 세부적인 연결 실패 원인·원천 내용 변화는 이번 로그로 확정하지 못한다. 같은 조건의 재시도1회 뒤 추가 반복을 멈췄다.
+
+현재 실제 source object·H/C/M/G/R place/last access·region package는 여전히 미작성이다. 닫힘/거절 가능한 작중 장소와 데이터 준비 공백을 혼동하지 않는다. source node 공유·좌표 근접·평면 교차·건물 접촉은 통행권·출입·운영/재고·안전의 확인이 아니다. relation 위치 미확인, bbox 밖 dependency와 현지 후보의 구별, 기존 #9/#17/#15·U21 및 실제 품질/권리 게이트를 유지한다.

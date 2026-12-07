@@ -130,7 +130,7 @@
 
 ### 5.1 첫 통합 표본의 지원 프로필 작업안
 
-[범위안300 §10~11](300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안) · [첫 통합 제작 명세](research-data/first-integration-production-brief-v0.1-2026-12-07.json). 기존 13 exact 비교 구성을 재사용 검토하고, 300의 추가 후보 19개 중 물품 profile 9개·zone 5개·clinic 1개를 우선 역할로 좁힌다. 아래 선택은 계획 권고이며 원본 정의/프로필·configuration·승인 flags를 수정하지 않는다. 22개 물품 역할 참조 중 정확 configuration이 있는 것은 기존 13개이며, 추가 9개의 `exactConfigurationId`는 아직 null이다.
+[범위안300 §10~11](300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안) · [첫 통합 제작 명세](research-data/first-integration-production-brief-v0.1-2026-12-07.json). 기존 13 exact 비교 구성을 재사용 검토하고, 300의 추가 후보 19개 중 물품 profile 9개·zone 5개·clinic 1개를 우선 역할로 좁힌다. 아래 선택은 계획 권고이며 원본 정의/프로필·configuration·승인 flags를 수정하지 않는다. 이 절은 앞선 프로필 분석 단계이며 원본 profile의 미정값을 보존한다. 후속 §5.2에서 추가9의 별도 exact 후보 ID/판본과 overlay를 작성했다. 원본 구성과 후보의 합은22개 참조이며 실제 자산 수나 실행 준비 완료 수가 아니다.
 
 | 추가 물품 profile | 원본의 질량 H값 | 원본 포장 격자 | 이번 우선 역할 |
 |---|---:|---|---|
@@ -153,7 +153,7 @@
 - **기존 13 구성의 73행:** 비교값66, 선정 표현에 불필요2, runtime 파생1, 보류 operation3, runtime 전용1. 기존 값과 지위를 그대로 보존한다.
 - **추가 9 profile의 template 필수 57칸:** 기존 초안값48, 정확 선정 필요8, runtime 전용1. 비교값이 있어도 과제 호환·실제 상태·시간/소모/효과·권리는 별도다.
 
-| 남은 정적 항목 | 이번 정책 권고와 기존 재사용 근거 | 보존할 미정 |
+| 원본의 미정 정적 항목 | 프로필 분석 단계의 재사용 근거 | 원본에 보존할 미정 |
 |---|---|---|
 | 의복 6개의 `fitClass` | [기존 필드 보충](research-data/p2-item-field-and-shared-resource-contract-v0.1-2026-12-03.json)의 각 `wear_slot_and_size_compatibility` 후보와 U213 슬롯/겹침 규칙을 재사용 | 원본 profile의 null 유지. 실제 가상 인물·의복의 크기/맞음 관계를 명시해야 하며 성별·나이·외형으로 자동 적합 판정하지 않음 |
 | 상자의 `closure` | [229](229-survival-action-abstraction-scope-correction.md)의 목적 행동 흡수: 통상 개폐는 넣기/꺼내기에 포함, 선택을 바꾸는 잠금·봉인·걸림만 별도 검수 | `profile_required`를 새 enum·무료/정상 상태로 치환하지 않음 |
@@ -162,6 +162,25 @@
 상자의 `contentsRef` 부재는 실제 인스턴스/내용물 연결의 runtime 책임이며 빈 수치칸이 아니다. 8개 정적 미정 중 6개에는 기존 스키마 보충 후보가 있고 나머지 2개에는 목적/과제 정책안을 제시했지만, 이것만으로 실행 패키지가 완성되지는 않는다.
 
 H/C/M/G/R의 시설 참조는 잠재 서비스 요구를 설명한다. 특히 `facility.distribution`의 기존 요구는 storage+parking이며 food/water 배급이 아니다. 실제 물자 공유·교환·지원은 같은 유한 원천과 NPC의 제안/동의/인계로 연결한다. 기본 도움은 요청·동의/거절·실제 물품 이전·선정 휴식 보조부터 검토하고, 가위/드레싱의 치료 효과나 비누의 사용 횟수를 가정하지 않는다. 기존 23 operation의 비승인·미지원 경계와 B04/B05/DB-01~03을 유지한다.
+
+### 5.2 추가 9종의 정확 구성 후보와 목적 과제
+
+[첫 통합 작성 입력](research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)의 `supportConfigurations`가 새 후보 ID/판본·필드 overlay·호환 관계·과제의 소유 원천이다. 기준은 `3361d7d77e0319a57f28dd86fecd779e3b214b5f`다. 9개 모두 `FI-SUPPORT-CFG-… / 0.1` exact 후보를 작성했으며 기존443 정의나 기존13 구성·profile 원문은 수정하지 않았다. 새 후보도 승인·spawn·실행·제품 준비 완료는 false다.
+
+| 작성 대상 | 이번에 채운 정확 입력 | 실제 연결에서 남은 것 |
+|---|---|---|
+| 착의6 | 가상 player-A fit profile과 정확한 의복 판본 쌍의 `fits` 관계6, 슬롯/겹침 조합 | 실제 actorId·신체 상태·자산·착용/접근/점유. 다른 NPC에 관계를 자동 상속하지 않음 |
+| 상자1 | 일상 개폐를 넣기/꺼내기에 흡수하는 정확 closure profile | 실제 내용물/위치·손상·권한, 의미 있는 잠금/봉인/걸림의 선정 과제 |
+| 비누1 | 자기 손 위생 TaskProposal의 유한 입력과 구성 참조 | 유효 사용 단위/양, 물 lot의 목적 호환·소모, 시간/효과·급배수/초기 확보 |
+| 수건1 | 자기 손 말리기 TaskProposal·정확 참여 관계, 질적 완료/다음 사용 재검수 후보 | 실제 젖음/오염·접근·시간/효과와 권위 상태 연결 |
+
+필수57칸은 **기존 저작값48 재사용 + 새 후보 overlay8 선택 + runtime 내용물 연결1**이다. 원본57칸의48/8/1 처분이나 null/profile_required를 수정한 것은 아니다. 의복의 명시 적합성은 이번 가상 표본의 저작 선택이며 신체 실측·성별/나이·같은 문자열로 추론한 결과가 아니다.
+
+손 위생의 container 역할은 기본 **`U209.configuration.water-pack-500ml.v0.1`**로 선정했다. 새 준비 구매 자격 해금 후보인750mL 병이 이 기본 목적의 유일한 전제가 되지 않게 한다. 원래500→750mL 이전 계약을500→500mL 이전이나 손 위생 실행 계약으로 확대하지 않는다. 실제 물/lot 호환·양·시간·효과와 초기 확보 경로는 여전히 별도 검수다.
+
+수건의 손 말리기는 기존 `U209-TC07`/`U210-T07`의 식품 용기 외부 닦기와 별개의 새 저작 과제다. 그 과제의1+3+1분·접촉 슬롯3개를 전용하지 않았다. 비누 `nominalAmount=1`도 사용 횟수로 바꾸지 않았다. 이번 후보의 목적 시간·유한 소모·생리/치료 효과·가격에 새 숫자를 넣지 않았다.
+
+가상 player-A·과제·관계는 기존 `Actor.profileRefs`, `CompatibilityRelation`, `TaskProposal`, `CandidateRef` 논리 책임에 연결하는 검토 입력이다. 새 권위 객체·public API·실제 world record·제품 DB 행을 생성한 것이 아니다. 장래 RunFactory/자산/과제 binding과 B04/B05의 실제 선정·검증이 필요하다.
 
 ## 6. 행동·상태·결과·UI 연계
 
@@ -202,6 +221,8 @@ H/C/M/G/R의 시설 참조는 잠재 서비스 요구를 설명한다. 특히 `f
 기존 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17), [#15 T00](https://github.com/JDeun/servive-game-project/issues/15), [#9 R07](https://github.com/JDeun/servive-game-project/issues/9), [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) 및 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md)의 권한을 유지한다. [첫 범위 선정안300 §5](300-first-release-scope-selection-proposal.md#5-13개-비교-구성에서-실제-지원-기능으로)와 [전수 범위 장부](research-data/first-release-scope-selection-v0.1-2026-12-07.json)는 기존 443 처분을 보존하면서 13 비교 구성의 실행 역할 공백·기존 후보·23 operation 경계를 연결한다. 신규 정본·필드값·승인 지원 집합이 아니다. 다음은 실제 선택된 기능의 정확 구성/모드·필수값/권리·논리 패키지 선정과 인수이며, 카탈로그 전체 반복 조사나 미정 수치 일괄 생성이 아니다.
 
 ## 9. 이번 통합의 실제 검증
+
+이 절은 초기 291 데이터 명세 통합 시점의 검증 기록이다. 아래의 원본·테스트·CI 수정0과 22개 검사/49개 pin은 그 당시 변경 범위를 가리킨다. 후속 §5.2 작성 입력의 정적 검수와 연구 추출기·workflow 변경, 두 실제 취득 시도의 결과는 [작성 입력](research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)의 `verification`·`geographyAcquisition`에 별도로 기록한다.
 
 기준 tree에서 8개 원천 JSON을 실제 조회하고 기존 구조와 교차 비교했다. 초기 key 순서 의존 비교가 동등한 JSON 값을 불일치로 보고했으므로 객체 키만 정렬해 재비교했다. 배열 순서와 값은 유지했다. 아래는 최종 검사이며 제품 런타임·native SQLite 재실행·권리·실제 사용자 검증이 아니다.
 

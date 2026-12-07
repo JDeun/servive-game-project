@@ -19,9 +19,9 @@
 
 ## 다음 작업
 
-[300 §10~14](docs/300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안)에 서울시청 주변의 기존 조사 범위를 첫 작업대상으로 제안하고, 장소 역할 5개·추가 우선 역할 15개·운영 정책 9개·화면 사용 자리 44곳을 연결했다. 기존 13개 비교 구성과 추가 물품 프로필 9개는 총 22개 물품 역할 참조이며 완성 구성/자산 수가 아니다. 상세 책임은 [데이터291 §5.1](docs/291-current-data-specification.md#51-첫-통합-표본의-지원-프로필-작업안), [TDD290 §9](docs/290-current-technical-design-specification.md#9-첫-통합-표본의-운영-정책-작업안), [디자인292 §18](docs/292-current-design-system.md#18-첫-통합-표본의-사용-자리와-제작-범위)에서 관리한다.
+[300 §10~14](docs/300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안)에 서울시청 주변의 기존 조사 범위를 첫 작업대상으로 제안하고, 장소 역할 5개·추가 우선 역할 15개·운영 정책 9개·화면 사용 자리 44곳을 연결했다. 후속 [작성 입력](docs/research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)에는 추가 9종의 정확 구성 후보와 착의 관계·위생 과제, 가상 달력/종료 fixture, 750mL 병의 준비 구매 해금 후보를 작성했다. 기존13+새 후보9=22개 구성 참조이며 실행 준비 완료 수가 아니다. 상세 책임은 [데이터291 §5.1](docs/291-current-data-specification.md#51-첫-통합-표본의-지원-프로필-작업안), [TDD290 §9](docs/290-current-technical-design-specification.md#9-첫-통합-표본의-운영-정책-작업안), [디자인292 §18](docs/292-current-design-system.md#18-첫-통합-표본의-사용-자리와-제작-범위)에서 관리한다.
 
-다음 입력은 해당 OSM 원본 객체 재취득과 실제 장소/접근 연결, 추가 프로필의 미정 8칸 및 실제 과제/효과, 첫 역사·달력·종료와 정확 메타 선택, S2 원본/변형·규격·도구/권리·비용 및 runtime 선정이다. 359 UI 요구·443 typed 정의·120 제작 역할의 원래 지위는 [기존 전수 장부](docs/research-data/first-release-scope-selection-v0.1-2026-12-07.json) 그대로다. 실제 대표 제작·제품 통합/인수 및 NPC 모델 진단은 [현행 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)와 기존 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 따른다.
+지리 증거 보존용 연구 추출기를 추가했으나 [실제 취득 CI](https://github.com/JDeun/servive-game-project/actions/runs/47812044169)는 두 시도 모두 연결 실패·0 bytes였다. 다음 입력은 고정 원천 취득과 실제 장소/접근·manifest, 목적별 유한 소모/시간/효과, 작성 fixture의 실제 대상·종료 연결과 준비 가격/예산, S2 원본/변형·규격·권리/도구·비용 및 runtime이다. 359 UI 요구·443 typed 정의·120 제작 역할의 원래 지위는 [기존 전수 장부](docs/research-data/first-release-scope-selection-v0.1-2026-12-07.json) 그대로다. 실제 대표 제작·제품 통합/인수 및 NPC 모델 진단은 [현행 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)와 기존 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 따른다.
 
 ## 기존 시제품 실행 (연구용)
 
