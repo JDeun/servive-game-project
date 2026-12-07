@@ -128,6 +128,41 @@
 
 23 operation의 `static_candidate` 7, `deferred` 13, `unsupported_selected_configuration` 3. 정적 후보는 실제 실행 가능한 7개 행동이 아니다. 73 원본 필드 행: 비교값66, 표현 불필요2, runtime 파생1, 기능 보류3, runtime 전용1. [232 §8](232-first-support-selection-and-ration-opportunity-review.md)의 처분을 재사용하고 나머지7행을 모두 새로운 정적 수치로 채우지 않는다. 11 템플릿·13 공통 상태 요구·15 공간 맥락·8 서비스 요구 참조·18 맥락/서비스 연결·4 구성 관계·2 단위 계약을 그대로 연결한다. 실제 초기 자산/서비스/인물, 승인된 실행·권한·효과는 없음.
 
+### 5.1 첫 통합 표본의 지원 프로필 작업안
+
+[범위안300 §10~11](300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안) · [첫 통합 제작 명세](research-data/first-integration-production-brief-v0.1-2026-12-07.json). 기존 13 exact 비교 구성을 재사용 검토하고, 300의 추가 후보 19개 중 물품 profile 9개·zone 5개·clinic 1개를 우선 역할로 좁힌다. 아래 선택은 계획 권고이며 원본 정의/프로필·configuration·승인 flags를 수정하지 않는다. 22개 물품 역할 참조 중 정확 configuration이 있는 것은 기존 13개이며, 추가 9개의 `exactConfigurationId`는 아직 null이다.
+
+| 추가 물품 profile | 원본의 질량 H값 | 원본 포장 격자 | 이번 우선 역할 |
+|---|---:|---|---|
+| `top.casual` | 200 g | `[2,1]` | 몸통 base 착의 |
+| `trousers.casual` | 500 g | `[2,2]` | 다리 base 착의 |
+| `shoes.casual` | 650 g, 한 쌍 기준 | `[2,2]` | 발 footwear, 한 instance의 원본 질량 의미 유지 |
+| `accessory.socks` | 60 g, 원본 whole_single_item | `[1,1]` | 발 base. 한 쌍/낱개를 임의로 재해석하지 않음 |
+| `midlayer.fleece` | 400 g | `[2,2]` | 몸통 mid 보온 후보 |
+| `outerwear.rain` | 300 g | `[2,2]` | 몸통 outer, rain_cover 후보 |
+| `storage-box.box` | 빈 몸체 350 g | 외부 `[3,2]`, 내부 `[4,3]` | 실제 유한 내용물과 거처 보관 |
+| `hygiene.soap` | 100 g | `[1,1]` | 선정 손 위생의 유한 입력. nominalAmount=1은 사용 횟수가 아님 |
+| `household-supply.towel` | 250 g | `[2,1]` | 선정 손 위생 뒤 자신의 손 물기 닦기라는 비임상 보조 역할 후보 |
+
+원천은 [기존 item profile 초안](research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json)의 해당 profile/draft다. 모두 저작된 비교값이며 실측·제품 밸런스·현실 성능값이 아니다. 격자는 포장 점유 단위이며 물리 길이가 아니다. 착용해도 같은 개체의 질량을 없애거나 중복 산입하지 않는다. 플리스+우의는 슬롯/겹침과 역할을 좁히는 비교안이며 단열 외투와의 동등 성능이나 모든 계절의 충분성을 주장하지 않는다.
+
+추가 공간 역할은 `zone.storage`, `zone.sleep`, `zone.circulation`, `zone.care`, `zone.sanitation`, 시설은 `facility.clinic`이다. `outerwear.insulated`, `household-supply.waste-bag`, `facility.public-health`, `facility.distribution` 4개는 이 표본의 후속 대안으로 둔다. 필요 계절·인물·과제에 기본 경로가 부족하면 해당 역할만 다시 선정한다. 새 카탈로그 정의를 만들거나 영구 제외하지 않는다.
+
+필수값은 두 집합을 구별한다.
+
+- **기존 13 구성의 73행:** 비교값66, 선정 표현에 불필요2, runtime 파생1, 보류 operation3, runtime 전용1. 기존 값과 지위를 그대로 보존한다.
+- **추가 9 profile의 template 필수 57칸:** 기존 초안값48, 정확 선정 필요8, runtime 전용1. 비교값이 있어도 과제 호환·실제 상태·시간/소모/효과·권리는 별도다.
+
+| 남은 정적 항목 | 이번 정책 권고와 기존 재사용 근거 | 보존할 미정 |
+|---|---|---|
+| 의복 6개의 `fitClass` | [기존 필드 보충](research-data/p2-item-field-and-shared-resource-contract-v0.1-2026-12-03.json)의 각 `wear_slot_and_size_compatibility` 후보와 U213 슬롯/겹침 규칙을 재사용 | 원본 profile의 null 유지. 실제 가상 인물·의복의 크기/맞음 관계를 명시해야 하며 성별·나이·외형으로 자동 적합 판정하지 않음 |
+| 상자의 `closure` | [229](229-survival-action-abstraction-scope-correction.md)의 목적 행동 흡수: 통상 개폐는 넣기/꺼내기에 포함, 선택을 바꾸는 잠금·봉인·걸림만 별도 검수 | `profile_required`를 새 enum·무료/정상 상태로 치환하지 않음 |
+| 수건의 `taskRequirements` | U214 도구 능력과 U224 위생 목적을 연결하는 좁은 비임상 보조 역할을 저작 후보로 제안 | 기존 exact task 없음. null 유지, 실제 대상·접근·준비·상태/비용·결과를 선정해야 함 |
+
+상자의 `contentsRef` 부재는 실제 인스턴스/내용물 연결의 runtime 책임이며 빈 수치칸이 아니다. 8개 정적 미정 중 6개에는 기존 스키마 보충 후보가 있고 나머지 2개에는 목적/과제 정책안을 제시했지만, 이것만으로 실행 패키지가 완성되지는 않는다.
+
+H/C/M/G/R의 시설 참조는 잠재 서비스 요구를 설명한다. 특히 `facility.distribution`의 기존 요구는 storage+parking이며 food/water 배급이 아니다. 실제 물자 공유·교환·지원은 같은 유한 원천과 NPC의 제안/동의/인계로 연결한다. 기본 도움은 요청·동의/거절·실제 물품 이전·선정 휴식 보조부터 검토하고, 가위/드레싱의 치료 효과나 비누의 사용 횟수를 가정하지 않는다. 기존 23 operation의 비승인·미지원 경계와 B04/B05/DB-01~03을 유지한다.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.
