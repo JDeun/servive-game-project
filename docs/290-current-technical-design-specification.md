@@ -43,7 +43,7 @@ D26: region/시나리오/규칙/카탈로그/생성 판본·seed·manifest hash�
 
 ## 3. 데이터·행동·자산
 
-14 논리 객체: RunBinding, Clock, Actor, AssetInstance, Lot, ResourceLedger, ActionDefinition, Job, Event, Knowledge, RequestReceipt, CommitJournal, Cohort, SaveEnvelope. 상세 타입/필드/단위는 120과 [201 필드 사전](201-logical-field-dictionary-and-catalogue-review-package-study.md), [210 통합 스키마](210-integrated-catalogue-review-and-logical-schema-audit.md), [218 선정](218-catalogue-support-scope-and-selection-gate-study.md)의 승인 범위에서 수렴한다. Data Specification과 물리 DB는 다음 작업.
+14 논리 객체: RunBinding, Clock, Actor, AssetInstance, Lot, ResourceLedger, ActionDefinition, Job, Event, Knowledge, RequestReceipt, CommitJournal, Cohort, SaveEnvelope. 상세 타입/필드/단위는 120과 [201 필드 사전](201-logical-field-dictionary-and-catalogue-review-package-study.md), [210 통합 스키마](210-integrated-catalogue-review-and-logical-schema-audit.md), [218 선정](218-catalogue-support-scope-and-selection-gate-study.md)의 승인 범위에서 수렴한다. [Data Specification291](291-current-data-specification.md)에 정본·논리 스키마·정적 비교/선정·권위 상태 연결을 통합했다. 물리 DB·선택된 실제 스키마는 별도 승인/검증 대상이다.
 
 - AssetInstance의 동일 개체/위치, Lot과 ResourceLedger의 유한 원천·단위 및 잔량/이전/소비/손실/명시 유입. 예약은 가용량의 부분집합이지 추가 물량이 아니다. 포함/장착/WIP/부분 이전·권리·점유·질량·품질 구분; 이중 산입 금지.
 - 목적 행동: actionId/version 및 타입화 매개변수, 공개 admission, 최신 권위 전제, 비용·부분 결과·중단/취소·own receipt. 실제 조건 실패와 시스템 오류를 구분. 일상 개폐/인출/재수납은 목적 행동에 흡수, 의미 있는 예외만. [200](200-action-task-bindings-and-partial-outcome-study.md), [203](203-selected-task-stage-time-and-partial-outcome-study.md), [229](229-survival-action-abstraction-scope-correction.md), [232](232-first-support-selection-and-ration-opportunity-review.md).
@@ -124,4 +124,4 @@ W의 기능 소유는 [257](257-r10-functional-ui-prd.md), 상세 표현은 [289
 
 120과 223의 구조화 원본에서 14객체·8phase·9상태·6interface·15legacy 명령·13회귀·T01~10을 대조했다. 원본 [120 JSON](research-data/canonical-world-interface-contract-v0.1-2026-12-02.json) blob `b9bef684a7db906fa608d12571d5a4ae4d040837`, [223 JSON](research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json) blob `6f0ed4280c1f148f4161f2f7ff1041936bfc974c`. 실제 구현·native 재실행·데이터 권리·저장 내구성·사용자/실기기/LLM 성능은 미검증이다. 이전 연구/실험/기존 Core/CI는 보존한다.
 
-이 문서는 TDD 단일 진입점이며 120의 상세 권위 원본을 직접 수정하거나 별도 엔진으로 복제하지 않는다. 이후 선정 데이터 명세, UI/ART·Design System, MVP 및 실제 통합/인수를 현행 GDD/TDD에 연결한다.
+이 문서는 TDD 단일 진입점이며 120의 상세 권위 원본을 직접 수정하거나 별도 엔진으로 복제하지 않는다. [Data Specification291](291-current-data-specification.md)을 데이터의 단일 진입점으로 사용한다. 이후 UI/ART·Design System, MVP 및 실제 선정/통합/인수를 현행 GDD/TDD에 연결한다.

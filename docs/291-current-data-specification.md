@@ -1,0 +1,211 @@
+# 현행 통합 데이터 명세 (Data Specification) — 기준선 초안
+
+2026-12-07 KST · 기준 `58fe77c88bc965d49fbbd41fee28b71f50bc8f9c` · [GDD](00-current-project-baseline.md) · [TDD](290-current-technical-design-specification.md) · [기능 UI PRD](257-r10-functional-ui-prd.md).
+
+**기존 카탈로그·논리 필드·정적 선정·행동/상태·원천/권리를 하나의 데이터 명세 진입점으로 통합한다.** 새로운 카탈로그 정의/DB/스키마/실행기를 만들지 않는다. 상세 필드와 값을 소유하는 기존 JSON은 그대로 참조한다. D24–27, U21, P1 R6, P2-E 마지막/P3 보류 유지. 최초 지원·정확 모드/필수값·실제 원천 권리·제품 동결은 승인 전이다. 아래 수치는 서로 다른 검토 범위이며 합산하여 실제 게임 개체 수로 쓰지 않는다.
+
+## 1. 정본·후보·선정·실행의 계층
+
+| 데이터 책임 | 단일 원천/판본 | 사용 경계 |
+|---|---|---|
+| 정본 정의 및 전체 지원 처분 | [U225](research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json), [218](218-catalogue-support-scope-and-selection-gate-study.md) | 443 typed 정의, 별도 후보/지원 처분. 등록≠채택≠spawn |
+| 논리 필드·단위·writeOwner | [U208 필드 사전](research-data/p2-logical-field-dictionary-draft-v0.1-2026-12-03.json), [201](201-logical-field-dictionary-and-catalogue-review-package-study.md) | 33 객체/289 필드, 물리 DDL 또는 최종 API 아님 |
+| 값 및 근거의 통합 검토 패키지 | [U217 v0.4 manifest](research-data/p2-catalogue-review-package-v0.4-2026-12-04.json), [210](210-integrated-catalogue-review-and-logical-schema-audit.md) | 불변 v0.3 부모+5 보충 layer+사전, typed JSON pointer; 자동 덮어쓰기 금지 |
+| 첫 비교 구성/필드 | [U231](research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json), [224](224-first-catalogue-configuration-and-field-selection-study.md) | 13개 구성과 73개 필드 처분, L0 연구 범위 |
+| 적재/정적 정합성 | [U232 패키지](research-data/u232-selected-static-load-package-v0.1-2026-12-04.json), [225](225-selected-static-catalogue-load-and-schema-audit-study.md) | 기존 SQLite 메모리 투영, 정적 비교·참조 검수. 실제 제품 저장 DB 아님 |
+| 첫 지원 목적/선택 | [U239](research-data/u239-first-support-selection-and-ration-review-v0.1-2026-12-04.json), [232](232-first-support-selection-and-ration-opportunity-review.md) | 6 묶음, 23 operation; 권위/기능 효과/채택 전 |
+| 권위 실행/저장 | [120 권위 계약](research-data/canonical-world-interface-contract-v0.1-2026-12-02.json), [TDD290](290-current-technical-design-specification.md) | 실제 회차의 상태·자산·시간·관측·결과의 단일 쓰기 책임; 기존 14 객체 상세 원천 |
+
+실제 세계 상태의 제품용 schema/instance는 아직 생성하지 않았다. 현행 명세에서 용어/판본/관계/권한을 정하고 해당 원본만 갱신한다. 본 문서에 모든 JSON 값을 다시 복사하지 않는다. 과거 SQL 투영 43표나 17표를 그대로 물리 DB로 이식하지 않는다.
+
+## 2. 카탈로그 전체 범위
+
+| typed kind | 정본 정의 수 |
+|---|---:|
+| `building_form` | 18 |
+| `building_zone` | 17 |
+| `distribution_profile` | 12 |
+| `facility` | 55 |
+| `facility_assembly` | 7 |
+| `facility_group` | 6 |
+| `item_category` | 12 |
+| `item_component` | 1 |
+| `item_family` | 55 |
+| `item_variant` | 185 |
+| `mobility_service` | 8 |
+| `powertrain` | 9 |
+| `vehicle_body` | 19 |
+| `vehicle_variant` | 39 |
+| 합계 | 443 |
+
+185 아이템 variant, 39 차량 variant, 55 시설, 18 건물 형태, 17 구역 및 129 기타 정의가 서로 다른 책임을 갖는다. `(kind,id)`가 정적 정의의 typed 식별자다. 등록된 category/family, 추진계통, 건물 형태와 실제 물품·차량·건물 개체를 같은 수량으로 합치지 않는다. 실제 회차는 승인된 정의·구성 판본/hash 및 고유 instance ID에 바인딩한다. D24 제외된 생산 기능과 배경용 시설은 실제 생산 엔진이 아니다.
+
+| 전체 지원 처분 (U225) | 수 |
+|---|---:|
+| `background_only` | 7 |
+| `core_context_review` | 64 |
+| `defer_conditional` | 88 |
+| `reference_only` | 145 |
+| `core_representation_review` | 101 |
+| `excluded_D24` | 3 |
+| `narrow_conditional_review` | 7 |
+| `output_only_review` | 2 |
+| `core_configuration_review` | 24 |
+| `layout_review_propulsion_deferred` | 2 |
+| 합계 | 443 |
+
+핵심 검토 191(표현101/구성24/HEV 배치2/맥락64), 조건부 좁은 검토7·보류88, 참조145·배경7·D24 제외3·산출 전용2. 출시 수량이나 실행 승인 수가 아니다. 별도 서비스 요구16/미등록 제안16/과제12/생존기술37=81, 전체 검토524행. U217의 typed 상세 index279(185/39/55), 지원 index26(서비스16+설비10)은 부분 표현 근거다. 미등록 제안은 실제 정본에 추가하지 않는다. 모든 승인·spawn·operation flag가 false인 원본을 보존한다.
+
+차량: 26 core 중 명시 구성 검토24·HEV layout만2, 조건부13. 첫 13개 구성에 차량 없음은 첫 비교표의 범위일 뿐 출시 차량 제외 결정이 아니다. 시설: core36은 기능/공간 맥락 검토. 장소 템플릿/시설 유형·차량 형태/동력 후보와 실제 입구·승차·좌석·화물·권한/운영·유한 물자·서비스 기능을 분리한다. 3 D24 제외와 산출 전용2의 실제 적용 역시 원래 처분을 따른다. 상세 [198 차량](198-vehicle-functional-profiles-and-korean-reference-configurations-study.md), [199 시설](199-facility-fixture-and-distribution-role-study.md), [208 차량](208-vehicle-selected-layout-energy-and-mobility-contract-study.md), [209 시설](209-facility-service-and-emp-consequence-contract-study.md).
+
+## 3. 논리 스키마: 기존 33개 객체의 책임
+
+| 층 | 객체 수 | 필드 수 | 객체 |
+|---|---:|---:|---|
+| review | 4 | 30 | `ReviewPackage`, `SourcePin`, `ReviewRecord`, `FieldReview` |
+| static | 10 | 93 | `Definition`, `ItemProfile`, `QuantityAndMassProfile`, `AssemblyRepresentation`, `ResourcePortAndEndpoint`, `CompatibilityRelation`, `VehicleConfigurationAndLayout`, `FacilityAndServiceTemplate`, `TaskProposal`, `EvidenceClaimAndReuse` |
+| runtime_or_binding | 14 | 122 | `RunBinding`, `Clock`, `Actor`, `AssetInstance`, `Lot`, `ResourceLedger`, `ActionDefinition`, `Job`, `Event`, `Knowledge`, `RequestReceipt`, `CommitJournal`, `Cohort`, `SaveEnvelope` |
+| binding | 1 | 5 | `InitialManifest` |
+| runtime | 4 | 39 | `PlaceZoneServiceState`, `AccessAuthority`, `ReservationAndTransferReceipt`, `PartialOutputAndWIP` |
+| 합계 | 33 | 289 | 상세 타입/필드/writeOwner는 U208 |
+
+120의 14개 객체와 U208의 `runtime_or_binding` 14개는 같은 책임이다. 별도 객체를 합산해 47개 runtime 테이블로 해석하지 않는다. InitialManifest, PlaceZoneServiceState, AccessAuthority, ReservationAndTransferReceipt, PartialOutputAndWIP와 정적 CompatibilityRelation은 보완 논리 책임 후보다. 실제 구현은 TDD의 단일 권위 writeOwner와 트랜잭션 안에서 연결하며 중복 정본을 두지 않는다. 최종 tagged union·API 타입·필드명/단위·물리 저장 및 마이그레이션은 미결정. 기존 U217의 7개 schema extension 후보를 원래 사전의 새 승인 필드로 덮어쓰지 않는다.
+
+### 표현별 필수 검토
+
+| 데이터 유형 | 선택할 값/참조 | 실제 상태의 소유 |
+|---|---|---|
+| 공통 Definition/구성 | kind/id, versioned 구성, template, 출처, 지원/보류 | 정의/구성은 정적, instance 생성은 RunFactory |
+| 일반/착용 물품 | 몸체 질량, 점유 형상, 역할, 조건/기능, 맞음/겹침·호환 | AssetInstance·Actor, 실제 착용/젖음/손상/부담 |
+| 내용물/용기 | 외피/본체와 내용물, 용량/명목량, 단위·질량 기준·내용물 조건 | 실제 Lot·ResourceLedger·placement. 용량이나 정적 명목량은 실제 잔량 아님 |
+| 조립·구성품·공유 자원 | exact component/호환/slot/포트/quantity contract, 포함 및 기능 의존 | 같은 실제 자식 ID, 원천 balance 및 예약·장착 상태 |
+| 가방/인벤토리 | 외부 형상/내부 격자·구조적 하중, 물품 형상, 부착·착용 후보 | 현재 배치·실제 총 질량·개인 운반 능력과 접근/소유 독립 |
+| 차량 | 정확 구성/동력/좌석/화물·자원 단위와 호환 | 실제 탑승/점유/적재/연료·가용 상태·권리. 실제 운행은 미선정 |
+| 시설/공간 | 실제 지리/가상 공간 참조, 기능 유형/역할, service/fixture·자원/공간 요구 | 실제 zone·점유/예약·운영·권한·서비스 원천. 템플릿/명칭이 실제 재고를 보장하지 않음 |
+| 행동/과제 | 지원 목적·정확 매개변수·전제·소요/단위·부분 결과/실패/관측, 해당 구성 binding | 실제 Job·RequestReceipt·CommitJournal 및 권위 상태; 지원 승인 전 실행 불가 |
+| 외부 근거/재사용 | 출처/판본·JSON pointer·해시·측정 기준·F/I/H/V·권리/범위 | 정적 검토 근거; 검증된 바이트와 제품 이용권은 별도 |
+
+필드별 정확 타입·필수키는 사전과 11개 선정 템플릿, 구성별 U231/U232의 원본 값에 연결한다. 전체 289 필드가 모든 품목에 필수인 것은 아니다. 지원 목적과 표현에 필요한 필드만 선정 범위에서 확정한다. 13개 공통 상태 schema 요구의 정확 모델은 별도 선택 전이다.
+
+## 4. 단위·부재·출처의 보존
+
+- 원본 단위 문자열, 차원·기준·판본·출처는 그대로 둔다. g/kg, ml/L, 격자 칸, 정수 작중 분, 사람 수, 추상 전기/연료/동력 단위는 서로 다르다. 승인 없는 암묵적 환산·기본 0/1·무한 자원 금지. U232의 2개 좁은 quantity contract(휴대 전원 1단위/30 quanta, 비교 4단위/120; fictional_water_A 1g/ml)는 해당 H 비교에만 해당하며 모든 전지/액체/차량이나 실제 물성을 대표하지 않는다.
+- 용기 본체+실제 내용물/자식 질량은 한 번만 계산한다. 격자 공간, 내용물 질량, 가방 구조 한도, 현재 인물 운반 능력은 다른 제약. 고정 8kg·100P·24시간의 초기 Core 값은 전체 게임 규칙 아님.
+- 값의 존재는 `present_candidate`, `explicit_null`, `absent`, `not_applicable`, `unsupported`, `unmaterialized`로 구별한다. 원본 null/키 없음/상위 draft 전체 null을 0, false, 빈 배열, 안전/정상, 품절 또는 미지원으로 임의 변환하지 않는다. 실제 지원 범위 밖의 필드는 명시 이유가 있는 NA/보류/미지원으로 관리한다. 상세 검토393행의 312 값 존재/47 명시 null/34 absent(키12·상위 draft null22)를 보존.
+- 원본 자료는 exact source pin(경로/판본/바이트/해시), typed reference, RFC6901 pointer와 소유 namespace로 검수한다. U232의 copied mode 두 건의 declaring-owner correction을 사용한다. 해시/출처 검증은 권리 승인이 아니며, 기존 권리 분류1 licensed/2 restricted/18 unknown은 당시 조사 기록이다. 실제 선택·사용·가공/배포하는 파일의 권리와 고지 조건을 따로 확인한다.
+- R07의 최신 OSM 기본 원천 결정([220 §9](220-geographic-release-architecture-and-source-reacquisition-study.md), [221](221-geographic-quality-and-region-package-scope-study.md))을 적용한다. 실제 선정 지역의 자료판본/도로·건물/시설 유형/접근·결측·중복·품질/권리와 가상 초기 manifest를 분리. 공식 국내 자료 일괄 취득은 필수 조건이 아니며 필요한 결함만 보완한다.
+
+## 5. 첫 비교 구성: U231/U232/U239의 재사용
+
+정적 13개 구성은 9개 기존 비교 대상 + 전지·재사용 물병 의존2 + 선택 구급함 자식2이다. U232의 실제 원본 순서를 유지한다.
+
+| 구성 (definition ID) | 표현/역할 후보 | 범위 |
+|---|---|---|
+| `bottled-water.500ml` | `water-pack` | `U209.configuration.water-pack-500ml.v0.1` |
+| `ready-food.dry-ration` | `food-pack` | `U231.ration.A.v1` |
+| `bedding.blanket` | `rest` | `U231.blanket.A.v1` |
+| `receiver.radio` | `device` | `U231.receiver-A.v1` |
+| `light.flashlight` | `device` | `U209-energy-config.one-a-cell-flashlight` |
+| `accessory.gloves` | `wearable` | `U231.gloves.A.v1` |
+| `bedding.mat` | `rest` | `U231.mat.A.v1` |
+| `aid-kit.basic` | `assembly` | `U214-kit-two-child-A` |
+| `carry-bag.daypack` | `carry` | `U231.daypack.A.v1` |
+| `battery.a` | `energy-store` | `U209-energy-config.replaceable-a` |
+| `water-container.bottle` | `container` | `U209.configuration.reusable-water-bottle-750ml.v0.1` |
+| `first-aid-tool.shears` | `tool` | `U231.kit-shears.A.v1` |
+| `dressing.roll` | `consumable` | `U231.kit-roll.A.v1` |
+
+[U239](232-first-support-selection-and-ration-opportunity-review.md)의 목적6묶음을 사용한다. 숫자는 해당 원본 배열 인덱스이며 새 ID가 아니다.
+
+| 묶음 | 구성 / operation 인덱스 | 현행 범위와 보류 |
+|---|---|---|
+| S01 물 | c0,c10 / op0,1,19,20 | 같은 lot의 보관/이전/섭취; 실제 원천 감소/목적지 증가 한 번. 섭취량·효과·품질 및 권위 실행 미선정 |
+| S02 식량 | c1 / op2 | 포장/내용량·품질·출처 분리, 섭취 효과 미선정 |
+| S03 노출·휴식 | c2,c5,c6 / op3,4,10,11 | 실제 착용/휴식 자리/점유/환경. 회복·보온 효과와 수치 보류 |
+| S04 조명·수신·전원 | c3,c4,c9 / op5,6,7,8,9,17,18 | 호환 전지 하나의 장부·선택된 전력 모드·실제 출력/수신 구분. 송신/충전은 선정 구성 미지원 |
+| S05 수납·운반 | c8 / op14,15,16 | 격자 검수·실제 배치/부담, 일반 넣기·꺼내기는 목적 행동에 흡수 |
+| S06 구급함 표현 | c7,c11,c12 / op12,13,21,22 | 선택한 함체·두 자식 실제 구성. 구급함 단위 치료 카운터 미지원, 돌봄 실행/효과 보류 |
+
+23 operation의 `static_candidate` 7, `deferred` 13, `unsupported_selected_configuration` 3. 정적 후보는 실제 실행 가능한 7개 행동이 아니다. 73 원본 필드 행: 비교값66, 표현 불필요2, runtime 파생1, 기능 보류3, runtime 전용1. [232 §8](232-first-support-selection-and-ration-opportunity-review.md)의 처분을 재사용하고 나머지7행을 모두 새로운 정적 수치로 채우지 않는다. 11 템플릿·13 공통 상태 요구·15 공간 맥락·8 서비스 요구 참조·18 맥락/서비스 연결·4 구성 관계·2 단위 계약을 그대로 연결한다. 실제 초기 자산/서비스/인물, 승인된 실행·권한·효과는 없음.
+
+## 6. 행동·상태·결과·UI 연계
+
+정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.
+
+| 계약 | 처리 |
+|---|---|
+| 수량 보존 | 실제 원천·단위별 잔량, 예약은 잔량 부분집합. U208의 spendable=available-reserved는 H 후보. 원천/목적지/손실/커밋 시각·원인·같은 실제 ID를 대조 |
+| 위치·소유·권리 | 한 실제 위치/포함 관계, 순환 금지, 소유/접근/현재 물리 가능성/개인 지식 분리 |
+| 부분 작업 | 미확정 편집·접수·실제 진행/부분 결과·중단·실패·취소·기술 오류·종료 미완료 구분. 기지출 자동 환불이나 결과 되감기 금지 |
+| 추상화 | 일상 개폐/인출/재수납은 목적 행동에 흡수하고 실제 접근 장애·의미 있는 상태/소유/부분 결과를 유지 |
+| 외부 상태 | 지역의 가상 사건/환경/서비스·시설 가용 상태와 받은 보고를 분리; 방송/도착이 배급을 보장하지 않음. 실제 조건·유한 재고·이전을 별도 검수 |
+| 지식·대화 | actor/run/revision 범위의 수신/관측/정정·기록, LLM은 선택적 의도/표현만. 실제 자원/결과를 생성하지 않음 |
+| 종료·프로필 | 실제 terminal receipt, 허용 원인/질문형 복기와 명시 지급의 최소 기록을 분리. 새 회차에 이전 지식/자산/복기 자동 이월 없음 |
+
+상세 [200 행동 연결](200-action-task-bindings-and-partial-outcome-study.md), [229 목적 행동 범위](229-survival-action-abstraction-scope-correction.md), [226 최소 조건](226-minimum-item-condition-and-access-contract-study.md), [231 목적 결과](231-minimum-survival-purpose-outcome-selection.md), [156 관측·후보](156-actor-observation-and-conditional-choice-generation-study.md), [216 회차 격리](216-run-isolated-knowledge-and-debrief-study.md), [289 종료/복기](289-r10-desktop-end-debrief-detailed-design.md). UI의 359개 요구(268 표시/54 guard/37 보류)는 [257](257-r10-functional-ui-prd.md)의 기능 소유를 유지한다. 카탈로그 12 행동축 ×259 대상=3,108칸의 원본 미정1,119칸 및 31규칙, 시간 null36은 보존. 이는 물리 수치 1,119개를 모두 채워야 한다는 뜻이 아니다.
+
+## 7. 기존 연구용 DB와 실제 제품 DB의 경계
+
+- U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
+- U232: 실제 역사적 SQLite `:memory:` 17표, 95/95 검증, integrity ok/외래키 오류0/SQL 오류 후 이전 자료 보존·정적 SQL→JSON 왕복. **이번에 SQLite를 다시 실행하지 않았다.** [검증 기록](research-data/u232-selected-static-load-audit-v0.1-2026-12-04.json)과 [기존 빌더](../experiments/u232_selected_static_package.py), [검증 스크립트](../experiments/u232-selected-static-load-audit.py)를 사용한다.
+- 정적 패키지/필드의 판본·출처 검수와 실제 제품 데이터베이스 DDL/엔진·migration·transaction·저장 내구성은 별개다. B06/P3 실제 유한 manifest와 세계 초기화, B07/P4의 행동/저장·B08/P5의 NPC/관측은 승인 후 실제 검증. 신규 DB 엔진/ORM/데이터 중복 패키지 생성 없음.
+
+기존 재현 경로: [U208 빌더](research-data/build-p2-catalogue-review-package.py), [U217 통합 runner](../experiments/u217-catalogue-review-integration.mjs), [U225 scope 감사](../experiments/u225-catalogue-support-scope-audit.mjs), [U231 구성 감사](../experiments/u231-first-catalogue-selection-audit.mjs), U232 검증. 각 고정 입력·환경과 판본을 사용한다. 역사적 판본을 새 현행 값으로 덮거나 사용 중인 경로를 일괄 삭제하지 않는다.
+
+## 8. 승인/인수 및 다음 작업
+
+| 게이트 | 현재 상태 | 실제 남은 조건 |
+|---|---|---|
+| D-D/B04/G05/P2-F | 전수 처분 및 첫 지원 선정 **후보** 작성 | 승인 지원 집합·정확 구성/모드·필수값/단위·조건/호환·권리·보류 결정. 미등록 추가/차량/시설/특수 기능은 실제 필요한 범위만 |
+| DB-01 | 논리 필드·입력 매핑 작성 | 선정 표현의 필수 값·단위·version·compatibility·권리와 승인 |
+| DB-02 | 14 권위 객체와 명시 보완 논리 책임 연결 | 최종 tagged union·권위/원자 트랜잭션·저장 계약 선택; P4/P5 실행 분리 |
+| DB-03/B05/P2-G | 기존 정적 적재/재현 근거 | 승인된 정적 범위 및 논리 패키지 버전 freeze, 필수값·참조·권리·재현·보류 검사; 물리 DB 별도 |
+| G06/P2-B/C | OSM 채택, 실제 패키지/권리 남음 | 선정 OSM 원본/품질·배포/고지 및 필요한 보완만 |
+| G07/P2-A/D 및 P1 R6 | 최소 환경·역사/종료·특수 후보 선택 전 | 실제 승인된 시나리오·환경/시간과 세계관 범위 |
+| P2-E/P3 | E 마지막, P3 보류 | 모든 관련 선행 게이트 및 승인 뒤 P3/B06. U21 제품 동결 해제 아님 |
+
+기존 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17), [#15 T00](https://github.com/JDeun/servive-game-project/issues/15), [#9 R07](https://github.com/JDeun/servive-game-project/issues/9), [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) 및 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md)의 권한을 유지한다. 선택된 데이터 범위와 MVP의 실제 채택은 별도 결정이다. 다음 단계는 UI/ART 선정 및 Design System, 선정 데이터/MVP의 실제 승인 및 인수이며, 기존 카탈로그 전체의 반복 조사나 새 필드 임의 생성이 아니다.
+
+## 9. 이번 통합의 실제 검증
+
+기준 tree에서 8개 원천 JSON을 실제 조회하고 기존 구조와 교차 비교했다. 초기 key 순서 의존 비교가 동등한 JSON 값을 불일치로 보고했으므로 객체 키만 정렬해 재비교했다. 배열 순서와 값은 유지했다. 아래는 최종 검사이며 제품 런타임·native SQLite 재실행·권리·실제 사용자 검증이 아니다.
+
+| ID | 확인 범위 | 결과 |
+|---|---|---|
+| DS01 | 443 typed canonical IDs unique in 3 artifacts | 통과 |
+| DS02 | 443 definitions/source pointers/scope and selection overlays match | 통과 |
+| DS03 | 14 kinds and disposition totals match | 통과 |
+| DS04 | 443 canonical +81 auxiliary rows, not actual instances | 통과 |
+| DS05 | all dispositions nonactivated | 통과 |
+| DS06 | 279 typed review index plus separate support/task | 통과 |
+| DS07 | 33 objects 289 fields, unique names/fields | 통과 |
+| DS08 | existing 14 runtime objects inherited exactly | 통과 |
+| DS09 | 43 tables 1605 rows and 22 context mappings | 통과 |
+| DS10 | 393 field rows: exact original presence and absence classes | 통과 |
+| DS11 | 13 original configuration values equal by key-insensitive deep comparison | 통과 |
+| DS12 | 73 original field rows and 66/2/1/3/1 dispositions | 통과 |
+| DS13 | 13 deferred condition schemas, 11 templates | 통과 |
+| DS14 | 15 contexts, 8 service refs, 18 links | 통과 |
+| DS15 | 4 edges and 2 nonapproved quantity contracts | 통과 |
+| DS16 | 23 operation rows, no execution | 통과 |
+| DS17 | 36 selection-link references equal | 통과 |
+| DS18 | 6 bundles partition 13/23 without overlap | 통과 |
+| DS19 | historical U232 recorded 95/95, not rerun | 통과 |
+| DS20 | no world materialization, unresolved data retained | 통과 |
+| DS21 | 8 actual source blob metadata match base tree | 통과 |
+| DS22 | all 49 unique declared path/blob pairs checked in base tree; metadata only | 통과 |
+
+고정 원본 blob(메타데이터 대조):
+
+| 원천 | blob |
+|---|---|
+| [scope](research-data/u225-catalogue-support-scope-disposition-v0.1-2026-12-04.json) | `3f8a86c6d083d74d14714eb45be141e2ff70d110` |
+| [dict](research-data/p2-logical-field-dictionary-draft-v0.1-2026-12-03.json) | `b73b4780f1d5e1c5a4f9732e4ce6db161804c583` |
+| [manifest](research-data/p2-catalogue-review-package-v0.4-2026-12-04.json) | `543ed95fb7da0d65d4e711b47be27ff732b3b6f1` |
+| [load](research-data/u232-selected-static-load-package-v0.1-2026-12-04.json) | `6dc3423cc95da41f474b381c736b92b3eecc9ee6` |
+| [audit](research-data/u232-selected-static-load-audit-v0.1-2026-12-04.json) | `5e07bf0c4809e4be7a21fb1b9c8366d8beee2558` |
+| [support](research-data/u239-first-support-selection-and-ration-review-v0.1-2026-12-04.json) | `d441e2571aa54d043233cb4cca3ab3e22f533858` |
+| [selection](research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json) | `5b9d687398e6f90da5bf1f54abd22648a54b884d` |
+| [canonical](research-data/canonical-world-interface-contract-v0.1-2026-12-02.json) | `b9bef684a7db906fa608d12571d5a4ae4d040837` |
+
+총 22/22 정적 교차 검사 통과. 49 고유 경로/blob pin의 기준 tree 일치 확인은 메타데이터 검사이며 실제 모든 종속 파일 바이트 재해시가 아니다. 2.54MB v0.3 부모 원문을 이번에 다시 materialize하지 않았으므로 443 값의 부모 원문 직접 재검증이 아니라 U225/U231/U232의 실제 typed ID·정의 내부 식별자·pointer·처분 정합성 대조다. 과거 U232의 95개 성공과 이번 검사를 합산하지 않는다. 원본 JSON/SQLite/제품 코드/테스트/CI 수정0. 논리 데이터 명세 진입점 작성이 실제 지원·스키마 freeze 또는 제품 개발 승인이 아니다.
