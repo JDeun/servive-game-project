@@ -19,9 +19,11 @@
 
 ## 다음 작업
 
-[300 §10~14](docs/300-first-release-scope-selection-proposal.md#10-첫-통합-표본의-작업-기본안)에 서울시청 주변의 기존 조사 범위를 첫 작업대상으로 제안하고, 장소 역할 5개·추가 우선 역할 15개·운영 정책 9개·화면 사용 자리 44곳을 연결했다. 후속 [작성 입력](docs/research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)에는 추가 9종의 정확 구성 후보와 착의 관계·위생 과제, 가상 달력/종료 fixture, 750mL 병의 준비 구매 해금 후보를 작성했다. 기존13+새 후보9=22개 구성 참조이며 실행 준비 완료 수가 아니다. 상세 책임은 [데이터291 §5.3](docs/291-current-data-specification.md#53-유한-소모와-시간을-선택한-연구-입력), [TDD290 §11](docs/290-current-technical-design-specification.md#11-준비-가격과-유한-부분-배정의-연구-입력), [디자인292 §18](docs/292-current-design-system.md#18-첫-통합-표본의-사용-자리와-제작-범위)에서 관리한다.
+[300 §17](docs/300-first-release-scope-selection-proposal.md#17-선정-물품-배정과-s2-제작-입력의-구체화)과 [배정·S2 입력](docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json)에서 선정22구성을 필수 물적 역할18·준비 옵션1·조건부 도움/구급3으로 구체화했다. 기존15원천/16몸체를 보존하고 기본29원천/30몸체로 잇는다. 고정27몸체+준비 판매재고3이며 구매 후 활성 후보는 최대29다. 전체 첫 회차 manifest·실제 장소/소유/접근·NPC 신체/fit·목적별 결과 입장은 미완이다. [데이터291 §5.4](docs/291-current-data-specification.md#54-선정-구성의-유한-배정과-기능-공백)가 상세 책임을 갖는다.
 
-후속 [자원·준비 입력](docs/research-data/first-integration-resource-and-preparation-inputs-v0.1-2026-12-07.json)에 손 위생100mL·비누2g·4분/손 말리기3분, 준비 예산4연구포인트·상품2행, 유한 원천15행/16몸체의 부분 배정표를 명시 H 연구값으로 작성했다. 과제25사례·준비31항목을 실제 격리 검산했으며 제품 효과/전체 manifest 인수는 아니다. 지리의 두 PBF 취득 실패 뒤 [별도 HEAD 진단](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)도 HTTP 응답 없이 연결 실패했다. 새 전체 다운로드는0이며 상세 원인은 미확인이다. 다음 입력은 실제 원천/장소·접근, 전체 필수 배정·과제/상태/생존 모델·준비 UI/효과/종료 연결, S2 원본/변형·규격·권리/도구·비용 및 runtime이다. 359 UI 요구·443 typed 정의·120 제작 역할의 원래 지위는 [기존 전수 장부](docs/research-data/first-release-scope-selection-v0.1-2026-12-07.json) 그대로다. 실제 대표 제작·제품 통합/인수 및 NPC 모델 진단은 [현행 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)와 기존 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 따른다.
+[디자인292 §19](docs/292-current-design-system.md#19-첫-통합-s2-제작-입력)에 독립 raster 원본 역할7·XCF7·SVG3·기본 PNG63(조건부4 별도),44사용 자리와19+3 물품 표현, 조건부 음향11역할의 원본/파생 규격을 연결했다. GIMP·Inkscape·Audacity·Noto Sans KR 한 파일의 작업 후보와 공식 근거를 선택했다. [TDD290 §12](docs/290-current-technical-design-specification.md#12-첫-통합-자산의-수량과-자원-예산-입력)의 기본 전체 이미지39.83MiB/전환 묶음23.48MiB는 RGBA8 한 벌의 H 산술이며 실제 메모리/압축 패키지 측정값이 아니다.
+
+다음 입력은 실제 source/place·권한, NPC별 신체/의복·fit와 과제/생존 결과, 준비/종료 연결, 최종 UI/ART·실제 제작 입력/권리·계정 비용/시도 한도와 음악 원천, runtime/양 OS 인수다. 지리는 기존 [HEAD 진단](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)의 curl7·HTTP0 연결 실패를 유지하며 새 재시도0이다. 원래359 UI 요구·443 typed 정의·120 제작 역할과 과제25사례/준비31항목의 지위를 보존했다. 이번 실제 이미지/음원·설치/모델 실행·제품 구현은0이며 U21, S0~S4와 [현행 열린 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)를 유지한다.
 
 ## 기존 시제품 실행 (연구용)
 

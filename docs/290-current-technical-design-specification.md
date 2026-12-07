@@ -226,3 +226,35 @@ W의 기능 소유는 [257](257-r10-functional-ui-prd.md), 상세 표현은 [289
 [준비 검산기](../experiments/first-integration-preparation-input-audit.py)의 **31항목**은 문서/산술24, 실제 순수 구매 장부 대조6, 고정 원천12파일 대조1이다. 순수 장부는 초안 취소·한 번 확정·중복 요청·인자 충돌·재고 부족·필수 binding 실패를 실제 입력으로 확인했다. 실제 권위 commit 기술·파일 저장·UI·전체 런타임을 실행한 결과는 아니다.
 
 재현은 위 두 검산기에 이 합본 JSON을 입력한다. 과제는 `--pointer /taskInputs --output REPORT.json`, 준비는 `--section preparationInputs`를 사용한다. `--source-root`는 기준 `1aa945fdad1a09ac8b7f2759baa4af611aa4b0c4`의 고정 원천 snapshot을 받으며, 후속 포인터가 붙은 현재 파일을 옛 pin과 같다고 검사하지 않는다. 원천 경로 생략 시 해당 바이트 검사는 수행하지 않았다고 보고한다. 검산 결과의 요약·반례별 기대/실제 값과 도구 해시는 작성 입력의 `verification`에 기록한다.
+
+## 12. 첫 통합 자산의 수량과 자원 예산 입력
+
+[배정·S2 입력](research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json)의 `resourceBudget`은 [292 §19](292-current-design-system.md#19-첫-통합-s2-제작-입력)의 출력 수량을 산술로 연결한 **H 설계 예산**이다. 실제 파일·엔진·CPU/GPU·양 OS 측정 결과가 아니다. `1 MiB = 1,048,576 bytes`이며 RGB 배경도 보수적으로 픽셀당4bytes의 RGBA8 한 벌로 센다.
+
+| 이미지 묶음 | 계산 대상 | RGBA8 한 벌 |
+|---|---|---:|
+| 기본 전체 | 배경4 + 초상9 + 물품19 + UI/지도 glyph31 =63출력 | 41,761,792 bytes (39.83 MiB) |
+| 평상시 활성 묶음 | 배경1 + 인물3의480px 초상 각1 + 물품19 + glyph31 | 16,325,632 bytes (15.57 MiB) |
+| 배경 전환 순간 | 활성 묶음 + 다음 배경1 | 24,620,032 bytes (23.48 MiB) |
+| 조건부4출력까지 전체 | 공용 장면1 + 구급 구성3을 기본 전체에 추가 | 50,842,624 bytes (48.49 MiB) |
+
+이번 단일 픽셀 원장의 작업 상한은 **활성/배경 전환32 MiB, 전체 계획 출력64 MiB**로 선택한다. 조건부 구급 아이콘3까지 전환 묶음에 포함해도 전자의 산술 안에 든다. 조건부 공용 장면은 현재/다음 배경 자리를 대체하며 세 번째 동시 배경을 추가하지 않는다. 동일 인물의96/192/480px 출력을 전부 동시에 상주시킨다고 가정하지 않는다. 원본 XCF·생성 입력·SVG 편집 파일은 게임용 출력과 분리한다.
+
+이 상한은 전체 RAM/VRAM 보증이 아니다. mipmap·atlas 여백·import 변환·CPU/GPU/staging 복사본·글꼴 atlas·지도/지역 데이터·render target·엔진은 포함하지 않는다. 기본 배경 전환 묶음만 두 벌 보유하면49,240,064bytes가 된다. 따라서 실제 importer와 수명 관리가 정해진 뒤 복사본/해제/전환 peak를 별도로 측정해야 한다. 현재 PNG 압축 크기·손실 품질·GPU 압축 형식은 null이며 임의 압축률을 적용하지 않는다.
+
+| 조건부 오디오 납품 | 표본 수량/형식 | sample payload만의 합계 |
+|---|---|---:|
+| 편집 후 master | 음악3·환경2·UI6, 48kHz/24bit PCM | 63,550,080 bytes (60.61 MiB) |
+| 검토용 교환 출력 | 같은11역할, 48kHz/16bit PCM | 42,366,720 bytes (40.40 MiB) |
+| 전량 float32 decode 가정 | 같은11역할, 음악/환경stereo·UI mono | 84,733,440 bytes (80.81 MiB) |
+
+음악은16마디/4분의4박자/72BPM으로 역할당2,560,000frames(53⅓초), 환경음은1,440,000frames(30초), UI6종 합계는63,360mono frames다. 위 값은 WAV header/metadata·AUP3/MIDI·원천 파일을 포함한 실제 파일 크기가 아니다. 모든 음향의 제작/권리·실측은 조건부이며 무음 기능 통합이 기본이다.
+
+동시 음향은 **음악 전환2+환경 전환2+UI cue1 = 최대5voice**의 H 비교 모델로 제한한다. 각 stereo 연속음에4초 float32 buffer를 가정하고 최대0.4초 mono cue 한 개를 더하면6,220,800bytes다. 이 payload의 작업 상한은8 MiB로 두되 실제 streaming 지원·decode/resample/mixer·입력/driver buffer·복사본은 아직 검증하지 않았다. 이 계산으로 엔진 streaming이나 지연/음질을 인수하지 않는다. cue가 겹칠 때에는 의미 우선순위에 따라 하나를 선택하고 필수 텍스트/receipt는 항상 보존하는 후속 구현 계약이 필요하다.
+
+글꼴은 Noto Sans KR variable TTF 한 파일의 공식 repository metadata 10,414,588bytes를 별도 입력으로 둔다. 실제 binary 취득·SHA256·font atlas·엔진 variable-font 지원은 미확인이다. 이미지 원장에 글꼴 크기를 더해 전체 메모리라고 보고하지 않는다. 편집기/OS 요구사항도 게임의 최소 OS·사양으로 전파하지 않는다.
+
+[296](296-asset-compression-packaging-and-loading-study.md)의 전체 패키지 장부는 계속 미완이다. 엔진/OS/architecture·지역 package·실제 encoded 자산·권리 고지·importer가 미정이므로 다운로드/설치/상주 총합과 전체 목표 bytes는 null이다. 편집 원본·편집기·선택 LLM을 게임에 일괄 동봉하거나120 planning 행을 전량 preload하는 정책을 채택하지 않는다. 이번에는 산술·연결 검증만 수행하며 실제 생성/설치/제품 변경/지리 재시도는0이다.
+
+
+재현 도구는 [통합 정적 검산기](../experiments/first-integration-manifest-s2-audit.py)다. `--input docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json`와 기준 `e04b57df9de212b178de83665aad70dd1dca3b69` snapshot의 `--source-root`를 지정한다. 현재 후속 문서를 과거 pin과 같은 바이트라고 가정하지 않는다. 원천 경로를 생략하면 해당 바이트/포인터 검사는 미실행으로 보고한다. 109개 통합 대조와90개 고정 원천 바이트, 배정122·제작186개 직접 JSON pointer를 확인했으며 실제 미디어/제품 인수와 구분한다. 과제25사례/255불변식·준비31항목은 보존한 이전 결과이고 이번 합계에 넣지 않는다.
