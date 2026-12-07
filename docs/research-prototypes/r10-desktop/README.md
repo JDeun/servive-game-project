@@ -1,5 +1,7 @@
 # R10 데스크톱 상세 화면 설계 가안
 
+**현행 설정·지원 상세 가안:** [DX01 HTML](settings-support.html) · [설계288](../../288-r10-desktop-settings-support-detailed-design.md) · [장부](../../research-data/r10-desktop-settings-support-design-v0.1-2026-12-07.json). X의 9개 primary/4책임을 배치하고 원본 WF08의 표현 설정·초안 복귀·거절/재조회·명시 포기 경계를 연결했다. 실제 영구 저장·권한·음원·브라우저/기기·참가자 검증은 미수행이다. 기존 여덟 파일과 별도이며 다음 화면 작업은 W다. 아래 선행 기록의 X/W 표현은 작성 당시 이력이다.
+
 **현행 B 물자 요청·교환 의미 채점 연구:** [설계287](../../287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md) · [기준](../../research-data/dialogue-b-request-trade-rubric-v0.1-2026-12-06.json) · [검증 기록](../../research-data/dialogue-b-semantic-evidence-v0.1-2026-12-06.json) · [평가기](../../../experiments/dialogue_b_semantic_eval.py). 기존15행/12고유 입력의 사전 의미 기준과31개 수기 검사를 작성했다. JSON/앱 검수·의미 보존·실제 게임 실행을 구별하고, 잘못된 출력·보류·미시도도12개 분모에 남긴다. 첫 runtime/model 후보를 좁혔으나 모델 호출·기기 실측·원본JS·화면 실행은0회다. 기존 여덟 HTML·장부·미술·Windows/macOS·UI/ART 미선정·U21을 유지한다. 별도 화면 트랙은 X/W다.
 
 **선행 B 대화 입력 준비·검수 연구:** [286 설계](../../286-r10-dialogue-b-adapter-and-validation-study.md) · [연결 계약](../../research-data/dialogue-b-adapter-contract-v0.1-2026-12-06.json) · [검사 기록](../../research-data/dialogue-b-adapter-evidence-v0.1-2026-12-06.json) · [연구 도구](../../../experiments/dialogue_b_adapter_lab.py).285의80개 해석 후보를 허용 문맥으로 준비하고15개 행동 대조를 제외한다.37개 수기 코드 검사는20개 의도 이름·기본 요청/교환의 제한 검수와 자료 격리에 관한 결과다. 실제 모델·원본JS·엔진 복원·화면 실행은 이번 비교에서0회다. 고정 선택 ID 대응만으로 자유 발언이 전달되지는 않으며 공통 실행/실제 관측 연결은 남는다. 기존 여덟 HTML·장부·미술을 유지하며 별도 화면 트랙은 X/W다.
