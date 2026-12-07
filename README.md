@@ -17,7 +17,7 @@
 
 ## 다음 작업
 
-현행 GDD·TDD·Data Specification 통합 초안을 기준으로 UI/ART 방향 결정·공통 디자인 시스템 후보 검토/통합, 실제 선정 데이터/MVP 범위 및 통합 검증을 진행한다. NPC 모델 실제 진단, 기술·지리·카탈로그·배포의 기존 게이트는 병행한다. 현재 열린 이슈와 완료 조건은 [기준 문서](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트) 및 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 사용한다.
+현행 GDD·TDD·Data Specification 통합 초안을 기준으로 UI/ART 미결정 사항 감사표와 대표 표본 계획을 기준으로 방향 선택·필요한 표본 비교·공통 규격 통합, 실제 선정 데이터/MVP 범위 및 인수을 진행한다. NPC 모델 실제 진단, 기술·지리·카탈로그·배포의 기존 게이트는 병행한다. 현재 열린 이슈와 완료 조건은 [기준 문서](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트) 및 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 사용한다.
 
 ## 기존 시제품 실행 (연구용)
 
