@@ -656,3 +656,7 @@ RGB는 sRGB 작업 공간을 우선 권고. 배경은 불투명 PNG 검토본, �
 ## 13. 에셋 추상화·최소 원본 구성 후보 (2026-12-07)
 
 [294 전수 대조 연구](294-minimum-asset-primitive-and-sharing-boundary-study.md) · [443 정의 검토 장부](research-data/asset-abstraction-catalogue-review-v0.1-2026-12-07.json). U225/U232 typed key 443개 전수 대응 및 기존 13 config/15 context/120 planningId 보존. 아이템 75 variant의 25개 primitive 검토군, 차량 39 variant/19 body 검토군, 건물/zone/facility shell·공간·서비스 역할 분리. 검토군은 실제 원본/완성 이미지 수·공유 허가가 아니며 reference/excluded/background/output-only 제한과 직접 제작 미할당 430을 유지한다. NPC/음향/UI는 기존 120행 route의 identity/pose, cue/loop/motif 및 의미별 공통 원본 검토. 정적 10/10, 승인/assetId/quantity null 또는 false, 실제 파일·제품·권리·성능/사람 검증 없음. S2/S3 선정·검증 및 U21 유지.
+
+## 14. 에셋 합성·호환성 계약 후보 (2026-12-07)
+
+[295 연구](295-asset-composition-and-compatibility-contract-study.md) · [120행 계약 및 가상 검증 장부](research-data/asset-composition-compatibility-contract-v0.1-2026-12-07.json). 기존 작업 해상도/화풍 후보의 좌표·trim/pivot/anchor·frame/identity, coverage/recolor/occlusion/light mask 분리, DAG/alpha·색공간·재질·안전 식별, export/atlas 및 loop/cue/관측/fallback의 12 gate를 정의하고 16 책임군·120 planningId에 연결했다. 443 정의·13 config/15 context 및 기존 430 직접 미할당/비활성 보존. 구조 8/8 및 가상 metadata predicate 36/36 통과, 실제 픽셀·음향·엔진/권리/성능/사람 검증 또는 제품 구현/에셋 제작 없음. 수량/화풍/엔진/포맷/예산 미확정, U21 및 #13/#14 유지.

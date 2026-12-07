@@ -1,0 +1,2882 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "b677d225bbc92d4d5af070e6458bda0ff0f5f0e5",
+  "status": "research_contract_no_production",
+  "sourcePins": [
+    {
+      "path": "docs/292-current-design-system.md",
+      "blob": "77dfe2a70ab647f4cabf4e6984b509d001464da2"
+    },
+    {
+      "path": "docs/research-data/current-asset-production-plan-v0.1-2026-12-07.json",
+      "blob": "79e55047d48a82214f33b7cdd8a2fff8b3b19ecf"
+    },
+    {
+      "path": "docs/research-data/asset-reuse-routing-v0.1-2026-12-07.json",
+      "blob": "536ddaac2a39f5b9093d82f8cb499fa71e1b3fac"
+    },
+    {
+      "path": "docs/research-data/asset-abstraction-catalogue-review-v0.1-2026-12-07.json",
+      "blob": "59df7f6dcc6a962e72c3f6a50aeca0cd2e66e806"
+    }
+  ],
+  "policy": "This is a planning overlay and synthetic metadata contract, not renderer/importer, art file manifest, world authority or actual asset approval.",
+  "gates": {
+    "G01": "source and selected scope: exact asset/version, slot, derivative lineage, rights and production approval; no automatic activation from catalogue review",
+    "G02": "observation: only authorized known facts at the required observation time; unknown, stale and current separate; decoration cannot imply facts",
+    "G03": "geometry: frame/crop/coordinate space and aspect ratio, bounds, anchor/pivot transform, scale and explicit mirror/rotation permissions",
+    "G04": "color/alpha: authored sRGB straight alpha for PNG, mask linear coverage, declared blend/import pipeline, avoid double premultiplication",
+    "G05": "compatibility: scene/viewpoint/pose/identity/geometry version, material and allowed transform; explicit rule and no transitive merging",
+    "G06": "layer order: local mask/occlusion, stable order and acyclic constraints, required occluders available, no universal painter order",
+    "G07": "palette/material: only authored recolor mask, protected channels/regions and no semantic-only color substitutions",
+    "G08": "fallback/accessibility: equivalent authorized text/state, no fact generation or change in actions, mute/reduced motion equivalent",
+    "G09": "identity: exact character identity and approved pose/crop/attachment; generic fallback never claims another person's identity",
+    "G10": "semantic distinction: different actionable meanings explicitly distinct with labels or shape; UI grid/OSM/world data authoritative",
+    "G11": "audio geometry: cue/loop/section frame units, valid range and synchronized stems if used; declared channel/sample rate and actual audition later",
+    "G12": "audio trigger: authorized source/receipt/stage/semantic role, no duplicate one-shot on re-read, no hidden information; separate presentation randomness"
+  },
+  "families": {
+    "VIS-01": {
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ]
+    },
+    "VIS-02": {
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ]
+    },
+    "VIS-03": {
+      "profile": "portrait",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G09"
+      ]
+    },
+    "VIS-04": {
+      "profile": "actor-attachment",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ]
+    },
+    "VIS-05": {
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ]
+    },
+    "VIS-06": {
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ]
+    },
+    "VIS-07": {
+      "profile": "map",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ]
+    },
+    "VIS-08": {
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ]
+    },
+    "VIS-09": {
+      "profile": "existing-view",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G09"
+      ]
+    },
+    "VIS-10": {
+      "profile": "motion",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ]
+    },
+    "AUD-01": {
+      "profile": "ambience",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ]
+    },
+    "AUD-02": {
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ]
+    },
+    "AUD-03": {
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ]
+    },
+    "AUD-04": {
+      "profile": "music",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ]
+    },
+    "AUD-05": {
+      "profile": "voice-deferred",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ]
+    },
+    "TXT-01": {
+      "profile": "text-template",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ]
+    }
+  },
+  "planningRoutes": [
+    {
+      "planningId": "scene.dwelling",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.shared-common",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.small-retail",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.large-common-hall",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.transit-public",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.outdoor",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.unknown",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.light-day",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.light-dusk-night",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.light-power",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.weather",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.residue",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.condition",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.prop",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "variant.actor",
+      "family": "VIS-02",
+      "route": "bounded_overlay",
+      "profile": "scene-layer",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "scene.additional-role",
+      "family": "VIS-01",
+      "route": "fixed_scene_kit",
+      "profile": "scene",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06",
+        "G08"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.identity",
+      "family": "VIS-03",
+      "route": "identity_master_crop",
+      "profile": "portrait",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.crop",
+      "family": "VIS-03",
+      "route": "identity_master_crop",
+      "profile": "portrait",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.generic",
+      "family": "VIS-03",
+      "route": "identity_master_crop",
+      "profile": "portrait",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.full-body",
+      "family": "VIS-04",
+      "route": "compatible_actor_attachment",
+      "profile": "actor-attachment",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.wear",
+      "family": "VIS-04",
+      "route": "compatible_actor_attachment",
+      "profile": "actor-attachment",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.load",
+      "family": "VIS-04",
+      "route": "compatible_actor_attachment",
+      "profile": "actor-attachment",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.rest",
+      "family": "VIS-04",
+      "route": "compatible_actor_attachment",
+      "profile": "actor-attachment",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "actor.wear-traces",
+      "family": "VIS-04",
+      "route": "compatible_actor_attachment",
+      "profile": "actor-attachment",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.water-pack",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.ration",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.blanket",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.radio",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.flashlight",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.gloves",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.mat",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.aid-kit",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.daypack",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.battery-a",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.reusable-bottle",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.shears",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.dressing",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.other",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "item.exports",
+      "family": "VIS-05",
+      "route": "functional_shape_master",
+      "profile": "item",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G07",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.home",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.retail",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.community",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.transit",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.support",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.other-service",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "marker.vehicle",
+      "family": "VIS-06",
+      "route": "vector_marker_family",
+      "profile": "marker",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "map.base",
+      "family": "VIS-07",
+      "route": "vector_style_recipe",
+      "profile": "map",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "map.knowledge",
+      "family": "VIS-07",
+      "route": "vector_style_recipe",
+      "profile": "map",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "map.position",
+      "family": "VIS-07",
+      "route": "vector_style_recipe",
+      "profile": "map",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "map.route",
+      "family": "VIS-07",
+      "route": "vector_style_recipe",
+      "profile": "map",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "map.legend",
+      "family": "VIS-07",
+      "route": "vector_style_recipe",
+      "profile": "map",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.shell",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.prepare",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.place",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.person",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.information",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.end",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.settings",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui.intent",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.time",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.place",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.route",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.inventory",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.person",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.needs",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.water",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.food",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.energy",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.health",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.observation",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.report",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.correction",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.unknown",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.selected",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.draft",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.reserved",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.accepted",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.complete",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.interrupted",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.warning",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.settings",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.save",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.help",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.audio",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "icon.retry",
+      "family": "VIS-08",
+      "route": "ui_component_or_icon",
+      "profile": "ui",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "presentation.entry",
+      "family": "VIS-09",
+      "route": "existing_scene_and_identity",
+      "profile": "existing-view",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "presentation.relationship",
+      "family": "VIS-09",
+      "route": "existing_scene_and_identity",
+      "profile": "existing-view",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "presentation.end",
+      "family": "VIS-09",
+      "route": "existing_scene_and_identity",
+      "profile": "existing-view",
+      "gates": [
+        "G01",
+        "G02",
+        "G03",
+        "G08",
+        "G09"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "motion.selection",
+      "family": "VIS-10",
+      "route": "parameterized_motion",
+      "profile": "motion",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "motion.result",
+      "family": "VIS-10",
+      "route": "parameterized_motion",
+      "profile": "motion",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "motion.reduced",
+      "family": "VIS-10",
+      "route": "parameterized_motion",
+      "profile": "motion",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "amb.room",
+      "family": "AUD-01",
+      "route": "ambience_loop_mix",
+      "profile": "ambience",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "amb.outside",
+      "family": "AUD-01",
+      "route": "ambience_loop_mix",
+      "profile": "ambience",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "amb.wind",
+      "family": "AUD-01",
+      "route": "ambience_loop_mix",
+      "profile": "ambience",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "amb.rain",
+      "family": "AUD-01",
+      "route": "ambience_loop_mix",
+      "profile": "ambience",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "amb.device",
+      "family": "AUD-01",
+      "route": "ambience_loop_mix",
+      "profile": "ambience",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.move",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.transfer",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.drink",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.eat",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.equip",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.rest",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "sfx.contact",
+      "family": "AUD-02",
+      "route": "action_cue_family",
+      "profile": "action-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui-sound.select",
+      "family": "AUD-03",
+      "route": "semantic_ui_cue",
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui-sound.review",
+      "family": "AUD-03",
+      "route": "semantic_ui_cue",
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui-sound.admit",
+      "family": "AUD-03",
+      "route": "semantic_ui_cue",
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui-sound.reject",
+      "family": "AUD-03",
+      "route": "semantic_ui_cue",
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui-sound.complete",
+      "family": "AUD-03",
+      "route": "semantic_ui_cue",
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "ui-sound.received",
+      "family": "AUD-03",
+      "route": "semantic_ui_cue",
+      "profile": "ui-cue",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "music.neutral",
+      "family": "AUD-04",
+      "route": "motif_sections",
+      "profile": "music",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "music.tension",
+      "family": "AUD-04",
+      "route": "motif_sections",
+      "profile": "music",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "music.relief",
+      "family": "AUD-04",
+      "route": "motif_sections",
+      "profile": "music",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "music.entry-end",
+      "family": "AUD-04",
+      "route": "motif_sections",
+      "profile": "music",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "music.silence",
+      "family": "AUD-04",
+      "route": "motif_sections",
+      "profile": "music",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "voice.dialogue",
+      "family": "AUD-05",
+      "route": "text_first_voice_deferred",
+      "profile": "voice-deferred",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "voice.accessibility",
+      "family": "AUD-05",
+      "route": "text_first_voice_deferred",
+      "profile": "voice-deferred",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G11",
+        "G12"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "text.common",
+      "family": "TXT-01",
+      "route": "localized_template",
+      "profile": "text-template",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "text.contact",
+      "family": "TXT-01",
+      "route": "localized_template",
+      "profile": "text-template",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "text.captions",
+      "family": "TXT-01",
+      "route": "localized_template",
+      "profile": "text-template",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    },
+    {
+      "planningId": "text.debrief",
+      "family": "TXT-01",
+      "route": "localized_template",
+      "profile": "text-template",
+      "gates": [
+        "G01",
+        "G02",
+        "G08",
+        "G10"
+      ],
+      "approved": false,
+      "quantity": null,
+      "assetId": null
+    }
+  ],
+  "validation": {
+    "structural": {
+      "planCount": true,
+      "routingExact": true,
+      "families": true,
+      "gateRefs": true,
+      "sourceFlags": true,
+      "catalogue": true,
+      "coverage": true,
+      "planningRefs": true
+    },
+    "syntheticCases": [
+      {
+        "id": "C01",
+        "gate": "G03",
+        "description": "normalized point maps to same-aspect exports",
+        "input": {
+          "p": [
+            0.6,
+            0.8
+          ],
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "expected": [
+          1152,
+          864
+        ],
+        "actual": [
+          1152,
+          864
+        ],
+        "pass": true
+      },
+      {
+        "id": "C02",
+        "gate": "G03",
+        "description": "trim restoration from source-space anchor",
+        "input": {
+          "anchor": [
+            240,
+            400
+          ],
+          "trim": [
+            120,
+            100,
+            240,
+            400
+          ]
+        },
+        "expected": [
+          120,
+          300
+        ],
+        "actual": [
+          120,
+          300
+        ],
+        "pass": true
+      },
+      {
+        "id": "C03",
+        "gate": "G03",
+        "description": "cropped rectangle within source",
+        "input": {
+          "rect": [
+            120,
+            100,
+            240,
+            400
+          ],
+          "size": [
+            512,
+            512
+          ]
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C04",
+        "gate": "G03",
+        "description": "out-of-bounds crop rejected",
+        "input": {
+          "rect": [
+            400,
+            400,
+            200,
+            200
+          ],
+          "size": [
+            512,
+            512
+          ]
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C05",
+        "gate": "G03",
+        "description": "same aspect ratio valid uniform scale",
+        "input": {
+          "src": [
+            2560,
+            1440
+          ],
+          "dst": [
+            1920,
+            1080
+          ]
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C06",
+        "gate": "G03",
+        "description": "square output cannot stretch 16:9 scene",
+        "input": {
+          "src": [
+            2560,
+            1440
+          ],
+          "dst": [
+            512,
+            512
+          ]
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C07",
+        "gate": "G05",
+        "description": "compatible anchor frame",
+        "input": {
+          "base": "pose.a.v1",
+          "layer": "pose.a.v1",
+          "anchor": "hand.r",
+          "anchors": [
+            "hand.r",
+            "shoulder.l"
+          ]
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C08",
+        "gate": "G05",
+        "description": "different pose version rejected",
+        "input": {
+          "base": "pose.a.v2",
+          "layer": "pose.a.v1",
+          "anchor": "hand.r",
+          "anchors": [
+            "hand.r"
+          ]
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C09",
+        "gate": "G05",
+        "description": "anchor absent rejected",
+        "input": {
+          "base": "pose.a.v1",
+          "layer": "pose.a.v1",
+          "anchor": "hand.r",
+          "anchors": [
+            "shoulder.l"
+          ]
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C10",
+        "gate": "G03",
+        "description": "unsafe mirror rejected",
+        "input": {
+          "mirrorRequested": true,
+          "mirrorAllowed": false
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C11",
+        "gate": "G04",
+        "description": "source-over on premultiplied linear values",
+        "input": {
+          "Cs": 0.8,
+          "As": 0.5,
+          "Cb": 0.2,
+          "Ab": 0.5
+        },
+        "expected": [
+          0.45,
+          0.75
+        ],
+        "actual": [
+          0.45,
+          0.75
+        ],
+        "pass": true
+      },
+      {
+        "id": "C12",
+        "gate": "G04",
+        "description": "alpha zero source leaves destination",
+        "input": {
+          "Cs": 0.9,
+          "As": 0,
+          "Cb": 0.2,
+          "Ab": 0.5
+        },
+        "expected": [
+          0.1,
+          0.5
+        ],
+        "actual": [
+          0.1,
+          0.5
+        ],
+        "pass": true
+      },
+      {
+        "id": "C13",
+        "gate": "G04",
+        "description": "premultiplied sample cannot use straight-alpha blend",
+        "input": {
+          "storage": "premult",
+          "blend": "straight"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C14",
+        "gate": "G04",
+        "description": "coverage combines alpha and linear mask",
+        "input": {
+          "alpha": 0.8,
+          "mask": 0.5,
+          "opacity": 0.5
+        },
+        "expected": 0.2,
+        "actual": 0.2,
+        "pass": true
+      },
+      {
+        "id": "C15",
+        "gate": "G07",
+        "description": "material recolor outside region blocked",
+        "input": {
+          "mask": 0,
+          "protected": false
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C16",
+        "gate": "G07",
+        "description": "protected identity marking not recolored",
+        "input": {
+          "mask": 1,
+          "protected": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C17",
+        "gate": "G06",
+        "description": "foreground occluder sorts after actor",
+        "input": {
+          "nodes": [
+            "foreground",
+            "actor",
+            "bg"
+          ],
+          "edges": [
+            [
+              "bg",
+              "actor"
+            ],
+            [
+              "actor",
+              "foreground"
+            ]
+          ]
+        },
+        "expected": [
+          "bg",
+          "actor",
+          "foreground"
+        ],
+        "actual": [
+          "bg",
+          "actor",
+          "foreground"
+        ],
+        "pass": true
+      },
+      {
+        "id": "C18",
+        "gate": "G06",
+        "description": "cyclic occlusion rejected",
+        "input": {
+          "nodes": [
+            "actor",
+            "foreground"
+          ],
+          "edges": [
+            [
+              "actor",
+              "foreground"
+            ],
+            [
+              "foreground",
+              "actor"
+            ]
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "id": "C19",
+        "gate": "G06",
+        "description": "missing required occluder rejected",
+        "input": {
+          "nodes": [
+            "actor"
+          ],
+          "edges": [
+            [
+              "actor",
+              "foreground"
+            ]
+          ]
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "id": "C20",
+        "gate": "G02",
+        "description": "known observed rain allowed",
+        "input": {
+          "authorized": true,
+          "status": "current",
+          "value": true
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C21",
+        "gate": "G02",
+        "description": "unknown hidden hazard not rendered",
+        "input": {
+          "authorized": false,
+          "status": "unknown",
+          "value": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C22",
+        "gate": "G02",
+        "description": "last-seen person not rendered as present",
+        "input": {
+          "authorized": true,
+          "status": "historical",
+          "value": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C23",
+        "gate": "G09",
+        "description": "identity mismatch does not attach garment",
+        "input": {
+          "identity": "actor.A",
+          "layerIdentity": "actor.B",
+          "pose": "p1",
+          "layerPose": "p1"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C24",
+        "gate": "G10",
+        "description": "different safety-critical definitions cannot rely only on hue",
+        "input": {
+          "distinctMeaning": true,
+          "colorOnly": true,
+          "label": false,
+          "shape": false
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C25",
+        "gate": "G10",
+        "description": "distinct labeled purpose retained",
+        "input": {
+          "distinctMeaning": true,
+          "colorOnly": false,
+          "label": true,
+          "shape": false
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C26",
+        "gate": "G01",
+        "description": "unapproved candidate remains nonadmitted",
+        "input": {
+          "sourceApproved": false,
+          "scopeSelected": true,
+          "rightsApproved": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C27",
+        "gate": "G01",
+        "description": "synthetic approved metadata gate passes",
+        "input": {
+          "sourceApproved": true,
+          "scopeSelected": true,
+          "rightsApproved": true
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C28",
+        "gate": "G11",
+        "description": "16-bar loop range in frames",
+        "input": {
+          "start": 0,
+          "end": 2560000,
+          "total": 2560000
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C29",
+        "gate": "G11",
+        "description": "loop beyond sample frame count rejected",
+        "input": {
+          "start": 0,
+          "end": 2560001,
+          "total": 2560000
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C30",
+        "gate": "G11",
+        "description": "mismatched stem alignment rejected",
+        "input": {
+          "base": [
+            48000,
+            0,
+            2560000,
+            2560000
+          ],
+          "stem": [
+            44100,
+            0,
+            2352000,
+            2352000
+          ]
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C31",
+        "gate": "G12",
+        "description": "receipt cue cannot repeat on historical review",
+        "input": {
+          "key": "run1/receipt9/complete",
+          "seen": [
+            "run1/receipt9/complete"
+          ],
+          "isNew": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C32",
+        "gate": "G12",
+        "description": "unheard source cannot trigger cue",
+        "input": {
+          "audible": false,
+          "authorized": true,
+          "receipt": "received"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C33",
+        "gate": "G12",
+        "description": "success cue cannot use admission event",
+        "input": {
+          "role": "complete",
+          "event": "admitted"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C34",
+        "gate": "G08",
+        "description": "fallback preserves fact labels",
+        "input": {
+          "normal": [
+            "observed rain",
+            "place name"
+          ],
+          "fallback": [
+            "observed rain",
+            "place name"
+          ]
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "C35",
+        "gate": "G08",
+        "description": "fallback inventing safe state rejected",
+        "input": {
+          "normal": [
+            "unknown quality"
+          ],
+          "fallback": [
+            "safe water"
+          ]
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "C36",
+        "gate": "G02",
+        "description": "projection ignores unobserved state difference",
+        "input": {
+          "a": {
+            "known": {
+              "rain": true
+            },
+            "hidden": {
+              "danger": true
+            }
+          },
+          "b": {
+            "known": {
+              "rain": true
+            },
+            "hidden": {
+              "danger": false
+            }
+          }
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      }
+    ],
+    "scope": "connector JavaScript arithmetic, range, matching, graph and policy predicate examples; no actual images, decoded audio, masks, importer, renderer, game state, GPU, rights or users. Positive cases are invented inputs, not product approvals."
+  }
+}
