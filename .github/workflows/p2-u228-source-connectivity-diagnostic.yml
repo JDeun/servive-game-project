@@ -1,0 +1,29 @@
+name: U228 bounded source HEAD diagnostic
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/p2-u228-source-connectivity-diagnostic.yml'
+      - 'experiments/u228-source-connectivity-diagnostic.py'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Offline diagnostic privacy and classification checks
+        run: python3 experiments/u228-source-connectivity-diagnostic.py --self-test
+      - name: One frozen-source HEAD request; no GET or fallback
+        run: python3 experiments/u228-source-connectivity-diagnostic.py --head-once --output "$RUNNER_TEMP/u228-source-connectivity-diagnostic.json"
+      - name: Preserve sanitized diagnostic only
+        uses: actions/upload-artifact@v4
+        with:
+          name: u228-source-connectivity-diagnostic
+          path: ${{ runner.temp }}/u228-source-connectivity-diagnostic.json
+          if-no-files-found: error
+          retention-days: 14
