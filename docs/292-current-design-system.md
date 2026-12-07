@@ -652,3 +652,7 @@ RGB는 sRGB 작업 공간을 우선 권고. 배경은 불투명 PNG 검토본, �
 ## 12. 재사용 중심 경량 에셋 아키텍처 — S2 선행 연구 (2026-12-07)
 
 [293 연구](293-resource-efficient-asset-architecture-study.md) · [120행 재사용 경로](research-data/asset-reuse-routing-v0.1-2026-12-07.json). 사용자 방향에 따라 생성형 AI를 제작 수단으로 전제하고 도구 제품 선정 전에 원본/recipe 분리, 제한된 호환 레이어/색상·기하/벡터·공통 컴포넌트, 음향 loop/모티프/효과음 재사용, export dedup·압축·수명별 로딩, 실측 게이트를 설계한다. 기존 120 planningId에 전수 대응하며 원본 장부와 승인/수량/실제 제작 flag는 변경하지 않는다. 33의 기존 64/20은 역할 단위 비교이며 실제 절감률 아님. 293의 픽셀/PCM 산술과 실제 용량/품질/공수 검증을 구분한다. S2 도구 제품 결정은 실제 선정 MVP/slot·엔진 및 출력·권리 요구가 결정된 후 최소 필요한 역할에 한정한다. Windows/macOS 및 U21 동결 유지. 최종 화풍/지원 범위·엔진/도구·수량/용량 예산은 미확정, 실제 생성/렌더/청취/빌드/권리 검증 없음.
+
+## 13. 에셋 추상화·최소 원본 구성 후보 (2026-12-07)
+
+[294 전수 대조 연구](294-minimum-asset-primitive-and-sharing-boundary-study.md) · [443 정의 검토 장부](research-data/asset-abstraction-catalogue-review-v0.1-2026-12-07.json). U225/U232 typed key 443개 전수 대응 및 기존 13 config/15 context/120 planningId 보존. 아이템 75 variant의 25개 primitive 검토군, 차량 39 variant/19 body 검토군, 건물/zone/facility shell·공간·서비스 역할 분리. 검토군은 실제 원본/완성 이미지 수·공유 허가가 아니며 reference/excluded/background/output-only 제한과 직접 제작 미할당 430을 유지한다. NPC/음향/UI는 기존 120행 route의 identity/pose, cue/loop/motif 및 의미별 공통 원본 검토. 정적 10/10, 승인/assetId/quantity null 또는 false, 실제 파일·제품·권리·성능/사람 검증 없음. S2/S3 선정·검증 및 U21 유지.
