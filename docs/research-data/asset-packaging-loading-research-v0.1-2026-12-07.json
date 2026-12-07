@@ -1,0 +1,2580 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "59e058cb52038751c2f5d8f709d07a3aabe2c9e1",
+  "status": "research_only_no_production",
+  "sourcePins": [
+    {
+      "path": "docs/292-current-design-system.md",
+      "blob": "fe6c6d44ad7d464ebb221388c102ad0c8525047f"
+    },
+    {
+      "path": "docs/research-data/current-asset-production-plan-v0.1-2026-12-07.json",
+      "blob": "79e55047d48a82214f33b7cdd8a2fff8b3b19ecf"
+    },
+    {
+      "path": "docs/research-data/asset-composition-compatibility-contract-v0.1-2026-12-07.json",
+      "blob": "f1f70a0735df632d6651df7317619e6781ae2c57"
+    },
+    {
+      "path": "docs/research-data/asset-abstraction-catalogue-review-v0.1-2026-12-07.json",
+      "blob": "59df7f6dcc6a962e72c3f6a50aeca0cd2e66e806"
+    },
+    {
+      "path": "docs/220-geographic-release-architecture-and-source-reacquisition-study.md",
+      "blob": "fcbfe4ede8e7d7298e425c7a14d84618cb57f1c4"
+    },
+    {
+      "path": "docs/221-geographic-quality-and-region-package-scope-study.md",
+      "blob": "04651361f804f96576f888ea994ede90a384041c"
+    },
+    {
+      "path": "docs/290-current-technical-design-specification.md",
+      "blob": "17b8c36af97e41b6b4f30e3b1640f567f76ade0a"
+    },
+    {
+      "path": "docs/45-first-scope-platform-and-production-study.md",
+      "blob": "93e2b3137cd0638d354047bf50c51b813e2c6802"
+    }
+  ],
+  "profiles": {
+    "VIS-01": {
+      "profile": "scene-image",
+      "lifetime": "scene",
+      "storage": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison"
+    },
+    "VIS-02": {
+      "profile": "masked-layer",
+      "lifetime": "scene",
+      "storage": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor"
+    },
+    "VIS-03": {
+      "profile": "portrait",
+      "lifetime": "visible-actor",
+      "storage": "standalone-or-compatible-small-atlas",
+      "codecReview": "lossless alpha; bounded lossy RGB candidate; identity and profile crop preserved"
+    },
+    "VIS-04": {
+      "profile": "actor-attachment",
+      "lifetime": "visible-actor",
+      "storage": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless alpha; explicit frame/pose anchor; no automatic generation"
+    },
+    "VIS-05": {
+      "profile": "item-icon",
+      "lifetime": "inventory-view",
+      "storage": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot"
+    },
+    "VIS-06": {
+      "profile": "vector-marker",
+      "lifetime": "map-view",
+      "storage": "vector-or-compatible-atlas",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed"
+    },
+    "VIS-07": {
+      "profile": "map-style",
+      "lifetime": "map-view",
+      "storage": "vector-rules",
+      "codecReview": "local approved geodata and view overlay separate; no baked nationwide maps"
+    },
+    "VIS-08": {
+      "profile": "ui-shared",
+      "lifetime": "app",
+      "storage": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text"
+    },
+    "VIS-09": {
+      "profile": "existing-view",
+      "lifetime": "view",
+      "storage": "reference-only-default",
+      "codecReview": "reference existing approved asset, no duplicate physical copy"
+    },
+    "VIS-10": {
+      "profile": "motion-rule",
+      "lifetime": "app",
+      "storage": "code-or-token",
+      "codecReview": "parameters; reduced-motion fallback; no video/sprite sheet by default"
+    },
+    "AUD-01": {
+      "profile": "ambience-loop",
+      "lifetime": "audible-context",
+      "storage": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; loop/seek test; mono where adequate"
+    },
+    "AUD-02": {
+      "profile": "action-cue",
+      "lifetime": "run-or-active-view",
+      "storage": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed"
+    },
+    "AUD-03": {
+      "profile": "ui-cue",
+      "lifetime": "app",
+      "storage": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger"
+    },
+    "AUD-04": {
+      "profile": "music-section",
+      "lifetime": "run-or-menu",
+      "storage": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; N/T/R; no preloaded entire score"
+    },
+    "AUD-05": {
+      "profile": "voice-deferred",
+      "lifetime": "optional",
+      "storage": "text-first-no-required-audio",
+      "codecReview": "not required; no mandatory TTS/model/voice downloads"
+    },
+    "TXT-01": {
+      "profile": "text-template",
+      "lifetime": "app-or-locale",
+      "storage": "utf8-table",
+      "codecReview": "shared UTF-8 templates, dynamic fields; no baked glyph sprites"
+    }
+  },
+  "routes": [
+    {
+      "planningId": "scene.dwelling",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.shared-common",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.small-retail",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.large-common-hall",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.transit-public",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.outdoor",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.unknown",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "fallback_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.light-day",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.light-dusk-night",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.light-power",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.weather",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.residue",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.condition",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.prop",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "variant.actor",
+      "family": "VIS-02",
+      "compositionProfile": "scene-layer",
+      "profile": "masked-layer",
+      "lifetimeCandidate": "scene",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "linear mask single channel if supported; lossless coverage; preserve crop/anchor",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "scene.additional-role",
+      "family": "VIS-01",
+      "compositionProfile": "scene",
+      "profile": "scene-image",
+      "lifetimeCandidate": "deferred",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "lossless baseline; lossy WebP/JPEG opaque or GPU block candidate only after comparison",
+      "existingMode": "deferred_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.identity",
+      "family": "VIS-03",
+      "compositionProfile": "portrait",
+      "profile": "portrait",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "lossless alpha; bounded lossy RGB candidate; identity and profile crop preserved",
+      "existingMode": "per_identity_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.crop",
+      "family": "VIS-03",
+      "compositionProfile": "portrait",
+      "profile": "portrait",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "standalone-or-compatible-small-atlas",
+      "codecReview": "lossless alpha; bounded lossy RGB candidate; identity and profile crop preserved",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.generic",
+      "family": "VIS-03",
+      "compositionProfile": "portrait",
+      "profile": "portrait",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "lossless alpha; bounded lossy RGB candidate; identity and profile crop preserved",
+      "existingMode": "fallback_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.full-body",
+      "family": "VIS-04",
+      "compositionProfile": "actor-attachment",
+      "profile": "actor-attachment",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless alpha; explicit frame/pose anchor; no automatic generation",
+      "existingMode": "per_identity_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.wear",
+      "family": "VIS-04",
+      "compositionProfile": "actor-attachment",
+      "profile": "actor-attachment",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless alpha; explicit frame/pose anchor; no automatic generation",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.load",
+      "family": "VIS-04",
+      "compositionProfile": "actor-attachment",
+      "profile": "actor-attachment",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless alpha; explicit frame/pose anchor; no automatic generation",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.rest",
+      "family": "VIS-04",
+      "compositionProfile": "actor-attachment",
+      "profile": "actor-attachment",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless alpha; explicit frame/pose anchor; no automatic generation",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "actor.wear-traces",
+      "family": "VIS-04",
+      "compositionProfile": "actor-attachment",
+      "profile": "actor-attachment",
+      "lifetimeCandidate": "visible-actor",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless alpha; explicit frame/pose anchor; no automatic generation",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.water-pack",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.ration",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.blanket",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.radio",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.flashlight",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.gloves",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.mat",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.aid-kit",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.daypack",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.battery-a",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.reusable-bottle",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.shears",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.dressing",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "base_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.other",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "deferred",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "deferred_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "item.exports",
+      "family": "VIS-05",
+      "compositionProfile": "item",
+      "profile": "item-icon",
+      "lifetimeCandidate": "inventory-view",
+      "storageCandidate": "compatible-small-atlas-or-standalone",
+      "codecReview": "lossless PNG/WebP or renderer native; exact semantic silhouette; output per actual slot",
+      "existingMode": "derived_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.home",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.retail",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.community",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.transit",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.support",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.other-service",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "deferred",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "deferred_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "marker.vehicle",
+      "family": "VIS-06",
+      "compositionProfile": "marker",
+      "profile": "vector-marker",
+      "lifetimeCandidate": "deferred",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "shared vector paths, text and data separate; raster only if needed",
+      "existingMode": "deferred_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "map.base",
+      "family": "VIS-07",
+      "compositionProfile": "map",
+      "profile": "map-style",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "local approved geodata and view overlay separate; no baked nationwide maps",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "map.knowledge",
+      "family": "VIS-07",
+      "compositionProfile": "map",
+      "profile": "map-style",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "local approved geodata and view overlay separate; no baked nationwide maps",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "map.position",
+      "family": "VIS-07",
+      "compositionProfile": "map",
+      "profile": "map-style",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "local approved geodata and view overlay separate; no baked nationwide maps",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "map.route",
+      "family": "VIS-07",
+      "compositionProfile": "map",
+      "profile": "map-style",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "local approved geodata and view overlay separate; no baked nationwide maps",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "map.legend",
+      "family": "VIS-07",
+      "compositionProfile": "map",
+      "profile": "map-style",
+      "lifetimeCandidate": "map-view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "local approved geodata and view overlay separate; no baked nationwide maps",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.shell",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.prepare",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.place",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.person",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.information",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.end",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.settings",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui.intent",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "component_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.time",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.place",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.route",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.inventory",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.person",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.needs",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.water",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.food",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.energy",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.health",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.observation",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.report",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.correction",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.unknown",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.selected",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.draft",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.reserved",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.accepted",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.complete",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.interrupted",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.warning",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.settings",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.save",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.help",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.audio",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "icon.retry",
+      "family": "VIS-08",
+      "compositionProfile": "ui",
+      "profile": "ui-shared",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "vector-or-compatible-atlas",
+      "codecReview": "token/component/24x24 vector; nine-slice optional; avoid raster text",
+      "existingMode": "common_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "presentation.entry",
+      "family": "VIS-09",
+      "compositionProfile": "existing-view",
+      "profile": "existing-view",
+      "lifetimeCandidate": "view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "reference existing approved asset, no duplicate physical copy",
+      "existingMode": "reuse_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "presentation.relationship",
+      "family": "VIS-09",
+      "compositionProfile": "existing-view",
+      "profile": "existing-view",
+      "lifetimeCandidate": "view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "reference existing approved asset, no duplicate physical copy",
+      "existingMode": "reuse_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "presentation.end",
+      "family": "VIS-09",
+      "compositionProfile": "existing-view",
+      "profile": "existing-view",
+      "lifetimeCandidate": "view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "reference existing approved asset, no duplicate physical copy",
+      "existingMode": "reuse_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "motion.selection",
+      "family": "VIS-10",
+      "compositionProfile": "motion",
+      "profile": "motion-rule",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "parameters; reduced-motion fallback; no video/sprite sheet by default",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "motion.result",
+      "family": "VIS-10",
+      "compositionProfile": "motion",
+      "profile": "motion-rule",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "parameters; reduced-motion fallback; no video/sprite sheet by default",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "motion.reduced",
+      "family": "VIS-10",
+      "compositionProfile": "motion",
+      "profile": "motion-rule",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "parameters; reduced-motion fallback; no video/sprite sheet by default",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "amb.room",
+      "family": "AUD-01",
+      "compositionProfile": "ambience",
+      "profile": "ambience-loop",
+      "lifetimeCandidate": "audible-context",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; loop/seek test; mono where adequate",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "amb.outside",
+      "family": "AUD-01",
+      "compositionProfile": "ambience",
+      "profile": "ambience-loop",
+      "lifetimeCandidate": "audible-context",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; loop/seek test; mono where adequate",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "amb.wind",
+      "family": "AUD-01",
+      "compositionProfile": "ambience",
+      "profile": "ambience-loop",
+      "lifetimeCandidate": "audible-context",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; loop/seek test; mono where adequate",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "amb.rain",
+      "family": "AUD-01",
+      "compositionProfile": "ambience",
+      "profile": "ambience-loop",
+      "lifetimeCandidate": "audible-context",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; loop/seek test; mono where adequate",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "amb.device",
+      "family": "AUD-01",
+      "compositionProfile": "ambience",
+      "profile": "ambience-loop",
+      "lifetimeCandidate": "audible-context",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; loop/seek test; mono where adequate",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.move",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.transfer",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.drink",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.eat",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.equip",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.rest",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "sfx.contact",
+      "family": "AUD-02",
+      "compositionProfile": "action-cue",
+      "profile": "action-cue",
+      "lifetimeCandidate": "run-or-active-view",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "short PCM16/ADPCM/QOA where supported; compressed long cues only if needed",
+      "existingMode": "reuse_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui-sound.select",
+      "family": "AUD-03",
+      "compositionProfile": "ui-cue",
+      "profile": "ui-cue",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui-sound.review",
+      "family": "AUD-03",
+      "compositionProfile": "ui-cue",
+      "profile": "ui-cue",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui-sound.admit",
+      "family": "AUD-03",
+      "compositionProfile": "ui-cue",
+      "profile": "ui-cue",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui-sound.reject",
+      "family": "AUD-03",
+      "compositionProfile": "ui-cue",
+      "profile": "ui-cue",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui-sound.complete",
+      "family": "AUD-03",
+      "compositionProfile": "ui-cue",
+      "profile": "ui-cue",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "ui-sound.received",
+      "family": "AUD-03",
+      "compositionProfile": "ui-cue",
+      "profile": "ui-cue",
+      "lifetimeCandidate": "app",
+      "storageCandidate": "small-decoded-cue-pool",
+      "codecReview": "short PCM16/ADPCM/QOA comparison; distinct semantic trigger",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "music.neutral",
+      "family": "AUD-04",
+      "compositionProfile": "music",
+      "profile": "music-section",
+      "lifetimeCandidate": "run-or-menu",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; N/T/R; no preloaded entire score",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "music.tension",
+      "family": "AUD-04",
+      "compositionProfile": "music",
+      "profile": "music-section",
+      "lifetimeCandidate": "run-or-menu",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; N/T/R; no preloaded entire score",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "music.relief",
+      "family": "AUD-04",
+      "compositionProfile": "music",
+      "profile": "music-section",
+      "lifetimeCandidate": "run-or-menu",
+      "storageCandidate": "stream-or-bounded-buffer",
+      "codecReview": "Ogg Vorbis or supported alternative; N/T/R; no preloaded entire score",
+      "existingMode": "cue_master",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "music.entry-end",
+      "family": "AUD-04",
+      "compositionProfile": "music",
+      "profile": "music-section",
+      "lifetimeCandidate": "run-or-menu",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "Ogg Vorbis or supported alternative; N/T/R; no preloaded entire score",
+      "existingMode": "reuse_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "music.silence",
+      "family": "AUD-04",
+      "compositionProfile": "music",
+      "profile": "music-section",
+      "lifetimeCandidate": "run-or-menu",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "Ogg Vorbis or supported alternative; N/T/R; no preloaded entire score",
+      "existingMode": "style_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "voice.dialogue",
+      "family": "AUD-05",
+      "compositionProfile": "voice-deferred",
+      "profile": "voice-deferred",
+      "lifetimeCandidate": "deferred",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "not required; no mandatory TTS/model/voice downloads",
+      "existingMode": "deferred_template",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "voice.accessibility",
+      "family": "AUD-05",
+      "compositionProfile": "voice-deferred",
+      "profile": "voice-deferred",
+      "lifetimeCandidate": "optional",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "not required; no mandatory TTS/model/voice downloads",
+      "existingMode": "fallback_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "text.common",
+      "family": "TXT-01",
+      "compositionProfile": "text-template",
+      "profile": "text-template",
+      "lifetimeCandidate": "app-or-locale",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "shared UTF-8 templates, dynamic fields; no baked glyph sprites",
+      "existingMode": "template_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "text.contact",
+      "family": "TXT-01",
+      "compositionProfile": "text-template",
+      "profile": "text-template",
+      "lifetimeCandidate": "app-or-locale",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "shared UTF-8 templates, dynamic fields; no baked glyph sprites",
+      "existingMode": "template_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "text.captions",
+      "family": "TXT-01",
+      "compositionProfile": "text-template",
+      "profile": "text-template",
+      "lifetimeCandidate": "app-or-locale",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "shared UTF-8 templates, dynamic fields; no baked glyph sprites",
+      "existingMode": "template_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    },
+    {
+      "planningId": "text.debrief",
+      "family": "TXT-01",
+      "compositionProfile": "text-template",
+      "profile": "text-template",
+      "lifetimeCandidate": "app-or-locale",
+      "storageCandidate": "reference-rule-or-deferred-no-new-media-by-default",
+      "codecReview": "shared UTF-8 templates, dynamic fields; no baked glyph sprites",
+      "existingMode": "template_rule",
+      "approved": false,
+      "assetId": null,
+      "quantity": null,
+      "actualBytes": null
+    }
+  ],
+  "budget": {
+    "groups": [
+      {
+        "id": "engine_os_arch",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "engine_dependencies",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "common_ui_font_text",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "visual_resources",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "audio_resources",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "static_catalogue_rules",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "selected_region_data_and_index",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "other_required_runtime",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "package_metadata_and_notices",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      },
+      {
+        "id": "optional_local_llm_model_and_runtime_separate",
+        "actualDownloadBytes": null,
+        "actualInstalledBytes": null,
+        "actualResidentBytes": null
+      }
+    ],
+    "targetBytes": null,
+    "actualTotalBytes": null,
+    "rule": "null if required group unknown; optional LLM separately measured; no estimate from planning rows"
+  },
+  "arithmetic": {
+    "texturePayloadAssumptions": "no headers, alignment, staging, allocator, GPU driver or file compression; BC1 opaque candidate; BC7 alpha-capable 16 bytes/4x4 block; mip chains floor each axis, min 1",
+    "textures": [
+      {
+        "name": "scene",
+        "w": 1920,
+        "h": 1080,
+        "rgba8": 8294400,
+        "rgba8Mip": 11058620,
+        "bc1": 1036800,
+        "bc7": 2073600,
+        "bc7Mip": 2766224,
+        "r8": 2073600
+      },
+      {
+        "name": "portrait",
+        "w": 480,
+        "h": 480,
+        "rgba8": 921600,
+        "rgba8Mip": 1228736,
+        "bc1": 115200,
+        "bc7": 230400,
+        "bc7Mip": 307376,
+        "r8": 230400
+      },
+      {
+        "name": "item",
+        "w": 128,
+        "h": 128,
+        "rgba8": 65536,
+        "rgba8Mip": 87380,
+        "bc1": 8192,
+        "bc7": 16384,
+        "bc7Mip": 21872,
+        "r8": 16384
+      },
+      {
+        "name": "atlas",
+        "w": 512,
+        "h": 512,
+        "rgba8": 1048576,
+        "rgba8Mip": 1398100,
+        "bc1": 131072,
+        "bc7": 262144,
+        "bc7Mip": 349552,
+        "r8": 262144
+      },
+      {
+        "name": "odd-dimension",
+        "w": 5,
+        "h": 5,
+        "rgba8": 100,
+        "rgba8Mip": 120,
+        "bc1": 32,
+        "bc7": 64,
+        "bc7Mip": 96,
+        "r8": 25
+      }
+    ],
+    "packingAssumptions": "synthetic uniform grid shelf, no mipmaps or GPU driver overhead; not actual artwork, packer, batching or measured performance",
+    "packing": [
+      {
+        "name": "26 synthetic UI glyphs 48 square, 2px each side",
+        "count": 26,
+        "w": 48,
+        "h": 48,
+        "pad": 2,
+        "candidates": [
+          {
+            "side": 128,
+            "pages": 7,
+            "perPage": 4,
+            "allocationBytes": 458752,
+            "occupiedRatio": 0.5223214285714286,
+            "standaloneBytes": 239616
+          },
+          {
+            "side": 256,
+            "pages": 2,
+            "perPage": 16,
+            "allocationBytes": 524288,
+            "occupiedRatio": 0.45703125,
+            "standaloneBytes": 239616
+          },
+          {
+            "side": 512,
+            "pages": 1,
+            "perPage": 81,
+            "allocationBytes": 1048576,
+            "occupiedRatio": 0.228515625,
+            "standaloneBytes": 239616
+          }
+        ]
+      },
+      {
+        "name": "13 synthetic item outputs 128 square, 2px each side",
+        "count": 13,
+        "w": 128,
+        "h": 128,
+        "pad": 2,
+        "candidates": [
+          {
+            "side": 256,
+            "pages": 13,
+            "perPage": 1,
+            "allocationBytes": 3407872,
+            "occupiedRatio": 0.25,
+            "standaloneBytes": 851968
+          },
+          {
+            "side": 512,
+            "pages": 2,
+            "perPage": 9,
+            "allocationBytes": 2097152,
+            "occupiedRatio": 0.40625,
+            "standaloneBytes": 851968
+          },
+          {
+            "side": 1024,
+            "pages": 1,
+            "perPage": 49,
+            "allocationBytes": 4194304,
+            "occupiedRatio": 0.203125,
+            "standaloneBytes": 851968
+          }
+        ]
+      }
+    ],
+    "audio": [
+      {
+        "seconds": 600,
+        "rate": 48000,
+        "bits": 24,
+        "channels": 2,
+        "pcm": 172800000,
+        "nominal128kbps": 9600000
+      },
+      {
+        "seconds": 2,
+        "rate": 48000,
+        "bits": 16,
+        "channels": 1,
+        "pcm": 192000,
+        "nominal96kbps": 24000
+      }
+    ]
+  },
+  "validation": {
+    "structure": {
+      "rows": true,
+      "profiles": true,
+      "composition": true,
+      "catalogue": true,
+      "nonActivation": true,
+      "coverage": true,
+      "preserveGates": true,
+      "unknownBudget": true
+    },
+    "cases": [
+      {
+        "id": "P01",
+        "desc": "RGBA8 1080p exact raw bytes",
+        "input": [
+          1920,
+          1080
+        ],
+        "expected": 8294400,
+        "actual": 8294400,
+        "pass": true
+      },
+      {
+        "id": "P02",
+        "desc": "BC7 1080p 4x4 block payload",
+        "input": [
+          1920,
+          1080
+        ],
+        "expected": 2073600,
+        "actual": 2073600,
+        "pass": true
+      },
+      {
+        "id": "P03",
+        "desc": "odd block dimensions round up",
+        "input": [
+          5,
+          5
+        ],
+        "expected": 64,
+        "actual": 64,
+        "pass": true
+      },
+      {
+        "id": "P04",
+        "desc": "RGBA8 128x128 complete mip chain",
+        "input": [
+          128,
+          128
+        ],
+        "expected": 87380,
+        "actual": 87380,
+        "pass": true
+      },
+      {
+        "id": "P05",
+        "desc": "BC7 tiny mips consume complete block",
+        "input": [
+          4,
+          4
+        ],
+        "expected": 48,
+        "actual": 48,
+        "pass": true
+      },
+      {
+        "id": "P06",
+        "desc": "R8 mask raw bytes",
+        "input": [
+          512,
+          512
+        ],
+        "expected": 262144,
+        "actual": 262144,
+        "pass": true
+      },
+      {
+        "id": "P07",
+        "desc": "26 icons padded fit across two 256 pages",
+        "input": {
+          "count": 26,
+          "w": 48,
+          "h": 48,
+          "pad": 2,
+          "side": 256
+        },
+        "expected": 2,
+        "actual": 2,
+        "pass": true
+      },
+      {
+        "id": "P08",
+        "desc": "13 items with padding require two 512 pages",
+        "input": {
+          "count": 13,
+          "w": 128,
+          "h": 128,
+          "pad": 2,
+          "side": 512
+        },
+        "expected": 2,
+        "actual": 2,
+        "pass": true
+      },
+      {
+        "id": "P09",
+        "desc": "atlas may allocate more bytes than standalone",
+        "input": {
+          "count": 13,
+          "w": 128,
+          "h": 128,
+          "pad": 2,
+          "side": 512
+        },
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "P10",
+        "desc": "asset larger than atlas is rejected",
+        "input": {
+          "count": 1,
+          "w": 512,
+          "h": 512,
+          "pad": 2,
+          "side": 512
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "id": "P11",
+        "desc": "600s nominal 128kbps bytes",
+        "input": 600,
+        "expected": 9600000,
+        "actual": 9600000,
+        "pass": true
+      },
+      {
+        "id": "P12",
+        "desc": "two-second mono PCM16",
+        "input": 2,
+        "expected": 192000,
+        "actual": 192000,
+        "pass": true
+      },
+      {
+        "id": "P13",
+        "desc": "dependency closure keeps shared data and drops unreachable authoring roots",
+        "input": {
+          "roots": [
+            "app",
+            "dynamic"
+          ],
+          "nodes": {
+            "app": [
+              "ui",
+              "data"
+            ],
+            "ui": [
+              "font"
+            ],
+            "dynamic": [
+              "data"
+            ],
+            "data": [],
+            "font": [],
+            "master": []
+          }
+        },
+        "expected": [
+          "app",
+          "data",
+          "dynamic",
+          "font",
+          "ui"
+        ],
+        "actual": [
+          "app",
+          "data",
+          "dynamic",
+          "font",
+          "ui"
+        ],
+        "pass": true
+      },
+      {
+        "id": "P14",
+        "desc": "missing dynamic dependency blocks pack",
+        "input": {
+          "roots": [
+            "app"
+          ],
+          "nodes": {
+            "app": [
+              "missing"
+            ]
+          }
+        },
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "id": "P15",
+        "desc": "cyclic dependency closure terminates",
+        "input": {
+          "roots": [
+            "a"
+          ],
+          "nodes": {
+            "a": [
+              "b"
+            ],
+            "b": [
+              "a"
+            ]
+          }
+        },
+        "expected": [
+          "a",
+          "b"
+        ],
+        "actual": [
+          "a",
+          "b"
+        ],
+        "pass": true
+      },
+      {
+        "id": "P16",
+        "desc": "same content and import semantics charged once",
+        "input": [
+          {
+            "hash": "x",
+            "importProfile": "srgb",
+            "bytes": 10
+          },
+          {
+            "hash": "x",
+            "importProfile": "srgb",
+            "bytes": 10
+          }
+        ],
+        "expected": 10,
+        "actual": 10,
+        "pass": true
+      },
+      {
+        "id": "P17",
+        "desc": "same source with distinct runtime import semantics not merged",
+        "input": [
+          {
+            "hash": "x",
+            "importProfile": "srgb",
+            "bytes": 10
+          },
+          {
+            "hash": "x",
+            "importProfile": "linear-mask",
+            "bytes": 10
+          }
+        ],
+        "expected": 20,
+        "actual": 20,
+        "pass": true
+      },
+      {
+        "id": "P18",
+        "desc": "conflicting stored sizes under same dedup key rejected",
+        "input": [
+          {
+            "hash": "x",
+            "importProfile": "srgb",
+            "bytes": 10
+          },
+          {
+            "hash": "x",
+            "importProfile": "srgb",
+            "bytes": 11
+          }
+        ],
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "id": "P19",
+        "desc": "LRU only evicts inactive unpinned no-inflight resources",
+        "input": {
+          "cap": 30,
+          "list": [
+            {
+              "id": "core",
+              "bytes": 15,
+              "refs": 0,
+              "pinned": true,
+              "inflight": false,
+              "last": 0
+            },
+            {
+              "id": "a",
+              "bytes": 10,
+              "refs": 0,
+              "pinned": false,
+              "inflight": false,
+              "last": 1
+            },
+            {
+              "id": "b",
+              "bytes": 12,
+              "refs": 0,
+              "pinned": false,
+              "inflight": false,
+              "last": 2
+            },
+            {
+              "id": "view",
+              "bytes": 10,
+              "refs": 1,
+              "pinned": false,
+              "inflight": false,
+              "last": 0
+            }
+          ]
+        },
+        "expected": {
+          "removed": [
+            "a",
+            "b"
+          ],
+          "overBudget": false,
+          "total": 25
+        },
+        "actual": {
+          "removed": [
+            "a",
+            "b"
+          ],
+          "overBudget": false,
+          "total": 25
+        },
+        "pass": true
+      },
+      {
+        "id": "P20",
+        "desc": "pinned/active budget breach cannot evict critical resource",
+        "input": {
+          "cap": 10,
+          "list": [
+            {
+              "id": "core",
+              "bytes": 12,
+              "refs": 1,
+              "pinned": true,
+              "inflight": false,
+              "last": 0
+            }
+          ]
+        },
+        "expected": {
+          "removed": [],
+          "overBudget": true,
+          "total": 12
+        },
+        "actual": {
+          "removed": [],
+          "overBudget": true,
+          "total": 12
+        },
+        "pass": true
+      },
+      {
+        "id": "P21",
+        "desc": "inflight upload not evicted",
+        "input": {
+          "cap": 10,
+          "list": [
+            {
+              "id": "pending",
+              "bytes": 12,
+              "refs": 0,
+              "pinned": false,
+              "inflight": true,
+              "last": 0
+            }
+          ]
+        },
+        "expected": {
+          "removed": [],
+          "overBudget": true,
+          "total": 12
+        },
+        "actual": {
+          "removed": [],
+          "overBudget": true,
+          "total": 12
+        },
+        "pass": true
+      },
+      {
+        "id": "P22",
+        "desc": "stale async view result discarded",
+        "input": {
+          "issued": "view.1",
+          "current": "view.2",
+          "pack": "p1",
+          "currentPack": "p1"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "P23",
+        "desc": "wrong package version result discarded",
+        "input": {
+          "issued": "view.2",
+          "current": "view.2",
+          "pack": "p1",
+          "currentPack": "p2"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "P24",
+        "desc": "missing required region data blocks run instead of blank authority",
+        "input": {
+          "required": true,
+          "available": false,
+          "kind": "region"
+        },
+        "expected": "block-run",
+        "actual": "block-run",
+        "pass": true
+      },
+      {
+        "id": "P25",
+        "desc": "missing decorative portrait permits authorized fallback",
+        "input": {
+          "required": false,
+          "available": false,
+          "kind": "portrait"
+        },
+        "expected": "visual-fallback",
+        "actual": "visual-fallback",
+        "pass": true
+      },
+      {
+        "id": "P26",
+        "desc": "unknown component size prevents total estimate",
+        "input": [
+          100,
+          null,
+          30
+        ],
+        "expected": null,
+        "actual": null,
+        "pass": true
+      },
+      {
+        "id": "P27",
+        "desc": "same package byte count not doubled across aliases",
+        "input": [
+          {
+            "hash": "A",
+            "importProfile": "stored",
+            "bytes": 100
+          },
+          {
+            "hash": "A",
+            "importProfile": "stored",
+            "bytes": 100
+          },
+          {
+            "hash": "B",
+            "importProfile": "stored",
+            "bytes": 30
+          }
+        ],
+        "expected": 130,
+        "actual": 130,
+        "pass": true
+      },
+      {
+        "id": "P28",
+        "desc": "package binding mismatch refuses silent substitution",
+        "input": {
+          "save": "region-v1",
+          "loaded": "region-v2"
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "P29",
+        "desc": "known update changed chunks only synthetic payload",
+        "input": {
+          "old": {
+            "core": "a",
+            "ui": "b",
+            "region": "c"
+          },
+          "next": [
+            {
+              "id": "core",
+              "hash": "a",
+              "bytes": 50
+            },
+            {
+              "id": "ui",
+              "hash": "z",
+              "bytes": 10
+            },
+            {
+              "id": "region",
+              "hash": "c",
+              "bytes": 20
+            }
+          ]
+        },
+        "expected": 10,
+        "actual": 10,
+        "pass": true
+      },
+      {
+        "id": "P30",
+        "desc": "unverified download cannot activate new manifest",
+        "input": {
+          "hashOK": true,
+          "signatureOK": false,
+          "dependenciesOK": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ],
+    "scope": "connector JavaScript formula, synthetic dependency closure and policy predicates; no compression codec, packaging, image/audio import, live cache/loader, engine, real region, font, model, operating-system/device measurements or production tests"
+  }
+}

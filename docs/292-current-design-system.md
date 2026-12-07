@@ -660,3 +660,7 @@ RGB는 sRGB 작업 공간을 우선 권고. 배경은 불투명 PNG 검토본, �
 ## 14. 에셋 합성·호환성 계약 후보 (2026-12-07)
 
 [295 연구](295-asset-composition-and-compatibility-contract-study.md) · [120행 계약 및 가상 검증 장부](research-data/asset-composition-compatibility-contract-v0.1-2026-12-07.json). 기존 작업 해상도/화풍 후보의 좌표·trim/pivot/anchor·frame/identity, coverage/recolor/occlusion/light mask 분리, DAG/alpha·색공간·재질·안전 식별, export/atlas 및 loop/cue/관측/fallback의 12 gate를 정의하고 16 책임군·120 planningId에 연결했다. 443 정의·13 config/15 context 및 기존 430 직접 미할당/비활성 보존. 구조 8/8 및 가상 metadata predicate 36/36 통과, 실제 픽셀·음향·엔진/권리/성능/사람 검증 또는 제품 구현/에셋 제작 없음. 수량/화풍/엔진/포맷/예산 미확정, U21 및 #13/#14 유지.
+
+## 15. 압축·패키징·리소스 로딩 후보 (2026-12-07)
+
+[296 연구](296-asset-compression-packaging-and-loading-study.md) · [120행 profile/산술 및 가상 검증 장부](research-data/asset-packaging-loading-research-v0.1-2026-12-07.json). 제작 원본/다운로드/설치/RAM·GPU/patch 비용 분리, lossless/lossy/GPU block·mips/atlas 비교, 음악 loop·짧은 cue 및 한글 font coverage·OSM region/정적 DB/선택 LLM/OS·arch별 runtime의 별도 용량 장부. selected roots+동적 refs closure, import-aware dedup, 버전/권리·필수 offline region, pinned/active/inflight 보호·bounded idle cache 및 stale load 거절. 16군/120행 및 443/13/15/430·295 12 gate 보존, 구조 8/8·가상 30/30 통과. 실제 codec/packer/engine/build/품질/메모리·권리 실측 없음. 전체 MB/엔진/포맷/실제 수량 미정 및 U21 유지. 다음은 제작·검수 자동화 설계.
