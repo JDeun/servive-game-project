@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/p2-u228-geographic-quality-comparison.yml'
       - 'experiments/u228-geographic-quality-comparison.py'
+      - 'experiments/u228-source-object-evidence.py'
       - 'docs/research-data/u228-geographic-quality-and-region-scope-v0.1-2026-12-04.json'
 permissions:
   contents: read
@@ -27,5 +28,16 @@ jobs:
           python -m pip install shapely==2.1.2 numpy==2.2.6
       - name: Synthetic comparisons and source pins
         run: python experiments/u228-geographic-quality-comparison.py
+      - name: Derived evidence synthetic checks
+        run: python experiments/u228-source-object-evidence.py --self-test
       - name: Exact source and selective multipolygon comparison
-        run: python experiments/u228-geographic-quality-comparison.py --native
+        run: python experiments/u228-geographic-quality-comparison.py --native --evidence-output "$RUNNER_TEMP/u228-source-object-evidence.json"
+      - name: Preserve derived public source evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: u228-source-object-evidence
+          path: |
+            ${{ runner.temp }}/u228-source-object-evidence.json
+            ${{ runner.temp }}/u228-source-object-evidence.json.manifest.json
+          if-no-files-found: error
+          retention-days: 14

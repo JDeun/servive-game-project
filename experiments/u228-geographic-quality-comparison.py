@@ -401,7 +401,7 @@ def structural_transport_selftest(crosswalk):
     ck((geometry["full_extract_structure"]["component_count"],len(rows),g["all_candidates"]["object_count"],g["inside_geometry_contact"]["object_count"],g["multiple_inside_component_contacts"]["object_count"],g["only_outside_full_graph_geometry_contact"]["object_count"],[x["facility_way_geometry_contact_candidates"]["object_count"] for x in rows],geometry["facility_relations_location_unverified"]["object_count"]),(3,2,2,1,1,1,[1,1],1))
     return len(checks)
 
-def native(c):
+def native(c, evidence_output=None):
     crosswalk=facility_crosswalk()
     p=c["experiment"]["input"];out={"study":"U228","status":"blocked","source_verified":False,"raw_published":False,"actual_region_packages":0,"official_korean_files":0}
     with tempfile.TemporaryDirectory() as td:
@@ -457,15 +457,44 @@ def native(c):
             "structural_transport_audit":structural_transport_audit(expanded,EXPANDED_FACILITY_BBOX,crosswalk),
             "limitations":"Overlapping samples are reported separately and never summed. No full expanded-region road/building quality validation, physical facility count, completeness, launch/support-region adoption or user-location inference."
         }
+        if evidence_output is not None:
+            helper_path=ROOT/"experiments/u228-source-object-evidence.py"
+            helper=runpy.run_path(str(helper_path))
+            import os
+            provenance={"exporterGitBlob":helper["git_blob"](helper_path),
+                        "runnerGitBlob":helper["git_blob"](__file__),
+                        "contractGitBlob":helper["git_blob"](CONTRACT),
+                        "crosswalkGitBlob":CROSSWALK_BLOB,"osmium":out["osmium"]}
+            commit=os.environ.get("GITHUB_SHA","")
+            provenance["executedCommit"]=commit if re.fullmatch(r"[0-9a-f]{40}",commit) else None
+            provenance["exporterCodeUrl"]=(
+                "https://github.com/JDeun/servive-game-project/blob/"+commit+"/experiments/u228-source-object-evidence.py"
+                if provenance["executedCommit"] else None)
+            manifest=helper["write_evidence"](
+                evidence_output,xml=xml,bbox=EXPANDED_FACILITY_BBOX,crosswalk=crosswalk,
+                source_pin=p,extract_pbf=cut,
+                expected_transport=out["expanded_facility_sample"]["structural_transport_audit"],
+                provenance=provenance)
+            # Aggregate calculations remain unchanged; this optional extension is explicit.
+            out["raw_published_scope"]="full source PBF/XML only; derived source-object evidence is separate"
+            out["sourceObjectEvidenceExported"]=True
+            out["source_object_evidence"]={"schema":manifest["schema"],"bytes":manifest["bytes"],
+                                           "sha256":manifest["sha256"],"actualRegionPackageId":None,
+                                           "scope":"separately requested optional research export; original aggregate-only contract does not authorize this extension"}
+            # IDs/coordinates stay in the artifact; this separate log line is metadata only.
+            print("U228_SOURCE_EVIDENCE "+json.dumps(manifest,sort_keys=True))
         out["status"]="exact_source_comparison_observed_not_admitted"
         out["limitations"]="sample only; baseline candidates not verified in-bounds/exhaustive; dependency expansion is not local coverage; valid planar topology is not positional or physical identity accuracy; no real access, risk, official join, release rights or package approval"
         return out
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--native",action="store_true");args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--native",action="store_true")
+    ap.add_argument("--evidence-output",type=pathlib.Path,help="Optional derived source-object JSON; full raw PBF/XML remain temporary")
+    args=ap.parse_args()
+    if args.evidence_output is not None and not args.native:ap.error("--evidence-output requires --native")
     c=json.loads(CONTRACT.read_text());pins=verify(c);crosswalk=facility_crosswalk();checks=selftest();facility_checks=facility_selftest(crosswalk);structural_checks=structural_transport_selftest(crosswalk)
     if not args.native:print(json.dumps({"study":"U228","pins_verified":pins,"fixture_checks":checks,"facility_fixture_checks":facility_checks,"structural_transport_fixture_checks":structural_checks,"facility_crosswalk_git_blob":CROSSWALK_BLOB,"native":False},sort_keys=True));return
-    try:out=native(c)
+    try:out=native(c,args.evidence_output)
     except (subprocess.TimeoutExpired,OSError,ValueError,ET.ParseError) as exc:
         out={"study":"U228","status":"native_blocked","error_class":type(exc).__name__,"raw_published":False,"actual_region_packages":0}
     out["pins_verified"]=pins;out["fixture_checks"]=checks
