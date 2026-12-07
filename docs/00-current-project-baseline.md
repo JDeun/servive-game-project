@@ -66,7 +66,7 @@ NPC는 재사용 템플릿/역할과 소수 개인값·기억/현재 상태·지
 - D05의 다회차 보상→시작 물품/선택지 확장 방향은 유지한다. 프로필/해금, 회차별 준비 예산, 현재 회차 자산·기억을 분리한다. 재추첨·보상 수치·실패 후 처리·수평/수직 성장·저장 보존/삭제 정책은 미확정. 동일 활성 회차의 저장 복원과 독립 새 회차를 구별한다.
 - **U179 확정 방향:** 특정 세계 상황이 실제 성립한 동일 회차에서 생존 성공하면 별도 무한 세계관을 해금하는 방식이다. 기존 무조건 연장/자동 전환을 기본 모드로 사용하지 않는다. 다른 회차의 성립 조건을 합산하거나 예정/소문을 실제 발생으로 판정하지 않는다. 15개 세계관/16개 조항은 비활성 연구 후보이며 출시 모드·구체 조건/보상 값·생존 결과의 판정은 미정. 농어축산 제외와 유한 자원 원칙 유지.
 
-[215 원인/힌트](215-cause-and-inquiry-hint-learning-study.md), [216 회차 독립](216-run-isolated-knowledge-and-debrief-study.md), [29 회차 경제](29-progression-economy-and-replay-study.md), [164 조건부 해금](164-conditional-endless-worldview-unlock-study.md), [165 후보 카탈로그](165-endless-worldview-catalogue-and-unlock-predicate-study.md), [289 복기](289-r10-desktop-end-debrief-detailed-design.md).
+[215 원인/힌트](215-cause-and-inquiry-hint-learning-study.md), [216 회차 독립](216-run-isolated-knowledge-and-debrief-study.md), [29 회차 경제](29-progression-economy-and-replay-study.md), [164 조건부 해금](164-conditional-endless-worldview-unlock-study.md), [165 후보 카탈로그](165-endless-worldview-catalogue-and-unlock-predicate-study.md), [289 복기](289-r10-desktop-end-debrief-detailed-design.md) — 기존 종료 유형 및 프로필/해금 비교를 동일 HTML에 보강; 실제 지급·권위 원인 필드·정확 재도전 미연결.
 
 ## 8. UI·UX·미술/사운드
 
@@ -133,14 +133,14 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 | 책임 | 단일 우선 명세 | 보조 근거/현재 지위 |
 |---|---|---|
 | GDD/기획·범위 | **이 문서** | [03](03-decisions-and-open-questions.md) 결정 원문, [01](01-concept-baseline.md)·[02](02-systems-design.md)·[14](14-game-modes.md)·[35](35-design-charter-and-success-criteria.md)의 당시 제안/검증 근거. 다시 독립 현행 GDD로 사용하지 않음 |
-| 기술 설계(TDD 골격) | [120](120-canonical-world-interface-and-transition-contract.md) | [131](131-technical-research-convergence-and-handoff-audit.md), [146](146-fixed-macro-world-and-procedural-survival-architecture.md), [155](155-hybrid-daily-turn-and-action-clock-study.md) 및 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md); 최종 TDD 통합/승인 전 |
+| 기술 설계(TDD 통합 초안) | [290 현행 TDD](290-current-technical-design-specification.md) | [120 상세 권위 계약](120-canonical-world-interface-and-transition-contract.md), [131 기술 수렴](131-technical-research-convergence-and-handoff-audit.md), [223 출구 감사](223-integrated-preproduction-exit-audit-and-decision-packet.md); 실제 선정·승인/통합 전 |
 | 정적 데이터·기능 선정 | [218](218-catalogue-support-scope-and-selection-gate-study.md), [232](232-first-support-selection-and-ration-opportunity-review.md) | [224](224-first-catalogue-configuration-and-field-selection-study.md), [225](225-selected-static-catalogue-load-and-schema-audit-study.md); 선정/검수 전 |
 | 지리·환경 | [220](220-geographic-release-architecture-and-source-reacquisition-study.md) §9, [221](221-geographic-quality-and-region-package-scope-study.md) 후속, [222](222-minimum-environment-and-scenario-scope-study.md) | 실제 선택 패키지/권리/환경·시나리오 승인 전 |
 | UI 기능/표현 | [257](257-r10-functional-ui-prd.md) | [전체 HTML](research-prototypes/r10-desktop/README.md), [269](269-r11-design-direction-comparison-and-evaluation-plan.md); 최종 디자인 시스템과 인수 전 |
 | NPC 직접 대화 | [283](283-r10-npc-templates-and-intent-first-dialogue.md), [284](284-r10-dialogue-intent-action-response-mapping.md) | [285](285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md), [286](286-r10-dialogue-b-adapter-and-validation-study.md), [287](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md); 20/6/24 후보, 95 작성 자료, 12 고유 입력의 사전 rubric. 실제 모델 성능 미측정 |
 | 승인/출구 | [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) 및 아래 현행 게이트 | [19](19-preproduction-audit.md) 최초 감사·후속 이력. 223의 D-C/D-F 및 B01의 당시 원천/플랫폼 가정은 §6/1에 맞춰 읽는다. 나머지 승인/인수 조건 유지 |
 
-현행 명세를 수정할 때 해당 한 곳만 갱신하고 다른 파일에 날짜별 전문을 반복하지 않는다. 조사·검증 수치/실행 증거의 원본은 현재 채택 규칙과 분리한다. 다음 TDD 통합은 120 및 연결된 최신 계약을 기준으로 하고, 초기 Core 수치나 폐기된 미시 조작을 제품 계약으로 가져오지 않는다.
+현행 명세를 수정할 때 해당 한 곳만 갱신하고 다른 파일에 날짜별 전문을 반복하지 않는다. 조사·검증 수치/실행 증거의 원본은 현재 채택 규칙과 분리한다. 현행 [TDD 통합 초안290](290-current-technical-design-specification.md)은 120 및 최신 계약을 기준으로 작성했다. 초기 Core 수치나 폐기된 미시 조작을 제품 계약으로 가져오지 않는다. 다음은 선정 데이터 명세·디자인 시스템·MVP와 실제 인수다.
 
 ## 12. 작업 우선순위와 열린 게이트
 
