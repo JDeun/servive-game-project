@@ -15,7 +15,7 @@ Windows/macOS · A+Balanced/UI-A 임시 기준 · [현행 프로젝트 기준](.
 | DC02 접촉 선택 C | [열기](contact-choices.html) | [278](../../278-r10-contact-choice-scenarios-and-interface.md) — 5개 독립 상황, 발화/반응/실제 결과 |
 | DK01 개인 상태 K | [열기](personal-state.html) | [280](../../280-r10-desktop-personal-state-detailed-design.md) — 다섯 상태 축·근거·휴식 |
 | DX01 설정·지원 X | [열기](settings-support.html) | [288](../../288-r10-desktop-settings-support-detailed-design.md) — 배치 초안 보존·설정·복귀·거절/재조회 |
-| DW01 종료·복기 W | [열기](end-debrief.html) | [289](../../289-r10-desktop-end-debrief-detailed-design.md) — 미확인 종료, 포기, 독립 새 회차, 목록/선택적 그래프 비교 |
+| DW01 종료·복기 W | [열기](end-debrief.html) | [289](../../289-r10-desktop-end-debrief-detailed-design.md) — 미확인 종료/포기, 기존 대피·생존 실행 기록3개, 작성 사망/이동 중 생존·프로필5상태, 명시 새 준비·목록/그래프 비교 |
 
 ## 공통 검토
 
