@@ -11,6 +11,8 @@
 - 연구 권고: 한 명의 주인공 직접 조작 + 자율 NPC/동행자(B안). 조작 인원·동행 규모·구체 난이도·종료 규칙은 미확정.
 - 1차 플랫폼: Windows와 macOS. 모바일, 터치 전용 설계, iOS/Android 배포는 제외. 출시 전 현금 지출 최소화 목표. 엔진·최소 OS/CPU·스토어·가격·출시일은 미확정.
 
+**첫 범위 권고(채택 전):** [선정안300](300-first-release-scope-selection-proposal.md)은 도시 생활권 1개·고정 역사 1개·직접 조작 인물 1명과 소수 자율 NPC 안에서 준비→정보 비교→잔류/이동→유한 자원·협력/갈등→손실/회복→개인 종료·복기·최소 메타 연결을 권고한다. 첫 통합 표본과 실제 출시 인수를 구분하며, 차량·LLM·확장 돌봄·특수 과제는 개별 조건부, 여러 지역/무한 세계관의 실제 운용은 후속 권고다. 사계절·시간 진행과 기존 사용자 방향은 보존한다. [359/443/120 전수 장부](research-data/first-release-scope-selection-v0.1-2026-12-07.json)는 원래 지위와 첫 범위 권고를 분리하며 실행/제작 승인으로 사용하지 않는다.
+
 참고: [D01~27 원문](03-decisions-and-open-questions.md), [헌장35](35-design-charter-and-success-criteria.md), [세계 구조146](146-fixed-macro-world-and-procedural-survival-architecture.md), [플랫폼270](270-desktop-ui-research-closure-and-platform-scope.md).
 
 ## 2. 한 회차의 흐름과 세계
@@ -134,7 +136,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 | 책임 | 단일 우선 명세 | 보조 근거/현재 지위 |
 |---|---|---|
-| GDD/기획·범위 | **이 문서** | [03](03-decisions-and-open-questions.md) 결정 원문, [01](01-concept-baseline.md)·[02](02-systems-design.md)·[14](14-game-modes.md)·[35](35-design-charter-and-success-criteria.md)의 당시 제안/검증 근거. 다시 독립 현행 GDD로 사용하지 않음 |
+| GDD/기획·범위 | **이 문서** | [03](03-decisions-and-open-questions.md) 결정 원문, [300 첫 범위 선정 권고](300-first-release-scope-selection-proposal.md). [01](01-concept-baseline.md)·[02](02-systems-design.md)·[14](14-game-modes.md)·[35](35-design-charter-and-success-criteria.md)는 당시 제안/검증 근거. 다시 독립 현행 GDD로 사용하지 않음 |
 | 기술 설계(TDD 통합 초안) | [290 현행 TDD](290-current-technical-design-specification.md) | [120 상세 권위 계약](120-canonical-world-interface-and-transition-contract.md), [131 기술 수렴](131-technical-research-convergence-and-handoff-audit.md), [223 출구 감사](223-integrated-preproduction-exit-audit-and-decision-packet.md); 실제 선정·승인/통합 전 |
 | 데이터 명세(Data Specification 통합 초안) | [291 현행 데이터 명세](291-current-data-specification.md) | [218 전수 처분](218-catalogue-support-scope-and-selection-gate-study.md), [201 필드 사전](201-logical-field-dictionary-and-catalogue-review-package-study.md), [225 정적 적재](225-selected-static-catalogue-load-and-schema-audit-study.md), [232 첫 지원](232-first-support-selection-and-ration-opportunity-review.md); 실제 선정/동결 전 |
 | 지리·환경 | [220](220-geographic-release-architecture-and-source-reacquisition-study.md) §9, [221](221-geographic-quality-and-region-package-scope-study.md) 후속, [222](222-minimum-environment-and-scenario-scope-study.md) | 실제 선택 패키지/권리/환경·시나리오 승인 전 |
@@ -153,7 +155,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 | [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | 첫 지원 구성·필수값·선택된 정적 적재/논리 스키마 승인. 품목 무제한 확대·모든 미정 강제 수치화 금지 |
 | [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | 선정 OSM 범위 실제 품질·region package/출처·가공·권리·위치/정보 검증. 공식 자료 일괄 취득 조건 제거, 필요한 보완만 |
 | [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | T01~10 선정 범위 통합 및 실제 재현/권위·성능, P1 R6, P2 선행→P2-E 마지막→P3 별도 승인 |
-| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | Windows/macOS의 MVP·엔진/스토어·저장/배포/비용·생산 범위 선정 |
+| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | [300](300-first-release-scope-selection-proposal.md)의 첫 통합/출시 범위 권고를 실제 선정. Windows/macOS의 엔진/스토어·저장/배포/비용·생산 범위 인수는 별도 |
 | [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | 종합 GDD/TDD·실제 인수/사용자 승인·U21 해제 판단. 전체 연구/제품 완료 아님 |
 
 UI/ART·TDD·MVP 등 미결정 항목은 기존 이슈에서 검토/승인한다. 이 정렬은 새로운 P단계 의존성이나 제품 개발 재개 결정이 아니다. #16 C00 문헌/개념 종료와 역사적 R8/12는 보존하고 7개 열린 이슈를 유지한다.

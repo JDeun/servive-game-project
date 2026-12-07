@@ -164,7 +164,7 @@
 | G07/P2-A/D 및 P1 R6 | 최소 환경·역사/종료·특수 후보 선택 전 | 실제 승인된 시나리오·환경/시간과 세계관 범위 |
 | P2-E/P3 | E 마지막, P3 보류 | 모든 관련 선행 게이트 및 승인 뒤 P3/B06. U21 제품 동결 해제 아님 |
 
-기존 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17), [#15 T00](https://github.com/JDeun/servive-game-project/issues/15), [#9 R07](https://github.com/JDeun/servive-game-project/issues/9), [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) 및 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md)의 권한을 유지한다. 선택된 데이터 범위와 MVP의 실제 채택은 별도 결정이다. 다음 단계는 UI/ART 선정 및 Design System, 선정 데이터/MVP의 실제 승인 및 인수이며, 기존 카탈로그 전체의 반복 조사나 새 필드 임의 생성이 아니다.
+기존 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17), [#15 T00](https://github.com/JDeun/servive-game-project/issues/15), [#9 R07](https://github.com/JDeun/servive-game-project/issues/9), [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) 및 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md)의 권한을 유지한다. [첫 범위 선정안300 §5](300-first-release-scope-selection-proposal.md#5-13개-비교-구성에서-실제-지원-기능으로)와 [전수 범위 장부](research-data/first-release-scope-selection-v0.1-2026-12-07.json)는 기존 443 처분을 보존하면서 13 비교 구성의 실행 역할 공백·기존 후보·23 operation 경계를 연결한다. 신규 정본·필드값·승인 지원 집합이 아니다. 다음은 실제 선택된 기능의 정확 구성/모드·필수값/권리·논리 패키지 선정과 인수이며, 카탈로그 전체 반복 조사나 미정 수치 일괄 생성이 아니다.
 
 ## 9. 이번 통합의 실제 검증
 
