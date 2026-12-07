@@ -6,7 +6,7 @@
 
 ## 프로젝트 기준
 
-[현행 기획·연구 기준 (확정/후보/폐기/미완료)](docs/00-current-project-baseline.md) — 이후 작업은 이 문서에서 시작한다.
+[현행 게임 기획 기준 — GDD 통합 초안](docs/00-current-project-baseline.md) — 플레이 규칙·D01~27·대체/폐기·미결정 및 개발에 사용할 명세를 한 곳에서 관리한다.
 
 | 영역 | 문서 |
 |---|---|
@@ -17,7 +17,7 @@
 
 ## 다음 작업
 
-UI/ART 방향 결정 및 디자인 시스템·통합 검증. NPC 모델 실제 진단, 기술·지리·카탈로그·배포의 기존 게이트는 병행한다. 현재 열린 이슈와 완료 조건은 [기준 문서](docs/00-current-project-baseline.md#4-작업-우선순위와-열린-게이트) 및 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 사용한다.
+현행 GDD 통합 초안을 기준으로 기술 명세(TDD) 통합과 UI/ART 방향 결정·공통 디자인 시스템·통합 검증을 진행한다. NPC 모델 실제 진단, 기술·지리·카탈로그·배포의 기존 게이트는 병행한다. 현재 열린 이슈와 완료 조건은 [기준 문서](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트) 및 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 사용한다.
 
 ## 기존 시제품 실행 (연구용)
 

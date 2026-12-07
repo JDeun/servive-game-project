@@ -1,68 +1,164 @@
-# 현행 기획·연구 기준 (Current baseline)
+# 현행 게임 기획 기준 — GDD 통합 초안
 
-2026-12-07 KST · 정리 기준 `a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8` + DW01 상세 가안. 이 문서는 새로운 게임 규칙을 추가하지 않는 **현행 안내·우선순위 인덱스**다. 확정의 근거는 링크된 사용자 결정과 원래 정본에 있으며, 과거 문서의 당시 진행상황보다 여기의 최신 상태 링크를 우선한다. 상세 계약과 기존 ID/수치를 임의 수정하지 않는다.
+2026-12-07 KST · 기준 `d9edb3a0442b6681cb63ac54d386bf180a13241b` · **기획 정본 후보의 통합 초안**. 확정된 사용자 방향은 그대로 적용하고, 연구 권고(H)·미결정(V)·회귀용 수치를 최종 기능으로 승격하지 않는다. 개발 동결 U21 유지. 이전 날짜별 문서의 진행 상황이나 계획이 아래 현행 방향과 충돌하면 원래 사용자 결정 및 최신 정정을 우선한다. 이 문서는 상세 UI PRD·권위 엔진·카탈로그의 단일 소유권을 대체하지 않는다.
 
-## 1. 확정된 범위와 현행 원칙
+## 1. 게임의 핵심 및 범위
 
-| 주제 | 현행 기준 | 근거 |
+현대 한국 생활권을 배경으로, 전쟁·재난의 큰 흐름 속에서 민간인이 준비한 물품, 현재 몸 상태, 환경, 불완전한 정보 및 타인의 선택을 고려해 살아남는 싱글플레이 턴제 생존 시뮬레이션이다. 플레이어의 목적은 승전이나 국가 경영이 아니라 개인의 생존과 그 과정의 판단·관계·대가다.
+
+- 확정 방향: 싱글플레이, 턴제, 회차별 고정된 배경 지역, 시나리오당 불변 거시 역사, 가변 행동 후보, 현실 기반 지리와 가상 작중 상태의 분리, 가방의 물리적 배치와 휴대 부담, 생존 중심 추상화.
+- 사용자 방향: 전쟁 속 민간인 생존의 선택과 상실·연대, 주인공과 NPC 모두의 자율적인 이해관계·갈등·행동, 생존과 그 과정에서 남긴 피해의 구분.
+- 연구 권고: 한 명의 주인공 직접 조작 + 자율 NPC/동행자(B안). 조작 인원·동행 규모·구체 난이도·종료 규칙은 미확정.
+- 1차 플랫폼: Windows와 macOS. 모바일, 터치 전용 설계, iOS/Android 배포는 제외. 출시 전 현금 지출 최소화 목표. 엔진·최소 OS/CPU·스토어·가격·출시일은 미확정.
+
+참고: [D01~27 원문](03-decisions-and-open-questions.md), [헌장35](35-design-charter-and-success-criteria.md), [세계 구조146](146-fixed-macro-world-and-procedural-survival-architecture.md), [플랫폼270](270-desktop-ui-research-closure-and-platform-scope.md).
+
+## 2. 한 회차의 흐름과 세계
+
+| 단계 | 현행 기준 | 미확정/연구안 |
 |---|---|---|
-| 장르/핵심 | 싱글플레이 턴제 민간인 생존, 전쟁·재난의 결과와 개인 선택 | [D01/D18/D21/D23](03-decisions-and-open-questions.md), [D27](146-fixed-macro-world-and-procedural-survival-architecture.md) |
-| 세계 생성 | 시나리오당 불변 거시 역사 1개 → 지역·계절 조건 생성 → 유한 상태 및 유효 선택/조건부 결과 분포. 플레이어가 거시 역사를 변경하지 않음 | [146](146-fixed-macro-world-and-procedural-survival-architecture.md); 사건 overlay의 구체 규칙은 [147](147-stochastic-macro-world-events-study.md) 연구안 |
-| 지역 | 시작 지역 회차 종료까지 고정; 작중 이동은 허용. OSM 기본 원천, 실재 지형과 가상 상태 분리 | [D26](03-decisions-and-open-questions.md), [지도274](274-r10-map-representation-scope.md), [220](220-geographic-release-architecture-and-source-reacquisition-study.md) |
-| 시간·선택 | 턴제, 현재 상태에서 가변 후보 수. 하루 상위 주기+행동별 시간+단일 시계는 권고 연구안(세부 채택 전) | [146 U169](146-fixed-macro-world-and-procedural-survival-architecture.md), [155](155-hybrid-daily-turn-and-action-clock-study.md) |
-| 생존 자원 | 유한 자원, 물품/차량/시설의 기능 추상화, 가방 격자·질량·부담. 농·어·축산 및 상시 생산 경영 제외, 제한적 자연 획득 후보 | [D19/D24/D25](03-decisions-and-open-questions.md), [72](72-finite-natural-resources-and-seasonal-acquisition-study.md), [218](218-catalogue-support-scope-and-selection-gate-study.md), [232](232-first-support-selection-and-ration-opportunity-review.md) |
-| 시뮬레이션 정밀도 | 실제 생존 선택/비용/결과/관측을 바꾸는 기능만. 일반 환경 예측·일상 개폐/인출의 불필요한 세분화는 연구 확대 금지 | [193](193-survival-first-environment-scope-correction.md), [229](229-survival-action-abstraction-scope-correction.md) |
-| 지식·복기 | 원인과 질문형 힌트(정답 강제 금지), 이전 회차 복기/개인 지식/자산/관계 자동 이전 금지. 보존/삭제 정책과 명시 프로필 지급은 별도 | [215](215-cause-and-inquiry-hint-learning-study.md), [216](216-run-isolated-knowledge-and-debrief-study.md) |
-| 플랫폼 | Windows/macOS 1차, 모바일 제외. 출시 전 현금 지출 최소화 목표. 엔진/배포/기기 최소사양 미정 | [270](270-desktop-ui-research-closure-and-platform-scope.md), [45](45-first-scope-platform-and-production-study.md) |
-| NPC 대화 | 선택적 직접 플레이어↔단일 NPC; 공통 템플릿 + 개인 상태·기억. 의도/슬롯 해석 우선, 권위 규칙/작성 응답과 실제 효과 분리. 모델·탑재·품질 미결정 | [279](279-r10-llm-dialogue-handoff-and-ui-contract.md), [283](283-r10-npc-templates-and-intent-first-dialogue.md), [287](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md) |
+| 시작 조건 | 시나리오·지역·시작 달력/계절·가상 인물 조건을 선택하고 시작 지역을 종료까지 고정한다 | 초기 실제 지리 범위·GPS 선택 경로·인물 후보와 시작 자산 |
+| 준비 | 시작 물품·가방·예산·격자 배치·질량의 서로 다른 제약을 검토한다 | 가격·준비 한도·후보 추첨/재추첨·프로필 지급 조건 |
+| 거시 세계 | 같은 시나리오 판본의 역사·종결은 플레이어/NPC/seed/지역으로 변경되지 않는다 | WAR-KR-01 v0.2 및 56일은 첫 연구 기준선, 출시 역사·기간 아님 |
+| 국지 세계 | 지역·계절·가상 환경·시설/차량·유한 초기 자산·인물·사건을 현재 조건에 맞게 생성한다 | 실제 지역 패키지·배정·사건 overlay의 구체 규칙/계수 |
+| 판단/행동 | 개인이 알고 있는 상태에서 목적·대상·가능 행동을 도출하고, 실제 요청 검수와 조건부 결과를 구분한다 | 행동 수/비용/효과·확률표의 실제 채택 |
+| 종료 | 실제 생존/사망/허용된 대피/명시 포기 등 확정 결과를 구분한다. 선택적 목표 실패나 세계 전쟁 종료 자체를 개인의 종료로 자동 변환하지 않는다 | 정확한 생존 대상·기간·성공/대피·충돌 우선순위 |
+| 복기/재도전 | 실제 원인과 당시 지식·미확인을 읽고 질문형 힌트를 선택적으로 본다. 새 회차에는 이전 개인 지식·물자·관계·복기 원문을 자동 이월하지 않는다 | 실제 원인 공개 필드/저장 보존·삭제/프로필 정책 |
 
-## 2. 현행 명세와 근거의 읽기 순서
+거시 역사와 가변 외생 사건을 구분한다. 승인된 가상 상황과 지역·계절 조건에 따라 사건은 없거나 단발·복수·중첩될 수 있지만, 구체 역사와 확률은 미승인 연구안이며 실제 전쟁이나 피해를 예측하는 모델이 아니다. 회차 시작 지역은 고정하되 작중 이동·시설 변화·계절 진행은 허용한다. 모든 가능한 조합을 미리 나열해 저장하는 대신 유효 상태·조건에 맞는 후보와 분포를 도출하는 방향이다. [146](146-fixed-macro-world-and-procedural-survival-architecture.md), [147](147-stochastic-macro-world-events-study.md), [222](222-minimum-environment-and-scenario-scope-study.md).
 
-| 영역 | 먼저 읽을 문서 / 자료 | 상태 |
+## 3. 시간·행동·선택의 책임
+
+턴마다 고정된 1~2개 선택지만 강제하지 않는다. 현재 장소·물품·몸 상태·관측·관계·작업에서 자발적 이동/사용/탐색과 상황 대응 행동을 함께 도출한다. 읽기·조회·설정·미확정 비교 자체는 작중 행동이 아니며 실제 실행은 명시 요청과 권위 결과로 판단한다. 하루 상위 생활 주기 + 행동별 가변 시간 + 단일 작중 시계는 우선 연구안이며 일별 1행동·현실시간 연동·초 단위 전수 tick을 제품 규칙으로 채택하지 않았다.
+
+평범한 개폐·인출·재수납을 반복적으로 별도 선택/시간 비용으로 강제하지 않는다. 생존 목적(마시기, 옮기기, 사용, 수리 등)을 중심으로 두고 비용·부분 결과·위험·공간·권한이 달라지는 예외만 남긴다. 접근/소유/예약/실제 이전은 보존한다. 긴 작업·동시 행동·중단·실제 시간 압박의 정확한 정책은 별도 기술/UX 선택 대상이다. [155](155-hybrid-daily-turn-and-action-clock-study.md), [156](156-actor-observation-and-conditional-choice-generation-study.md), [229](229-survival-action-abstraction-scope-correction.md), [232](232-first-support-selection-and-ration-opportunity-review.md).
+
+## 4. 인물·건강·환경
+
+가상 인물의 배경·직업·연령·신체 기능·건강·숙련 및 현재 상태를 생존 판단에 연결한다. 허기/갈증, 피로/수면, 체온/환경 노출, 부상·질병, 기능/활동 부담 및 정신 상태를 별도 의미로 다룬다. 실제 개인의 주소·건강정보와 가상 프로필을 일치시키거나, 정체성만으로 성격·도덕성·능력을 고정하지 않는다. 333법칙은 검토된 조건부 생존 지식의 참고이며 고정 사망 타이머가 아니다.
+
+정신적 부담과 관계·장기화·물자·수면/건강의 연결, 표현/선택 강조 변화는 연구 범위에 포함한다. 실제 응답 타이머·선택지 제거·음향 효과·계수는 미결정이다. 비그래픽·절제된 표현, 결과와 감정을 구분하고 고통을 보상하는 설계를 피한다.
+
+기상은 생존 선택을 변화시키는 최소 배경이다. 기온·강수·바람·습도·하늘·일광의 6축 및 젖음·눈·결빙·실내 차폐/온열·조명 등의 최소 독립 상태는 [222]의 연구 후보. 화재·붕괴·전력/통신·오염·질병·복합 상황은 선택/가용 자원/건강·시설 기능의 결과를 표현하는 수준에서 연구한다. 실제 위험·피해 예측, 정밀 기상/물리 모델을 제품 목표로 두지 않는다.
+
+참고: [인물30](30-character-background-and-container-study.md), [휴대32](32-condition-dependent-load-study.md), [정신24](24-psychological-state-and-adaptive-presentation.md), [보건53](53-health-injury-illness-hygiene-and-recovery-study.md), [환경 범위193](193-survival-first-environment-scope-correction.md), [최소 환경222](222-minimum-environment-and-scenario-scope-study.md), [물 처리213](213-water-treatment-capability-and-safety-invariants-study.md).
+
+## 5. 아이템·인벤토리·거처·경제
+
+- 물품의 형상/격자 배치, 가방 구조적 적재 한도, 총 휴대 질량, 개인의 현재 운반 기능/부담, 시작 예산을 구분한다. 전역 고정 8kg은 제품 규칙으로 사용하지 않는다. 개인·가방·상태·활동별 부담을 반영하는 방향이며 산식/계수는 미정이다.
+- 물품·차량·시설의 기능, 상태, 호환, 소유·접근, 유한 수량 및 실제 결과를 추상화한다. 냉장고·배터리 등 모든 부품을 세밀하게 모델링하지 않는다. 원래 용도 외 사용, 수리·분해·회수·공간 정리의 의미 있는 비용과 손실을 구분한다. 격자 회전/자동정리·정확한 생산 사양은 미결정이다.
+- 준비 상점·준비 포인트는 시작 단계의 별도 경제다. 작중에는 유한 물자 탐색·수집·배급·거래·물물교환·지원 및 갈등에 따른 이전을 고려하되 준비 포인트를 현장 화폐/실제 결제와 혼용하지 않는다. 상대 동의·실제 물자 이전·재고·서비스 기능은 별도 상태다.
+- 집/거점 잔류, 탐색·이동·다른 거처, 차량/시설 이용과 수리·보관·단순 제작은 생존 계획의 맥락이다. 농업/어업(낚시 포함)·양식·축산/사육 번식 및 상시 자급 경영은 범위에서 제외한다. 제한적 자연 채집·수렵만 후보, 도시 생활권의 기본 공급원으로 가정하지 않는다.
+
+카탈로그는 [218](218-catalogue-support-scope-and-selection-gate-study.md)의 정본 443개 정의 및 별도 후보 구분을 유지한다. [224](224-first-catalogue-configuration-and-field-selection-study.md)·[225](225-selected-static-catalogue-load-and-schema-audit-study.md)·[232](232-first-support-selection-and-ration-opportunity-review.md)의 13개 구성은 첫 비교 표본이다. 23개 operation(정적 후보7/보류13/선정 구성 미지원3)의 승인/실행 여부는 false. 출시 품목 13개 또는 전체 지원 확정으로 해석하지 않는다. 원본31/1,119 미정 기록을 임의 수치로 채우지 않는다. [40](40-facility-economy-and-need-driven-expeditions-study.md), [29](29-progression-economy-and-replay-study.md), [32](32-condition-dependent-load-study.md), [72](72-finite-natural-resources-and-seasonal-acquisition-study.md), [200](200-action-task-bindings-and-partial-outcome-study.md).
+
+## 6. 지도·정보·NPC
+
+OSM을 실제 한국 지리의 기본 원천으로 **이미 채택**했다. 선정 범위의 실제 도로·건물·넓은 시설 유형/연결, 자료 판본·결측·품질·가공/권리·배포 조건을 검수한다. 공식 건물/사업체/SGIS/HUB/지형 자료를 일괄 취득하는 구 조건은 해제되었다. OSM에서 필요한 구체 정보가 부족한 경우만 보완 원천을 선택하고 실제 선택 자료의 권리/결합 검수를 적용한다. OSM 채택은 실제 지역 패키지 생성/배포 승인이나 장소의 안전·운영·재고 확인이 아니다. [220 §9](220-geographic-release-architecture-and-source-reacquisition-study.md), [221 §6~10](221-geographic-quality-and-region-package-scope-study.md), [게이트 v0.4](research-data/p2-data-rights-and-special-climate-gates-v0.4-2026-12-04.json).
+
+지도는 도로·블록·건물 관계를 읽는 2D 생활권 지도를 우선 권고하며 최종 시각 수준·축척·초기 공개 범위는 미정이다. 실제 지리와 작중 가상 재고·위험·시설 운영·통행·NPC 정보를 분리하고, 개인이 받은 정보만 관측 시각/출처와 함께 표시한다. GPS 선택·수동 대안과 개인정보/오프라인의 세부 구현은 별도 검증. 정부·방송·소문은 부분 기능/지연/오류/기만 가능성을 보존하되 자동으로 모두 거짓이라 가정하지 않는다. 라디오 정책, 실제 청취, 전원 소비, 수신 기록을 구분한다. [274](274-r10-map-representation-scope.md), [44](44-communications-radio-and-rumor-study.md), [103](103-conditional-channel-reception-and-personal-knowledge-study.md).
+
+NPC는 재사용 템플릿/역할과 소수 개인값·기억/현재 상태·지식·가치를 분리한다. 필요·거절·협력·이탈·갈등·약속을 현재 조건에서 평가하며 타인은 플레이어가 직접 명령하는 자원 슬롯이 아니다. 발언/동의/실제 행동·인계·피해를 별도 기록한다. 선택적 플레이어↔단일 NPC 직접 대화에서 LLM 의도·대상·수량·조건 해석을 먼저 비교하고, 실제 NPC 정책·권위 엔진이 결과를 결정한다. 생성 대사나 NPC 반응 제안은 별도 비교안으로 유지하고 모델/배포·품질은 미확정. [55](55-autonomous-characters-beliefs-goals-and-decision-study.md), [279](279-r10-llm-dialogue-handoff-and-ui-contract.md), [283](283-r10-npc-templates-and-intent-first-dialogue.md), [284](284-r10-dialogue-intent-action-response-mapping.md), [287](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md).
+
+## 7. 종료·복기·메타 진행·무한 모드
+
+- 개인의 생존 결과, 실제 피해·남긴 대가·관계 및 감정을 구별한다. 기록에 없는 사인·최적 선택·숨은 사실을 생성하지 않는다. 확정 원인과 질문형 힌트, 선택형 탐구로 유도한다. 복기 데이터는 다음 회차에 자동 전달되지 않는다.
+- D05의 다회차 보상→시작 물품/선택지 확장 방향은 유지한다. 프로필/해금, 회차별 준비 예산, 현재 회차 자산·기억을 분리한다. 재추첨·보상 수치·실패 후 처리·수평/수직 성장·저장 보존/삭제 정책은 미확정. 동일 활성 회차의 저장 복원과 독립 새 회차를 구별한다.
+- **U179 확정 방향:** 특정 세계 상황이 실제 성립한 동일 회차에서 생존 성공하면 별도 무한 세계관을 해금하는 방식이다. 기존 무조건 연장/자동 전환을 기본 모드로 사용하지 않는다. 다른 회차의 성립 조건을 합산하거나 예정/소문을 실제 발생으로 판정하지 않는다. 15개 세계관/16개 조항은 비활성 연구 후보이며 출시 모드·구체 조건/보상 값·생존 결과의 판정은 미정. 농어축산 제외와 유한 자원 원칙 유지.
+
+[215 원인/힌트](215-cause-and-inquiry-hint-learning-study.md), [216 회차 독립](216-run-isolated-knowledge-and-debrief-study.md), [29 회차 경제](29-progression-economy-and-replay-study.md), [164 조건부 해금](164-conditional-endless-worldview-unlock-study.md), [165 후보 카탈로그](165-endless-worldview-catalogue-and-unlock-predicate-study.md), [289 복기](289-r10-desktop-end-debrief-detailed-design.md).
+
+## 8. UI·UX·미술/사운드
+
+10개 작업공간(E/P/L/I/M/N/C/K/W/X)과 4개 공통 책임(H/A/T/F)의 **기능 배분 기준선**은 [257](257-r10-functional-ui-prd.md)과 [359개 ID 장부](research-data/r10-functional-ui-prd-v0.1-2026-12-05.json)가 단일 소유한다(268 표시/54 가드/37 보류). 독립 HTML 10개는 대표 흐름의 가안이지 전체 기능 구현이나 동일 회차 통합/인수가 아니다.
+
+A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체/아이콘·지도 표현·사운드·입력 키맵·그래프 채택은 미확정. 기존 세 UI/세 미술 후보 및 스타일 비교판을 사용하고 동일 참고작을 반복 조사하지 않는다. 그래프는 시간순 기록이 기본, 같은 허용 기록을 사용하는 선택적 인과관계 읽기 후보이며 Frostpunk식 기술·법률 트리나 미래 분기/확률 공개가 아니다. 글자 확대, 키보드/포인터·트랙패드, 무음/텍스트 등 접근성과 작은 데스크톱 창 검증을 유지한다.
+
+[269 방향 비교](269-r11-design-direction-comparison-and-evaluation-plan.md), [270 플랫폼](270-desktop-ui-research-closure-and-platform-scope.md), [시안 목록](research-prototypes/r10-desktop/README.md), [스타일 비교](research-prototypes/r11-style-tiles/README.md), [261](261-survival-decision-graph-candidate-study.md), [262](262-survival-causal-graph-projection-study.md), [289](289-r10-desktop-end-debrief-detailed-design.md).
+
+## 9. 사용자 결정 ID 연결 (중복 정의 금지)
+
+아래는 [03 결정 기록](03-decisions-and-open-questions.md)의 D01~27을 본 통합 초안에 빠짐없이 연결한 탐색표이다. D-ID의 당시 원문·권위는 수정하지 않는다. 이후 사용자 결정은 기존 원문 문서로 연결한다.
+
+| ID | 현행 위치/요약 | 권위 |
 |---|---|---|
-| 기획·설계 결정 | [03 결정 원문](03-decisions-and-open-questions.md) · [헌장35](35-design-charter-and-success-criteria.md) · [146 세계 구조](146-fixed-macro-world-and-procedural-survival-architecture.md) | 사용자 결정과 H/V 구분 |
-| 기술 통합 | [120 공통 인터페이스](120-canonical-world-interface-and-transition-contract.md) · [131 기술 이관](131-technical-research-convergence-and-handoff-audit.md) · [223 통합 출구](223-integrated-preproduction-exit-audit-and-decision-packet.md) | 탐색 수렴, 실제 통합/권리/검증 남음 |
-| 카탈로그·최초 지원 구성 | [218 지원 범위](218-catalogue-support-scope-and-selection-gate-study.md) · [224 구성](224-first-catalogue-configuration-and-field-selection-study.md) · [225 적재](225-selected-static-catalogue-load-and-schema-audit-study.md) · [232 선정표](232-first-support-selection-and-ration-opportunity-review.md) | 443 정본 정의, 13개 첫 비교 구성(출시 범위 아님); 최종 승인 전 |
-| 실제 지리·환경 | [220 원천/권리](220-geographic-release-architecture-and-source-reacquisition-study.md) · [221 지역](221-geographic-quality-and-region-package-scope-study.md) · [222 최소 환경/시나리오](222-minimum-environment-and-scenario-scope-study.md) | 원본/패키지·권리·선정 남음 |
-| UI/UX | [257 기능 PRD](257-r10-functional-ui-prd.md) · [359 ID 장부](research-data/r10-functional-ui-prd-v0.1-2026-12-05.json) · [전체 상세 HTML 목록](research-prototypes/r10-desktop/README.md) | 10 화면+4 공통 책임의 배분 가안; 268 표시/54 가드/37 보류, 상세 가안 10 HTML; 전체 구현/검증 아님 |
-| 디자인 | [269 UI/ART 비교](269-r11-design-direction-comparison-and-evaluation-plan.md) · [270 플랫폼](270-desktop-ui-research-closure-and-platform-scope.md) · [스타일 비교판](research-prototypes/r11-style-tiles/README.md) | A+Balanced/UI-A 및 ART-A 비교 기준일 뿐, 최종 선택 전 |
-| 그래프 | [261 후보](261-survival-decision-graph-candidate-study.md) · [262 투영](262-survival-causal-graph-projection-study.md) · [289 W 비교](289-r10-desktop-end-debrief-detailed-design.md) | 목록 우선, 선택적 관계 보기 미채택; 실제 인과/접근성/사용자 검증 전 |
-| NPC LLM | [283 템플릿](283-r10-npc-templates-and-intent-first-dialogue.md) · [284 매핑](284-r10-dialogue-intent-action-response-mapping.md) · [285 문맥](285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md) · [286 어댑터](286-r10-dialogue-b-adapter-and-validation-study.md) · [287 채점](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md) | 20 의도/6 행동 계열/24 응답 역할, 95 작성 자료, 첫 12 고유 입력 사전 채점. 모델 정확도/지연/메모리 미측정 |
-| 전체 종료 게이트 | [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) · [이전 P1 장부 v0.98](research-data/p1-research-closure-register-v0.98-2026-12-05.json) · [현행 이슈](https://github.com/JDeun/servive-game-project/issues) | U21 제품 동결, 실제 지원 범위와 인수 승인 전 |
+| D01 | §1 싱글플레이 | 사용자 방향 |
+| D02 | §6 실제 한국 지리 | 사용자 방향 |
+| D03 | §5 가방/준비/부담 | 사용자 방향 |
+| D04 | §5 잔류/이동 | 사용자 방향 |
+| D05 | §7 회차 보상→준비 | 사용자 방향, 세부 미정 |
+| D06 | §2/7 포인트 상한·후보·재추첨 | 검토안 |
+| D07 | §4 조건부 생존 지식 | 검토안 |
+| D08 | §2/6 시간에 따른 피해·경로·재고 변화 | 사용자 방향 |
+| D09 | §2/4 지역/달력/계절/기상 | 검토안, 범위 축소 적용 |
+| D10 | §6 기관 기능/신뢰 변화 | 사용자 방향 |
+| D11 | §6/7 GPS·교육 가능성 | 사용자 방향, 구현/효과 미정 |
+| D12 | §1/2 전쟁 및 여러 재난 후보 | 사용자 방향, 첫 내용 미정 |
+| D13 | §6 Papers, Please 정보 판단 참고 | 검토안 |
+| D14 | §5 물품 가격·무게·한도 | 사용자 방향, 값 미정 |
+| D15 | §2 생존 우선, 다양한 계획/결말 | 사용자 방향 |
+| D16 | §5 준비/현장 경제 분리 | U36 갱신 연구 방향, 규칙 미정 |
+| D17 | §4 The Long Dark 환경/위협 참고 | 사용자 방향 |
+| D18 | §1/3 턴제 | 후속 현행 턴제 방향, 상세 시간 후보 |
+| D19 | §5 격자 배치 제약 | 사용자 지정 방향 |
+| D20 | §6 GPS 시작/생활권 공개·안개 | 검토안 |
+| D21 | §1/4/7 민간인 생존과 대가 | 사용자 방향 |
+| D22 | §7/8 Frostpunk 선택/모드 참고 | 검토안, U179 해금 방향 별도 |
+| D23 | §6/7 양방향 갈등/가해·피해/배신 | 사용자 방향, 규칙 미정 |
+| D24 | §5 농어축산 생산 제외 | 사용자 범위 결정 |
+| D25 | §5 기능·상태·호환 추상화 | 사용자 정정 |
+| D26 | §2 회차 배경 지역 고정 | 사용자 지정 규칙 |
+| D27 | §2 단일 불변 역사·조건부 결과 | 사용자 확정 |
 
-위 링크는 실질적인 현행 시작점이며 이전 자료 전수 삭제/내용 재감사가 아니다. [19 최초 감사](19-preproduction-audit.md)와 이전 연구 일자별 문서는 근거/경위다. 참고작 목록/359개 요구사항을 반복 추출하지 않는다.
+후속 적용 결정: U61 고정8kg 전역 상한 배제([32](32-condition-dependent-load-study.md)), U168/U169 Reigns UI 채택 아님/가변 후보([146](146-fixed-macro-world-and-procedural-survival-architecture.md)), U179 조건부 무한 모드([164](164-conditional-endless-worldview-unlock-study.md)), 환경/행동 범위 정정([193](193-survival-first-environment-scope-correction.md), [229](229-survival-action-abstraction-scope-correction.md)), 복기/격리([215](215-cause-and-inquiry-hint-learning-study.md), [216](216-run-isolated-knowledge-and-debrief-study.md)), OSM([220 §9](220-geographic-release-architecture-and-source-reacquisition-study.md)), 데스크톱([270](270-desktop-ui-research-closure-and-platform-scope.md)), 템플릿/의도 우선([283](283-r10-npc-templates-and-intent-first-dialogue.md)). 새 D-ID·선정 승인 없음.
 
-## 3. 현행에서 제외하거나 보류
+## 10. 중복·상충 설계 처분
 
-| 항목 | 처분 | 대체·근거 |
+| 구 내용/가정 | 현재 처분 | 대체 근거 |
 |---|---|---|
-| 복수 랜덤 거시 역사, 고정 개인 대본·삽입 슬롯 | 폐기된 현행 설계. 과거 자료는 Git 이력 | [D27/146](146-fixed-macro-world-and-procedural-survival-architecture.md) |
-| 모바일 전용 탐색·터치·배포 | 1차 범위 제외 | [270](270-desktop-ui-research-closure-and-platform-scope.md) |
-| 기상예측 수준의 추가 변수/해상도/재최적화 | 연구 확대 중지. 생존 상태에 필요한 최소 변수만 | [193](193-survival-first-environment-scope-correction.md) |
-| 모든 일상 개폐·인출·재수납의 독립 비용/단계 | 세분화 연구 중단; 의미 있는 행동·예외만 | [229](229-survival-action-abstraction-scope-correction.md) |
-| Reigns 카드·이지선다 강제 | UI 채택 아님; 조건부 후보 생성 원리만 | [146 U168](146-fixed-macro-world-and-procedural-survival-architecture.md) |
-| Frostpunk식 고정 기술/법률 트리의 이식 | 현행 채택 아님. 선택적 인과관계 읽기 후보만 | [261](261-survival-decision-graph-candidate-study.md), [262](262-survival-causal-graph-projection-study.md) |
-| LLM의 전지적 상태/세계 실행 권한 | 제외; 공통 권위 규칙으로 결과 결정 | [279](279-r10-llm-dialogue-handoff-and-ui-contract.md), [283](283-r10-npc-templates-and-intent-first-dialogue.md) |
-| UI/ART 최종 선택·자동 정리/회전·실제 저장·프로필 수치·무한 모드 구체 규칙 | 보류/결정 대기. 미지원 기능을 구현·검증한 것으로 처리 금지 | [257](257-r10-functional-ui-prd.md), [216](216-run-isolated-knowledge-and-debrief-study.md), [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) |
+| 복수 랜덤 거시 역사, 고정 개인 대본/삽입 슬롯 | 폐기된 설계. 재생성/실행 입력 금지 | D27/146 |
+| 8kg·100P·24시간·6×4 및 최초 계수 | 초기 Core 회귀값으로만 보존. 전역 제품 규칙 아님 | [10](10-game-mechanics.md), [32 U61](32-condition-dependent-load-study.md) |
+| 시작 후 모든 구매 금지 | U36 이후 현장 조건부 거래/물물교환 포함, 준비 상점만 종료 | [40](40-facility-economy-and-need-driven-expeditions-study.md) |
+| 무조건 무한 모드/자동 연장 | U179 조건부 해금형으로 대체, 후보15/16 비활성 | [164](164-conditional-endless-worldview-unlock-study.md) |
+| 공식 자료 전부 확보·공급자 선택 재승인 요구 | 현재 선택된 OSM 범위에서 제외. 부족할 때만 공식 보완, 실제 품질/권리 검수 유지 | [220 §9](220-geographic-release-architecture-and-source-reacquisition-study.md), [221](221-geographic-quality-and-region-package-scope-study.md) |
+| 실황 기상/정밀 물리·환경 재최적화 | 연구 확대 중지, 최소 생존 환경 선택 | [193](193-survival-first-environment-scope-correction.md) |
+| 모든 개폐/인출/재수납의 미시 시간·작업면 강제 | 목적 행동 중심으로 축소, 중요 예외/실제 상태는 보존 | [229](229-survival-action-abstraction-scope-correction.md) |
+| Reigns 카드/스와이프/이지선다 강제, Frostpunk 고정 기술·법률 트리 | 채택 안 함. 후보 생성 및 관계 시각화 원리만 | [146](146-fixed-macro-world-and-procedural-survival-architecture.md), [262](262-survival-causal-graph-projection-study.md) |
+| 모바일 1차/모바일 전용 터치 | 현재 출시 범위 제외 | [270](270-desktop-ui-research-closure-and-platform-scope.md) |
+| NPC별 무한 수작업 페르소나, LLM 전지적 판정 | 템플릿/개인 상태·의도 우선, 실제 권위 분리 | [283](283-r10-npc-templates-and-intent-first-dialogue.md) |
+| 최종 UI/ART, 제품 엔진, 정확한 종료/시간/확률/수치, 실제 저장/보상 | 미결정; 실제 구현/인수라고 기록 금지 | [257](257-r10-functional-ui-prd.md), [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) |
 
-## 4. 작업 우선순위와 열린 게이트
+## 11. 개발에 사용할 소수의 명세와 보존 자료
 
-| 기존 이슈 | 남은 책임/작업 |
+| 책임 | 단일 우선 명세 | 보조 근거/현재 지위 |
+|---|---|---|
+| GDD/기획·범위 | **이 문서** | [03](03-decisions-and-open-questions.md) 결정 원문, [01](01-concept-baseline.md)·[02](02-systems-design.md)·[14](14-game-modes.md)·[35](35-design-charter-and-success-criteria.md)의 당시 제안/검증 근거. 다시 독립 현행 GDD로 사용하지 않음 |
+| 기술 설계(TDD 골격) | [120](120-canonical-world-interface-and-transition-contract.md) | [131](131-technical-research-convergence-and-handoff-audit.md), [146](146-fixed-macro-world-and-procedural-survival-architecture.md), [155](155-hybrid-daily-turn-and-action-clock-study.md) 및 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md); 최종 TDD 통합/승인 전 |
+| 정적 데이터·기능 선정 | [218](218-catalogue-support-scope-and-selection-gate-study.md), [232](232-first-support-selection-and-ration-opportunity-review.md) | [224](224-first-catalogue-configuration-and-field-selection-study.md), [225](225-selected-static-catalogue-load-and-schema-audit-study.md); 선정/검수 전 |
+| 지리·환경 | [220](220-geographic-release-architecture-and-source-reacquisition-study.md) §9, [221](221-geographic-quality-and-region-package-scope-study.md) 후속, [222](222-minimum-environment-and-scenario-scope-study.md) | 실제 선택 패키지/권리/환경·시나리오 승인 전 |
+| UI 기능/표현 | [257](257-r10-functional-ui-prd.md) | [전체 HTML](research-prototypes/r10-desktop/README.md), [269](269-r11-design-direction-comparison-and-evaluation-plan.md); 최종 디자인 시스템과 인수 전 |
+| NPC 직접 대화 | [283](283-r10-npc-templates-and-intent-first-dialogue.md), [284](284-r10-dialogue-intent-action-response-mapping.md) | [285](285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md), [286](286-r10-dialogue-b-adapter-and-validation-study.md), [287](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md); 20/6/24 후보, 95 작성 자료, 12 고유 입력의 사전 rubric. 실제 모델 성능 미측정 |
+| 승인/출구 | [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) 및 아래 현행 게이트 | [19](19-preproduction-audit.md) 최초 감사·후속 이력. 223의 D-C/D-F 및 B01의 당시 원천/플랫폼 가정은 §6/1에 맞춰 읽는다. 나머지 승인/인수 조건 유지 |
+
+현행 명세를 수정할 때 해당 한 곳만 갱신하고 다른 파일에 날짜별 전문을 반복하지 않는다. 조사·검증 수치/실행 증거의 원본은 현재 채택 규칙과 분리한다. 다음 TDD 통합은 120 및 연결된 최신 계약을 기준으로 하고, 초기 Core 수치나 폐기된 미시 조작을 제품 계약으로 가져오지 않는다.
+
+## 12. 작업 우선순위와 열린 게이트
+
+| 기존 이슈 | 현행 잔여 조건 |
 |---|---|
-| [#13 R11](https://github.com/JDeun/servive-game-project/issues/13) | UI/ART 방향 선정 → 공통 디자인 시스템·생산/권리/실제 표현 검증 |
-| [#12 R10](https://github.com/JDeun/servive-game-project/issues/12) | 상세 화면 가안 이후 실제 화면 연속성/공통 조작·실제 기기·관찰; 독립 LLM 첫 runtime 진단(실행판, 파일 hash, 장비, 토큰/종료, 정확도/지연) |
-| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | 첫 지원 구성·필수값·예외 선택/실제 적재와 구현 경계; 전체 새 품목 확대 우선 아님 |
-| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | 실제 지역 원천/패키지와 배포 권리 |
-| [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | 기술 통합/실제 재현·성능·권위 상태 검증; 기존 연구 확대 대신 선택된 범위 |
-| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | 첫 출시 범위/엔진·배포/비용/생산 |
-| [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | 종합 승인·실제 검증·제품 동결 해제 여부. 아직 open |
+| [#13 R11](https://github.com/JDeun/servive-game-project/issues/13) | UI/ART·구조 실제 선택, 공통 디자인 시스템/생산·개별 자산 권리 및 실제 표현 검증 |
+| [#12 R10](https://github.com/JDeun/servive-game-project/issues/12) | 10개 독립 HTML 이후 전체 화면 연결·359 ID의 실제 선정/인수·실기기/사용자 검증. 독립 B 모델 실제 진단(파일·runtime·장비·토큰/종료/정확도/지연/메모리), 공통 실행/결과 reader |
+| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | 첫 지원 구성·필수값·선택된 정적 적재/논리 스키마 승인. 품목 무제한 확대·모든 미정 강제 수치화 금지 |
+| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | 선정 OSM 범위 실제 품질·region package/출처·가공·권리·위치/정보 검증. 공식 자료 일괄 취득 조건 제거, 필요한 보완만 |
+| [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | T01~10 선정 범위 통합 및 실제 재현/권위·성능, P1 R6, P2 선행→P2-E 마지막→P3 별도 승인 |
+| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | Windows/macOS의 MVP·엔진/스토어·저장/배포/비용·생산 범위 선정 |
+| [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | 종합 GDD/TDD·실제 인수/사용자 승인·U21 해제 판단. 전체 연구/제품 완료 아님 |
 
-순서는 현 UI/UX 트랙의 후속을 먼저 보여주는 작업 정렬이며 각 이슈의 세부 승인 조건·223의 기존 의존성은 바꾸지 않는다. 이슈를 새로 중복 생성하지 않는다. U21은 유지한다.
+UI/ART·TDD·MVP 등 미결정 항목은 기존 이슈에서 검토/승인한다. 이 정렬은 새로운 P단계 의존성이나 제품 개발 재개 결정이 아니다. #16 C00 문헌/개념 종료와 역사적 R8/12는 보존하고 7개 열린 이슈를 유지한다.
 
-## 5. 문서 정리 및 중복 방지 규칙
+## 13. 문서 정리 이력 및 자료 보존
 
-- README는 프로젝트 진입과 현재 기준만 안내한다. 현행 변경/미결정 상태는 이 문서와 해당 이슈를 **갱신**한다. 날짜별 장문 진행 로그를 루트 README/PRD 상단마다 반복 추가하지 않는다.
-- 03은 사용자 결정 및 제안 이력, 분야별 최신 명세는 상세 책임, research-data/experiments는 재현·원천·검증 증거다. 문서·결과에 붙은 F/H/V 및 승인 범위를 유지한다.
-- 과거 가설/모형/작성 수치·이전 버전 장부를 현재 입력으로 재사용하지 않는다. 정본/보류/대체를 명시한다. 물리 삭제·이동은 참조/재현 runner/CI 및 실제 사용 여부를 확인한 경우만 수행한다. 증거가 없는 삭제는 하지 않는다.
-- 기준 tree 913개 blob의 SHA 동일 그룹은 0개(내용 완전 동일 파일 없음). 유사 의미나 전수 본문 동일성을 입증한 것은 아니다. 이번에는 루트 README 및 데스크톱 README의 중복 이력 설명, PRD의 반복 진행상황 상단을 현행 색인으로 대체했다. 기존 문서 및 증거 파일의 내용을 임의 폐기하지 않는다. 삭제한 이력 문구는 [이전 README](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md), [이전 시안 안내](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/research-prototypes/r10-desktop/README.md), [이전 PRD](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/257-r10-functional-ui-prd.md)에서 그대로 조회할 수 있다.
-- 기존 두 보조 브랜치는 기준 main 대비 고유 커밋 0(각 426/221 behind). 추가 병합 없음. 브랜치 삭제는 현재 연결 도구에 없어 남긴다.
+- 기준 tree 917개 blob, P1 종료 장부 98개(합계 7,433,932 bytes) 확인. 이전 v0.1~v0.97은 현행 작업 입력으로 신규 재사용하지 않고, 최신 historical v0.98과 현재 GDD/이슈를 진입점으로 한다. 이전 버전 중 [v0.73](research-data/p1-research-closure-register-v0.73-2026-12-04.json)이 [U230 장부](research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json)의 고정 blob `c506c40ed779b8f379a5381e425bfd01d469b9fa` 입력이며 [재현 스크립트](../experiments/u230-preproduction-exit-audit.mjs)가 실제 경로/해시를 검사한다. 그러므로 전체 옛 판본을 일괄 물리 삭제하지 않는다.
+- R10 요구사항 원천에 01/03/35 등 원본 blob이 참조된다. [원천/요구사항 v0.7](research-data/r10-ui-requirements-inventory-v0.7-2026-12-05.json). 위 문서와 개별 연구·실험/CI를 변경하지 않는다. 정본 역할에서 제외하는 것과 근거 원본의 물리 삭제는 다르다.
+- 이번 통합은 이전 00의 짧은 상태표를 제품 범위·플레이 규칙·결정 매핑·폐기/보류·인수의 단일 GDD 초안으로 교체한다. 별도 GDD 파일을 추가하지 않는다. [직전 00](https://github.com/JDeun/servive-game-project/blob/d9edb3a0442b6681cb63ac54d386bf180a13241b/docs/00-current-project-baseline.md), [초기 정리 전 README](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md), [이전 상세 안내](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/research-prototypes/r10-desktop/README.md), [이전 PRD](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/257-r10-functional-ui-prd.md)로 이력을 확인한다.
+- 전수 문서 본문 유사도/모든 역참조·실제 실행은 이번 검토 범위가 아니다. 모든 파일의 불필요성을 입증하지 않았으며 물리 삭제0. 실제 고유 근거를 보존하고 대체된 규칙·반복 검토를 작업 기준에서 제거한다. 이전 보조 브랜치 2개의 고유 커밋0 및 삭제 기능 미지원 이력 유지.
