@@ -116,9 +116,13 @@ W의 기능 소유는 [257](257-r10-functional-ui-prd.md), 상세 표현은 [289
 | T09 | 유한 장기 자원·경제·사회 | X11 · P5/P6 |
 | T10 | TDD/실제 통합·재현/인수·사용자 승인 | X01~13 · P2-E/P3–P7/R00 |
 
-기존 13 회귀 범위: X01 undefined; X02 undefined; X03 undefined; X04 undefined; X05 undefined; X06 undefined; X07 undefined; X08 undefined; X09 undefined; X10 undefined; X11 undefined; X12 undefined; X13 undefined. 이 문서 정적 대조가 실제 회귀 통과는 아니다.
+기존 13 회귀 범위: X01 legacy 15 commands + prepare; X02 hidden closure vs known closure; X03 death, deadline, same-minute closure; X04 batch acquire/consume/aid; X05 source, nested content, repair; X06 retries and stale requests; X07 event scheduler and partition; X08 actor/knowledge/contact; X09 radio and grid; X10 manifest and LOD; X11 economy and claims; X12 durable save/migration; X13 optional LLM. 120 regression[].scope의 undefined 표시 오류 정정. 이 문서 정적 대조가 실제 회귀 통과는 아니다.
 
 [223](223-integrated-preproduction-exit-audit-and-decision-packet.md)의 B01–05 선정/권리·데이터·역사/시간·환경·종료·정적 기능/논리 package 결정. B01의 공식 원천 일괄 취득은 [220 §9](220-geographic-release-architecture-and-source-reacquisition-study.md)의 최신 OSM 결정으로 대체. P1 R6/P2-E의 승인 의존성 보존, P2-E 마지막. P3 이후 B06–08 실제 수직 통합, B09 사람/기기·B10 표현/권리·B11 제품/배포/승인. Windows/macOS 및 UI/ART/실제 인수(#12/#13), MVP/엔진·비용·배포(#14) 별도. P3 착수 또는 U21 해제를 선언하지 않는다.
+
+### 개발·검증 하네스 후보
+
+[298 Game-Anything 검토](298-game-anything-development-harness-adoption-study.md). asset import/groundTruth/agent adapter/replay/coverage/UX 검증의 선택적 재사용 후보. 기존 120 단일 권위·actorView/typed request/receipt·save/replay 및 T01~10/X01~13 정본 유지. 내부 snapshot/hash·숨은 사실 policy/플레이어 공개 금지. 외부 reward/idle/rule schema/browser engine/모바일·GameHub 기준 도입 금지 권고. 별도 규칙 엔진·runtime 의존성·새 필수 gate 없음. #15/#13/#14/#12의 실제 선정/인수에 필요한 경우만 검증. 실제 도입 전.
 
 ## 8. 정리 결과 및 한계
 

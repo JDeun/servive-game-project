@@ -76,6 +76,8 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 [269 방향 비교](269-r11-design-direction-comparison-and-evaluation-plan.md), [270 플랫폼](270-desktop-ui-research-closure-and-platform-scope.md), [시안 목록](research-prototypes/r10-desktop/README.md), [스타일 비교](research-prototypes/r11-style-tiles/README.md), [261](261-survival-decision-graph-candidate-study.md), [262](262-survival-causal-graph-projection-study.md), [289](289-r10-desktop-end-debrief-detailed-design.md).
 
+제작 방향 최신 정렬: [292 §17](292-current-design-system.md#17-경량-에셋-설계-현행-결정표-및-이관-2026-12-07) 및 [299 통합 감사](299-lightweight-asset-design-integration-audit.md). 생성형 AI를 제작 수단으로 전제, 원본/recipe 재사용 우선·용량·검수 규격 연구 이관. 실제 UI/ART/MVP/엔진/제작량·권리·실측/승인 미정. [298 Game-Anything](298-game-anything-development-harness-adoption-study.md)은 개발·검증 전용 선별 후보, 단일 권위·제품 플랫폼 유지.
+
 ## 9. 사용자 결정 ID 연결 (중복 정의 금지)
 
 아래는 [03 결정 기록](03-decisions-and-open-questions.md)의 D01~27을 본 통합 초안에 빠짐없이 연결한 탐색표이다. D-ID의 당시 원문·권위는 수정하지 않는다. 이후 사용자 결정은 기존 원문 문서로 연결한다.
@@ -140,7 +142,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 | NPC 직접 대화 | [283](283-r10-npc-templates-and-intent-first-dialogue.md), [284](284-r10-dialogue-intent-action-response-mapping.md) | [285](285-r10-dialogue-b-context-fixtures-and-evaluation-contract.md), [286](286-r10-dialogue-b-adapter-and-validation-study.md), [287](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md); 20/6/24 후보, 95 작성 자료, 12 고유 입력의 사전 rubric. 실제 모델 성능 미측정 |
 | 승인/출구 | [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) 및 아래 현행 게이트 | [19](19-preproduction-audit.md) 최초 감사·후속 이력. 223의 D-C/D-F 및 B01의 당시 원천/플랫폼 가정은 §6/1에 맞춰 읽는다. 나머지 승인/인수 조건 유지 |
 
-현행 명세를 수정할 때 해당 한 곳만 갱신하고 다른 파일에 날짜별 전문을 반복하지 않는다. 조사·검증 수치/실행 증거의 원본은 현재 채택 규칙과 분리한다. 현행 [TDD 통합 초안290](290-current-technical-design-specification.md)은 120 및 최신 계약을 기준으로 작성했다. 초기 Core 수치나 폐기된 미시 조작을 제품 계약으로 가져오지 않는다. [현행 데이터 명세291](291-current-data-specification.md)에 기존 정본/스키마/정적 비교/선정 및 권위 상태 연결을 통합했다. [공통 디자인 시스템 후보292](292-current-design-system.md)의 §9~10에서 미술·음악 제작 명세 우선 원칙과 제작 가이드(작업 색채/구도/원본·출력·음향/작곡·검수 후보)를 작성했다. 기존 29 판단/16 제작군/14 화면을 보존한다. §11의 [구조화 에셋 제작 목록](research-data/current-asset-production-plan-v0.1-2026-12-07.json)에 120개 계획 행/63 component/13 비교 구성/15 맥락을 연결했다(실제 파일 수량/승인 아님). 다음은 UI/ART·MVP/지원 범위 선택, 실제 필요한 원본/변형·사용 자리/규격·도구/권리 결정 및 이후 별도 승인된 제작·통합/인수다.
+현행 명세를 수정할 때 해당 한 곳만 갱신하고 다른 파일에 날짜별 전문을 반복하지 않는다. 조사·검증 수치/실행 증거의 원본은 현재 채택 규칙과 분리한다. 현행 [TDD 통합 초안290](290-current-technical-design-specification.md)은 120 및 최신 계약을 기준으로 작성했다. 초기 Core 수치나 폐기된 미시 조작을 제품 계약으로 가져오지 않는다. [현행 데이터 명세291](291-current-data-specification.md)에 기존 정본/스키마/정적 비교/선정 및 권위 상태 연결을 통합했다. [공통 디자인 시스템 후보292](292-current-design-system.md)의 §9~10에서 미술·음악 제작 명세 우선 원칙과 제작 가이드(작업 색채/구도/원본·출력·음향/작곡·검수 후보)를 작성했다. 기존 29 판단/16 제작군/14 화면을 보존한다. §11의 [구조화 에셋 제작 목록](research-data/current-asset-production-plan-v0.1-2026-12-07.json)에 120개 계획 행/63 component/13 비교 구성/15 맥락을 연결했다(실제 파일 수량/승인 아님). 경량 에셋 설계 탐색은 292 §17에서 수렴했다. 다음은 MVP/지원 범위·UI/ART 선택, 실제 원본/변형·사용 자리/규격·도구/권리 결정 및 별도 승인된 제작·통합/인수다. 298 외부 하네스는 기존 S2/TDD 검증의 선택 후보로 이관한다.
 
 ## 12. 작업 우선순위와 열린 게이트
 

@@ -12,12 +12,13 @@
 |---|---|
 | 게임 구조와 결정 | [불변 거시 세계146](docs/146-fixed-macro-world-and-procedural-survival-architecture.md) · [결정 기록03](docs/03-decisions-and-open-questions.md) |
 | 기술·데이터 | [현행 TDD290](docs/290-current-technical-design-specification.md) · [통합 계약120](docs/120-canonical-world-interface-and-transition-contract.md) · [출구 감사223](docs/223-integrated-preproduction-exit-audit-and-decision-packet.md) · [현행 데이터 명세291](docs/291-current-data-specification.md) · [첫 지원 구성232](docs/232-first-support-selection-and-ration-opportunity-review.md) |
-| UI/UX | [기능 PRD257](docs/257-r10-functional-ui-prd.md) · [상세 화면 HTML 목록](docs/research-prototypes/r10-desktop/README.md) · [디자인 비교269](docs/269-r11-design-direction-comparison-and-evaluation-plan.md) · [디자인 시스템 후보292](docs/292-current-design-system.md) |
+| UI/UX | [기능 PRD257](docs/257-r10-functional-ui-prd.md) · [상세 화면 HTML 목록](docs/research-prototypes/r10-desktop/README.md) · [디자인 비교269](docs/269-r11-design-direction-comparison-and-evaluation-plan.md) · [디자인 시스템 후보292](docs/292-current-design-system.md) · [경량 에셋 감사299](docs/299-lightweight-asset-design-integration-audit.md) |
 | 대화 연구 | [NPC 템플릿283](docs/283-r10-npc-templates-and-intent-first-dialogue.md) · [B 의미 채점287](docs/287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md) |
+| 개발·검증 도구 후보 | [Game-Anything 검토298](docs/298-game-anything-development-harness-adoption-study.md) — 선별 재사용, 채택 미승인 |
 
 ## 다음 작업
 
-현행 GDD·TDD·Data Specification과 [제작 가이드292 §9~11](docs/292-current-design-system.md), [에셋 제작 후보 장부](docs/research-data/current-asset-production-plan-v0.1-2026-12-07.json)를 기준으로 UI/ART·MVP/지원 범위와 실제 필요한 원본/변형/사용 자리·규격·도구/권리를 결정한다. 실제 대표 제작과 공통 규격 통합/인수는 별도 승인 이후 진행한다. NPC 모델 실제 진단, 기술·지리·카탈로그·배포의 기존 게이트는 병행한다. 현재 열린 이슈와 완료 조건은 [기준 문서](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트) 및 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 사용한다.
+현행 GDD·TDD·Data Specification과 [현행 제작 결정표292 §17](docs/292-current-design-system.md#17-경량-에셋-설계-현행-결정표-및-이관-2026-12-07), [에셋 제작 후보 장부](docs/research-data/current-asset-production-plan-v0.1-2026-12-07.json)를 기준으로 UI/ART·MVP/지원 범위와 실제 필요한 원본/변형/사용 자리·규격·도구/권리를 결정한다. 실제 대표 제작과 공통 규격 통합/인수는 별도 승인 이후 진행한다. NPC 모델 실제 진단, 기술·지리·카탈로그·배포의 기존 게이트는 병행한다. 현재 열린 이슈와 완료 조건은 [기준 문서](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트) 및 [GitHub issues](https://github.com/JDeun/servive-game-project/issues)를 사용한다.
 
 ## 기존 시제품 실행 (연구용)
 

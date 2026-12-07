@@ -668,3 +668,22 @@ RGB는 sRGB 작업 공간을 우선 권고. 배경은 불투명 PNG 검토본, �
 ## 16. AI 기반 에셋 제작·검수 자동화 파이프라인 후보 (2026-12-07)
 
 [297 연구](297-ai-assisted-asset-production-and-review-pipeline-study.md) · [120행 제작·검수 경로 및 가상 사례](research-data/asset-production-review-pipeline-contract-v0.1-2026-12-07.json). 기존 원본/recipe/primitive 우선 후 필요한 독립 master만 승인 생성, brief·prompt/ref·model/workflow/입력·출력 hash/권리/비용/변경 lineage를 기존 AssetManifest 책임에 연결. 자동 metadata/호환/중복 검사는 사람의 품질·권리 승인과 분리, immutable master/export·release/pack gate, retry cap/stale/quarantine·실제 비용 추적 및 CI 후보. 16군·11 mode/120행, 443·13·15·430/12 gate/296 profile·null budget 보존. 구조 9/9, 가상 predicate 50/50 통과. 실제 생성/미디어 검사/코드·CI/빌드·도구 설치/권리/사용자·비용 검증 없음. 최종 UI/ART/MVP/엔진·구체 제작 수량/예산 미정, U21 유지. 다음 통합 감사로 연구와 실제 선정/제작 게이트를 분리.
+
+## 17. 경량 에셋 설계 현행 결정표 및 이관 (2026-12-07)
+
+[299 통합 감사](299-lightweight-asset-design-integration-audit.md) · [전수 대조 장부](research-data/lightweight-asset-integration-audit-v0.1-2026-12-07.json) · [298 Game-Anything](298-game-anything-development-harness-adoption-study.md). §9~16/293~297 현행 작업 진입점. 상세 계약·원본 증거는 각 근거 참조, 새 요구로 복제하지 않는다.
+
+| ID | 상태 | 현행 기준/후속 | 근거 | 소유 |
+|---|---|---|---|---|
+| A01 | 사용자 방향 | AI 제작 수단, 기존 원본 재사용·최소 원본/용량 우선. 명세 먼저, 실제 생성 별도 승인. | 292 §9/293/297 | #13/#14 |
+| A02 | 현행 범위 | Windows/macOS, 모바일 제외, OSM 기본, 단일 권위·회차 격리·U21 유지. | 00/290/220/270 | #2/#9/#14/#15 |
+| A03 | 설계 권고 | 원본→primitive/recipe→승인 output 분리. 443/120을 제작 파일 수로 환산 금지. | 293/294/292 §11 | #13/#14/#17 |
+| A04 | 설계 권고 | 고정 2D/초상·벡터 지도 후보, 제한 layer·anchor·mask·색/음향 변형. UI/ART 미선정. | 292 §10/295 | #13/#12 |
+| A05 | 설계 권고 | 압축/atlas 실제 품질·수명별 비교, core/region/optional 분리, bounded cache. | 296 | #14/#15 |
+| A06 | 설계 권고 | R0~R3 reuse-first, immutable master/export, 권리·사람 검수·비용 cap·release/pack 승인 분리. | 297 | #13/#14 |
+| A07 | 채택 검토 | Game-Anything 개발/검증 선별 후보. runtime/엔진 교체·자동 API·GameHub 채택하지 않는 권고. | 298 | #13/#14/#15/#12 |
+| A08 | 미결정 | UI/ART·카메라·팔레트·음향/테마/그래프·MVP/선정 데이터·slot 실제 선택. | 292 V01~29/257/291 | #12/#13/#14/#17 |
+| A09 | 미결정 | 엔진/도구·OS/CPU·codec/font/권리·제작 수량/비용·패키지·byte/메모리 예산. | 292 S1/S2/296/297/298 | #13/#14/#15/#9 |
+| A10 | 미검증 | 승인 S3/S4 실제 파일/품질/호환/권리/출시·기기·사용자·성능 인수. | 293 RE01~06/295 G01~12/292 V01~29 | #12/#13/#14/#15/#2 |
+
+120 planningId·16군·11 mode 및 443/13/15/430, 359/63/14/525, 12 gate, 29 V-ID 유지. 5개 장부는 같은 ID의 facet. 정적 감사 14/14, 이전 가상 시험 재실행 아님. 문헌·설계 탐색 종료, S0~S4 선택·인수 이관. Game-Anything 개발/검증 후보, 채택 전. 실제 제작·코드·권리·실측/비용 없음. #13/#14/#12/#15/#2 및 U21 유지. 다음 MVP/지원 구성·표현 방향/사용 슬롯·제작 범위 선정.
