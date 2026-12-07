@@ -3643,8 +3643,7 @@
           "exportsPass": true,
           "integrationPass": true,
           "scopeApproved": true,
-          "licenseNotices": true,
-          "packVerified": true
+          "licenseNotices": true
         },
         "expected": true,
         "actual": true,
@@ -3665,8 +3664,7 @@
           "exportsPass": false,
           "integrationPass": true,
           "scopeApproved": true,
-          "licenseNotices": true,
-          "packVerified": true
+          "licenseNotices": true
         },
         "expected": false,
         "actual": false,
@@ -3687,8 +3685,7 @@
           "exportsPass": true,
           "integrationPass": true,
           "scopeApproved": true,
-          "licenseNotices": false,
-          "packVerified": true
+          "licenseNotices": false
         },
         "expected": false,
         "actual": false,
@@ -3709,8 +3706,7 @@
           "exportsPass": true,
           "integrationPass": true,
           "scopeApproved": false,
-          "licenseNotices": true,
-          "packVerified": true
+          "licenseNotices": true
         },
         "expected": false,
         "actual": false,
@@ -3849,7 +3845,8 @@
           "cap": 2,
           "remaining": 10,
           "retryable": true,
-          "permissionStillValid": true
+          "permissionStillValid": true,
+          "estimated": null
         },
         "expected": false,
         "actual": false,
@@ -3902,16 +3899,16 @@
       },
       {
         "id": "A41",
-        "description": "provider version unavailable explicitly recorded but not complete",
+        "description": "missing workflow hash blocks complete lineage",
         "input": {
           "sourceRef": "src",
           "tool": "gen",
-          "version": null,
+          "version": "m1",
           "inputHashes": [
             "h1"
           ],
           "outputHash": "h2",
-          "workflowHash": "h3"
+          "workflowHash": null
         },
         "expected": false,
         "actual": false,
@@ -3943,7 +3940,9 @@
           "requiredReachable": true,
           "allIncludedReleaseApproved": true,
           "allNoticesPresent": true,
-          "noQuarantine": true
+          "noQuarantine": true,
+          "packVerified": true,
+          "productReleaseApproved": true
         },
         "expected": true,
         "actual": true,
@@ -3958,7 +3957,9 @@
           "requiredReachable": true,
           "allIncludedReleaseApproved": true,
           "allNoticesPresent": true,
-          "noQuarantine": false
+          "noQuarantine": false,
+          "packVerified": true,
+          "productReleaseApproved": true
         },
         "expected": false,
         "actual": false,
@@ -3973,7 +3974,9 @@
           "requiredReachable": false,
           "allIncludedReleaseApproved": true,
           "allNoticesPresent": true,
-          "noQuarantine": true
+          "noQuarantine": true,
+          "packVerified": true,
+          "productReleaseApproved": true
         },
         "expected": false,
         "actual": false,
@@ -3988,7 +3991,9 @@
           "requiredReachable": true,
           "allIncludedReleaseApproved": false,
           "allNoticesPresent": true,
-          "noQuarantine": true
+          "noQuarantine": true,
+          "packVerified": true,
+          "productReleaseApproved": true
         },
         "expected": false,
         "actual": false,
@@ -4016,6 +4021,40 @@
         },
         "expected": "blocked",
         "actual": "blocked",
+        "pass": true
+      },
+      {
+        "id": "A49",
+        "description": "package verification cannot be skipped",
+        "input": {
+          "trustedManifest": true,
+          "scopeApproved": true,
+          "requiredReachable": true,
+          "allIncludedReleaseApproved": true,
+          "allNoticesPresent": true,
+          "noQuarantine": true,
+          "packVerified": false,
+          "productReleaseApproved": true
+        },
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "A50",
+        "description": "pack verification does not authorize product publication",
+        "input": {
+          "trustedManifest": true,
+          "scopeApproved": true,
+          "requiredReachable": true,
+          "allIncludedReleaseApproved": true,
+          "allNoticesPresent": true,
+          "noQuarantine": true,
+          "packVerified": true,
+          "productReleaseApproved": false
+        },
+        "expected": false,
+        "actual": false,
         "pass": true
       }
     ],

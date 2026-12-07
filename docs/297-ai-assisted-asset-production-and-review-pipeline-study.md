@@ -133,7 +133,7 @@ CI 설계 후보: PR에서 변경된 장부/참조·schema/해시·권리/승인
 
 ## 9. 검증 및 다음
 
-source joins/unique IDs, 16 families/11 modes, 12 gates, 443/13/15/430, 63 components/525 refs와 원래 nonactivation/미측정 budget의 구조 검사 9/9. 별도 JavaScript 가상 predicate 사례 48/48 통과: 승인/권리/재사용 우선, state skip 방지, exact/near 중복, reviewer/hash/policy 버전, 입력 보호·비용/재시도·stale result, provenance, export/pack gate. input/expected/actual은 구조화 장부에 기록. 의도적으로 작성한 toy predicate 검사이며 production pipeline 구현·검수기관/AI 모델 정확도·실제 이미지/음향/저작권/기기 실증으로 해석 금지. 새 생성 요청·실제 에셋/비용/설치/CI/제품 코드·실제 권리/사용자 검증 0.
+source joins/unique IDs, 16 families/11 modes, 12 gates, 443/13/15/430, 63 components/525 refs와 원래 nonactivation/미측정 budget의 구조 검사 9/9. 별도 JavaScript 가상 predicate 사례 50/50 통과: 승인/권리/재사용 우선, state skip 방지, exact/near 중복, reviewer/hash/policy 버전, 입력 보호·비용/재시도·stale result, provenance, export/pack gate. input/expected/actual은 구조화 장부에 기록. 의도적으로 작성한 toy predicate 검사이며 production pipeline 구현·검수기관/AI 모델 정확도·실제 이미지/음향/저작권/기기 실증으로 해석 금지. 새 생성 요청·실제 에셋/비용/설치/CI/제품 코드·실제 권리/사용자 검증 0.
 
 실제 검증은 293 RE01~06, 295 G01~12, 296 압축/로딩과 합쳐 선택된 기존 작은 비교 표본만 사용한다. 성공률(accepted/requested 및 attempted 분모 구분), unique master/export/recipe counts, 신규 생성 대비 reuse coverage, 실제 비용/작업시간과 재작업, 품질/권리 실패 및 pack bytes·peak memory·latency를 각각 기록. 목표는 MVP/최소 장비/권리·화풍/예산 및 실제 표본 선택 후 결정. 대량 생성·도구 개발 자체를 새 게임 목표로 만들지 않는다.
 
