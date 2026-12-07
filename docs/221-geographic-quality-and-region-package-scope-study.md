@@ -313,3 +313,15 @@ OSM 기본 원천 채택에 따라 실제 지리에서 필요한 입력과 작�
 [Geofabrik 공식 목록](https://download.geofabrik.de/asia/south-korea/index.html)에는261201 판본이 표시됐으나 목록 조회는 해당 bytes 취득/해시 검증이 아니다. runner가 curl stderr를 별도 출력하지 않아 더 세부적인 연결 실패 원인·원천 내용 변화는 이번 로그로 확정하지 못한다. 같은 조건의 재시도1회 뒤 추가 반복을 멈췄다.
 
 현재 실제 source object·H/C/M/G/R place/last access·region package는 여전히 미작성이다. 닫힘/거절 가능한 작중 장소와 데이터 준비 공백을 혼동하지 않는다. source node 공유·좌표 근접·평면 교차·건물 접촉은 통행권·출입·운영/재고·안전의 확인이 아니다. relation 위치 미확인, bbox 밖 dependency와 현지 후보의 구별, 기존 #9/#17/#15·U21 및 실제 품질/권리 게이트를 유지한다.
+
+## 12. 고정 원천의 단일 HEAD 연결 진단 (2026-12-07)
+
+앞선 PBF2회 실패의 stderr는 남아 있지 않아 [독립 진단 코드d4dd6f2](https://github.com/JDeun/servive-game-project/commit/d4dd6f243bdd0df20dfd5ce61f50f46218b4da53)를 추가했다. 기존 runner/workflow/원천 contract는 변경하지 않고 같은 고정 URL에 **HEAD1회·연결10초/전체30초·retry0·redirect 추적0**으로 실행했다. GET·대체 원천·네트워크/proxy/DNS/TLS 설정 변경은 없다. 원시 오류/헤더/환경/주소·인증정보는 출력하지 않고 닫힌 오류 유형과 숫자 metadata만 기록한다.
+
+[실행47816784054](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)는 진단 기록과 업로드가 성공했지만 연결 결과는 **`connection_failed`, curl7**이다. HTTP/CONNECT 응답0, 새 연결0, 본문 수신0, 전체0.716623초였다. lookup 단계 시간이 기록됐다는 사실만으로 외부 DNS나 경로의 정상 여부를 추정하지 않는다. 오류의 대상 분류는 고정 source host이며 추가 오류 유형·명시적 정책 거부 문구는 없다. 파일 존재/HTTP 거절·해시 변화·추출기 실패 또는 방화벽/허용목록 원인을 확정할 수 없다.
+
+진단 helper의 CI 합성20개와 로컬 정적/모의23개가 통과했다. 고정22개 workflow의 trigger를 대조해 새 진단과 기존 Prototype만 실행됨을 확인했으며, [Prototype47816784034](https://github.com/JDeun/servive-game-project/actions/runs/47816784034)도 성공했다. 이는 원천 취득·지리 객체·제품 인수 성공이 아니다.
+
+진단 artifact16057592423의 ZIP1357bytes는 GitHub digest와 일치했고 내부 JSON2130bytes를 로그와 대조했다. 정확 JSON은 [진단 결과](../experiments/u228-source-connectivity-diagnostic-result.json)로 보존했다(SHA256 `3f286a6698aa3a363b2c01cf73c744d870310bb95eb3b2077cfaea6dca3178fb`). 이것은 지리 원본이나 source object artifact가 아니다. 상세 관측/검증은 [자원·준비 입력](research-data/first-integration-resource-and-preparation-inputs-v0.1-2026-12-07.json)의 `geographyDiagnostic`에서 참조한다.
+
+이번에는 전체 다운로드를 추가 실행하지 않았다. 같은 조건의 자동 재시도나 원천 판본 교체로 넘어가지 않으며 실제 원본 bytes/hash·H/C/M/G/R 장소/접근·region package는 미확보다. OSM 기본 원천 선정과 필요한 보완만 사용한다는 사용자 결정은 유지한다.
