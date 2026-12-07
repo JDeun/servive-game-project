@@ -19,11 +19,11 @@
 
 ## 다음 작업
 
-[300 §17](docs/300-first-release-scope-selection-proposal.md#17-선정-물품-배정과-s2-제작-입력의-구체화)과 [배정·S2 입력](docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json)에서 선정22구성을 필수 물적 역할18·준비 옵션1·조건부 도움/구급3으로 구체화했다. 기존15원천/16몸체를 보존하고 기본29원천/30몸체로 잇는다. 고정27몸체+준비 판매재고3이며 구매 후 활성 후보는 최대29다. 전체 첫 회차 manifest·실제 장소/소유/접근·NPC 신체/fit·목적별 결과 입장은 미완이다. [데이터291 §5.4](docs/291-current-data-specification.md#54-선정-구성의-유한-배정과-기능-공백)가 상세 책임을 갖는다.
+[300 §18](docs/300-first-release-scope-selection-proposal.md#18-인물섭취휴식관측-입력의-연결)과 [인물·목적 입력](docs/research-data/first-integration-actor-and-purpose-inputs-v0.1-2026-12-07.json)에서 NPC 두 명의 몸/의복·exact fit, P 장갑/배낭 관계와 유한 섭취·휴식·수신/조명 결과를 H 연구 입력으로 연결했다. 이전29원천/30몸체에 별도 NPC 의복12/12를 더한 후보는41원천/42몸체다. 고정39+준비 판매3을 구별하며 최대2개 구매 후 활성 후보는 최대41이다. [데이터291 §5.5](docs/291-current-data-specification.md#55-인물별-몸의복과-목적-결과의-연구-입력)가 인물/목적 데이터를, [TDD290 §13](docs/290-current-technical-design-specification.md#13-단일-시간의-목적-결과와-장치-정산)이 같은1분의 소모·개인 효과/관측·중단·재시도를 소유한다. 전체 manifest와 실제 입장·제품 구현은 미완이다.
 
 [디자인292 §19](docs/292-current-design-system.md#19-첫-통합-s2-제작-입력)에 독립 raster 원본 역할7·XCF7·SVG3·기본 PNG63(조건부4 별도),44사용 자리와19+3 물품 표현, 조건부 음향11역할의 원본/파생 규격을 연결했다. GIMP·Inkscape·Audacity·Noto Sans KR 한 파일의 작업 후보와 공식 근거를 선택했다. [TDD290 §12](docs/290-current-technical-design-specification.md#12-첫-통합-자산의-수량과-자원-예산-입력)의 기본 전체 이미지39.83MiB/전환 묶음23.48MiB는 RGBA8 한 벌의 H 산술이며 실제 메모리/압축 패키지 측정값이 아니다.
 
-다음 입력은 실제 source/place·권한, NPC별 신체/의복·fit와 과제/생존 결과, 준비/종료 연결, 최종 UI/ART·실제 제작 입력/권리·계정 비용/시도 한도와 음악 원천, runtime/양 OS 인수다. 지리는 기존 [HEAD 진단](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)의 curl7·HTTP0 연결 실패를 유지하며 새 재시도0이다. 원래359 UI 요구·443 typed 정의·120 제작 역할과 과제25사례/준비31항목의 지위를 보존했다. 이번 실제 이미지/음원·설치/모델 실행·제품 구현은0이며 U21, S0~S4와 [현행 열린 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)를 유지한다.
+다음 입력은 실제 source/place·권한/개인 부담, 이동·보관·인계/협의와 NPC 자율 실행, 배경 필요/품질·전체 생존 모델, 준비/종료 연결, 최종 UI/ART·제작 권리/계정 조건과 runtime/양 OS 인수다. 지리는 기존 [HEAD 진단](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)의 curl7·HTTP0 연결 실패를 유지하며 새 재시도0이다. 기존22구성·359 UI 요구·443 typed 정의·120 제작 역할 및 S2 수량은 보존했다. 이번 실제 이미지/음원·설치/모델 실행·제품 구현은0이며 U21, S0~S4와 [현행 열린 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)를 유지한다.
 
 ## 기존 시제품 실행 (연구용)
 
