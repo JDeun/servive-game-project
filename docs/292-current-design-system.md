@@ -664,3 +664,7 @@ RGB는 sRGB 작업 공간을 우선 권고. 배경은 불투명 PNG 검토본, �
 ## 15. 압축·패키징·리소스 로딩 후보 (2026-12-07)
 
 [296 연구](296-asset-compression-packaging-and-loading-study.md) · [120행 profile/산술 및 가상 검증 장부](research-data/asset-packaging-loading-research-v0.1-2026-12-07.json). 제작 원본/다운로드/설치/RAM·GPU/patch 비용 분리, lossless/lossy/GPU block·mips/atlas 비교, 음악 loop·짧은 cue 및 한글 font coverage·OSM region/정적 DB/선택 LLM/OS·arch별 runtime의 별도 용량 장부. selected roots+동적 refs closure, import-aware dedup, 버전/권리·필수 offline region, pinned/active/inflight 보호·bounded idle cache 및 stale load 거절. 16군/120행 및 443/13/15/430·295 12 gate 보존, 구조 8/8·가상 30/30 통과. 실제 codec/packer/engine/build/품질/메모리·권리 실측 없음. 전체 MB/엔진/포맷/실제 수량 미정 및 U21 유지. 다음은 제작·검수 자동화 설계.
+
+## 16. AI 기반 에셋 제작·검수 자동화 파이프라인 후보 (2026-12-07)
+
+[297 연구](297-ai-assisted-asset-production-and-review-pipeline-study.md) · [120행 제작·검수 경로 및 가상 사례](research-data/asset-production-review-pipeline-contract-v0.1-2026-12-07.json). 기존 원본/recipe/primitive 우선 후 필요한 독립 master만 승인 생성, brief·prompt/ref·model/workflow/입력·출력 hash/권리/비용/변경 lineage를 기존 AssetManifest 책임에 연결. 자동 metadata/호환/중복 검사는 사람의 품질·권리 승인과 분리, immutable master/export·release/pack gate, retry cap/stale/quarantine·실제 비용 추적 및 CI 후보. 16군·11 mode/120행, 443·13·15·430/12 gate/296 profile·null budget 보존. 구조 9/9, 가상 predicate 48/48 통과. 실제 생성/미디어 검사/코드·CI/빌드·도구 설치/권리/사용자·비용 검증 없음. 최종 UI/ART/MVP/엔진·구체 제작 수량/예산 미정, U21 유지. 다음 통합 감사로 연구와 실제 선정/제작 게이트를 분리.
