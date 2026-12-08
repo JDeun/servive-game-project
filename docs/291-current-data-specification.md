@@ -494,6 +494,12 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 
 상세 [200 행동 연결](200-action-task-bindings-and-partial-outcome-study.md), [229 목적 행동 범위](229-survival-action-abstraction-scope-correction.md), [226 최소 조건](226-minimum-item-condition-and-access-contract-study.md), [231 목적 결과](231-minimum-survival-purpose-outcome-selection.md), [156 관측·후보](156-actor-observation-and-conditional-choice-generation-study.md), [216 회차 격리](216-run-isolated-knowledge-and-debrief-study.md), [289 종료/복기](289-r10-desktop-end-debrief-detailed-design.md). UI의 359개 요구(268 표시/54 guard/37 보류)는 [257](257-r10-functional-ui-prd.md)의 기능 소유를 유지한다. 카탈로그 12 행동축 ×259 대상=3,108칸의 원본 미정1,119칸 및 31규칙, 시간 null36은 보존. 이는 물리 수치 1,119개를 모두 채워야 한다는 뜻이 아니다.
 
+
+### 6.1 선정 목적행동과 분포의 데이터 연결
+
+[300 §31](300-first-release-scope-selection-proposal.md#31-핵심-목적-행동조건비용결과-분포의-선정안)의 28 목적은 기존 ActionRegistry/TaskProposal에서 exact 구성/mode/args·단위·역할/guard·시간·활동비·부분 commit·versioned outcome recipe와 결속한다. Job/ActionExecutor/journal은 request/stage/opportunity·actual revision/eligible weight/outcome·비용/부분 delta/receipt, ActorState/ObservationStore는 실제 needs·기능/개인 근거·제안/만료·실제 관측/피해/관계 분리. AssetRepository/WorldRepository_and_ServiceState는 양쪽 exact source/lot/owner/parent·용량·위임/권한·quota/실제 claim 및 유한 원장. 예약은 available 내부. RunBinding은 선택된 정확 판본/seed/단위/참조, 미선정 값 null/admission 차단. S 실제 대상·근거, C 정확 손실/피해/기능·정신/관계 recipe 선택 전 미실행. U207 27 profile/12 task, U232 23 operation의 원본7/13/3, 31규칙/1119칸, 36 시간 null 및 false 유지. 새 논리 객체/물리 DB/실제 자산/인물/원천 없음. B04/B05/DB-01~03 및 실제 입장/저장/검증 별도.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
