@@ -21,6 +21,8 @@
 
 **보관·인계 후속:** [300 §19](300-first-release-scope-selection-proposal.md#19-보관인계와-유한-원천의-h-연결), [291 §5.6](291-current-data-specification.md#56-보관과-인계의-연구-입력), [290 §14](290-current-technical-design-specification.md#14-보관인계의-단일-시간-연구-계약)에서 동일 장소 보관·동의 후 유한 물품 인계 H 검산을 작성했다. 실제 이동/접근/권리·자율 NPC·개인 부담 및 제품 구현은 미완이며 U21 유지.
 
+**이동·부담 후속:** [300 §20](300-first-release-scope-selection-proposal.md#20-이동출입과-운반-부담의-h-연결), [291 §5.7](291-current-data-specification.md#57-실제-배정-질량과-이동-부담의-연구-입력), [290 §15](290-current-technical-design-specification.md#15-이동출입과-동적-부담의-제한-연구-계약)에서 물품 질량·합성 이동/출입·현재 부담·중단/재개를 제한 검산했다. 실제 지역/개인 능력/권리·NPC 자율 판단 및 제품 구현은 미완이며 U21 유지.
+
 ## 2. 한 회차의 흐름과 세계
 
 | 단계 | 현행 기준 | 미확정/연구안 |

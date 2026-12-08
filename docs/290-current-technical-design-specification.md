@@ -305,3 +305,13 @@ P가500mL 중250mL를 선택하면100/100/50mL의3분으로 물250mL·물 필요
 P4는 안정 접수 순서, 실제 parent, 동일 장소, 명시 권한·동의(제공자/수령자/몸체/목표), 참가자 가용 상태 및 점유 격자를 검수한다. 상대 NPC가 같은 구간에 별도 전경 작업 중이거나 중단되면 인계하지 않는다. 보관은 위치만, 인계는 소유/관리/위치를 변경한다. 같은 공동 물병의 경쟁은 첫 유효 완료만 성공한다. P4는 별도 시계를 만들지 않으며 연구 coordinator는 같은 구간1분을 전진시킨다. 실제 조건 실패는 경과와 중립 receipt를 남기고 필수 body/parent 기록 누락은 해당 구간 초안 전체를 폐기한다. 기존 own receipt 재열람은 terminal 뒤에도 가능하나 신규 요청은 차단한다. P5/P6, 전체 public auth/viewRev, 실제 terminal endpoint, 저장 내구성, 기존 목적 결합과 NPC 자율 정책은 실행하지 않았다.
 
 19사례/82항목 전부 통과: 실제 권리 미부여·동의 철회/만료·다른 장소·참가자 중단·경쟁·격자·필수 기록 누락·재요청의 반례와 원천/lot/질량/needs 보존을 포함한다. 첫 harness의 가방 본체 누락 오류를 수정한 뒤 전수 재실행했으며 별도 누락 반례를 추가했다. 고정 Git blob ID는 GitHub 응답 기준이며 독립 bytes/hash 검사는 미수행이다. 저장소 루트에서 `node experiments/first-integration-storage-handover-audit.mjs`로 재현하도록 작성했으나 이번 실행은 순수 JS이고 Node CLI·제품 CI·실제 런타임 실행은 미검증이다.
+
+## 15. 이동·출입과 동적 부담의 제한 연구 계약
+
+[이동·부담 입력](research-data/first-integration-mobility-and-burden-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-mobility-burden-audit.mjs)는 32·129·120·273을 첫 배정에 연결한다. 실제 H/C/M/G/R 도로가 아닌 별도 합성 H 외부→G 외부 한 edge(진척12quanta), G 외부→내부 한 출입1분을 비교한다. 실제 지역/거리/소요시간/출입/운반 능력은 null이다. 새 경로·원천·권리·지리 재시도0. 이동은 현재 구간 시작의 부담을 반영하여 comfort 이하는4, comfort 초과/hard 이하는2, hard 초과는0/차단의 **가상 진척/분**으로 좁힌다. 기존 U31 공식이나 실제 보행 속도, 실제 fatigue 효과를 채택하지 않는다. 기본4260g은 정상3분, 물병 인수4780g은6분; 동일4260g도 피로 비교에서6분이며 구간 뒤 변화는 다음 구간 진척에 적용한다.
+
+P0는 알려진 route/entry와 신뢰된 actor의 own request만, 초안/재요청은 시간0이다. 숨은 차단/권한 유무에 따라 접수 응답이 달라지지 않게 한다. P1에서 이전 확정 능력과 실제 통행 조건으로 남은 진척을 계산한다. P2 작성 사건 뒤 P3에서 현재 차단·참가 불능·hard 초과를 확인하여 **도착 이전**에 중단한다. endpoint의 마지막 분에도 중단이 우선이며 이미 경과한 진척/시간·자산은 보존한다. transit은 외부 origin/destination이 아니며 세부 위치 미확인이다. 같은 edge의 명시 재개만 비교하고 진척12에서 재개할 때 추가 거리 없이 1분의 재검수 뒤 도착 가능 후보를 작성했다. 이는 임의 H 값이고 실제 retreat·역방향/우회·동적 경로 재계산은 미구현이다.
+
+P4 도착은 G 외부까지만 확정한다. 별도 출입 작업은 같은1분의 최신 물리 접근·사회 권한·참가 조건을 확인하고 안으로 이동한다. 도착/출입이 곧 물자나 서비스 수령·안전 인증이 아니다. 거절은 중립 receipt/경과, 필수 body/parent/profile/edge 자료 누락은 전체 초안 폐기다. 새 요청/동일 요청의 own receipt, 이전 중단 결과, terminal 신규 입력 차단을 분리한다. 실제 P5/P6·다인물·전체 종료 순서·저장·UI 및 목적 작업과의 결합은 미실행이다. 사망 반례는 해당 구간 도착 차단만 확인하며 전체 terminal 판정은 아님.
+
+17사례/99항목 통과(격리 순수 JS 실행, GitHub 고정 blob ID 참조, 별도 bytes/hash 미수행). 질량/경계·동적 진행·endpoint 차단·재개·출입·요청 재시도·integrity rollback을 확인했다. Node CLI 재현 명령 `node experiments/first-integration-mobility-burden-audit.mjs` 작성, 이번 세션의 별도 CLI 실행/제품 검증 미실행. 이전 `e051b934e3b240dd6a412d599ba133a549ff6f9f`의 Prototype checks는 success이며 새 검산기를 실행하는 workflow로 해석하지 않는다.

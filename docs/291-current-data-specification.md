@@ -362,6 +362,12 @@ H 라디오와 P 전등은 기존 서로 다른120quanta 전지를 사용하며 
 
 NPC A의 기존500mL 물병(몸체20g/물500mL, 비교 질량520g)을 통째로 건네면 원래 source/lot·양·봉인·질량이 함께 이동한다. 소유/관리/배치를 함께 바꾸고 섭취나 필요점 감소·물병 생성은0이다. 공동 물병은 owner/custodian 별도 alias를 보존하며 NPC의 지위나 공동 공간만으로 양도 권한을 추론하지 않는다. 명시 가상 위임 및 NPC A의 가상 수령 endpoint1개를 성공 fixture에만 사용하며 실제 가방/개인 capacity를 새로 만들지 않는다. C 재고1개는 서비스 운영자/권한 없이 자동 배급/판매하지 않는다. 실제 권리/fit/부담·경로/출입·부분 붓기·거래·서비스·품질은 미완이다.
 
+### 5.7 실제 배정 질량과 이동 부담의 연구 입력
+
+[이동·부담 입력](research-data/first-integration-mobility-and-burden-inputs-v0.1-2026-12-08.json)은 기존 manifest 및 인물/인계 H의 같은 physical unit alias를 참조한다. P 기본 착의2110g+배낭650g+내용물1500g=4260g, 장갑100g을 손으로 옮기면 총량4260g/가방1400g, H 상자에 남기면 총량4160g이다. NPC A의 기존 물병520g 인계 후4780g/가방2020g, 기본에 추가 구매500mL 두 병을 수락한 비교에서는5300g/2540g이다. 전등에 결합된 전지30g은 자식으로 한 번만 계산한다. 소유하지만 거처에 둔 물품은 실제 휴대 부담에서 제외한다. 보관/구매/인계는 앞선 계약의 수락 상태를 저작한 별도 비교 입력이지 이번에 그 handler를 재실행한 것이 아니다.
+
+129의 구조적 유효성과 현재 능력 구분을 유지한다. 정상 comfort4400/hard5500g, 피로 비교4200/4600g, 심한 제한3900/4100g을 **순수 검산용**으로 둔다. 실제 개인 능력·안전·핏·body/부상·피로·환경 계수는 미정이다. nominal 가방 내용물8000g을 개인 한도로 쓰지 않는다. 현재 H load/threshold와 real fit/capacity binding을 구별하고 unknown은 실제 입장 불가로 유지한다. 기존 초과 적재·물품 ID·source/lot·부담 회복 시 자동 회수 금지 유지. 전체41원천/42몸체 및 S2 불변.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.

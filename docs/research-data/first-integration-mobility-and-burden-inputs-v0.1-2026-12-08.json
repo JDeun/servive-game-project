@@ -1,0 +1,2587 @@
+{
+  "schemaVersion": "0.1",
+  "documentType": "FIRST_INTEGRATION_MOBILITY_BURDEN_HYPOTHESIS",
+  "date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "basisCommit": "e051b934e3b240dd6a412d599ba133a549ff6f9f",
+  "epistemic": "H",
+  "approved": false,
+  "enabled": false,
+  "executionAllowed": false,
+  "actualRunFactoryAdmissionAllowed": false,
+  "wholeScenarioManifestComplete": false,
+  "productionAuthorized": false,
+  "productRuntimeImplemented": false,
+  "U21DevelopmentFreezeMaintained": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json",
+      "blob": "45a1dadde02b812dc4c0909107634a79c8ba3297"
+    },
+    {
+      "path": "docs/research-data/first-integration-actor-and-purpose-inputs-v0.1-2026-12-07.json",
+      "blob": "df1f8ab137f4c1f1756b41c6102c2d6c3fdd7a84"
+    },
+    {
+      "path": "docs/research-data/first-integration-storage-and-handover-inputs-v0.1-2026-12-08.json",
+      "blob": "c9c08679de5464d4729139b7722a213670faf98b"
+    },
+    {
+      "path": "docs/32-condition-dependent-load-study.md",
+      "blob": "f926b337db2b0da73115bda813dc968f19bcdd42"
+    },
+    {
+      "path": "docs/129-dynamic-capacity-and-overload-transition-study.md",
+      "blob": "55d5d760745c48fb3d74af6c32096f913eaab043"
+    },
+    {
+      "path": "docs/120-canonical-world-interface-and-transition-contract.md",
+      "blob": "bfeb4c4161384e4930174f3603155ecf3fd1d412"
+    },
+    {
+      "path": "docs/273-r10-desktop-map-movement-detailed-design.md",
+      "blob": "68ce436bfdd42f827318727d83cfe9c85d6d8039"
+    },
+    {
+      "path": "docs/300-first-release-scope-selection-proposal.md",
+      "blob": "5356d415b7fc8d5f810dc853460720ec4b2cc38e"
+    }
+  ],
+  "sourceReferenceRule": "Historical GitHub blob IDs; independent byte hashing not performed.",
+  "scope": "One trusted player, exact prior physical unit aliases and independent synthetic two-endpoint walking/entry comparison. H/G remain purpose roles only; no actual source object, topology, route, distance, duration, access or fit admitted.",
+  "actualBindings": {
+    "sourceObject": null,
+    "place": null,
+    "lastAccess": null,
+    "route": null,
+    "metricDistance": null,
+    "travelDuration": null,
+    "capacity": null,
+    "fit": null,
+    "physicalAccess": null,
+    "socialPermission": null,
+    "serviceOperator": null
+  },
+  "fixture": {
+    "route": {
+      "id": "FI.H.synthetic.edge.1",
+      "from": "H.outside.fixture",
+      "to": "G.outside.fixture",
+      "workQuanta": 12,
+      "meaning": "isolated comparison only, not a real H→G route"
+    },
+    "entry": {
+      "id": "FI.H.synthetic.gate.1",
+      "from": "G.outside.fixture",
+      "to": "G.inside.fixture",
+      "durationMinutes": 1,
+      "serviceAvailable": false
+    },
+    "carryProfiles": {
+      "normal": {
+        "comfortG": 4400,
+        "hardG": 5500
+      },
+      "tired": {
+        "comfortG": 4200,
+        "hardG": 4600
+      },
+      "severe": {
+        "comfortG": 3900,
+        "hardG": 4100
+      }
+    },
+    "progressPerMinute": {
+      "withinComfort": 4,
+      "burdened": 2
+    },
+    "massUnit": "g, inherited authored item masses",
+    "timeUnit": "integer minute",
+    "epistemic": "All new capacity, progress, entry/access values are synthetic H, not human safety limits, final game balance or real walking speeds."
+  },
+  "contracts": {
+    "mass": "Sum each physical body once under current supported root. Worn, carried, and installed cell included. Owned but left in H storage excluded. Container aggregate not added to children again. No automatic drop, pickup, refilling, fit or body weight calculation.",
+    "limits": "Nominal bag 8000g contents is distinct from actor comfort and hard limit. Equality allowed. Above comfort slows only; above hard prevents departure/progress. Unknown or malformed required profile is integrity/unready, not zero, default or a player-visible obstacle. No duplicate fatigue penalty; actual physiological changes remain unbound.",
+    "P0": "Known ref/typed trusted fixture, one foreground request, exact retry. Read/preview zero minutes, no hidden access truth or future events. Real missing binding blocks package admission, not an invented road obstacle.",
+    "P1": "At each interval evaluate prior actual body/load and current passage; start at exterior explicitly. Travel progress integer, clamped to remaining work, no extra clock or extra movement from read/retry.",
+    "P2": "Only fixture-supplied capacity/route/entry changes; no generated hazard or injury.",
+    "P3": "Route interruption, inability to participate, hard load breach before arrival. Preserve prior elapsed time and progress even if endpoint reached this minute; do not mark arrival until P4. Stop without teleporting to origin/destination. Interrupted state requires explicit same-edge resume; no auto reroute/retreat from unknown coordinates.",
+    "P4": "Arrival commits exterior only. Separate one-minute entry checks current physical access and explicit social permission; denial leaves actor outside, not service access. No stock/service/knowledge creation merely from arrival or entry.",
+    "P7": "Single draft commit of one minute, state and receipt; missing required edge/body/parent/profile discards entire draft. Same request reads current receipt; terminal prevents new action. Product scheduler, P5/P6, full terminal order, saved-state durability not exercised."
+  },
+  "excluded": [
+    "actual geography/entry/rights, route calculation and metrics",
+    "body/load derivation and balance, fatigue/need rates, weather, day/night/lighting",
+    "NPC movement and shared space occupancy, movement with concurrent intake/handover",
+    "retreat, rerouting, vehicle, forced entry and actual service",
+    "actual game runtime, media, source reacquisition"
+  ],
+  "verification": {
+    "caseCount": 17,
+    "checkCount": 99,
+    "passed": 99,
+    "failed": 0,
+    "checks": [
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "base_carry",
+        "actual": 4260,
+        "expected": 4260,
+        "passed": true
+      },
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "base_contents_including_cell",
+        "actual": 1500,
+        "expected": 1500,
+        "passed": true
+      },
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "max_bag",
+        "actual": 2540,
+        "expected": 2540,
+        "passed": true
+      },
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "original_capacity_unbound",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "prior_handover_scope",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "manifest_actual",
+        "actual": false,
+        "expected": false,
+        "passed": true
+      },
+      {
+        "caseId": "M01_source_and_mass",
+        "name": "actual_profile",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "M02_store_hand_gift_buy",
+        "name": "hand_total",
+        "actual": {
+          "carried": 4260,
+          "contents": 1400
+        },
+        "expected": {
+          "carried": 4260,
+          "contents": 1400
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M02_store_hand_gift_buy",
+        "name": "store_total",
+        "actual": {
+          "carried": 4160,
+          "contents": 1400
+        },
+        "expected": {
+          "carried": 4160,
+          "contents": 1400
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M02_store_hand_gift_buy",
+        "name": "gift_total",
+        "actual": {
+          "carried": 4780,
+          "contents": 2020
+        },
+        "expected": {
+          "carried": 4780,
+          "contents": 2020
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M02_store_hand_gift_buy",
+        "name": "unchanged_stock",
+        "actual": [
+          [
+            "P.water.base",
+            520,
+            "source.P.daily.water",
+            500,
+            0
+          ],
+          [
+            "NA.water.base",
+            520,
+            "source.NA.daily.water",
+            500,
+            0
+          ],
+          [
+            "H.water.shared",
+            520,
+            "source.H.shared.water",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.1",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.2",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "P.soap.base",
+            100,
+            "source.P.daily.soap",
+            0,
+            0
+          ],
+          [
+            "P.towel.base",
+            250,
+            "source.P.daily.towel",
+            0,
+            0
+          ],
+          [
+            "P.bag.base",
+            650,
+            "source.P.daily.daypack",
+            0,
+            0
+          ],
+          [
+            "P.wear.top",
+            200,
+            "source.P.daily.top",
+            0,
+            0
+          ],
+          [
+            "P.wear.trousers",
+            500,
+            "source.P.daily.trousers",
+            0,
+            0
+          ],
+          [
+            "P.wear.shoes",
+            650,
+            "source.P.daily.shoes",
+            0,
+            0
+          ],
+          [
+            "P.wear.socks",
+            60,
+            "source.P.daily.socks",
+            0,
+            0
+          ],
+          [
+            "P.wear.fleece",
+            400,
+            "source.P.daily.fleece",
+            0,
+            0
+          ],
+          [
+            "P.wear.rain",
+            300,
+            "source.P.daily.rain",
+            0,
+            0
+          ],
+          [
+            "P.food.base",
+            300,
+            "source.P.food",
+            0,
+            280
+          ],
+          [
+            "P.flashlight.base",
+            200,
+            "source.P.daily.flashlight",
+            0,
+            0
+          ],
+          [
+            "P.gloves.base",
+            100,
+            "source.P.daily.gloves",
+            0,
+            0
+          ],
+          [
+            "P.cell.light",
+            30,
+            "source.P.daily.light-cell",
+            0,
+            0
+          ],
+          [
+            "H.storage.box",
+            350,
+            "source.H.shared.storage-box",
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "P.water.base",
+            520,
+            "source.P.daily.water",
+            500,
+            0
+          ],
+          [
+            "NA.water.base",
+            520,
+            "source.NA.daily.water",
+            500,
+            0
+          ],
+          [
+            "H.water.shared",
+            520,
+            "source.H.shared.water",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.1",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.2",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "P.soap.base",
+            100,
+            "source.P.daily.soap",
+            0,
+            0
+          ],
+          [
+            "P.towel.base",
+            250,
+            "source.P.daily.towel",
+            0,
+            0
+          ],
+          [
+            "P.bag.base",
+            650,
+            "source.P.daily.daypack",
+            0,
+            0
+          ],
+          [
+            "P.wear.top",
+            200,
+            "source.P.daily.top",
+            0,
+            0
+          ],
+          [
+            "P.wear.trousers",
+            500,
+            "source.P.daily.trousers",
+            0,
+            0
+          ],
+          [
+            "P.wear.shoes",
+            650,
+            "source.P.daily.shoes",
+            0,
+            0
+          ],
+          [
+            "P.wear.socks",
+            60,
+            "source.P.daily.socks",
+            0,
+            0
+          ],
+          [
+            "P.wear.fleece",
+            400,
+            "source.P.daily.fleece",
+            0,
+            0
+          ],
+          [
+            "P.wear.rain",
+            300,
+            "source.P.daily.rain",
+            0,
+            0
+          ],
+          [
+            "P.food.base",
+            300,
+            "source.P.food",
+            0,
+            280
+          ],
+          [
+            "P.flashlight.base",
+            200,
+            "source.P.daily.flashlight",
+            0,
+            0
+          ],
+          [
+            "P.gloves.base",
+            100,
+            "source.P.daily.gloves",
+            0,
+            0
+          ],
+          [
+            "P.cell.light",
+            30,
+            "source.P.daily.light-cell",
+            0,
+            0
+          ],
+          [
+            "H.storage.box",
+            350,
+            "source.H.shared.storage-box",
+            0,
+            0
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M02_store_hand_gift_buy",
+        "name": "purchase_total",
+        "actual": {
+          "carried": 5300,
+          "contents": 2540
+        },
+        "expected": {
+          "carried": 5300,
+          "contents": 2540
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M02_store_hand_gift_buy",
+        "name": "nominal_bag_not_actor_limit",
+        "actual": "burdened",
+        "expected": "burdened",
+        "passed": true
+      },
+      {
+        "caseId": "M03_normal_and_burdened",
+        "name": "normal_minutes",
+        "actual": 3,
+        "expected": 3,
+        "passed": true
+      },
+      {
+        "caseId": "M03_normal_and_burdened",
+        "name": "burdened_minutes",
+        "actual": 6,
+        "expected": 6,
+        "passed": true
+      },
+      {
+        "caseId": "M03_normal_and_burdened",
+        "name": "same_progress",
+        "actual": 12,
+        "expected": 12,
+        "passed": true
+      },
+      {
+        "caseId": "M03_normal_and_burdened",
+        "name": "outside_only",
+        "actual": "G.outside.fixture",
+        "expected": "G.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M03_normal_and_burdened",
+        "name": "no_service",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "M03_normal_and_burdened",
+        "name": "arrival_not_entry",
+        "actual": [
+          "arrival"
+        ],
+        "expected": [
+          "arrival"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M04_equal_threshold",
+        "name": "equality",
+        "actual": "withinComfort",
+        "expected": "withinComfort",
+        "passed": true
+      },
+      {
+        "caseId": "M04_equal_threshold",
+        "name": "allowed",
+        "actual": "completed",
+        "expected": "completed",
+        "passed": true
+      },
+      {
+        "caseId": "M05_same_load_tired",
+        "name": "same_load_burdened",
+        "actual": "burdened",
+        "expected": "burdened",
+        "passed": true
+      },
+      {
+        "caseId": "M05_same_load_tired",
+        "name": "minutes",
+        "actual": 6,
+        "expected": 6,
+        "passed": true
+      },
+      {
+        "caseId": "M06_block_depart",
+        "name": "hard",
+        "actual": "blocked",
+        "expected": "blocked",
+        "passed": true
+      },
+      {
+        "caseId": "M06_block_depart",
+        "name": "P0_no_hidden_truth",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "M06_block_depart",
+        "name": "status",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "M06_block_depart",
+        "name": "still_origin",
+        "actual": "H.outside.fixture",
+        "expected": "H.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M06_block_depart",
+        "name": "no_drop",
+        "actual": [
+          [
+            "P.water.base",
+            520,
+            "source.P.daily.water",
+            500,
+            0
+          ],
+          [
+            "NA.water.base",
+            520,
+            "source.NA.daily.water",
+            500,
+            0
+          ],
+          [
+            "H.water.shared",
+            520,
+            "source.H.shared.water",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.1",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.2",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "P.soap.base",
+            100,
+            "source.P.daily.soap",
+            0,
+            0
+          ],
+          [
+            "P.towel.base",
+            250,
+            "source.P.daily.towel",
+            0,
+            0
+          ],
+          [
+            "P.bag.base",
+            650,
+            "source.P.daily.daypack",
+            0,
+            0
+          ],
+          [
+            "P.wear.top",
+            200,
+            "source.P.daily.top",
+            0,
+            0
+          ],
+          [
+            "P.wear.trousers",
+            500,
+            "source.P.daily.trousers",
+            0,
+            0
+          ],
+          [
+            "P.wear.shoes",
+            650,
+            "source.P.daily.shoes",
+            0,
+            0
+          ],
+          [
+            "P.wear.socks",
+            60,
+            "source.P.daily.socks",
+            0,
+            0
+          ],
+          [
+            "P.wear.fleece",
+            400,
+            "source.P.daily.fleece",
+            0,
+            0
+          ],
+          [
+            "P.wear.rain",
+            300,
+            "source.P.daily.rain",
+            0,
+            0
+          ],
+          [
+            "P.food.base",
+            300,
+            "source.P.food",
+            0,
+            280
+          ],
+          [
+            "P.flashlight.base",
+            200,
+            "source.P.daily.flashlight",
+            0,
+            0
+          ],
+          [
+            "P.gloves.base",
+            100,
+            "source.P.daily.gloves",
+            0,
+            0
+          ],
+          [
+            "P.cell.light",
+            30,
+            "source.P.daily.light-cell",
+            0,
+            0
+          ],
+          [
+            "H.storage.box",
+            350,
+            "source.H.shared.storage-box",
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "P.water.base",
+            520,
+            "source.P.daily.water",
+            500,
+            0
+          ],
+          [
+            "NA.water.base",
+            520,
+            "source.NA.daily.water",
+            500,
+            0
+          ],
+          [
+            "H.water.shared",
+            520,
+            "source.H.shared.water",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.1",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.2",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "P.soap.base",
+            100,
+            "source.P.daily.soap",
+            0,
+            0
+          ],
+          [
+            "P.towel.base",
+            250,
+            "source.P.daily.towel",
+            0,
+            0
+          ],
+          [
+            "P.bag.base",
+            650,
+            "source.P.daily.daypack",
+            0,
+            0
+          ],
+          [
+            "P.wear.top",
+            200,
+            "source.P.daily.top",
+            0,
+            0
+          ],
+          [
+            "P.wear.trousers",
+            500,
+            "source.P.daily.trousers",
+            0,
+            0
+          ],
+          [
+            "P.wear.shoes",
+            650,
+            "source.P.daily.shoes",
+            0,
+            0
+          ],
+          [
+            "P.wear.socks",
+            60,
+            "source.P.daily.socks",
+            0,
+            0
+          ],
+          [
+            "P.wear.fleece",
+            400,
+            "source.P.daily.fleece",
+            0,
+            0
+          ],
+          [
+            "P.wear.rain",
+            300,
+            "source.P.daily.rain",
+            0,
+            0
+          ],
+          [
+            "P.food.base",
+            300,
+            "source.P.food",
+            0,
+            280
+          ],
+          [
+            "P.flashlight.base",
+            200,
+            "source.P.daily.flashlight",
+            0,
+            0
+          ],
+          [
+            "P.gloves.base",
+            100,
+            "source.P.daily.gloves",
+            0,
+            0
+          ],
+          [
+            "P.cell.light",
+            30,
+            "source.P.daily.light-cell",
+            0,
+            0
+          ],
+          [
+            "H.storage.box",
+            350,
+            "source.H.shared.storage-box",
+            0,
+            0
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M06_block_depart",
+        "name": "elapsed",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "M07_dynamic_speed",
+        "name": "first_prior_interval",
+        "actual": 4,
+        "expected": 4,
+        "passed": true
+      },
+      {
+        "caseId": "M07_dynamic_speed",
+        "name": "next_slower",
+        "actual": 6,
+        "expected": 6,
+        "passed": true
+      },
+      {
+        "caseId": "M07_dynamic_speed",
+        "name": "total",
+        "actual": 5,
+        "expected": 5,
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "interrupt",
+        "actual": "interrupted",
+        "expected": "interrupted",
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "progress_retained",
+        "actual": 4,
+        "expected": 4,
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "transit_not_origin",
+        "actual": "transit",
+        "expected": "transit",
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "stock_retained",
+        "actual": [
+          [
+            "P.water.base",
+            520,
+            "source.P.daily.water",
+            500,
+            0
+          ],
+          [
+            "NA.water.base",
+            520,
+            "source.NA.daily.water",
+            500,
+            0
+          ],
+          [
+            "H.water.shared",
+            520,
+            "source.H.shared.water",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.1",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.2",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "P.soap.base",
+            100,
+            "source.P.daily.soap",
+            0,
+            0
+          ],
+          [
+            "P.towel.base",
+            250,
+            "source.P.daily.towel",
+            0,
+            0
+          ],
+          [
+            "P.bag.base",
+            650,
+            "source.P.daily.daypack",
+            0,
+            0
+          ],
+          [
+            "P.wear.top",
+            200,
+            "source.P.daily.top",
+            0,
+            0
+          ],
+          [
+            "P.wear.trousers",
+            500,
+            "source.P.daily.trousers",
+            0,
+            0
+          ],
+          [
+            "P.wear.shoes",
+            650,
+            "source.P.daily.shoes",
+            0,
+            0
+          ],
+          [
+            "P.wear.socks",
+            60,
+            "source.P.daily.socks",
+            0,
+            0
+          ],
+          [
+            "P.wear.fleece",
+            400,
+            "source.P.daily.fleece",
+            0,
+            0
+          ],
+          [
+            "P.wear.rain",
+            300,
+            "source.P.daily.rain",
+            0,
+            0
+          ],
+          [
+            "P.food.base",
+            300,
+            "source.P.food",
+            0,
+            280
+          ],
+          [
+            "P.flashlight.base",
+            200,
+            "source.P.daily.flashlight",
+            0,
+            0
+          ],
+          [
+            "P.gloves.base",
+            100,
+            "source.P.daily.gloves",
+            0,
+            0
+          ],
+          [
+            "P.cell.light",
+            30,
+            "source.P.daily.light-cell",
+            0,
+            0
+          ],
+          [
+            "H.storage.box",
+            350,
+            "source.H.shared.storage-box",
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            "P.water.base",
+            520,
+            "source.P.daily.water",
+            500,
+            0
+          ],
+          [
+            "NA.water.base",
+            520,
+            "source.NA.daily.water",
+            500,
+            0
+          ],
+          [
+            "H.water.shared",
+            520,
+            "source.H.shared.water",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.1",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "PREP.water.500.2",
+            520,
+            "source.preparation.full500",
+            500,
+            0
+          ],
+          [
+            "P.soap.base",
+            100,
+            "source.P.daily.soap",
+            0,
+            0
+          ],
+          [
+            "P.towel.base",
+            250,
+            "source.P.daily.towel",
+            0,
+            0
+          ],
+          [
+            "P.bag.base",
+            650,
+            "source.P.daily.daypack",
+            0,
+            0
+          ],
+          [
+            "P.wear.top",
+            200,
+            "source.P.daily.top",
+            0,
+            0
+          ],
+          [
+            "P.wear.trousers",
+            500,
+            "source.P.daily.trousers",
+            0,
+            0
+          ],
+          [
+            "P.wear.shoes",
+            650,
+            "source.P.daily.shoes",
+            0,
+            0
+          ],
+          [
+            "P.wear.socks",
+            60,
+            "source.P.daily.socks",
+            0,
+            0
+          ],
+          [
+            "P.wear.fleece",
+            400,
+            "source.P.daily.fleece",
+            0,
+            0
+          ],
+          [
+            "P.wear.rain",
+            300,
+            "source.P.daily.rain",
+            0,
+            0
+          ],
+          [
+            "P.food.base",
+            300,
+            "source.P.food",
+            0,
+            280
+          ],
+          [
+            "P.flashlight.base",
+            200,
+            "source.P.daily.flashlight",
+            0,
+            0
+          ],
+          [
+            "P.gloves.base",
+            100,
+            "source.P.daily.gloves",
+            0,
+            0
+          ],
+          [
+            "P.cell.light",
+            30,
+            "source.P.daily.light-cell",
+            0,
+            0
+          ],
+          [
+            "H.storage.box",
+            350,
+            "source.H.shared.storage-box",
+            0,
+            0
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "no_auto_resume",
+        "actual": {
+          "minute": 1,
+          "terminal": false,
+          "position": {
+            "kind": "transit",
+            "edge": "FI.H.synthetic.edge.1"
+          },
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 520,
+              "source": "source.P.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "mass": 520,
+              "source": "source.NA.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "mass": 520,
+              "source": "source.H.shared.water",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.1": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.2": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.soap",
+              "water": 0,
+              "food": 0
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 250,
+              "source": "source.P.daily.towel",
+              "water": 0,
+              "food": 0
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.daypack",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.top": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.top",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.trousers": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 500,
+              "source": "source.P.daily.trousers",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.shoes": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.shoes",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.socks": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 60,
+              "source": "source.P.daily.socks",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.fleece": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 400,
+              "source": "source.P.daily.fleece",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.rain": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.daily.rain",
+              "water": 0,
+              "food": 0
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.food",
+              "water": 0,
+              "food": 280
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.flashlight",
+              "water": 0,
+              "food": 0
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.gloves",
+              "water": 0,
+              "food": 0
+            },
+            "P.cell.light": {
+              "parent": "P.flashlight.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 30,
+              "source": "source.P.daily.light-cell",
+              "water": 0,
+              "food": 0
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "mass": 350,
+              "source": "source.H.shared.storage-box",
+              "water": 0,
+              "food": 0
+            }
+          },
+          "profile": {
+            "comfortG": 4400,
+            "hardG": 5500
+          },
+          "alive": true,
+          "awake": true,
+          "ready": true,
+          "route": {
+            "id": "FI.H.synthetic.edge.1",
+            "open": true
+          },
+          "gate": {
+            "id": "FI.H.synthetic.gate.1",
+            "physical": true,
+            "permission": true
+          },
+          "known": [
+            "FI.H.synthetic.edge.1",
+            "FI.H.synthetic.gate.1"
+          ],
+          "job": {
+            "id": "resume",
+            "r": {
+              "kind": "resume",
+              "ref": "FI.H.synthetic.edge.1"
+            }
+          },
+          "trip": {
+            "edge": "FI.H.synthetic.edge.1",
+            "progress": 4,
+            "status": "interrupted"
+          },
+          "receipts": {
+            "travel": {
+              "fp": "{\"kind\":\"travel\",\"ref\":\"FI.H.synthetic.edge.1\"}",
+              "public": {
+                "status": "interrupted"
+              }
+            },
+            "resume": {
+              "fp": "{\"kind\":\"resume\",\"ref\":\"FI.H.synthetic.edge.1\"}",
+              "public": {
+                "status": "pending"
+              }
+            }
+          },
+          "observations": [],
+          "stockGranted": 0,
+          "serviceUse": 0
+        },
+        "expected": {
+          "minute": 1,
+          "terminal": false,
+          "position": {
+            "kind": "transit",
+            "edge": "FI.H.synthetic.edge.1"
+          },
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 520,
+              "source": "source.P.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "mass": 520,
+              "source": "source.NA.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "mass": 520,
+              "source": "source.H.shared.water",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.1": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.2": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.soap",
+              "water": 0,
+              "food": 0
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 250,
+              "source": "source.P.daily.towel",
+              "water": 0,
+              "food": 0
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.daypack",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.top": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.top",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.trousers": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 500,
+              "source": "source.P.daily.trousers",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.shoes": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.shoes",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.socks": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 60,
+              "source": "source.P.daily.socks",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.fleece": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 400,
+              "source": "source.P.daily.fleece",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.rain": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.daily.rain",
+              "water": 0,
+              "food": 0
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.food",
+              "water": 0,
+              "food": 280
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.flashlight",
+              "water": 0,
+              "food": 0
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.gloves",
+              "water": 0,
+              "food": 0
+            },
+            "P.cell.light": {
+              "parent": "P.flashlight.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 30,
+              "source": "source.P.daily.light-cell",
+              "water": 0,
+              "food": 0
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "mass": 350,
+              "source": "source.H.shared.storage-box",
+              "water": 0,
+              "food": 0
+            }
+          },
+          "profile": {
+            "comfortG": 4400,
+            "hardG": 5500
+          },
+          "alive": true,
+          "awake": true,
+          "ready": true,
+          "route": {
+            "id": "FI.H.synthetic.edge.1",
+            "open": true
+          },
+          "gate": {
+            "id": "FI.H.synthetic.gate.1",
+            "physical": true,
+            "permission": true
+          },
+          "known": [
+            "FI.H.synthetic.edge.1",
+            "FI.H.synthetic.gate.1"
+          ],
+          "job": {
+            "id": "resume",
+            "r": {
+              "kind": "resume",
+              "ref": "FI.H.synthetic.edge.1"
+            }
+          },
+          "trip": {
+            "edge": "FI.H.synthetic.edge.1",
+            "progress": 4,
+            "status": "interrupted"
+          },
+          "receipts": {
+            "travel": {
+              "fp": "{\"kind\":\"travel\",\"ref\":\"FI.H.synthetic.edge.1\"}",
+              "public": {
+                "status": "interrupted"
+              }
+            },
+            "resume": {
+              "fp": "{\"kind\":\"resume\",\"ref\":\"FI.H.synthetic.edge.1\"}",
+              "public": {
+                "status": "pending"
+              }
+            }
+          },
+          "observations": [],
+          "stockGranted": 0,
+          "serviceUse": 0
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "explicit_resume",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "arrival_after_remaining",
+        "actual": 3,
+        "expected": 3,
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "old_receipt",
+        "actual": "interrupted",
+        "expected": "interrupted",
+        "passed": true
+      },
+      {
+        "caseId": "M08_midroute_hard_loss",
+        "name": "new_receipt",
+        "actual": "completed",
+        "expected": "completed",
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "full_progress",
+        "actual": 12,
+        "expected": 12,
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "not_arrived",
+        "actual": "transit",
+        "expected": "transit",
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "no_arrival_record",
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "interrupted",
+        "actual": "interrupted",
+        "expected": "interrupted",
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "recheck_minute",
+        "actual": 4,
+        "expected": 4,
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "no_extra_progress",
+        "actual": 12,
+        "expected": 12,
+        "passed": true
+      },
+      {
+        "caseId": "M09_closure_at_endpoint",
+        "name": "arrival",
+        "actual": "G.outside.fixture",
+        "expected": "G.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M10_initial_closure",
+        "name": "same_admission",
+        "actual": {
+          "status": "pending"
+        },
+        "expected": {
+          "status": "pending"
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M10_initial_closure",
+        "name": "not_started",
+        "actual": "H.outside.fixture",
+        "expected": "H.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M10_initial_closure",
+        "name": "no_trip",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "M10_initial_closure",
+        "name": "neutral_failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "M11_entry_success",
+        "name": "enter_P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "M11_entry_success",
+        "name": "still_exterior",
+        "actual": "G.outside.fixture",
+        "expected": "G.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M11_entry_success",
+        "name": "inside",
+        "actual": "G.inside.fixture",
+        "expected": "G.inside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M11_entry_success",
+        "name": "time",
+        "actual": 4,
+        "expected": 4,
+        "passed": true
+      },
+      {
+        "caseId": "M11_entry_success",
+        "name": "no_stock_grant",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "M11_entry_success",
+        "name": "no_service",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "denied_entryPhysical",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "exterior_entryPhysical",
+        "actual": "G.outside.fixture",
+        "expected": "G.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "no_entry_record_entryPhysical",
+        "actual": [
+          "arrival"
+        ],
+        "expected": [
+          "arrival"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "denied_entryPermission",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "exterior_entryPermission",
+        "actual": "G.outside.fixture",
+        "expected": "G.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "no_entry_record_entryPermission",
+        "actual": [
+          "arrival"
+        ],
+        "expected": [
+          "arrival"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "denied_ready",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "exterior_ready",
+        "actual": "G.outside.fixture",
+        "expected": "G.outside.fixture",
+        "passed": true
+      },
+      {
+        "caseId": "M12_entry_denials",
+        "name": "no_entry_record_ready",
+        "actual": [
+          "arrival"
+        ],
+        "expected": [
+          "arrival"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "M13_no_remote_entry_or_replan",
+        "name": "no_remote_entry",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "M13_no_remote_entry_or_replan",
+        "name": "no_teleport",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "M13_no_remote_entry_or_replan",
+        "name": "no_other_edge",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "M13_no_remote_entry_or_replan",
+        "name": "same_position",
+        "actual": "transit",
+        "expected": "transit",
+        "passed": true
+      },
+      {
+        "caseId": "M14_unknown_refs",
+        "name": "unknown_same_rejection",
+        "actual": {
+          "status": "rejected"
+        },
+        "expected": {
+          "status": "rejected"
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M14_unknown_refs",
+        "name": "no_clock",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "fault_route",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "rollback_route",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "fault_profile",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "rollback_profile",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "fault_inverted_profile",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "rollback_inverted_profile",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "fault_missing_cell",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "rollback_missing_cell",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "fault_cycle",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "rollback_cycle",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "P2_fault",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M15_integrity_rollback",
+        "name": "P1_draft_not_committed",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "pending",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "no_elapsed",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "conflict",
+        "actual": "conflict",
+        "expected": "conflict",
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "moving_receipt",
+        "actual": "moving",
+        "expected": "moving",
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "no_extra_progress",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "busy",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "terminal_replay",
+        "actual": "completed",
+        "expected": "completed",
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "new_rejected",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "M16_read_retry_terminal",
+        "name": "terminal_step",
+        "actual": {
+          "minute": 3,
+          "terminal": true,
+          "position": {
+            "kind": "place",
+            "id": "G.outside.fixture"
+          },
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 520,
+              "source": "source.P.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "mass": 520,
+              "source": "source.NA.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "mass": 520,
+              "source": "source.H.shared.water",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.1": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.2": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.soap",
+              "water": 0,
+              "food": 0
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 250,
+              "source": "source.P.daily.towel",
+              "water": 0,
+              "food": 0
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.daypack",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.top": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.top",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.trousers": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 500,
+              "source": "source.P.daily.trousers",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.shoes": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.shoes",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.socks": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 60,
+              "source": "source.P.daily.socks",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.fleece": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 400,
+              "source": "source.P.daily.fleece",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.rain": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.daily.rain",
+              "water": 0,
+              "food": 0
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.food",
+              "water": 0,
+              "food": 280
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.flashlight",
+              "water": 0,
+              "food": 0
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.gloves",
+              "water": 0,
+              "food": 0
+            },
+            "P.cell.light": {
+              "parent": "P.flashlight.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 30,
+              "source": "source.P.daily.light-cell",
+              "water": 0,
+              "food": 0
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "mass": 350,
+              "source": "source.H.shared.storage-box",
+              "water": 0,
+              "food": 0
+            }
+          },
+          "profile": {
+            "comfortG": 4400,
+            "hardG": 5500
+          },
+          "alive": true,
+          "awake": true,
+          "ready": true,
+          "route": {
+            "id": "FI.H.synthetic.edge.1",
+            "open": true
+          },
+          "gate": {
+            "id": "FI.H.synthetic.gate.1",
+            "physical": true,
+            "permission": true
+          },
+          "known": [
+            "FI.H.synthetic.edge.1",
+            "FI.H.synthetic.gate.1"
+          ],
+          "job": null,
+          "trip": {
+            "edge": "FI.H.synthetic.edge.1",
+            "progress": 12,
+            "status": "arrived"
+          },
+          "receipts": {
+            "travel": {
+              "fp": "{\"kind\":\"travel\",\"ref\":\"FI.H.synthetic.edge.1\"}",
+              "public": {
+                "status": "completed"
+              }
+            }
+          },
+          "observations": [
+            {
+              "kind": "arrival",
+              "place": "G.outside.fixture",
+              "minute": 3
+            }
+          ],
+          "stockGranted": 0,
+          "serviceUse": 0
+        },
+        "expected": {
+          "minute": 3,
+          "terminal": true,
+          "position": {
+            "kind": "place",
+            "id": "G.outside.fixture"
+          },
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 520,
+              "source": "source.P.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "mass": 520,
+              "source": "source.NA.daily.water",
+              "water": 500,
+              "food": 0
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "mass": 520,
+              "source": "source.H.shared.water",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.1": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "PREP.water.500.2": {
+              "parent": "preparation.supply",
+              "owner": "origin-slot.preparation.supply",
+              "custodian": "origin-slot.preparation.supply",
+              "mass": 520,
+              "source": "source.preparation.full500",
+              "water": 500,
+              "food": 0
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.soap",
+              "water": 0,
+              "food": 0
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 250,
+              "source": "source.P.daily.towel",
+              "water": 0,
+              "food": 0
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.daypack",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.top": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.top",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.trousers": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 500,
+              "source": "source.P.daily.trousers",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.shoes": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 650,
+              "source": "source.P.daily.shoes",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.socks": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 60,
+              "source": "source.P.daily.socks",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.fleece": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 400,
+              "source": "source.P.daily.fleece",
+              "water": 0,
+              "food": 0
+            },
+            "P.wear.rain": {
+              "parent": "actor-slot.player.worn-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.daily.rain",
+              "water": 0,
+              "food": 0
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 300,
+              "source": "source.P.food",
+              "water": 0,
+              "food": 280
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 200,
+              "source": "source.P.daily.flashlight",
+              "water": 0,
+              "food": 0
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 100,
+              "source": "source.P.daily.gloves",
+              "water": 0,
+              "food": 0
+            },
+            "P.cell.light": {
+              "parent": "P.flashlight.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "mass": 30,
+              "source": "source.P.daily.light-cell",
+              "water": 0,
+              "food": 0
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "mass": 350,
+              "source": "source.H.shared.storage-box",
+              "water": 0,
+              "food": 0
+            }
+          },
+          "profile": {
+            "comfortG": 4400,
+            "hardG": 5500
+          },
+          "alive": true,
+          "awake": true,
+          "ready": true,
+          "route": {
+            "id": "FI.H.synthetic.edge.1",
+            "open": true
+          },
+          "gate": {
+            "id": "FI.H.synthetic.gate.1",
+            "physical": true,
+            "permission": true
+          },
+          "known": [
+            "FI.H.synthetic.edge.1",
+            "FI.H.synthetic.gate.1"
+          ],
+          "job": null,
+          "trip": {
+            "edge": "FI.H.synthetic.edge.1",
+            "progress": 12,
+            "status": "arrived"
+          },
+          "receipts": {
+            "travel": {
+              "fp": "{\"kind\":\"travel\",\"ref\":\"FI.H.synthetic.edge.1\"}",
+              "public": {
+                "status": "completed"
+              }
+            }
+          },
+          "observations": [
+            {
+              "kind": "arrival",
+              "place": "G.outside.fixture",
+              "minute": 3
+            }
+          ],
+          "stockGranted": 0,
+          "serviceUse": 0
+        },
+        "passed": true
+      },
+      {
+        "caseId": "M17_partition_and_death",
+        "name": "death_blocks_endpoint",
+        "actual": "transit",
+        "expected": "transit",
+        "passed": true
+      },
+      {
+        "caseId": "M17_partition_and_death",
+        "name": "progress_preserved",
+        "actual": 12,
+        "expected": 12,
+        "passed": true
+      },
+      {
+        "caseId": "M17_partition_and_death",
+        "name": "no_arrival",
+        "actual": [],
+        "expected": [],
+        "passed": true
+      },
+      {
+        "caseId": "M17_partition_and_death",
+        "name": "elapsed",
+        "actual": 3,
+        "expected": 3,
+        "passed": true
+      },
+      {
+        "caseId": "M17_partition_and_death",
+        "name": "old_result",
+        "actual": "interrupted",
+        "expected": "interrupted",
+        "passed": true
+      }
+    ],
+    "actualProductRuntimeExecuted": false,
+    "actualWorldObjectsCreated": 0,
+    "geographicRequests": 0,
+    "environment": "Isolated pure JavaScript using pinned GitHub inputs; reproducible Node CLI authored, not independently executed.",
+    "priorCI": {
+      "commit": "e051b934e3b240dd6a412d599ba133a549ff6f9f",
+      "workflow": "Prototype checks",
+      "status": "success",
+      "meaning": "legacy prototype CI only; does not execute these checks."
+    },
+    "actualRouteOrFitVerified": false
+  }
+}
