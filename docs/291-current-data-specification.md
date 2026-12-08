@@ -522,6 +522,22 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 [300 §34](300-first-release-scope-selection-proposal.md#34-개인위생-범위-정정과-사전-비축잔류-생존의-선정) 우선. 기존 443/22 exact/41원천42몸체/10 mandatoryPurposeRows/31규칙1119·36 null 원본 유지. 현재 필수에서 FI-SUPPORT-CFG-SOAP-A.v0.1 및 FI-SUPPORT-CFG-TOWEL-HANDDRY-A.v0.1과 P.soap.base/P.towel.base 제외, 20 exact 후보(16/1/3)·39원천40몸체 비교 overlay·9 필수 목적군. MF13의 일상 위생/도구 배정은 필수 인수 아님, 조건부 실제 목적 재진입만. 현재 비누6/수건3/위생16.8L 장기 기본 예산 제거. 기존 생활 물품 definition/정확 지원의 승인·실제 source false 보존. 33의 공급 활동 비교와 별도 가정 초기 비축 variant를 함께 산입 금지. 가상 시작 profile·InitialManifest/AssetInstance/Lot/ResourceLedger/PlaceZoneServiceState/AccessAuthority에 유한 initial owner/custodian/household, storage/실제 위치·수용/적격/권한·초기 개인 관측/판본과 독립 seed, 실제 초기 물품의 개인 소지/가구 보관·준비 구매/공동 배정·이전 및 물리 잔량/품질·소비/손실/귀착 결속. 3/14/64일 H profile/가중치·exact 구성과 실제 storage는 미선정 승인 전. 새 정본 정의·논리 권위 객체/물리 DB/실제 개체·원천 생성 없음. B04/B05/DB-01~03/P3 및 #9 실제 데이터/권리 인수 유지.
 
 
+
+### 6.5 전수 콘텐츠 선정과 초기 배정 필수값
+
+[300 §35](300-first-release-scope-selection-proposal.md#35-기존-443개-콘텐츠의-전수-선정-및-초기-배정-계약) 및 [현행 콘텐츠 선택 overlay](research-data/current-content-selection-overlay-v0.1-2026-12-08.json)는 U225 443 typed 원본의 exact 순서/지위/출처와 현재 scope를 분리한다. 기존20 exact(16/1/3)·추가14 R review, 미등록 음료 후보, 우선 과제11, 15 시설 맥락/6 조건부 차량 및 혼합 3/14/64 비축의 작성값. 정본 추가0, 기존 원본 false/null·23 operation/33객체289필드 및 소형41/42와 §34 overlay 보존. 아래는 기존 객체의 실제 선택에 필요한 결속 항목으로 새 물리 테이블/권위 객체나 모든 필드를 일괄 채택한 명세가 아니다.
+
+| 기존 소유 책임 | 선택 시 필수값 |
+|---|---|
+| Definition/ItemProfile/QuantityAndMassProfile | exact typed key·구성 판본/표현/근거·권리, 본체/실제 내용량 단위·질량 기준/포장·격자·용량, 해당 목적/호환·기능/품질 및 두 효과 잠재량. 미등록 후보는 별도 등록 전 spawn 금지 |
+| FacilityAndServiceTemplate / PlaceZoneServiceState | 실제 지역/공간·형상/시설 태그/가상 운영 역할 분리, 실제 zone/접근·자리/저장 용량/설비·현재 운영자 및 유한 source ledger, 물류/공급/서비스 실제 조건 |
+| RunBinding/InitialManifest | 승인된 scenario/region/package/catalogue/generator/rules 판본·seed/hash, 가상 household/person/source 예산·원천별 actual asset/lot 배정과 미배정, 시작 배경/준비 선택 및 최초 개인 관측 |
+| AssetInstance/Lot/ResourceLedger/AccessAuthority | 고유 body/lot/source/owner/custodian/parent/위치·실제 수량·품질/개봉·적격·유한 원장/출처·권한/배치·저장/운반/예약·실제 인계/손실·빈 몸체와 상태 이력 |
+| ActionDefinition/Job/Knowledge | 정확 역할/args/시간·활동/guard/partial effect·outcome/version, 개인 정보·실제 관측/receipt 및 동일 clock/권위 journal |
+
+단위: 물리 water_A mL vs 독립 수분 공급 mL, game kcal vs 식품 g/포장, 게임 격자 vs 실제 공간/수용/하중을 분리. §35의 식음료 H 값·개봉 profile/실제 구성·정확 조건은 승인 전 비교만. 배급은 exact service의 물리량/칼로리 상한/실제 포장·동의/원천, 개인/가정 비축에 자동 적용 금지. 기존 U225/U208/U232/입력 원본은 이력 유지. 실제 OSM/권리/필수 데이터 null 및 환경/저장/운영자·정확 미선정 과제는 admission 차단; B04/B05 정적 패키지/적재·실제 권리/런타임 인수 별도.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
