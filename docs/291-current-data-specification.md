@@ -1,5 +1,9 @@
 # 현행 통합 데이터 명세 (Data Specification) — 기준선 초안
 
+<!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
+> **현재 제품 기술 설계: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
+<!-- /PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
+
 <!-- DESIGN-COMPLETION-2026-12-08 -->
 > **현재 첫 출시 설계: DESIGN-COMPLETION-2026-12-08.** 사용자의 “남은 부분을 진행해서 기획과 설계를 완성하자” 요청에 따라 첫 출시 범위와 실제 원천·인물·물자·사건·정보의 작성값을 하나로 결속했다. [통합본 §58](300-first-release-scope-selection-proposal.md#58-첫-출시-기획설계-통합본과-완료-기준-2026-12-08)과 [완료 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision 및 이 문서 끝의 최신 절이 적용된다. 아래 이전 RC/H/미승인/자료 미확보 표기는 당시 검토 이력이다. 기존 사용자 결정·정정은 계속 우선하며, 새 설계 선택은 제품 구현·S3 제작·출시를 허가하지 않는다. **U21 유지.**
 
@@ -721,3 +725,17 @@ MF01~12의 현재 필수 입력은 완료 장부의 mandatoryFieldClosure에서 
 ### 13.4. 현재 자료의 재현 검증
 
 [선정 자료 감사](../experiments/selected-release-design-integrity-audit.py)는 실제 선정 확장과 OSM subset을 읽어 참조·ID·원천 보존·유한 물량·공간·정수 시간·소유/lot 연결을 확인하고, 이 자료의 native SQLite 연구 투영을 재적재해 무결성·재현성·거부 입력을 검사한다. 결과와 정확 범위는 완료 장부 validation에 기록한다. 이는 제품 데이터베이스/실제 세계 생성/56일 플레이 결과가 아니다. 변경된 source hash나 필수 참조 결손을 조용히 기본값으로 치환하지 않는다.
+
+## 14. 제품 물리 스키마와 정확 payload 결속 (2026-12-08)
+
+[제품 SQL v1](product-design/product-storage-v1.sql) · [저장/복구 계약](research-data/product-storage-and-recovery-contract-v1-2026-12-08.json) · [실제 DDL 감사](research-data/product-storage-contract-audit-2026-12-08.json) · [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json). §13의 실제 선정 게임 데이터는 수정하지 않고, 제품 저장 표현을 새 판본으로 구체화했다.
+
+기존 **33객체·289필드 전부**에 정적 package/실제 typed column/정확 JSON payload/파생 투영/미선정 처분을 연결했다. 물리 테이블 이름·write owner·JSON column→닫힌 schema→same-run/같은 개인의 실제 근거 검사는 저장 계약의 logicalMapping·physicalTables·jsonValidation·preCommitAssertions가 소유한다. json_valid만으로 의미 검증을 완료했다고 하지 않는다. 모든 JSON 객체의 허용 key/type/null·정수·식별자·원천 참조를 정하고, unknown field/unsafe integer/누락 실제 상태를 조용히0으로 대체하지 않는다.
+
+회차/시계/인물/물품/배치/lot 원천 구간/권리/서비스/요청·Job/사건·난수/주장·수신·개인 지식/실패 근거/관계 기여/방송 준비/commit·종료·프로필을 실제 저장 책임으로 나눴다. 처음부터25명인 인구와 유한 원천·실제 lot lineage를 보존하며, 다른 회차/개인의 참조와 격자 중복·부적격 장착·중복 요청·terminal 재활성화를 차단한다.
+
+배분 입력에는 개인이 실제 받은 **정확 service offer**가 필수다. 같은 G 서비스라도500mL·2L·280g을 추측하지 않도록 configuration/단위/수량/제공자/고정 유한 source 순서·조건을 결속한다. 공개 화면에는 제안된 조건만 보내고 숨은 총재고·실제 source 목록을 공개하지 않는다. 라디오의 knownDeviceRevision은 개인의 확정 관측 판본으로 저장/투영하며 숨은 실제 기기 revision과 구별한다.
+
+Request의 intent/control 분류를 구별하여26목적 payload와 원래 Job 제어를 각각 검증한다. accepted Job·P6 다음 proposal·이미 관측한 실패 근거·부분 결과를 같은 상태로 복원한다. profile 최초 생존 자격의 제품 저장 키는 기존750mL 빈 병 준비 구매 자격과 정확히 연결하며 새 권리·무료 지급을 만들지 않는다.
+
+제품용 `sg-save-v1`과 이전 `core-save-v0.2`/연구 투영은 호환으로 취급하지 않는다. exact package·schema·contract hash가 다르면 원본을 보존하고 중단한다. 검증된 백업2개, 종료/지급/삭제의 최소 복구 제한, 명시 회차 삭제와 profile 삭제, 실제 중단/손상 복구 순서는 제품 계약에 작성했다. SQL 감사의 통과는 실제 엔진의 모든 commit·전체56일·OS 전원 손실 인수를 뜻하지 않는다.

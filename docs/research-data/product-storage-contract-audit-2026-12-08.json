@@ -1,0 +1,705 @@
+{
+  "id": "PRODUCT-STORAGE-CONTRACT-AUDIT-2026-12-08",
+  "dateKst": "2026-12-08",
+  "designArtifact": true,
+  "productRuntimeImplemented": false,
+  "productRuntimeExecuted": false,
+  "userDatabaseTouched": false,
+  "U21": true,
+  "status": "passed",
+  "scope": "Literal product storage DDL and closed serialization/recovery specification only; actual selected spring/reference/zero-cart25actors and1960bodies inserted in temporary SQLite. No game engine, temporal simulation or product runtime executed.",
+  "inputs": {
+    "contract": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+    "contractFileSha256": "6d8e157d73f9169893f08eb7c8016c289ab7902a570c53d2131cfe21490be32c",
+    "contractCanonicalSha256": "d401d4022e1a9389e5f5a6c0e73cba8287373ae40a8afdc4ec790c224b397cce",
+    "ddl": "docs/product-design/product-storage-v1.sql",
+    "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+    "auditSha256": "2af14fd84dab020d0958d20b143c0eac1a37828761e5795b1ae654e12f8596d6"
+  },
+  "environment": {
+    "sqlite": "3.53.1",
+    "python": "3.12.16",
+    "host": "Linux",
+    "tables": 59,
+    "explicitIndexes": 18,
+    "triggers": 222,
+    "derivedViews": 2,
+    "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+    "jsonDefinitions": 52,
+    "semanticReferenceKinds": 23,
+    "mappedLogicalObjects": 33,
+    "mappedLogicalFields": 289,
+    "actualFixtureActors": 25,
+    "actualFixturePlaces": 13,
+    "actualFixtureRoutes": 12,
+    "actualFixtureBodies": 1960
+  },
+  "checksPassed": 102,
+  "checks": [
+    {
+      "id": "mapping_all_33_objects_289_fields",
+      "status": "passed"
+    },
+    {
+      "id": "closed_schema_registry",
+      "status": "passed",
+      "evidence": {
+        "schemas": 52,
+        "localResources": 4
+      }
+    },
+    {
+      "id": "all_JSON_columns_mapped",
+      "status": "passed"
+    },
+    {
+      "id": "design_only_U21",
+      "status": "passed"
+    },
+    {
+      "id": "DDL_hash",
+      "status": "passed"
+    },
+    {
+      "id": "all_parent_commit_source_pins_exact",
+      "status": "passed",
+      "evidence": {
+        "pins": 13
+      }
+    },
+    {
+      "id": "all_23_semantic_reference_lookup_rules_closed",
+      "status": "passed"
+    },
+    {
+      "id": "canonical_reject_7",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValueError",
+        "reason": "duplicate key"
+      }
+    },
+    {
+      "id": "canonical_reject_8",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "prototype key"
+      }
+    },
+    {
+      "id": "canonical_reject_9",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValueError",
+        "reason": "non-integer number: 1.0"
+      }
+    },
+    {
+      "id": "canonical_reject_10",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValueError",
+        "reason": "non-integer number: 1e0"
+      }
+    },
+    {
+      "id": "canonical_reject_11",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "noncanonical encoding"
+      }
+    },
+    {
+      "id": "canonical_reject_12",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "unsafe JSON integer"
+      }
+    },
+    {
+      "id": "canonical_reject_13",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValueError",
+        "reason": "non-integer number: NaN"
+      }
+    },
+    {
+      "id": "canonical_reject_14",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "surrogate"
+      }
+    },
+    {
+      "id": "canonical_reject_15",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "noncanonical encoding"
+      }
+    },
+    {
+      "id": "canonical_reject_16",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "noncanonical encoding"
+      }
+    },
+    {
+      "id": "canonical_unicode_order_and_int64_text",
+      "status": "passed"
+    },
+    {
+      "id": "UInt63_boundary",
+      "status": "passed"
+    },
+    {
+      "id": "UInt63_overflow",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "'9223372036854775808' is not a 'sg-uint63'"
+      }
+    },
+    {
+      "id": "Int64_boundary",
+      "status": "passed"
+    },
+    {
+      "id": "Int64_overflow",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "'-9223372036854775809' is not a 'sg-int64'"
+      }
+    },
+    {
+      "id": "UInt64_boundary",
+      "status": "passed"
+    },
+    {
+      "id": "UInt64_overflow",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "'18446744073709551616' is not a 'sg-uint64'"
+      }
+    },
+    {
+      "id": "Minute_boundary",
+      "status": "passed"
+    },
+    {
+      "id": "Minute_overflow",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "'80641' is not a 'sg-minute'"
+      }
+    },
+    {
+      "id": "closed_body_unknown_key",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "Additional properties are not allowed ('omniscient' was unexpected)"
+      }
+    },
+    {
+      "id": "selected_intent_unknown_purpose",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "{'actionId': 'attack.free', 'actionVersion': 1, 'args': {}} is not valid under any of the given schemas"
+      }
+    },
+    {
+      "id": "repeat_basis_excludes_receipt_and_token_revision",
+      "status": "passed"
+    },
+    {
+      "id": "repeat_basis_changes_for_actually_known_new_quantity",
+      "status": "passed"
+    },
+    {
+      "id": "repeat_basis_preserves_negation",
+      "status": "passed"
+    },
+    {
+      "id": "literal_DDL_all_tables_STRICT",
+      "status": "passed",
+      "evidence": {
+        "tables": 59
+      }
+    },
+    {
+      "id": "config_DELETE_EXTRA_FK_secure_delete",
+      "status": "passed"
+    },
+    {
+      "id": "fresh_DDL_rollback_no_partial_schema",
+      "status": "passed"
+    },
+    {
+      "id": "actual_selected_25_13_12_1960",
+      "status": "passed"
+    },
+    {
+      "id": "actual_finite_mass_water_energy_charge",
+      "status": "passed"
+    },
+    {
+      "id": "all_selected_fit_and_placement",
+      "status": "passed"
+    },
+    {
+      "id": "actual_initial_interval_coverage",
+      "status": "passed"
+    },
+    {
+      "id": "all_stored_JSON_validate",
+      "status": "passed",
+      "evidence": {
+        "validatedCells": 2074
+      }
+    },
+    {
+      "id": "physical_reload_admission_and_checkpoint",
+      "status": "passed"
+    },
+    {
+      "id": "single_writer_BEGIN_IMMEDIATE_contention",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "OperationalError",
+        "reason": "database is locked"
+      }
+    },
+    {
+      "id": "rejected_begin_has_null_run_no_dummy_identity",
+      "status": "passed"
+    },
+    {
+      "id": "global_meta_duplicate_id_even_after_epoch_change",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: meta_operation_receipt.request_id"
+      }
+    },
+    {
+      "id": "relation_revisions_reproject_unclamped_history",
+      "status": "passed"
+    },
+    {
+      "id": "relation_same_evidence_revision_conflict",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: relation_contribution.run_id, relation_contribution.from_actor_id, relation_contribution.to_actor_id, relation_contribution.channel, relation_contribution"
+      }
+    },
+    {
+      "id": "relation_other_actor_observation_FK",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "deferred foreign key would fail commit"
+      }
+    },
+    {
+      "id": "failed_basis_not_reset_by_new_request",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: decision_attempt.run_id, decision_attempt.actor_id, decision_attempt.attempt_family, decision_attempt.role_window_key"
+      }
+    },
+    {
+      "id": "role_window_not_reset_by_new_basis",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: decision_attempt.run_id, decision_attempt.actor_id, decision_attempt.attempt_family, decision_attempt.role_window_key"
+      }
+    },
+    {
+      "id": "negative_source_available",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: available BETWEEN 0 AND 9007199254740991"
+      }
+    },
+    {
+      "id": "source_conservation",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: available=initial_amount+authorized_inflow-consumed-lost-external_out"
+      }
+    },
+    {
+      "id": "source_initial_no_mutable_budget",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "selected_finite_origin_changed"
+      }
+    },
+    {
+      "id": "cross_run_owner_FK",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "deferred foreign key would fail commit"
+      }
+    },
+    {
+      "id": "unsupported_configuration",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "asset_configuration_not_supported"
+      }
+    },
+    {
+      "id": "null_hand_slot",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: (kind='grid' AND space_id IS NOT NULL AND place_id IS NULL AND actor_id IS NULL AND slot IS NULL AND layer IS NULL AND x IS NOT NULL AND y IS NOT NULL AND "
+      }
+    },
+    {
+      "id": "duplicate_hand",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: asset_placement.run_id, asset_placement.actor_id, asset_placement.slot"
+      }
+    },
+    {
+      "id": "null_charge_unit",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: (charge_q IS NULL AND charge_capacity_q IS NULL AND charge_source_id IS NULL AND charge_unit IS NULL) OR (charge_q IS NOT NULL AND charge_capacity_q IS NOT"
+      }
+    },
+    {
+      "id": "null_rest_capacity",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: (kind='grid' AND width IS NOT NULL AND height IS NOT NULL AND mass_capacity_g IS NOT NULL AND position_capacity IS NULL AND occupant_actor_id IS NULL) OR ("
+      }
+    },
+    {
+      "id": "body_placement_delete_requires_explicit_scope",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "explicit_delete_scope_required"
+      }
+    },
+    {
+      "id": "duplicate_origin_interval",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "origin_interval_overlap"
+      }
+    },
+    {
+      "id": "origin_range_excess",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "segment_outside_origin"
+      }
+    },
+    {
+      "id": "containment_cycle",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "asset_parent_cycle"
+      }
+    },
+    {
+      "id": "grid_cell_collision",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: occupancy_cell.run_id, occupancy_cell.asset_id, occupancy_cell.x, occupancy_cell.y"
+      }
+    },
+    {
+      "id": "forbidden_history_delete",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "explicit_delete_scope_required"
+      }
+    },
+    {
+      "id": "clock_rewind",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "clock_or_sequence_rewind"
+      }
+    },
+    {
+      "id": "P7_draft_failure_rolls_back_all_debit_and_receipt",
+      "status": "passed"
+    },
+    {
+      "id": "commit_ack_loss_retry_no_second_debit",
+      "status": "passed"
+    },
+    {
+      "id": "partial_intake_exact_origin_and_empty_shell_retained",
+      "status": "passed"
+    },
+    {
+      "id": "final_receipt_cannot_change",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "final_request_receipt_changed"
+      }
+    },
+    {
+      "id": "stage_receipt_exactly_once",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: stage_receipt.run_id, stage_receipt.effect_id"
+      }
+    },
+    {
+      "id": "unknown_job_control_durable_without_dummy_intent_or_job",
+      "status": "passed"
+    },
+    {
+      "id": "rejected_request_no_world_or_view_advance",
+      "status": "passed"
+    },
+    {
+      "id": "close_reopen_exact_typed_snapshot",
+      "status": "passed"
+    },
+    {
+      "id": "failed_basis_and_relation_history_survive_reload",
+      "status": "passed"
+    },
+    {
+      "id": "truncated_new_backup_blocked",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "DatabaseError",
+        "reason": "database disk image is malformed"
+      }
+    },
+    {
+      "id": "failed_new_backup_preserves_two_verified_copies",
+      "status": "passed"
+    },
+    {
+      "id": "FK_cross_run_debrief_terminal",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "deferred foreign key would fail commit"
+      }
+    },
+    {
+      "id": "newer_user_version_blocked",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "user_version"
+      }
+    },
+    {
+      "id": "foreign_application_blocked",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "application ID"
+      }
+    },
+    {
+      "id": "valid_SQL_JSON_but_incomplete_schema_blocked",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "'schemaVersion' is a required property"
+      }
+    },
+    {
+      "id": "unreviewed_schema_shape_blocked",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "schema shape"
+      }
+    },
+    {
+      "id": "missing_admitted_package_blocked",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "FileNotFoundError",
+        "reason": "[Errno 2] No such file or directory: '/workspace/scratch/a991860a69c5/servive-game-project/docs/product-design/no-such-selected-package.json'"
+      }
+    },
+    {
+      "id": "unidentified_empty_DB_not_fresh_admitted",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "application ID"
+      }
+    },
+    {
+      "id": "legacy_JSON_explicitly_not_SQLite_v1",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "DatabaseError",
+        "reason": "file is not a database"
+      }
+    },
+    {
+      "id": "legacy_file_untouched",
+      "status": "passed"
+    },
+    {
+      "id": "terminal_and_claim_are_separate_transactions",
+      "status": "passed"
+    },
+    {
+      "id": "terminal_no_active_resurrection",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "terminal_or_deleted_run_cannot_resume"
+      }
+    },
+    {
+      "id": "semantic_claim_duplicate_across_policy",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: profile_claim.profile_id, profile_claim.semantic_key"
+      }
+    },
+    {
+      "id": "applied_claim_no_unapply",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "applied_claim_is_monotone"
+      }
+    },
+    {
+      "id": "terminal_digest_cannot_drift",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "run_identity_changed"
+      }
+    },
+    {
+      "id": "terminal_receipt_cannot_mutate",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "inactive_run_receipt_changed"
+      }
+    },
+    {
+      "id": "control_log_valid_hash_chain",
+      "status": "passed"
+    },
+    {
+      "id": "installation_log_never_contains_eligibility_body",
+      "status": "passed"
+    },
+    {
+      "id": "known_terminal_blocks_old_active_backup",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "known terminal blocks old active snapshot"
+      }
+    },
+    {
+      "id": "partial_log_tail_fail_closed",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "partial log length"
+      }
+    },
+    {
+      "id": "control_payload_corruption_fail_closed",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "AssertionError",
+        "reason": "log payload digest"
+      }
+    },
+    {
+      "id": "missing_control_fail_closed",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "FileNotFoundError",
+        "reason": "[Errno 2] No such file or directory: '/tmp/sg-storage-design-audit-1t3q_7p_/missing.log'"
+      }
+    },
+    {
+      "id": "run_delete_private_cascade_preserves_claim",
+      "status": "passed"
+    },
+    {
+      "id": "profile_without_scope_rejected",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "explicit_profile_delete_scope_required"
+      }
+    },
+    {
+      "id": "pending_profile_delete_log_barrier_durable",
+      "status": "passed"
+    },
+    {
+      "id": "profile_delete_removes_terminal_claim_preserves_settings_meta",
+      "status": "passed"
+    },
+    {
+      "id": "same_delete_request_found_after_epoch_gone",
+      "status": "passed"
+    },
+    {
+      "id": "explicit_profile_cleanup_no_eligibility_log_or_old_backup",
+      "status": "passed"
+    }
+  ],
+  "limits": [
+    "No Windows/macOS filesystem or physical power-loss test; production OS gates remain unexecuted.",
+    "This is a storage contract fixture, not a complete initialized playable run: services/events/fullrights/history scheduler and all P0-P7 gameplay were not executed.",
+    "The synthetic terminal/claim rows test physical lifetime and FK behavior only, not real survival qualification.",
+    "JSON Schema validates shape; actual domain/evidence/admission policies remain required implementation checks exactly specified by the contract. No claim that arbitrary SQL callers are safe.",
+    "This audit is not a production admission adapter. Binding/manifest/terminal qualification and every semantic per-row hash are not claimed validated for the synthetic control/lifetime fixtures; request, schema, snapshot, package and recovery-log digests are exercised explicitly.",
+    "SQLite integrity, backup and rollback were exercised in temporary files only. No migration/converter or original user file modification."
+  ]
+}

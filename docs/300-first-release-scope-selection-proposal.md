@@ -1,5 +1,9 @@
 # 첫 출시(MVP)와 첫 통합 표본 범위 선정안
 
+<!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
+> **현재 제품 기술 설계: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
+<!-- /PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
+
 <!-- DESIGN-COMPLETION-2026-12-08 -->
 > **현재 첫 출시 설계: DESIGN-COMPLETION-2026-12-08.** 사용자의 “남은 부분을 진행해서 기획과 설계를 완성하자” 요청에 따라 첫 출시 범위와 실제 원천·인물·물자·사건·정보의 작성값을 하나로 결속했다. [통합본 §58](300-first-release-scope-selection-proposal.md#58-첫-출시-기획설계-통합본과-완료-기준-2026-12-08)과 [완료 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision 및 이 문서 끝의 최신 절이 적용된다. 아래 이전 RC/H/미승인/자료 미확보 표기는 당시 검토 이력이다. 기존 사용자 결정·정정은 계속 우선하며, 새 설계 선택은 제품 구현·S3 제작·출시를 허가하지 않는다. **U21 유지.**
 
@@ -1763,3 +1767,39 @@ A는 공식 공개, B는 실제 수신한 정보의 정리, C는 실제 수신�
 [선정 자료 감사](../experiments/selected-release-design-integrity-audit.py)와 완료 장부 validation은 실제 원천 hash, 참조, 전체 처분, 원본 보존, 유한 배정/공간, 시간/산술, 실제 선정 자료의 native SQLite 적재·재적재·거부 입력 검사 결과를 기록한다. 각 부문 검산과 독립 검토는 실제 resolver·UI·25인 장기 실행을 대신하지 않는다. 56일 전체 플레이, 생존 경로의 난이도·밀도·편향, 저장/크래시/복구·두 OS·접근성/성능은 실행 인수로 남는다.
 
 **기획·상세 설계와 선정 콘텐츠의 작성 완료를 이번 작업의 종료점으로 삼는다.** 구현 단계의 버전 잠금/제품 DDL/엔진/UI, 실제 S3 자산 제작, 제품명·스토어·서명/비용·최종 권리/판매가·배포는 후속 작업이다. 이 작업은 U21을 해제하거나 개발/제작/상용 출시를 승인했다고 기록하지 않는다. 남은 실행 인수를 이유로 새 일반 연구 문서를 반복해서 추가하지 않는다.
+
+## 59. 제품 기술 상세설계와 출시 조건 확정 (2026-12-08)
+
+**현재 기술 인계 판본: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 사용자의 “남은 작업 진행해”에 따라 §58에서 남겨 둔 제품 세부 기술·제작·비용 선택을 구체화했다. [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 문서·정확 byte·검증·후속 실제 인수를 연결한다. §58의 게임 콘텐츠 장부는 기준 commit58afbb8에 해당하는 독립 게임 설계 원본으로 보존하고, 그 원천 pin을 새 파일의 현재 byte라고 재해석하지 않는다.
+
+### 59.1 이번에 닫은 결정
+
+| 영역 | 현재 선택/정확 산출물 |
+|---|---|
+| 물리 DB·저장 판본 | [product-storage-v1.sql](product-design/product-storage-v1.sql),33객체/289필드 위치·typed JSON·제약/색인·P7/write owner |
+| 복구·삭제·판본 변경 | [저장/복구 계약](research-data/product-storage-and-recovery-contract-v1-2026-12-08.json),검증된 백업2개·최소 종료/지급/삭제 제한·v1의 명시 legacy 비호환 |
+| 실행 환경·의존성 | [runtime manifest](product-design/runtime-manifest-v1.json),Electron45.6.1/Node24.23.0/SQLite3.54.1와 exact dependency lock·원본 integrity |
+| 전송·오류·패키징 | [런타임 계약](research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json),5개 엔진 진입·제한된 metadata 명령·session/멱등/실패·MSIX/DMG/갱신 |
+| 행동·화면 | [26목적 schema](product-design/product-action-arguments-v1.schema.json),[20대화/10+4/63컴포넌트 공개 투영](research-data/product-command-and-view-contract-v1-2026-12-08.json) |
+| 제작 원본·출력 | [제작 계약](research-data/product-release-and-production-contract-v1-2026-12-08.json),92PNG/11음향·XCF15/SVG3/CSD1/AUP4 3·파일명/권리/인수 |
+| 제품·비용 방향 | 생활권 생존,ko-KR 오프라인 단품USD4.99,선납/새 구독0원·매출 수수료 공제 허용,Windows Store MSIX/macOS 공증DMG·itch 경로 |
+
+공동 검토에서 배급 요청의 exact offer, 개인에게 공개하는 기기 관측 revision, 현재 Job 중단/재개/취소 전송, 대화 certainty의 중복 충돌을 발견해 실제 schema와 반환값까지 보완했다.26게임 목적·20대화 의도·63component는 유지한다. 새로운 목적/숨은 정보/무료 source/재추첨/LLM 기능을 추가하지 않는다.
+
+### 59.2 실제로 확인한 것과 아직 실행하지 않은 것
+
+저장용 실제 DDL을 임시 SQLite에 적용하고 FK/NULL/원자 rollback·재적재/백업·손상/비호환·삭제/종료 제한을 검사했다. exact 공식 Electron 원본의 내장 node:sqlite도 Linux GUI-free 격리 환경에서 확인했다. 닫힌 JSON Schema의 도구 간 컴파일 및 정상/부정 payload 검산, 원래 게임 자료의11개 보존/연결 검산을 수행했다. 정확한 범위·건수·hash는 기술 완료 장부의 verification이 소유한다. 서로 다른 검산 수를 합산해 제품 테스트 통과율로 표시하지 않는다.
+
+실제 게임 엔진/25인 실행,63컴포넌트 화면,56일 플레이·밸런스,실제S3 자산,Windows/macOS 패키지·기기/접근성·전원 손실/성능,서명·스토어 심사·법적 자격은 아직 실행/인수하지 않았다. 기술 선택이 완료됐다는 말은 이것들을 이미 통과했다는 뜻이 아니다. 기존 U21 및 실제 S3/공개 단계의 권한은 그대로 유지한다.
+
+### 59.3 확인된 사용자 조건과 공개 출시 보류
+
+사용자가 확인한 사실은 **한국 거주 개인·게임 관련 사업 등록 없음**, **유료 Apple Developer Program 미보유**, **선납금/새 구독0원·판매 후 매출에서 스토어/결제 수수료 공제 허용**이다. 이 세 입력의 추가 질문은 남아 있지 않다.
+
+Windows는 Microsoft Store MSIX를 선택했다. [현재 Microsoft 계정 안내](https://learn.microsoft.com/en-us/windows/apps/publish/partner-center/open-a-developer-account?tabs=individual)는 사업·직업과 관련된 독립 개발자의 배포를 Company 경로로 구별한다. 한국의 개인이라는 이유만으로 비상업 hobby Individual 계정으로 처리하지 않는다. 신규 등록 flow의 수수료0과 실제 상업 계정/신원·서류의 적격성은 별개이며, [게임 commerce12%](https://learn.microsoft.com/en-us/windows/apps/publish/get-started)는 매출 공제 조건에 반영한다.
+
+한국 [현행 게임산업법 제25조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025570319)의 일반 등록 및 [제21조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025570459)의 등급 요건에 관해 현재 충족/적용 예외의 실제 증거가 없다. [전국 표준 수수료 별표](https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&flSeq=155612281&gubun=)는 제작업·배급업 등록신청을 각각1건20,000원 표준으로 적는다. 실제 필요한 등록 종류/관할 청구·감면/세금은 확인 전이며 두 건을 무조건 합산하지 않는다. 확인된 무상 예외 없이 이 등록 체계를 선납0원과 동시에 충족했다고 보고할 수 없다.
+
+macOS는 Developer ID 서명·notarization DMG와 itch.io Payouts 경로를 선택했다. [Apple 표준 멤버십](https://developer.apple.com/programs/whats-included)의 연USD99와 사용자 미보유/선납0원 조건이 상충하므로 현재 공개 배포를 보류한다. [itch.io의 매출 공제/세금 확인 비용](https://itch.io/docs/creators/payments)도 전체 비용0으로 표시하지 않는다. Windows/macOS 지원 설계를 유지하되 동시 상업 출시 일정은 정하지 않는다.
+
+공개 출시를 열려면 실제 등록/등급·계정·권리·이름 사용가능/Store발급 ID·패키지 인수가 필요하고, 필수 선납 비용이 확인되면 현재0원 조건을 유지한 채 임의 결제할 수 없다. 현재 선택은 **설계 완료 후 비공개 구현·제작·검증 단계로 인계하고 공개 유료 출시는 보류**다. 외부 신청/자료 제출/계정 가입/지출/공개는 이번에 수행하지 않았다.

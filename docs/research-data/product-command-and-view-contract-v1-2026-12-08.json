@@ -1,0 +1,2876 @@
+{
+  "id": "PRODUCT-COMMAND-VIEW-CONTRACT-V1-20261208",
+  "schemaVersion": 1,
+  "dateKst": "2026-12-08",
+  "basisCommit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+  "status": "selected_product_detailed_design_not_implementation",
+  "designArtifact": true,
+  "productRuntimeImplemented": false,
+  "developmentAuthorized": false,
+  "productionAuthorized": false,
+  "releaseAuthorized": false,
+  "U21": true,
+  "scope": "Exact first-release purpose payloads, typed authored dialogue, four canonical engine methods plus the existing job lifecycle control DTO and 10+4 workspace projection contract. Existing physical rules/data are preserved.",
+  "authority": "The user requested completing remaining planning/design. This selects missing technical representations, without adding product runtime or deferred gameplay.",
+  "schemaFiles": [
+    {
+      "path": "docs/product-design/product-action-arguments-v1.schema.json",
+      "sha256": "41ab6dc5764974f3a1b144fbc3d6ee63818a9c93af7328dd07aef1f7b4f1c565"
+    }
+  ],
+  "sourcePins": [
+    {
+      "path": "docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json",
+      "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+      "sha256": "757b68c0b7842be196ef0451c7aa5cad4217a342b2e1cece27a6d4693c1fe62c"
+    },
+    {
+      "path": "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json",
+      "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+      "sha256": "7ef59dafea0fab568d257c295004f27f3e6e15d62e1220d5bdcf2051ee2c6b1b"
+    },
+    {
+      "path": "docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json",
+      "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+      "sha256": "c68fc881baae9ad826c0a71b660661dbd773a243e803934735fefd1813adcbf5"
+    },
+    {
+      "path": "docs/research-data/dialogue-intent-registry-v0.1-2026-12-06.json",
+      "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+      "sha256": "635be245c12020373b890e3f17bebde09f4fa1c8a62830a6223d48604ca0279d"
+    },
+    {
+      "path": "docs/research-data/r10-functional-ui-prd-v0.1-2026-12-05.json",
+      "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+      "sha256": "6335d45a1cc6d0a4dafb8c54ce78dd9f68a0b48536c60d5e02e12367225f75e1"
+    },
+    {
+      "path": "docs/research-data/information-lifecycle-and-history-bindings-v0.1-2026-12-08.json",
+      "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+      "sha256": "14a2c291f7ef566531cebda6f24475ddbf92da5f35345b360cef47814339938b"
+    }
+  ],
+  "jsonSchemas": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://servive.invalid/design/product-command-and-view-v1.schema.json",
+    "$defs": {
+      "id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+      },
+      "knownRef": {
+        "$ref": "https://servive.invalid/design/product-action-arguments-v1.schema.json#/$defs/knownRef"
+      },
+      "viewRev": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "viewNow": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 80640
+      },
+      "selection": {
+        "type": "object",
+        "properties": {
+          "seasonStart": {
+            "type": "string",
+            "enum": [
+              "03-01 18:00",
+              "06-01 18:00",
+              "09-01 18:00",
+              "12-01 18:00"
+            ]
+          },
+          "reserveProfile": {
+            "type": "string",
+            "enum": [
+              "reference.HP",
+              "reserve.low",
+              "reserve.medium",
+              "reserve.long"
+            ]
+          }
+        },
+        "required": [
+          "seasonStart",
+          "reserveProfile"
+        ],
+        "additionalProperties": false
+      },
+      "cart": {
+        "type": "object",
+        "properties": {
+          "full500": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2
+          },
+          "empty750": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "required": [
+          "full500",
+          "empty750"
+        ],
+        "additionalProperties": false,
+        "not": {
+          "properties": {
+            "full500": {
+              "const": 2
+            },
+            "empty750": {
+              "const": 1
+            }
+          },
+          "required": [
+            "full500",
+            "empty750"
+          ]
+        }
+      },
+      "preparation": {
+        "type": "object",
+        "properties": {
+          "selection": {
+            "$ref": "#/$defs/selection"
+          },
+          "cart": {
+            "$ref": "#/$defs/cart"
+          }
+        },
+        "required": [
+          "selection",
+          "cart"
+        ],
+        "additionalProperties": false
+      },
+      "beginRunInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/id"
+          },
+          "preparation": {
+            "$ref": "#/$defs/preparation"
+          }
+        },
+        "required": [
+          "requestId",
+          "preparation"
+        ],
+        "additionalProperties": false
+      },
+      "getViewInput": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workspace": {
+            "type": "string",
+            "enum": [
+              "E",
+              "P",
+              "L",
+              "M",
+              "K",
+              "I",
+              "N",
+              "C",
+              "W",
+              "X"
+            ]
+          },
+          "cursor": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "preparationDraft": {
+            "$ref": "#/$defs/preparation"
+          }
+        },
+        "required": [
+          "runId",
+          "workspace",
+          "cursor"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "runId": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "runId"
+              ]
+            },
+            "then": {
+              "properties": {
+                "workspace": {
+                  "type": "string",
+                  "enum": [
+                    "E",
+                    "P",
+                    "X"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "workspace": {
+                  "const": "P"
+                }
+              },
+              "required": [
+                "workspace"
+              ]
+            },
+            "then": {
+              "required": [
+                "preparationDraft"
+              ],
+              "properties": {
+                "preparationDraft": {
+                  "$ref": "#/$defs/preparation"
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "preparationDraft"
+                ],
+                "properties": {
+                  "preparationDraft": {
+                    "$ref": "#/$defs/preparation"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "submitIntentInput": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "requestId": {
+            "$ref": "#/$defs/id"
+          },
+          "viewNow": {
+            "$ref": "#/$defs/viewNow"
+          },
+          "viewRev": {
+            "$ref": "#/$defs/viewRev"
+          },
+          "intent": {
+            "$ref": "https://servive.invalid/design/product-action-arguments-v1.schema.json#/$defs/intent"
+          }
+        },
+        "required": [
+          "runId",
+          "requestId",
+          "viewNow",
+          "viewRev",
+          "intent"
+        ],
+        "additionalProperties": false
+      },
+      "getReceiptInput": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "requestId": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "runId",
+          "requestId"
+        ],
+        "additionalProperties": false
+      },
+      "knownQuantity": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "body",
+              "mL",
+              "g",
+              "game_kcal",
+              "q",
+              "minute",
+              "prep_point",
+              "band",
+              "cell",
+              "percent"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "point": {
+        "type": "object",
+        "properties": {
+          "lonE7": {
+            "type": "integer",
+            "minimum": -1800000000,
+            "maximum": 1800000000
+          },
+          "latE7": {
+            "type": "integer",
+            "minimum": -900000000,
+            "maximum": 900000000
+          }
+        },
+        "required": [
+          "lonE7",
+          "latE7"
+        ],
+        "additionalProperties": false
+      },
+      "publicValue": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "text"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "kind",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "quantity"
+              },
+              "quantity": {
+                "$ref": "#/$defs/knownQuantity"
+              }
+            },
+            "required": [
+              "kind",
+              "quantity"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "boolean"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "reference"
+              },
+              "ref": {
+                "$ref": "#/$defs/knownRef"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "kind",
+              "ref",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "unknown"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "kind",
+              "text"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "grid"
+              },
+              "container": {
+                "$ref": "#/$defs/knownRef"
+              },
+              "columns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "cells": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "body": {
+                      "$ref": "#/$defs/knownRef"
+                    },
+                    "x": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "y": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 63
+                    },
+                    "width": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 64
+                    },
+                    "height": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 64
+                    },
+                    "rotated": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "body",
+                    "x",
+                    "y",
+                    "width",
+                    "height",
+                    "rotated"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 0,
+                "maxItems": 256
+              }
+            },
+            "required": [
+              "kind",
+              "container",
+              "columns",
+              "rows",
+              "cells"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "map_geometry"
+              },
+              "ref": {
+                "$ref": "#/$defs/knownRef"
+              },
+              "geometryType": {
+                "type": "string",
+                "enum": [
+                  "point",
+                  "line",
+                  "polygon"
+                ]
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/point"
+                },
+                "minItems": 1,
+                "maxItems": 128
+              }
+            },
+            "required": [
+              "kind",
+              "ref",
+              "geometryType",
+              "points"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "image"
+              },
+              "assetRef": {
+                "$ref": "#/$defs/knownRef"
+              },
+              "alt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              }
+            },
+            "required": [
+              "kind",
+              "assetRef",
+              "alt"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$ref": "#/$defs/deviceState"
+          },
+          {
+            "$ref": "#/$defs/serviceOffer"
+          }
+        ]
+      },
+      "publicRow": {
+        "type": "object",
+        "properties": {
+          "componentId": {
+            "type": "string",
+            "enum": [
+              "E.run",
+              "E.scenario",
+              "E.region",
+              "E.actor",
+              "E.profile",
+              "P.stock",
+              "P.grid",
+              "P.load",
+              "P.confirm",
+              "L.scene",
+              "L.place",
+              "L.shelter",
+              "L.service",
+              "L.environment",
+              "L.opportunity",
+              "M.map",
+              "M.route",
+              "M.travel",
+              "M.vehicle",
+              "K.state",
+              "K.ability",
+              "K.health",
+              "K.rest",
+              "K.psych",
+              "I.detail",
+              "I.grid",
+              "I.transfer",
+              "I.food",
+              "I.wear",
+              "I.energy",
+              "I.purpose",
+              "I.maintenance",
+              "I.salvage",
+              "I.care",
+              "I.media",
+              "N.device",
+              "N.report",
+              "N.compare",
+              "N.history",
+              "C.people",
+              "C.care",
+              "C.society",
+              "C.contact",
+              "C.trade",
+              "W.end",
+              "W.debrief",
+              "W.profile",
+              "W.retry",
+              "X.settings",
+              "X.save",
+              "X.permissions",
+              "X.support",
+              "H.status",
+              "H.goal",
+              "A.intent",
+              "A.progress",
+              "A.receipt",
+              "T.nav",
+              "T.compare",
+              "T.help",
+              "T.expression",
+              "F.recovery",
+              "F.confirm"
+            ]
+          },
+          "rowId": {
+            "$ref": "#/$defs/id"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "subjectRef": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/knownRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "$ref": "#/$defs/publicValue"
+          },
+          "epistemic": {
+            "type": "string",
+            "enum": [
+              "public_immutable",
+              "self_current",
+              "observed",
+              "reported",
+              "unknown"
+            ]
+          },
+          "observedAt": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "receivedAt": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceRef": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/knownRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "componentId",
+          "rowId",
+          "label",
+          "subjectRef",
+          "value",
+          "epistemic",
+          "observedAt",
+          "receivedAt",
+          "sourceRef"
+        ],
+        "additionalProperties": false
+      },
+      "actionCandidate": {
+        "type": "object",
+        "properties": {
+          "candidateId": {
+            "$ref": "#/$defs/id"
+          },
+          "actionId": {
+            "type": "string",
+            "enum": [
+              "review.wait",
+              "review.search",
+              "review.walk",
+              "review.access_or_return",
+              "review.relocate_asset",
+              "review.leave_asset",
+              "review.wear_or_remove",
+              "review.drink",
+              "review.eat",
+              "review.pour",
+              "review.rest",
+              "review.sleep",
+              "review.switch_light",
+              "review.radio",
+              "review.replace_cell",
+              "review.read_record",
+              "review.contact",
+              "review.handover",
+              "review.claim_service",
+              "review.barter",
+              "review.assist",
+              "review.travel_together",
+              "review.nonconsensual_transfer",
+              "review.resist",
+              "review.withdraw",
+              "review.plan"
+            ]
+          },
+          "actionVersion": {
+            "const": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "targetRef": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/knownRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "availability": {
+            "type": "string",
+            "enum": [
+              "requires_input",
+              "known_blocked",
+              "requestable"
+            ]
+          },
+          "knownReasonRefs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "minItems": 0,
+            "maxItems": 16
+          }
+        },
+        "required": [
+          "candidateId",
+          "actionId",
+          "actionVersion",
+          "label",
+          "targetRef",
+          "availability",
+          "knownReasonRefs"
+        ],
+        "additionalProperties": false
+      },
+      "receipt": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/id"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "rejected",
+              "pending",
+              "running",
+              "paused",
+              "completed",
+              "failed",
+              "cancelled",
+              "terminal_incomplete",
+              "system_error"
+            ]
+          },
+          "receivedAt": {
+            "$ref": "#/$defs/viewNow"
+          },
+          "committedThrough": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "elapsedMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 80640
+          },
+          "observedRows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/publicRow"
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "nextViewRev": {
+            "$ref": "#/$defs/viewRev"
+          },
+          "reason": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "INVALID_REQUEST",
+                  "UNKNOWN_REFERENCE",
+                  "VIEW_REFRESH_REQUIRED",
+                  "UNSUPPORTED",
+                  "KNOWN_CONDITION_UNMET",
+                  "BUSY",
+                  "ACTUAL_INTERRUPTION",
+                  "ACTUAL_FAILURE",
+                  "RUN_ENDED",
+                  "INTEGRITY_FAILURE",
+                  "STORAGE_UNAVAILABLE",
+                  "JOB_CONTROL_UNAVAILABLE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "runId",
+          "status",
+          "receivedAt",
+          "committedThrough",
+          "elapsedMinutes",
+          "observedRows",
+          "nextViewRev",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "getViewOutput": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "workspace": {
+            "type": "string",
+            "enum": [
+              "E",
+              "P",
+              "L",
+              "M",
+              "K",
+              "I",
+              "N",
+              "C",
+              "W",
+              "X"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "pre_run",
+              "active_run",
+              "ended_review",
+              "meta"
+            ]
+          },
+          "viewNow": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "viewRev": {
+            "$ref": "#/$defs/viewRev"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/publicRow"
+            },
+            "minItems": 0,
+            "maxItems": 128
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/actionCandidate"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "ownRequestIds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 0,
+            "maxItems": 64
+          },
+          "nextCursor": {
+            "oneOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "runId",
+          "workspace",
+          "phase",
+          "viewNow",
+          "viewRev",
+          "rows",
+          "actions",
+          "ownRequestIds",
+          "nextCursor"
+        ],
+        "additionalProperties": false
+      },
+      "beginRunReceipt": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/id"
+          },
+          "runId": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "completed",
+              "rejected",
+              "system_error"
+            ]
+          },
+          "reason": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "INVALID_REQUEST",
+                  "UNSUPPORTED",
+                  "KNOWN_CONDITION_UNMET",
+                  "BUSY",
+                  "INTEGRITY_FAILURE",
+                  "STORAGE_UNAVAILABLE"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "runId",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "beginRunOutput": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "$ref": "#/$defs/beginRunReceipt"
+          },
+          "view": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/getViewOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "receipt",
+          "view"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "receipt": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "const": "completed"
+                    }
+                  },
+                  "required": [
+                    "status"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "receipt": {
+                  "type": "object",
+                  "properties": {
+                    "runId": {
+                      "$ref": "#/$defs/id"
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "receipt": {
+                  "type": "object",
+                  "properties": {
+                    "runId": {
+                      "type": "null"
+                    }
+                  }
+                },
+                "view": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "submitIntentOutput": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "$ref": "#/$defs/receipt"
+          }
+        },
+        "required": [
+          "receipt"
+        ],
+        "additionalProperties": false
+      },
+      "getReceiptOutput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "found": {
+                "const": true
+              },
+              "receipt": {
+                "$ref": "#/$defs/receipt"
+              }
+            },
+            "required": [
+              "found",
+              "receipt"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "found": {
+                "const": false
+              }
+            },
+            "required": [
+              "found"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "deviceState": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "device_state"
+          },
+          "device": {
+            "$ref": "#/$defs/knownRef"
+          },
+          "knownDeviceRevision": {
+            "$ref": "#/$defs/viewRev"
+          },
+          "powerState": {
+            "type": "string",
+            "enum": [
+              "on",
+              "off",
+              "unknown"
+            ]
+          },
+          "knownChannel": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/knownRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "knownCell": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/knownRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "knownChargeQ": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "device",
+          "knownDeviceRevision",
+          "powerState",
+          "knownChannel",
+          "knownCell",
+          "knownChargeQ"
+        ],
+        "additionalProperties": false
+      },
+      "serviceOffer": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "service_offer"
+          },
+          "offer": {
+            "$ref": "#/$defs/knownRef"
+          },
+          "service": {
+            "$ref": "#/$defs/knownRef"
+          },
+          "configuration": {
+            "$ref": "#/$defs/knownRef"
+          },
+          "provider": {
+            "$ref": "#/$defs/knownRef"
+          },
+          "unit": {
+            "$ref": "https://servive.invalid/design/product-action-arguments-v1.schema.json#/$defs/unit"
+          },
+          "offeredQuantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "validThrough": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "terms": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/knownRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "offer",
+          "service",
+          "configuration",
+          "provider",
+          "unit",
+          "offeredQuantity",
+          "validThrough",
+          "terms"
+        ],
+        "additionalProperties": false
+      },
+      "controlJobInput": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "requestId": {
+            "$ref": "#/$defs/id"
+          },
+          "targetRequestId": {
+            "$ref": "#/$defs/id"
+          },
+          "viewNow": {
+            "$ref": "#/$defs/viewNow"
+          },
+          "viewRev": {
+            "$ref": "#/$defs/viewRev"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "pause",
+              "resume",
+              "cancel"
+            ]
+          }
+        },
+        "required": [
+          "runId",
+          "requestId",
+          "targetRequestId",
+          "viewNow",
+          "viewRev",
+          "operation"
+        ],
+        "additionalProperties": false
+      },
+      "controlJobOutput": {
+        "type": "object",
+        "properties": {
+          "receipt": {
+            "$ref": "#/$defs/receipt"
+          }
+        },
+        "required": [
+          "receipt"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "schemaValidation": {
+    "draft": "2020-12",
+    "unknownKeys": "reject at every object level",
+    "duplicateJsonKeys": "reject before validation/canonicalization",
+    "numberPolicy": "Only finite integer JSON numbers within explicit schema safe bounds; no coercion/default insertion/abs/truncation. Public quantities/counts/revisions are explicitly bounded exceptions and require a checked exact BigInt-to-Number conversion; out-of-range values are integrity failures, never truncated. Internal SQLite int64/bigint snapshots use storage canonical decimal strings separately.",
+    "unicode": "Valid Unicode scalar strings only; reject unpaired surrogates/NUL/control sequences. Render as text, never HTML/script. No normalization after request hash.",
+    "offlineRefs": "Compile pinned local schema bundle with Ajv 8.20.0 at build; runtime remote fetch/eval disabled.",
+    "requestSizeBytes": 262144,
+    "responseSizeBytes": 1048576,
+    "deepestAllowedInputNesting": 16,
+    "emptyAndNull": "Only explicitly nullable fields accept null; required missing args never default to zero."
+  },
+  "methods": [
+    {
+      "ipc": "run.begin",
+      "canonical": "beginRun",
+      "input": "#/jsonSchemas/$defs/beginRunInput",
+      "output": "#/jsonSchemas/$defs/beginRunOutput",
+      "owner": "trusted coordinator",
+      "rule": "Check profile-scoped start/meta request ledger first. Derive exact pinned package, manifest, seed and P session internally; validate one of 16 exclusive season/reserve bases, finite cart and frozen profile entitlement. No renderer-supplied world data/actor/seed. Atomic actual start or durable bounded rejection; no start while another active/accessible ended session exists without the explicit existing lifecycle action. Rejected/system-error start has null runId and no view; completed start has its single actual runId. First success returns the first L view; replay returns only a freshly permission-filtered view if that same run is still accessible, otherwise null. Never replay a cached first view from a closed/deleted run. Store the start request fingerprint/receipt in the metadata ledger rather than creating a dummy run to satisfy a run FK."
+    },
+    {
+      "ipc": "view.get",
+      "canonical": "getView",
+      "input": "#/jsonSchemas/$defs/getViewInput",
+      "output": "#/jsonSchemas/$defs/getViewOutput",
+      "owner": "projection",
+      "rule": "Read last committed actor-permitted projection only. runId null for E/P/X pre-run; preparationDraft only on P. Other workspaces require current accessible run and phase. A request for an arbitrary or closed run is uniformly unavailable. No materialization, clock step, hidden eligibility computation or new fact on query."
+    },
+    {
+      "ipc": "action.submit",
+      "canonical": "submitIntent",
+      "input": "#/jsonSchemas/$defs/submitIntentInput",
+      "output": "#/jsonSchemas/$defs/submitIntentOutput",
+      "owner": "P0/P7 coordinator",
+      "rule": "Actor derives from authenticated desktop session P. First replay own requestId/fingerprint; then strict schema, view and personally known ref admission. Physical truth only at the proper P3/P4 boundary; never disclose private guard differences during P0. request fingerprint unpacks intent to flat {runId,actorId,actionId,actionVersion,args,viewNow,viewRev} under storage SG-REQUEST-1."
+    },
+    {
+      "ipc": "receipt.get",
+      "canonical": "getReceipt",
+      "input": "#/jsonSchemas/$defs/getReceiptInput",
+      "output": "#/jsonSchemas/$defs/getReceiptOutput",
+      "owner": "own durable receipt projection",
+      "rule": "Lookup exact own request/run only; missing or not owned returns found:false identically. Polling/reopening never replays action or consumes a fresh random draw."
+    },
+    {
+      "ipc": "job.control",
+      "canonical": "controlJob",
+      "input": "#/jsonSchemas/$defs/controlJobInput",
+      "output": "#/jsonSchemas/$defs/controlJobOutput",
+      "owner": "single P0/P7 coordinator",
+      "rule": "A technical control of one already accepted own request/Job, not a new gameplay purpose. New requestId identifies the control receipt; targetRequestId identifies its original own intent. Resolve/replay identical control before checking newer view; other actor, nonexistent and closed targets have the same bounded unavailable result. Resume/pause/cancel at the next contract-permitted one-minute P7 boundary; no simultaneous writer, refunded cost or new random opportunity."
+    }
+  ],
+  "purposeBindings": [
+    {
+      "actionId": "review.wait",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.wait",
+      "priorInformalArgs": {
+        "minutes": "int[1,60]"
+      },
+      "actualTimeRule": "specified integer minutes",
+      "selectedBinding": "Only an explicit chosen elapsed interval; querying or real-world waiting is 0 game minutes."
+    },
+    {
+      "actionId": "review.search",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.search",
+      "priorInformalArgs": {
+        "zone": "knownZoneRef",
+        "scope": "knownSearchScopeRef"
+      },
+      "actualTimeRule": "5",
+      "selectedBinding": "Scope is an existing personally known search opportunity. P4 discovers only actual supported contents; repeated view/search creates no stock."
+    },
+    {
+      "actionId": "review.walk",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.walk",
+      "priorInformalArgs": {
+        "edge": "knownEdgeRef",
+        "destination": "knownZoneRef"
+      },
+      "actualTimeRule": "edge work/actual progress, integer minutes",
+      "selectedBinding": "Use the exact selected known edge and actual current progress; destination does not authorize a shortcut."
+    },
+    {
+      "actionId": "review.access_or_return",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.access_or_return",
+      "priorInformalArgs": {
+        "mode": "enter|return",
+        "target": "knownEntryOrTransitRef"
+      },
+      "actualTimeRule": "entry 1; return actual progress",
+      "selectedBinding": "enter means crossing one directed entry boundary candidate; its trusted from/to sides distinguish entry and exit and the UI says 들어가기/나가기. return uses an existing current transit target and actual progress. No third action ID or free teleport."
+    },
+    {
+      "actionId": "review.relocate_asset",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.relocate_asset",
+      "priorInformalArgs": {
+        "asset": "knownAssetRef",
+        "destination": "knownPlacementRef"
+      },
+      "actualTimeRule": "1 per body",
+      "selectedBinding": "Move one exact body to the exact selected placement candidate; finite geometry, rights and hard capacity apply. No auto smaller quantity."
+    },
+    {
+      "actionId": "review.leave_asset",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.leave_asset",
+      "priorInformalArgs": {
+        "asset": "ownAssetRef",
+        "destination": "knownPlacementRef"
+      },
+      "actualTimeRule": "1 per body",
+      "selectedBinding": "One body changes physical placement; owner claims do not disappear."
+    },
+    {
+      "actionId": "review.wear_or_remove",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.wear_or_remove",
+      "priorInformalArgs": {
+        "asset": "knownAssetRef",
+        "mode": "wear|remove",
+        "destination": "knownPlacementOrSlotRef"
+      },
+      "actualTimeRule": "1 per body",
+      "selectedBinding": "Exact supported slot and garment compatibility; no free removal/drop on failed fit."
+    },
+    {
+      "actionId": "review.drink",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.drink",
+      "priorInformalArgs": {
+        "lot": "knownLotRef",
+        "amountMl": "positiveInt"
+      },
+      "actualTimeRule": "ceil(amount/100), 1-minute slices",
+      "selectedBinding": "Positive exact mL, maximum 100 mL per actual minute slice. Eligibility and water lineage preserved; partial intake recorded once."
+    },
+    {
+      "actionId": "review.eat",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.eat",
+      "priorInformalArgs": {
+        "lot": "knownLotRef",
+        "amountG": "positiveInt"
+      },
+      "actualTimeRule": "ceil(amount/70), 1-minute slices",
+      "selectedBinding": "Positive exact grams, maximum 70 g per actual minute slice. Game energy/hydration derives from the exact lot; no inferred safety."
+    },
+    {
+      "actionId": "review.pour",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.pour",
+      "priorInformalArgs": {
+        "source": "knownLotRef",
+        "destination": "knownContainerRef",
+        "amountMl": "positiveInt"
+      },
+      "actualTimeRule": "ceil(amount/100), 1-minute slices",
+      "selectedBinding": "Exact source/destination with capacity and eligible water lineage; maximum 100 mL per minute, no consumption benefit or new container."
+    },
+    {
+      "actionId": "review.rest",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.rest",
+      "priorInformalArgs": {
+        "position": "knownRestRef",
+        "minutes": "int[1,30]"
+      },
+      "actualTimeRule": "1 entry + actual minutes",
+      "selectedBinding": "One-minute entry plus selected actual rest interval; current supported rest position/occupancy and physiology rules remain authoritative."
+    },
+    {
+      "actionId": "review.sleep",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.sleep",
+      "priorInformalArgs": {
+        "position": "knownRestRef",
+        "minutes": "int[1,720]"
+      },
+      "actualTimeRule": "1 entry + actual minutes",
+      "selectedBinding": "One-minute entry plus actual sleep interval; awakening and interruption keep incurred costs, no full interval awarded early."
+    },
+    {
+      "actionId": "review.switch_light",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.switch_light",
+      "priorInformalArgs": {
+        "device": "knownDeviceRef",
+        "on": "boolean"
+      },
+      "actualTimeRule": "1",
+      "selectedBinding": "Actual change one minute. Turning off is permitted after previous interval consumes the last charge; no positive-power prerequisite to switch off."
+    },
+    {
+      "actionId": "review.radio",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.radio",
+      "priorInformalArgs": {
+        "device": "knownDeviceRef",
+        "channel": "knownChannelRef",
+        "on": "boolean",
+        "listenMinutes": "int[1,60] if on/listen"
+      },
+      "actualTimeRule": "1 switch + explicit listen interval; off 1",
+      "selectedBinding": "Only set/listen/off are selected. One device tunes one channel and an actor attends at most one device. Exact A/B/C physical addresses derive from personally known receipt/device evidence. Listen can include necessary set/on and explicit final off; costs belong to actual subintervals. No silent repair/retry/invented receipt."
+    },
+    {
+      "actionId": "review.replace_cell",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.replace_cell",
+      "priorInformalArgs": {
+        "device": "knownDeviceRef",
+        "cell": "knownCellRef",
+        "oldDestination": "knownPlacementRef"
+      },
+      "actualTimeRule": "2",
+      "selectedBinding": "Device off, exact compatible existing cell, explicit old-cell destination; two actual minutes. No recharge/new cell."
+    },
+    {
+      "actionId": "review.read_record",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.read_record",
+      "priorInformalArgs": {
+        "medium": "knownRecordRef"
+      },
+      "actualTimeRule": "2; known record lookup 0 outside action",
+      "selectedBinding": "Two-minute actual supported first read; already acquired knowledge lookup outside this action is 0 game minutes."
+    },
+    {
+      "actionId": "review.contact",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.contact",
+      "priorInformalArgs": {
+        "other": "knownActorRef",
+        "intent": "selected authored intent ID",
+        "slots": "validated typed slots"
+      },
+      "actualTimeRule": "1 per actual utterance",
+      "selectedBinding": "One actual utterance is one minute, with selected typed intent/slots. Claims, speech acceptance, physical obligation and actual execution remain separate. No LLM call or text parser can directly patch state."
+    },
+    {
+      "actionId": "review.handover",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.handover",
+      "priorInformalArgs": {
+        "other": "knownActorRef",
+        "assetOrLot": "knownAssetOrLotRef",
+        "amount": "explicit positive qty+unit",
+        "destination": "knownPlacementRef",
+        "consent": "acceptedTermsRef"
+      },
+      "actualTimeRule": "1 per supported unit; water slice per transfer contract",
+      "selectedBinding": "Accepted exact consent and unit meaning required. body quantity=1 in this version; mL/g only when the existing transfer contract supports that same lot/unit. Destination/fit must be exact; no inferred whole bottle conversion."
+    },
+    {
+      "actionId": "review.claim_service",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.claim_service",
+      "priorInformalArgs": {
+        "service": "knownServiceRef",
+        "quantity": "positiveInt",
+        "destination": "knownPlacementRef"
+      },
+      "actualTimeRule": "1 per supported unit",
+      "selectedBinding": "Quantity means exact supported service units. Finite source, per-window used capacity, rights and actual provider participation separately checked. Request does not reserve or regenerate stock. offer is a required previously issued personally known exact service offer; its fixed configuration, unit, provider, ordered finite body/lot references, quantity and conditions resolve ambiguity between G500mL/G2L/Gfood280g. A request cannot silently choose another kind or source. Offer/announcement is not custody transfer, capacity reset or stock reservation."
+    },
+    {
+      "actionId": "review.barter",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.barter",
+      "priorInformalArgs": {
+        "agreement": "acceptedTwoPartyTermsRef"
+      },
+      "actualTimeRule": "3",
+      "selectedBinding": "Accepted exact two-party agreement; three minutes and atomic both-or-neither transfer. Prior actual costs are not refunded."
+    },
+    {
+      "actionId": "review.assist",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.assist",
+      "priorInformalArgs": {
+        "other": "knownActorRef",
+        "task": "knownSupportTaskRef",
+        "resource": "explicit supported input ref"
+      },
+      "actualTimeRule": "3",
+      "selectedBinding": "Three-minute supported nonclinical assistance with exact input and consent. No immediate HP/episode cure grant."
+    },
+    {
+      "actionId": "review.travel_together",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.travel_together",
+      "priorInformalArgs": {
+        "agreement": "acceptedGroupTermsRef",
+        "edge": "knownEdgeRef",
+        "destination": "knownZoneRef"
+      },
+      "actualTimeRule": "each actual progress on same clock",
+      "selectedBinding": "Accepted group terms; individuals retain separate positions/resources/time costs on one clock. No stock sharing or teleport."
+    },
+    {
+      "actionId": "review.nonconsensual_transfer",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.nonconsensual_transfer",
+      "priorInformalArgs": {
+        "contact": "activeContactRef",
+        "target": "knownAssetRef"
+      },
+      "actualTimeRule": "3",
+      "selectedBinding": "Final authored two-person/one-body profile; destination is required at admission as already specified in finalActionAuthoring.bindings.destination. Shared three-minute opportunity, one exact roll; no post-H survival filter or substitute body."
+    },
+    {
+      "actionId": "review.resist",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.resist",
+      "priorInformalArgs": {
+        "contact": "activeContactRef",
+        "opportunity": "activeConflictRef"
+      },
+      "actualTimeRule": "3",
+      "selectedBinding": "Counterpurpose joins the existing shared opportunity by its actual cutoff; no new independent three-minute clock/roll."
+    },
+    {
+      "actionId": "review.withdraw",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.withdraw",
+      "priorInformalArgs": {
+        "contact": "activeContactRef",
+        "exit": "knownExitRef"
+      },
+      "actualTimeRule": "3",
+      "selectedBinding": "Actual eligible known exit ends only contact/obstruction; later movement is a separate supported intent, not immediate location change."
+    },
+    {
+      "actionId": "review.plan",
+      "actionVersion": 1,
+      "schemaRef": "docs/product-design/product-action-arguments-v1.schema.json#/$defs/review.plan",
+      "priorInformalArgs": {
+        "steps": "explicit supported step list",
+        "maxChunkMinutes": "int[1,60]"
+      },
+      "actualTimeRule": "actual substeps only; draft0",
+      "selectedBinding": "Maximum 16 explicit nonnested purpose steps, each with all exact inputs. This is a transport/UI planning bound, not a new time cost. Before each actual step revalidate its current personally known evidence; pause on stale/failed step, never choose a substitute. maxChunkMinutes bounds one authorized simulation chunk; no recursion or hidden background loop."
+    }
+  ],
+  "dialogueBinding": {
+    "intents": 20,
+    "physicalSpeechPurpose": "review.contact",
+    "slotSource": "dialogue-intent-registry-v0.1-2026-12-06.json",
+    "responseTemplateCount": 24,
+    "firstReleaseInput": "Player explicitly selects supported intent/template and typed known slots; unknown textual mentions remain claims/mentions. No LLM/background interpreter/free-text-to-world mutation.",
+    "termBounds": "At most eight concrete terms; only transfer/assist/travel/disclose kinds. Pending/open fields may elicit clarification but never authorize underspecified physical work.",
+    "conditions": "At most eight explicit known-evidence/proposal-accepted/deadline predicates. No arbitrary script or hidden-world lookups.",
+    "claimQuantity": "Zero is allowed for an attributed claim; physical transfer quantity is strictly positive.",
+    "deception": "intentional only explicit player selection or own permitted evidence; do not infer from hidden truth.",
+    "semanticChecks": [
+      "Bound-ref role/ownership/current knowledge is checked independently of spelling.",
+      "asked proposal_decision requires a current known proposal reference.",
+      "amend change requires replacement_terms; release is a request and cannot erase accepted terms.",
+      "commitment refusal follows actual lifecycle/awareness/capacity rules; ordinary close_contact is not breach.",
+      "social_content.scope must match the selected intent; no automatic relationship points.",
+      "authored_implicit threat requires the selected authored template; do not invent a violent consequence.",
+      "The accepted source unit must match exact selected configuration; bottle/pack display words never imply a conversion.",
+      "disclose/proposal words never transfer inventory or force another actor to perform.",
+      "claim.certainty/correction_claim.certainty is the content certainty. Optional outer slots.certainty must equal it; explicit enum branches in the JSON Schema reject contradictions. No hidden-world confidence value is introduced."
+    ]
+  },
+  "radioSelection": {
+    "modes": [
+      "set",
+      "listen",
+      "off"
+    ],
+    "notSelected": [
+      "seek",
+      "background_auto_retune",
+      "infinite_retry",
+      "phone",
+      "SMS",
+      "web",
+      "LLM_provider"
+    ],
+    "seekReason": "The previous multichannel contract explicitly conditioned seek on exact tuning scope and recipe selection. Those are not selected; no additional tuning range or free discovery action is invented.",
+    "userView": "Device selector, current known power/cell/channel, known channel list, duration, actual received fragments and own timing/cost. Independent device detail is one reusable panel per selected device; no separate bespoke screen per channel.",
+    "poorReception": "Display only actual silence/fragment/observed interruption. Keep paid time/charge and acquired fragments. No automatic truthful repair, hidden transmitter diagnosis or infinite retry. Player may explicitly retune/off/replace cell using current known inputs.",
+    "knownDeviceRevision": "N.device or I.energy emits a typed device_state value with device and knownDeviceRevision. This is the safe-integer revision of this actor's committed known device observation, not the hidden physical device revision or global viewRev. It changes only when a newly permitted committed observation/self-action changes those device fields. Queries and hidden device changes do not increment it. set/off submit this last personally published revision; validate its known binding in P0 and actual physical conditions at P3/P4 without comparing a hidden revision in a public error. Off never needs known channel or positive charge."
+  },
+  "viewPolicy": {
+    "workspaces": [
+      "E",
+      "P",
+      "L",
+      "M",
+      "K",
+      "I",
+      "N",
+      "C",
+      "W",
+      "X"
+    ],
+    "sharedResponsibilities": [
+      "H",
+      "A",
+      "T",
+      "F"
+    ],
+    "components": [
+      {
+        "id": "E.run",
+        "workspace": "E",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "새 회차/유효 활성 저장을 구분해 지원 범위와 현재 선택을 표시",
+        "knowledgeBoundary": "Trusted selected scenario/preparation/profile summary only; no previous closed review or hidden macro future.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "RUN-001"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "E.scenario",
+        "workspace": "E",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지원 모드, 공개 거시 배경·지역/계절 조건. 비공개 사건·종료 예측은 제외",
+        "knowledgeBoundary": "Trusted selected scenario/preparation/profile summary only; no previous closed review or hidden macro future.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "RUN-002",
+          "RUN-003",
+          "RUN-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "E.region",
+        "workspace": "E",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지원 지역·선정 출처/판본·공개 경계 및 수동 대안",
+        "knowledgeBoundary": "Trusted selected scenario/preparation/profile summary only; no previous closed review or hidden macro future.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "RUN-004",
+          "RUN-005",
+          "RUN-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "E.actor",
+        "workspace": "E",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "가상 배경·명시 능력/필요·초기 자산/위치 출처의 구별",
+        "knowledgeBoundary": "Trusted selected scenario/preparation/profile summary only; no previous closed review or hidden macro future.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "RUN-008",
+          "RUN-009",
+          "RUN-010"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "E.profile",
+        "workspace": "E",
+        "disposition": "selected_limited",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "W.profile의 승인된 지급/자격·현재 지원 여부의 투영만",
+        "knowledgeBoundary": "Trusted selected scenario/preparation/profile summary only; no previous closed review or hidden macro future.",
+        "selectedLimit": "Minimal earned preparation entitlement only; no historical review gallery.",
+        "sourceRequirementIds": [],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "P.stock",
+        "workspace": "P",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "선택 후보·수량·기능/조건·남은 예산 및 선택 초안",
+        "knowledgeBoundary": "Non-authoritative selected 4P draft and current frozen profile entitlement; no purchase before accepted beginRun.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "PREP-001",
+          "PREP-002",
+          "PREP-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "P.grid",
+        "workspace": "P",
+        "disposition": "selected_limited",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "가방 후보의 셀/구획과 품목 형상, 유효성·미배치 대상",
+        "knowledgeBoundary": "Non-authoritative selected 4P draft and current frozen profile entitlement; no purchase before accepted beginRun.",
+        "selectedLimit": "Fixed selected placement rule; no rotation/auto packing/new bag.",
+        "sourceRequirementIds": [
+          "PREP-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "P.load",
+        "workspace": "P",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "가방 한도, 현재 후보 배치, 예상 총량/개인 기준 및 예산을 별도 표시",
+        "knowledgeBoundary": "Non-authoritative selected 4P draft and current frozen profile entitlement; no purchase before accepted beginRun.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "PREP-004",
+          "PREP-005"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "P.confirm",
+        "workspace": "P",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "미배치/예산·중량·알려진 조건과 시작 초안",
+        "knowledgeBoundary": "Non-authoritative selected 4P draft and current frozen profile entitlement; no purchase before accepted beginRun.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "PREP-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "L.scene",
+        "workspace": "L",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 위치/이동 상태, 관측 단서·국지 사건, 현재 목적에 영향 있는 변화",
+        "knowledgeBoundary": "Current personally observed place/entry/service/environment. No hidden stock, future event or personal-data oracle.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "CHAR-003",
+          "EVT-001",
+          "EVT-002",
+          "EXP-002"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "L.place",
+        "workspace": "L",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "구조/시설 역할·실제 구역, 접근권/관측 범위·입장/이용 조건",
+        "knowledgeBoundary": "Current personally observed place/entry/service/environment. No hidden stock, future event or personal-data oracle.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "PLC-001",
+          "PLC-002",
+          "PLC-004",
+          "PLC-005",
+          "PLC-006",
+          "PLC-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "L.shelter",
+        "workspace": "L",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "현재 실제 기능·자리·점유·권리와 알려진 분산 거점·남겨진 자산",
+        "knowledgeBoundary": "Current personally observed place/entry/service/environment. No hidden stock, future event or personal-data oracle.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "SHLT-001",
+          "SHLT-002",
+          "SHLT-003",
+          "SHLT-004",
+          "SHLT-005",
+          "SHLT-006",
+          "SHLT-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "L.service",
+        "workspace": "L",
+        "disposition": "selected_limited",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 알려진 기능별 운영·의존 설비·유한 원천/사용권·이전 결과",
+        "knowledgeBoundary": "Current personally observed place/entry/service/environment. No hidden stock, future event or personal-data oracle.",
+        "selectedLimit": "Only exact W/G/R/C services in selected source and capacity contract.",
+        "sourceRequirementIds": [
+          "SVC-001",
+          "SVC-002",
+          "SVC-003",
+          "SVC-004",
+          "SVC-005",
+          "SVC-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "L.environment",
+        "workspace": "L",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지역/계절/현재 관측, 실내외·조명, 실제 알려진 독립 원인 및 제한",
+        "knowledgeBoundary": "Current personally observed place/entry/service/environment. No hidden stock, future event or personal-data oracle.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ENV-001",
+          "ENV-003",
+          "ENV-004",
+          "ENV-006",
+          "HAZ-001",
+          "HAZ-002",
+          "HAZ-003",
+          "HAZ-006",
+          "HAZ-008"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "L.opportunity",
+        "workspace": "L",
+        "disposition": "held",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "현재 알려진 계절/접근과 유한 기회, 실제 발견 여부",
+        "knowledgeBoundary": "Current personally observed place/entry/service/environment. No hidden stock, future event or personal-data oracle.",
+        "selectedLimit": "Nature gathering not selected.",
+        "sourceRequirementIds": [
+          "NAT-002",
+          "NAT-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "M.map",
+        "workspace": "M",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 위치와 선택 목적지, 미발견·마지막 관측·간접 보고·확인된 부재, 알려진 연결/지원 경계",
+        "knowledgeBoundary": "Public licensed base geometry plus personally known topology, observed blockage and attributed reports. Zoom creates no knowledge.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "MAP-002",
+          "MAP-003",
+          "MAP-004",
+          "MAP-005",
+          "MAP-006",
+          "MAP-008",
+          "PLC-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "M.route",
+        "workspace": "M",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "알려진 경로/차단/지원 범위, 예상 시간·하중·환경·차량/동행 조건",
+        "knowledgeBoundary": "Public licensed base geometry plus personally known topology, observed blockage and attributed reports. Zoom creates no knowledge.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "MAP-009",
+          "MOV-001",
+          "MOV-002",
+          "MOV-003",
+          "MOV-007",
+          "MOV-008",
+          "ENV-002"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "M.travel",
+        "workspace": "M",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 현재 위치·진척/기지출/동력 소모·관측 중단/남은 비용",
+        "knowledgeBoundary": "Public licensed base geometry plus personally known topology, observed blockage and attributed reports. Zoom creates no knowledge.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "LOAD-006",
+          "MOV-004",
+          "MOV-005",
+          "VEH-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "M.vehicle",
+        "workspace": "M",
+        "disposition": "held",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "정확 개체·접근/사용권·좌석과 화물/질량·동력/부대 기능·실제 탑승 상태",
+        "knowledgeBoundary": "Public licensed base geometry plus personally known topology, observed blockage and attributed reports. Zoom creates no knowledge.",
+        "selectedLimit": "Vehicle execution not selected.",
+        "sourceRequirementIds": [
+          "VEH-001",
+          "VEH-002",
+          "VEH-003",
+          "VEH-005",
+          "VEH-006",
+          "VEH-009",
+          "VEH-010"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "K.state",
+        "workspace": "K",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "H의 현재 공개 자기 상태 요약을 상세로 연결; 실제 섭취/충족·남은 필요",
+        "knowledgeBoundary": "Own actual needs/functions/health and supported subjective evidence only; no other actors physiology.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "NEED-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "K.ability",
+        "workspace": "K",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "현재 인물의 생활 배경/명시 숙련·과제 적합성/부담",
+        "knowledgeBoundary": "Own actual needs/functions/health and supported subjective evidence only; no other actors physiology.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "CHAR-002"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "K.health",
+        "workspace": "K",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 알려진 건강/기능/증상 이력, 노출/물품 사용과 결과, 필요한 지원",
+        "knowledgeBoundary": "Own actual needs/functions/health and supported subjective evidence only; no other actors physiology.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "HLTH-001",
+          "HLTH-002",
+          "HLTH-003",
+          "HLTH-004",
+          "HLTH-005",
+          "HLTH-006",
+          "HLTH-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "K.rest",
+        "workspace": "K",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "현재 활동 부담과 누적 수면 필요, 자리/환경·실제 착용/사용 조건",
+        "knowledgeBoundary": "Own actual needs/functions/health and supported subjective evidence only; no other actors physiology.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "NEED-005",
+          "NEED-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "K.psych",
+        "workspace": "K",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "현재 허용된 비진단적 단서·변화와 객관 사실/주관 해석의 구분",
+        "knowledgeBoundary": "Own actual needs/functions/health and supported subjective evidence only; no other actors physiology.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "PSY-001",
+          "PSY-002",
+          "PSY-005",
+          "PSY-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.detail",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "정확 정의/구성/개체, 실제 양·상태·위치·권리·관측/평가 범위",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "HAZ-004",
+          "ITEM-001",
+          "ITEM-003",
+          "ITEM-004",
+          "ITEM-005"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.grid",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "외부 점유·내부 용량·조상 한도, 실제 위치/부착·착용·질량과 현재 초과",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "LOAD-001",
+          "LOAD-002",
+          "LOAD-004",
+          "INV-001",
+          "INV-002",
+          "INV-003",
+          "INV-004",
+          "INV-005",
+          "INV-006",
+          "INV-009",
+          "ACC-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.transfer",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 접근 원천/목적지·대상/자유량/예약/권리 및 용량",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "LOAD-005",
+          "MOVE-001",
+          "MOVE-002",
+          "MOVE-003",
+          "MOVE-004",
+          "MOVE-005",
+          "MOVE-006",
+          "MOVE-008"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.food",
+        "workspace": "I",
+        "disposition": "selected_limited",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 양·외피/용기·출처/품질·보관 시각·목적별 제한",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Partial consumption and exact pour only; cooking/water treatment held.",
+        "sourceRequirementIds": [
+          "FOOD-001",
+          "FOOD-002",
+          "FOOD-004",
+          "FOOD-005",
+          "FOOD-008"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.wear",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 착용·보유/겹침·적합성·젖음/손상 및 알려진 사회 맥락",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ITEM-007",
+          "WEAR-001",
+          "WEAR-002",
+          "WEAR-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.energy",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "정확 기기/원천·현재 연결·잔량/정적 용량·모드와 알려진 조건",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "POWER-001",
+          "POWER-002",
+          "POWER-003",
+          "POWER-004",
+          "POWER-005",
+          "POWER-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.purpose",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 기능·필요 도구/대상·원래 가치와 역할 양립/유한 입력",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ITEM-006",
+          "USE-002",
+          "USE-003",
+          "USE-004",
+          "REP-001",
+          "REP-002",
+          "REP-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.maintenance",
+        "workspace": "I",
+        "disposition": "held",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "정확 손상/외부 공급·목표 기능·부품/호환·예약/자유량·작업 조건",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Repair/recharge not selected. Cell replacement belongs to I.energy.",
+        "sourceRequirementIds": [
+          "MAINT-001",
+          "MAINT-002",
+          "MAINT-003",
+          "MAINT-004",
+          "MAINT-005",
+          "MAINT-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.salvage",
+        "workspace": "I",
+        "disposition": "held",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "정확 원천·구성/내용물·지원 출력/남는 기능·실제 점유",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Repurposing/salvage not selected.",
+        "sourceRequirementIds": [
+          "SALV-001",
+          "SALV-002",
+          "SALV-003",
+          "SALV-004",
+          "SALV-005",
+          "SALV-006",
+          "SALV-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.care",
+        "workspace": "I",
+        "disposition": "held",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "세트 외피와 실제 하위 구성/개별 양 및 조건",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Routine hygiene/clinical kit operations not selected.",
+        "sourceRequirementIds": [
+          "CAREITEM-001"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "I.media",
+        "workspace": "I",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "물리 매체의 실제 위치·권리/내용 접근, 기존 개인 지식과 분리",
+        "knowledgeBoundary": "Own/actually observed exact bodies, lots, placements, rights and device states; never enumerate hidden-container contents.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "MEDIA-001"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "N.device",
+        "workspace": "N",
+        "disposition": "selected_limited",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 매체의 기능/망·전원/출력·청취 조건과 현재 정책",
+        "knowledgeBoundary": "Own received fragments, recorded messages and actually observed devices. Source claims stay attributed; channel loss has no omniscient diagnosis.",
+        "selectedLimit": "Radio set/listen/off and cell replacement only; phone/SMS/web/seek/automation held.",
+        "sourceRequirementIds": [
+          "POWER-007",
+          "COM-001",
+          "COM-002",
+          "COM-003",
+          "COM-004",
+          "COM-005",
+          "COM-006",
+          "COM-009",
+          "COM-010"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "N.report",
+        "workspace": "N",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 받은 조각/출처·원관측/송신/수신 시각·범위/정정·미확인",
+        "knowledgeBoundary": "Own received fragments, recorded messages and actually observed devices. Source claims stay attributed; channel loss has no omniscient diagnosis.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ENV-005",
+          "COM-007",
+          "COM-008",
+          "INF-001",
+          "INF-002",
+          "INF-003",
+          "INF-004",
+          "INF-006",
+          "INF-009",
+          "INF-011",
+          "INF-012"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "N.compare",
+        "workspace": "N",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "알려진 같은/독립 원천, 시점/대상·상충/중복과 중요 변화",
+        "knowledgeBoundary": "Own received fragments, recorded messages and actually observed devices. Source claims stay attributed; channel loss has no omniscient diagnosis.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "INF-005",
+          "INF-008",
+          "INF-014"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "N.history",
+        "workspace": "N",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "수신·수면 중 관측 공백, 정보에 근거한 후속 실제 결과",
+        "knowledgeBoundary": "Own received fragments, recorded messages and actually observed devices. Source claims stay attributed; channel loss has no omniscient diagnosis.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "NEED-006",
+          "INF-010"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "C.people",
+        "workspace": "C",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "가구/소속/실제 알려진 위치·표현된 의향/필요, 약속/실제 수행·관계 변화",
+        "knowledgeBoundary": "Actual known identity/contact, attributed statements, agreement status and own relation evidence. No hidden motives, private NPC state or full inventory.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "COMP-001",
+          "COMP-002",
+          "COMP-003",
+          "COMP-004",
+          "COMP-005",
+          "COMP-006",
+          "CARE-008",
+          "NPC-001",
+          "NPC-003",
+          "NPC-004",
+          "NPC-005"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "C.care",
+        "workspace": "C",
+        "disposition": "selected_limited",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 알려진 개인 필요·역할/의사·기회비용·실제 지원/인계 상태",
+        "knowledgeBoundary": "Actual known identity/contact, attributed statements, agreement status and own relation evidence. No hidden motives, private NPC state or full inventory.",
+        "selectedLimit": "Only selected nonclinical review.assist; no clinical intervention, child/animal simulation.",
+        "sourceRequirementIds": [
+          "CARE-001",
+          "CARE-002",
+          "CARE-003",
+          "CARE-004",
+          "CARE-005",
+          "CARE-006",
+          "CARE-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "C.society",
+        "workspace": "C",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "알려진 주장·실제 통제/지원·소속/권리·협의·변화",
+        "knowledgeBoundary": "Actual known identity/contact, attributed statements, agreement status and own relation evidence. No hidden motives, private NPC state or full inventory.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "SOC-001",
+          "SOC-002",
+          "SOC-003",
+          "SOC-004",
+          "SOC-005",
+          "SOC-006",
+          "SOC-007",
+          "SOC-008",
+          "SOC-009"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "C.contact",
+        "workspace": "C",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 상대/채널/유효 조건·알려진 발화/제안과 권위 결과",
+        "knowledgeBoundary": "Actual known identity/contact, attributed statements, agreement status and own relation evidence. No hidden motives, private NPC state or full inventory.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "DLG-002",
+          "DLG-003",
+          "DLG-004",
+          "DLG-005",
+          "DLG-006",
+          "DLG-008",
+          "DLG-010"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "C.trade",
+        "workspace": "C",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "공개 제안·실제 선택 물품/양·지급 수단/권리·수납/만료, 실제 인계 상태",
+        "knowledgeBoundary": "Actual known identity/contact, attributed statements, agreement status and own relation evidence. No hidden motives, private NPC state or full inventory.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "TRD-002",
+          "TRD-003",
+          "TRD-004",
+          "TRD-005",
+          "TRD-006",
+          "TRD-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "W.end",
+        "workspace": "W",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 종료 유형·확정 기록 및 당시 지식/기지출·미완료",
+        "knowledgeBoundary": "Current just-ended accessible review only. Show actual chronology/own visible evidence and authorized profile result; closure removes access.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "END-002",
+          "END-004"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "W.debrief",
+        "workspace": "W",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "확정 원인/미확인·당시 관측과 이후 허용 근거·선택적 자료",
+        "knowledgeBoundary": "Current just-ended accessible review only. Show actual chronology/own visible evidence and authorized profile result; closure removes access.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "END-005"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "W.profile",
+        "workspace": "W",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 승인 지급/해금 자격과 현재 지원 모드·작중 자산 분리",
+        "knowledgeBoundary": "Current just-ended accessible review only. Show actual chronology/own visible evidence and authorized profile result; closure removes access.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "END-007",
+          "END-008"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "W.retry",
+        "workspace": "W",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지원되는 재도전 조건 및 독립 새 회차 의미",
+        "knowledgeBoundary": "Current just-ended accessible review only. Show actual chronology/own visible evidence and authorized profile result; closure removes access.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "END-009"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "X.settings",
+        "workspace": "X",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지원 입력/표현/음량·자막·민감 표현/동작 감소·숙고 범위",
+        "knowledgeBoundary": "Local settings, allowed active-save/recovery status and redacted support data; no arbitrary filesystem path, SQL or previous-run browsing.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ONB-002",
+          "SET-001",
+          "SET-002",
+          "SET-003",
+          "SET-004",
+          "SET-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "X.save",
+        "workspace": "X",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지원되는 확정 저장 상태, 초안 복원 범위와 지원 여부",
+        "knowledgeBoundary": "Local settings, allowed active-save/recovery status and redacted support data; no arbitrary filesystem path, SQL or previous-run browsing.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "SAVE-001"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "X.permissions",
+        "workspace": "X",
+        "disposition": "held",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 권한 목적/지원·최소 정보 및 대안",
+        "knowledgeBoundary": "Local settings, allowed active-save/recovery status and redacted support data; no arbitrary filesystem path, SQL or previous-run browsing.",
+        "selectedLimit": "No runtime GPS, microphone or network permission feature selected; use ordinary local app file dialog only where specified.",
+        "sourceRequirementIds": [
+          "DATA-001"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "X.support",
+        "workspace": "X",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 선정 지리 출처/판본·지원 경계/가상 상태의 차이",
+        "knowledgeBoundary": "Local settings, allowed active-save/recovery status and redacted support data; no arbitrary filesystem path, SQL or previous-run browsing.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "DATA-005"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "H.status",
+        "workspace": "H",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "작중 시각·현재 자기 상태·수분/허기·활동/수면 필요·부담 중 관련 의미",
+        "knowledgeBoundary": "Projection of currently permitted workspace facts only; no new observation, score or universal condition gauge.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "TIME-001",
+          "CHAR-001",
+          "NEED-001",
+          "NEED-002",
+          "NEED-004",
+          "LOAD-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "H.goal",
+        "workspace": "H",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "생존 및 공개 선택적 목표/지원되는 마감의 구분",
+        "knowledgeBoundary": "Projection of currently permitted workspace facts only; no new observation, score or universal condition gauge.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "END-001"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "A.intent",
+        "workspace": "A",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "지원 후보·정확 목적/대상·알려진 전제/시간/비용·미확인",
+        "knowledgeBoundary": "Own exact draft/admitted progress/result only; no private resolution table, unrevealed chance or future guaranteed effect.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ACT-001",
+          "ACT-002",
+          "ACT-003",
+          "ACT-004",
+          "TIME-002"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "A.progress",
+        "workspace": "A",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "실제 요청/경과·기지출/부분 효과·알려진 중단 및 남은 예상",
+        "knowledgeBoundary": "Own exact draft/admitted progress/result only; no private resolution table, unrevealed chance or future guaranteed effect.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ACT-007",
+          "TIME-003",
+          "TIME-004",
+          "ERR-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "A.receipt",
+        "workspace": "A",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "수락/거절/처리·완료/실패/부분/중단·실제 비용 및 잔여",
+        "knowledgeBoundary": "Own exact draft/admitted progress/result only; no private resolution table, unrevealed chance or future guaranteed effect.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ACT-005",
+          "ACT-006",
+          "NAV-004"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "T.nav",
+        "workspace": "T",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "현재 목적/대상·초안/실제 진행 및 접근 가능한 작업공간",
+        "knowledgeBoundary": "Navigation/comparison/help/attributed expression from already permitted facts; no time, RNG or world mutation.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "NAV-001",
+          "NAV-002"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "T.compare",
+        "workspace": "T",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "같은 개인 공개 정보·원천/대상/시점과 현재 선택 문맥",
+        "knowledgeBoundary": "Navigation/comparison/help/attributed expression from already permitted facts; no time, RNG or world mutation.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "NAV-003"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "T.help",
+        "workspace": "T",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "가상 범위/목표·준비의 독립 제약·현재 조작 도움",
+        "knowledgeBoundary": "Navigation/comparison/help/attributed expression from already permitted facts; no time, RNG or world mutation.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ONB-001",
+          "ONB-003",
+          "ONB-004",
+          "ONB-006"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "T.expression",
+        "workspace": "T",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "같은 사실/비용·주관 해석의 구분, 일관된 단위/명칭",
+        "knowledgeBoundary": "Navigation/comparison/help/attributed expression from already permitted facts; no time, RNG or world mutation.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "EXP-003",
+          "EXP-007"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "F.recovery",
+        "workspace": "F",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "접수 거절/실제 실패/기술 불확실성·저장/접촉 오류와 실제 확정 결과",
+        "knowledgeBoundary": "Distinguish technical failure/rejection/actual interruption and destructive metadata confirmation; no refund or gameplay retry by UI dismissal.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "ACT-008",
+          "SAVE-002",
+          "DLG-011",
+          "ERR-001",
+          "ERR-003",
+          "ERR-005"
+        ],
+        "hiddenPlaceholderAllowed": false
+      },
+      {
+        "id": "F.confirm",
+        "workspace": "F",
+        "disposition": "selected",
+        "rowSchema": "#/jsonSchemas/$defs/publicRow",
+        "sourceMeaning": "정확 대상·예상 상실/조건·실제 확정 의미",
+        "knowledgeBoundary": "Distinguish technical failure/rejection/actual interruption and destructive metadata confirmation; no refund or gameplay retry by UI dismissal.",
+        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "sourceRequirementIds": [
+          "END-003",
+          "ERR-002"
+        ],
+        "hiddenPlaceholderAllowed": false
+      }
+    ],
+    "publishedViewRevision": "Safe integer counter per actor/session. Increment only if a permitted projection changes; hidden-only state changes neither revision, status, row counts, candidate availability nor invalidation timing based on hidden events. viewNow is the already-known committed game time.",
+    "pagination": "At most128 rows plus64 public candidates per page and1MiB envelope. Stable order workspace/component/stable public row ID. Cursor pins actor/session/viewRev/workspace and last emitted row; no private DB/global revision/hash. Expired permitted snapshot returns VIEW_REFRESH_REQUIRED and no partial page.",
+    "candidateEligibility": "requestable means public-known prerequisites allow a request, never that hidden physical truth guarantees success. Buttons/errors/disabled states cannot reveal another actor inventory, conditions, intended action or service source truth.",
+    "knownRefs": "Issued from permitted known evidence, stable static public refs or explicitly authorized own state. A lexically valid guessed ID is not authority. Missing and unauthorized refs have the same bounded response.",
+    "sourceData": "Permitted observations/receipts retain observedAt and receivedAt separately. A report may cite a claimed source only as a reported claim; no authoritative hidden origin enrichment.",
+    "rowRendering": "Text-only labels/values, integer units, stable IDs. Known geometry uses E7 coordinate integers and bounded arrays; renderer may project it with Leaflet without remote tiles/API. No real-time geolocation.",
+    "phaseAccess": "W only for the current just-ended accessible review. Closing/leaving/new-start ends access; E.profile exposes minimal entitlement only. Technical retention is not UI access.",
+    "settingsAndRecovery": "Desktop main owns metadata DTOs in product-runtime-and-packaging-contract; SQL/save/recovery semantics in product-storage-and-recovery-contract. A renderer never receives filesystem handles, SQLite contents or unrestricted invoke.",
+    "serviceOffers": "L.service/C.trade publishes a typed service_offer only from an already committed personally received offer or authorized initial service evidence. The opaque offerRef binds a fixed configuration/unit/provider/ordered actual finite source references and conditions in the authority store. Public rows disclose offered terms, never unseen remaining stock or source body lists. A view query never mints/reserves an offer. Expiry only follows its known stated time or actually received withdrawal; hidden source depletion cannot mark the public offer unavailable before an actual attempt/observation."
+  },
+  "phaseContract": {
+    "P0": "Public schema/request/revision and own-known evidence admission; replay exact duplicate first.",
+    "P1": "Charge actual preceding interval once for all real participants.",
+    "P2": "Apply selected actual events.",
+    "P3": "Current eligibility/terminal/interruption.",
+    "P4": "Execute actual supported step/observation and atomic candidate outcome.",
+    "P5": "Only personally received/observed eligible information to individual private draft.",
+    "P6": "At most one next proposal from own draft; never execute a new action at P4 retroactively.",
+    "P7": "Commit world/evidence/relations/failure basis/receipts/queue atomically. Terminal blocks P5/P6/future work according to selected terminal rules."
+  },
+  "failureAndRetry": {
+    "transport": "No receipt known -> getReceipt same original requestId after reconnect. Do not fabricate failed gameplay or resend under new ID.",
+    "fingerprintMismatch": "Same requestId with changed semantic body is REQUEST_ID_CONFLICT; no new action.",
+    "partialActualCost": "Rollback discards only uncommitted draft; prior actual interval cost remains committed and is never refunded by UI/error/retry.",
+    "storageFailure": "No success ack before required durability/sidecar barrier. Main enters recovery-required state, retains unsent draft and does not permit a second writer.",
+    "terminal": "No queued follow-up/auto-retry after terminal; review-only permitted route.",
+    "restart": "New engineEpoch invalidates transport/session handles, then validated saved run rebinds; world request IDs/receipts remain durable."
+  },
+  "implementationAcceptance": [
+    "One authenticated P session cannot send actorId or read another actor/closed-run receipt.",
+    "26 purpose payloads and20 dialogue variants accept canonical valid examples and reject unknown properties, wrong versions, unsafe/fractional numbers, recursive plans and unselected seek.",
+    "Pair of worlds differing only in hidden facts produce identical permitted rows, candidates, errors, cursors and invalidation for the same actor observations.",
+    "Actual partial radio reception, charge exhaustion and explicit off preserve actual costs without restoring unrevealed source text.",
+    "Same action request after transport loss or restart returns the same durable receipt/outcome with no additional time/resource/RNG.",
+    "Preparation query cannot instantiate actors/assets; only accepted start creates one of16 bases plus a valid finite cart.",
+    "Closing a current terminal review blocks its W route and keeps only the authorized profile entitlement projection.",
+    "All10 workspaces and4 shared responsibilities navigate the same committed run on both target OS with keyboard, Korean input and text/mute alternatives.",
+    "Known service offers discriminate exact500mL/2L/food bodies; identical service+quantity with another offer cannot silently substitute or revive finite stock.",
+    "Device observed revision changes only with the actor's permitted committed device observation, and always arrives in the typed device_state projection.",
+    "Pause/resume/cancel preserve partial cost/progress and original opportunity identity; listening stop leaves actual radio power unchanged, and shared conflict cannot be escaped by a control request."
+  ],
+  "verification": {
+    "status": "passed_schema_and_selection_audit_not_product_execution",
+    "checksPassed": 150,
+    "auditScript": "experiments/product-command-contract-audit.py",
+    "auditScriptSha256": "c64acd3b97534ea32c46ea27cf476633f40dba2b9eced86aff6602ae452f0867",
+    "report": "docs/research-data/product-command-contract-audit-2026-12-08.json",
+    "actualProductApiCalls": 0,
+    "productViewsRendered": 0,
+    "actualGameRuns": 0,
+    "noEngineImplementation": true,
+    "scope": "Strict local JSON Schema admission, exact26/20/63 source mapping and public DTO shape. Semantic guards/hidden-state noninterference/IPC delivery still require implementation and actual integration tests."
+  },
+  "jobControl": {
+    "scope": "Existing first-release partial-action interruption contract in TDD290 §28. Purpose count remains26.",
+    "idempotency": "runId+trusted actorId+requestId; SHA256(UTF8(SG-JOB-CONTROL-1 followed by exactly one LF byte0x0A)||SG-CJSON-1({runId,actorId,targetRequestId,operation,viewNow,viewRev})). Same ID/different fingerprint returns REQUEST_ID_CONFLICT without effect.",
+    "target": "One same-run same-actor original request of kind intent with its actual Job. A control cannot target itself, another control, another actor, a future/terminal/deleted job or a different opportunity.",
+    "pause": "Quiesce at next permitted completed one-minute boundary; commit incurred P1 costs and completed step effects once. Keep original job/progress/exact references/reservation policy. Display paused control result without declaring original job completed. Already-paused same target is a bounded no-op; a new requestId does not renew evidence.",
+    "resume": "Only a paused existing Job; revalidate exact current personally known evidence plus actual physical eligibility at their original phases. Continue unspent remainder/next explicit step under the same opportunity identity. No implicit setting/cell/route/item substitution, duplicate input, renewed random draw or hidden retry. Rest/sleep resume pays the existing one-minute position-entry rule when required.",
+    "cancel": "At a permitted boundary commit prior actual costs and irreversible effects, end the remaining original job, release only reservations the original contract says to release, retain exact source/partial output/failure basis. No automatic return of used stock, restoration of charge or gift reclaim.",
+    "listening": "Pause/cancel stops future attended reception; it does not switch the physical radio off. Off is a subsequent explicit review.radio off1minute whose preceding actual powered interval is charged. A suspended world has no wall-time drain.",
+    "sharedConflict": "The authored two-person three-minute conflict cannot be escaped or rerolled by UI pause/cancel. A draft can be dismissed before admission. During the committed shared stage only the already-authored eligible resist/withdraw/counterpurpose and actual interruption/terminal rules apply; unsupported control returns the same own-known JOB_CONTROL_UNAVAILABLE meaning without changing either actor.",
+    "engineBoundary": "The coordinator yields after each P7. If a control arrives during an indivisible commit it is accepted only at the next safe admission point; transport BUSY is not a gameplay failure. Once terminal is committed, no resume/queued control advances the run.",
+    "receiptMeaning": "controlJobOutput.receipt is the control operation receipt. Its completed status means the requested lifecycle transition committed; getReceipt(targetRequestId) continues to expose the original action status separately."
+  },
+  "independentReview": {
+    "scope": "Existing26-purpose and public DTO semantic closure, not product runtime",
+    "findingsClosed": [
+      "exact service offer target",
+      "personally observed device revision publication",
+      "explicit current-job lifecycle control",
+      "consistent claim certainty"
+    ],
+    "remainingMaterialGapFoundInThisReview": false,
+    "runtimeExecuted": false
+  }
+}

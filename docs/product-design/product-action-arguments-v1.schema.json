@@ -1,0 +1,2806 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://servive.invalid/design/product-action-arguments-v1.schema.json",
+  "title": "Selected first-release purpose arguments, version 1",
+  "$comment": "Design artifact only. No runtime handler is implemented. All objects are closed. Use this file locally with a pinned validator; never fetch the .invalid identifier. References require actor-scoped admission independently of lexical schema validation.",
+  "$defs": {
+    "knownRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 192,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/#-]*$"
+    },
+    "positiveQuantity": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "unit": {
+      "type": "string",
+      "enum": [
+        "body",
+        "mL",
+        "g"
+      ]
+    },
+    "mention": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "known"
+            },
+            "ref": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "kind",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unverified_text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            }
+          },
+          "required": [
+            "kind",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "certainty": {
+      "type": "string",
+      "enum": [
+        "certain",
+        "probable",
+        "uncertain",
+        "unknown"
+      ]
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "topic": {
+          "$ref": "#/$defs/mention"
+        },
+        "certainty": {
+          "$ref": "#/$defs/certainty"
+        },
+        "quantity": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "unit": {
+              "$ref": "#/$defs/unit"
+            }
+          },
+          "required": [
+            "value",
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "text",
+        "topic",
+        "certainty"
+      ],
+      "additionalProperties": false
+    },
+    "question": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "topic": {
+          "$ref": "#/$defs/mention"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "socialContent": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "apology",
+            "thanks",
+            "small_talk"
+          ]
+        },
+        "negated": {
+          "type": "boolean"
+        },
+        "counterfactual": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "text",
+        "scope",
+        "negated",
+        "counterfactual"
+      ],
+      "additionalProperties": false
+    },
+    "disclosureScope": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "$ref": "#/$defs/mention"
+        },
+        "disclosedFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 16
+        },
+        "withheldFields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 0,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "topic",
+        "disclosedFields",
+        "withheldFields"
+      ],
+      "additionalProperties": false
+    },
+    "timeConstraint": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "game_minute"
+            },
+            "minute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80640
+            },
+            "originalText": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "kind",
+            "minute",
+            "originalText"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "unresolved_phrase"
+            },
+            "originalText": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "anchorMinute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80640
+            }
+          },
+          "required": [
+            "kind",
+            "originalText",
+            "anchorMinute"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "conditionAtom": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "known_evidence"
+            },
+            "evidence": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "present": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "kind",
+            "evidence",
+            "present"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "proposal_accepted"
+            },
+            "proposal": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "kind",
+            "proposal"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "by_game_minute"
+            },
+            "minute": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 80640
+            }
+          },
+          "required": [
+            "kind",
+            "minute"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "allOf": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/conditionAtom"
+          },
+          "minItems": 1,
+          "maxItems": 8
+        },
+        "originalText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "allOf",
+        "originalText"
+      ],
+      "additionalProperties": false
+    },
+    "term": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "transfer"
+            },
+            "performer": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "beneficiary": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "item": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "unit": {
+              "$ref": "#/$defs/unit"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "kind",
+            "performer",
+            "beneficiary",
+            "item",
+            "quantity",
+            "unit"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "assist"
+            },
+            "performer": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "beneficiary": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "task": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "resource": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "kind",
+            "performer",
+            "beneficiary",
+            "task",
+            "resource"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "travel"
+            },
+            "performer": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "beneficiary": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "edge": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "kind",
+            "performer",
+            "beneficiary",
+            "edge",
+            "destination"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "disclose"
+            },
+            "performer": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "beneficiary": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "topic": {
+              "$ref": "#/$defs/mention"
+            },
+            "requestedField": {
+              "type": "string",
+              "enum": [
+                "content",
+                "provenance",
+                "time",
+                "location",
+                "quantity",
+                "access",
+                "proposal_decision"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "performer",
+            "beneficiary",
+            "topic",
+            "requestedField"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/term"
+      },
+      "minItems": 1,
+      "maxItems": 8
+    },
+    "openProposalTerms": {
+      "type": "object",
+      "properties": {
+        "participants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/knownRef"
+          },
+          "minItems": 2,
+          "maxItems": 25,
+          "uniqueItems": true
+        },
+        "destination": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/mention"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/timeConstraint"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "participants",
+        "destination",
+        "start"
+      ],
+      "additionalProperties": false
+    },
+    "threatContent": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "expression": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "authored_implicit"
+          ]
+        },
+        "authoredTemplateRef": {
+          "$ref": "#/$defs/knownRef"
+        }
+      },
+      "required": [
+        "text",
+        "expression"
+      ],
+      "additionalProperties": false
+    },
+    "semanticQualifier": {
+      "type": "string",
+      "enum": [
+        "request",
+        "offer",
+        "report",
+        "warn",
+        "correct",
+        "clarify",
+        "explain",
+        "remember",
+        "complete",
+        "accompany",
+        "protect",
+        "dispute"
+      ]
+    },
+    "speech_request_item": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "request_item"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "item_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "unit": {
+              "$ref": "#/$defs/unit"
+            },
+            "condition": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "required": [
+            "item_ref",
+            "quantity",
+            "unit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_propose_trade": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "propose_trade"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "offer_terms": {
+              "$ref": "#/$defs/terms"
+            },
+            "receive_terms": {
+              "$ref": "#/$defs/terms"
+            },
+            "condition": {
+              "$ref": "#/$defs/condition"
+            },
+            "time_constraint": {
+              "$ref": "#/$defs/timeConstraint"
+            }
+          },
+          "required": [
+            "offer_terms",
+            "receive_terms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_withdraw_proposal": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "withdraw_proposal"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "proposal_ref": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "proposal_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_propose_promise": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "propose_promise"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "obligation_terms": {
+              "$ref": "#/$defs/terms"
+            },
+            "condition": {
+              "$ref": "#/$defs/condition"
+            },
+            "time_constraint": {
+              "$ref": "#/$defs/timeConstraint"
+            }
+          },
+          "required": [
+            "obligation_terms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_ask_information": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "ask_information"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "question": {
+              "$ref": "#/$defs/question"
+            },
+            "topic_ref": {
+              "$ref": "#/$defs/mention"
+            },
+            "requested_field": {
+              "type": "string",
+              "enum": [
+                "content",
+                "provenance",
+                "time",
+                "location",
+                "quantity",
+                "access",
+                "proposal_decision"
+              ]
+            },
+            "evidence_request": {
+              "$ref": "#/$defs/question"
+            },
+            "related_ref": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "question"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "requested_field": {
+                    "const": "proposal_decision"
+                  }
+                },
+                "required": [
+                  "requested_field"
+                ]
+              },
+              "then": {
+                "required": [
+                  "related_ref"
+                ],
+                "properties": {
+                  "related_ref": {
+                    "$ref": "#/$defs/knownRef"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_share_claim": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "share_claim"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "claim": {
+              "$ref": "#/$defs/claim"
+            },
+            "claimed_source": {
+              "$ref": "#/$defs/mention"
+            },
+            "evidence_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "certainty": {
+              "$ref": "#/$defs/certainty"
+            },
+            "disclosure_scope": {
+              "$ref": "#/$defs/disclosureScope"
+            },
+            "declared_deception": {
+              "type": "string",
+              "enum": [
+                "intentional",
+                "none",
+                "unknown"
+              ]
+            },
+            "purpose": {
+              "$ref": "#/$defs/semanticQualifier"
+            }
+          },
+          "required": [
+            "claim"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "certain"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "certain"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "probable"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "probable"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "uncertain"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "uncertain"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "unknown"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_share_correction": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "share_correction"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "prior_claim_ref": {
+              "$ref": "#/$defs/mention"
+            },
+            "correction_claim": {
+              "$ref": "#/$defs/claim"
+            },
+            "claimed_source": {
+              "$ref": "#/$defs/mention"
+            },
+            "certainty": {
+              "$ref": "#/$defs/certainty"
+            }
+          },
+          "required": [
+            "prior_claim_ref",
+            "correction_claim"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "certain"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "correction_claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "certain"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "probable"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "correction_claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "probable"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "uncertain"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "correction_claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "uncertain"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "certainty": {
+                    "const": "unknown"
+                  }
+                },
+                "required": [
+                  "certainty"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "correction_claim": {
+                    "type": "object",
+                    "properties": {
+                      "certainty": {
+                        "const": "unknown"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_apologize": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "apologize"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "social_content": {
+              "$ref": "#/$defs/socialContent"
+            },
+            "event_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "memory_mention": {
+              "$ref": "#/$defs/mention"
+            }
+          },
+          "required": [
+            "social_content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_reference_memory": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "reference_memory"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "memory_mention": {
+              "$ref": "#/$defs/mention"
+            },
+            "event_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "purpose": {
+              "$ref": "#/$defs/semanticQualifier"
+            }
+          },
+          "required": [
+            "memory_mention"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_explain_past_action": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "explain_past_action"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "explanation_claim": {
+              "$ref": "#/$defs/claim"
+            },
+            "event_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "commitment_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "declared_deception": {
+              "type": "string",
+              "enum": [
+                "intentional",
+                "none",
+                "unknown"
+              ]
+            }
+          },
+          "required": [
+            "explanation_claim"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_propose_companionship": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "propose_companionship"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "companionship_terms": {
+              "$ref": "#/$defs/openProposalTerms"
+            },
+            "destination_mention": {
+              "$ref": "#/$defs/mention"
+            },
+            "time_constraint": {
+              "$ref": "#/$defs/timeConstraint"
+            }
+          },
+          "required": [
+            "companionship_terms"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_small_talk": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "small_talk"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "social_content": {
+              "$ref": "#/$defs/socialContent"
+            },
+            "topic_mention": {
+              "$ref": "#/$defs/mention"
+            }
+          },
+          "required": [
+            "social_content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_request_completion": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "request_completion"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "obligation_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "requested_performer": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "beneficiary": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "requested_scope": {
+              "$ref": "#/$defs/semanticQualifier"
+            },
+            "asserted_status": {
+              "$ref": "#/$defs/claim"
+            },
+            "destination_mention": {
+              "$ref": "#/$defs/mention"
+            }
+          },
+          "required": [
+            "obligation_ref",
+            "requested_performer",
+            "beneficiary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_ask_clarification": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "ask_clarification"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "utterance_ref_or_topic": {
+              "$ref": "#/$defs/mention"
+            },
+            "question": {
+              "$ref": "#/$defs/question"
+            }
+          },
+          "required": [
+            "utterance_ref_or_topic",
+            "question"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_respond_proposal": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "respond_proposal"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "reply_target_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "target_kind": {
+              "type": "string",
+              "enum": [
+                "request",
+                "demand",
+                "proposal",
+                "commitment"
+              ]
+            },
+            "decision": {
+              "type": "string",
+              "enum": [
+                "accept",
+                "refuse",
+                "defer"
+              ]
+            }
+          },
+          "required": [
+            "reply_target_ref",
+            "target_kind",
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_amend_terms": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "amend_terms"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "terms_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "operation": {
+              "type": "string",
+              "enum": [
+                "change",
+                "release"
+              ]
+            },
+            "replacement_terms": {
+              "$ref": "#/$defs/terms"
+            }
+          },
+          "required": [
+            "terms_ref",
+            "operation"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "operation": {
+                    "const": "change"
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              },
+              "then": {
+                "required": [
+                  "replacement_terms"
+                ],
+                "properties": {
+                  "replacement_terms": {
+                    "$ref": "#/$defs/terms"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_refuse_disclosure": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "refuse_disclosure"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "disclosure_scope": {
+              "$ref": "#/$defs/disclosureScope"
+            },
+            "question_ref": {
+              "$ref": "#/$defs/mention"
+            }
+          },
+          "required": [
+            "disclosure_scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_threaten": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "threaten"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "demand": {
+              "$ref": "#/$defs/terms"
+            },
+            "stated_consequence": {
+              "$ref": "#/$defs/threatContent"
+            },
+            "condition": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "required": [
+            "demand",
+            "stated_consequence"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_close_contact": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "close_contact"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "contact_ref": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "contact_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "speech_thank": {
+      "type": "object",
+      "properties": {
+        "other": {
+          "$ref": "#/$defs/knownRef"
+        },
+        "intent": {
+          "const": "thank"
+        },
+        "slots": {
+          "type": "object",
+          "properties": {
+            "social_content": {
+              "$ref": "#/$defs/socialContent"
+            },
+            "event_ref": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "memory_mention": {
+              "$ref": "#/$defs/mention"
+            }
+          },
+          "required": [
+            "social_content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "other",
+        "intent",
+        "slots"
+      ],
+      "additionalProperties": false
+    },
+    "contactArguments": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/speech_request_item"
+        },
+        {
+          "$ref": "#/$defs/speech_propose_trade"
+        },
+        {
+          "$ref": "#/$defs/speech_withdraw_proposal"
+        },
+        {
+          "$ref": "#/$defs/speech_propose_promise"
+        },
+        {
+          "$ref": "#/$defs/speech_ask_information"
+        },
+        {
+          "$ref": "#/$defs/speech_share_claim"
+        },
+        {
+          "$ref": "#/$defs/speech_share_correction"
+        },
+        {
+          "$ref": "#/$defs/speech_apologize"
+        },
+        {
+          "$ref": "#/$defs/speech_reference_memory"
+        },
+        {
+          "$ref": "#/$defs/speech_explain_past_action"
+        },
+        {
+          "$ref": "#/$defs/speech_propose_companionship"
+        },
+        {
+          "$ref": "#/$defs/speech_small_talk"
+        },
+        {
+          "$ref": "#/$defs/speech_request_completion"
+        },
+        {
+          "$ref": "#/$defs/speech_ask_clarification"
+        },
+        {
+          "$ref": "#/$defs/speech_respond_proposal"
+        },
+        {
+          "$ref": "#/$defs/speech_amend_terms"
+        },
+        {
+          "$ref": "#/$defs/speech_refuse_disclosure"
+        },
+        {
+          "$ref": "#/$defs/speech_threaten"
+        },
+        {
+          "$ref": "#/$defs/speech_close_contact"
+        },
+        {
+          "$ref": "#/$defs/speech_thank"
+        }
+      ]
+    },
+    "radioArguments": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "set"
+            },
+            "device": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "channel": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "on": {
+              "type": "boolean"
+            },
+            "knownDeviceRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "mode",
+            "device",
+            "channel",
+            "on",
+            "knownDeviceRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "listen"
+            },
+            "device": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "channel": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "listenMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            },
+            "turnOffAfterPlan": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "mode",
+            "device",
+            "channel",
+            "listenMinutes",
+            "turnOffAfterPlan"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "const": "off"
+            },
+            "device": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "knownDeviceRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "mode",
+            "device",
+            "knownDeviceRevision"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "review.wait": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.wait"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "minutes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.search": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.search"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "zone": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "scope": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "zone",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.walk": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.walk"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "edge": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "edge",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.access_or_return": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.access_or_return"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "enter",
+                "return"
+              ]
+            },
+            "target": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "mode",
+            "target"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.relocate_asset": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.relocate_asset"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "asset": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "asset",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.leave_asset": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.leave_asset"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "asset": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "asset",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.wear_or_remove": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.wear_or_remove"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "asset": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "wear",
+                "remove"
+              ]
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "asset",
+            "mode",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.drink": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.drink"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "lot": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "amountMl": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "lot",
+            "amountMl"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.eat": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.eat"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "lot": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "amountG": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "lot",
+            "amountG"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.pour": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.pour"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "amountMl": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "source",
+            "destination",
+            "amountMl"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.rest": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.rest"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 30
+            }
+          },
+          "required": [
+            "position",
+            "minutes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.sleep": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.sleep"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "position": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 720
+            }
+          },
+          "required": [
+            "position",
+            "minutes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.switch_light": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.switch_light"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "device": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "on": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "device",
+            "on"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.radio": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.radio"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "$ref": "#/$defs/radioArguments"
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.replace_cell": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.replace_cell"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "device": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "cell": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "oldDestination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "device",
+            "cell",
+            "oldDestination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.read_record": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.read_record"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "medium": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "medium"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.contact": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.contact"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "$ref": "#/$defs/contactArguments"
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.handover": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.handover"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "other": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "assetOrLot": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "amount": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "quantity": {
+                      "const": 1
+                    },
+                    "unit": {
+                      "const": "body"
+                    }
+                  },
+                  "required": [
+                    "quantity",
+                    "unit"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "quantity": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 9007199254740991
+                    },
+                    "unit": {
+                      "type": "string",
+                      "enum": [
+                        "mL",
+                        "g"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "quantity",
+                    "unit"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "consent": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "other",
+            "assetOrLot",
+            "amount",
+            "destination",
+            "consent"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.claim_service": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.claim_service"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "quantity": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "offer": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "service",
+            "quantity",
+            "destination",
+            "offer"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.barter": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.barter"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "agreement": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "agreement"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.assist": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.assist"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "other": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "task": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "resource": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "other",
+            "task",
+            "resource"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.travel_together": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.travel_together"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "agreement": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "edge": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "agreement",
+            "edge",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.nonconsensual_transfer": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.nonconsensual_transfer"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "contact": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "target": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "destination": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "contact",
+            "target",
+            "destination"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.resist": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.resist"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "contact": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "opportunity": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "contact",
+            "opportunity"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "review.withdraw": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.withdraw"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "contact": {
+              "$ref": "#/$defs/knownRef"
+            },
+            "exit": {
+              "$ref": "#/$defs/knownRef"
+            }
+          },
+          "required": [
+            "contact",
+            "exit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "nonPlanIntent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/review.wait"
+        },
+        {
+          "$ref": "#/$defs/review.search"
+        },
+        {
+          "$ref": "#/$defs/review.walk"
+        },
+        {
+          "$ref": "#/$defs/review.access_or_return"
+        },
+        {
+          "$ref": "#/$defs/review.relocate_asset"
+        },
+        {
+          "$ref": "#/$defs/review.leave_asset"
+        },
+        {
+          "$ref": "#/$defs/review.wear_or_remove"
+        },
+        {
+          "$ref": "#/$defs/review.drink"
+        },
+        {
+          "$ref": "#/$defs/review.eat"
+        },
+        {
+          "$ref": "#/$defs/review.pour"
+        },
+        {
+          "$ref": "#/$defs/review.rest"
+        },
+        {
+          "$ref": "#/$defs/review.sleep"
+        },
+        {
+          "$ref": "#/$defs/review.switch_light"
+        },
+        {
+          "$ref": "#/$defs/review.radio"
+        },
+        {
+          "$ref": "#/$defs/review.replace_cell"
+        },
+        {
+          "$ref": "#/$defs/review.read_record"
+        },
+        {
+          "$ref": "#/$defs/review.contact"
+        },
+        {
+          "$ref": "#/$defs/review.handover"
+        },
+        {
+          "$ref": "#/$defs/review.claim_service"
+        },
+        {
+          "$ref": "#/$defs/review.barter"
+        },
+        {
+          "$ref": "#/$defs/review.assist"
+        },
+        {
+          "$ref": "#/$defs/review.travel_together"
+        },
+        {
+          "$ref": "#/$defs/review.nonconsensual_transfer"
+        },
+        {
+          "$ref": "#/$defs/review.resist"
+        },
+        {
+          "$ref": "#/$defs/review.withdraw"
+        }
+      ]
+    },
+    "review.plan": {
+      "type": "object",
+      "properties": {
+        "actionId": {
+          "const": "review.plan"
+        },
+        "actionVersion": {
+          "const": 1
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/nonPlanIntent"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "maxChunkMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 60
+            }
+          },
+          "required": [
+            "steps",
+            "maxChunkMinutes"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "actionId",
+        "actionVersion",
+        "args"
+      ],
+      "additionalProperties": false
+    },
+    "intent": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/review.wait"
+        },
+        {
+          "$ref": "#/$defs/review.search"
+        },
+        {
+          "$ref": "#/$defs/review.walk"
+        },
+        {
+          "$ref": "#/$defs/review.access_or_return"
+        },
+        {
+          "$ref": "#/$defs/review.relocate_asset"
+        },
+        {
+          "$ref": "#/$defs/review.leave_asset"
+        },
+        {
+          "$ref": "#/$defs/review.wear_or_remove"
+        },
+        {
+          "$ref": "#/$defs/review.drink"
+        },
+        {
+          "$ref": "#/$defs/review.eat"
+        },
+        {
+          "$ref": "#/$defs/review.pour"
+        },
+        {
+          "$ref": "#/$defs/review.rest"
+        },
+        {
+          "$ref": "#/$defs/review.sleep"
+        },
+        {
+          "$ref": "#/$defs/review.switch_light"
+        },
+        {
+          "$ref": "#/$defs/review.radio"
+        },
+        {
+          "$ref": "#/$defs/review.replace_cell"
+        },
+        {
+          "$ref": "#/$defs/review.read_record"
+        },
+        {
+          "$ref": "#/$defs/review.contact"
+        },
+        {
+          "$ref": "#/$defs/review.handover"
+        },
+        {
+          "$ref": "#/$defs/review.claim_service"
+        },
+        {
+          "$ref": "#/$defs/review.barter"
+        },
+        {
+          "$ref": "#/$defs/review.assist"
+        },
+        {
+          "$ref": "#/$defs/review.travel_together"
+        },
+        {
+          "$ref": "#/$defs/review.nonconsensual_transfer"
+        },
+        {
+          "$ref": "#/$defs/review.resist"
+        },
+        {
+          "$ref": "#/$defs/review.withdraw"
+        },
+        {
+          "$ref": "#/$defs/review.plan"
+        }
+      ]
+    }
+  },
+  "$ref": "#/$defs/intent"
+}

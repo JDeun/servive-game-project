@@ -1,5 +1,9 @@
 # 현행 통합 기술 설계서 (TDD) — 구현 기준선 초안
 
+<!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
+> **현재 제품 기술 설계: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
+<!-- /PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
+
 <!-- DESIGN-COMPLETION-2026-12-08 -->
 > **현재 첫 출시 설계: DESIGN-COMPLETION-2026-12-08.** 사용자의 “남은 부분을 진행해서 기획과 설계를 완성하자” 요청에 따라 첫 출시 범위와 실제 원천·인물·물자·사건·정보의 작성값을 하나로 결속했다. [통합본 §58](300-first-release-scope-selection-proposal.md#58-첫-출시-기획설계-통합본과-완료-기준-2026-12-08)과 [완료 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision 및 이 문서 끝의 최신 절이 적용된다. 아래 이전 RC/H/미승인/자료 미확보 표기는 당시 검토 이력이다. 기존 사용자 결정·정정은 계속 우선하며, 새 설계 선택은 제품 구현·S3 제작·출시를 허가하지 않는다. **U21 유지.**
 
@@ -721,3 +725,35 @@ N08에만 NPC-INITIATIVE-N08-01을 선택한다. 실제 자신의 물/에너지 
 선정 source/정적 값/지역/개인/자산/권리/정보의 명세 ID와 해시를 회차 입력에 pin한다. 무단 시간 만료 삭제는 하지 않는다. 유지 중인 회차의 멱등 근거를 제거하지 않으며, 검증된 최신/이전 백업을 보존하고 실패한 신규 백업으로 유효본을 지우지 않는다. 회차 삭제와 프로필 초기화는 별개의 사용자 확인이다.
 
 정적 참조·산술·실제 자료의 SQLite 연구 투영은 설계 검증이다. 제품 DDL/드라이버 버전 고정, coordinator·IPC·저장·25인 실행·충돌 복구·UI·양 OS 실측은 구현 단계 인수다. U21은 유지한다.
+
+## 36. 제품 저장·실행 환경·IPC의 상세 계약 (2026-12-08)
+
+[기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json) · [저장/복구](research-data/product-storage-and-recovery-contract-v1-2026-12-08.json) · [런타임/패키징](research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json) · [실행 판본 manifest](product-design/runtime-manifest-v1.json) · [행동/화면](research-data/product-command-and-view-contract-v1-2026-12-08.json). 아래 내용이 이전 §31의 H/미정 기술값을 대체한다. 제품 엔진 구현을 실행한 기록은 아니다.
+
+### 36.1 정본 저장과 복구
+
+[제품 SQL v1](product-design/product-storage-v1.sql)은 기존 연구용 entity/binding 투영과 별도로 작성한 typed STRICT 테이블·복합 FK·CHECK·UNIQUE·index·trigger 계약이다. 정확한 현재 표 수와 검산은 저장 계약의 physicalTables 및 [실제 DDL 감사](research-data/product-storage-contract-audit-2026-12-08.json)가 소유한다. 논리 객체 33개를 그대로 33개 표로 복제하지 않고 불변 package·권위 상태·개인 지식·receipt·파생 투영·미선정 항목을 명시적으로 나눴다.
+
+저장 식별자는 application_id `0x53564731`, user_version1, `sg-save-v1`, canonical JSON `SG-CJSON-1`이다. 단일 utility writer가 `foreign_keys=ON`, `journal_mode=DELETE`, `synchronous=EXTRA`와 `BEGIN IMMEDIATE`를 사용한다. 이전 FULL 선택을 EXTRA로 갱신했으며, 파일시스템/기기의 실제 전원 손실 내구성을 이 설정만으로 보증하지 않는다. SQL 정수와 계산은 정확한 integer/BigInt로 처리하고, 내부 int64 직렬화는 정규 decimal string, 명시된 공개 안전 정수만 범위 확인 후 JSON integer로 보낸다.
+
+각 P7에서 실제 상태·시각·개인 evidence·관계·실패 근거·다음 proposal·원래 요청 결과를 한 transaction으로 확정한다. 같은 요청은 원래 지문과 receipt를 먼저 조회하므로 응답 유실·조회·재접속이 새 행동/난수/자원 지출을 만들지 않는다. `controlJob`는 같은 인물의 원래 Job만 다음 허용 1분 경계에서 중단/재개/취소하고, 이전 실제 비용과 원천·기회를 보존한다. 공유 갈등의 3분 기회를 UI 취소로 벗어나거나 재추첨하지 않는다.
+
+검증된 백업은 2개이며 온라인 backup API와 완전한 판본/JSON/FK/행 digest 확인을 거친다. 설치 단위 `recovery-control.log`에는 백업 index·불투명 profile epoch/로그 참조·폐기 epoch·최소 관리 작업 결과만, 별도 profile 로그에는 실제 확정한 종료·지급·복기 접근 종료 근거만 저장한다. 기존 파일에 순서·hash chain을 추가하고 전체 쓰기·파일 동기화·다시 읽기·DB anchor 확인을 거친다. 이전 active 백업으로 알려진 terminal을 다시 살리지 않는다.
+
+회차 삭제는 세계·지식 원문을 지우면서 최소 자격 근거를 보존하고, 명시 profile 삭제는 해당 epoch를 먼저 폐기한 뒤 profile 로그와 자격도 제거한다. 관리 대상 이전 백업/중단 사본의 정리가 끝나기 전에는 삭제 완료를 응답하지 않는다. Windows에서는 파일 동기화를 부모 디렉터리의 내구성 보장으로 바꾸어 설명하지 않는다. 검증된 새 파일만 index에 게시하고, 누락·부분 로그·anchor 불일치는 원본을 보존한 채 복구 보류로 처리한다. 실제 OS 전원 손실 인수는 별도다.
+
+`core-save-v0.2` 및 이전 연구 저장을 자동 이전하지 않는다. v1은 새 판본이며 원본 보존 후 명시 비호환을 반환한다. 미래 v2 변환 SQL을 가정하지 않고, 실제 차기 판본이 생길 때 필요한 복사 이전·검증·실패 원본 보존 절차를 고정했다.
+
+### 36.2 정확 실행 판본과 전송 경계
+
+Electron **45.6.1** / 내장 Node **24.23.0** / SQLite **3.54.1**, React19.3.1·TypeScript7.0.2·Vite8.4.2·Forge8.0.1·Leaflet1.9.4·Ajv8.20.0을 exact manifest/lock에 고정한다. node:sqlite API의 upstream release-candidate 상태와 MSIX maker의 experimental 상태를 숨기지 않고, 필요한 실제 호환성 검사와 판본 갱신 시 재인수 조건으로 선택했다. 자동 다른 드라이버/판본 대체는 없다.
+
+외부 UI 엔진 경계는 beginRun/getView/submitIntent/getReceipt와 기존 Job 제어 controlJob다. profile/설정/저장/복구/삭제는 별도 제한된 desktop metadata 계약으로 처리한다. actorId·seed·private snapshot·worldRevision·임의 SQL/path/clock은 renderer가 지정하지 못한다. session/engine epoch, 정확 본문 지문, 크기·깊이·동시 요청·event credit 제한, 유실 응답 조회와 stale packet 폐기를 명시했다. 오래된 view와 실제 숨은 조건은 별개이며 숨은 조건으로 버튼·오류·관측 판본을 바꾸지 않는다.
+
+실제 공식 Linux Electron 원본을 GUI 없이 실행해 내장 SQLite의 정확 판본·BigInt·STRICT/FK·rollback·backup/읽기 전용 reopen을 확인했다. 이 호환성 probe와 제품 DDL 검산은 native Windows/macOS의 utility bootstrap·fuse·서명 패키지·제품 P0–P7 실행 인수가 아니다.
+
+### 36.3 플랫폼·메모리·인수
+
+첫 지원 설계는 Windows11 x64와 Apple Silicon macOS다. 정확 최소 OS·현재 보안 patch floor·SDK·Xcode·MSIX/DMG 산출명은 runtime manifest/contract가 소유한다. Windows ARM·Intel Mac·Linux 제품·모바일·브라우저 배포는 현재 지원하지 않는다. Windows는 Store 관리 업데이트, macOS는 앱 종료 후 전체 DMG 교체를 선택하고 stable data root 및 저장 판본 검사를 유지한다.
+
+래스터92개를 전량 동시에 해제된 픽셀로 유지하면67,664,896bytes로64MiB를 초과한다. 현재/전환 장면과 보이는 자산만 적재하고 실제 활성/전환 목표32MiB, 논리 cache hard cap64MiB를 구분한다. 실제 Chromium/GPU 복사본·전체 RAM은 별도 측정 대상이다. 기존8GiB RAM/논리 CPU4/1280×720/여유2GiB의 시험 환경 및 receipt/긴 턴/시작/지도·RSS 목표와 표본 정의를 런타임 계약에 고정한다. 측정 전 최소 하드웨어 보장으로 쓰지 않는다.

@@ -1,0 +1,5004 @@
+{
+  "schemaVersion": "1.0",
+  "id": "PRODUCT-RUNTIME-AND-PACKAGING-2026-12-08",
+  "basisCommit": "58afbb8c773e77ed449fe39c8f09456190468de1",
+  "status": "selected_design_contract_with_native_module_probe_not_product_acceptance",
+  "authorshipScope": "remaining product technology details selected under planning/design instruction",
+  "authorization": {
+    "U21": true,
+    "productImplementationAuthorized": false,
+    "productBuildExecuted": false,
+    "signedPackageCreated": false,
+    "publicationAuthorized": false
+  },
+  "supersedesWithinSelectedScope": {
+    "file": "docs/research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json",
+    "fields": [
+      "exactVersion null",
+      "node:sqlite binding candidate",
+      "unselected minimum OS",
+      "packaging candidates"
+    ],
+    "rule": "old document is retained historical evidence; this selected contract and new storage/command/release contracts govern these remaining details; not an approval to implement"
+  },
+  "references": {
+    "runtimeManifest": "docs/product-design/runtime-manifest-v1.json",
+    "commands": "docs/research-data/product-command-and-view-contract-v1-2026-12-08.json",
+    "actionArguments": "docs/product-design/product-action-arguments-v1.schema.json",
+    "storage": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+    "productDdl": "docs/product-design/product-storage-v1.sql",
+    "releaseProduction": "docs/research-data/product-release-and-production-contract-v1-2026-12-08.json",
+    "selectedGameplay": "docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json#/completionRevision"
+  },
+  "architecture": {
+    "processes": [
+      {
+        "role": "main",
+        "count": 1,
+        "owns": [
+          "single-instance lifecycle",
+          "BrowserWindow and sandboxed preload installation",
+          "trusted session/frame routing",
+          "process supervision",
+          "read-only packaged protocol serving",
+          "native dialog and redacted export"
+        ],
+        "forbidden": [
+          "world simulation",
+          "direct SQL or second DB writer",
+          "accept arbitrary filesystem path/SQL/JS/URL from renderer",
+          "remote application content"
+        ]
+      },
+      {
+        "role": "authority_utility",
+        "count": 1,
+        "bootstrap": "utilityProcess.fork only after app.whenReady; immutable dist/authority/index.mjs; serviceName ServiveAuthority; no child_process.fork; allowLoadingUnsignedLibraries=false",
+        "owns": [
+          "all P0-P7 transitions and scheduler",
+          "25 individual actors from initial state",
+          "single authoritative SQLite connection",
+          "request and meta receipts",
+          "storage/backup/recovery/deletion/claim",
+          "actor public projections"
+        ],
+        "forbidden": [
+          "renderer-provided actor identity",
+          "wall clock in simulation",
+          "external arbitrary commands",
+          "second independent state store"
+        ]
+      },
+      {
+        "role": "renderer",
+        "count": 1,
+        "owns": [
+          "React10screen UI",
+          "local draft and accessibility presentation",
+          "Leaflet actor-known map",
+          "audio/asset display"
+        ],
+        "receives": [
+          "actor public projection",
+          "own bounded receipts",
+          "desktop operation result"
+        ],
+        "forbidden": [
+          "Node API",
+          "fs/SQL/shell/network API authority",
+          "private journal/snapshot/future events/NPC hidden bands",
+          "canonical state writes",
+          "arbitrary clock advance"
+        ]
+      },
+      {
+        "role": "preload",
+        "count": 1,
+        "format": "sandbox-compatible CJS with contextBridge frozen narrow facade",
+        "api": [
+          "beginRun(body)",
+          "getView(body)",
+          "submitIntent(body)",
+          "getReceipt(body)",
+          "controlJob(body)",
+          "desktop(command,body)",
+          "onEvent(callback) returns unsubscribe"
+        ],
+        "forbidden": [
+          "expose ipcRenderer/event object/MessagePort/process/require",
+          "arbitrary channel selection",
+          "accept prototype-rich values or functions as data"
+        ]
+      }
+    ],
+    "singleInstance": "app.requestSingleInstanceLock before opening authority; second launch focuses first window, does not create another engine or lock owner",
+    "trustedActor": "utility binds the current session to the selected player actor; actorId is absent from every renderer body and injected only at P0; NPC policies use their own internal actor projections",
+    "mainUtilityTransport": "Only dedicated utilityProcess parentPort/postMessage with SG-CJSON-1 text. Exact authorityRequest/authorityReply schemas cover six lifecycle commands plus forwarded public invoke. A private sessionBindingToken maps to authority-selected player/profile/run; renderer never receives it or the port. Main validates child process identity and epoch. Public packet is independently validated again by utility.",
+    "utilityEnvironment": "construct allowlist from minimum OS process variables; no inherited NODE_OPTIONS, NODE_PATH, ELECTRON_RUN_AS_NODE or inspector flags; no arbitrary renderer-influenced cwd/args/env",
+    "authorityReadiness": [
+      "exact embedded versions and SQLite source id",
+      "node:sqlite required APIs",
+      "single-owner storage lock",
+      "application_id/save/schema/cjson compatibility",
+      "source/rules/catalogue/binding hashes",
+      "integrity/FK/domain checks and persisted recovery controls"
+    ],
+    "readinessFailure": "publish safe unavailable state, stop new mutations, retain files; no empty DB replacement, no alternate driver/engine, no hidden fallback world",
+    "engineBoundary": "The original four world-interface methods remain; controlJob is the explicit fifth job-control method for the existing pause/resume/cancel controls. It does not add a gameplay purpose. Desktop run.abandon invokes the already-defined zero-minute ABANDONED transition through the same coordinator; save/resume/close/delete/recovery stay trusted lifecycle/storage operations.",
+    "internalEnvelope": {
+      "requestSchema": "urn:servive:runtime-contract:v1#/$defs/authorityRequest",
+      "replySchema": "urn:servive:runtime-contract:v1#/$defs/authorityReply",
+      "maxUtf8Bytes": 2097152,
+      "noTransferredRendererPort": true,
+      "dispatchSeq": "authority epoch-local canonical signed64 nonnegative decimal, monotonic; correlation only, never game time",
+      "initializePath": "resolvedDataRoot comes only from main fixed OS appData/servive-game resolution; utility validates same allowed root and denies arbitrary per-command path/SQL. It is never copied from renderer arguments.",
+      "sessionOpen": "requestedRunId must belong to current local profile and still-eligible active/open-review state; mode does not create actor or bypass deletion/review barriers; authority selects player actor and returns private128bit sessionBindingToken",
+      "stop": "requires successful quiesce/database close boundary; no stop-ack before close succeeds",
+      "notice": "utility public event schema may be relayed only after main validates same epoch+current session; no private event payload is forwarded"
+    }
+  },
+  "platform": {
+    "selectedTargets": [
+      {
+        "platform": "win32",
+        "arch": "x64",
+        "minimumProductOs": "Windows11 25H2",
+        "minimumBuild": "10.0.26200.9974",
+        "selectedBranches": [
+          "25H2",
+          "26H2"
+        ],
+        "currentSecurityFloorByBranch": {
+          "25H2": "10.0.26200.9974",
+          "26H2": "10.0.26300.9974"
+        },
+        "policy": "Windows Home/Pro currently serviced stable branch; newest installed security cumulative update required for supported configuration. Future branches are not claimed tested automatically. 26H1 new-device track is outside initial acceptance matrix.",
+        "nativeAcceptance": "not_run"
+      },
+      {
+        "platform": "darwin",
+        "arch": "arm64",
+        "minimumProductOs": "macOS15.8.3",
+        "selectedBranches": [
+          "15",
+          "26",
+          "27"
+        ],
+        "currentSecurityFloorByBranch": {
+          "15": "15.8.3",
+          "26": "26.7.3",
+          "27": "27.2.1"
+        },
+        "LSMinimumSystemVersion": "15.8.3",
+        "policy": "Apple Silicon native only; selected branch security floor and current security patches; later major needs explicit acceptance before support claim",
+        "nativeAcceptance": "not_run"
+      }
+    ],
+    "excluded": [
+      "Windows10",
+      "Windows11 ARM64 including x64-emulation as supported target",
+      "Intel macOS",
+      "Rosetta-only run",
+      "Linux product",
+      "mobile",
+      "browser product"
+    ],
+    "upstreamVersusProduct": "Electron45 README supports wider Windows10+/macOS13+ binaries. Stricter product minimum/architecture is a deliberate scope decision, not a statement of upstream minimum.",
+    "hardwareRequirements": "No measured RAM/CPU/GPU/storage minimum is claimed. OS and architecture scope are selected; performance and free-space acceptance thresholds are design tests, not completed measurements.",
+    "supportLifecycle": "before every public build re-read upstream supported stable Electron/Node and OS security support, update the explicit manifest if required, then rerun acceptance. Never keep a knowingly unsupported pin solely because this historical design contains it."
+  },
+  "ipc": {
+    "protocol": "sg-ipc-1",
+    "encoding": "SG-CJSON-1 canonical JSON UTF8 represented as a JavaScript string on Electron structured-clone transport; raw BigInt/Buffer/Date/Map/Set/functions/class instances prohibited",
+    "channels": {
+      "request": "sg:v1:invoke",
+      "event": "sg:v1:event",
+      "ack": "sg:v1:event-ack"
+    },
+    "methodMapping": [
+      {
+        "command": "run.begin",
+        "domain": "engine",
+        "canonicalEngineMethod": "beginRun",
+        "inputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/beginRunInput",
+        "outputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/beginRunOutput"
+      },
+      {
+        "command": "view.get",
+        "domain": "engine",
+        "canonicalEngineMethod": "getView",
+        "inputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewInput",
+        "outputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewOutput"
+      },
+      {
+        "command": "action.submit",
+        "domain": "engine",
+        "canonicalEngineMethod": "submitIntent",
+        "inputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/submitIntentInput",
+        "outputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/submitIntentOutput"
+      },
+      {
+        "command": "receipt.get",
+        "domain": "engine",
+        "canonicalEngineMethod": "getReceipt",
+        "inputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getReceiptInput",
+        "outputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getReceiptOutput"
+      },
+      {
+        "command": "session.hello",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/helloInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/helloOutput"
+      },
+      {
+        "command": "settings.get",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/settingsGetInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/settingsGetOutput"
+      },
+      {
+        "command": "settings.update",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/settingsUpdateInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/settingsUpdateOutput"
+      },
+      {
+        "command": "run.resume",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/resumeInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/resumeOutput"
+      },
+      {
+        "command": "run.save",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/saveInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/saveOutput"
+      },
+      {
+        "command": "confirmation.prepare",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/confirmationPrepareInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/confirmationPrepareOutput"
+      },
+      {
+        "command": "run.abandon",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/abandonInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/abandonOutput"
+      },
+      {
+        "command": "run.closeReview",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/closeReviewInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/closeReviewOutput"
+      },
+      {
+        "command": "run.delete",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/runDeleteInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/runDeleteOutput"
+      },
+      {
+        "command": "profile.delete",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/profileDeleteInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/profileDeleteOutput"
+      },
+      {
+        "command": "backup.restore",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/backupRestoreInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/backupRestoreOutput"
+      },
+      {
+        "command": "support.export",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/supportExportInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/supportExportOutput"
+      },
+      {
+        "command": "meta.receipt.get",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/metaReceiptGetInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/metaReceiptGetOutput"
+      },
+      {
+        "command": "job.control",
+        "domain": "engine",
+        "canonicalEngineMethod": "controlJob",
+        "inputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobInput",
+        "outputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobOutput"
+      }
+    ],
+    "ingressOrder": [
+      "allowlisted channel and main-frame registered webContents/origin",
+      "UTF8 byte limit and depth/container bounds",
+      "parse then SG-CJSON-1 exact byte re-encode equality; reject duplicate/forbidden/unknown keys and invalid Unicode",
+      "closed schema + numeric semantic ranges",
+      "current session/epoch binding",
+      "request/meta receipt lookup before stale-view/nonce tests when same id and fingerprint",
+      "command-specific P0 or storage guard; no time advance for rejection"
+    ],
+    "sourceValidation": "exact registered BrowserWindow.webContents.id AND senderFrame===webContents.mainFrame AND URL app://servive/index.html or hash-only same document; deny subframes/popups/foreign origin; URL match alone is insufficient",
+    "serialization": {
+      "canonicalRef": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json#/serialization",
+      "int64": "authoritative internal signed64 SQLite quantities/counters use exact BigInt, snapshots and unbounded wire quantities use canonical decimal strings; explicit root-schema bounded public integer exceptions below are projected through checked conversion",
+      "publicIntegerExceptions": {
+        "viewNow": "integer0..80640",
+        "viewRev": "integer0..9007199254740991",
+        "arrayIndex/count/grid/stage": "only explicitly bounded schema integer",
+        "rootSchemaDeclaredValues": "knownQuantity.value, explicit counts/versions/indices/grid and other closed root-schema bounded public integers use JSON integer only after exact BigInt->Number range check and round-trip equality; no implicit coercion or decimal-string substitution"
+      },
+      "seed": "renderer cannot supply seed; trusted RunBinding preserves seed_encoding utf8|uint64 and seed_text; do not squeeze uint64 seed into signed64",
+      "forbiddenNumbers": [
+        "NaN",
+        "Infinity",
+        "fractional numeric literals",
+        "negative zero",
+        "unsafe integer"
+      ],
+      "idRules": "ASCII typed IDs, separate run namespace; ID strings are never filesystem paths",
+      "maxDepth": 16,
+      "maxArrayElements": 1024,
+      "maxObjectKeys": 128,
+      "maxStringUtf8Bytes": 32768,
+      "hashFormat": "lowercase64hex SHA256"
+    },
+    "limits": {
+      "maxRequestUtf8Bytes": 262144,
+      "maxResponseUtf8Bytes": 1048576,
+      "maxEventUtf8Bytes": 65536,
+      "viewPageRows": 128,
+      "oneWindow": true,
+      "mutationInFlight": 1,
+      "mutationWaitingQueue": 0,
+      "readInFlight": 4,
+      "readWaitingQueue": 8,
+      "requestDeadlineRealMs": 10000,
+      "eventInFlightPerWindow": 8,
+      "eventQueuedPerWindow": 32,
+      "rateTokensPerSecond": 30,
+      "rateBurstTokens": 60,
+      "unit": "transport wall time only; these limits never consume simulated minutes"
+    },
+    "concurrency": "One mutable command operation at a time. A running gameplay Job is not itself a permanently occupied IPC call: submitIntent returns its durable pending receipt and later commits pump asynchronously. Each simulated minute commits P7 then yields to the event loop. Other accepted actor/NPC work shares that same minute. No auto-intent queue is introduced.",
+    "reads": "serve only last committed actor projection/own receipt; never inspect the in-progress draft/transaction. When a required published projection cannot fit1MiB, return a page using the root view cursor; never truncate semantic facts silently.",
+    "busy": "reject before admission with AUTHORITY_BUSY; no world mutation or receipt success claim; caller may retry original request after ready. Never silently overwrite or reorder intents.",
+    "deadline": "TRANSPORT_TIMEOUT means outcome unknown after possible handoff; it does not cancel a Job, rewind time or create a gameplay failed result. Recover via getReceipt with original run/request id; never issue a fresh id automatically.",
+    "idempotency": {
+      "gameplayKey": "runId + trusted actorId + requestId",
+      "fingerprint": "SHA256(UTF8(\"SG-REQUEST-1\\n\") || SG-CJSON-1({runId,actorId:trusted,actionId,actionVersion,args,viewNow,viewRev}))",
+      "newlineMeaning": "the escape in the display formula represents exactly one LF byte0x0A after SG-REQUEST-1",
+      "requestIdExcludedFromFingerprint": true,
+      "retry": "reuse exact original body including original viewNow/viewRev; lookup receipt first; same id/different fingerprint is REQUEST_ID_CONFLICT with no effect",
+      "transportId": "UUIDv4 unique per call attempt; not the gameplay idempotency key",
+      "engineEpoch": "random128bit per authority launch; only rejects stale transport packets, never creates a new attempt opportunity or resets repeat-evidence keys",
+      "newIdDoesNotResetGameplayOpportunity": "contact/target/evidence opportunity constraints remain authority-owned; a new requestId/session/contact presentation does not permit a failed identical retry",
+      "beginRun": {
+        "domainUtf8": "SG-BEGIN-1\n",
+        "payload": "SG-CJSON-1 {preparation,profileEpoch,preparationSessionBindingHash}; trusted frozen preparation_session chooses seed/static packages/entitlement context, requestId excluded",
+        "receipt": "installation-unique meta receipt contains the original actual created runId or rejection; duplicate begin does not create another run. Return fresh allowed view only while that run/review remains accessible, otherwise view=null. No old L-view is cached/re-exposed."
+      }
+    },
+    "events": "events are invalidation/status notices, never authoritative hidden state or a substitute for persisted receipts. public viewRev changes only when that actor projection changes; no worldRevision is encoded in event/cursor/status.",
+    "eventFlow": "preload acknowledges delivered eventSeq on the fixed ack channel. Main retains at most8 unacknowledged+32 queued notices; coalesce latest view.invalidated per run and receipt.changed per request. On overflow or sequence gap discard superseded notices and emit resync.required when credit frees; durable receipts remain queryable. No unlimited MessagePort/IPC buffer.",
+    "errorPolicy": "error codes and localized message keys are bounded; never expose SQL/stack/absolute path/private IDs/hidden eligibility/probabilities. Engine admission and gameplay outcomes remain root receipt schemas and are not mapped to transport errors.",
+    "validationImplementation": {
+      "library": "Ajv8.20.0 standalone precompiled validators",
+      "dialect": "JSON Schema2020-12",
+      "strict": true,
+      "allErrors": false,
+      "coerceTypes": false,
+      "useDefaults": false,
+      "removeAdditional": false,
+      "remoteRefFetch": false,
+      "runtimeCompileOrEval": false,
+      "additionalRules": [
+        "canonical input byte equality",
+        "Unicode scalar validation",
+        "int64 exact decimal semantic ranges",
+        "globally banned __proto__/prototype/constructor keys",
+        "resource-bound parse guards"
+      ],
+      "customFormats": {
+        "sg-uint63": {
+          "type": "string",
+          "regex": "^(0|[1-9][0-9]*)$",
+          "maxLength": 19,
+          "minimum": "0",
+          "maximum": "9223372036854775807"
+        },
+        "sg-int64": {
+          "type": "string",
+          "regex": "^(0|-?[1-9][0-9]*)$",
+          "maxLength": 20,
+          "minimum": "-9223372036854775808",
+          "maximum": "9223372036854775807"
+        },
+        "sg-uint64": {
+          "type": "string",
+          "regex": "^(0|[1-9][0-9]*)$",
+          "maxLength": 20,
+          "minimum": "0",
+          "maximum": "18446744073709551615"
+        },
+        "sg-minute": {
+          "type": "string",
+          "regex": "^(0|[1-9][0-9]*)$",
+          "maxLength": 5,
+          "minimum": "0",
+          "maximum": "80640"
+        }
+      },
+      "customFormatAlgorithm": "Register each format with type:string and a real validation function. First typeof===\"string\", then length bound, canonical regex, then exact BigInt(value) inclusive min/max; never parseInt/Number or truthiness coercion. validateFormats=true in strict Ajv. Build standalone validators reference the explicitly imported trusted local sgFormats module and bundle it; remote/eval schema loaders remain forbidden.",
+      "semanticAnnotation": {
+        "keyword": "x-semanticRef",
+        "schemaType": "string",
+        "allowedValues": [
+          "actor",
+          "agreement",
+          "asset",
+          "claim",
+          "effect",
+          "effect_or_evidence_receipt",
+          "event",
+          "evidence_receipt",
+          "job",
+          "lot",
+          "observation",
+          "observation.self",
+          "offer",
+          "origin",
+          "place",
+          "principal",
+          "restriction",
+          "route",
+          "service",
+          "space",
+          "static.configuration",
+          "static.policy",
+          "static.task"
+        ],
+        "ajvRegistration": "addKeyword with closed string enum metaSchema and valid:true, errors:false; annotation only, never a resolver or authority bypass",
+        "actualValidation": "after shape/format validation run storage jsonValidation semantic reference stage and PC01..PC14 against exact same-run typed tables/static kind/current actor known_reference. Unknown kind, cross-run guessed id, wrong role or hidden reference rejects before commit."
+      },
+      "strictRequired": true
+    },
+    "jobControl": {
+      "mapping": "job.control -> controlJob",
+      "inputRef": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobInput",
+      "outputRef": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobOutput",
+      "fingerprint": "SHA256(UTF8(\"SG-JOB-CONTROL-1\\n\") || SG-CJSON-1({runId,actorId:trusted,targetRequestId,operation,viewNow,viewRev}))",
+      "scope": "target is own originally admitted action request; fresh control requestId is independent idempotency key, not a fresh gameplay attempt",
+      "order": "serialize at next completed one-minute P7 boundary; receipt lookup before current view/permission guards; preserve all elapsed time, committed partial costs and effects",
+      "operations": {
+        "pause": "only selected pausable job at defined boundary; preserve selected remaining work/evidence/resources as contract permits; no actual-cost refund",
+        "resume": "revalidate existing Job/current participants/access/inputs; use previously selected outcome/evidence, no reroll/alternative objective or second running job",
+        "cancel": "only selected cancellable boundary; retain previous real effects/time and release only eligible unconsumed reservations"
+      },
+      "sharedConflict": "transport/UI pause or cancel cannot erase a committed/shared conflict or bypass its fixed3-minute result/withdrawal policy; refuse control not authored for that Job",
+      "clock": "control itself does not add an arbitrary advance API or new world interval",
+      "requestKind": "job_control in own durable request ledger; never force this payload into the26 action intent schema"
+    },
+    "invalidEnvelopeResponse": "untrusted sender receives no app data. For registered main-frame malformed input, echo only a syntactically valid transport UUID; otherwise use a generated correlation UUID and bounded INVALID_ENVELOPE. Never reflect raw input/path/stack into an error."
+  },
+  "desktopOperations": {
+    "ownership": "main-owned OS/lifecycle command surface; authority utility performs all SQLite/storage/world-transition mutations, preserving one writer",
+    "preferencesDefaults": {
+      "textScalePct": 100,
+      "motion": "system",
+      "captions": true,
+      "audio": {
+        "muted": false,
+        "masterPct": 75,
+        "musicPct": 35,
+        "ambiencePct": 45,
+        "effectsPct": 80
+      }
+    },
+    "audioGainMapping": "linear per-bus gain=pct/100; audible final gain=(masterPct/100)*(busPct/100), mute=0 with100ms fade; no additional historical -3dB gains. Output gain is not an authored world-state effect.",
+    "settings": "install-scoped singleton preferences plus revision; full closed DTO replacement with expectedSettingsRev CAS; source default18 CSSpx at100%; game clock0. mute/gain/captions never change radio power/channel/reception/world hearing.",
+    "confirmation": "confirmation.prepare validates known target and returns one-use random128bit token expiring after60000 real ms, bound to session/epoch/operation/exact target hash+revision and known recovery-loss summary. Destructive UI shows F confirmation; explicit confirm is required. Cancel/expiry changes no world. Idempotent prior receipt is checked before requiring a fresh token.",
+    "metaIdempotency": "installation-unique UUID request_id. First lookup meta_operation_receipt by UNIQUE(request_id); if existing, use its original trusted profile_epoch for fingerprint comparison even after profile deletion. Fingerprint=SHA256(UTF8(\"SG-META-1\\n\") || SG-CJSON-1({profileEpoch:trusted,operation,args:body without requestId/confirmationToken})). A single LF byte0x0A separates domain from canonical JSON. Same fingerprint returns the prior minimal operation outcome; changed args reject. A new mutation uses current trusted epoch and consumes valid confirmation only after no prior receipt exists. run.begin is stored in the same management ledger but uses separate SG-BEGIN-1 fingerprint defined under ipc.idempotency.beginRun, not SG-META-1.",
+    "run.resume": "after storage validation, rebind selected existing active run or the single still-open terminal review. No new seed, static generation, historical replay/LLM rerun or time advance. Closed review cannot reopen.",
+    "run.save": "pause the coordinator only at completed P7, preserve Job/progress; verify online backup+backup index commit before saved acknowledgement. No named rewind slots and no arbitrary destination. Capture of in-flight uncommitted SQLite main file is forbidden.",
+    "run.abandon": "confirmation then selected zero-minute ABANDONED transition through coordinator/P7 and durable terminal receipt; no fabricated success reward. If already terminal, return existing receipt only for same operation key or safe terminal error.",
+    "run.closeReview": "idempotently process eligible pending claim against durable terminal, close the one review access and unload. Missing evidence/storage failure does not synthesize grant: pending claim is retained with explicit status; read-only review may close under storage contract without losing valid pending entitlement proof.",
+    "run.delete": "confirmation; stop/unload target at boundary; persist deletion barrier+management receipt before removing run/technical backups; invalidate recovery handles. Keep already-legitimate profile entitlements and management dedup evidence. Does not create ABANDONED/success/death or reopen any review.",
+    "profile.delete": "separate confirmation; delete that local game profile, its runs/progression/claim entitlements and recovery access via storage deletion barrier. Keep install-scoped presentation preferences and minimal non-world operation receipt needed to make the deletion idempotent. No immediate forensic erasure guarantee.",
+    "backup.restore": "only authority-issued known verified backupHandle from recovery state; show current/backup known minute and possible loss; reject binding/schema mismatch, known terminal/claim/deletion/review-close regression. Quiesce, preserve damaged original, use validated storage recovery algorithm and rebind management receipts. No user-supplied filepath/import or normal rewind.",
+    "support.export": "main opens native save dialog on explicit user request, fixed JSON extension+generated basename, at most1MiB. Export only build/protocol/OS family+arch/module versions, bounded safe error codes(max100) and pass/fail integrity status. Exclude username/home/full paths, seed/run/actor IDs, save DB, world journal, NPC/private state, arbitrary notes, credentials. Native dialog cancellation returns cancelled; no network send.",
+    "metadataLookups": "run/profile/backup handles are supplied only through actor-owned entry/save/recovery projections. Handles are opaque lookup keys under trusted session, never direct paths or proof of authority.",
+    "applicationClose": "request quiescence after current P7; preserve active Job without inventing cancellation. Flush durable storage and stop utility, then window/app. Failure shows F recovery options and preserves original; never display saved after failed commit. Force process termination is OS/user action, not hidden app success.",
+    "destructiveOperationsActuallyExecuted": 0,
+    "metaReceipt": "meta.receipt.get reads any valid stable requestId (including original beginRun ids) under current installation. Project only operation/status/storageCommitted/backupCommitted/cleanupPending/reason from the exact storage MetaOutcomeV1. Never return stored target profile details, actor view, debrief content, private rows or paths. Repeated resume obtains fresh currently authorized view; past request success never reopens closed/deleted access.",
+    "supportExportAtomicity": "persist minimal pending support.export before dialog; cancellation commits EXPORT_CANCELLED outcome, verified close commits successful outcome. If file IO outcome is uncertain after crash, retain pending with EXPORT_UNCERTAIN and do not auto-write/reopen dialog. Only an explicit new export may use a new requestId. Storage result types are MetaOutcomeV1; no export path/content/history is stored in receipt.",
+    "settingsPreview": "renderer may preview text scale/motion/audio locally as presentation draft before persistence. If storage is blocked or CAS fails, display unsaved/session-only status and do not report successful settings update or create another database.",
+    "saveResponse": "saved/already_saved acknowledges that exact operation completed a verified backup publication. It contains no cached historical view or promised permanently retained backup handle; query current X save/recovery projection for currently retained backups and known times.",
+    "restoreSessionBoundary": "On successful restore the old utility quiesces/exits, main creates a fresh engineEpoch and fresh renderer session, invalidates all prior in-flight requests, drafts, known handles and auto-retries. backup.restore success carries sessionReplaced=true; new session may query original management receipt and current entry/view. If a pre-restore unknown gameplay receipt is absent in restored DB, never transform it into a fresh submit. User must see restored point/known loss and deliberately issue a new action. The new epoch is not a reset of gameplay evidence/opportunity keys.",
+    "settingsDuplicate": "For already_committed settings.update, report the prior operation status but return current install settings/revision; do not replay old preferences over later user changes."
+  },
+  "security": {
+    "webPreferences": {
+      "sandbox": true,
+      "contextIsolation": true,
+      "nodeIntegration": false,
+      "nodeIntegrationInWorker": false,
+      "nodeIntegrationInSubFrames": false,
+      "webviewTag": false,
+      "webSecurity": true,
+      "allowRunningInsecureContent": false,
+      "devTools": false
+    },
+    "origin": "app://servive/index.html, registered before app ready as standard+secure; supportFetchAPI for allowlisted packaged assets only; bypassCSP=false, serviceWorkers=false",
+    "protocolHandler": "resolve only renderer-public script/CSS/image/font/audio/notice manifest assets under immutable app.asar or verified asset root; no canonical world/catalogue, private region-role binding, snapshot, journal, request DB, raw authored history or hidden actor rows. Reject encoded traversal, backslash/NUL, unknown files and directory listing. Asset MIME and byte ranges are authority allowlisted; root data never follows a renderer path.",
+    "csp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; worker-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+    "styleException": "style unsafe-inline permits Leaflet/UI dynamic layout only; inline script/eval remains prohibited. Untrusted content is textContent/React escaped text; no HTML/template injection, remote CSS or user SVG execution.",
+    "navigation": "deny will-navigate to another document, setWindowOpenHandler deny, disable drag/drop file navigation and webviews; hash-only local UI routing stays same document",
+    "permissions": "deny all camera/mic/geolocation/notifications/MIDI/HID/USB/serial/clipboard-read/display-media and custom permission requests; no GPS used; captions/text selected instead of microphone",
+    "network": "product engine/UI has no remote fetch, sockets, online tiles, telemetry, cloud save, LLM service or in-app updater. Custom protocol same-origin asset fetch only. Store client distribution is separate OS-managed network. Optional external notices are copyable HTTPS text; app does not accept openExternal URLs.",
+    "fuses": {
+      "version": 1,
+      "RunAsNode": false,
+      "EnableNodeOptionsEnvironmentVariable": false,
+      "EnableNodeCliInspectArguments": false,
+      "EnableEmbeddedAsarIntegrityValidation": true,
+      "OnlyLoadAppFromAsar": true,
+      "GrantFileProtocolExtraPrivileges": false,
+      "EnableCookieEncryption": false,
+      "LoadBrowserProcessSpecificV8Snapshot": false
+    },
+    "fuseNotes": "no cookies/auth session is used; cookie encryption left off to avoid unsolicited keychain behavior. Unused custom V8 snapshot is not shipped. Built-in SQLite requires no unsigned library permission. Verify actual fused packaged binary; RunAsNode compatibility probe of original binary does not prove fused utility bootstrap.",
+    "macSigningEntitlements": {
+      "hardenedRuntime": true,
+      "com.apple.security.cs.allow-jit": true,
+      "com.apple.security.cs.disable-library-validation": false,
+      "com.apple.security.cs.allow-unsigned-executable-memory": false,
+      "com.apple.security.get-task-allow": false,
+      "appSandboxSelected": false
+    },
+    "sqlite": "extensions disabled; SQL is trusted prepared parameterized code only; renderer never supplies SQL/function/attach/path; no external native DB binding",
+    "protocolPrivileges": {
+      "standard": true,
+      "secure": true,
+      "supportFetchAPI": true,
+      "stream": true,
+      "bypassCSP": false,
+      "allowServiceWorkers": false
+    }
+  },
+  "storagePaths": {
+    "root": "before ready set stable app name servive-game and userData=join(app.getPath(appData),servive-game); paths originate only from trusted OS API, never renderer",
+    "layout": {
+      "database": "userData/storage/v1/world.sqlite3",
+      "installationRecoveryLog": "userData/storage/v1/recovery-control.log",
+      "profileRecoveryLogs": "userData/storage/v1/profile-recovery/profile-<lowercase SHA256 of exact UTF8(profile_epoch)>.recovery.log",
+      "backups": "userData/storage/v1/backups/authority-generated names",
+      "quarantine": "userData/storage/v1/quarantine/authority-generated names",
+      "diagnostics": "userData/diagnostics/redacted rolling logs",
+      "browserCache": "userData/chromium-cache via app.setPath(sessionData)"
+    },
+    "pathRules": "all subordinate paths fixed or authority-generated; no symlink/reparse traversal outside real approved root, no cwd/install directory writes, no file URI exposed. Resources path and mutable userData are separate.",
+    "windowsMsix": "AppData writes are subject to OS MSIX per-package virtualization. Do not bypass with unvirtualizedResources. Store update must preserve same package identity; uninstall may remove package data/technical backups. No cross-profile/other-app sharing or guaranteed uninstall retention.",
+    "macos": "stable Application Support/servive-game root independent of DMG/application display title; app replacement leaves this root, explicit profile deletion is separate; exact OS behavior still requires acceptance.",
+    "schemaPolicy": "SQLite application_id0x53564731, schemaVersion1/saveVersion sg-save-v1 per storage contract. Unknown/incompatible/corrupt existing storage blocks gameplay; no automatic fresh DB, speculative migration or old-core import.",
+    "oneWriter": "one authority owns game/profile/settings/operation tables in one SQLite database. Main has no SQL connection. Fixed-name installation/profile recovery logs contain only the minimal storage recovery controls defined by the storage contract; they are not alternative world databases.",
+    "recoveryLogs": {
+      "format": "storage contract exact SG-RCL-1 framed append-only record format",
+      "stableNames": true,
+      "normalWriteOrder": "write-all framed record at append offset, FileHandle.sync (FlushFileBuffers on selected Windows libuv), close/reopen and verify length/hash/chain; no normal atomic rename or directory-fsync claim",
+      "normalCriticalOrder": "per-profile record and fsync -> installation opaque profile-head record and fsync -> matching SQLite acknowledged anchors -> acknowledge only after all selected checks",
+      "globalPayload": "backup index, opaque profile-log head/seq/hash, deleted epochs, minimal management receipts; no terminal/claim eligibility text is copied into old global prefixes",
+      "profileDeleteOrder": "global retired-epoch barrier append+sync -> DB profile deletion -> remove that profile log -> sanitize/verify the two retained backups -> final receipt/ack per storage contract",
+      "readFailure": "missing/truncated/partial-tail/hash-chain/DB-anchor mismatch preserves originals and blocks automatic gameplay/old backup activation; no automatic truncation/compaction or inferred earlier safe head",
+      "initialCreationAndBackupRestore": "Windows branch writes a unique final backup name without exposing it in the index, then fsync/close/reopen/hash validation and the existing append-log index+DB anchor publish it. It does not require or claim directory fsync. Explicit restore uses same-volume checked atomic rename, sync/reopen/validation of the target, then log+DB anchor; any actual operation failure withholds success and preserves originals. POSIX branch may fsync directory. Namespace loss after power failure is detected by path/hash/anchor checks and never causes automatic old-active rollback. Exact native OS acceptance remains unexecuted; no physical durability guarantee.",
+      "profileFileName": {
+        "format": "profile-<lowercase SHA256 of exact UTF8(profile_epoch)>.recovery.log",
+        "encoding": "profile_epoch exact UTF-8 bytes without BOM; no Unicode normalization or case conversion of the input; SHA256 represented as 64 lowercase hexadecimal characters",
+        "authority": "profile_epoch and resolved file handle originate only in the trusted storage authority; renderer supplies neither filename nor path",
+        "storageContractRef": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json#/recoveryAndBackups/controlLogFormat/profileFileName"
+      }
+    }
+  },
+  "loadingAndMedia": {
+    "rasterRef": "docs/research-data/product-release-and-production-contract-v1-2026-12-08.json#/production/rasterBudget",
+    "plannedRasterOutputCount": 92,
+    "aggregateSingleCopyRgba8Bytes": 67664896,
+    "logicalDecodedCacheLimitBytes": 67108864,
+    "allAtOnceOverBudgetBytes": 556032,
+    "preloadAllOutputs": false,
+    "policy": "load active scene plus at most one incoming transition scene, visible portrait size only, visible item/glyph roots. Pinned active/inflight resources count against same64MiB logical budget. Evict unused least-recently-used entries before allocation. If transition would exceed budget, finish/release outgoing scene then load incoming; never exceed budget or corrupt public content.",
+    "logicalAccounting": "width*height*4 per decoded raster, including inflight reservation; deduplicate by exact asset hash; do not count alternate portrait sizes as all simultaneously needed. Asset load token includes current view/session; late stale decode is discarded and budget released.",
+    "physicalMemoryClaim": "64MiB is an application accounting cap, not measured total RAM/Chromium/GPU residency; decode/compositor copies and actual device use require profiling.",
+    "audio": "selected runtime WAV48kHz PCM16; maximum5voices(2music+2ambience+1UI), fades music1500ms/ambience1000ms/mute100ms per release contract; decode/cache accounting separately profiled, no fabricated RAM target.",
+    "offlinePackage": "selected local OSM derivative + exact attribution/ODbL notices and asset manifest; no tile downloads. Hidden semantic world rows are authority-only, not preloaded renderer GeoJSON.",
+    "activeTransitionSoftTargetBytes": 33554432,
+    "softVsHard": "historical32MiB active/transition target remains an optimization acceptance target;64MiB is the hard logical decoded cache admission cap. Neither is measured total process/GPU RAM. The92-output library is never preloaded wholesale.",
+    "audioImplementation": {
+      "longMusicAndAmbience": "HTMLAudioElement streaming from known local app-protocol WAV; at most2music+2ambience during crossfades",
+      "shortUiCues": "Web Audio decoded short PCM16 WAV cues, one active UI voice; use same selected text/caption irrespective of audio",
+      "gain": "pct/100 linear; master multiplies bus gain; no hidden historical dB offset",
+      "streamingProtocol": "GET/HEAD of known hash-pinned audio assets only; accept one valid bytes Range, return206/Content-Range/Accept-Ranges or416; stream64KiB chunks, never preload all long WAVs into an ArrayBuffer. Invalid ranges/path do not fall back to arbitraryfile.",
+      "bufferClaim": "browser decoder buffers are implementation-managed and must be measured; no8MiB physical streaming guarantee",
+      "rendererState": "media fades use presentation wall time only, never simulation clock/eligibility/radio source timing"
+    }
+  },
+  "failureAndRecovery": {
+    "utilityCrash": "main invalidates epoch/session, stops all new mutation dispatch and simulated progress, marks pending transport outcomes unknown, preserves files, recreates at most1 utility per60real seconds; a second crash stays unavailable until explicit app reopen. Before ready run full storage+runtime checks and obtain original receipts; no auto action resubmit or RNG reroll.",
+    "rendererCrash": "authority quiesces at the next P7 boundary and retains accepted Jobs/receipts. Main may reload renderer once per60real seconds, creates a new session and public view; no rebind as another actor or pending draft replay.",
+    "mainCrash": "OS tears down children; startup verifies journal/DB/recovery controls, reconciles receipt before offering any repeat; no wall-time catch-up or terminal resurrection.",
+    "heartbeat": "main sends internal health probe every1000real ms; no response for10000ms shows unresponsive and disables submission. Heartbeat is not a world event. Do not kill a still-running commit automatically merely for a slow probe; explicit restart follows crash recovery and may lose only uncommitted work.",
+    "uncertainCommit": "never infer rollback from missing IPC ack. Query persisted same-key receipt after validated reopen. If corruption prevents proof, remain recovery-blocked; do not manufacture failed/success receipt.",
+    "storageFailure": "no success output/clock publication until durable P7 commit. Preserve last committed state and damaged original, expose bounded F recovery options; disk-full/permission/integrity failure is infrastructure error, not a gameplay loss.",
+    "lateReplies": "drop any packet whose session/epoch/transport correlation no longer matches; this does not reverse already committed changes. Own durable result is recovered through receipt query.",
+    "shutdown": "Application never initiates an updater/replacement during an open authority transaction. It quiesces and closes at a durable boundary. External Store/OS update or forced termination is outside app control and goes through crash recovery; no guarantee that the app can veto OS replacement. No wall-time catch-up.",
+    "restoreEpoch": "On successful restore the old utility quiesces/exits, main creates a fresh engineEpoch and fresh renderer session, invalidates all prior in-flight requests, drafts, known handles and auto-retries. backup.restore success carries sessionReplaced=true; new session may query original management receipt and current entry/view. If a pre-restore unknown gameplay receipt is absent in restored DB, never transform it into a fresh submit. User must see restored point/known loss and deliberately issue a new action. The new epoch is not a reset of gameplay evidence/opportunity keys."
+  },
+  "packaging": {
+    "asar": "main/preload/authority/renderer/validators in immutable app.asar; only hash-pinned large asset/region packages may sit in resources/packages with read-only runtime access. No save files inside ASAR. No product native addon/as-unpack binding is selected.",
+    "windows": {
+      "maker": "@electron-forge/maker-msix",
+      "underlyingPackager": "electron-windows-msix",
+      "sdkRef": "docs/product-design/runtime-manifest-v1.json#/windowsSdk",
+      "appManifest": "explicit AppxManifest.xml generated from checked design fields, not inferred unsafe defaults",
+      "fields": {
+        "Identity.Name": "required real Store Package/Identity/Name",
+        "Identity.Publisher": "required real Store Package/Identity/Publisher",
+        "Identity.ProcessorArchitecture": "x64",
+        "Identity.Version": "1.0.0.0",
+        "TargetDeviceFamily.Name": "Windows.Desktop",
+        "TargetDeviceFamily.MinVersion": "10.0.26200.9974",
+        "TargetDeviceFamily.MaxVersionTested": "must come from actual completed OS acceptance record; not fabricated here",
+        "Application.Id": "ServiveGame",
+        "Application.Executable": "app\\servive-game.exe",
+        "Application.EntryPoint": "Windows.FullTrustApplication",
+        "Capabilities": [
+          "runFullTrust"
+        ]
+      },
+      "sign": false,
+      "developmentCertificatesGenerated": false,
+      "directUnsignedPublicDistribution": false,
+      "updatePolicy": "Microsoft Store managed full-package updates under stable identity; application autoUpdater absent; no custom update URL/RELEASES feed",
+      "artifact": "servive-game-1.0.0-win32-x64.msix",
+      "makerVersion": "8.0.1",
+      "underlyingPackagerVersion": "2.0.4"
+    },
+    "macos": {
+      "maker": "@electron-forge/maker-dmg",
+      "format": "ULFO",
+      "appBundleId": "app.servive.game",
+      "LSMinimumSystemVersion": "15.8.3",
+      "artifact": "servive-game-1.0.0-darwin-arm64.dmg",
+      "installer": "user copies signed/notarized .app from DMG to Applications; no root install script",
+      "updatePolicy": "manual full DMG replacement after app closes; same stable data root, storage version/binding check before resume; no Electron autoUpdater/automatic download",
+      "publicReleaseStatus": "BLOCKED_NO_APPLE_DEVELOPER_MEMBERSHIP_WITH_ZERO_ADDITIONAL_SPEND",
+      "unsignedPublicFallbackSelected": false,
+      "makerVersion": "8.0.1"
+    },
+    "privateValidation": "unpublished untrusted package may be built only after implementation authority; no Store submission, certificate installation, signing account setup or paid call occurred in this design task",
+    "versionPolicy": "private0.1.0-dev.1; first public1.0.0; Store four-part1.0.0.0 with reserved fourthpart0. Each subsequent public build increments an allowed semver component and records source/lock/schema hashes. Prerelease metadata never reaches Store identity by implicit maker coercion.",
+    "noPublicationAssumption": "Windows Partner Center identity/eligibility and package certification, macOS paid membership/signing/notarization, final title/legal/ratings/rights remain actual release gates in release contract; technical route is selected.",
+    "downgradePolicy": "unsupported save/schema/binding downgrade stops before opening writable storage; preserve current compatible package and backups, no implicit migration/reset. Any explicit future migration requires a versioned contract and separate acceptance.",
+    "packagerIdentity": {
+      "name": "servive-game",
+      "executableName": "servive-game",
+      "appBundleId": "app.servive.game",
+      "displayName": "생활권 생존",
+      "macBundleFilename": "servive-game.app",
+      "macExtendInfo": {
+        "CFBundleDisplayName": "생활권 생존"
+      },
+      "win32metadata": {
+        "ProductName": "생활권 생존"
+      },
+      "note": "executable/app filename remains fixed independently of Korean display title and actual Store assigned identity"
+    }
+  },
+  "jsonSchemas": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "urn:servive:runtime-contract:v1",
+    "$defs": {
+      "uuid": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "nonce": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{32}$"
+      },
+      "id": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$"
+      },
+      "counter": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,18})$",
+        "description": "semantic range0..9223372036854775807; exact BigInt comparison after schema"
+      },
+      "viewNow": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 80640
+      },
+      "viewRev": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      },
+      "workspace": {
+        "enum": [
+          "E",
+          "P",
+          "L",
+          "M",
+          "K",
+          "I",
+          "N",
+          "C",
+          "W",
+          "X"
+        ]
+      },
+      "preferences": {
+        "type": "object",
+        "properties": {
+          "textScalePct": {
+            "enum": [
+              100,
+              125,
+              150,
+              175,
+              200
+            ]
+          },
+          "motion": {
+            "enum": [
+              "system",
+              "reduce"
+            ]
+          },
+          "captions": {
+            "type": "boolean"
+          },
+          "audio": {
+            "type": "object",
+            "properties": {
+              "muted": {
+                "type": "boolean"
+              },
+              "masterPct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "musicPct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "ambiencePct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "effectsPct": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "muted",
+              "masterPct",
+              "musicPct",
+              "ambiencePct",
+              "effectsPct"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "textScalePct",
+          "motion",
+          "captions",
+          "audio"
+        ],
+        "additionalProperties": false
+      },
+      "helloInput": {
+        "type": "object",
+        "properties": {
+          "clientProtocol": {
+            "const": "sg-ipc-1"
+          }
+        },
+        "required": [
+          "clientProtocol"
+        ],
+        "additionalProperties": false
+      },
+      "helloOutput": {
+        "type": "object",
+        "properties": {
+          "protocol": {
+            "const": "sg-ipc-1"
+          },
+          "sessionId": {
+            "$ref": "#/$defs/nonce"
+          },
+          "engineEpoch": {
+            "$ref": "#/$defs/nonce"
+          },
+          "engineStatus": {
+            "enum": [
+              "starting",
+              "ready",
+              "recovering",
+              "unavailable"
+            ]
+          },
+          "desktopProtocolVersion": {
+            "const": 1
+          }
+        },
+        "required": [
+          "protocol",
+          "sessionId",
+          "engineEpoch",
+          "engineStatus",
+          "desktopProtocolVersion"
+        ],
+        "additionalProperties": false
+      },
+      "settingsGetInput": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "settingsGetOutput": {
+        "type": "object",
+        "properties": {
+          "settingsRev": {
+            "$ref": "#/$defs/counter"
+          },
+          "preferences": {
+            "$ref": "#/$defs/preferences"
+          }
+        },
+        "required": [
+          "settingsRev",
+          "preferences"
+        ],
+        "additionalProperties": false
+      },
+      "settingsUpdateInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "expectedSettingsRev": {
+            "$ref": "#/$defs/counter"
+          },
+          "preferences": {
+            "$ref": "#/$defs/preferences"
+          }
+        },
+        "required": [
+          "requestId",
+          "expectedSettingsRev",
+          "preferences"
+        ],
+        "additionalProperties": false
+      },
+      "settingsUpdateOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "committed",
+              "already_committed"
+            ]
+          },
+          "settingsRev": {
+            "$ref": "#/$defs/counter"
+          },
+          "preferences": {
+            "$ref": "#/$defs/preferences"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "settingsRev",
+          "preferences"
+        ],
+        "additionalProperties": false
+      },
+      "resumeInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "mode": {
+            "enum": [
+              "active",
+              "terminal_review"
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "runId",
+          "mode"
+        ],
+        "additionalProperties": false
+      },
+      "resumeOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "resumed",
+              "already_resumed"
+            ]
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "mode": {
+            "enum": [
+              "active",
+              "terminal_review"
+            ]
+          },
+          "view": {
+            "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewOutput"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "runId",
+          "mode",
+          "view"
+        ],
+        "additionalProperties": false
+      },
+      "saveInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "destination": {
+            "const": "checkpoint"
+          }
+        },
+        "required": [
+          "requestId",
+          "runId",
+          "destination"
+        ],
+        "additionalProperties": false
+      },
+      "saveOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "saved",
+              "already_saved"
+            ]
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "backupCommitted": {
+            "const": true
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "runId",
+          "backupCommitted"
+        ],
+        "additionalProperties": false
+      },
+      "confirmOperation": {
+        "enum": [
+          "run.abandon",
+          "run.delete",
+          "profile.delete",
+          "backup.restore"
+        ]
+      },
+      "confirmationPrepareInput": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "$ref": "#/$defs/confirmOperation"
+          },
+          "targetHandle": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "operation",
+          "targetHandle"
+        ],
+        "additionalProperties": false
+      },
+      "confirmationPrepareOutput": {
+        "type": "object",
+        "properties": {
+          "confirmationToken": {
+            "$ref": "#/$defs/nonce"
+          },
+          "operation": {
+            "$ref": "#/$defs/confirmOperation"
+          },
+          "targetHandle": {
+            "$ref": "#/$defs/id"
+          },
+          "expiresInMs": {
+            "const": 60000
+          },
+          "summaryCode": {
+            "enum": [
+              "ABANDON_RUN",
+              "DELETE_RUN",
+              "DELETE_PROFILE",
+              "RESTORE_KNOWN_BACKUP"
+            ]
+          },
+          "lastKnownMinute": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "backupMinute": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/viewNow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "mayLoseProgress": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "confirmationToken",
+          "operation",
+          "targetHandle",
+          "expiresInMs",
+          "summaryCode",
+          "lastKnownMinute",
+          "backupMinute",
+          "mayLoseProgress"
+        ],
+        "additionalProperties": false
+      },
+      "abandonInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "confirmationToken": {
+            "$ref": "#/$defs/nonce"
+          }
+        },
+        "required": [
+          "requestId",
+          "runId",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "abandonOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "abandoned",
+              "already_abandoned"
+            ]
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "terminalCode": {
+            "const": "ABANDONED"
+          },
+          "reviewOpen": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "runId",
+          "terminalCode",
+          "reviewOpen"
+        ],
+        "additionalProperties": false
+      },
+      "closeReviewInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "requestId",
+          "runId"
+        ],
+        "additionalProperties": false
+      },
+      "closeReviewOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "closed",
+              "already_closed"
+            ]
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "claimStatus": {
+            "enum": [
+              "applied",
+              "already_applied",
+              "pending",
+              "not_eligible"
+            ]
+          },
+          "reviewClosed": {
+            "const": true
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "runId",
+          "claimStatus",
+          "reviewClosed"
+        ],
+        "additionalProperties": false
+      },
+      "runDeleteInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "confirmationToken": {
+            "$ref": "#/$defs/nonce"
+          }
+        },
+        "required": [
+          "requestId",
+          "runId",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "runDeleteOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "deleted",
+              "already_deleted",
+              "cleanup_pending"
+            ]
+          },
+          "scope": {
+            "const": "run"
+          },
+          "runId": {
+            "$ref": "#/$defs/id"
+          },
+          "profileEntitlementsPreserved": {
+            "const": true
+          },
+          "cleanupPending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "scope",
+          "runId",
+          "profileEntitlementsPreserved",
+          "cleanupPending"
+        ],
+        "additionalProperties": false
+      },
+      "profileDeleteInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "profileHandle": {
+            "$ref": "#/$defs/id"
+          },
+          "confirmationToken": {
+            "$ref": "#/$defs/nonce"
+          }
+        },
+        "required": [
+          "requestId",
+          "profileHandle",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "profileDeleteOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "deleted",
+              "already_deleted",
+              "cleanup_pending"
+            ]
+          },
+          "scope": {
+            "const": "profile"
+          },
+          "preferencesPreserved": {
+            "const": true
+          },
+          "cleanupPending": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "scope",
+          "preferencesPreserved",
+          "cleanupPending"
+        ],
+        "additionalProperties": false
+      },
+      "backupRestoreInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "backupHandle": {
+            "$ref": "#/$defs/id"
+          },
+          "confirmationToken": {
+            "$ref": "#/$defs/nonce"
+          }
+        },
+        "required": [
+          "requestId",
+          "backupHandle",
+          "confirmationToken"
+        ],
+        "additionalProperties": false
+      },
+      "backupRestoreOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "restored",
+              "already_restored"
+            ]
+          },
+          "sessionReplaced": {
+            "const": true
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "sessionReplaced"
+        ],
+        "additionalProperties": false
+      },
+      "supportExportInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "format": {
+            "const": "json"
+          },
+          "includeRecentErrorCodes": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "requestId",
+          "format",
+          "includeRecentErrorCodes"
+        ],
+        "additionalProperties": false
+      },
+      "supportExportOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "status": {
+            "enum": [
+              "exported",
+              "cancelled"
+            ]
+          },
+          "fileName": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^servive-support-[0-9]{8}T[0-9]{6}Z\\.json$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "byteLength": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1048576
+          }
+        },
+        "required": [
+          "requestId",
+          "status",
+          "fileName",
+          "byteLength"
+        ],
+        "additionalProperties": false
+      },
+      "error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "enum": [
+              "INVALID_ENVELOPE",
+              "UNSUPPORTED_PROTOCOL",
+              "UNTRUSTED_SENDER",
+              "SESSION_EXPIRED",
+              "AUTHORITY_UNAVAILABLE",
+              "AUTHORITY_BUSY",
+              "TRANSPORT_TIMEOUT",
+              "PAYLOAD_TOO_LARGE",
+              "STALE_SETTINGS",
+              "VIEW_REFRESH_REQUIRED",
+              "CONFIRMATION_REQUIRED",
+              "CONFIRMATION_EXPIRED",
+              "CONFIRMATION_CHANGED",
+              "REQUEST_ID_CONFLICT",
+              "UNKNOWN_HANDLE",
+              "RUN_TERMINAL",
+              "REVIEW_CLOSED",
+              "STORAGE_UNAVAILABLE",
+              "STORAGE_INCOMPATIBLE",
+              "STORAGE_CORRUPT",
+              "BACKUP_NOT_ELIGIBLE",
+              "EXPORT_FAILED",
+              "RUNTIME_MISMATCH",
+              "INTERNAL_ERROR"
+            ]
+          },
+          "category": {
+            "enum": [
+              "transport",
+              "protocol",
+              "session",
+              "storage",
+              "confirmation",
+              "internal"
+            ]
+          },
+          "outcome": {
+            "enum": [
+              "not_admitted",
+              "unknown",
+              "no_world_effect"
+            ]
+          },
+          "retry": {
+            "enum": [
+              "none",
+              "same_request_after_ready",
+              "get_receipt_first",
+              "refresh_view",
+              "prepare_confirmation"
+            ]
+          },
+          "messageKey": {
+            "type": "string",
+            "pattern": "^error\\.[A-Z_]{1,48}$"
+          },
+          "correlationId": {
+            "$ref": "#/$defs/uuid"
+          }
+        },
+        "required": [
+          "code",
+          "category",
+          "outcome",
+          "retry",
+          "messageKey",
+          "correlationId"
+        ],
+        "additionalProperties": false
+      },
+      "request": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.begin"
+              },
+              "body": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/beginRunInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "view.get"
+              },
+              "body": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "action.submit"
+              },
+              "body": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/submitIntentInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "receipt.get"
+              },
+              "body": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getReceiptInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "type": "null"
+              },
+              "engineEpoch": {
+                "type": "null"
+              },
+              "command": {
+                "const": "session.hello"
+              },
+              "body": {
+                "$ref": "#/$defs/helloInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "settings.get"
+              },
+              "body": {
+                "$ref": "#/$defs/settingsGetInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "settings.update"
+              },
+              "body": {
+                "$ref": "#/$defs/settingsUpdateInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.resume"
+              },
+              "body": {
+                "$ref": "#/$defs/resumeInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.save"
+              },
+              "body": {
+                "$ref": "#/$defs/saveInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "confirmation.prepare"
+              },
+              "body": {
+                "$ref": "#/$defs/confirmationPrepareInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.abandon"
+              },
+              "body": {
+                "$ref": "#/$defs/abandonInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.closeReview"
+              },
+              "body": {
+                "$ref": "#/$defs/closeReviewInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.delete"
+              },
+              "body": {
+                "$ref": "#/$defs/runDeleteInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "profile.delete"
+              },
+              "body": {
+                "$ref": "#/$defs/profileDeleteInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "backup.restore"
+              },
+              "body": {
+                "$ref": "#/$defs/backupRestoreInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "support.export"
+              },
+              "body": {
+                "$ref": "#/$defs/supportExportInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "meta.receipt.get"
+              },
+              "body": {
+                "$ref": "#/$defs/metaReceiptGetInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "job.control"
+              },
+              "body": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "response": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.begin"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/beginRunOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "view.get"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "action.submit"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/submitIntentOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "receipt.get"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getReceiptOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "session.hello"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/helloOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "settings.get"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/settingsGetOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "settings.update"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/settingsUpdateOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.resume"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/resumeOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.save"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/saveOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "confirmation.prepare"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/confirmationPrepareOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.abandon"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/abandonOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.closeReview"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/closeReviewOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "run.delete"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/runDeleteOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "profile.delete"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/profileDeleteOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "backup.restore"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/backupRestoreOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "support.export"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/supportExportOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "meta.receipt.get"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/metaReceiptGetOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "job.control"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/nonce"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "engineEpoch": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/nonce"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "command": {
+                "enum": [
+                  "run.begin",
+                  "view.get",
+                  "action.submit",
+                  "receipt.get",
+                  "session.hello",
+                  "settings.get",
+                  "settings.update",
+                  "run.resume",
+                  "run.save",
+                  "confirmation.prepare",
+                  "run.abandon",
+                  "run.closeReview",
+                  "run.delete",
+                  "profile.delete",
+                  "backup.restore",
+                  "support.export",
+                  "meta.receipt.get",
+                  "job.control"
+                ]
+              },
+              "ok": {
+                "const": false
+              },
+              "error": {
+                "$ref": "#/$defs/error"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "event": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "event"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "eventSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "event": {
+                "const": "view.invalidated"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "runId": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "viewNow": {
+                    "$ref": "#/$defs/viewNow"
+                  },
+                  "viewRev": {
+                    "$ref": "#/$defs/viewRev"
+                  },
+                  "workspaces": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/workspace"
+                    },
+                    "maxItems": 10
+                  }
+                },
+                "required": [
+                  "runId",
+                  "viewNow",
+                  "viewRev",
+                  "workspaces"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "sessionId",
+              "engineEpoch",
+              "eventSeq",
+              "event",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "event"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "eventSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "event": {
+                "const": "receipt.changed"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "runId": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "requestId": {
+                    "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/id"
+                  }
+                },
+                "required": [
+                  "runId",
+                  "requestId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "sessionId",
+              "engineEpoch",
+              "eventSeq",
+              "event",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "event"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "eventSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "event": {
+                "const": "engine.status"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "state": {
+                    "enum": [
+                      "starting",
+                      "ready",
+                      "recovering",
+                      "unavailable",
+                      "stopping"
+                    ]
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "NONE",
+                      "STARTUP",
+                      "PROCESS_EXIT",
+                      "HEARTBEAT_MISSED",
+                      "RUNTIME_MISMATCH",
+                      "STORAGE_BLOCKED",
+                      "USER_CLOSE"
+                    ]
+                  }
+                },
+                "required": [
+                  "state",
+                  "reasonCode"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "sessionId",
+              "engineEpoch",
+              "eventSeq",
+              "event",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "event"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "eventSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "event": {
+                "const": "resync.required"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "reasonCode": {
+                    "enum": [
+                      "EVENT_GAP",
+                      "BACKPRESSURE",
+                      "SESSION_REPLACED"
+                    ]
+                  }
+                },
+                "required": [
+                  "reasonCode"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "sessionId",
+              "engineEpoch",
+              "eventSeq",
+              "event",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "eventAck": {
+        "type": "object",
+        "properties": {
+          "protocol": {
+            "const": "sg-ipc-1"
+          },
+          "sessionId": {
+            "$ref": "#/$defs/nonce"
+          },
+          "engineEpoch": {
+            "$ref": "#/$defs/nonce"
+          },
+          "eventSeq": {
+            "$ref": "#/$defs/counter"
+          }
+        },
+        "required": [
+          "protocol",
+          "sessionId",
+          "engineEpoch",
+          "eventSeq"
+        ],
+        "additionalProperties": false
+      },
+      "metaReceiptGetInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "required": [
+          "requestId"
+        ],
+        "additionalProperties": false
+      },
+      "metaReceiptGetOutput": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "found": {
+                "const": false
+              }
+            },
+            "required": [
+              "found"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "found": {
+                "const": true
+              },
+              "requestId": {
+                "$ref": "#/$defs/id"
+              },
+              "receipt": {
+                "$ref": "#/$defs/metaReceiptSummary"
+              }
+            },
+            "required": [
+              "found",
+              "requestId",
+              "receipt"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "authorityRequest": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "invoke"
+              },
+              "sessionBindingToken": {
+                "$ref": "#/$defs/nonce"
+              },
+              "requestText": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 262144
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "sessionBindingToken",
+              "requestText"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "initialize"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "expectedRuntimeManifestSha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "resolvedDataRoot": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 32768
+                  },
+                  "sourcePackageManifestSha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "expectedRuntimeManifestSha256",
+                  "resolvedDataRoot",
+                  "sourcePackageManifestSha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "session.open"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "$ref": "#/$defs/nonce"
+                  },
+                  "requestedRunId": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/id"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "mode": {
+                    "enum": [
+                      "entry",
+                      "active",
+                      "terminal_review"
+                    ]
+                  }
+                },
+                "required": [
+                  "sessionId",
+                  "requestedRunId",
+                  "mode"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "session.close"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "sessionBindingToken": {
+                    "$ref": "#/$defs/nonce"
+                  }
+                },
+                "required": [
+                  "sessionBindingToken"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "quiesce"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "reason": {
+                    "enum": [
+                      "renderer_lost",
+                      "app_close",
+                      "storage_operation",
+                      "explicit_restart"
+                    ]
+                  }
+                },
+                "required": [
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "stop"
+              },
+              "body": {
+                "type": "object",
+                "properties": {},
+                "required": [],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "health"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "probeId": {
+                    "$ref": "#/$defs/uuid"
+                  }
+                },
+                "required": [
+                  "probeId"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "authorityReply": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "invoke_reply"
+              },
+              "responseText": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1048576
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "responseText"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "initialize"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "ready",
+                      "blocked"
+                    ]
+                  },
+                  "reasonCode": {
+                    "enum": [
+                      "NONE",
+                      "RUNTIME_MISMATCH",
+                      "STORAGE_INCOMPATIBLE",
+                      "STORAGE_CORRUPT",
+                      "SOURCE_MISMATCH"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "reasonCode"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "session.open"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "sessionId": {
+                    "$ref": "#/$defs/nonce"
+                  },
+                  "sessionBindingToken": {
+                    "$ref": "#/$defs/nonce"
+                  }
+                },
+                "required": [
+                  "sessionId",
+                  "sessionBindingToken"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "session.close"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "closed": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "closed"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "quiesce"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "atCommittedBoundary": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "atCommittedBoundary"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "stop"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "databaseClosed": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "databaseClosed"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "health"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "probeId": {
+                    "$ref": "#/$defs/uuid"
+                  },
+                  "state": {
+                    "enum": [
+                      "starting",
+                      "ready",
+                      "quiescing",
+                      "blocked",
+                      "stopping"
+                    ]
+                  }
+                },
+                "required": [
+                  "probeId",
+                  "state"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "enum": [
+                  "initialize",
+                  "session.open",
+                  "session.close",
+                  "quiesce",
+                  "stop",
+                  "health"
+                ]
+              },
+              "ok": {
+                "const": false
+              },
+              "errorCode": {
+                "enum": [
+                  "INVALID_ENVELOPE",
+                  "SESSION_EXPIRED",
+                  "RUNTIME_MISMATCH",
+                  "STORAGE_UNAVAILABLE",
+                  "SOURCE_MISMATCH",
+                  "INTERNAL_ERROR"
+                ]
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "errorCode"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "metaReceiptSummary": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "enum": [
+              "run.begin",
+              "settings.update",
+              "run.resume",
+              "run.save",
+              "run.abandon",
+              "run.closeReview",
+              "run.delete",
+              "profile.delete",
+              "backup.restore",
+              "support.export"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "committed",
+              "rejected",
+              "cleanup_pending"
+            ]
+          },
+          "storageCommitted": {
+            "type": "boolean"
+          },
+          "backupCommitted": {
+            "type": "boolean"
+          },
+          "cleanupPending": {
+            "type": "boolean"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "enum": [
+                  "INVALID_REQUEST",
+                  "CONFIRMATION_REQUIRED",
+                  "VIEW_REFRESH_REQUIRED",
+                  "STORAGE_UNAVAILABLE",
+                  "INCOMPATIBLE_BINDING",
+                  "CORRUPT_SAVE",
+                  "KNOWN_TERMINAL_CONFLICT",
+                  "CLEANUP_INCOMPLETE",
+                  "EXPORT_UNCERTAIN",
+                  "EXPORT_CANCELLED",
+                  "EXPORT_FAILED"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "storageCommitted",
+          "backupCommitted",
+          "cleanupPending",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "schemaRegistry": [
+    {
+      "id": "urn:servive:runtime-contract:v1",
+      "path": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json",
+      "pointer": "/jsonSchemas"
+    },
+    {
+      "id": "https://servive.invalid/design/product-command-and-view-v1.schema.json",
+      "path": "docs/research-data/product-command-and-view-contract-v1-2026-12-08.json",
+      "pointer": "/jsonSchemas"
+    },
+    {
+      "id": "https://servive.invalid/design/product-storage-v1.schema.json",
+      "path": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+      "pointer": "/jsonSchemas"
+    },
+    {
+      "id": "https://servive.invalid/design/product-action-arguments-v1.schema.json",
+      "path": "docs/product-design/product-action-arguments-v1.schema.json",
+      "pointer": ""
+    }
+  ],
+  "sourceEvidence": [
+    {
+      "key": "electron-security-pinned",
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.6.1/docs/tutorial/security.md",
+      "observedAtUtc": "2026-12-08T14:11:48.721632+00:00",
+      "observedAtKst": "2026-12-08T23:11:48.721632+09:00",
+      "httpStatus": 200,
+      "bytes": 32555,
+      "sha256": "9bec21b1e4e451fb710685d09e0cdfd1770df02ffd44ad6afebf976f4cbac50a",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:11:56 GMT",
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "key": "electron-utility-pinned",
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.6.1/docs/api/utility-process.md",
+      "observedAtUtc": "2026-12-08T14:11:48.722291+00:00",
+      "observedAtKst": "2026-12-08T23:11:48.722291+09:00",
+      "httpStatus": 200,
+      "bytes": 10425,
+      "sha256": "07a4bfa6382d8617c7692f01d741dd5e01d88566b9b62ba704471a395d20a175",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:11:56 GMT",
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "key": "electron-protocol-pinned",
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.6.1/docs/api/protocol.md",
+      "observedAtUtc": "2026-12-08T14:11:48.723221+00:00",
+      "observedAtKst": "2026-12-08T23:11:48.723221+09:00",
+      "httpStatus": 200,
+      "bytes": 22051,
+      "sha256": "396965b45a02894e222a78c42e1668fbc0d75b45a2b891d70faaf7f178337810",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:11:56 GMT",
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "key": "electron-contextbridge-pinned",
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.6.1/docs/api/context-bridge.md",
+      "observedAtUtc": "2026-12-08T14:11:54.294815+00:00",
+      "observedAtKst": "2026-12-08T23:11:54.294815+09:00",
+      "httpStatus": 200,
+      "bytes": 7961,
+      "sha256": "00face9e98c46c71250fa96754d010dec1a58eb59a2c41b7f3c4a84a5043ef44",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:11:56 GMT",
+        "Content-Type": "text/plain; charset=utf-8"
+      }
+    },
+    {
+      "key": "electron-fuses-doc",
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.6.1/docs/tutorial/fuses.md",
+      "observedAtUtc": "2026-12-08T14:06:29.998039+00:00",
+      "observedAtKst": "2026-12-08T23:06:29.998039+09:00",
+      "httpStatus": 200,
+      "bytes": 10984,
+      "sha256": "6c8a3545df38bfa09ba522f524db52e693516a5c07130e0cf1c54094cc3910a0"
+    },
+    {
+      "key": "node-sqlite-doc",
+      "url": "https://raw.githubusercontent.com/nodejs/node/v24.23.0/doc/api/sqlite.md",
+      "observedAtUtc": "2026-12-08T14:06:24.047756+00:00",
+      "observedAtKst": "2026-12-08T23:06:24.047756+09:00",
+      "httpStatus": 200,
+      "bytes": 70439,
+      "sha256": "e42f138c42d50591a445f919ca3e3fa26523303e44bc3f3c43603ef2a14c9509"
+    },
+    {
+      "key": "electron-readme",
+      "url": "https://raw.githubusercontent.com/electron/electron/v45.6.1/README.md",
+      "observedAtUtc": "2026-12-08T14:06:24.048963+00:00",
+      "observedAtKst": "2026-12-08T23:06:24.048963+09:00",
+      "httpStatus": 200,
+      "bytes": 4450,
+      "sha256": "cb788749d3f0d3991e9c17b0cbcd9fd15a8c9bd73e45874d0a936fdbd9d3745b"
+    },
+    {
+      "key": "windows-support",
+      "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+      "observedAtUtc": "2026-12-08T14:11:54.337668+00:00",
+      "observedAtKst": "2026-12-08T23:11:54.337668+09:00",
+      "httpStatus": 200,
+      "bytes": 138120,
+      "sha256": "60c5ee6fee0c944e4337ec87e93d525679a83c7cbdd72c0e9661e0e595a46bb6",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:11:59 GMT",
+        "Content-Type": "text/html",
+        "Last-Modified": "Thu, 19 Nov 2026 20:24:33 GMT"
+      }
+    },
+    {
+      "key": "apple-security",
+      "url": "https://support.apple.com/en-us/100100",
+      "observedAtUtc": "2026-12-08T14:11:56.821604+00:00",
+      "observedAtKst": "2026-12-08T23:11:56.821604+09:00",
+      "httpStatus": 200,
+      "bytes": 290940,
+      "sha256": "599f3a3ebb3a0fc6434e2a5b542a4ebccaf35e6106349f52322d54be6687a546",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:12:02 GMT",
+        "Content-Type": "text/html;charset=utf-8",
+        "Last-Modified": "Fri, 04 Dec 2026 12:00:00 GMT"
+      }
+    },
+    {
+      "key": "microsoft-electron-msix",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/dev-tools/winapp-cli/guides/electron-packaging",
+      "observedAtUtc": "2026-12-08T14:13:13.271246+00:00",
+      "observedAtKst": "2026-12-08T23:13:13.271246+09:00",
+      "httpStatus": 200,
+      "bytes": 63740,
+      "sha256": "62b0db8ff6bd8a1b975e4e96ebdccb3788270be3c10d64c9a8cc78b63c3c7165"
+    },
+    {
+      "key": "forge-dmg",
+      "url": "https://www.electronforge.io/config/makers/dmg.md",
+      "observedAtUtc": "2026-12-08T14:11:56.988020+00:00",
+      "observedAtKst": "2026-12-08T23:11:56.988020+09:00",
+      "httpStatus": 200,
+      "bytes": 2204,
+      "sha256": "b032dc4de55c49de6fd0b3af043271b34efde2253db760f9f79cc40c58fed597",
+      "headers": {
+        "Date": "Tue, 08 Dec 2026 14:12:00 GMT",
+        "Content-Type": "text/markdown; charset=utf-8"
+      }
+    },
+    {
+      "key": "forge-msix-source",
+      "url": "https://raw.githubusercontent.com/electron/forge/v8.0.1/packages/maker/msix/src/MakerMSIX.ts",
+      "observedAtUtc": "2026-12-08T14:13:13.271801+00:00",
+      "observedAtKst": "2026-12-08T23:13:13.271801+09:00",
+      "httpStatus": 200,
+      "bytes": 2299,
+      "sha256": "dd5e24039311c11760b24c2b005debc4ca7d38e38575dbc2cff02f0360ab1def"
+    },
+    {
+      "key": "msix-config-source",
+      "url": "https://raw.githubusercontent.com/electron/forge/v8.0.1/packages/maker/msix/src/Config.ts",
+      "observedAtUtc": "2026-12-08T14:14:19.454077+00:00",
+      "observedAtKst": "2026-12-08T23:14:19.454077+09:00",
+      "httpStatus": 200,
+      "bytes": 1638,
+      "sha256": "fa39a7a3bb5dba9aee129ba387e694770f0eafcc524876f620294e795aa1e42c"
+    },
+    {
+      "id": "app-data-doc",
+      "url": "https://www.electronjs.org/docs/latest/api/app",
+      "observedDate": "2026-12-08",
+      "webReference": "turn869713835search6",
+      "supports": "userData/sessionData separation"
+    },
+    {
+      "id": "msix-virtualization-doc",
+      "url": "https://learn.microsoft.com/en-us/windows/msix/desktop/flexible-virtualization",
+      "observedDate": "2026-12-08",
+      "webReference": "turn869713835search1",
+      "supports": "default virtualized AppData/uninstall behavior; unvirtualizedResources not selected"
+    },
+    {
+      "id": "forge-msix-doc",
+      "url": "https://www.electronforge.io/config/makers/msix",
+      "observedDate": "2026-12-08",
+      "webReference": "turn144050334view0",
+      "supports": "maker is experimental, exactpin and Windows-only native build"
+    },
+    {
+      "key": "libuv-win-fs",
+      "url": "https://raw.githubusercontent.com/libuv/libuv/v1.52.1/src/win/fs.c",
+      "observedAtUtc": "2026-12-08T14:43:25.327406+00:00",
+      "observedAtKst": "2026-12-08T23:43:25.327406+09:00",
+      "httpStatus": 200,
+      "bytes": 107423,
+      "sha256": "41633b8f58bb08c21f2dc8daa32990365e2df7154bb167a076e470339a218d18",
+      "supports": "selected libuv Windows fsync calls FlushFileBuffers and reports failure; does not establish directory/physical power-loss behavior"
+    }
+  ],
+  "nativeCompatibilityEvidence": {
+    "selected-build-node": {
+      "report": {
+        "schema": "isolated-runtime-capability-probe/1",
+        "observedAtUtc": "2026-12-08T15:05:43.591Z",
+        "scope": "native module/API/SQLite temporary-file compatibility only",
+        "host": {
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "mode": "standalone_node",
+        "versions": {
+          "node": "24.23.0",
+          "acorn": "8.19.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.1",
+          "cldr": "48.0",
+          "icu": "78.3",
+          "llhttp": "9.4.4",
+          "merve": "1.2.2",
+          "modules": "137",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.71.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "3.5.9",
+          "simdjson": "5.1.1",
+          "simdutf": "6.4.0",
+          "sqlite": "3.54.1",
+          "tz": "2026e",
+          "undici": "7.30.2",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "13.6.233.17-node.66",
+          "zlib": "1.3.2.1-motley-9f9f52c",
+          "zstd": "1.5.7"
+        },
+        "expected": {
+          "node": "24.23.0",
+          "sqlite": "3.54.1"
+        },
+        "checks": [
+          "exact_node_version",
+          "DatabaseSync_export",
+          "online_backup_export",
+          "exact_sqlite_version",
+          "delete_journal",
+          "extra_synchronous",
+          "foreign_keys_enabled",
+          "int64_bigint_bind_and_read_exact",
+          "FK_failure_rollback",
+          "strict_tables_and_atomic_commit",
+          "backup_integrity",
+          "backup_readonly_reopen_exact",
+          "backup_foreign_key_integrity"
+        ],
+        "productBootstrapRuns": 0,
+        "browserWindowsCreated": 0,
+        "productFilesWritten": 0,
+        "releaseAcceptanceClaimed": false,
+        "sqlite": {
+          "version": "3.54.1",
+          "sourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76"
+        },
+        "logicalDigest": "0938f144b38a2256d63868cdde2df49b750195f0efc3884c45f024c788df73c5",
+        "status": "passed",
+        "probeTemporaryFilesRemoved": true,
+        "passedChecks": 13,
+        "totalPassedChecks": 13,
+        "excludedClaims": [
+          "Electron utilityProcess bootstrap",
+          "Windows/macOS packaged application",
+          "product storage runtime/recovery behavior",
+          "power-loss durability",
+          "renderer IPC",
+          "signed distribution"
+        ]
+      },
+      "observedAtAsiaSeoul": "2026-12-09T00:05:43.591000+09:00",
+      "stdoutSha256": "115e49d575f1f458cb72bc74a84eac425f1e90970e31f83300683bf9e6ea538f",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scriptPath": "experiments/product-runtime-compatibility-probe.mjs",
+      "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a",
+      "probeBinarySha256": "20cde0b1c49e2e26eb1807a4db216f18b015dd4c94e7a04fcab6b1bbaed35ec7",
+      "officialSourceArchiveSha256": "2fc22187ff0f84142061112bb34fa8e1f5161172f0735b8aa98ba45917fa2369",
+      "binaryHashMeaning": "SHA256 of the exact extracted executable used; officialSourceArchiveSha256 separately pins the downloaded official archive"
+    },
+    "selected-electron": {
+      "report": {
+        "schema": "isolated-runtime-capability-probe/1",
+        "observedAtUtc": "2026-12-08T15:10:02.437Z",
+        "scope": "native module/API/SQLite temporary-file and selected DDL memory compatibility only",
+        "host": {
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "mode": "electron_run_as_node",
+        "versions": {
+          "node": "24.23.0",
+          "acorn": "8.19.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.4",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.71.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "5.1.1",
+          "simdutf": "7.7.0",
+          "sqlite": "3.54.1",
+          "tz": "2026e",
+          "undici": "7.30.2",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.95-electron.3a67486a9f260d90",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.6.1",
+          "chrome": "156.0.8078.129"
+        },
+        "expected": {
+          "electron": "45.6.1",
+          "node": "24.23.0",
+          "sqlite": "3.54.1"
+        },
+        "checks": [
+          "exact_node_version",
+          "exact_electron_version",
+          "DatabaseSync_export",
+          "online_backup_export",
+          "exact_sqlite_version",
+          "delete_journal",
+          "extra_synchronous",
+          "foreign_keys_enabled",
+          "int64_bigint_bind_and_read_exact",
+          "FK_failure_rollback",
+          "strict_tables_and_atomic_commit",
+          "backup_integrity",
+          "backup_readonly_reopen_exact",
+          "backup_foreign_key_integrity"
+        ],
+        "productBootstrapRuns": 0,
+        "browserWindowsCreated": 0,
+        "productFilesWritten": 0,
+        "releaseAcceptanceClaimed": false,
+        "sqlite": {
+          "version": "3.54.1",
+          "sourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76"
+        },
+        "logicalDigest": "0938f144b38a2256d63868cdde2df49b750195f0efc3884c45f024c788df73c5",
+        "productDdl": {
+          "scope": "exact selected product DDL in fresh memory database only",
+          "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+          "ddlBytes": 133701,
+          "checks": [
+            "selected_DDL_executes",
+            "selected_DDL_foreign_keys_enabled",
+            "selected_DDL_foreign_key_check_clean",
+            "selected_DDL_integrity_check_clean",
+            "selected_DDL_application_id",
+            "selected_DDL_user_version"
+          ],
+          "callerHeaderSetup": {
+            "applicationId": 1398163249,
+            "userVersion": 1,
+            "enclosingTransaction": "BEGIN IMMEDIATE / COMMIT",
+            "source": "selected DDL fresh-create caller contract"
+          },
+          "applicationId": 1398163249,
+          "userVersion": 1,
+          "schemaCounts": {
+            "table": 59,
+            "index": 18,
+            "trigger": 222,
+            "view": 2
+          },
+          "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+          "passedChecks": 6,
+          "applicationRowsInserted": 0,
+          "productDatabaseFilesCreated": 0,
+          "excludedClaims": [
+            "application FK behavior with populated rows",
+            "domain/precommit authority",
+            "product engine",
+            "filesystem crash/recovery",
+            "Windows/macOS packaged execution"
+          ]
+        },
+        "status": "passed",
+        "probeTemporaryFilesRemoved": true,
+        "passedChecks": 14,
+        "totalPassedChecks": 20,
+        "excludedClaims": [
+          "Electron utilityProcess bootstrap",
+          "Windows/macOS packaged application",
+          "product storage runtime/recovery behavior",
+          "power-loss durability",
+          "renderer IPC",
+          "signed distribution"
+        ]
+      },
+      "observedAtAsiaSeoul": "2026-12-09T00:10:02.437000+09:00",
+      "stdoutSha256": "d58e654e0d7aa1d8a8b0cf2e28f925824b237d5a7405fb60fd67a85d26c4dd19",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scriptPath": "experiments/product-runtime-compatibility-probe.mjs",
+      "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a",
+      "probeBinarySha256": "22c9a270398df8c10980cf5607c41f3f6fccb52d943cd29b3f415c7535681d09",
+      "officialSourceArchiveSha256": "c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c",
+      "binaryHashMeaning": "SHA256 of the exact extracted executable used; officialSourceArchiveSha256 separately pins the downloaded official archive",
+      "ddlPath": "docs/product-design/product-storage-v1.sql",
+      "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5"
+    },
+    "limits": "Linux x64 actual unmodified Electron RunAsNode and standalone selected Node builtin SQLite API/temporary-file probe; exact selected final DDL compiled in a fresh memory database with caller-owned header PRAGMAs and transaction. This is not GUI/window execution, utility bootstrap, a fused binary, populated product engine/domain behavior, Windows/macOS packaged execution, or physical power-loss acceptance.",
+    "nativeDdlPreflightCorrection": {
+      "status": "harness_corrected_and_necessary_recheck_passed",
+      "firstAttemptReport": {
+        "schema": "isolated-runtime-capability-probe/1",
+        "observedAtUtc": "2026-12-08T14:59:41.066Z",
+        "scope": "native module/API/SQLite temporary-file and selected DDL memory compatibility only",
+        "host": {
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "mode": "electron_run_as_node",
+        "versions": {
+          "node": "24.23.0",
+          "acorn": "8.19.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.4",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.71.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "5.1.1",
+          "simdutf": "7.7.0",
+          "sqlite": "3.54.1",
+          "tz": "2026e",
+          "undici": "7.30.2",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.95-electron.3a67486a9f260d90",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.6.1",
+          "chrome": "156.0.8078.129"
+        },
+        "expected": {
+          "electron": "45.6.1",
+          "node": "24.23.0",
+          "sqlite": "3.54.1"
+        },
+        "checks": [
+          "exact_node_version",
+          "exact_electron_version",
+          "DatabaseSync_export",
+          "online_backup_export",
+          "exact_sqlite_version",
+          "delete_journal",
+          "extra_synchronous",
+          "foreign_keys_enabled",
+          "int64_bigint_bind_and_read_exact",
+          "FK_failure_rollback",
+          "strict_tables_and_atomic_commit",
+          "backup_integrity",
+          "backup_readonly_reopen_exact",
+          "backup_foreign_key_integrity"
+        ],
+        "productBootstrapRuns": 0,
+        "browserWindowsCreated": 0,
+        "productFilesWritten": 0,
+        "releaseAcceptanceClaimed": false,
+        "sqlite": {
+          "version": "3.54.1",
+          "sourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76"
+        },
+        "logicalDigest": "0938f144b38a2256d63868cdde2df49b750195f0efc3884c45f024c788df73c5",
+        "status": "failed",
+        "error": {
+          "name": "AssertionError",
+          "code": "ERR_ASSERTION",
+          "message": "selected_DDL_application_id"
+        },
+        "probeTemporaryFilesRemoved": true,
+        "passedChecks": 14,
+        "totalPassedChecks": 14,
+        "excludedClaims": [
+          "Electron utilityProcess bootstrap",
+          "Windows/macOS packaged application",
+          "product storage runtime/recovery behavior",
+          "power-loss durability",
+          "renderer IPC",
+          "signed distribution"
+        ]
+      },
+      "firstAttemptStdoutSha256": "171eccc8e55d87dd980df5671bd4db80c1cbf18996fc6eb664761dc8bc8c514e",
+      "firstAttemptScriptSha256": "537c238117ed088da3364946209066c3fcf0ce7d61cd25806b442aec0fcda7fc",
+      "finding": "The first harness omitted the caller-owned application_id/user_version initialization that the selected DDL header explicitly requires. The assertion selected_DDL_application_id therefore failed after DDL execution, FK and integrity checks. This was not classified as a DDL defect.",
+      "correction": "The probe now sets application_id=0x53564731 and user_version=1 within BEGIN IMMEDIATE before executing the unchanged exact DDL, then commits before inspecting the selected header and schema shape.",
+      "ddlModified": false,
+      "unchangedDdlSha256": "cc07411fc6e64d8b155cd006b3900298ea0ebf2226d0db5eceac2549a603038c",
+      "finalScriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a",
+      "finalRunRef": "#/nativeCompatibilityEvidence/selected-electron",
+      "firstFailureRetained": true,
+      "laterSourceFormattingRef": "#/nativeCompatibilityEvidence/ddlSourceFormattingUpdate"
+    },
+    "ddlSourceFormattingUpdate": {
+      "reason": "Pre-publication git diff --cached --check detected trailing whitespace; the storage owner removed 47 trailing spaces without changing SQL tokens or line count. The exact-byte DDL and sqlite_schema SQL-text digests therefore changed and required one native recheck.",
+      "previousDdlSha256": "cc07411fc6e64d8b155cd006b3900298ea0ebf2226d0db5eceac2549a603038c",
+      "currentDdlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+      "previousSchemaShapeSha256": "29eb8dde77bf9e557b3a08021f296d5bc1c9ac24a4a4722aff8561853a03fd50",
+      "currentSchemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+      "previousSuccessfulStdoutSha256": "67cbb4d28f8fbe9cb293e83c59435afebea835854ebc6669122b49877bac68d4",
+      "currentSuccessfulStdoutSha256": "d58e654e0d7aa1d8a8b0cf2e28f925824b237d5a7405fb60fd67a85d26c4dd19",
+      "probeScriptChanged": false,
+      "standaloneNodeReexecuted": false,
+      "strictSchemasChanged": false,
+      "strictSchemasReexecuted": false,
+      "nativeRecheckCount": 1,
+      "nativeCoreChecks": 14,
+      "nativeDdlChecks": 6,
+      "scope": "Exact selected DDL memory compatibility evidence after source formatting only; no new design decision or product execution."
+    }
+  },
+  "unexecutedAcceptance": [
+    {
+      "id": "RT-OS-WIN",
+      "condition": "native Windows x64 packaged utilityProcess starts with production fuses; exact Electron/Node/SQLite probes and MSIX identity/install/update/uninstall path behavior",
+      "status": "not_run"
+    },
+    {
+      "id": "RT-OS-MAC",
+      "condition": "native AppleSilicon packaged utilityProcess under hardened runtime, jit entitlements, notarization/stapling and signature verification; exact module probe",
+      "status": "not_run"
+    },
+    {
+      "id": "RT-IPC",
+      "condition": "real sandbox/preload IPC spoofing, unknown keys, stale session, concurrent/backpressure/late-reply tests and public-view information boundaries",
+      "status": "not_run"
+    },
+    {
+      "id": "RT-STORAGE",
+      "condition": "populated product DDL+driver and engine integration, actual crashes around P7/claim/meta deletion/backup restore, disk-full and incompatible-schema recovery on both target OS; the separate empty-memory final DDL syntax/header/shape compatibility probe already passed",
+      "status": "not_run"
+    },
+    {
+      "id": "RT-ASSETS",
+      "condition": "real92assets/11audio/font imports,64MiB logicalcache traces, no hidden overlays, actual RAM/GPU measurement and text/keyboard/IME/Narrator/VoiceOver",
+      "status": "not_run"
+    },
+    {
+      "id": "RT-RELEASE",
+      "condition": "actual production content/licences, final public identities/accounts/legal/ratings/paid-membership constraints, Store certification or signed+notarizedMac release",
+      "status": "blocked_or_pending_external_acceptance"
+    }
+  ],
+  "completionBoundary": {
+    "technicalDecisionsClosed": true,
+    "runtimePackagesPinned": true,
+    "nativeEmbeddedSqliteSubsetVerified": true,
+    "productEngineImplemented": false,
+    "packagedOsSupportProven": false,
+    "publicReleaseReady": false,
+    "noNewGameplayPurpose": true,
+    "noPhysicalPowerLossGuarantee": true,
+    "nativeFinalDdlMemoryCompatibilityVerified": true
+  },
+  "runtimeManifestSha256": "210f9d8eced6bd9677ed14b2ec06613929db93add2b9d58ea37e7e9f11764c9a",
+  "performanceAcceptance": {
+    "status": "selected measurable acceptance targets; no device benchmark performed",
+    "source": "docs/290-current-technical-design-specification.md#315-최소-환경검증인수-계획",
+    "testHardwareTarget": {
+      "physicalRamBytes": 8589934592,
+      "logicalContentPixels": [
+        1280,
+        720
+      ],
+      "workingFreeBytesBeforeRun": 2147483648,
+      "additionalLayouts": [
+        [
+          1440,
+          900
+        ],
+        [
+          1920,
+          1080
+        ]
+      ],
+      "textScalePct": [
+        100,
+        200
+      ],
+      "claim": "target test configuration, not validated minimum or guarantee; pin real CPU/GPU/OS/driver/displayScale/powerMode/build hashes in future record",
+      "logicalCpuTargetAtLeast": 4
+    },
+    "thresholds": {
+      "processTreeRssIdleBytes": 536870912,
+      "processTreeRssPeakBytes": 1073741824,
+      "durableReceiptP95Ms": 150,
+      "longTurnP95Ms": 2000,
+      "processColdStartP95Ms": 5000,
+      "mapPanZoomMinimumTargetFps": 30,
+      "activeTransitionSoftDecodedBytes": 33554432,
+      "hardLogicalDecodedCacheBytes": 67108864
+    },
+    "statistics": {
+      "clock": "monotonic host performance clock; never fed into simulated time",
+      "percentile": "sort per-test raw samples ascending and use nearest-rank ceil(0.95*N),1-based; report N,median,p95,max and each cohort, no cross-OS averaging",
+      "pin": [
+        "exact runtime/lock/app/source hashes",
+        "supported OS branch+patch+architecture",
+        "real CPU/GPU/RAM/free space/power mode/display scale",
+        "selected run/seed/variant and fixed input trace hash",
+        "warmup counts and actual sampler method"
+      ],
+      "failedRuns": "count/report failures/timeouts, never silently discard or replace them with a faster sample"
+    },
+    "cases": [
+      {
+        "id": "PERF-RECEIPT",
+        "samples": 100,
+        "cohorts": {
+          "acceptedWait1": 25,
+          "acceptedWait60": 25,
+          "sameKeyRetriesOfAcceptedRequests": 25,
+          "knownPublicRejections": 25
+        },
+        "warmupCallsExcluded": 10,
+        "measure": "preload invoke entry to decoded matching durable own receipt (pending/admitted is not completed gameplay); include schema/IPC/P0/SQLite commit. Use deterministic legal first-release review.wait recipes and fixed source fixtures; rejected/duplicate requests do not consume world time. Report total and each cohortp95, all must meet150ms."
+      },
+      {
+        "id": "PERF-LONG-TURN",
+        "samples": 30,
+        "measure": "accepted review.wait minutes60 through authoritative eligible completion/mandatory interruption P7 plus own public result; actual25actors and selected finite stocks/source graph; restart each test from explicitly recorded test fixture, never add player rewind UI. Include one fixture crossing authored due-event boundary and record exact mix. p95<=2000ms."
+      },
+      {
+        "id": "PERF-COLD-START",
+        "samples": 10,
+        "measure": "external executable launch to first usable E screen and authority ready with compatible DB; all prior app processes absent for10seconds, normal OS filesystem cache retained. Report process-cold, not disk-cold. No DevTools/build server. p95 nearest rank=10th(max) sample, target<=5000ms; first-ever initialization reported separately."
+      },
+      {
+        "id": "PERF-MEMORY",
+        "idleMinutes": 10,
+        "measure": "loaded idle L with no active world advance, sample all app main/renderer/utility/GPU/helper resident sets every1second; tree RSS is sum and may double-count shared pages. Idle maximum<=512MiB; peak across receipt/long-turn/map workload<=1024MiB. Record GPU memory separately when measurable; never call this physical total allocation."
+      },
+      {
+        "id": "PERF-MAP",
+        "trials": 3,
+        "secondsPerTrial": 60,
+        "measure": "deterministic repeated pan/zoom on selected local344node/68way region with actor-known overlays, no remote tiles; capture presented frame intervals at1280x720 and200% text. For each trial p95 frame interval<=33.333...ms and report long-frame count, while hard cache never exceeds64MiB."
+      }
+    ],
+    "boundary": "run on every selected OS/architecture acceptance target after implementation. No current RAM8GiB/minimumCPU, latency/fps, power-loss or target-OS success is claimed. Misses block acceptance and require evidence-based optimization; no automatic new runtime/platform fallback."
+  },
+  "verification": {
+    "scope": "design/source/strict-schema/native builtin-module and final memory-DDL compatibility only",
+    "productEngineExecutions": 0,
+    "windowsPackageExecutions": 0,
+    "macosPackageExecutions": 0,
+    "actualUiExecutions": 0,
+    "strictAjv": {
+      "version": "8.20.0",
+      "node": "24.23.0",
+      "strict": true,
+      "strictRequired": true,
+      "coerceTypes": false,
+      "useDefaults": false,
+      "removeAdditional": false,
+      "resources": {
+        "actionDefs": 67,
+        "commandDefs": 26,
+        "runtimeDefs": 43,
+        "storageDefs": 52
+      },
+      "compilePassed": true,
+      "customFormatBoundaryFixturesPassed": 22,
+      "semanticAnnotationKindCount": 23,
+      "resultSha256": "9d42f16c025e7df626d12ed2ab6cbd2663f8b3c3f51dc8902bf3ecccaf8105f8",
+      "compileHarnessSha256": "99d0fd61ce5f1f3b534bc7543585d995e57ef670fb642013aee9f215a2a9f1ee",
+      "report": {
+        "scope": "selected design JSON Schema compile and exact decimal boundary fixtures; no engine/OS package execution",
+        "strictMode": true,
+        "strictRequired": true,
+        "results": [
+          {
+            "schema": "action",
+            "defs": 67,
+            "status": "passed"
+          },
+          {
+            "schema": "commands",
+            "defs": 26,
+            "status": "passed"
+          },
+          {
+            "schema": "runtime",
+            "defs": 43,
+            "status": "passed"
+          },
+          {
+            "schema": "storage",
+            "defs": 52,
+            "status": "passed"
+          }
+        ],
+        "formatFixtures": {
+          "passed": 22,
+          "total": 22,
+          "checks": [
+            {
+              "format": "sg-uint63",
+              "value": "0",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-uint63",
+              "value": "9223372036854775807",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-uint63",
+              "value": "9223372036854775808",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-uint63",
+              "value": "-1",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "-9223372036854775808",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "9223372036854775807",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "-9223372036854775809",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "9223372036854775808",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-uint64",
+              "value": "18446744073709551615",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-uint64",
+              "value": "18446744073709551616",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-minute",
+              "value": "80640",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-minute",
+              "value": "80641",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "-0",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "+1",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "01",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "1.0",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "1e3",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": " 1",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "NaN",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "Infinity",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": 0,
+              "expected": false,
+              "passed": true
+            }
+          ]
+        },
+        "semanticRefAnnotation": {
+          "registeredRoles": [
+            "actor",
+            "agreement",
+            "asset",
+            "claim",
+            "effect",
+            "effect_or_evidence_receipt",
+            "event",
+            "evidence_receipt",
+            "job",
+            "lot",
+            "observation",
+            "observation.self",
+            "offer",
+            "origin",
+            "place",
+            "principal",
+            "restriction",
+            "route",
+            "service",
+            "space",
+            "static.configuration",
+            "static.policy",
+            "static.task"
+          ],
+          "validationClaim": "annotation only; real same-run/known reference/authority checks remain mandatory storage preCommitAssertions"
+        }
+      },
+      "schemaObjectDigests": [
+        {
+          "id": "urn:servive:runtime-contract:v1",
+          "path": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json",
+          "pointer": "/jsonSchemas",
+          "sha256": "3f63d3c1c185064983a67ce39809a5ca445d8901840b1ae192557b35bae3565d",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata"
+        },
+        {
+          "id": "https://servive.invalid/design/product-command-and-view-v1.schema.json",
+          "path": "docs/research-data/product-command-and-view-contract-v1-2026-12-08.json",
+          "pointer": "/jsonSchemas",
+          "sha256": "42b766f92b038fc0b2ac82be410e8ecd9594fd41e4266e2b64b0c5fb4937fadd",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata"
+        },
+        {
+          "id": "https://servive.invalid/design/product-storage-v1.schema.json",
+          "path": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+          "pointer": "/jsonSchemas",
+          "sha256": "048c45bb84807da7a2c5be62d8442fcd42adf6c2c06f8238439109c15f18f5e6",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata"
+        },
+        {
+          "id": "https://servive.invalid/design/product-action-arguments-v1.schema.json",
+          "path": "docs/product-design/product-action-arguments-v1.schema.json",
+          "pointer": "",
+          "sha256": "3781b96e57ef99b7bd287b18549686b36b36e8d5758a7381284f83d928dc51b9",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata"
+        }
+      ]
+    },
+    "nativeBuiltinSubset": {
+      "standaloneNodeChecks": 13,
+      "electronEmbeddedChecks": 14,
+      "passed": 27,
+      "sqliteVersion": "3.54.1",
+      "scope": "temporary fixture schema and exact native API/backup compatibility; separate final DDL results below",
+      "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a"
+    },
+    "manifestStaticChecks": {
+      "passed": 12,
+      "scope": "exact version/integrity/lock/hash/limits/no acceptance overclaim; latest command count18 checked separately"
+    },
+    "gameplayPurposeCountUnchanged": 26,
+    "engineMethods": 5,
+    "desktopMethods": 13,
+    "nativeProductDdl": {
+      "status": "passed",
+      "passed": 6,
+      "total": 6,
+      "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+      "schemaCounts": {
+        "table": 59,
+        "index": 18,
+        "trigger": 222,
+        "view": 2
+      },
+      "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+      "applicationRowsInserted": 0,
+      "productDatabaseFilesCreated": 0,
+      "productEngineExecution": false,
+      "sourceReportRef": "#/nativeCompatibilityEvidence/selected-electron/report/productDdl"
+    },
+    "finalCrossContractChecks": {
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        "18_closed_commands_and_36_input_output_targets",
+        "five_engine_and_thirteen_desktop",
+        "profile_filename_pointer_resolves",
+        "raster_budget_pointer_resolves",
+        "display_identity_pointer_resolves",
+        "final_storage_contract_hash",
+        "profile_hashed_filename_rule_identical",
+        "database_and_installation_log_paths_identical",
+        "manifest_pin_current",
+        "final_ddl_pin_current",
+        "both_native_reports_use_final_probe",
+        "native_core_27_and_ddl_6",
+        "product_and_target_os_executions_zero"
+      ],
+      "scope": "final owned evidence pins and exact cross-file paths/schema targets only; no engine execution",
+      "sourceFormattingUpdateRef": "#/nativeCompatibilityEvidence/ddlSourceFormattingUpdate"
+    }
+  }
+}
