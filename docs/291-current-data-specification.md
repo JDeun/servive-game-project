@@ -500,6 +500,12 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 [300 §31](300-first-release-scope-selection-proposal.md#31-핵심-목적-행동조건비용결과-분포의-선정안)의 28 목적은 기존 ActionRegistry/TaskProposal에서 exact 구성/mode/args·단위·역할/guard·시간·활동비·부분 commit·versioned outcome recipe와 결속한다. Job/ActionExecutor/journal은 request/stage/opportunity·actual revision/eligible weight/outcome·비용/부분 delta/receipt, ActorState/ObservationStore는 실제 needs·기능/개인 근거·제안/만료·실제 관측/피해/관계 분리. AssetRepository/WorldRepository_and_ServiceState는 양쪽 exact source/lot/owner/parent·용량·위임/권한·quota/실제 claim 및 유한 원장. 예약은 available 내부. RunBinding은 선택된 정확 판본/seed/단위/참조, 미선정 값 null/admission 차단. S 실제 대상·근거, C 정확 손실/피해/기능·정신/관계 recipe 선택 전 미실행. U207 27 profile/12 task, U232 23 operation의 원본7/13/3, 31규칙/1119칸, 36 시간 null 및 false 유지. 새 논리 객체/물리 DB/실제 자산/인물/원천 없음. B04/B05/DB-01~03 및 실제 입장/저장/검증 별도.
 
 
+
+### 6.2 원인별 상태·관계 근거와 결과 데이터
+
+[300 §32](300-first-release-scope-selection-proposal.md#32-부상기능정신관계-및-복합-결과의-선정안)의 기존 Actor.body/needs(episode id, cause/event, effectId/channel, 단계·기능 상한, 최초 delta 및 정수 회복 누계/blocked, 인지 기반 A/D·band·완충/누계)와 기존 Event/Knowledge/ObservationStore/CommitJournal(사실/개인 receipt/evidence id·인지 시각·정정 계보, 방향별 정보/이행/친밀과 적용 이력, 요청/약속/기한/실제 완료/원인)을 연결한다. RelationEdge/ConditionEpisode/Commitment는 논리 책임 후보/기존 상태의 결속 의미이며 새 권위 객체/물리 테이블을 선언하지 않는다. Job/ActionDefinition에 실제 기능/활동·구간 조건 및 contact resolution identity/eligible result/원천·귀착/참가/대가 recipe의 판본. AssetInstance/Lot/ResourceLedger는 실제 소유·보관·권리 주장·유한 이전/손실의 exact 참조. 미작성 recipe/기능/관계/약속/실제 원천 값은 null·미지원 보존. RunBinding의 동일 회차 판본 및 §29 회차 격리. 기존 33객체/289필드 연구 원본과 14 권위 책임, 443/23/31/1119 및 승인 false 유지. 최종 필드/정적 package·DDL·실행/검증 별도.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
