@@ -655,3 +655,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 **선정 계절·시작 저작값(미승인):** [300 §48](300-first-release-scope-selection-proposal.md#48-선정-환경초기-지식의-실제-저작값-및-외부-원본-인계) · [작성값 장부](research-data/selected-season-and-start-authoring-2026-12-08.json). 4계절/8 correlated block의 가상 값, 정상 시작의 명시 관측/접근 규칙, A16 지원 처분. 실제 지역·원천/권리 및 선정 입력 결속·승인 미완. RC3 negative 보존, 일반 조사/새 RC 없음. U21 유지.
 
 **국지 사건 상세 설계(미승인):** [152 §6](152-world-event-generation-and-research-closure-study.md#6-국지-민간-사건-상세-규칙-작성안-2026-12-08) · [51 사건 규칙/게임 가중치/지속/잔류·복구 장부](research-data/detailed-civilian-event-rules-v0.1-2026-12-08.json). 8 슬롯, 2 민간 그룹/12 primary 유형, 60/30/10 심도, 명시 none·지원 없는 대상의 질량 보존, 6 환경 파생/8 context/8 실제 actor 결과 및 조건 전이. 실제 군사 위험 모델 아님. 8 복합 계약, 조건부 유한 구호 계획. 실제 fictional target/recipe/권리·승인 및 전체 실행 전. 기존 U21/P2-E/P3 유지.
+
+**지역 민생·사회경제 상세 작성안(미승인, 2026-12-08):** [96 §9 지역 민생 상세](96-long-term-social-economy-and-finite-resource-survey.md) · [구조화 장부](research-data/local-civil-society-transition-rules-v0.1-2026-12-08.json). 26 고정 사실의 방침/지역 효과 분리, 7 독립 상태축, 기존 31 관련 사건/effect 참조, 실제 운영자·권한·시간창·의존 capacity 및 원인 min, 유한 물자/인계·공적 도움/협력·정보의 독립 상태. I 기부/배급, R 물물교환, 현금/자동 가격 보류; 단일 붕괴 게이지·일괄 적대화/공급 생성 없음. 33/33 정적 JS 대조, 실제 지역/운영자/권한/원천/실행·56일 플레이 및 승인 미완. U21 유지.
+
+별도 지역 붕괴 정본/재고/가격 테이블을 생성하지 않는다. 기관 기능의 실제 operator/window/authority/capacity/의존 할당 및 원인 ID·사용량/원천·권리, 그룹/개인 관계·관측의 기존 객체 결속. 기존 정본의 상세 작성 입력이며 실제 schema/region binding 승인 아님.

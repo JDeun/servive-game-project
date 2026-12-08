@@ -651,3 +651,7 @@ WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측�
 **국지 사건 상세 설계(미승인):** [152 §6](152-world-event-generation-and-research-closure-study.md#6-국지-민간-사건-상세-규칙-작성안-2026-12-08) · [51 사건 규칙/게임 가중치/지속/잔류·복구 장부](research-data/detailed-civilian-event-rules-v0.1-2026-12-08.json). 8 슬롯, 2 민간 그룹/12 primary 유형, 60/30/10 심도, 명시 none·지원 없는 대상의 질량 보존, 6 환경 파생/8 context/8 실제 actor 결과 및 조건 전이. 실제 군사 위험 모델 아님. 8 복합 계약, 조건부 유한 구호 계획. 실제 fictional target/recipe/권리·승인 및 전체 실행 전. 기존 U21/P2-E/P3 유지.
 
 **복구 상세:** [152 §6.4](152-world-event-generation-and-research-closure-study.md#64-일시적-사건의-복구-분포와-별도-검산)의 계획된 검토와 실제 해제 분리. 1R/2R/지속의 선택을 판본/episode에 결속하고 실패/저장/재조회로 재추첨하지 않음. P2 실제 대상·권위/원천 확인, 별도 지속 원인·손실 유지. U21 유지.
+
+**지역 민생·사회경제 상세 작성안(미승인, 2026-12-08):** [96 §9 지역 민생 상세](96-long-term-social-economy-and-finite-resource-survey.md) · [구조화 장부](research-data/local-civil-society-transition-rules-v0.1-2026-12-08.json). 26 고정 사실의 방침/지역 효과 분리, 7 독립 상태축, 기존 31 관련 사건/effect 참조, 실제 운영자·권한·시간창·의존 capacity 및 원인 min, 유한 물자/인계·공적 도움/협력·정보의 독립 상태. I 기부/배급, R 물물교환, 현금/자동 가격 보류; 단일 붕괴 게이지·일괄 적대화/공급 생성 없음. 33/33 정적 JS 대조, 실제 지역/운영자/권한/원천/실행·56일 플레이 및 승인 미완. U21 유지.
+
+P2~P7 기존 coordinator와 cause·stock/rights·Knowledge 소유권 유지. read-only 상태 파생과 실제 제공 commit을 분리; 운영창 reset은 capacity 사용량만, 재고·batch quota는 별도. P4/P5 이중 이전 금지.
