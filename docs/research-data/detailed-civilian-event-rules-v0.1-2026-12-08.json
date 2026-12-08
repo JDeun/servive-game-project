@@ -1,0 +1,1926 @@
+{
+  "schemaVersion": "0.1-authoring",
+  "id": "CIVIL-EVENT-DETAIL",
+  "basisCommit": "cd13b9de4958743ae3f9a86ffc653c52a8ba683e",
+  "status": "detailed_fictional_game_rule_candidate_pending_selected_target_and_approval",
+  "approved": false,
+  "executionAllowed": false,
+  "actualRegionPackage": null,
+  "U21": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
+      "blob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576",
+      "ref": "cd13b9de4958743ae3f9a86ffc653c52a8ba683e"
+    },
+    {
+      "path": "docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json",
+      "blob": "c76d402edd3cf939e522c134bec54ef8361a8ef0",
+      "ref": "cd13b9de4958743ae3f9a86ffc653c52a8ba683e"
+    },
+    {
+      "path": "docs/research-data/current-selected-static-design-package-v0.1-2026-12-08.json",
+      "blob": "3531b773b9acc0560e703cfa2aef63899f8bcb0f",
+      "ref": "cd13b9de4958743ae3f9a86ffc653c52a8ba683e"
+    },
+    {
+      "path": "docs/research-data/selected-season-and-start-authoring-2026-12-08.json",
+      "blob": "cfb0ab92de543dcf2a85b7e4ec4e94c90a9e70dd",
+      "ref": "cd13b9de4958743ae3f9a86ffc653c52a8ba683e"
+    },
+    {
+      "path": "docs/research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json",
+      "blob": "084b1b34eb1e9bdcbdd544d0e664ab9a443d0339",
+      "ref": "cd13b9de4958743ae3f9a86ffc653c52a8ba683e"
+    }
+  ],
+  "boundaries": "Fictional civilian consequences only. No military attack probability/time/target/radius/weapon or physical damage simulation, no mapping to actual OSM facilities. Civilian event weights are authored gameplay values; external facts independent of player actions. Existing 51 IDs and effects/grades retained; review overlay does not change original catalogue or runtime.",
+  "scope": "one selected fictional region per run; A/B first release review support, C/E conditional and D/E record-only. Actual target/rights/recipe manifests required before execution. A/B supported definition != forced occurrence.",
+  "generation": {
+    "groups": [
+      {
+        "id": "civil_site",
+        "outcomes": [
+          "none",
+          "access",
+          "fire",
+          "inundation",
+          "structure",
+          "quality"
+        ],
+        "weights": {
+          "early": [
+            70,
+            12,
+            5,
+            3,
+            4,
+            6
+          ],
+          "middle": [
+            60,
+            15,
+            5,
+            5,
+            5,
+            10
+          ],
+          "late": [
+            75,
+            10,
+            3,
+            3,
+            3,
+            6
+          ]
+        },
+        "eventMap": {
+          "access": "PHY.passage_blocked",
+          "fire": "PHY.fire",
+          "inundation": "PHY.inundation",
+          "structure": "PHY.structural_damage",
+          "quality": "PHY.stock_quality_loss"
+        }
+      },
+      {
+        "id": "civil_service",
+        "outcomes": [
+          "none",
+          "power",
+          "water",
+          "communication",
+          "thermal",
+          "supply",
+          "sanitation",
+          "administration"
+        ],
+        "weights": {
+          "early": [
+            60,
+            10,
+            7,
+            6,
+            5,
+            7,
+            3,
+            2
+          ],
+          "middle": [
+            50,
+            12,
+            9,
+            6,
+            6,
+            10,
+            4,
+            3
+          ],
+          "late": [
+            75,
+            5,
+            4,
+            3,
+            3,
+            6,
+            2,
+            2
+          ]
+        },
+        "eventMap": {
+          "power": "SVC.power_interruption",
+          "water": "SVC.water_interruption",
+          "communication": "SVC.communication_interruption",
+          "thermal": "SVC.thermal_service_interruption",
+          "supply": "SVC.supply_interruption",
+          "sanitation": "SVC.sanitation_interruption",
+          "administration": "GOV.local_admin_change"
+        }
+      }
+    ],
+    "slots": [
+      {
+        "id": "civil-week.0",
+        "startDay": 0,
+        "endDay": 7,
+        "stage": "early",
+        "selectionBoundaryMinute": 0,
+        "applyBoundaryMinute": 1440
+      },
+      {
+        "id": "civil-week.1",
+        "startDay": 7,
+        "endDay": 14,
+        "stage": "middle",
+        "selectionBoundaryMinute": 10080,
+        "applyBoundaryMinute": 11520
+      },
+      {
+        "id": "civil-week.2",
+        "startDay": 14,
+        "endDay": 21,
+        "stage": "middle",
+        "selectionBoundaryMinute": 20160,
+        "applyBoundaryMinute": 21600
+      },
+      {
+        "id": "civil-week.3",
+        "startDay": 21,
+        "endDay": 28,
+        "stage": "middle",
+        "selectionBoundaryMinute": 30240,
+        "applyBoundaryMinute": 31680
+      },
+      {
+        "id": "civil-week.4",
+        "startDay": 28,
+        "endDay": 35,
+        "stage": "middle",
+        "selectionBoundaryMinute": 40320,
+        "applyBoundaryMinute": 41760
+      },
+      {
+        "id": "civil-week.5",
+        "startDay": 35,
+        "endDay": 42,
+        "stage": "middle",
+        "selectionBoundaryMinute": 50400,
+        "applyBoundaryMinute": 51840
+      },
+      {
+        "id": "civil-week.6",
+        "startDay": 42,
+        "endDay": 49,
+        "stage": "late",
+        "selectionBoundaryMinute": 60480,
+        "applyBoundaryMinute": 61920
+      },
+      {
+        "id": "civil-week.7",
+        "startDay": 49,
+        "endDay": 56,
+        "stage": "late",
+        "selectionBoundaryMinute": 70560,
+        "applyBoundaryMinute": 72000
+      }
+    ],
+    "tierDefs": {
+      "ids": [
+        1,
+        2,
+        3
+      ],
+      "weights": [
+        60,
+        30,
+        10
+      ],
+      "meaning": "arbitrary game content severity selection, not physical injury/damage/risk estimate; missing tier recipe mass moves to no-event, never implicit downgrade; exact effect values below and explicit target links",
+      "capacityMultipliers": [
+        0.5,
+        0,
+        0
+      ],
+      "progressCaps": [
+        0.75,
+        0,
+        0
+      ]
+    },
+    "adjustments": [
+      {
+        "group": "civil_site",
+        "when": "selected fictional weather interval at planned application has precipitation=rain and intensity=3",
+        "from": "none",
+        "to": "inundation",
+        "points": 4
+      },
+      {
+        "group": "civil_site",
+        "when": "selected fictional weather interval temperatureBand=2",
+        "from": "none",
+        "to": "quality",
+        "points": 3
+      },
+      {
+        "group": "civil_service",
+        "when": "selected fictional weather temperatureBand=-2 or +2 and relevant supported thermal service exists in authored target pool",
+        "from": "none",
+        "to": "thermal",
+        "points": 4
+      }
+    ],
+    "method": "At beginRun bind approved immutable scenario/profile and selected fictional target manifests; for each week choose two distinct exclusive civilian fact group options (explicit none included), using original deterministic domain/keyed PRNG. This is separate from six scheduled weather axes and actor/state result routes. One candidate per group/slot. Target options are typed fictional authored objects, sorted stable IDs, equal selection among eligible authoring references. Before choosing mask unsupported option weight to none; tier distribution independently 60/30/10, unsupported selected tier => none. Optional stage values depend on fictional national civil chapter, authored region feature availability and chosen weather; no inference of real location risk or attack. If later actual guard/target revision fails, record missed/ineligible without retry. If cause/channel already active, suppress same-target repeated occurrence; simultaneous separate independent group effects allowed if authority permits. Explicit authored derivative effects are not additional independent draws. Each actual effect writes only exact target and selected cause; no geometry-based range or radius. End of finite run stops new personal action/time; active consequences may persist in world record.",
+    "noOccurrenceSemantics": "none=explicit no occurrence, masked=ineligible, null=missing required design/admission, suppressed=active/revision; distinct receipts; no mass redistribution to other candidates, no UI reroll.",
+    "durationPolicy": "timed active episode -> active marker ends at authored boundary, residual holds/damage remain. timed review -> review event with actual authored resolution outcome/guard, not guaranteed release; without authority/evidence stays active. Durable and until-authorized have no invented expiry. Each expiry/release targets exact cause only. Time is fictional minutes; not real hazard persistence or engineering rates.",
+    "scopePolicy": "single primary typed target (zone, edge, existing service, exact lot or actual participant group). Child effects only via finite explicit dependency list, no Euclidean radius/adjacent propagation or inferred real-world targeting. Capacity multiplier uses min(base active capacity constraints, actual finite resource/operator), floor supported units. Movement progress cap uses min with existing function/burden 3/4; do not multiply two 3/4 restrictions."
+  },
+  "weather": {
+    "source": "selected-season-and-start-authoring-2026-12-08.json",
+    "baseBlockWeights": [
+      70,
+      30
+    ],
+    "summerExtension": {
+      "baseSource": "selected-season-and-start-authoring-2026-12-08.json summer/pressure",
+      "candidateId": "summer.pressure.extreme-rain-day.v1",
+      "states": {
+        "warm": {
+          "temperatureBand": 1,
+          "precipitation": "none",
+          "intensity": 0,
+          "wind": "low",
+          "humidity": "humid",
+          "sky": "cloudy"
+        },
+        "mild": {
+          "temperatureBand": 0,
+          "precipitation": "none",
+          "intensity": 0,
+          "wind": "low",
+          "humidity": "normal",
+          "sky": "clear"
+        },
+        "rain": {
+          "temperatureBand": 1,
+          "precipitation": "rain",
+          "intensity": 2,
+          "wind": "moderate",
+          "humidity": "humid",
+          "sky": "heavily_overcast"
+        },
+        "hot": {
+          "temperatureBand": 2,
+          "precipitation": "none",
+          "intensity": 0,
+          "wind": "low",
+          "humidity": "humid",
+          "sky": "clear"
+        },
+        "heavyRain": {
+          "temperatureBand": 1,
+          "precipitation": "rain",
+          "intensity": 3,
+          "wind": "moderate",
+          "humidity": "humid",
+          "sky": "heavily_overcast"
+        }
+      },
+      "runs": [
+        [
+          3,
+          "warm"
+        ],
+        [
+          1,
+          "heavyRain"
+        ],
+        [
+          3,
+          "rain"
+        ],
+        [
+          1,
+          "mild"
+        ],
+        [
+          4,
+          "hot"
+        ],
+        [
+          2,
+          "warm"
+        ]
+      ],
+      "sameWeight": 30,
+      "meaning": "new detailed authoring replacement candidate for pressure block only. Prior source preserved; no empirical climate or flood prediction. Other profiles/blocks unchanged."
+    },
+    "rule": "six ordinary weather event IDs derived from selected interval or explicit threshold; no independent draw or duplicate thermal effects. Local ground/shelter/light are authored linked conditions, not physical forecast."
+  },
+  "events": [
+    {
+      "id": "CON.air_conflict_context",
+      "grade": "D",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit authored fictional background record; optional, no operational attack generation",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "narrative fact/received claim retained",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "CON.shelling_context",
+      "grade": "D",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit authored fictional background record; optional, no operational attack generation",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "narrative fact/received claim retained",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "CON.ground_force_context",
+      "grade": "D",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit authored fictional background record; optional; no military movement simulation",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "narrative record; any civilian access/authority change separate",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "CON.nuclear_context",
+      "grade": "E",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "separately approved special fictional worldview/content only",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "record; assessment/use restrictions separately authored",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "CON.biological_context",
+      "grade": "E",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "separately approved special fictional worldview/content only",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "record; public health assessment/burden separately authored",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "CON.chemical_context",
+      "grade": "E",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "separately approved special fictional worldview/content only",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "record; explicit assessment/use restrictions separately authored",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "CON.emp_context",
+      "grade": "E",
+      "originalOrigin": "authored_context",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "separately approved special fictional worldview/content only",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "record; individual fictional service/device function states separate",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.heavy_rain",
+      "grade": "B",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "weather_episode",
+      "occurrence": {
+        "route": "selected_weather_derivation",
+        "group": null,
+        "independentProbability": "selected_schedule_not_independent",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "precipitation=rain, intensity=3 in selected authored schedule; new summer candidate below",
+      "target": "selected fictional region weather interval plus explicitly connected local surfaces/zone",
+      "duration": "duration of contiguous selected interval; no extra draw",
+      "effects": "visible weather; only designated exposed surfaces change wetness through authored local transition; no automatic inundation",
+      "residual": "wetness/access/stock state retained independently",
+      "recovery": "weather interval ends; drying/clearance only via local transition",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.snow",
+      "grade": "A",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "weather_episode",
+      "occurrence": {
+        "route": "selected_weather_derivation",
+        "group": null,
+        "independentProbability": "selected_schedule_not_independent",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "precipitation=snow in selected authored schedule",
+      "target": "selected fictional region weather interval plus explicitly connected local surfaces/zone",
+      "duration": "duration of contiguous selected interval; no extra draw",
+      "effects": "selected exposed surfaces may acquire explicit snow state light; if marked limited, progress cap 3/4",
+      "residual": "snow/ice not erased by precipitation end",
+      "recovery": "separate authored clearing/thaw condition; no inferred ice",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.heat",
+      "grade": "B",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "weather_episode",
+      "occurrence": {
+        "route": "selected_weather_derivation",
+        "group": null,
+        "independentProbability": "selected_schedule_not_independent",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "temperatureBand>=1 in selected schedule",
+      "target": "selected fictional region weather interval plus explicitly connected local surfaces/zone",
+      "duration": "duration of contiguous selected interval; no extra draw",
+      "effects": "effective thermal band and existing hot water additional cost +20 points/hour once when actual effective band hot",
+      "residual": "prior thermal burden and spent water remain",
+      "recovery": "thermal band changes, existing FI-SURVIVAL-A approach/recovery only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.cold",
+      "grade": "A",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "weather_episode",
+      "occurrence": {
+        "route": "selected_weather_derivation",
+        "group": null,
+        "independentProbability": "selected_schedule_not_independent",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "temperatureBand<=-1 in selected schedule",
+      "target": "selected fictional region weather interval plus explicitly connected local surfaces/zone",
+      "duration": "duration of contiguous selected interval; no extra draw",
+      "effects": "effective thermal band from actual local cover and eligible dry ensemble/bedding; existing thermal approach and health thresholds only",
+      "residual": "prior thermal burden/health effects and ground states persist",
+      "recovery": "temperature/cover/actual equipment changes; existing recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.strong_wind",
+      "grade": "B",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "weather_episode",
+      "occurrence": {
+        "route": "selected_weather_derivation",
+        "group": null,
+        "independentProbability": "selected_schedule_not_independent",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "wind=high in selected schedule",
+      "target": "selected fictional region weather interval plus explicitly connected local surfaces/zone",
+      "duration": "duration of contiguous selected interval; no extra draw",
+      "effects": "only explicitly exposed eligible edge/action gets progress cap 3/4; no automatic fire or damage",
+      "residual": "existing condition and prior progress retained",
+      "recovery": "wind interval ends; remove own temporary cap only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.dry_period",
+      "grade": "B",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "weather_episode",
+      "occurrence": {
+        "route": "selected_weather_derivation",
+        "group": null,
+        "independentProbability": "selected_schedule_not_independent",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "dry humidity and no precipitation continuously for 2 authored game days; derive at threshold",
+      "target": "selected fictional region weather interval plus explicitly connected local surfaces/zone",
+      "duration": "duration of contiguous selected interval; no extra draw",
+      "effects": "explicit dry-period flag; selected exposed wetness/quality transitions use authored conditions, not automatic dry/reset",
+      "residual": "existing local wetness/hazards remain until explicit transition",
+      "recovery": "condition ends; remove only dry-period flag",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "ENV.earthquake_context",
+      "grade": "E",
+      "originalOrigin": "environment_schedule",
+      "effectRef": "context_only",
+      "occurrence": {
+        "route": "authored_context_record",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit authored fictional natural context; not ordinary weather draw",
+      "target": "fictional narrative scope and authored report only; no real coordinates",
+      "duration": "instant record; validity/expiry of claim separately authored",
+      "effects": "no direct state writes; use separately authorized civilian effects",
+      "residual": "record; independent structural/access assessment required",
+      "recovery": "new verified report/explicit correction; no automatic local recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "PHY.fire",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "hazard_episode",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_site",
+          "option": "fire"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected abstract civilian incident fact for an eligible authored fictional zone; no physical spread/ignition model",
+      "target": "one named fictional zone; separately named optional residual condition targets",
+      "duration": {
+        "kind": "timed_active_episode",
+        "tierMinutes": [
+          120,
+          360,
+          720
+        ]
+      },
+      "effects": "while active no new use/entry into named zone; interrupt affected tasks, keep actual actor positions and eligible exits; no automatic health or inventory damage. If selected distinct authored outcome, existing abstract health episode or condition transition applies once.",
+      "residual": "at active end, keep inspection/use-hold and any explicitly authored structural/asset damage; no auto stock deletion, no neighboring propagation",
+      "recovery": "active marker ends at planned boundary; access only after exact assessment/clearance; damage only explicit repair/retirement",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "PHY.inundation",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "hazard_episode",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_site",
+          "option": "inundation"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected abstract civilian water-ingress fact in an authored eligible fictional zone; independent of rain unless explicit cause",
+      "target": "one named fictional zone and named affected surfaces",
+      "duration": {
+        "kind": "timed_active_episode",
+        "tierMinutes": [
+          360,
+          1440,
+          2880
+        ]
+      },
+      "effects": "active use/entry blocked for chosen zone; set explicit surface wetness; affected stock changes only via distinct lot condition event",
+      "residual": "wetness, residual access hold and any named damage retained; no global water contamination",
+      "recovery": "active marker ends; explicit water-clear/assessment and residual access review required",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "PHY.structural_damage",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "asset_condition",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_site",
+          "option": "structure"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected abstract damage fact, exact target revision and authored condition transition",
+      "target": "one fictional site/zone structure function; no physical mechanics",
+      "duration": {
+        "kind": "durable_transition",
+        "automaticExpiry": false
+      },
+      "effects": "tier1 function limited (cap 50% supported capacity; access limited only if authored); tier2/3 selected function unavailable; explicit local access restriction if specified",
+      "residual": "condition remains after initiating episode or war ends; actual asset and lot identity retained",
+      "recovery": "exact completed repair or assessed alternative/new use; no automatic time restore",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "PHY.passage_blocked",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "access_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_site",
+          "option": "access"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected fictional edge restriction with specific authority/cause",
+      "target": "one explicitly selected game edge or entry",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "tier1 movement progress cap 3/4; tier2/3 blocked for new traversal and current progress reevaluated. Physical access separate from permission.",
+      "residual": "prior transit progress/location kept; other active restrictions and durable damage unchanged",
+      "recovery": "named temporary cause ends only through authorized REC.restriction_release at review, actual access assessed; no route fabricated",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "PHY.vehicle_damage",
+      "grade": "C",
+      "originalOrigin": "state_transition",
+      "effectRef": "asset_condition",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional vehicle support plus exact asset and condition revision; no automatic effect from context",
+      "target": "one supported fictional vehicle/component",
+      "duration": {
+        "kind": "durable_transition",
+        "automaticExpiry": false
+      },
+      "effects": "tier1 selected function limited; tier2/3 selected function unavailable, no automatic destruction or passengers' injury",
+      "residual": "same vehicle/cargo/condition and restrictions persist",
+      "recovery": "selected repair or retirement task; separate energy/service availability",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "PHY.stock_quality_loss",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "asset_condition",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_site",
+          "option": "quality"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected exact eligible lot + current quality and unique cause; quality effect not already applied by ordinary decay",
+      "target": "one named food lot; not all stock",
+      "duration": {
+        "kind": "instant_once",
+        "tierQualityLoss": [
+          100,
+          250,
+          500
+        ]
+      },
+      "effects": "Q=max(0,Q-loss); Q0 blocks ordinary intake under existing rule. Physical quantity/energy lineage unchanged; no automatic contamination or health effect.",
+      "residual": "quality reduction persists; no stock or Q refund",
+      "recovery": "no automatic recovery; actual allowed assessment/alternative disposition only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.power_interruption",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "power"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected abstract utility interruption of existing operating source",
+      "target": "one fictional site electrical supply service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; only explicitly dependent actual mains-powered functions lose allocated power; standalone charged devices unchanged",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.water_interruption",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "water"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected abstract supply interruption of existing operating service",
+      "target": "one fictional water delivery service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; only actual future service delivery limited; stored eligible water and existing lots unchanged",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.communication_interruption",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "communication"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected existing transmitter/channel/service in authored mode",
+      "target": "one fictional signal/communication service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          180,
+          720,
+          2880
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; affected transmission/receipt opportunity only; previously received knowledge remains; independent portable receivers do not lose charge by event itself",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.transport_interruption",
+      "grade": "C",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional selected transport operation with exact operating capacity",
+      "target": "one fictional transport service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; selected seat/cargo/operation capacity only; no automatic road closure or vehicle damage",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.thermal_service_interruption",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "thermal"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected operating powered thermal service with bound zones and alternate interior state",
+      "target": "one fictional heating/cooling service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; actual served zones use explicitly authored fallback thermal band, existing physiology only",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.sanitation_interruption",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "sanitation"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected existing public sanitation service/function",
+      "target": "one fictional facility service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          720,
+          2880,
+          7200
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; environment/facility function only; personal washing/drying/disease penalties excluded",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.supply_interruption",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "supply"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected operating fictional distribution or delivery service/finite plan",
+      "target": "one fictional supply service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; transfer opportunities limited; stock and already delivered quantities conserved, no automatic aid",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SVC.medical_interruption",
+      "grade": "C",
+      "originalOrigin": "state_transition",
+      "effectRef": "service_constraint",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional selected medical function with operator and finite capacity",
+      "target": "one fictional medical service",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "selected functional capacity multiplier tier1=1/2, tier2/3=0; combine minimum with actual resources and other limits; selected operation availability only; no blanket illness/health debit or automatic death",
+      "residual": "active cause and independent equipment damage persist; no replacement stock, no retroactive refund",
+      "recovery": "at planned review, explicit recovery receipt for this exact cause and available operator/source; no auto restore of other causes",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.departure",
+      "grade": "C",
+      "originalOrigin": "actor_result",
+      "effectRef": "population_transfer",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional valid boundary transit departure receipt",
+      "target": "one existing actor/cohort",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "same identity/quantity moved to transit; no spawn",
+      "residual": "actual transit/remaining progress and possession",
+      "recovery": "actual arrival/return receipt; no automatic transport",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.arrival",
+      "grade": "C",
+      "originalOrigin": "actor_result",
+      "effectRef": "population_transfer",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional completed transit and valid destination capacity",
+      "target": "one existing actor/cohort",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "same identity admitted into actual destination; no duplicate person",
+      "residual": "arrival record and carried assets persist",
+      "recovery": "future actual movement only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.cooperation",
+      "grade": "A",
+      "originalOrigin": "actor_result",
+      "effectRef": "social_episode",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "actual consent and completed joint action/accepted cooperation",
+      "target": "explicit participants and completed receipt",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "record actual participation/help; relationship deltas only from §32 observed evidence",
+      "residual": "agreement/receipt/history persists; no free aid",
+      "recovery": "completion/expiry/withdrawal by actual contract",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.coercion_loss",
+      "grade": "B",
+      "originalOrigin": "actor_result",
+      "effectRef": "asset_transfer",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "R conflict or other approved action result containing exact transfer/loss recipe",
+      "target": "exact affected existing owner/body/lot and participants",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "apply committed transfer/loss once; retain ownership claim vs physical possession; no independent violence draw",
+      "residual": "actual possession/loss, observed relationship and consequence receipts",
+      "recovery": "new explicit return/transfer or recovery only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.group_conflict",
+      "grade": "B",
+      "originalOrigin": "actor_result",
+      "effectRef": "social_episode",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "actual incompatible actor intents and eligible resolved contact",
+      "target": "selected actual group/participants and resolution ID",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "single joint C outcome from existing §31/32 weights/recipe; no separate random damage",
+      "residual": "contact state and exact committed effects; no automatic hostile faction escalation",
+      "recovery": "explicit withdrawal, agreement or resolved contact",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.household_separation",
+      "grade": "C",
+      "originalOrigin": "actor_result",
+      "effectRef": "social_episode",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional actual location/relationship change",
+      "target": "same linked actors",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "record actual separation/known last contact, no invented death",
+      "residual": "separate location and knowledge persist",
+      "recovery": "actual reunion/contact only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "SOC.household_reunion",
+      "grade": "C",
+      "originalOrigin": "actor_result",
+      "effectRef": "social_episode",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional actual participants co-location/consent/relationship",
+      "target": "same linked actors",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "record reunion; no stock or knowledge cloning",
+      "residual": "current contact/relationship evidence",
+      "recovery": "future actual separation/choice",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "HLT.environment_assessment",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "assessment",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit eligible fictional assessment with authority, target revision and result",
+      "target": "one fictional site/zone/lot assessment scope",
+      "duration": {
+        "kind": "instant_record"
+      },
+      "effects": "write assessment record status unknown/eligible/held within exact scope; observation separate; no direct health or automatic safety",
+      "residual": "assessment and its validity/revision retained",
+      "recovery": "new assessment supersedes scope/version; clearance is separate",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "HLT.use_hold",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "use_hold",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit eligible use restriction from assessment or authored condition",
+      "target": "one exact lot/asset/zone scope",
+      "duration": {
+        "kind": "until_authorized_release",
+        "automaticExpiry": false
+      },
+      "effects": "block selected use, not ownership or amount; preserve ordinary quality and distinct hazard status",
+      "residual": "hold persists across time/war end until actual resolution",
+      "recovery": "REC.assessment_clearance with same cause/revision and valid authority",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "HLT.health_burden",
+      "grade": "C",
+      "originalOrigin": "state_transition",
+      "effectRef": "health_burden",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional selected aggregate fictional care demand, explicit source ledger",
+      "target": "one fictional region service-demand scope",
+      "duration": {
+        "kind": "until_authorized_review",
+        "reviewMinutes": 1440,
+        "automaticExpiry": false
+      },
+      "effects": "demand/capacity review only; actual personal health/episode separate",
+      "residual": "unmet demand and actual service availability",
+      "recovery": "actual support, new demand review, separate personal recovery",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "HLT.illness_context",
+      "grade": "C",
+      "originalOrigin": "state_transition",
+      "effectRef": "health_burden",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional explicit fictional public-health narrative/evaluation",
+      "target": "one fictional public-health scope",
+      "duration": {
+        "kind": "until_authorized_review",
+        "reviewMinutes": 1440,
+        "automaticExpiry": false
+      },
+      "effects": "record context and actual selected use/assessment or care burden via separate contracts; no transmission, dose, diagnosis or automatic illness model",
+      "residual": "report/assessment/holds separately persist",
+      "recovery": "new assessment/explicit service/health transitions",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "HLT.hygiene_deterioration",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "hazard_episode",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit fictional public environment deterioration of selected site function; no personal hygiene",
+      "target": "one named fictional public-use zone",
+      "duration": {
+        "kind": "until_authorized_review",
+        "reviewMinutes": 1440,
+        "automaticExpiry": false
+      },
+      "effects": "named environmental use limitation/assessment requirement; no personal daily hygiene need or automatic disease",
+      "residual": "actual restriction until inspected/recovered",
+      "recovery": "exact service restoration/assessment clearance",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "GOV.local_control_change",
+      "grade": "C",
+      "originalOrigin": "state_transition",
+      "effectRef": "exclusive_control",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "conditional explicit authorized fictional local governance transition; no operational conflict model",
+      "target": "one fictional authority jurisdiction/axis",
+      "duration": {
+        "kind": "durable_transition",
+        "automaticExpiry": false
+      },
+      "effects": "replace one authoritative local policy value only if resolver/authority selected; actual rights separate",
+      "residual": "new authority claim/current policy and prior evidence",
+      "recovery": "subsequent explicit authorized transition; national history unaffected",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "GOV.access_restriction",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "access_constraint",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "explicit authorized fictional access policy for defined actor/scope",
+      "target": "one fictional zone/entry access policy",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          360,
+          1440,
+          4320
+        ]
+      },
+      "effects": "restrict named access/authorization; no inferred physical damage or blanket closure",
+      "residual": "independent permission/physical constraints and old access history",
+      "recovery": "exact authorized release after review; other causes remain",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "GOV.local_admin_change",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "admin_mode",
+      "occurrence": {
+        "route": "civilian_fact_admission_from_selected_group_or_explicit_transition",
+        "group": {
+          "group": "civil_service",
+          "option": "administration"
+        },
+        "independentProbability": "group_weight_table",
+        "maxPerRun": 8,
+        "repeat": "at most one primary per group per week; same active target/channel suppress, unique new explicit causes allowed only with authoring and causal guard"
+      },
+      "trigger": "selected fictional administrative service mode transition and authority",
+      "target": "one local administrative function",
+      "duration": {
+        "kind": "timed_review",
+        "tierMinutes": [
+          720,
+          2880,
+          7200
+        ]
+      },
+      "effects": "tier1 capacity 1/2, tier2/3 0 for selected function, actual operator/source still required",
+      "residual": "administrative state distinct from national policy, claims and delivered support",
+      "recovery": "authorized review/partial restoration, no automatic resupply",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "GOV.shelter_access_change",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "access_constraint",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "actual authorized shelter rule/capacity/permission change",
+      "target": "one fictional rest place or selected capacity pool",
+      "duration": {
+        "kind": "until_authorized_review",
+        "reviewMinutes": 1440,
+        "automaticExpiry": false
+      },
+      "effects": "exact permission/available slot changed; existing occupants remain unless actual relocation/interrupt guard; no forced disappearance",
+      "residual": "occupancy and access reason persist",
+      "recovery": "authorized access decision and actual capacity/condition",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.aid_plan",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "support_plan",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "W04 announcement is prerequisite for chosen state plan, plus actual finite authored source/authorized intended destination",
+      "target": "one named plan and finite source",
+      "duration": {
+        "kind": "until_arrival_or_cancellation",
+        "automaticExpiry": false
+      },
+      "effects": "register exact planned quantity/due window/rights; physical inventory transfer0",
+      "residual": "pending allocation, no received entitlement",
+      "recovery": "actual arrival/cancellation; delay changes plan not stock",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.aid_arrival",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "stock_transfer",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "approved existing plan, actual finite source and due/transport/completion receipt",
+      "target": "one plan + source + actual destination storage",
+      "duration": {
+        "kind": "instant_transfer"
+      },
+      "effects": "atomic debit/credit exact actual units; cannot exceed remaining source/plan/destination capacity",
+      "residual": "delivered stock persists; remaining plan separate",
+      "recovery": "future transfer/distribution/loss only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.aid_distribution",
+      "grade": "A",
+      "originalOrigin": "actor_result",
+      "effectRef": "stock_transfer",
+      "occurrence": {
+        "route": "committed_action_receipt",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "actual delegated operating service, finite stock, eligible participant, quota/capacity",
+      "target": "one actual receipt, source and recipient",
+      "duration": "committed action/receipt stage; no separate event timer",
+      "effects": "atomic exact debit/credit using current service/transfer contract; quota changes eligibility, not stock",
+      "residual": "delivered stock/claim retained",
+      "recovery": "subsequent independent transfer/consumption; never auto refill",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.partial_restoration",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "repair",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "exact named cause, current target revision, actual completed restoration/authority/source",
+      "target": "one existing fictional service and one active cause",
+      "duration": {
+        "kind": "instant_transition"
+      },
+      "effects": "remove/relax only selected service cause; capacity re-evaluated against all other causes and finite resources",
+      "residual": "other causes, prior damage/stock loss, receipt history retained",
+      "recovery": "further separate authorized restoration only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.restriction_release",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "release",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "exact active restriction, current authority/assessment and applicable review/condition",
+      "target": "one named target+restriction ID",
+      "duration": {
+        "kind": "instant_transition"
+      },
+      "effects": "remove only that restriction; actual access/other conditions reevaluated",
+      "residual": "other cause/physical damage and prior progress persist",
+      "recovery": "new restriction or access transition only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.assessment_clearance",
+      "grade": "B",
+      "originalOrigin": "state_transition",
+      "effectRef": "release",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "exact active use hold, current assessment/revision and authority",
+      "target": "one named asset/zone+hold ID",
+      "duration": {
+        "kind": "instant_transition"
+      },
+      "effects": "clear that use hold only; Q, quantity, other holds and health unchanged",
+      "residual": "other holds and condition history retained",
+      "recovery": "new eligible assessment/restriction only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    },
+    {
+      "id": "REC.support_cancellation",
+      "grade": "A",
+      "originalOrigin": "state_transition",
+      "effectRef": "plan_update",
+      "occurrence": {
+        "route": "explicit_authorized_state_transition",
+        "group": null,
+        "independentProbability": "not_applicable",
+        "maxPerRun": null,
+        "repeat": "unique source interval/receipt/revision/cause; no independent reroll"
+      },
+      "trigger": "actual pending plan, authority/revision and remaining allocation",
+      "target": "one named pending plan",
+      "duration": {
+        "kind": "instant_transition"
+      },
+      "effects": "cancel remaining unfulfilled amount, release its reservation, retain actual source and already delivered stock",
+      "residual": "completed receipts and physical goods persist",
+      "recovery": "new separately authored finite plan only",
+      "observation": "only entitled individual actual observation, receipt or received claim; report may be incomplete; never expose future schedule, unknown target, hidden probability or safety conclusion",
+      "support": "A/B detailed candidate; C/E conditional; D/E context-only",
+      "actualTarget": null,
+      "approved": false,
+      "enabled": false
+    }
+  ],
+  "aid": {
+    "mode": "optional selected finite supply plan; baseline no external inflow",
+    "referenceBatches": [
+      {
+        "id": "civil.aid.batch.1",
+        "referenceDay": 16,
+        "water500Bodies": 168,
+        "ration280Bodies": 84,
+        "actualSource": null,
+        "actualDestination": null,
+        "approved": false
+      },
+      {
+        "id": "civil.aid.batch.2",
+        "referenceDay": 20,
+        "water500Bodies": 168,
+        "ration280Bodies": 84,
+        "actualSource": null,
+        "actualDestination": null,
+        "approved": false
+      },
+      {
+        "id": "civil.aid.batch.3",
+        "referenceDay": 32,
+        "water500Bodies": 168,
+        "ration280Bodies": 84,
+        "actualSource": null,
+        "actualDestination": null,
+        "approved": false
+      },
+      {
+        "id": "civil.aid.batch.4",
+        "referenceDay": 44,
+        "water500Bodies": 168,
+        "ration280Bodies": 84,
+        "actualSource": null,
+        "actualDestination": null,
+        "approved": false
+      }
+    ],
+    "selectionPolicy": "Existing §25 reference budget only, do not auto-activate. No independent probability on plans/arrival/distribution. For an approved external plan, choose one authored plan delivery outcome with weights arrival at planned time 70, delay by 2 game days 20, cancel remaining 10; author source/target/transport conditions first. Stable per plan, no reroll, absent/ineligible source/plan/rights disables it. Arrival still needs actual source and destination receipt; cancellation releases only unfulfilled reservation. Player actions can change actual accessibility/receipt, not exogenous plan choice.",
+    "outcomes": [
+      {
+        "id": "as_planned",
+        "weight": 70,
+        "delayDays": 0
+      },
+      {
+        "id": "delayed",
+        "weight": 20,
+        "delayDays": 2
+      },
+      {
+        "id": "cancelled",
+        "weight": 10,
+        "delayDays": null
+      }
+    ],
+    "noForcedAid": true
+  },
+  "compound": [
+    {
+      "id": "CP01",
+      "from": "SVC.power_interruption",
+      "to": [
+        "powered-storage.refrigerator",
+        "thermal service",
+        "mains lighting"
+      ],
+      "guard": "exact dependency links + actual active mode and allocation",
+      "result": "re-evaluate actual power; refrigerator uses existing selected ordinary vs cold quality rate (e.g. produce 4/18, chilled6/30, meal8/40 Q/hour), named fallback temperature and light only; no duplicate rate/damage",
+      "release": "restore only actual supply; no reversal of previous spoilage or thermal costs"
+    },
+    {
+      "id": "CP02",
+      "from": "ENV.heavy_rain",
+      "to": [
+        "ground wetness",
+        "PHY.inundation"
+      ],
+      "guard": "eligible local exposed surface; inundation only if separately selected authored civilian fact",
+      "result": "wetness explicit; no automatic inundation or water contamination; separate access cause",
+      "release": "rain end does not clear wetness, ingress or access hold"
+    },
+    {
+      "id": "CP03",
+      "from": "PHY.fire",
+      "to": [
+        "GOV.access_restriction",
+        "PHY.structural_damage",
+        "HLT.use_hold"
+      ],
+      "guard": "explicit named consequence recipe, actual target and revision; no physical propagation",
+      "result": "active zone restriction, named residual inspection/damage; no direct weapon/heat model or blanket HP/inventory loss",
+      "release": "fire end and access release independent; prior loss preserved"
+    },
+    {
+      "id": "CP04",
+      "from": "SVC.supply_interruption",
+      "to": [
+        "REC.aid_plan",
+        "REC.aid_arrival",
+        "REC.aid_distribution"
+      ],
+      "guard": "existing finite plan, actual service operation and transfer eligibility",
+      "result": "delay or explicit cancel only; source balances stay conserved; no free refill",
+      "release": "actual recovery does not create new delivery"
+    },
+    {
+      "id": "CP05",
+      "from": "HLT.environment_assessment",
+      "to": [
+        "HLT.use_hold",
+        "REC.assessment_clearance"
+      ],
+      "guard": "specific authored evaluation, target/revision/authority",
+      "result": "held use independent of physical quantity/Q; no blanket disease or treatment",
+      "release": "release only one assessed cause"
+    },
+    {
+      "id": "CP06",
+      "from": "ENV.cold",
+      "to": [
+        "SVC.thermal_service_interruption",
+        "actor thermal burden"
+      ],
+      "guard": "actual selected zone band, active thermal service/fallback, eligible clothing and bedding",
+      "result": "one effective band and existing physiology; no doubled cold debit",
+      "release": "recover through existing actual interval, not refund prior health effects"
+    },
+    {
+      "id": "CP07",
+      "from": "PHY.passage_blocked",
+      "to": [
+        "REC.restriction_release",
+        "actor transit"
+      ],
+      "guard": "exact edge and active cause, actual progress; other restrictions independently owned",
+      "result": "apply min progress cap; if blocked, preserve current transit position/previous elapsed costs and evaluate options",
+      "release": "remove only named cause, recompute min with remaining causes"
+    },
+    {
+      "id": "CP08",
+      "from": "SOC.cooperation",
+      "to": [
+        "REC.aid_distribution",
+        "actor relation"
+      ],
+      "guard": "actual accepted service and committed transfer/help receipt; not assumed by offer",
+      "result": "separate actual finite transfer and observed help evidence; use §32 relation once per cause/channel",
+      "release": "withdraw/cancel future agreements only; actual past effects remain"
+    }
+  ],
+  "verification": {
+    "checks": {
+      "all51": true,
+      "grades": true,
+      "effects19": true,
+      "context8": true,
+      "actor8": true,
+      "allFields": true,
+      "coverage": true,
+      "groups12": true,
+      "weights": true,
+      "allAdjust": true,
+      "noneIfMissing": true,
+      "noInflate": true,
+      "slots8": true,
+      "tierMass": true,
+      "allDurations": true,
+      "summer14": true,
+      "aidWeights": true,
+      "compound8": true,
+      "noApproved": true,
+      "macroEnd": true
+    },
+    "count": 20,
+    "scope": "actual static JS checks of all 51 original exact IDs/routes, required rule fields, stage weight mass/eligibility and timeline/tier/interval invariants, no actual effects/scheduler/region, no player test; no probabilities inferred from reality."
+  },
+  "remaining": [
+    "approve detailed authored national/local game content and first release scope",
+    "bind actual fictional targets/source/rights to selected region without real attack risk model; exact variant residual/incident outcome recipe and authored resolution decision; actual service capacity/actor/lot/entry availability",
+    "integrate actual engine and evaluate gameplay frequency, recovery and long-run fairness; B01~05/P1 R6/P2-E/P3/U21 remain"
+  ]
+}
