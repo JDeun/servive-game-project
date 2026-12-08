@@ -1,0 +1,864 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "262cce485dcec76f0f0c5fd78fd9f8180321a5b1",
+  "status": "H_release_selection_and_residual_decision_inventory_not_final_freeze",
+  "approved": false,
+  "productionAuthorized": false,
+  "releaseAuthorized": false,
+  "U21": true,
+  "sourcePins": [
+    {
+      "path": "docs/300-first-release-scope-selection-proposal.md",
+      "blob": "5b3ab914a225484a2ba69d2f6e5dc64598b55b19"
+    },
+    {
+      "path": "docs/00-current-project-baseline.md",
+      "blob": "3d4c0342500741682ef1d728ade13bf5ad40becc"
+    },
+    {
+      "path": "README.md",
+      "blob": "20cd9699c24c40f230172fe99fd66bafdb70db4b"
+    },
+    {
+      "path": "docs/45-first-scope-platform-and-production-study.md",
+      "blob": "93e2b3137cd0638d354047bf50c51b813e2c6802"
+    },
+    {
+      "path": "docs/research-data/first-release-scope-selection-v0.1-2026-12-07.json",
+      "blob": "b7f6f24b9b30e4481ddc312569207b578f4d6b1f"
+    },
+    {
+      "path": "docs/research-data/current-world-admission-selection-v0.1-2026-12-08.json",
+      "blob": "dba2b226dca3a98165469eb930715eed556be922"
+    },
+    {
+      "path": "docs/research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json",
+      "blob": "6f0ed4280c1f148f4161f2f7ff1041936bfc974c"
+    },
+    {
+      "path": "docs/research-data/current-design-name-and-asset-selection-v0.1-2026-12-08.json",
+      "blob": "81f76f72813c0cf686bd1e1b9a25ad6504dce812"
+    },
+    {
+      "path": "docs/research-data/current-asset-toolchain-budget-selection-v0.1-2026-12-08.json",
+      "blob": "3df3819452d34434887239d5d69725923a7e3a40"
+    },
+    {
+      "path": "docs/research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json",
+      "blob": "dacc9ba6aed3928d2340e0e108ab17655e121b71"
+    }
+  ],
+  "references": [
+    {
+      "id": "MS-ACCOUNT",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/publish/partner-center/open-a-developer-account",
+      "observed": "new onboarding fees waived individual/company; identity and applicable account type still required",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "MS-SIGNING",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/publish/faq/get-started-with-the-microsoft-store",
+      "observed": "MSIX Store re-signs, MSI/EXE not covered",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "MS-COMMERCE",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/publish/get-started",
+      "observed": "12% gaming fee on Microsoft commerce; applicable PC game and certification pending",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "ITCH-FAQ",
+      "url": "https://itch.io/docs/creators/faq",
+      "observed": "zero page/hosting fee and minimum price",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "ITCH-PAYOUT",
+      "url": "https://itch.io/docs/creators/payments",
+      "observed": "10% default sharing from prior pricing study; 2.9%+$0.30 typical, USD payout, identity adjustment $3, tax/withholding and payout terms",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "STEAM",
+      "url": "https://partner.steamgames.com/doc/gettingstarted/appfee",
+      "observed": "$100 per app; recoup conditions, no free launch assumption",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "APPLE",
+      "url": "https://developer.apple.com/help/account/membership/program-enrollment",
+      "observed": "$99/year standard, local price varies",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "APPLE-NOTARY",
+      "url": "https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution",
+      "observed": "Developer ID/hardened runtime, notarization and stapled ticket for direct distribution",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "KR-RATING",
+      "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025570237",
+      "observed": "game classification before distribution subject to statutory exceptions",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "KR-REG",
+      "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025570319",
+      "observed": "game production/distribution registration and exceptions; individual applicability unverified",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "KR-SELF",
+      "url": "https://www.law.go.kr/lsInfoP.do?lsId=010196",
+      "observed": "designated self-rating scope not universal; adult-rated exclusion",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "id": "OSM",
+      "url": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "observed": "game attribution and ODbL obligations; actual package review outstanding",
+      "observedDateKst": "2026-12-08"
+    }
+  ],
+  "release": {
+    "model": "one-time paid download; no ads/IAP/subscription/mandatory DRM/account or server; platform purchase/install requirements distinct from offline play",
+    "priceCandidateUsd": 4.99,
+    "priceApproved": false,
+    "priceExamples": [
+      {
+        "usd": 3,
+        "itchBeforeOtherFees": 2.313,
+        "msBeforeOtherFees": 2.64
+      },
+      {
+        "usd": 4.99,
+        "itchBeforeOtherFees": 4.0463,
+        "msBeforeOtherFees": 4.3912
+      },
+      {
+        "usd": 5,
+        "itchBeforeOtherFees": 4.055,
+        "msBeforeOtherFees": 4.4
+      }
+    ],
+    "priceLimits": "illustrative pre-other-fees; no demand forecast, FX, taxes, discounts, refunds, withholding, payouts; store-specific available tiers and local pricing not selected",
+    "windows": {
+      "primary": "Microsoft Store MSIX",
+      "registrationFeeUsd": 0,
+      "storeSigningFeeUsd": 0,
+      "commerceFeePercent": 12,
+      "eligibilityVerified": false,
+      "actualMakerAndSubmission": null,
+      "conditionalAlternative": "itch.io only with legal and trusted signing path"
+    },
+    "mac": {
+      "primaryCandidate": "Developer ID-signed notarized distribution via itch.io; Mac App Store alternative only if sandbox/commerce requirements merit",
+      "annualStandardUsd": 99,
+      "actualCostAndMembership": null,
+      "approved": false
+    },
+    "steam": {
+      "perAppFeeUsd": 100,
+      "disposition": "later, separate payment approval"
+    },
+    "budget": {
+      "newCashAuthorizedKrw": 0,
+      "actualNewCashKrw": 0,
+      "preLaunchGoalKrw": 0,
+      "allUpfrontCostsVerified": false,
+      "decision": "preserve Windows/macOS development and release target; do not unilaterally drop macOS or require insecure bypass. If both-platform release and zero cash incompatible, approve exception/legitimate no-fee path or explicitly approve staggered launch/hold."
+    },
+    "legal": "verify exact Korean seller type, game production/distribution registration, age rating, platform designated scope and region, tax/business/consumer rules; no free demo exemption or classification guarantee; no application filed",
+    "rights": "code owner/contributors/third party notices, asset and font proof, OSM separate database + attribution, exact output rights; no root LICENSE in observed root, private:true not a game license; choose product code/distribution policy explicitly; no automatic relicensing",
+    "operations": "local offline save; no telemetry/account/remote AI by default; manual user-approved diagnostics redacted; app/contract/catalogue/region version manifest, SHA256 and notices; platform updates/backups/migrations; documented support channel, known issues, refund route; no promised SLA; release title, package identity, store page/description/screenshots and exact support terms before publication"
+  },
+  "topicGroups": {
+    "approval_ready_direction": 12,
+    "required_spec_freeze": 24,
+    "conditional_scope": 14,
+    "external_blocker": 1
+  },
+  "topicRows": [
+    {
+      "id": "START",
+      "title": "첫 회차의 판본·달력·유한 종료",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "300 §§24,29,37",
+      "remaining": "고정 역사 WAR-KR-01 v0.2, 56일 H; 시작 허용 프로필·최종 마감 판본 승인",
+      "approved": false
+    },
+    {
+      "id": "ACTOR",
+      "title": "최소 가상 인물",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "291 §§5.5,6.7 / 300 §37",
+      "remaining": "출시 인물 수/역할·초기 body/fit/지식·소유/실제 배정; 첫 P+NPC2는 표본",
+      "approved": false
+    },
+    {
+      "id": "MAPDATA",
+      "title": "한국 도시 생활권 1패키지",
+      "originalApproved": false,
+      "group": "external_blocker",
+      "ref": "221 §§11–12 / 300 §37",
+      "remaining": "OSM 원천 결정 완료; 실제 지역 선택·원본 bytes/hash/접근/권리/RegionPackage 미확보",
+      "approved": false
+    },
+    {
+      "id": "GPS",
+      "title": "선택적 실제 위치",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30 / 290 §31",
+      "remaining": "수동 시작 지역 기본, 실제 GPS 제외 권고",
+      "approved": false
+    },
+    {
+      "id": "PREP",
+      "title": "준비 후보·예산",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "300 §§16,29,34–37",
+      "remaining": "4P/2P·750mL 조건 및 무구매 경로, 실제 초기 보유/가격 승인",
+      "approved": false
+    },
+    {
+      "id": "GRID",
+      "title": "격자·수납·부담",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "291 §6.7 / 290 §30",
+      "remaining": "정확 선정 배낭/격자·회전·부착·부담/개인 보관, 거처 aggregate 저장점",
+      "approved": false
+    },
+    {
+      "id": "ACTION",
+      "title": "행동·시간·실제 결과",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§31,34,36 / 290 §§24,27,29",
+      "remaining": "26 목적/지원 exact args·guards·조건부 분포·시간·효과·단위; 위생/미세 조작 제외",
+      "approved": false
+    },
+    {
+      "id": "CONCURRENCY",
+      "title": "동일 인물 병행 정책",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§24–30",
+      "remaining": "한 시계·부분 commit/중단·마지막 실제 출력/동시 경합 순서",
+      "approved": false
+    },
+    {
+      "id": "END",
+      "title": "유한 회차 종료·복기",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "300 §29 / 290 §23",
+      "remaining": "개인 종료·원인·동시 경계 선정안; 정확 predicate/승인",
+      "approved": false
+    },
+    {
+      "id": "PROFILE",
+      "title": "D05 최소 메타 계약",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "300 §29 / 290 §23",
+      "remaining": "최초 성공 구매 자격과 지급 멱등; 가격·정책 승인",
+      "approved": false
+    },
+    {
+      "id": "ENDLESS",
+      "title": "U179 조건부 별도 모드",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §29",
+      "remaining": "해금형 무한 모드 방향 확정, 15/16 비활성 원본; 첫 출시 후속 권고",
+      "approved": false
+    },
+    {
+      "id": "SAVE",
+      "title": "두 OS의 실제 저장·복구",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "290 §31 / 291 §7",
+      "remaining": "SQLite 단일 권위·정확 binding, 실제 저장 schema·migration과 인수",
+      "approved": false
+    },
+    {
+      "id": "PHYS",
+      "title": "조건부 필요·기능·피해",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§27,32,37 / 290 §§21,25",
+      "remaining": "원인별 상태·필수 회복·계수·실제 복합 상태 profile",
+      "approved": false
+    },
+    {
+      "id": "CARE",
+      "title": "한정 도움·돌봄",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §32 / 291 §6.7",
+      "remaining": "비임상 도움 기본, 조건부 임상3종 보류 선택",
+      "approved": false
+    },
+    {
+      "id": "INFO",
+      "title": "개인 관측·기록",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§13,20,23–26",
+      "remaining": "정확 authored 방송/관측·정정·개인 공개 및 수신 source",
+      "approved": false
+    },
+    {
+      "id": "MOVEMENT",
+      "title": "보행·중단·동행",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§15,30 / 221",
+      "remaining": "알려진 경로·실제 graph/입구·권한·부담/중단; source 의존",
+      "approved": false
+    },
+    {
+      "id": "SHELTER",
+      "title": "잔류·이주·생활 기능",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§34,37 / 290 §30",
+      "remaining": "거처 실제 저장점·접근/권리·휴식/온열·잔류 경로",
+      "approved": false
+    },
+    {
+      "id": "VEHICLE",
+      "title": "선택적 차량·수송",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §§35,37–38",
+      "remaining": "차량6 후보·보행 기본, 실제 차량 후속/조건부",
+      "approved": false
+    },
+    {
+      "id": "ENV",
+      "title": "사계절 최소 환경",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§26,37 / 290 §§20,30",
+      "remaining": "질적 6/4축·시작/계절/실내·날씨 구간·target과 적용 효과",
+      "approved": false
+    },
+    {
+      "id": "EVENT",
+      "title": "고정 역사의 실제 생활 영향",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§26,31–32 / 290 §§20,24–25",
+      "remaining": "51 사건의 선정 범위와 실제 guards·profile/target/분포·효과",
+      "approved": false
+    },
+    {
+      "id": "SPECIALHAZARD",
+      "title": "특수 재난 후보",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §26,37",
+      "remaining": "EMP/화생방 기존 후보; 첫 역사 내 exact 채택 여부",
+      "approved": false
+    },
+    {
+      "id": "SERVICE",
+      "title": "소수 유한 시설 기능",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§33–37 / 290 §§17,26–30",
+      "remaining": "실제 배급/거래·시설 운영·유한 공급/접근; 배급 필수 아님",
+      "approved": false
+    },
+    {
+      "id": "NATURE",
+      "title": "선택적 유한 자연 획득",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30",
+      "remaining": "해당 지역/계절 유한 채집/수렵 조건부, 생산 제외",
+      "approved": false
+    },
+    {
+      "id": "ITEM",
+      "title": "정확 구성·실제 유한 자산",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§35–37 / 291 §6.7",
+      "remaining": "46 exact 연결 중 36 기본/준비/확장 추천+10 조건부, 미등록 음료·정본/필수값",
+      "approved": false
+    },
+    {
+      "id": "TRANSFER",
+      "title": "실제 물량·권리 이전",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§14,17,24,29–30",
+      "remaining": "원천/lot·양쪽 이전/권한·부분/중단·정확 단위",
+      "approved": false
+    },
+    {
+      "id": "FOOD",
+      "title": "섭취·배분·품질",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§22,29 / 300 §§35–37",
+      "remaining": "칼로리/물리 수분·부분 섭취·저장/신선·냉장/정확 food profiles",
+      "approved": false
+    },
+    {
+      "id": "WATERTREAT",
+      "title": "선택적 물 처리",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30,37",
+      "remaining": "정확 위험별 처리 능력 선택 시, 저장수 우선",
+      "approved": false
+    },
+    {
+      "id": "COOKING",
+      "title": "선택적 한정 조리와 후속 능동 보존",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §§36–37",
+      "remaining": "가정 음식/냉장·조리6/캔 guard1 선택 및 정확 결과; 미세 개폐 금지",
+      "approved": false
+    },
+    {
+      "id": "WEAR",
+      "title": "최소 착용 조건",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "291 §§5.5,6.7",
+      "remaining": "정확 슬롯·fit·착용/젖음·교체와 원천",
+      "approved": false
+    },
+    {
+      "id": "THERMAL",
+      "title": "선택적 건조·온열 조작",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§21,25,30",
+      "remaining": "거처/의복/침구의 선정 수치·지속/젖음/조건부 장비",
+      "approved": false
+    },
+    {
+      "id": "SLEEP",
+      "title": "침구·수면 자리 사용",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§18,21,24",
+      "remaining": "실제 자리·수면/휴식 적격·경과/중단·회복",
+      "approved": false
+    },
+    {
+      "id": "POWER",
+      "title": "유한 전원·기기 기능",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§13,24,26 / 300 §37",
+      "remaining": "전지 호환·유한 원천·실제 가동/교체 비용과 지속 출력",
+      "approved": false
+    },
+    {
+      "id": "RECHARGE",
+      "title": "선택적 충전·변환",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30",
+      "remaining": "교체전지 기본, 충전 조건부",
+      "approved": false
+    },
+    {
+      "id": "MAINTENANCE",
+      "title": "선택적 한정 검사·수리",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30",
+      "remaining": "최소 기능 회복 선택 시만, 일반 내구도 복구 제외",
+      "approved": false
+    },
+    {
+      "id": "REPURPOSE",
+      "title": "선택적 대표 대체 역할",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30",
+      "remaining": "사용자 전용 방향 유지, 첫 대표 역할만 선택",
+      "approved": false
+    },
+    {
+      "id": "SALVAGE",
+      "title": "선택적 한정 회수·분해·정리",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30",
+      "remaining": "제거/회수와 구분, 실제 분해 선택 시만",
+      "approved": false
+    },
+    {
+      "id": "RADIO",
+      "title": "최소 청취 운용",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§13,19,24",
+      "remaining": "실제 편성/채널/수신·전원·관측·반복 제한",
+      "approved": false
+    },
+    {
+      "id": "RADIOAUTO",
+      "title": "선택적 청취 자동화",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §§30,33 / 290 §26",
+      "remaining": "명시 반복 계획에 정기 청취 포함 여부, 자동 hidden 선택 금지",
+      "approved": false
+    },
+    {
+      "id": "COMMUNICATION",
+      "title": "선택적 원격 전달",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "300 §30",
+      "remaining": "대면/수신 기본, 양방향 송수신 조건부",
+      "approved": false
+    },
+    {
+      "id": "NPC",
+      "title": "소수 자율 NPC",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "290 §§16,24–26 / 300 §§31–33",
+      "remaining": "개인 목적/정책·실제 행동·경합·타이브레이크/동의/자율 실행",
+      "approved": false
+    },
+    {
+      "id": "DIALOGUE",
+      "title": "작성형 접촉·행동",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "283–284 / 290 §4 / 300 §31",
+      "remaining": "작성형 intent/action response·대상/조건·말투·거절/기만/비누출",
+      "approved": false
+    },
+    {
+      "id": "LLM",
+      "title": "선택적 자연어 경로",
+      "originalApproved": false,
+      "group": "conditional_scope",
+      "ref": "287 / 290 §31",
+      "remaining": "작성형 기본 완결, llama.cpp/모델 시험 후 선택; 기본 번들 없음",
+      "approved": false
+    },
+    {
+      "id": "SOCIAL",
+      "title": "갈등·협력·대가",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§31–32 / 290 §25",
+      "remaining": "갈등/강압·피해·관계/정신·정확 guard와 결과",
+      "approved": false
+    },
+    {
+      "id": "TRADE",
+      "title": "유한 현장 교환",
+      "originalApproved": false,
+      "group": "required_spec_freeze",
+      "ref": "300 §§31,33–35 / 290 §26",
+      "remaining": "기부/물물교환/배급·실제 교환 단위·수령/권한·현금 지원 선택",
+      "approved": false
+    },
+    {
+      "id": "INPUT",
+      "title": "Windows·macOS 공통 입력",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "257 / 292 §23 / 290 §31",
+      "remaining": "10+4 화면, A+Balanced와 포인터·키보드; 정확 키맵/창/드래그 인수",
+      "approved": false
+    },
+    {
+      "id": "ACCESS",
+      "title": "최소 접근성과 표현 제어",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "292 §§23–24 / 290 §31",
+      "remaining": "고대비·무음·동작 감소·텍스트 대안; 목표와 실제 접근성 승인",
+      "approved": false
+    },
+    {
+      "id": "PRESENTATION",
+      "title": "최소 한국어 UI·표현",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "292 §§23–24",
+      "remaining": "UI-A/ART-A·한국어·2D·음악/공유 제작 및 비용 제안 승인",
+      "approved": false
+    },
+    {
+      "id": "RETENTION",
+      "title": "저장·프로필·복기 수명",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "290 §§5,23,31",
+      "remaining": "복기 비이월·최소 프로필 및 복구; 보존/삭제 기간 선정",
+      "approved": false
+    },
+    {
+      "id": "DEPLOY",
+      "title": "두 OS 배포·필수 데이터",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "290 §31 / 300 §41",
+      "remaining": "양 OS 유지, Electron/Forge 및 Windows MSIX·macOS 비용 제약; 정확 OS/arch와 배포 승인",
+      "approved": false
+    },
+    {
+      "id": "MONETIZATION",
+      "title": "선택적 실제 제품 권한",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "300 §41 / 45 후속",
+      "remaining": "단품 $4.99 H·선납0원; 판매 가격/법적 자격/비용 승인",
+      "approved": false
+    },
+    {
+      "id": "LOCALIZATION",
+      "title": "후속 언어·전면 음성",
+      "originalApproved": false,
+      "group": "approval_ready_direction",
+      "ref": "292 §23 / 300 §41",
+      "remaining": "한국어 기본, 추가 언어/전면 음성 후속",
+      "approved": false
+    }
+  ],
+  "additionalProductDecisions": [
+    {
+      "topic": "game title/branding and package IDs",
+      "status": "verify approved name or choose before package identity / publication, repository slug not approved title"
+    },
+    {
+      "topic": "code/product license and contributor rights",
+      "status": "explicit decision before redistribution; existing root LICENSE absent, no change"
+    },
+    {
+      "topic": "mac fee versus zero-cost and simultaneous release",
+      "status": "explicit choice before sale, no forced platform deletion"
+    },
+    {
+      "topic": "first release and actual data scope",
+      "status": "freeze exact required 36/10 conditional and region, scenario, profile; no automatic all-feature approval"
+    }
+  ],
+  "workGates": [
+    {
+      "id": "B01",
+      "originalStatus": "open",
+      "stage": "before_P2E_actual_external",
+      "remaining": "OSM only unless actual deficiency; exact source, quality, region",
+      "accepted": false
+    },
+    {
+      "id": "B02",
+      "originalStatus": "open",
+      "stage": "before_P2E_actual_external",
+      "remaining": "ODbL actual distribution/provision notices and source rights",
+      "accepted": false
+    },
+    {
+      "id": "B03",
+      "originalStatus": "open",
+      "stage": "before_P2E_selection_freeze",
+      "remaining": "approve D-A/B/E and exact selected scenario, environmental/terminal data",
+      "accepted": false
+    },
+    {
+      "id": "B04",
+      "originalStatus": "open",
+      "stage": "before_P2E_selection_freeze",
+      "remaining": "approve D-D exact profiles, required values, units, compatibility, unsupported",
+      "accepted": false
+    },
+    {
+      "id": "B05",
+      "originalStatus": "open",
+      "stage": "before_P2E_selection_freeze",
+      "remaining": "actual logical static package reproducible load, hashes, explicit freeze",
+      "accepted": false
+    },
+    {
+      "id": "B06",
+      "originalStatus": "open",
+      "stage": "after_authorized_P3_P5_integration",
+      "remaining": "actual RunBinding + finite manifest",
+      "accepted": false
+    },
+    {
+      "id": "B07",
+      "originalStatus": "open",
+      "stage": "after_authorized_P3_P5_integration",
+      "remaining": "actual state/action/time/partial result/storage",
+      "accepted": false
+    },
+    {
+      "id": "B08",
+      "originalStatus": "open",
+      "stage": "after_authorized_P3_P5_integration",
+      "remaining": "actual NPC/economy/observation, optional LLM if chosen",
+      "accepted": false
+    },
+    {
+      "id": "B09",
+      "originalStatus": "open",
+      "stage": "human_review_existing_prototype_and_later_product",
+      "remaining": "real participants, existing prototype formative review and later full product separate",
+      "accepted": false
+    },
+    {
+      "id": "B10",
+      "originalStatus": "open",
+      "stage": "approved_S3_and_actual_production_review",
+      "remaining": "authorized assets/rights, actual visual/audio/accessibility acceptance",
+      "accepted": false
+    },
+    {
+      "id": "B11",
+      "originalStatus": "open",
+      "stage": "approval_before_development_and_actual_release_review_separate",
+      "remaining": "product scope/explicit U21 decision; separate actual distribution/legal/financial and release acceptance",
+      "accepted": false
+    }
+  ],
+  "decisionPackets": [
+    {
+      "id": "D-A",
+      "originalStatus": "user_decision_pending",
+      "approved": false,
+      "currentRef": "300 §§24,29,37"
+    },
+    {
+      "id": "D-B",
+      "originalStatus": "user_decision_pending",
+      "approved": false,
+      "currentRef": "300 §§31–37 / 290 §§24–30"
+    },
+    {
+      "id": "D-C",
+      "originalStatus": "user_decision_pending",
+      "approved": false,
+      "currentRef": "220 §9 / 221 §§11–12 / 300 §37"
+    },
+    {
+      "id": "D-D",
+      "originalStatus": "user_decision_pending",
+      "approved": false,
+      "currentRef": "300 §§35–37 / 291 §6.7"
+    },
+    {
+      "id": "D-E",
+      "originalStatus": "user_decision_pending",
+      "approved": false,
+      "currentRef": "300 §29"
+    },
+    {
+      "id": "D-F",
+      "originalStatus": "user_decision_pending",
+      "approved": false,
+      "currentRef": "292 §§23–24 / 290 §31 / 300 §§41–42"
+    }
+  ],
+  "existingGateState": {
+    "G05": "selection_approval_pending",
+    "G06": "external_data_and_rights_blocked",
+    "G07": "minimum_scope_approval_pending",
+    "P1R6": "blocked",
+    "P2E": "blocked",
+    "P3": "blocked",
+    "R00": "open",
+    "U21": "frozen"
+  },
+  "p2Sequence": [
+    {
+      "id": "P2-A",
+      "originalDisposition": "approval_and_source_scope",
+      "approved": false
+    },
+    {
+      "id": "P2-B",
+      "originalDisposition": "external_data_blocker",
+      "approved": false
+    },
+    {
+      "id": "P2-C",
+      "originalDisposition": "external_rights_blocker",
+      "approved": false
+    },
+    {
+      "id": "P2-D",
+      "originalDisposition": "approval_and_source_scope",
+      "approved": false
+    },
+    {
+      "id": "P2-F",
+      "originalDisposition": "selected_static_data_pending",
+      "approved": false
+    },
+    {
+      "id": "P2-G",
+      "originalDisposition": "selected_logical_package_pending",
+      "approved": false
+    },
+    {
+      "id": "P2-E",
+      "originalDisposition": "blocked_last",
+      "approved": false
+    }
+  ],
+  "openIssues": [
+    2,
+    9,
+    12,
+    13,
+    14,
+    15,
+    17
+  ],
+  "recommendation": "Do not reopen broad concept/algorithm surveys; next is explicit decision freeze and consistency audit of selected values/packages, obtain actual OSM source, verify blocking rights; keep actual runtime/human/S3 release checks distinct. No U21 release or P2-E approval.",
+  "verification": {
+    "checks": {
+      "topics51": true,
+      "groupSum": true,
+      "ui359": true,
+      "feature12": true,
+      "world46": true,
+      "scope36": true,
+      "conditional10": true,
+      "mf14": true,
+      "mf13Excluded": true,
+      "actualGeoBlocked": true,
+      "canonical443": true,
+      "asset120": true,
+      "design29": true,
+      "asset61": true,
+      "engineUnapproved": true,
+      "decision6": true,
+      "work11": true,
+      "p1R6": true,
+      "p2last": true,
+      "noApprovals": true,
+      "priceArithmetic": true,
+      "readmeOld": true
+    },
+    "count": 22,
+    "scope": "JS static count/exact ID/status and illustrative arithmetic, official public docs; not actual legal determination, package, device, sale, rights or user approval"
+  }
+}

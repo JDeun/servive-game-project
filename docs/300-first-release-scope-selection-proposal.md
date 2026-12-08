@@ -1413,3 +1413,53 @@ OSM 기본 원천 사용자 결정(220 §9) 유지. 221의 기존 서울시청 �
 [290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정)·[291 §7](291-current-data-specification.md#7-물리-저장-기술-선정과-패키지-경계)·[선정 장부](research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json). 기존 JS ESM legacy oracle/점진 TS, Electron + React/CSS·Vite renderer·Forge, main IPC/utility 단일 권위 + SQLite single writer, Leaflet/오프라인 GeoJSON·실제 OSM 전처리, PNG/SVG/TTF·PCM16 후보, Node/Playwright/GitHub Actions. Tauri/Godot/MapLibre 대안은 실제 병목/지원 필요 시만. `node:sqlite` release candidate/embedded Node 실제 확인, 양 OS Windows11 x64/macOS arm64 검증 우선 및 추가 arch/최소 OS 조건부. 8GiB/4논리코어/1280×720 및 latency/RSS 등 H 검증 목표이지 최소사양이나 benchmark 아님. 선택적 llama.cpp 별도. 120/290/291 정본 및 61+4 PNG 정정·기존 B/T/X/V 유지. 24/24 정적 검산, 설치/실행/DDL/배포/실측 없음. U21 유지.
 
 다음 묶음5: 실제 첫 출시 배포 경로·가격/단품 판매·Windows/macOS 서명/스토어/세금·지원 및 최소 현금 지출, actual 승인 asset/OSM·글꼴·음향·코드 고지와 버전/백업/갱신/운영을 정렬. 묶음6 사용자 명시 승인·동결·인수 분리.
+
+## 41. 출시·비용·운영 선정
+
+2026-12-08 · 기준 `262cce485dcec76f0f0c5fd78fd9f8180321a5b1` · [출시 및 잔여 결정 장부](research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json). 45 U78의 선납 지출 최소화·유료 판매 선호를 유지하고 Windows/macOS 사용자 결정 및 290 §31을 우선한다. 모바일/브라우저 제품 배포/자체 서버의 재확대 금지. H 권고이며 계정/입점/사업 등록/결제/출시 승인 아님.
+
+| 경로 | 공식 공개 비용과 현행 처분 |
+|---|---|
+| Microsoft Store MSIX | 1차 Windows 판매 권고. [신규 개인/회사 등록 무료](https://learn.microsoft.com/en-us/windows/apps/publish/partner-center/open-a-developer-account), [MSIX Store 재서명](https://learn.microsoft.com/en-us/windows/apps/publish/faq/get-started-with-the-microsoft-store), [Microsoft 결제 게임 수수료 12%](https://learn.microsoft.com/en-us/windows/apps/publish/get-started). MSI/EXE 자체 서명과 구별. 실제 판매자 유형/PC 게임 제출, Forge→MSIX 패키징/인증/등급 미검증. |
+| itch.io | [무료 개설/호스팅](https://itch.io/docs/creators/faq), 유료 다운로드/Collected by itch.io 우선 비교. [결제·정산](https://itch.io/docs/creators/payments) 기본 share 10% 후보 + 통상 2.9%+$0.30, 신원 확인 $3 조정/세무 인터뷰·정산·환불 등 별도. OS 서명·등급을 해결하지 않음. |
+| Steam | [게임당 $100](https://partner.steamgames.com/doc/gettingstarted/appfee), 회수 조건과 선납 구별. 별도 비용 승인 뒤 후속. |
+| macOS | [Apple Developer Program 연 $99](https://developer.apple.com/help/account/membership/program-enrollment)(지역 가격/실제 계정 미확인), [Developer ID·hardened runtime·notary/staple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)로 itch.io 직접 다운로드 후보. Mac App Store는 실제 sandbox/판매 정책 검수 시 비교. |
+| 자체 사이트 | 서명·결제/세금·호스팅/환불/업데이트 유지 비용으로 첫 출시 제외. |
+
+**두 OS 유지, 선납 0원 목표의 충돌은 숨기지 않는다.** Windows MSIX의 무료 등록/서명은 전체 판매·등급/사업 등록 비용0의 증거가 아니다. macOS 정식 배포에 적용 계정/합법적인 무상 경로가 확인되지 않으면 $99/년 예외 승인 또는 사용자의 명시 순차 출시/보류 결정 필요. 두 OS 동시 상업 출시·무조건 0원 어느 쪽도 임의 확정하지 않는다. 보안 우회·unsigned 앱 사용자 강제 설치를 기본 경로로 삼지 않는다. 신규 지출 승인0원, 실제 신규 지출0원, 전체 선납 비용 null. 기존 구독/장비/시간·계정 비용은 무료로 재분류하지 않는다.
+
+판매는 단품 다운로드 **USD 4.99 후보**(이전 $5 연구), 가격/지역 tier/한국 원화 가격 미확정. 45 U78의 단순 산술을 적용하면 itch 0.871p−0.30, MS 0.88p; $4.99일 때 $4.0463/$4.3912(세금·할인·환불·원천징수·출금·환전·계약별 공제 전). 판매 건수/시장 수요·실수익 예측 아님. 광고·확률형·IAP·구독·작중 P와 현금 결제·강제 온라인 DRM·클라우드·상시 서버 없음 권고. 스토어 결제/설치 절차와 게임 자체 오프라인 실행을 구분. 별도 무료 데모는 필요성과 배포/등급 요건 승인 후만.
+
+[게임산업법 제21조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025570237), [제25조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025570319), [제21조의2](https://www.law.go.kr/lsInfoP.do?lsId=010196)의 등급 및 게임제작/배급업 등록 원칙/예외 확인. 무료 데모/해외 스토어/참여 플랫폼 IARC를 국내 자동 면제나 모든 등급의 무료 분류로 취급하지 않는다. 실제 게임 표현·판매 지역/계정·사업 형태·지정 자체등급 범위, 필요한 등급/등록/세무·통신판매/소비자 및 실제 수수료는 해당 기관/전문가/계약에서 확인한다. 개별 적용 결론과 판매 가능성 미확정. 권리/비용·심의 선행 불충족 시 공개 판매 보류.
+
+운영은 오프라인 local save, 최소 로컬 profile, 기본 telemetry/계정/외부 AI 전송 없음. 사용자가 선택한 오류 자료만 민감 정보/숨은 상태/키 제거 후 지원 채널에 제출. app/contract/schema/catalogue/region 판본·hash·변경 기록, 이전 저장 backup/검수·호환 오류/명시 복구, store/manual 갱신 및 active run의 결속 데이터 보존. 지원 경로/known issues/환불은 실제 스토어 정책에 맞게 표시; SLA/서버/출시일 약속 없음. 상품 설명·스크린샷·실제 지원 지역/모드/언어·OS·아키텍처·등급·가격·최종 게임명/패키지 ID는 공개 전에 승인. 저장소명은 확정 게임명으로 간주하지 않는다.
+
+루트 파일 목록에 LICENSE 없음 확인(다른 경로/기여 계약 전수 권리 감사 아님), package.json private:true는 제품 라이선스가 아니다. 사용자 코드/기여자 권리·배포 라이선스 정책, 실제 npm/Electron/Chromium 및 포함 의존성 license notices/SBOM, asset raw/derivative/음향/폰트 OFL·실제 권리, [OSMF 게임 고지](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) 및 실제 ODbL 파생 DB 의무/제공 방법을 분리. 게임 코드 전체의 라이선스를 임의 변경하지 않음. actual OSM package/rights blocker 유지. 가격·상업 지역·법규/계약/비용은 실제 배포 전에 다시 확인한다. 묶음5는 **선정안 작성 완료, 외부 자격·권리/비용 및 최종 승인 미완**.
+
+## 42. 연구 수렴 후 잔여 결정·동결 감사
+
+[잔여 결정 장부](research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json)로 §30.3의 51 주제를 exact ID 전수 재분류. 새 gate/기능/승인 아님. §31~41 후의 **현재 작업 유형**을 정하고 §30의 과거 상태를 그대로 현재 완료율로 계산하지 않는다.
+
+| 처리 | 주제 수 | 다음 조치 |
+|---|---:|---|
+| 선정 권고·승인 중심 | 12 | 기존 방향/선정안을 승인 패킷으로 결속; 실물 인수 별도 |
+| 핵심 상세값/지원 정본 동결 | 24 | 26 목적·정확 guards/비용/조건부 결과, NPC·환경/경제/물품·초기 배정의 최신 입력에서 단일 선택 판본 작성; 미정 값을 임의 채우지 않음 |
+| 조건부 지원 여부 | 14 | 첫 출시 포함/명시 보류 결정, 미지원의 상세 설계/구현 강제 금지 |
+| 외부 원천 blocker | 1 | 실제 OSM 원본·지역·접근/권리/패키지 |
+| 합계 | 51 | 전부 원래 미승인 |
+
+D-A~F의 방향은 이미 권고/사용자 결정에 다수 반영. 실제 승인·동결은 별도. 359 UI/12 F·443 정본·46 물품 연결(16+1+19=36 추천, 3+6+1=10 조건부)·MF14(13 일상 위생 제외)·120 제작/29 V/61+4 PNG/11 음향 후보는 기존 범위 보존. 46을 실제 출시 품목/개체 수로 고정하거나 359 기능을 구현했다는 의미 아님. 51 주제 중 신규 일반 문헌 수집이 필수로 남은 것으로 확인된 것은 없음. 구체 입력/권리/성능에 증거 부족이 있을 때만 제한 조사. 첫 표본의 56일·3인·5장소를 출시 전체 규모로 자동 확정하지 않는다.
+
+### 42.1 아직 필요한 일과 순서
+
+| 단계 | 산출물/잔여 확인 | 기존 소유 |
+|---|---|---|
+| A 선택 패킷 | D-A/B/D/E/F의 최신 권고·기존 확정 구분, 첫 출시/통합 scope와 조건부(무한/차량/조리/특수/LLM 등), 승인할 역사 기간·종료/해금, 핵심 콘텐츠/규칙·UI/ART/엔진·비용, 실제 게임명/라이선스/양 OS 배포 제약을 명시 선택 | #2/#14/#13/#15/#17 |
+| B 정본 정렬 | 선택한 26 목적/필수 profile·guard·수치/단위/결과 및 원천·NPC/환경/지도/manifest·필수값·정적 패키지 단일 판본, GDD/TDD/Data/PRD/Design의 최신 precedence 및 상충·누락 audit. 실제 요구하지 않는 미정/보류는 명시, 과거 비교값·위생/미세 개폐/모바일·다중 역사 제외. | #15/#17/#12/#13 |
+| C 외부 자료 | 실제 지역/OSM 원본 bytes/hash/source object·장소/연결/마지막 접근·권리/ODbL 제공 및 품질. 이전 2 GET/1 HEAD 실패 유지; 새 유효 취득 경로/선정 판본 없이 반복하지 않음. 필수 데이터 B01/B02와 승인된 정적 B04/B05 필요. | #9/#17 |
+| D 동결·재개 승인 | B01–05 및 필요한 P1 R6/P2-A/B/C/D/F/G 증거·선택과 P2-E 마지막. 실제 미충족이면 blocked/승인된 범위 변경 명시. P3 착수와 U21 해제는 별도 명시 승인. | #2/#14/#15 |
+| E 인수(구현 이후 또는 기존 시제품에서 가능한 항목) | B06–08/T01~10/X01~13 실제 수직통합·저장/replay/원천·NPC/경제·정보, B09 실제 사람/기기(기존 시제품 형성평가와 제품 별도), B10 별도 S3/실제 asset·rights·V 검수, B11 실제 OS/배포/심의·비용·승인. 선정하지 않은 조건부의 실제 구현은 필수 아님. | #9/#12/#13/#14/#15/#17/#2 |
+
+**현재는 A~C 및 D의 준비가 남았다.** 사전 연구 종료와 제품 출시의 인수 기준을 혼동하지 않는다. 제품 구현 후에만 가능한 성능/저장/전체 플레이/실물 검증은 사전 연구 반복의 이유가 아니며 통과한 것으로 기록하지 않는다. 기존 P1 R6, P2-E/P3, G05/06/07, R00/U21 상태를 닫지 않는다. 7개 이슈 유지. §30.5의 묶음1~5는 선정안까지 정렬; 묶음6은 exact 승인/정본 및 동결 감사. 이전 README의 낡은 후속·위생 포함 PNG63/22구성 기준은 진입점에서 걷어내고 원본 연구 기록은 보존.
+
+22/22 실제 정적 ID/집계·게이트/산술 검사. 실제 OSM 취득, 신규 에셋, 코드/패키지 설치·실행, 가격/법적 자격/권리 확인, 사용자 승인 없음. U21 유지. 다음 작업은 A/B의 **최종 승인 패킷과 실제 지원 정본 정렬**이며 C의 실제 외부 자료 취득/권리는 별도 선행 blocker. 이 문서가 사용자의 승인을 대신하지 않는다.

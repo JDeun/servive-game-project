@@ -393,3 +393,7 @@ itch.io Collected 경로의 일회 신원 확인 USD3·최소 USD5 가용 지급
 ## U79 후속 — 상용 지도 데이터의 오프라인 배포 및 비용 게이트
 
 [27 U79](27-location-data-and-exploration-study.md)의 ODbL 4.2~4.8/OSMF 게임 고지 및 실제 파생 DB/독립 콘텐츠/권리 장부와 Overture 2026-11-18.0의 테마별 권리를 U78에 연결. 무료 OSM 원본 기반의 작은 검수 지역 패키지 L1 및 Overture 보완/비교, 완전 가상 L0를 대조하고 실행 API 호출0을 목표로 둔다. 국내 KOGL1·SGIS의 개별 파일/법정 국외 반출·간행 적용 및 VWorld 약관 직접 확인 실패, 스토어 EULA/DRM·ODbL 4.7과 실제 무료 접근/고지·배포 비용을 검증하기 전 제품 데이터 채택/판매 미승인. 실제 취득/가공·패키지 크기/비용·권리/제품/사람·기관 문의 없음. #9/#12/#13/#14/#2 유지, U21 동결.
+
+## 2026-12-08 현행 출시 선정안으로 이관
+
+[300 §41](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정) 및 [출시·잔여 장부](research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json) 우선. 45 U78의 당시 Windows 우선/모바일 비교는 이력이며 Windows/macOS 개발·출시 목표 유지. Microsoft Store MSIX·itch.io 조건부, macOS Developer ID/공증 연 $99 표준 비용과 선납0원 목표의 충돌, $4.99 H 단품, 법적 자격/권리·비용 미확정. 비용 예외/순차 출시/보류 결정은 사용자 명시 승인 전. 실제 신청/구매/공개0. U21 유지.

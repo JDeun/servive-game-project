@@ -180,19 +180,19 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 ## 12. 작업 우선순위와 열린 게이트
 
-| 기존 이슈 | 현행 잔여 조건 |
+**현행 단일 진입점:** [300 §§41–42](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정) 및 [출시·잔여 결정 장부](research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json). 51개 주제의 최신 처분과 B01~11의 선행/실제 인수를 분리한다. 기존 7개 열린 이슈 유지. 일반 문헌/알고리즘 탐색의 재확대 금지; 실제 필수값/원천/권리/검증에만 후속 조사.
+
+| 이슈 | 남은 현행 책임 |
 |---|---|
-| [#13 R11](https://github.com/JDeun/servive-game-project/issues/13) | [292 §19](292-current-design-system.md#19-첫-통합-s2-제작-입력)의 수량/형식·도구/폰트 후보 이후 최종 UI/ART·실제 입력/권리·계정 비용/시도 한도·별도 S3 제작과 표현/양 OS 인수 |
-| [#12 R10](https://github.com/JDeun/servive-game-project/issues/12) | 10개 독립 HTML 이후 전체 화면 연결·359 ID의 실제 선정/인수·실기기/사용자 검증. 독립 B 모델 실제 진단(파일·runtime·장비·토큰/종료/정확도/지연/메모리), 공통 실행/결과 reader |
-| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | [291 §5.5](291-current-data-specification.md#55-인물별-몸의복과-목적-결과의-연구-입력)의 NPC 몸/의복·fit와 섭취/휴식·수신/조명 H 입력 작성. 기존22구성과29/30에 의복12/12 delta를 더해41원천/42몸체 후보. 실제 source/place/권한·body/fit/부담, MF01/09~14 및 전체 manifest/입장 미완 |
-| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | [221 §12](221-geographic-quality-and-region-package-scope-study.md#12-고정-원천의-단일-head-연결-진단-2026-12-07)의 별도 진단도 HTTP 응답 없이 연결 실패. 이전 PBF2회 실패 보존·새 GET0; source object/접근·region package·품질/권리는 미검증. 공식 자료 일괄 취득 조건은 복원하지 않음 |
-| [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | T01~10 선정 범위 통합 및 실제 재현/권위·성능, P1 R6, P2 선행→P2-E 마지막→P3 별도 승인 |
-| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | [300 §18](300-first-release-scope-selection-proposal.md#18-인물섭취휴식관측-입력의-연결)의 인물/목적·같은 시간 연구 검산 이후 실제 월드/과제·전체 생존 모델·준비/종료·메타/권위 연결, Windows/macOS runtime·배포/서명·전체 비용 및 실물 인수 |
-| [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | 종합 GDD/TDD·실제 인수/사용자 승인·U21 해제 판단. 전체 연구/제품 완료 아님 |
+| [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | D-A~F/선택·정본 동결, P1 R6 및 P2-E 마지막, P3/U21 명시 재개·별도 출시 승인 |
+| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | OSM 원천 결정 완료, 실제 지역/bytes/hash/source object/접근·RegionPackage/ODbL 권리 미확보. [221 §§11–12](221-geographic-quality-and-region-package-scope-study.md): GET2/HEAD1 연결 실패, 이번 재시도0. |
+| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | [300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정) 46 exact(36 추천/10 조건부), 등록 음료 공백·MF14/정확 값·논리 package/B04–05 동결 및 실제 manifest |
+| [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | 최신 [290 §§24–31](290-current-technical-design-specification.md#24-목적-행동과-공통-실행-경계-선정)의 26 목적·핵심 규칙/실제 선택과 single authority, Electron/SQLite/Leaflet 선정안, T01~10/X01~13 실제 인수 |
+| [#12 R10](https://github.com/JDeun/servive-game-project/issues/12) | 359 요구의 선정/연속 화면·접근성, 실제 사람/양 OS 및 선택 시 B LLM 검증 |
+| [#13 R11](https://github.com/JDeun/servive-game-project/issues/13) | [292 §§23–24](292-current-design-system.md#23-ui아트음악과-콘텐츠-명명-선정) UI/ART·명명·61+4 PNG/11 음향 첫 표본, 비용/권리/실제 S3·V 검수 |
+| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | [300 §41](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정) 첫 출시/가격·MSIX/itch/macOS 비용/법적 자격, OS/실제 package/운영, 사용자 승인 |
 
-**이후는 통합 명세 수렴 우선이다.** [300 §23](300-first-release-scope-selection-proposal.md#23-통합-설계-수렴과-결정-장부)의 장부에서 미결정/실제 검증을 관리하고 개별 mock 재작성을 기본 작업으로 반복하지 않는다. UI/ART·TDD·MVP 등 미결정 항목은 기존 이슈에서 검토/승인한다. 이 정렬은 새로운 P단계 의존성이나 제품 개발 재개 결정이 아니다. #16 C00 문헌/개념 종료와 역사적 R8/12는 보존하고 7개 열린 이슈를 유지한다.
-
-**현행 동결 전 결정 장부:** [300 §30](300-first-release-scope-selection-proposal.md#30-전체-설계-정합성-감사와-남은-결정-장부)은 기존 51개 결정 주제(선정 권고/핵심 상세 설계/조건부/외부 blocker)와 359/443/120 등 원본 범위 및 출구 게이트를 대조한 최신 진입점이다. §23~29의 역사·생존/종료 권고는 남은 게임플레이/확률·NPC/경제·데이터/표현/기술/배포 및 실제 인수와 구분한다. 첫 표본이 출시 전체 규모가 아니며 U21 및 실제 승인 조건 유지. 다음은 핵심 행동/결과와 자율 인물·경제의 실제 지원 범위 결정이다.
+[300 §42](300-first-release-scope-selection-proposal.md#42-연구-수렴-후-잔여-결정동결-감사): 묶음1~5 선정안 정렬까지, A/B 정확 최종 승인 패킷/정본·C 실제 OSM/권리, D 동결 및 명시 재개, E 실제 인수. 승인되지 않은 선정안/실물 검증을 완료로 표시하지 않는다. 일상 개인위생·미세 개폐/시간·마모 단계·농어축산·모바일·다중 거시 역사 등의 폐기/제외를 되살리지 않는다. #16 개념 종료 이력 보존. U21 유지.
 
 ## 13. 문서 정리 이력 및 자료 보존
 
@@ -220,3 +220,6 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 **2026-12-08 제작 선정안(미승인):** [292 §24](292-current-design-system.md#24-제작-도구원본출력비용권리-및-검수-선정)·[300 §39](300-first-release-scope-selection-proposal.md#39-제작-도구수량비용권리-및-검수-수렴)·[장부](research-data/current-asset-toolchain-budget-selection-v0.1-2026-12-08.json): 기존7+3 master/61+4 PNG/11 음향 역할, 확장19의 +6/+7 조건부 식별형, Csound/FFmpeg 후보, 0원 추가 지출 상한 권고 및 21/24 요청 cap, 기본29.85~63.5시간 H와 기존 12gate/권리 및 검수. 16/16 정적 참조·산술 검산; 실제 제작/도구 설치/권리 승인/비용 실측/사용자·runtime 검증 없음. 기존 U21/S3 및 승인 상태 유지. 다음 묶음4 엔진/기술 스택/저장/패키징 선정.
 
 **2026-12-08 제품 스택 선정안(미승인):** [290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정)·[291 §7](291-current-data-specification.md#7-물리-저장-기술-선정과-패키지-경계)·[300 §40](300-first-release-scope-selection-proposal.md#40-제품-엔진기술-스택-선정-수렴)·[장부](research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json): Electron/React/점진 TS/SQLite/Leaflet/Forge 선정 권고, 단일 utility authority/IPC, actual embedded SQLite·정적 OSM·양 OS/arch·권리/내구성/성능 미검증. 기존 14권위/33논리 객체·61+4 PNG와 X01~13 유지, 24/24 정적 검산. U21/S3 유지. 다음 묶음5 출시·비용·운영, 6 동결/승인.
+
+
+**2026-12-08 출시/잔여 결정 감사:** [300 §§41–42](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정)·[장부](research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json)로 51 주제·B01~11/D-A~F 및 기존 P게이트 최신 처분 연결. 일반 조사 수렴, actual 정본/자료/권리/승인 및 U21 미완. Windows MSIX·macOS 비용 갈등과 법적 자격 미승인. 22/22 정적 검사. README 현행 진입점 정정.
