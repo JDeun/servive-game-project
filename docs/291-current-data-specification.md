@@ -404,6 +404,8 @@ C 식량의 소유/관리/배치만 인계하고 기존 source/lot/수량/상태
 
 지연 품질 평가에도 단일 정산 cursor와 나머지/이력을 보존하고 검사/재입장/거래로 time origin을 초기화하지 않는다. 47/52/53/213/222/231의 품질·수면·노출·건강 경계 유지. 초기 legacy/H값을 실제 지원값으로 혼용하지 않는다. 필요한 정확 입력은 승인 전 null/미결정이며, 0/정상으로 채우지 않는다. 41원천/42몸체·443 정의·31/1119 미정·22 구성·S2 그대로.
 
+**전체 회차 예산 연결:** [300 §24](300-first-release-scope-selection-proposal.md#24-거시-역사부터-개인-종료까지의-정합성-감사)의 고정 풀 2000mL/1120g, 준비 수락 최대 +1000mL, 두 독립 전지120quanta씩 및 H/R 한 자리씩은 작성 후보량의 재집계다. 전체 manifest·실제 lot 적격/권리·지리/운반·장기 공급/배경률·수면/종료가 미작성되어 56일 생존 충분성은 미검증. 새로운 배정/공급은 별도 실제 유한 source·도착/인수 계약으로만 작성하며 기존41원천/42몸체 및 모든 actual null·MF01~14 원본 지위 보존.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.
