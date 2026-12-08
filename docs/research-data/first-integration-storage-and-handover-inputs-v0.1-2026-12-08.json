@@ -1,0 +1,7059 @@
+{
+  "schemaVersion": "0.1",
+  "documentType": "FIRST_INTEGRATION_STORAGE_AND_HANDOVER_HYPOTHESIS",
+  "basisCommit": "9f3e6ae457bd0a1c838dccf9132feee4fa13b191",
+  "date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "epistemic": "H",
+  "approved": false,
+  "enabled": false,
+  "executionAllowed": false,
+  "actualRunFactoryAdmissionAllowed": false,
+  "wholeScenarioManifestComplete": false,
+  "productionAuthorized": false,
+  "productRuntimeImplemented": false,
+  "U21DevelopmentFreezeMaintained": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json",
+      "blob": "45a1dadde02b812dc4c0909107634a79c8ba3297"
+    },
+    {
+      "path": "docs/research-data/first-integration-actor-and-purpose-inputs-v0.1-2026-12-07.json",
+      "blob": "df1f8ab137f4c1f1756b41c6102c2d6c3fdd7a84"
+    }
+  ],
+  "sourceReferenceRule": "Historical Git blob IDs at basisCommit, not independently byte-hashed.",
+  "actors": {
+    "P": "actor-slot.player",
+    "NA": "actor-slot.npc-A",
+    "NB": "actor-slot.npc-B"
+  },
+  "objects": {
+    "gloves": "P.gloves.base",
+    "personalWater": "NA.water.base",
+    "sharedWater": "H.water.shared",
+    "box": "H.storage.box",
+    "bag": "P.bag.base"
+  },
+  "destinations": {
+    "storage": {
+      "parent": "H.storage.box",
+      "anchor": [
+        1,
+        0
+      ]
+    },
+    "playerReceive": {
+      "parent": "P.bag.base",
+      "anchor": [
+        3,
+        2
+      ]
+    },
+    "npcReceive": {
+      "parent": "actor-slot.npc-A.possession",
+      "endpoint": "H.synthetic.receive.1",
+      "actualCapacity": null
+    }
+  },
+  "comparisonInputs": {
+    "durationMinutes": 1,
+    "consentLifetimeMinutes": 3,
+    "consentExpiryExclusive": true,
+    "initialPlayerPurchaseCount": 0,
+    "orientationDegrees": 0,
+    "sharedAuthority": "owner-slot.H.shared",
+    "sharedCustody": "custodian-slot.H.shared",
+    "sharedGrantIsSynthetic": true
+  },
+  "rules": {
+    "P0": "Trusted actor and known references only; no hidden current stock/permission queries. One foreground request; exact same request retry returns existing own receipt. Not full public auth/viewRev.",
+    "proposal": "Authored consent fixtures only; not dialogue, permission discovery or autonomous NPC policy. Consent binds donor, recipient, body and exact destination; no transfer on acceptance.",
+    "P4": "Stable sequence, whole-body transfer only, recheck parent, co-location, ownership/custody, permission/consent, availability and placement. Storage changes parent only; donation changes owner/custody/parent. Existing source and lot follow body. No auto-repacking, eating or new stock.",
+    "P7": "One comparison minute across accepted jobs. Actual failure commits elapsed minute with neutral receipt. Missing required body/parent throws and leaves whole draft unchanged. No product P5/P6 or persistence.",
+    "movement": "H/C/M/G/R role links are not actual edges. No new geography/travel times or remote handover. C stock not automatically accessible."
+  },
+  "limits": [
+    "One-minute duration, three-minute consent, storage permission and NPC receiving endpoint are authored H inputs, not actual game balance, rights or carrying capacity.",
+    "No new catalog definitions, allocation sources, bodies, lots, actual places or routes. No real dialogue, autonomy, movement, entry, service, partial liquid transfer, trading, care, media or product runtime."
+  ],
+  "verification": {
+    "caseCount": 19,
+    "checkCount": 82,
+    "passed": 82,
+    "failed": 0,
+    "checks": [
+      {
+        "caseId": "S01_source_mapping",
+        "check": "shared_parent",
+        "actual": "H.storage.box",
+        "expected": "H.storage.box",
+        "passed": true
+      },
+      {
+        "caseId": "S01_source_mapping",
+        "check": "owner",
+        "actual": "owner-slot.H.shared",
+        "expected": "owner-slot.H.shared",
+        "passed": true
+      },
+      {
+        "caseId": "S01_source_mapping",
+        "check": "lot",
+        "actual": "NA.water.base.contents",
+        "expected": "NA.water.base.contents",
+        "passed": true
+      },
+      {
+        "caseId": "S01_source_mapping",
+        "check": "mass",
+        "actual": 520,
+        "expected": 520,
+        "passed": true
+      },
+      {
+        "caseId": "S01_source_mapping",
+        "check": "manifest_approval",
+        "actual": false,
+        "expected": false,
+        "passed": true
+      },
+      {
+        "caseId": "S01_source_mapping",
+        "check": "actor_approval",
+        "actual": false,
+        "expected": false,
+        "passed": true
+      },
+      {
+        "caseId": "S01_source_mapping",
+        "check": "actual_world_count",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "no_time",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "no_move",
+        "actual": "P.bag.base",
+        "expected": "P.bag.base",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "stored",
+        "actual": "H.storage.box",
+        "expected": "H.storage.box",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "owner",
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "custodian",
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "shared_parent",
+        "actual": "H.storage.box",
+        "expected": "H.storage.box",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "retrieved",
+        "actual": "P.bag.base",
+        "expected": "P.bag.base",
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "elapsed",
+        "actual": 2,
+        "expected": 2,
+        "passed": true
+      },
+      {
+        "caseId": "S02_store_retrieve",
+        "check": "invariants",
+        "actual": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "expected": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S03_access_denied",
+        "check": "P0_same",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S03_access_denied",
+        "check": "denial",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S03_access_denied",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S03_access_denied",
+        "check": "elapsed",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S04_occupied",
+        "check": "occupied",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S04_occupied",
+        "check": "no_repack",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "consent_no_transfer",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "consent_no_time",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "owner",
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player",
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "custodian",
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player",
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "parent",
+        "actual": "P.bag.base",
+        "expected": "P.bag.base",
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "consent_fulfilled",
+        "actual": "fulfilled",
+        "expected": "fulfilled",
+        "passed": true
+      },
+      {
+        "caseId": "S05_gift",
+        "check": "resources_and_needs",
+        "actual": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "expected": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S06_no_consent",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S06_no_consent",
+        "check": "failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S06_no_consent",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S06_no_consent",
+        "check": "one_minute",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S07_revoked",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S07_revoked",
+        "check": "failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S07_revoked",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S07_revoked",
+        "check": "one_minute",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S08_expired",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S08_expired",
+        "check": "failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S08_expired",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S08_expired",
+        "check": "one_minute",
+        "actual": 3,
+        "expected": 3,
+        "passed": true
+      },
+      {
+        "caseId": "S09_remote",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S09_remote",
+        "check": "failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S09_remote",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S09_remote",
+        "check": "one_minute",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S10_interrupted",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S10_interrupted",
+        "check": "failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S10_interrupted",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S10_interrupted",
+        "check": "one_minute",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S11_wrong_destination",
+        "check": "P0",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S11_wrong_destination",
+        "check": "failure",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S11_wrong_destination",
+        "check": "unchanged",
+        "actual": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "expected": {
+          "P.water.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "P.water.base.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.soap.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.soap",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.towel.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.towel",
+            "shape": [
+              2,
+              1
+            ],
+            "mass": 250,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              0
+            ],
+            "endpoint": null
+          },
+          "P.food.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              1,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.gloves.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.gloves",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 100,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              2,
+              1
+            ],
+            "endpoint": null
+          },
+          "P.flashlight.base": {
+            "parent": "P.bag.base",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.flashlight",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 200,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": [
+              0,
+              2
+            ],
+            "endpoint": null
+          },
+          "P.bag.base": {
+            "parent": "actor-slot.player.carry-candidate",
+            "owner": "actor-slot.player",
+            "custodian": "actor-slot.player",
+            "source": "source.P.daily.daypack",
+            "shape": [
+              2,
+              3
+            ],
+            "mass": 650,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.storage.box": {
+            "parent": "place-role.H.shared-storage",
+            "owner": "owner-slot.H.shared",
+            "custodian": "owner-slot.H.shared",
+            "source": "source.H.shared.storage-box",
+            "shape": [
+              3,
+              2
+            ],
+            "mass": 350,
+            "water": 0,
+            "food": 0,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          },
+          "NA.water.base": {
+            "parent": "actor-slot.npc-A.possession",
+            "owner": "actor-slot.npc-A",
+            "custodian": "actor-slot.npc-A",
+            "source": "source.NA.daily.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "NA.water.base.contents",
+            "seal": "intact",
+            "anchor": null,
+            "endpoint": null
+          },
+          "H.water.shared": {
+            "parent": "H.storage.box",
+            "owner": "owner-slot.H.shared",
+            "custodian": "custodian-slot.H.shared",
+            "source": "source.H.shared.water",
+            "shape": [
+              1,
+              2
+            ],
+            "mass": 520,
+            "water": 500,
+            "food": 0,
+            "lot": "H.water.shared.contents",
+            "seal": "intact",
+            "anchor": [
+              0,
+              0
+            ],
+            "endpoint": null
+          },
+          "C.food.stock.1": {
+            "parent": "place-role.C.finite-stock",
+            "owner": "owner-slot.C.stock",
+            "custodian": "owner-slot.C.stock",
+            "source": "source.C.food",
+            "shape": [
+              1,
+              1
+            ],
+            "mass": 300,
+            "water": 0,
+            "food": 280,
+            "lot": null,
+            "seal": null,
+            "anchor": null,
+            "endpoint": null
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S11_wrong_destination",
+        "check": "one_minute",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S12_competition",
+        "check": "first_winner",
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player",
+        "passed": true
+      },
+      {
+        "caseId": "S12_competition",
+        "check": "second_fails",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S12_competition",
+        "check": "one_clock",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S12_competition",
+        "check": "conservation",
+        "actual": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "expected": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S13_reverse_competition",
+        "check": "first_winner",
+        "actual": "actor-slot.npc-A",
+        "expected": "actor-slot.npc-A",
+        "passed": true
+      },
+      {
+        "caseId": "S13_reverse_competition",
+        "check": "second_fails",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S13_reverse_competition",
+        "check": "one_clock",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S13_reverse_competition",
+        "check": "conservation",
+        "actual": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "expected": [
+          [
+            "C.food.stock.1",
+            "H.storage.box",
+            "H.water.shared",
+            "NA.water.base",
+            "P.bag.base",
+            "P.flashlight.base",
+            "P.food.base",
+            "P.gloves.base",
+            "P.soap.base",
+            "P.towel.base",
+            "P.water.base"
+          ],
+          [
+            [
+              "source.P.daily.water",
+              "P.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.P.daily.soap",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.towel",
+              null,
+              250,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ],
+            [
+              "source.P.daily.gloves",
+              null,
+              100,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.flashlight",
+              null,
+              200,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.P.daily.daypack",
+              null,
+              650,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.H.shared.storage-box",
+              null,
+              350,
+              0,
+              0,
+              null
+            ],
+            [
+              "source.NA.daily.water",
+              "NA.water.base.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.H.shared.water",
+              "H.water.shared.contents",
+              520,
+              500,
+              0,
+              "intact"
+            ],
+            [
+              "source.C.food",
+              null,
+              300,
+              0,
+              280,
+              null
+            ]
+          ],
+          {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "S14_unknown_authority",
+        "check": "not_permission",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "S14_unknown_authority",
+        "check": "shared_owner",
+        "actual": "owner-slot.H.shared",
+        "expected": "owner-slot.H.shared",
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "pending",
+        "actual": "pending",
+        "expected": "pending",
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "one_job",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "conflict",
+        "actual": "conflict",
+        "expected": "conflict",
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "busy",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "terminal_retry",
+        "actual": "completed",
+        "expected": "completed",
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "terminal_new",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "S15_retry",
+        "check": "unchanged",
+        "actual": {
+          "minute": 1,
+          "terminal": true,
+          "seq": 1,
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "P.water.base.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.soap",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.towel",
+              "shape": [
+                2,
+                1
+              ],
+              "mass": 250,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.gloves.base": {
+              "parent": "H.storage.box",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.gloves",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.flashlight",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 200,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                0,
+                2
+              ],
+              "endpoint": null
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.daypack",
+              "shape": [
+                2,
+                3
+              ],
+              "mass": 650,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "source": "source.H.shared.storage-box",
+              "shape": [
+                3,
+                2
+              ],
+              "mass": 350,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "source": "source.NA.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "NA.water.base.contents",
+              "seal": "intact",
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "source": "source.H.shared.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "H.water.shared.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "C.food.stock.1": {
+              "parent": "place-role.C.finite-stock",
+              "owner": "owner-slot.C.stock",
+              "custodian": "owner-slot.C.stock",
+              "source": "source.C.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            }
+          },
+          "loc": {
+            "actor-slot.player": "H",
+            "actor-slot.npc-A": "H",
+            "actor-slot.npc-B": "G"
+          },
+          "ready": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true,
+            "actor-slot.npc-B": true
+          },
+          "known": {
+            "actor-slot.player": [
+              "P.gloves.base",
+              "NA.water.base",
+              "H.water.shared",
+              "H.storage.box",
+              "P.bag.base",
+              "p1",
+              "p2"
+            ],
+            "actor-slot.npc-A": [
+              "H.water.shared",
+              "H.storage.box",
+              "p3"
+            ],
+            "actor-slot.npc-B": []
+          },
+          "boxUse": true,
+          "delegates": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true
+          },
+          "consents": {},
+          "jobs": [
+            {
+              "who": "actor-slot.player",
+              "id": "put",
+              "key": "actor-slot.player/put",
+              "r": {
+                "kind": "storage",
+                "item": "P.gloves.base",
+                "from": "P.bag.base",
+                "dest": {
+                  "parent": "H.storage.box",
+                  "anchor": [
+                    1,
+                    0
+                  ]
+                },
+                "proposal": null
+              },
+              "seq": 1,
+              "status": "completed"
+            }
+          ],
+          "receipts": {
+            "actor-slot.player/put": {
+              "fp": "{\"kind\":\"storage\",\"item\":\"P.gloves.base\",\"from\":\"P.bag.base\",\"dest\":{\"parent\":\"H.storage.box\",\"anchor\":[1,0]},\"proposal\":null}",
+              "public": {
+                "status": "completed"
+              }
+            }
+          },
+          "needs": {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        },
+        "expected": {
+          "minute": 1,
+          "terminal": true,
+          "seq": 1,
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "P.water.base.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.soap",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.towel",
+              "shape": [
+                2,
+                1
+              ],
+              "mass": 250,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.gloves.base": {
+              "parent": "H.storage.box",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.gloves",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.flashlight",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 200,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                0,
+                2
+              ],
+              "endpoint": null
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.daypack",
+              "shape": [
+                2,
+                3
+              ],
+              "mass": 650,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "source": "source.H.shared.storage-box",
+              "shape": [
+                3,
+                2
+              ],
+              "mass": 350,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "source": "source.NA.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "NA.water.base.contents",
+              "seal": "intact",
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "source": "source.H.shared.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "H.water.shared.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "C.food.stock.1": {
+              "parent": "place-role.C.finite-stock",
+              "owner": "owner-slot.C.stock",
+              "custodian": "owner-slot.C.stock",
+              "source": "source.C.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            }
+          },
+          "loc": {
+            "actor-slot.player": "H",
+            "actor-slot.npc-A": "H",
+            "actor-slot.npc-B": "G"
+          },
+          "ready": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true,
+            "actor-slot.npc-B": true
+          },
+          "known": {
+            "actor-slot.player": [
+              "P.gloves.base",
+              "NA.water.base",
+              "H.water.shared",
+              "H.storage.box",
+              "P.bag.base",
+              "p1",
+              "p2"
+            ],
+            "actor-slot.npc-A": [
+              "H.water.shared",
+              "H.storage.box",
+              "p3"
+            ],
+            "actor-slot.npc-B": []
+          },
+          "boxUse": true,
+          "delegates": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true
+          },
+          "consents": {},
+          "jobs": [
+            {
+              "who": "actor-slot.player",
+              "id": "put",
+              "key": "actor-slot.player/put",
+              "r": {
+                "kind": "storage",
+                "item": "P.gloves.base",
+                "from": "P.bag.base",
+                "dest": {
+                  "parent": "H.storage.box",
+                  "anchor": [
+                    1,
+                    0
+                  ]
+                },
+                "proposal": null
+              },
+              "seq": 1,
+              "status": "completed"
+            }
+          ],
+          "receipts": {
+            "actor-slot.player/put": {
+              "fp": "{\"kind\":\"storage\",\"item\":\"P.gloves.base\",\"from\":\"P.bag.base\",\"dest\":{\"parent\":\"H.storage.box\",\"anchor\":[1,0]},\"proposal\":null}",
+              "public": {
+                "status": "completed"
+              }
+            }
+          },
+          "needs": {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S16_rollback",
+        "check": "fault",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "S16_rollback",
+        "check": "rollback_all",
+        "actual": {
+          "minute": 0,
+          "terminal": false,
+          "seq": 2,
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "P.water.base.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.soap",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.towel",
+              "shape": [
+                2,
+                1
+              ],
+              "mass": 250,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.gloves",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.flashlight",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 200,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                0,
+                2
+              ],
+              "endpoint": null
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.daypack",
+              "shape": [
+                2,
+                3
+              ],
+              "mass": 650,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "source": "source.H.shared.storage-box",
+              "shape": [
+                3,
+                2
+              ],
+              "mass": 350,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "source": "source.NA.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "NA.water.base.contents",
+              "seal": "intact",
+              "anchor": null,
+              "endpoint": null
+            },
+            "C.food.stock.1": {
+              "parent": "place-role.C.finite-stock",
+              "owner": "owner-slot.C.stock",
+              "custodian": "owner-slot.C.stock",
+              "source": "source.C.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            }
+          },
+          "loc": {
+            "actor-slot.player": "H",
+            "actor-slot.npc-A": "H",
+            "actor-slot.npc-B": "G"
+          },
+          "ready": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true,
+            "actor-slot.npc-B": true
+          },
+          "known": {
+            "actor-slot.player": [
+              "P.gloves.base",
+              "NA.water.base",
+              "H.water.shared",
+              "H.storage.box",
+              "P.bag.base",
+              "p1",
+              "p2"
+            ],
+            "actor-slot.npc-A": [
+              "H.water.shared",
+              "H.storage.box",
+              "p3"
+            ],
+            "actor-slot.npc-B": []
+          },
+          "boxUse": true,
+          "delegates": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true
+          },
+          "consents": {
+            "p2": {
+              "donor": "owner-slot.H.shared",
+              "to": "actor-slot.player",
+              "item": "H.water.shared",
+              "dest": {
+                "parent": "P.bag.base",
+                "anchor": [
+                  3,
+                  2
+                ]
+              },
+              "status": "accepted",
+              "expires": 3
+            },
+            "p3": {
+              "donor": "owner-slot.H.shared",
+              "to": "actor-slot.npc-A",
+              "item": "H.water.shared",
+              "dest": {
+                "parent": "actor-slot.npc-A.possession",
+                "endpoint": "H.synthetic.receive.1"
+              },
+              "status": "accepted",
+              "expires": 3
+            }
+          },
+          "jobs": [
+            {
+              "who": "actor-slot.player",
+              "id": "put",
+              "key": "actor-slot.player/put",
+              "r": {
+                "kind": "storage",
+                "item": "P.gloves.base",
+                "from": "P.bag.base",
+                "dest": {
+                  "parent": "H.storage.box",
+                  "anchor": [
+                    1,
+                    0
+                  ]
+                },
+                "proposal": null
+              },
+              "seq": 1,
+              "status": "pending"
+            },
+            {
+              "who": "actor-slot.npc-A",
+              "id": "n",
+              "key": "actor-slot.npc-A/n",
+              "r": {
+                "kind": "handover",
+                "item": "H.water.shared",
+                "from": "H.storage.box",
+                "dest": {
+                  "parent": "actor-slot.npc-A.possession",
+                  "endpoint": "H.synthetic.receive.1"
+                },
+                "proposal": "p3"
+              },
+              "seq": 2,
+              "status": "pending"
+            }
+          ],
+          "receipts": {
+            "actor-slot.player/put": {
+              "fp": "{\"kind\":\"storage\",\"item\":\"P.gloves.base\",\"from\":\"P.bag.base\",\"dest\":{\"parent\":\"H.storage.box\",\"anchor\":[1,0]},\"proposal\":null}",
+              "public": {
+                "status": "pending"
+              }
+            },
+            "actor-slot.npc-A/n": {
+              "fp": "{\"kind\":\"handover\",\"item\":\"H.water.shared\",\"from\":\"H.storage.box\",\"dest\":{\"parent\":\"actor-slot.npc-A.possession\",\"endpoint\":\"H.synthetic.receive.1\"},\"proposal\":\"p3\"}",
+              "public": {
+                "status": "pending"
+              }
+            }
+          },
+          "needs": {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        },
+        "expected": {
+          "minute": 0,
+          "terminal": false,
+          "seq": 2,
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "P.water.base.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.soap",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.towel",
+              "shape": [
+                2,
+                1
+              ],
+              "mass": 250,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.gloves",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.flashlight",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 200,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                0,
+                2
+              ],
+              "endpoint": null
+            },
+            "P.bag.base": {
+              "parent": "actor-slot.player.carry-candidate",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.daypack",
+              "shape": [
+                2,
+                3
+              ],
+              "mass": 650,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "source": "source.H.shared.storage-box",
+              "shape": [
+                3,
+                2
+              ],
+              "mass": 350,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "source": "source.NA.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "NA.water.base.contents",
+              "seal": "intact",
+              "anchor": null,
+              "endpoint": null
+            },
+            "C.food.stock.1": {
+              "parent": "place-role.C.finite-stock",
+              "owner": "owner-slot.C.stock",
+              "custodian": "owner-slot.C.stock",
+              "source": "source.C.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            }
+          },
+          "loc": {
+            "actor-slot.player": "H",
+            "actor-slot.npc-A": "H",
+            "actor-slot.npc-B": "G"
+          },
+          "ready": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true,
+            "actor-slot.npc-B": true
+          },
+          "known": {
+            "actor-slot.player": [
+              "P.gloves.base",
+              "NA.water.base",
+              "H.water.shared",
+              "H.storage.box",
+              "P.bag.base",
+              "p1",
+              "p2"
+            ],
+            "actor-slot.npc-A": [
+              "H.water.shared",
+              "H.storage.box",
+              "p3"
+            ],
+            "actor-slot.npc-B": []
+          },
+          "boxUse": true,
+          "delegates": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true
+          },
+          "consents": {
+            "p2": {
+              "donor": "owner-slot.H.shared",
+              "to": "actor-slot.player",
+              "item": "H.water.shared",
+              "dest": {
+                "parent": "P.bag.base",
+                "anchor": [
+                  3,
+                  2
+                ]
+              },
+              "status": "accepted",
+              "expires": 3
+            },
+            "p3": {
+              "donor": "owner-slot.H.shared",
+              "to": "actor-slot.npc-A",
+              "item": "H.water.shared",
+              "dest": {
+                "parent": "actor-slot.npc-A.possession",
+                "endpoint": "H.synthetic.receive.1"
+              },
+              "status": "accepted",
+              "expires": 3
+            }
+          },
+          "jobs": [
+            {
+              "who": "actor-slot.player",
+              "id": "put",
+              "key": "actor-slot.player/put",
+              "r": {
+                "kind": "storage",
+                "item": "P.gloves.base",
+                "from": "P.bag.base",
+                "dest": {
+                  "parent": "H.storage.box",
+                  "anchor": [
+                    1,
+                    0
+                  ]
+                },
+                "proposal": null
+              },
+              "seq": 1,
+              "status": "pending"
+            },
+            {
+              "who": "actor-slot.npc-A",
+              "id": "n",
+              "key": "actor-slot.npc-A/n",
+              "r": {
+                "kind": "handover",
+                "item": "H.water.shared",
+                "from": "H.storage.box",
+                "dest": {
+                  "parent": "actor-slot.npc-A.possession",
+                  "endpoint": "H.synthetic.receive.1"
+                },
+                "proposal": "p3"
+              },
+              "seq": 2,
+              "status": "pending"
+            }
+          ],
+          "receipts": {
+            "actor-slot.player/put": {
+              "fp": "{\"kind\":\"storage\",\"item\":\"P.gloves.base\",\"from\":\"P.bag.base\",\"dest\":{\"parent\":\"H.storage.box\",\"anchor\":[1,0]},\"proposal\":null}",
+              "public": {
+                "status": "pending"
+              }
+            },
+            "actor-slot.npc-A/n": {
+              "fp": "{\"kind\":\"handover\",\"item\":\"H.water.shared\",\"from\":\"H.storage.box\",\"dest\":{\"parent\":\"actor-slot.npc-A.possession\",\"endpoint\":\"H.synthetic.receive.1\"},\"proposal\":\"p3\"}",
+              "public": {
+                "status": "pending"
+              }
+            }
+          },
+          "needs": {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S16_rollback",
+        "check": "no_prior_draft_move",
+        "actual": "P.bag.base",
+        "expected": "P.bag.base",
+        "passed": true
+      },
+      {
+        "caseId": "S17_hidden_ref",
+        "check": "known_same_admission",
+        "actual": {
+          "status": "pending"
+        },
+        "expected": {
+          "status": "pending"
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S17_hidden_ref",
+        "check": "unknown_same_admission",
+        "actual": {
+          "status": "rejected"
+        },
+        "expected": {
+          "status": "rejected"
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S17_hidden_ref",
+        "check": "unknown_no_job",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "S18_C_stock",
+        "check": "no_automatic_supply",
+        "actual": "rejected",
+        "expected": "rejected",
+        "passed": true
+      },
+      {
+        "caseId": "S18_C_stock",
+        "check": "stock_unchanged",
+        "actual": {
+          "parent": "place-role.C.finite-stock",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "source": "source.C.food",
+          "shape": [
+            1,
+            1
+          ],
+          "mass": 300,
+          "water": 0,
+          "food": 280,
+          "lot": null,
+          "seal": null,
+          "anchor": null,
+          "endpoint": null
+        },
+        "expected": {
+          "parent": "place-role.C.finite-stock",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "source": "source.C.food",
+          "shape": [
+            1,
+            1
+          ],
+          "mass": 300,
+          "water": 0,
+          "food": 280,
+          "lot": null,
+          "seal": null,
+          "anchor": null,
+          "endpoint": null
+        },
+        "passed": true
+      },
+      {
+        "caseId": "S18_C_stock",
+        "check": "time",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "S19_missing_parent",
+        "check": "fault",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "S19_missing_parent",
+        "check": "unchanged",
+        "actual": {
+          "minute": 0,
+          "terminal": false,
+          "seq": 1,
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "P.water.base.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.soap",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.towel",
+              "shape": [
+                2,
+                1
+              ],
+              "mass": 250,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.gloves",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.flashlight",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 200,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                0,
+                2
+              ],
+              "endpoint": null
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "source": "source.H.shared.storage-box",
+              "shape": [
+                3,
+                2
+              ],
+              "mass": 350,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "source": "source.NA.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "NA.water.base.contents",
+              "seal": "intact",
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "source": "source.H.shared.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "H.water.shared.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "C.food.stock.1": {
+              "parent": "place-role.C.finite-stock",
+              "owner": "owner-slot.C.stock",
+              "custodian": "owner-slot.C.stock",
+              "source": "source.C.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            }
+          },
+          "loc": {
+            "actor-slot.player": "H",
+            "actor-slot.npc-A": "H",
+            "actor-slot.npc-B": "G"
+          },
+          "ready": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true,
+            "actor-slot.npc-B": true
+          },
+          "known": {
+            "actor-slot.player": [
+              "P.gloves.base",
+              "NA.water.base",
+              "H.water.shared",
+              "H.storage.box",
+              "P.bag.base",
+              "p1",
+              "p2"
+            ],
+            "actor-slot.npc-A": [
+              "H.water.shared",
+              "H.storage.box",
+              "p3"
+            ],
+            "actor-slot.npc-B": []
+          },
+          "boxUse": true,
+          "delegates": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true
+          },
+          "consents": {},
+          "jobs": [
+            {
+              "who": "actor-slot.player",
+              "id": "put",
+              "key": "actor-slot.player/put",
+              "r": {
+                "kind": "storage",
+                "item": "P.gloves.base",
+                "from": "P.bag.base",
+                "dest": {
+                  "parent": "H.storage.box",
+                  "anchor": [
+                    1,
+                    0
+                  ]
+                },
+                "proposal": null
+              },
+              "seq": 1,
+              "status": "pending"
+            }
+          ],
+          "receipts": {
+            "actor-slot.player/put": {
+              "fp": "{\"kind\":\"storage\",\"item\":\"P.gloves.base\",\"from\":\"P.bag.base\",\"dest\":{\"parent\":\"H.storage.box\",\"anchor\":[1,0]},\"proposal\":null}",
+              "public": {
+                "status": "pending"
+              }
+            }
+          },
+          "needs": {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        },
+        "expected": {
+          "minute": 0,
+          "terminal": false,
+          "seq": 1,
+          "items": {
+            "P.water.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "P.water.base.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.soap.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.soap",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.towel.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.towel",
+              "shape": [
+                2,
+                1
+              ],
+              "mass": 250,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                0
+              ],
+              "endpoint": null
+            },
+            "P.food.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                1,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.gloves.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.gloves",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 100,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                2,
+                1
+              ],
+              "endpoint": null
+            },
+            "P.flashlight.base": {
+              "parent": "P.bag.base",
+              "owner": "actor-slot.player",
+              "custodian": "actor-slot.player",
+              "source": "source.P.daily.flashlight",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 200,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": [
+                0,
+                2
+              ],
+              "endpoint": null
+            },
+            "H.storage.box": {
+              "parent": "place-role.H.shared-storage",
+              "owner": "owner-slot.H.shared",
+              "custodian": "owner-slot.H.shared",
+              "source": "source.H.shared.storage-box",
+              "shape": [
+                3,
+                2
+              ],
+              "mass": 350,
+              "water": 0,
+              "food": 0,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            },
+            "NA.water.base": {
+              "parent": "actor-slot.npc-A.possession",
+              "owner": "actor-slot.npc-A",
+              "custodian": "actor-slot.npc-A",
+              "source": "source.NA.daily.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "NA.water.base.contents",
+              "seal": "intact",
+              "anchor": null,
+              "endpoint": null
+            },
+            "H.water.shared": {
+              "parent": "H.storage.box",
+              "owner": "owner-slot.H.shared",
+              "custodian": "custodian-slot.H.shared",
+              "source": "source.H.shared.water",
+              "shape": [
+                1,
+                2
+              ],
+              "mass": 520,
+              "water": 500,
+              "food": 0,
+              "lot": "H.water.shared.contents",
+              "seal": "intact",
+              "anchor": [
+                0,
+                0
+              ],
+              "endpoint": null
+            },
+            "C.food.stock.1": {
+              "parent": "place-role.C.finite-stock",
+              "owner": "owner-slot.C.stock",
+              "custodian": "owner-slot.C.stock",
+              "source": "source.C.food",
+              "shape": [
+                1,
+                1
+              ],
+              "mass": 300,
+              "water": 0,
+              "food": 280,
+              "lot": null,
+              "seal": null,
+              "anchor": null,
+              "endpoint": null
+            }
+          },
+          "loc": {
+            "actor-slot.player": "H",
+            "actor-slot.npc-A": "H",
+            "actor-slot.npc-B": "G"
+          },
+          "ready": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true,
+            "actor-slot.npc-B": true
+          },
+          "known": {
+            "actor-slot.player": [
+              "P.gloves.base",
+              "NA.water.base",
+              "H.water.shared",
+              "H.storage.box",
+              "P.bag.base",
+              "p1",
+              "p2"
+            ],
+            "actor-slot.npc-A": [
+              "H.water.shared",
+              "H.storage.box",
+              "p3"
+            ],
+            "actor-slot.npc-B": []
+          },
+          "boxUse": true,
+          "delegates": {
+            "actor-slot.player": true,
+            "actor-slot.npc-A": true
+          },
+          "consents": {},
+          "jobs": [
+            {
+              "who": "actor-slot.player",
+              "id": "put",
+              "key": "actor-slot.player/put",
+              "r": {
+                "kind": "storage",
+                "item": "P.gloves.base",
+                "from": "P.bag.base",
+                "dest": {
+                  "parent": "H.storage.box",
+                  "anchor": [
+                    1,
+                    0
+                  ]
+                },
+                "proposal": null
+              },
+              "seq": 1,
+              "status": "pending"
+            }
+          ],
+          "receipts": {
+            "actor-slot.player/put": {
+              "fp": "{\"kind\":\"storage\",\"item\":\"P.gloves.base\",\"from\":\"P.bag.base\",\"dest\":{\"parent\":\"H.storage.box\",\"anchor\":[1,0]},\"proposal\":null}",
+              "public": {
+                "status": "pending"
+              }
+            }
+          },
+          "needs": {
+            "actor-slot.player": 400,
+            "actor-slot.npc-A": 500,
+            "actor-slot.npc-B": 600
+          }
+        },
+        "passed": true
+      }
+    ],
+    "actualProductRuntimeExecuted": false,
+    "actualWorldObjectsCreated": 0,
+    "geographicRequests": 0,
+    "environment": "Pure JavaScript execution in research session with exact GitHub commit files. Node CLI wrapper authored, not independently executed here.",
+    "initialHarnessCorrection": "Initial attempt omitted bag body, triggering missing parent integrity guard. Fixed harness fixture inclusion; reran all cases including missing parent negative case.",
+    "sourcePinVerification": "GitHub returned exact historical blob IDs; no independent hash of bytes."
+  }
+}

@@ -356,6 +356,12 @@ H 라디오와 P 전등은 기존 서로 다른120quanta 전지를 사용하며 
 
 위 목적 효과의 시간/원자성·반례 검산은 [TDD290 §13](290-current-technical-design-specification.md#13-단일-시간의-목적-결과와-장치-정산)과 합본 `verification`이 소유한다. 이 입력은 MF02~08의 저작 공백을 좁히며 MF09 실제 결속·MF01/10~14, 전체 회차/생존 모델과 제품 입장을 닫지 않는다. 기존 NPC 위생 미선정과 S2의19기본 물품 표현·63PNG·도구/권리 조건을 보존한다.
 
+### 5.6 보관과 인계의 연구 입력
+
+[보관·인계 입력](research-data/first-integration-storage-and-handover-inputs-v0.1-2026-12-08.json)은 기존 alias만 참조한다. P 가방6×4, H 상자4×3(공동 물병 [0,0],1×2), P 장갑1×1을 사용한다. 추가 구매0인 비교 배치에서 상자 [1,0]에 장갑 보관, 기존 가방 [2,1]로 회수, 가방 [3,2]에 물병1×2 수령을 검산한다. 자동 회전/재배치 없음. 자기 장갑을 공동 상자에 넣어도 소유자·관리자는 P이며 보관 권한은 별도 명시 H 조건이다.
+
+NPC A의 기존500mL 물병(몸체20g/물500mL, 비교 질량520g)을 통째로 건네면 원래 source/lot·양·봉인·질량이 함께 이동한다. 소유/관리/배치를 함께 바꾸고 섭취나 필요점 감소·물병 생성은0이다. 공동 물병은 owner/custodian 별도 alias를 보존하며 NPC의 지위나 공동 공간만으로 양도 권한을 추론하지 않는다. 명시 가상 위임 및 NPC A의 가상 수령 endpoint1개를 성공 fixture에만 사용하며 실제 가방/개인 capacity를 새로 만들지 않는다. C 재고1개는 서비스 운영자/권한 없이 자동 배급/판매하지 않는다. 실제 권리/fit/부담·경로/출입·부분 붓기·거래·서비스·품질은 미완이다.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.

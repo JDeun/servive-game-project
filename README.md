@@ -23,6 +23,8 @@
 
 [디자인292 §19](docs/292-current-design-system.md#19-첫-통합-s2-제작-입력)에 독립 raster 원본 역할7·XCF7·SVG3·기본 PNG63(조건부4 별도),44사용 자리와19+3 물품 표현, 조건부 음향11역할의 원본/파생 규격을 연결했다. GIMP·Inkscape·Audacity·Noto Sans KR 한 파일의 작업 후보와 공식 근거를 선택했다. [TDD290 §12](docs/290-current-technical-design-specification.md#12-첫-통합-자산의-수량과-자원-예산-입력)의 기본 전체 이미지39.83MiB/전환 묶음23.48MiB는 RGBA8 한 벌의 H 산술이며 실제 메모리/압축 패키지 측정값이 아니다.
 
+[300 §19](docs/300-first-release-scope-selection-proposal.md#19-보관인계와-유한-원천의-h-연결)에서 동일 장소 보관/회수·NPC 물병과 공동 물병의 유한 인계·권한/동의/경쟁을 19사례/82항목으로 검산했다. 실제 route/출입/권리·자율 NPC·전체 생존 및 제품 실행은 미완이다.
+
 다음 입력은 실제 source/place·권한/개인 부담, 이동·보관·인계/협의와 NPC 자율 실행, 배경 필요/품질·전체 생존 모델, 준비/종료 연결, 최종 UI/ART·제작 권리/계정 조건과 runtime/양 OS 인수다. 지리는 기존 [HEAD 진단](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)의 curl7·HTTP0 연결 실패를 유지하며 새 재시도0이다. 기존22구성·359 UI 요구·443 typed 정의·120 제작 역할 및 S2 수량은 보존했다. 이번 실제 이미지/음원·설치/모델 실행·제품 구현은0이며 U21, S0~S4와 [현행 열린 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)를 유지한다.
 
 ## 기존 시제품 실행 (연구용)

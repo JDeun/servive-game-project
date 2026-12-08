@@ -297,3 +297,11 @@ P가500mL 중250mL를 선택하면100/100/50mL의3분으로 물250mL·물 필요
 원천 snapshot이 없는 별도 실행에서는 해당 검사를 미실행으로 표시했고, 단순 성공으로 기록하지 않았다. 종료 뒤에는 새 목적 요청만 차단하고 같은 ID/같은 payload의 기존 자기 receipt는 읽을 수 있으며, 다른 payload는 여전히 conflict다.
 
 실제 제품 트랜잭션 내구성·저장 호환·foreground UI·자율 NPC 제안/동의/실행·전체 환경/생존율·Windows/macOS 인수는 미실행이다. 연구 원자성 비교의 통과를 RunFactory 입장, 실제 장소/원천/fit, U21 해제·S3 제작 또는 사용자 승인으로 사용하지 않는다.
+
+## 14. 보관·인계의 단일 시간 연구 계약
+
+[보관·인계 입력](research-data/first-integration-storage-and-handover-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-storage-handover-audit.mjs)는 기존120과 §13을 보존하며 MF10/11 일부만 좁힌다. 한 행동1분, 동의3분 유효(만료 시각 배타)는 비교 H 값이며 실제 균형/생리/행동 시간은 미확정이다. P0는 알려진 참조, 신뢰된 actor, 요청 재시도와 단일 전경 작업을 분리하며 숨은 실제 재고/권한을 선조회하지 않는다. 제안·동의·철회 record는 작성 입력이며 실제 발화/시간/인계가 아니다.
+
+P4는 안정 접수 순서, 실제 parent, 동일 장소, 명시 권한·동의(제공자/수령자/몸체/목표), 참가자 가용 상태 및 점유 격자를 검수한다. 상대 NPC가 같은 구간에 별도 전경 작업 중이거나 중단되면 인계하지 않는다. 보관은 위치만, 인계는 소유/관리/위치를 변경한다. 같은 공동 물병의 경쟁은 첫 유효 완료만 성공한다. P4는 별도 시계를 만들지 않으며 연구 coordinator는 같은 구간1분을 전진시킨다. 실제 조건 실패는 경과와 중립 receipt를 남기고 필수 body/parent 기록 누락은 해당 구간 초안 전체를 폐기한다. 기존 own receipt 재열람은 terminal 뒤에도 가능하나 신규 요청은 차단한다. P5/P6, 전체 public auth/viewRev, 실제 terminal endpoint, 저장 내구성, 기존 목적 결합과 NPC 자율 정책은 실행하지 않았다.
+
+19사례/82항목 전부 통과: 실제 권리 미부여·동의 철회/만료·다른 장소·참가자 중단·경쟁·격자·필수 기록 누락·재요청의 반례와 원천/lot/질량/needs 보존을 포함한다. 첫 harness의 가방 본체 누락 오류를 수정한 뒤 전수 재실행했으며 별도 누락 반례를 추가했다. 고정 Git blob ID는 GitHub 응답 기준이며 독립 bytes/hash 검사는 미수행이다. 저장소 루트에서 `node experiments/first-integration-storage-handover-audit.mjs`로 재현하도록 작성했으나 이번 실행은 순수 JS이고 Node CLI·제품 CI·실제 런타임 실행은 미검증이다.
