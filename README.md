@@ -19,9 +19,9 @@
 
 ## 다음 작업
 
-**DESIGN-RC1 + STATIC-RC2 + INITIAL-RC3: 통합 명세·작성값·초기 가상 결속, 실제 동결 전.** [통합 승인 패킷](docs/300-first-release-scope-selection-proposal.md#43-최종-설계-후보와-승인-패킷) · [판본·범위 장부](docs/research-data/current-design-freeze-candidate-v0.1-2026-12-08.json). GDD00, TDD290, Data291, 기능 PRD257, Design292, Release300의 §0 최신 기준과 각 문서의 명시된 상세 소유 절을 사용한다. 기존 연구·fixture는 근거이지 두 번째 개발 규칙이 아니다.
+**최종 동결 감사 완료 — 설계 후보 작성 수렴, 실제 동결 차단.** [현행 감사 §47](docs/300-first-release-scope-selection-proposal.md#47-최종-설계-동결-가능-여부-감사) · [승인/게이트 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json). GDD/TDD/Data/PRD/Design/Release 6종 §0 및 RC1~RC4를 검토 기준으로 사용한다. [정적 SQLite 감사](https://github.com/JDeun/servive-game-project/actions/runs/48006230510), 기존 시제품 검사 success는 제한 연구 증거이며 제품 구현 인수가 아니다.
 
-26 목적/46 exact 구성 후보·443 정본/359 UI·120 표현 역할 연결; 16+1 첫 통합/19 확장/10 조건부. 실제 OSM/권리·선정 필수값/정적 package 및 명시 승인 미완. B01~05/P1 R6/P2-E/P3/U21 유지. 구현 이후의 B06~11·S3·실제 기기/사람/출시 검수 별도. 이전 일반 연구 반복은 하지 않는다.
+잔여: (1) 실제 OSM 원본/지역·권리 B01/02, (2) 선택된 초기 지식·계절/이벤트/결과·지원 구성/필수값 및 실제 정적 패키지 B03~05, (3) D-A~F 사용자 승인·P1 R6/P2-E 마지막·P3/U21 별도 승인. 새 일반 조사/RC 반복 금지. 실기기·저장·성능·사람·S3/실제 판매 인수는 별도. 모든 조건부/후속 기능은 승인 전 비활성.
 
 ## 기존 시제품 실행 (연구용)
 
@@ -39,9 +39,3 @@ npm run experiment:sensitivity
 ## 연구 기록
 
 상세 문서/재현 자료는 `docs/`, `docs/research-data/`, `experiments/`에 유지한다. 현행 기준이 대체한 가설을 다시 활성화하지 않는다. 장문의 과거 루트 진행 기록은 [정리 전 README (고정 커밋)](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md)에서 확인한다.
-
-[RC2 정적 값 패키지](docs/research-data/current-selected-static-design-package-v0.1-2026-12-08.json) — 36 구성 값/10 조건부·26 목적, 실제 OSM source/region/rights blocked.
-
-[RC3 초기 배정 장부](docs/research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json) — 39 source/40 body, 3인과 별도 혼합 비축. 실제 지도/권리/정적 패키지 및 개발 승인 미완.
-
-[RC4 사건·행동 계약](docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json) 및 [연구용 SQLite 적재 검사](experiments/current-design-static-projection-audit.py). 실제 지역/승인 미완.

@@ -12,6 +12,8 @@
 
 권위와 구현 책임: 120의 14객체/8phase/9상태/6interface/15 legacy/13회귀와 기존 Core oracle 유지. 290 §§24–30의 26 목적·단일 시계/부분 소비·원천/권한/실제 결과, §21–22 최신 수치 후보에 §25–30의 부상·경제/위생 제외·가정 식품/입장 overlay 적용. §23 종료/복기/claim 및 §31 Electron main/preload/utility + SQLite 단일 writer·React/Leaflet. 실제 계약/DDL·binding/version/OS/성능 검증은 별도. §12의 63 PNG/19 item·§13~26 중 위생/미세조작/이전 장기 공급 가정은 비교 이력. 정적 장부의 액션26은 300 §31.1에서 손 위생/말리기를 제외한 exact 목적/시간/guard/result 연결이며 현재 제품 handler가 아니다. 단일 권위/같은 시간의 실제 출력·receipt·요청 멱등을 보존. 실제 미정 값은 blocked, 구현 착수 아님.
 
+**현행 동결 감사 (2026-12-08):** [300 §47](300-first-release-scope-selection-proposal.md#47-최종-설계-동결-가능-여부-감사) · [잔여 승인·게이트 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json). RC1~RC4 후보 작성/제한 연구용 적재 수렴, 일반 연구 확대 종료. 실제 지역/권리·선정 입력 및 명시 승인만 전환 작업. 기존 B01~05/P1 R6/P2-E/P3/U21 및 구현·제작/출시 인수 유지. 실제 동결/제품 승인 아님.
+
 ## 1. 기술 아키텍처와 정본 책임
 
 | 계층 | 책임 | 권위 및 경계 |

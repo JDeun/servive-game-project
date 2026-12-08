@@ -12,6 +12,8 @@
 
 현재 PRD 사용: 장부에 원본359 ID/권고 scope 및 기존 38개 mixed scope segment·13개 최신 명시 override를 연결했다. 268표시/54guard/37held의 원본 분류를 유지하되, core segment만 선정 후보이며 미선정 conditional/later/held 전체의 runtime 버튼을 만들지 않는다. 기존 10화면+4공통/63component 및 UI-A/A+Balanced 후보, 한국어·부분 섭취·비축·잔류·개인 지식·시간순 복기·무음/동작 감소 적용. §4.6~4.10 최신 정정(일상 위생·미세 조작 제외, 실제 이름과 공개 권위 분리)이 과거 요구 해석보다 우선. 기능 범위 미정은 명시 지원 선택 뒤만 인수. renderer는 actorView/receipt 및 비권위 draft만; 미지원/숨은 상태를 버튼/표시로 누출하지 않음. 정적 ID 연결은 359 기능 실제 구현·개별 요구의 최종 승인·사용성/양 OS 테스트 아님.
 
+**현행 동결 감사 (2026-12-08):** [300 §47](300-first-release-scope-selection-proposal.md#47-최종-설계-동결-가능-여부-감사) · [잔여 승인·게이트 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json). RC1~RC4 후보 작성/제한 연구용 적재 수렴, 일반 연구 확대 종료. 실제 지역/권리·선정 입력 및 명시 승인만 전환 작업. 기존 B01~05/P1 R6/P2-E/P3/U21 및 구현·제작/출시 인수 유지. 실제 동결/제품 승인 아님.
+
 ## 1. 완료 기준 및 현황
 
 | 항목 | 상태 | 근거 |
