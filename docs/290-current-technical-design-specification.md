@@ -663,3 +663,7 @@ P2~P7 기존 coordinator와 cause·stock/rights·Knowledge 소유권 유지. rea
 **지역 물자·소진·유통·가치 상세 작성안(미승인, 2026-12-08):** [50 후속](50-item-distribution-medical-and-supply-study.md) · [구조화 장부](research-data/local-stock-distribution-and-value-rules-v0.1-2026-12-08.json). 기존 25인 개인/가구·cohort 18원천 유지, 16 exact 구성·4 가상 역할의 독립 초기 물량/3 배타 profile, reference site 물170.4L/105000 game kcal/421몸체, 4×56일 유한 인계/품질·가치/교환 비교, 77/77 검산. 실제 지리 재고 추정/자동 생성·가격 없음. 실제 배정/형상·권리/품질·기능/지원 선택·승인 및 장기 플레이 검증 미완. U21 유지.
 
 기존 P1~P7·AssetRepository/Lot/ResourceLedger, 단일 실제 인계, 품질/전력과 소유·관측 분리. 조회/재시도·복구·날짜에 의한 refill 없음. 실제 engine/형상/동시성 검수 전 미실행.
+
+**정보 상세 결속(미승인, 2026-12-08):** [44 후속](44-communications-radio-and-rumor-study.md#2026-12-08-후속--고정-역사와-지역-생활에-연결한-정보-상세-설계) · [정보 장부](research-data/information-lifecycle-and-history-bindings-v0.1-2026-12-08.json). 26 원문/112 예정창은 content 입력이며 송신·수신/세계 효과가 아니다. §24 P1의 실제 이전 구간 출력·2quanta/분을 한 번, P5 개인 수신만; P4 전환은 다음 구간. on1+listen4+off1은 경과6/가동5/10quanta. 끄기는 추가 전력을 요구하지 않고 마지막 차감 뒤 잔0에도 권한·기기 적격 시 off 확정 가능한 H 전제. 무신호/수신자0에도 실제 기기 소비, terminal 새 P5/P6없음과 마지막 P1비용 보존. 실제 handler/저장 검증 전.
+
+같은 report/revision의 실제 수신 조각과 개인이 알게 된 출처 관계만 조합; hidden 계보/진위/재고 변경은 actor projection·revision·semantic evidence token에 사용하지 않는다. 실제 receipt와 의미 있는 새 근거를 분리해 재방송/순환 전달의 자동 행동 재시도를 억제한다. 자기 정정은 실제 이전 발화자와 동일인 guard, 정정 수신 순서로 원문을 덮지 않음. P4 직접 근거/P5 중복0·P6 다음 제안·P7 원자성과 동일 요청 멱등 유지. 27/27 원문/편성/산술·선언 필드 검산, 8 수신·정정/비누출 장면은 미실행. 신규 엔진/배경 LLM/채널 handler 없음, U21 유지.

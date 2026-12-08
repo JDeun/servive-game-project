@@ -667,3 +667,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 **지역 물자·소진·유통·가치 상세 작성안(미승인, 2026-12-08):** [50 후속](50-item-distribution-medical-and-supply-study.md) · [구조화 장부](research-data/local-stock-distribution-and-value-rules-v0.1-2026-12-08.json). 기존 25인 개인/가구·cohort 18원천 유지, 16 exact 구성·4 가상 역할의 독립 초기 물량/3 배타 profile, reference site 물170.4L/105000 game kcal/421몸체, 4×56일 유한 인계/품질·가치/교환 비교, 77/77 검산. 실제 지리 재고 추정/자동 생성·가격 없음. 실제 배정/형상·권리/품질·기능/지원 선택·승인 및 장기 플레이 검증 미완. U21 유지.
 
 기존 18 source ID 및 새 가상 역할별 source/정확 구성/수량·owner/placement/bodyId pattern, 질량·합산 grid 검산/actual null. 기존 정본 객체와 443 정의는 변경하지 않으며 실제 manifest/권리/품질·위해 및 선택 profile 결속 선행.
+
+**정보 원문·계보·개인 지식 결속(미승인, 2026-12-08):** [44 후속](44-communications-radio-and-rumor-study.md#2026-12-08-후속--고정-역사와-지역-생활에-연결한-정보-상세-설계) · [정보 장부](research-data/information-lifecycle-and-history-bindings-v0.1-2026-12-08.json). 기존 EvidenceClaimAndReuse/Knowledge/Event/RequestReceipt/CommitJournal의 저작 payload로 26 원문·판본/2조각·시각·hash, 25 편성구간으로 압축한112 예정창, 22 지역 사건 보고와16 변주·정정 문안을 연결. 기존 6국면/26 사실·51 사건·26 목적·물자/인구 원본은 그대로. 새 정본 객체/물리 DDL 없음.
+
+권위 전용 actualFact/trueOrigin/parent/실제 송신 trace와 개인이 아는 발신 표기·원출처/본문/관측·발행/수신 시각·조건/정정 링크·관측된 끊김을 분리. 모르는 원시각은 null, 출처 미상은 독립 확인도 숨은 동일원천 묶음도 아니다. 알려진 기한·받은 정정만 현재 해석에 연결하며 숨은 재고 변화로 기록 만료/TTL 삭제하지 않는다. 동일 요청·receipt와 의미 token의 identity 분리, 자기 정정 actor 일치, 매체 body/인쇄 edition과 이미 읽은 지식 분리. 실제 region/channel/initialRecipients/발행자/매체/전달 시각은 null, 모든 실행 false. 15개 원천 blob/SHA256 포함27/27 정적 검산이며 제품 개인 정보 보호·수신/정정 장면 실행은 미검증, U21 유지.
