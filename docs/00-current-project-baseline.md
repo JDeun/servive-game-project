@@ -74,6 +74,8 @@
 
 카탈로그는 [218](218-catalogue-support-scope-and-selection-gate-study.md)의 정본 443개 정의 및 별도 후보 구분을 유지한다. [224](224-first-catalogue-configuration-and-field-selection-study.md)·[225](225-selected-static-catalogue-load-and-schema-audit-study.md)·[232](232-first-support-selection-and-ration-opportunity-review.md)의 13개 구성은 첫 비교 표본이다. 23개 operation(정적 후보7/보류13/선정 구성 미지원3)의 승인/실행 여부는 false. 출시 품목 13개 또는 전체 지원 확정으로 해석하지 않는다. 원본31/1,119 미정 기록을 임의 수치로 채우지 않는다. [40](40-facility-economy-and-need-driven-expeditions-study.md), [29](29-progression-economy-and-replay-study.md), [32](32-condition-dependent-load-study.md), [72](72-finite-natural-resources-and-seasonal-acquisition-study.md), [200](200-action-task-bindings-and-partial-outcome-study.md).
 
+**장기 유한 공급 작업안:** [300 §25](300-first-release-scope-selection-proposal.md#25-장기-유한-공급과-생존-예산-선정안)에서 개인/주거 비축·기존 소매 재고·유한 외부 공급을 기본 원천으로 좁히고, 거래·지원은 같은 물품의 이전/접근으로 분리했다. 3인/56일 reference-day의 초기·외부 수량과 시점은 미승인 H 예산이다. 실제 지역/권리/서비스·수요/수면·접근·경쟁·손실과 종결 조건을 결속하기 전 전체 생존 가능성이나 물자의 보장/안전량을 의미하지 않는다. 기존 농어축산 제외/지역·고정 역사/물자 비재생을 유지한다. [290 §19](290-current-technical-design-specification.md#19-장기-유한-공급과-접근-이행-계약)·[291 §5.11](291-current-data-specification.md#511-장기-유한-공급의-데이터-계약).
+
 ## 6. 지도·정보·NPC
 
 OSM을 실제 한국 지리의 기본 원천으로 **이미 채택**했다. 선정 범위의 실제 도로·건물·넓은 시설 유형/연결, 자료 판본·결측·품질·가공/권리·배포 조건을 검수한다. 공식 건물/사업체/SGIS/HUB/지형 자료를 일괄 취득하는 구 조건은 해제되었다. OSM에서 필요한 구체 정보가 부족한 경우만 보완 원천을 선택하고 실제 선택 자료의 권리/결합 검수를 적용한다. OSM 채택은 실제 지역 패키지 생성/배포 승인이나 장소의 안전·운영·재고 확인이 아니다. [220 §9](220-geographic-release-architecture-and-source-reacquisition-study.md), [221 §6~10](221-geographic-quality-and-region-package-scope-study.md), [게이트 v0.4](research-data/p2-data-rights-and-special-climate-gates-v0.4-2026-12-04.json).

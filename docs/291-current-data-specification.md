@@ -406,6 +406,20 @@ C 식량의 소유/관리/배치만 인계하고 기존 source/lot/수량/상태
 
 **전체 회차 예산 연결:** [300 §24](300-first-release-scope-selection-proposal.md#24-거시-역사부터-개인-종료까지의-정합성-감사)의 고정 풀 2000mL/1120g, 준비 수락 최대 +1000mL, 두 독립 전지120quanta씩 및 H/R 한 자리씩은 작성 후보량의 재집계다. 전체 manifest·실제 lot 적격/권리·지리/운반·장기 공급/배경률·수면/종료가 미작성되어 56일 생존 충분성은 미검증. 새로운 배정/공급은 별도 실제 유한 source·도착/인수 계약으로만 작성하며 기존41원천/42몸체 및 모든 actual null·MF01~14 원본 지위 보존.
 
+### 5.11 장기 유한 공급의 데이터 계약
+
+[300 §25](300-first-release-scope-selection-proposal.md#25-장기-유한-공급과-생존-예산-선정안)의 reference-day는 계획용 산술만의 단위이며 실제 Item/Lot/ResourceLedger의 수량 단위가 아니다. 기존 exact 포장수/식량의 물리 단위·개별 몸체/내용물, 현재 품질/위해/포장·owner/custody/placement 및 source ID를 유지한다. 기존 41원천/42몸체 작은 H 원본과 별도 장기 수량 overlay를 구별한다. 장기 배정은 기존 P/NA/NB 개인3/3과 H 물1/C 식량1을 한 번 포함한 초기252병/126팩, 외부4개 원천의 최대672병/336팩의 미승인 선정안이다. 기존 비교 manifest를 실제 수량으로 덮어쓰거나 새 물체를 생성하지 않는다.
+
+| 논리 소유 | 필수 연결 |
+|---|---|
+| RunBinding/InitialManifest | 장기 예산 판본·seed/정책·지역/기후/배정의 exact reference, 출처별 유한 초기 예산, 실제 초기 배분/미배분, 기존 포함분과 추가분의 검산 |
+| AssetRepository/Lot/ResourceLedger | 같은 포장 몸체와 내용물 lot·초기/현재/예약/소비·손실/실제 인수 및 이전, 실제 동일성/단위·권리·품질·배치; 조건이 동일한 미개봉 묶음만 수량 집계 가능 |
+| PlaceZoneServiceState/AccessAuthority | H/C의 실제 저장 구획·정격/현재 용량·소유/관리·운영 및 G의 별도 지원 인수/배분 역할·실제 제공자/권리; 기존 상자·시설명·직업에서 추가 자산/권한 자동 생성 금지 |
+| Event/ReservationAndTransferReceipt | 외부 원천별 예정 수량/시점·원천 잔량·발생/dispatch/도착/미도착/인도·취소·실제 receiver 및 request/receipt ID; 배분 상한은 승인 권한의 제약이지 물품이 아님 |
+| Actor/Knowledge | 개인 보유·needs와 유한 확보/소비; 정보/공표/예약을 물품으로 승격 금지. 배경 cohort를 추가하면 별도 인구/물량 소비와 상세 동일성을 검수 |
+
+다수 동일 미개봉 포장은 원천별 안정 수량·개별 identity 범위와 조건을 고정해 묶어 표현할 후보를 재사용한다. 실제 획득/개봉/인계/품질 차이가 발생하면 동일 개체를 유한 묶음에서 분리하여 한 위치/원천으로 표현한다. 상세화/재방문·로드로 개체를 새로 만들거나 원본 수량을 중복 집계하지 않는다. 실제 storage/fit/capacity/권리·배정량/도착 schedule과 physical schema 승인 전 실행/입장 false. 기존 MF01~14·원본31/1119·22 구성 및 S2 보존. 실제 장기 지원에서 품질/기회·위생·추가 원천과 인물 수에 따라 기준 예산을 재검수한다.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.
