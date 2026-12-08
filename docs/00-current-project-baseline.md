@@ -49,6 +49,8 @@
 
 ## 4. 인물·건강·환경
 
+**통합 설계 작업안(2026-12-08):** 수분·식사 필요, 단기 활동 부담, 누적 수면 필요, 온열/노출, 전반 건강과 원인별 신체 기능, 주관적 정신 부담을 각각 생존 선택과 연결한다. [TDD290 §18](290-current-technical-design-specification.md#18-배경-생존-상태의-통합-계약-권고)과 [데이터291 §5.10](291-current-data-specification.md#510-생존-상태와-시간-이력의-데이터-책임)이 상태 소유·전이·비용의 우선 권고를 담당한다. 전체 건강 요약과 실제 기능 제한을 구별하고 같은 원인/채널의 효과·게이지·관측을 중복 벌점으로 계산하지 않는다. [300 §23](300-first-release-scope-selection-proposal.md#23-통합-설계-수렴과-결정-장부)에서 세부 채택을 관리한다. 아래 기존 사용자 방향 유지.
+
 가상 인물의 배경·직업·연령·신체 기능·건강·숙련 및 현재 상태를 생존 판단에 연결한다. 허기/갈증, 피로/수면, 체온/환경 노출, 부상·질병, 기능/활동 부담 및 정신 상태를 별도 의미로 다룬다. 실제 개인의 주소·건강정보와 가상 프로필을 일치시키거나, 정체성만으로 성격·도덕성·능력을 고정하지 않는다. 333법칙은 검토된 조건부 생존 지식의 참고이며 고정 사망 타이머가 아니다.
 
 정신적 부담과 관계·장기화·물자·수면/건강의 연결, 표현/선택 강조 변화는 연구 범위에 포함한다. 실제 응답 타이머·선택지 제거·음향 효과·계수는 미결정이다. 비그래픽·절제된 표현, 결과와 감정을 구분하고 고통을 보상하는 설계를 피한다.
@@ -56,6 +58,10 @@
 기상은 생존 선택을 변화시키는 최소 배경이다. 기온·강수·바람·습도·하늘·일광의 6축 및 젖음·눈·결빙·실내 차폐/온열·조명 등의 최소 독립 상태는 [222]의 연구 후보. 화재·붕괴·전력/통신·오염·질병·복합 상황은 선택/가용 자원/건강·시설 기능의 결과를 표현하는 수준에서 연구한다. 실제 위험·피해 예측, 정밀 기상/물리 모델을 제품 목표로 두지 않는다.
 
 참고: [인물30](30-character-background-and-container-study.md), [휴대32](32-condition-dependent-load-study.md), [정신24](24-psychological-state-and-adaptive-presentation.md), [보건53](53-health-injury-illness-hygiene-and-recovery-study.md), [환경 범위193](193-survival-first-environment-scope-correction.md), [최소 환경222](222-minimum-environment-and-scenario-scope-study.md), [물 처리213](213-water-treatment-capability-and-safety-invariants-study.md).
+
+깨어 있는 휴식은 단기 활동 부담을 완화할 수 있으나 누적 수면 필요를 줄이지 않는다. 실제 수면 구간만 그 필요의 회복 후보를 적용하며, 수면 중 능동 작업/청취는 불가하고 다른 인물은 같은 세계 시계에서 활동한다. 침구 보유·사용권·점유·실제 사용과 효과를 구별한다. [52](52-world-time-weather-sleep-and-field-supplies-study.md), [231](231-minimum-survival-purpose-outcome-selection.md).
+
+식품 품질의 경과 손실·보관/포장 이력과 위해 상태, 관측과 실제 섭취·노출, 증상·질병은 별개다. 재방문·재수납·시설 복구로 과거 손실/오염이 복원되지 않는다. 불확실함을 안전 또는 발병으로 확정하지 않는다. [47](47-food-decay-tools-and-faction-governance-study.md), [53](53-health-injury-illness-hygiene-and-recovery-study.md), [213](213-water-treatment-capability-and-safety-invariants-study.md). 수치와 세부 채택은 미완이다.
 
 ## 5. 아이템·인벤토리·거처·경제
 
@@ -142,6 +148,8 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 | Reigns 카드/스와이프/이지선다 강제, Frostpunk 고정 기술·법률 트리 | 채택 안 함. 후보 생성 및 관계 시각화 원리만 | [146](146-fixed-macro-world-and-procedural-survival-architecture.md), [262](262-survival-causal-graph-projection-study.md) |
 | 모바일 1차/모바일 전용 터치 | 현재 출시 범위 제외 | [270](270-desktop-ui-research-closure-and-platform-scope.md) |
 | NPC별 무한 수작업 페르소나, LLM 전지적 판정 | 템플릿/개인 상태·의도 우선, 실제 권위 분리 | [283](283-r10-npc-templates-and-intent-first-dialogue.md) |
+| legacy H/W/N/S/T/I 및 여러 H needs/threshold를 병렬 누적 | legacy 회귀와 신규 프로필 분리; 290 §18의 한 경과 정산 권고, 수치 미승인 | [290 §18](290-current-technical-design-specification.md#18-배경-생존-상태의-통합-계약-권고) |
+| 격리 mock의 수치·가상 권한/경로·CI를 최종 규칙/통합 증거로 승격 | 비교 원본 보존, 실제 선정·통합·인수 별도 | [300 §23](300-first-release-scope-selection-proposal.md#23-통합-설계-수렴과-결정-장부) |
 | 최종 UI/ART, 제품 엔진, 정확한 종료/시간/확률/수치, 실제 저장/보상 | 미결정; 실제 구현/인수라고 기록 금지 | [257](257-r10-functional-ui-prd.md), [223](223-integrated-preproduction-exit-audit-and-decision-packet.md) |
 
 ## 11. 개발에 사용할 소수의 명세와 보존 자료
@@ -170,7 +178,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 | [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | [300 §18](300-first-release-scope-selection-proposal.md#18-인물섭취휴식관측-입력의-연결)의 인물/목적·같은 시간 연구 검산 이후 실제 월드/과제·전체 생존 모델·준비/종료·메타/권위 연결, Windows/macOS runtime·배포/서명·전체 비용 및 실물 인수 |
 | [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | 종합 GDD/TDD·실제 인수/사용자 승인·U21 해제 판단. 전체 연구/제품 완료 아님 |
 
-UI/ART·TDD·MVP 등 미결정 항목은 기존 이슈에서 검토/승인한다. 이 정렬은 새로운 P단계 의존성이나 제품 개발 재개 결정이 아니다. #16 C00 문헌/개념 종료와 역사적 R8/12는 보존하고 7개 열린 이슈를 유지한다.
+**이후는 통합 명세 수렴 우선이다.** [300 §23](300-first-release-scope-selection-proposal.md#23-통합-설계-수렴과-결정-장부)의 장부에서 미결정/실제 검증을 관리하고 개별 mock 재작성을 기본 작업으로 반복하지 않는다. UI/ART·TDD·MVP 등 미결정 항목은 기존 이슈에서 검토/승인한다. 이 정렬은 새로운 P단계 의존성이나 제품 개발 재개 결정이 아니다. #16 C00 문헌/개념 종료와 역사적 R8/12는 보존하고 7개 열린 이슈를 유지한다.
 
 ## 13. 문서 정리 이력 및 자료 보존
 

@@ -389,6 +389,21 @@ NPC A의 기존500mL 물병(몸체20g/물500mL, 비교 질량520g)을 통째로 
 
 C 식량의 소유/관리/배치만 인계하고 기존 source/lot/수량/상태와 needs는 보존한다. 목적지의 여유 H 비교 조건(플레이어 가방 [3,2], NPC A 이전 가상 endpoint)을 명시한다. 실제 grid/capacity/fit은 여전히 미정이다. 지원 원천/현장 화폐/외부 재보급은 추가하지 않는다. 시설 재방문·재개장·방송·시간 경과로 물품을 복제하지 않는다. 기존 41원천/42몸체·조건부 구급3 별도·S2 계획 유지.
 
+### 5.10 생존 상태와 시간 이력의 데이터 책임
+
+[290 §18](290-current-technical-design-specification.md#18-배경-생존-상태의-통합-계약-권고)과 [300 §23](300-first-release-scope-selection-proposal.md#23-통합-설계-수렴과-결정-장부)의 통합 작업안에 맞춰 기존 33객체/289필드의 writeOwner를 재사용한다. 새 물리 DB/필드 판본 확정이 아니다.
+
+| 기존 책임 | 필수 의미 | 남은 승인 입력 |
+|---|---|---|
+| Actor.body/needs | 수분·식사·단기 부담·누적 수면·온열/노출·건강/기능 episode, 원인 ID. 휴대 부담은 실제 배치에서 파생 | 초기 벡터/단위/범위·활동률/효과·수면/중단·회복·종료 |
+| AssetInstance/Lot/ResourceLedger | 원천/부모/수량·품질/포장/위해 관련 상태·보관 이력·마지막 정산 경계·소비/손실. 품질≠안전, 외피≠내용물 | 선정 저장수/건조식의 초기/보관·위해·적격 및 변화율; 냉장/특수 처리 조건 별도 |
+| PlaceZoneServiceState/AccessAuthority | 환경 6축/local4그룹·전환 시각·실내외·차폐/젖음/조명·서비스 실제 상태와 권리/점유 | 실제 지역/계절/환경·원천/권리·작중 구획·접근/전환 |
+| ActionDefinition/Job | 목적/판본·interval 활동·실제 수면/휴식 시작·중단·완료, effect ref/부분 진행 | 실제 적격·시간·각성·소모/효과·반례 |
+| Clock/Event/CommitJournal/RequestReceipt | 정수 분, seq·구간/phase·effectId/channel·판본·정산 나머지·권위 결과 | exact replay/저장·오류·종료 및 중복 방지 |
+| Knowledge/UI projection | 개인 수신/경험의 출처·시각·범위와 K/H/I의 지원 상태. 숨은 원인/타인 기록과 분리 | 표시 단계/관측 단서/미확인 처리 |
+
+지연 품질 평가에도 단일 정산 cursor와 나머지/이력을 보존하고 검사/재입장/거래로 time origin을 초기화하지 않는다. 47/52/53/213/222/231의 품질·수면·노출·건강 경계 유지. 초기 legacy/H값을 실제 지원값으로 혼용하지 않는다. 필요한 정확 입력은 승인 전 null/미결정이며, 0/정상으로 채우지 않는다. 41원천/42몸체·443 정의·31/1119 미정·22 구성·S2 그대로.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.
