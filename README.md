@@ -2,7 +2,7 @@
 
 한국의 현대 생활권을 배경으로 하는 싱글플레이 턴제 생존 시뮬레이션. 불변 거시 역사 속에서 시작 지역·계절 및 유한 자원과 인물 상태에 따라 개인 생존 이야기가 달라진다.
 
-**현재 단계: 첫 출시 구현 인계 계약 재검토·보완 — PRODUCT-DESIGN-READINESS-2026-12-09.** 이전 완료 판정에서 실제 사용 흐름의 누락6건을 찾아 준비/재전송/세계 정지/접수 순서/이름/닫힌 회차 응답을 보완했다. [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)가 최신 기준이다. 모든 연구·실기 인수·출시 조건까지 완료됐다는 주장은 채택하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다.
+**현재 단계: 남은 항목의 자료 조사·실증 기준 구체화 — REMAINING-RESEARCH-2026-12-09.** [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md)에 게임/UX·두 OS·국내 출시·에셋/지도/표시명 조사와 미실행 검증 사례62개를 연결했다. 구현 인계 기준은 PRODUCT-DESIGN-READINESS-2026-12-09이며 [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)를 따른다. 자료 조사 결과를 실제 제품/OS/권리/판매 인수 통과로 취급하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다.
 
 ## 프로젝트 기준
 
@@ -10,6 +10,7 @@
 
 | 영역 | 문서 |
 |---|---|
+| 남은 항목 조사 | [조사 결과 통합306](docs/306-remaining-research-results-and-evidence-plan.md) · [구조화 조사 장부](docs/research-data/remaining-research-results-v1-2026-12-09.json) · [게임/UX302](docs/302-gameplay-and-ux-validation-research.md) · [OS303](docs/303-desktop-runtime-acceptance-research.md) · [국내 출시304](docs/304-korean-release-prerequisite-research.md) · [권리305](docs/305-asset-and-data-rights-research.md) |
 | 게임 구조와 결정 | [불변 거시 세계146](docs/146-fixed-macro-world-and-procedural-survival-architecture.md) · [결정 기록03](docs/03-decisions-and-open-questions.md) |
 | 설계 완료 재검토 | [현재 재검토서301](docs/301-product-design-readiness-review.md) · [6개 보완·현재 검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json) |
 | 2026-12-08 기술 설계 이력 | [현재 통합본300 §59](docs/300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08) · [기술 완료/실제 인수 장부](docs/research-data/product-technical-design-completion-v1-2026-12-08.json) |
@@ -29,7 +30,7 @@
 
 현재 검산 명령은 `python experiments/product-storage-contract-audit.py` 및 `python experiments/product-command-contract-audit.py`다. 전자는 임시 파일에 실제 제품 DDL을 검사하고, 후자는 닫힌 DTO/선정 연결을 검사한다. 실제 제품 P0–P7/GUI/Windows/macOS 인수는 실행하지 않는다. 원래 game audit와 이 검사들의 실제 보고서는 기술 완료 장부에 연결한다.
 
-이제 남은 일은 기존 U21/S3 범위에 따른 **실제 제품 구현·자산 제작·통합 플레이 및 OS 인수**다. 공개 판매는 한국 미등록 개인의 실제 등록/등급·판매 계정과 Apple 유료 멤버십 부재/선납0원 조건 때문에 현재 보류다. 판매 후 매출에서 스토어/결제 수수료를 공제하는 것은 사용자 확인 조건으로 허용한다. 제품명·판본·배포 경로·원본 규격의 저작 선택과 실제 권리/계정/서명/판매 인수는 구별한다. [#19](https://github.com/JDeun/servive-game-project/issues/19)가 후속 단계와 명세를 연결한다.
+남은 실증은 **실제 제품 구현·자산 제작 이후의 통합 플레이·사용성·OS·권리 인수와 외부 판매 조건 확인**이다. 이번 자료 조사는 그 증거와 사례를 구체화했으며, 기존 U21/S3 단계의 변경이나 구현·제작 착수를 뜻하지 않는다. 공개 판매는 한국 거주·게임 관련 사업 등록이 없는 개인의 실제 등록/등급·판매 계정과 Apple 유료 멤버십 부재/선납0원 조건 때문에 현재 보류다. 다른 업종의 사업자등록 상태까지 추정하지 않는다. 판매 후 매출에서 스토어/결제 수수료를 공제하는 것은 사용자 확인 조건으로 허용한다. 제품명·판본·배포 경로·원본 규격의 선정과 실제 권리/계정/서명/판매 인수는 구별한다. [#19](https://github.com/JDeun/servive-game-project/issues/19)가 후속 단계와 명세를 연결한다.
 
 ## 기존 시제품 실행 (연구용)
 
