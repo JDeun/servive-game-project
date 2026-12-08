@@ -659,3 +659,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 **지역 민생·사회경제 상세 작성안(미승인, 2026-12-08):** [96 §9 지역 민생 상세](96-long-term-social-economy-and-finite-resource-survey.md) · [구조화 장부](research-data/local-civil-society-transition-rules-v0.1-2026-12-08.json). 26 고정 사실의 방침/지역 효과 분리, 7 독립 상태축, 기존 31 관련 사건/effect 참조, 실제 운영자·권한·시간창·의존 capacity 및 원인 min, 유한 물자/인계·공적 도움/협력·정보의 독립 상태. I 기부/배급, R 물물교환, 현금/자동 가격 보류; 단일 붕괴 게이지·일괄 적대화/공급 생성 없음. 33/33 정적 JS 대조, 실제 지역/운영자/권한/원천/실행·56일 플레이 및 승인 미완. U21 유지.
 
 별도 지역 붕괴 정본/재고/가격 테이블을 생성하지 않는다. 기관 기능의 실제 operator/window/authority/capacity/의존 할당 및 원인 ID·사용량/원천·권리, 그룹/개인 관계·관측의 기존 객체 결속. 기존 정본의 상세 작성 입력이며 실제 schema/region binding 승인 아님.
+
+**지역 인구·NPC 장기 행동 상세 작성안(미승인, 2026-12-08):** [118 §7](118-population-lod-aggregation-and-identity-study.md#7-지역-인구-편성개별-npc-및-배경-생활의-상세-설계-2026-12-08) · [구조화 장부](research-data/local-population-npc-lifecycle-rules-v0.1-2026-12-08.json). 기존 RC3 3인 유지, 별도 13/25/45인 밀도 비교(25=1 P+8 개별 NPC+16 익명 기준 권고), 8 역할/동기·5 가구/4 cohort 유한 source, 1회 ID 식별/실제 개인·배경 시계/재고 분리. 최신 FI-SURVIVAL-A 유지, 별도 360분 익명 필요·소비 proxy와 56일 산술(실제 physiology/사망/terminal/게임 실행 아님), 43/43 검산. 실제 지역·인구 규모·배경 기능 채택/인물/자리/원천/권한/fit·품질·관측·실행 및 사람/기기 인수 미완. U21 유지.
+
+개별 actor/가구/공용·개인 source/위치/fit/권한과 익명 cohort count/joint bin/source partition의 기존 객체 연결. 실제 인물·동질 lot·이동/승격 원자·개별 이력 및 ID 중복 금지. 연구 alias/가상 예산과 실제 region manifest 구별.
