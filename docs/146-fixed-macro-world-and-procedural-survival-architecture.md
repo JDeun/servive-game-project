@@ -113,4 +113,4 @@ P1부터 진행하고 개별 원고의 무한 확대는 중단한다. #2/#9/#12/
 
 **U200 연구 범위 정정 (2026-12-03):** [생존 중심 환경 연구193](193-survival-first-environment-scope-correction.md) · [축소 게이트 v0.2](research-data/p2-data-rights-and-special-climate-gates-v0.2-2026-12-03.json) · [장부 v0.45](research-data/p1-research-closure-register-v0.45-2026-12-03.json). 기상예측 수준의 추가 자료·물리 보정 작업은 중지하고 최소 배경 환경 계약으로 축소 권고. 과거 검증/미해결 기록은 보존, P2-A/D 세부 축소 승인 미결, P2-B/C와 P2-E/P3 보류 유지.
 
-**상세 역사 작성안 v0.3 (2026-12-08):** [149 §8](149-single-war-logical-history-study.md#8-상세-창작-민간-역사-v03-작성안-2026-12-08) · [연표/상태/공식 안내 JSON](research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json). 6 원본 앵커+20 민생 보조 이정표, 6 국면, 26 안내문, 13 국가 축 초기값/전후 상태. 동일 판본 고정·지역 효과 별도·미래 마감 비공개. 기존 v0.2 연구 표본과 실제 승인 분리. #19 D-A/B 상세 설계 진행, U21 유지.
+**상세 역사 작성안 v0.3 (2026-12-08):** [149 §8](149-single-war-logical-history-study.md#8-상세-창작-민간-역사-v03-작성안-2026-12-08) · [연표/상태/공식 안내 JSON](research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json). 6 원본 앵커+20 민생 보조 이정표, 6 국면, 26 안내문, 12 국가 축 초기값/전후 상태. 동일 판본 고정·지역 효과 별도·미래 마감 비공개. 기존 v0.2 연구 표본과 실제 승인 분리. #19 D-A/B 상세 설계 진행, U21 유지.

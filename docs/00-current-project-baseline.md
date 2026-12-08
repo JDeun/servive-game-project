@@ -28,7 +28,7 @@
 
 **선정 계절·시작 저작값(미승인):** [300 §48](300-first-release-scope-selection-proposal.md#48-선정-환경초기-지식의-실제-저작값-및-외부-원본-인계) · [작성값 장부](research-data/selected-season-and-start-authoring-2026-12-08.json). 4계절/8 correlated block의 가상 값, 정상 시작의 명시 관측/접근 규칙, A16 지원 처분. 실제 지역·원천/권리 및 선정 입력 결속·승인 미완. RC3 negative 보존, 일반 조사/새 RC 없음. U21 유지.
 
-**상세 역사 작성안 v0.3 (2026-12-08):** [149 §8](149-single-war-logical-history-study.md#8-상세-창작-민간-역사-v03-작성안-2026-12-08) · [연표/상태/공식 안내 JSON](research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json). 6 원본 앵커+20 민생 보조 이정표, 6 국면, 26 안내문, 13 국가 축 초기값/전후 상태. 동일 판본 고정·지역 효과 별도·미래 마감 비공개. 기존 v0.2 연구 표본과 실제 승인 분리. #19 D-A/B 상세 설계 진행, U21 유지.
+**상세 역사 작성안 v0.3 (2026-12-08):** [149 §8](149-single-war-logical-history-study.md#8-상세-창작-민간-역사-v03-작성안-2026-12-08) · [연표/상태/공식 안내 JSON](research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json). 6 원본 앵커+20 민생 보조 이정표, 6 국면, 26 안내문, 12 국가 축 초기값/전후 상태. 동일 판본 고정·지역 효과 별도·미래 마감 비공개. 기존 v0.2 연구 표본과 실제 승인 분리. #19 D-A/B 상세 설계 진행, U21 유지.
 
 **국지 사건 상세 설계(미승인):** [152 §6](152-world-event-generation-and-research-closure-study.md#6-국지-민간-사건-상세-규칙-작성안-2026-12-08) · [51 사건 규칙/게임 가중치/지속/잔류·복구 장부](research-data/detailed-civilian-event-rules-v0.1-2026-12-08.json). 8 슬롯, 2 민간 그룹/12 primary 유형, 60/30/10 심도, 명시 none·지원 없는 대상의 질량 보존, 6 환경 파생/8 context/8 실제 actor 결과 및 조건 전이. 실제 군사 위험 모델 아님. 8 복합 계약, 조건부 유한 구호 계획. 실제 fictional target/recipe/권리·승인 및 전체 실행 전. 기존 U21/P2-E/P3 유지.
 
