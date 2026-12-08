@@ -538,6 +538,12 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 단위: 물리 water_A mL vs 독립 수분 공급 mL, game kcal vs 식품 g/포장, 게임 격자 vs 실제 공간/수용/하중을 분리. §35의 식음료 H 값·개봉 profile/실제 구성·정확 조건은 승인 전 비교만. 배급은 exact service의 물리량/칼로리 상한/실제 포장·동의/원천, 개인/가정 비축에 자동 적용 금지. 기존 U225/U208/U232/입력 원본은 이력 유지. 실제 OSM/권리/필수 데이터 null 및 환경/저장/운영자·정확 미선정 과제는 admission 차단; B04/B05 정적 패키지/적재·실제 권리/런타임 인수 별도.
 
 
+
+### 6.6 식품과 보관·변환 선정 데이터
+
+[300 §36](300-first-release-scope-selection-proposal.md#36-가정-식품냉장조리와-조작-추상화-정렬) 및 [선정 장부](research-data/household-food-preparation-selection-v0.1-2026-12-08.json). 기존443 정본과34 정의 연결에 12개 조건부 검토를 추가, 실제 정의/개체/DB 추가0. 같은 ItemProfile/Lot/AssetInstance/ResourceLedger/PartialOutputAndWIP/Job 및 실제 PlaceZoneServiceState/AccessAuthority 책임에서 정확 구성, 두 영양/수분 q, 실제 품질/적격/보관·실제 전원/열원과 유한 원천, 한 조리 목적/미완료 lot/결과/중단 기록만. U210-T01 준비·작업·확인, 개봉 도구 마모 및 미세 동작 필수 필드 제외. 기존 원본과 호환 도구/의미 있는 봉인/권리 검수 보존. 미등록 일반 음료 family/variant 두 후보(정본 추가 승인 전 false), 실제 배치/초기 수량/지역·권리·실행 미완.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.

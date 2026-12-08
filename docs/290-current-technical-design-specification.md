@@ -558,3 +558,7 @@ RunBinding/InitialManifest의 위기 이전 유한 source로 개인/가구/피�
 ## 28. 선정 콘텐츠와 초기 원천의 입장 계약
 
 [300 §35](300-first-release-scope-selection-proposal.md#35-기존-443개-콘텐츠의-전수-선정-및-초기-배정-계약)·[291 §6.5](291-current-data-specification.md#65-전수-콘텐츠-선정과-초기-배정-필수값)의 443 scope overlay 및 기존20/추가14 H 구성. 같은 typed definition이라도 실제 approved exact profile/lot/권한·호환·기능/행동 및 region/manifest 판본이 결속된 경우만 실행. RunFactory는 개인/가구/공동/상업/외부 source의 유한 예산을 먼저 작성하고 비복원/제약 배정 후 freeze. 미등록 음료/미선정 식량·조리/냉장/임상·차량/환경은 실제 handler/필수값 승인 전 차단. 초기 비축과 준비 구매/외부 공급·공동 이용은 독립 source/ledger; 실제 소유·위치/접근 및 공간/개인 부담 guard, 같은 가구/시설/지도 복제 없음. 기존 §22 부분 섭취 exact q 및 actual hazard/품질·개봉 이력, 용기 확장 shape 검수, 실제 source/lot·빈 용기 보존. §35 배급 물리량/열량 상한은 동일 의미 서비스 후보, 특정 포장 개수에 일괄 적용/집 stock에 적용 금지. 모든 기존 승인 false, 443 ID·U21, 실제 B04/B05/P3 및 권리·지리/실행 검증 별도.
+
+## 29. 가정 식품과 목적 행동 정산
+
+[300 §36](300-first-release-scope-selection-proposal.md#36-가정-식품냉장조리와-조작-추상화-정렬)·229/U236 우선. U210-T01 개봉 단계/시간/마모 연구는 현행 실행·지원·인수에서 제외. A26의 통상 개폐·인출은 섭취/이전/사용에 흡수, 실제 정확 도구·접근 장애/권리 및 의미 있는 봉인 이력만 guard/effect. P1 실제 경과의 site_electric allocation/출력과 해당 lot 품질을 한번 정산, P2 이후 구간 변경·P5 관측·P7 원자 commit/terminal 유지. 조리 조건부 U207-A09는 한 목적 duration, 실제 원료/물/연료와 같은 미완료 lot·시간/결과, 중단/재개 비용 및 멱등성. 별도 미세 단계/조작 엔진 금지. 실제 지원/원천/권리·정적 입장 승인 전 실행 금지, U21 유지.
