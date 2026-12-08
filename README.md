@@ -43,6 +43,8 @@
 
 [300 §28](docs/300-first-release-scope-selection-proposal.md#28-음식음료의-칼로리수분-및-부분-섭취-정렬)에서 음식·음료의 물리 잔량/칼로리/수분 공급량, 실제 분량 선택·중단·재개·부분 효과를 [TDD §22](docs/290-current-technical-design-specification.md#22-칼로리수분-기반-공통-부분-섭취-계약)·[데이터 §5.14](docs/291-current-data-specification.md#514-섭취-구성과-잔량효과-계보)·[UI PRD §4.1](docs/257-r10-functional-ui-prd.md#41-부분-섭취의-입력과-실제-결과)에 정렬했다. 기존 56일 예산/식음료23 profile·실행 보류를 보존하고 별도 음료 구성 공백을 기록했다. 다음은 역사 기간·개인 종료/복기·해금이다.
 
+[300 §29](docs/300-first-release-scope-selection-proposal.md#29-거시-기간개인-종료복기보상해금-선정안)에서 56일 첫 역사 후보와 비공개 개인 마감·종료·복기/최초 성공 구매 자격·15/16 무한 해금 조건 및 제작 우선순위를 정렬했다. 56일의 반복 입력 밀도·실제 경로·수치/콘텐츠 승인·저장/프로필 실제 인수 미완이다. 다음은 전체 통합 설계의 최종 정합성/결정/인수 장부 감사다.
+
 다음 입력은 실제 source/place·권한/개인 부담, 이동·보관·인계/협의와 NPC 자율 실행, 배경 필요/품질·전체 생존 모델, 준비/종료 연결, 최종 UI/ART·제작 권리/계정 조건과 runtime/양 OS 인수다. 지리는 기존 [HEAD 진단](https://github.com/JDeun/servive-game-project/actions/runs/47816784054)의 curl7·HTTP0 연결 실패를 유지하며 새 재시도0이다. 기존22구성·359 UI 요구·443 typed 정의·120 제작 역할 및 S2 수량은 보존했다. 이번 실제 이미지/음원·설치/모델 실행·제품 구현은0이며 U21, S0~S4와 [현행 열린 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)를 유지한다.
 
 ## 기존 시제품 실행 (연구용)

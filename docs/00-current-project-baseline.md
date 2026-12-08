@@ -98,6 +98,8 @@ NPC는 재사용 템플릿/역할과 소수 개인값·기억/현재 상태·지
 
 [215 원인/힌트](215-cause-and-inquiry-hint-learning-study.md), [216 회차 독립](216-run-isolated-knowledge-and-debrief-study.md), [29 회차 경제](29-progression-economy-and-replay-study.md), [164 조건부 해금](164-conditional-endless-worldview-unlock-study.md), [165 후보 카탈로그](165-endless-worldview-catalogue-and-unlock-predicate-study.md), [289 복기](289-r10-desktop-end-debrief-detailed-design.md) — 기존 종료 유형 및 프로필/해금 비교를 동일 HTML에 보강; 실제 지급·권위 원인 필드·정확 재도전 미연결.
 
+**종료/보상/해금의 구체 선택 권고:** [300 §29](300-first-release-scope-selection-proposal.md#29-거시-기간개인-종료복기보상해금-선정안)에서 WAR-KR-01의 기존 56일/종전까지 생존 목표·비공개 정확 마감, P 사망 우선/살아 있는 마감의 두 성공 유형, 첫 FI duration의 대피 보류, 원인+질문 복기와 최초 성공 구매 자격(무료 현물/예산/능력치0), 15/16 무한 세계관 및 첫 전후 확장 우선순위를 정렬했다. U179/D05·회차 독립은 기존 사용자 방향이며 구체 기간/수치/종료/보상/해금 및 실제 콘텐츠 지원은 승인 전이다. 56일의 실제 생존 경로/플레이 입력 밀도 검증이 남아 기간을 동결하지 않는다. [290 §23](290-current-technical-design-specification.md#23-개인-종료와-복기프로필-이행-계약)·[291 §5.15](291-current-data-specification.md#515-종료-세션과-최소-프로필의-데이터-경계)·[257 §4.2](257-r10-functional-ui-prd.md#42-유한-종료와-복기보상해금의-입력과-표현).
+
 ## 8. UI·UX·미술/사운드
 
 10개 작업공간(E/P/L/I/M/N/C/K/W/X)과 4개 공통 책임(H/A/T/F)의 **기능 배분 기준선**은 [257](257-r10-functional-ui-prd.md)과 [359개 ID 장부](research-data/r10-functional-ui-prd-v0.1-2026-12-05.json)가 단일 소유한다(268 표시/54 가드/37 보류). 독립 HTML 10개는 대표 흐름의 가안이지 전체 기능 구현이나 동일 회차 통합/인수가 아니다.

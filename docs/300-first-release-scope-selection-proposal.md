@@ -660,3 +660,81 @@ A/B는 기존 18개 직접 효과 계열 중 15개에 연결된다. 이를 모�
 §27의 3인/56일 활동 기준 에너지 수요 2100 game kcal/인·일=352800 game kcal, 식량 기존 588g/인·일은 **선정 건조식에만** 성립하는 질량 환산이다. 수정 초기140팩+외부336팩=476000 game kcal(133.28kg), 전량 접근/도착·손실0에서 여유123200 game kcal. 단일 미도착/5% pack 손실 비교는 370000 game kcal−352800=17200 game kcal로 기존 4.816kg 여유와 동일하다. 기존 수분 예산375.2L 및 공급/물량/개인 종료 후보는 그대로(현재 건조식에 수분0). 다른 음료/음식이 실제 포함되면 **물리적 물·식량 잔량/수분 공급·칼로리/위생용 물을 별도 합계**하여 기존 §27의 접근·시간 prefix를 재감사한다. 음식의 수분 공급량이 위생·물병 보충용 실제 액체가 되는 것은 아니다. 56일 생존 충분성을 증명하지 않았다.
 
 [291 §5.14](291-current-data-specification.md#514-섭취-구성과-잔량효과-계보)에 기존 schema 소유권과 정확 구성/lot·효과/분할 이력을 정렬한다. 기존 JSON 원천6개를 고정 Git blob에서 읽고 20개 정적/정수/예산 검토 및 그 내부의 1475개 단일 분할 비교를 통과했다(개별 효과 잠재량 보존, 정수 채널 분할, 원본23 범위 및 기존 지원 범위 보존). **실제 intake scheduler, source 이동/저장, 실제 사용자 UI·품질/위해/음료·개별 건강/NPC 및 56일 실행 검증은 수행하지 않았다.** 이전 스크립트를 재실행하거나 실물 영양표/원작의 최신 플레이 동작을 새로 검증하지 않았다. 359 UI ID, 443정의, 22구성, 소형 41원천/42몸체 및 기존 승인 게이트/U21 유지. 새 정의/데이터/실험/제품/에셋 생성0. 다음 원래 작업인 거시 역사 기간·개인 종료/복기/해금 및 결정 장부로 돌아간다.
+
+## 29. 거시 기간·개인 종료·복기·보상·해금 선정안
+
+2026-12-08 · 기준 `16f4252203a900159dd5d9c83d51b96255cc82b4`. 사용자의 명시 요청에 따라 §24~28, [16 종료](16-termination-policies.md), [29 진행 경제](29-progression-economy-and-replay-study.md), [150](150-reigns-decision-density-and-world-time-study.md)/[162 기간](162-p1-native-validation-and-design-decision-study.md), [163~165 무한](165-endless-worldview-catalogue-and-unlock-predicate-study.md), [215 질문](215-cause-and-inquiry-hint-learning-study.md)/[216 격리](216-run-isolated-knowledge-and-debrief-study.md), [289 W](289-r10-desktop-end-debrief-detailed-design.md)의 기존 결론을 하나의 선택 패킷으로 정렬한다. D27/D26/D05/U179 및 복기 비이월 사용자 방향 유지. 아래는 구체 **채택 권고**이며 콘텐츠/수치·제품 개발 재개·실제 지급 승인이나 전체 검증 완료가 아니다. 기존 역사/작성 입력/후보 predicate/원본 스크립트·HTML을 변경하지 않는다.
+
+### 29.1 기간 및 목표 공개
+
+첫 유한 역사 후보 WAR-KR-01 v0.2 W01~W06, 56일=80640분을 유지한다. §26의 중앙 공식 정책/종결 이행 주체 존속 창작 가정, 국지 가변 사건/서비스·유한 자원과 §27~28 생존 프로필/예산을 함께 권고한다. **실제 56일 생존 가능한 접근·공급·작업 경로와 플레이 밀도는 미검증**이며 출시 기간 승인 전이다. 기간 수정이 필요한 경우 명시 새 역사 판본의 전체 시간축/공급·계절·종료/예산을 다시 검수. 동일 판본의 run마다 종결일을 추첨하지 않는다.
+
+기존 [162 §2](162-p1-native-validation-and-design-decision-study.md#2-56일의-재검토)의 입력25초+일별 조작60초 감도: 하루3/6/12/24 입력은 56일 동안168/336/672/1344회,126/196/336/616분. 기존 2~4시간은 임시 설계 목표이지 사용자 결정·실제 측정값 아님. §27~28의 1인 비교 수요를 선정 500mL·280g 한 lot 요청만으로 정확 소비한다고 가정하면 56일에 음수 최소247회+식사118회=365회(다른 음료/식품·병/잔량, 초기/종료 need·실제 소비/낭비와 무관한 조건부 산술). 비교 일정의 하루2h 휴식을 최대30분 단위4회, 실제 수면8h를 한 번으로 요청하면 추가280회, 총645회. 같은 입력 시간 가정에서 약324.75분(5시간24분45초)이며 이동·조사·대화·기타 작업 요청을 더하지 않은 비교다. 따라서 단순 56일 총량 합격을 2~4시간 플레이로 환산하지 않는다. 기존 24h 활동 예산은 intake/위생/진입의 시간을 조용한 각성·일상 작업 등 실제 interval에 재배정하여 검수해야 하며 별도 무료 시간 또는 24h 초과 합산 금지. 활동 mix가 달라지면 실제 수요도 재검수한다.
+
+권고: 일일 강제 카드·버튼 수 대신 목적 중심 행동, 명시 분량/시간·지원 반복 실행/계획의 입력 부담을 줄이는 후보를 실제 인수에서 비교. 여러 작업을 묶는 표현을 채택해도 정확 lot·개별 행동 비용/부분 완료·새 조건/정보/중단의 경계를 보존하고 숨은 상태를 보고 자동 선택/자동 소비하지 않는다. 현재 §22 한 lot 분량과 §21 최대30분 휴식 계약을 바꾼 사실이 아니다. 실제 반복 계획 UI/지원 범위·사용성 확인 또는 기간 재선정은 최종 동결 장부에 남긴다. 재미/사람 관측 없는 가정으로 기간을 확정하지 않는다.
+
+**미래 역사 비누출의 구체 정정:** [작성 입력](research-data/first-integration-authored-inputs-v0.1-2026-12-07.json)의 duration 연구 마감은 W06과 같으므로, 그 정확한 개인 마감/남은 일수를 공개하면 역사와 연결될 수 있다. 첫 유한 모드는 공개 목표 '전쟁이 끝날 때까지 생존', 현재 날짜/경과일·현재 실제 관측만 표시하도록 권고한다. 숨은 deadline 80640과 W05/W06의 미래 시각/순서/계획·퍼센트·미래 기준 카운트다운을 UI/NPC/LLM/오류/저장 메타에 노출하지 않는다. 실제 W05 발표를 받은 인물의 알려진 정보는 허용하되 그 주장과 권위 사실/종료 판정은 별도. 마감 공개가 있는 다른 승인 모드(기존 legacy duration/evac 포함)까지 변경하지 않는다. 원본 작성 입력은 유지하고 이 표본의 공개 projection 권고만 최신 명세에서 좁힌다. 오프라인 콘텐츠에서 외부 파일을 분석한 이용자까지 절대 비밀을 보장한다는 뜻은 아니다.
+
+### 29.2 개인 종료 유형·성공 자격
+
+| 조건/권위 결과 | 종료/성공 | 첫 유한 범위 권고 |
+|---|---|---|
+| P 살아 있고 유효 기간 마감, transit 아님 | SURVIVED / 성공 | 포함 |
+| P 살아 있고 유효 기간 마감, 실제 transit 중 | SURVIVED_IN_TRANSIT / 성공 | 포함; 도착/안전 보장하지 않음 |
+| 승인 대피 모드에서 실제 대피 완료 | EVACUATED / 해당 정책에 따른 성공 | 첫 FI duration에는 미지원. 실제 별도 시설/시간창/완료·권리 및 보상/해금 인정 정책 승인 시 포함 |
+| P 건강0 또는 명시 실제 치명 결과 | DEAD / 실패 | 즉시 종료, 이전 성공/해금 차감 없음 |
+| 살아 있는 활성 회차의 명시 포기 확정 | ABANDONED / 실패 | 확인 후 종료. 검토/취소는 계속 활성 |
+| 선택적 목표 실패·대피 기회 상실·NPC 사망·저장/앱 종료/기술 오류 | 활성 또는 명시 오류/복구 | 그것만으로 개인 terminal/보상 없음 |
+
+§18/21/22와 [TDD §23](290-current-technical-design-specification.md#23-개인-종료와-복기프로필-이행-계약)의 단일 정산을 사용한다. W06의 세계 종료 자체는 개인 성공 receipt를 만들지 않는다. 현재 유효 run의 P가 해당 마감에 살아 있고 앞선 terminal이 없을 때 실제 개인 성공을 확정한다. 같은 시각의 필수 경과와 due 사건, 사망·강제 중단을 실제 판정하고 허용 완료 후 마감을 처리한다. 사망은 대피/마감보다 우선; 해당 모드의 유효 대피 완료가 정확 closesAt/deadline과 같아도 대피 우선(16의 legacy 의미). 첫 FI에는 대피를 위해 G를 자동 사용하거나 새 시간/대피 수단을 만들지 않는다. NPC의 생존 여부·구조 실패는 별도 실제 결과/관계/복기이며 플레이어 개인 생존의 숨은 필수 조건 아님. 미래 역사까지 실제 run을 연장해 보상을 만들지 않는다. 수치/출시/성공 정책의 사용자 채택은 별도.
+
+### 29.3 복기와 회차 독립성
+
+기본 W.end는 실제 유형/경과/마지막 상태·확정된 직접/기여/미확인 원인과 허용 기록. W.debrief는 해당 실제 원인과 관련된 사전 검수 질문1~2개(원인이 미확인/질문 부적합이면 없음), 원하면 중립 조사 키워드/검토 자료. 시간순 기록을 기본으로 하고 그래프는 기존 선택 비교. 정답·최적 선택·사인 추정·LLM 사인/현실 안전 사실 생성·강제 교육을 기본에서 제외. 실제 생존/대피/포기에서도 허용 비용/결과를 복기할 수 있으나 사망 원인을 만들어내지 않는다. 원인을 공개한다는 결정은 숨은 세계 원장 전부/다음 시나리오/다른 인물 비밀/미발생 미래를 공개하라는 뜻이 아니다. 안전 정보의 자발적 탐구와 게임의 최적 행동 정답을 분리한다.
+
+종료 세션에서만 허용 자료를 읽고, 명시 이탈/새 회차 시작 후 자동 재노출·검색/자동노트/LLM context·난이도 학습 없음. 앱 종료/장애 후 명시 이탈 전 미완료 종료 세션 하나의 읽기 전용 복구 후보(290 §9.2). 새 회차는 같은 조건/seed라도 새 runId와 새 초기 manifest·개인 지식·관계·숙련/상태, 이전 물자/복기 원문 자동 반영 금지. 수동 메모·기억·외부 학습은 플레이어의 영역. 실제 보존/삭제의 물리 정책은 아직 미정. 프로필 claim의 최소 원천 참조는 복기 데이터와 구별한다.
+
+### 29.4 보상 선정: 수평적 준비 선택
+
+D05의 시작 선택 확장 방향으로 기존 [meta 입력](research-data/first-integration-authored-inputs-v0.1-2026-12-07.json) 및 [준비 입력](research-data/first-integration-resource-and-preparation-inputs-v0.1-2026-12-07.json)의 최초 개인 생존 성공 자격 하나를 채택 권고한다. 첫 FI에서 확정 SURVIVED/SURVIVED_IN_TRANSIT만 조건; 이후 EVACUATED는 해당 모드의 명시적인 보상 자격이 승인된 경우만. 사망/포기/미완료/저장 종료·다른 회차의 사건/실패는 보상 없음. 사망 횟수·위험 노출·피해·고의 결핍·생존 시간의 반복 포인트 보상은 추가하지 않는다.
+
+| 항목 | 최초 미해금 | 성공 후 해금 후보 |
+|---|---|---|
+| 회차별 준비 예산 | 기존 연구4P | 동일4P |
+| 가득 찬500mL 생수 | 개당2P, 최대2 | 동일 |
+| 빈750mL 병 | 준비 구매 불가 | 2P, 최대1, 물0mL |
+| 무료 현물/예산/능력치/지식 지급 | 0 | 0 |
+
+보상은 `first_personal_survival_preparation_reusable_bottle`의 안정 의미를 갖는 준비 구매 자격, 기존 `U209.configuration.reusable-water-bottle-750ml.v0.1` 참조 하나. 구매 자체는 새 준비에서 명시 비용·유한 재고/용량/격자 검수에 따라 진행. 월드에서 그 병을 발견/인계/사용하는 권한까지 해금으로 잠그지 않는다. 기본 생존 기능은 해금 전에도 사용 가능해야 한다. 이전 §25/27 기준 생존 예산에 미구매 추가 물을 필수 조건으로 쓰지 않는다. 승인 제품 수치/실제 품목의 적재/효과/가격 및 수평 밸런스 검증 미완. 반복 성공의 재지급0, 미사용 준비 포인트는 수락된 시작에서 소멸, 작중 화폐/프로필과 교환 없음. 별도 점수·보너스·재추첨·능력치 성장 미채택 권고, 기존 추가 메타 방향은 후속 선택으로 보존.
+
+### 29.5 무한 세계관 15개/16조항의 조건과 지원 깊이
+
+[원본 계약 v0.3](research-data/endless-mode-contract-v0.3-2026-12-03.json) 원본 조건 15/16을 보존한다. 아래는 제작 우선순위 권고이며, 원본 조건에 새로운 사실/수치/분기/해금 ID를 더하지 않는다. 모든 행에 공통으로 **승인된 유한 시나리오의 권위 성공 + 같은 run에서 실제 발생/확정된 요구 맥락 및 승인 aftermath 사실**을 AND 한다. 대안 clause만 OR. 태그 이름은 게임 내 사실의 증거가 아니며 현재 장기 조건의 판정/시간/정확 범위는 미승인이다. 다른 시나리오 가족의 역사 미작성 상태도 그대로. 첫 FI의 A/B 사건 지원만으로 E 특수 맥락이나 지속 상태를 자동 성립시키지 않는다.
+
+| 원본 세계관 | 원본 clause(공통 성공 조건 외) | 제작 우선순위 권고 |
+|---|---|---|
+| `END-WAR-AFTERMATH` 전후 포스트 아포칼립스 | 가족 war | 첫 확장 권고 |
+| `END-PUBLIC-HEALTH` 전염병 아포칼립스 | 가족 war + `CON.biological_context` + `fictional_public_health_crisis` 또는 가족 epidemic/typhoon/flood/tsunami/earthquake/wildfire + `fictional_public_health_crisis` | 특수 맥락 조건부 |
+| `END-NUCLEAR-AFTERMATH` 핵전쟁 이후 | 가족 war + `CON.nuclear_context` | 특수 맥락 조건부 |
+| `END-LONG-COLD` 핵겨울 | 가족 war + `CON.nuclear_context` + `fictional_persistent_cold` | 특수 맥락 조건부 |
+| `END-LONG-BLACKOUT` 불 꺼진 세계 | 가족 war/infrastructure_crisis/typhoon/flood/tsunami/earthquake/wildfire/compound_disaster + `fictional_persistent_power_disruption` + `fictional_persistent_comm_disruption` | 일반 생활 조건 확장 |
+| `END-WATER-SCARCITY` 마른 세계 | 가족 war/drought/heatwave/flood/typhoon/earthquake/industrial_disaster/infrastructure_crisis/compound_disaster + `fictional_persistent_water_scarcity` | 일반 생활 조건 확장 |
+| `END-FLOOD-AFTERMATH` 물에 잠긴 도시 | 가족 flood/typhoon/tsunami/compound_disaster + `fictional_persistent_inundation` | 관련 도메인 후속 |
+| `END-LONG-HEAT` 끝나지 않는 여름 | 가족 heatwave/drought/infrastructure_crisis/compound_disaster/war + `fictional_persistent_heat` | 관련 도메인 후속 |
+| `END-DISPLACEMENT` 떠돌이들의 세계 | 가족 earthquake/wildfire/typhoon/flood/tsunami/war/compound_disaster + `fictional_displacement_housing_loss` | 관련 도메인 후속 |
+| `END-ENV-RESTRICTED` 금지구역의 시대 | 가족 industrial_disaster/war/wildfire/flood/compound_disaster + `fictional_environment_use_restrictions` | 관련 도메인 후속 |
+| `END-SUPPLY-ISOLATION` 고립된 생활권 | 가족 war/infrastructure_crisis/typhoon/flood/tsunami/earthquake/wildfire/compound_disaster + `fictional_supply_isolation` | 일반 생활 조건 확장 |
+| `END-FRAGMENTED-SOCIETY` 분열된 사회 | 가족 war/infrastructure_crisis/compound_disaster + `fictional_fragmented_local_administration` | 관련 도메인 후속 |
+| `END-CARE-SHORTFALL` 의료 공백 | 가족 war/typhoon/flood/tsunami/earthquake/wildfire/drought/heatwave/coldwave/epidemic/industrial_disaster/infrastructure_crisis/compound_disaster + `fictional_persistent_care_shortfall` | 관련 도메인 후속 |
+| `END-RECOVERY` 재건의 시대 | 가족 war/typhoon/flood/tsunami/earthquake/wildfire/drought/heatwave/coldwave/epidemic/industrial_disaster/infrastructure_crisis/compound_disaster + `fictional_partial_civil_recovery` | 일반 생활 조건 확장 |
+| `END-DARK-WINTER` 암흑의 겨울 | 가족 war + `CON.nuclear_context` + `fictional_persistent_cold` + `fictional_persistent_power_disruption` + `fictional_persistent_comm_disruption` | 특수 맥락 조건부 |
+
+첫 유한 범위에서는 `END-WAR-AFTERMATH`(war 성공, 별도 요구 context/tag 없음)를 첫 무한 확장 대상으로 권고한다. 첫 FI가 W06까지의 duration 성공이므로 실제 종료와 양립한다. 이후 다른 war 대피 정책을 포함할 경우 그 정책이 해당 해금의 성공을 인정하는지 별도 승인해야 한다. 일반 생활의 네 세계관(장기 전력/통신, 물 부족, 공급 고립, 부분 회복)은 실제 지속 조건/태그의 정확 판정 및 지원 계약을 작성한 경우만 다음 후보. 특수 네 세계관은 E 콘텐츠 및 위해/환경/사회 도메인 실제 선택·관측/해금 검수 후. 나머지 여섯은 관련 추가 시나리오/도메인/차별성 및 지원 판본 인수 후. 전체 15개를 첫 유한 출시의 필수 제작 범위로 묶지 않는다. 이미 확정한 U179 방식과 사용자 제안 세계관은 폐기하지 않는다. **현재 전부 비활성/자격 실제 지급0**이다. 승인된 해금 규칙으로 성립한 자격과 실제 콘텐츠의 playability를 분리하며 미승인 규칙이나 tag를 평가 완료로 표시하지 않는다. 첫 확장 지원을 확보하지 못하면 첫 유한 게임에서 열 수 있는 무한 모드를 약속하지 않는다.
+
+무한 모드는 새 runId의 독립 회차, fixed region/calendar/seed·새 유한 manifest, 별도 versioned endless(no deadline). 기본 개인 종료는 사망/명시 포기, 저장·앱 닫기/거시 세계 회복/선택 목표 자체는 종료가 아님. 생존 시간 무제한 가능성과 자원 무한 재생은 다르며 회복/유한 공급 및 자원 소진 가능성 유지. 기존 유한 성공 run의 자동 연장/물자/캐릭터/지식/관계 승계 없음. 무한 회차 성공을 가정하거나 무한 모드에서 다른 세계관의 유한 성공 조건을 우회하지 않는다.
+
+### 29.6 인수 및 다음 결정 장부
+
+[TDD §23](290-current-technical-design-specification.md#23-개인-종료와-복기프로필-이행-계약), [데이터 §5.15](291-current-data-specification.md#515-종료-세션과-최소-프로필의-데이터-경계), [UI PRD §4.2](257-r10-functional-ui-prd.md#42-유한-종료와-복기보상해금의-입력과-표현)의 단일 책임과 실제 종료/복기/프로필/새 시작을 연결한다. 기존 원천 JSON9개를 읽어 21개 정적·참조/산술 확인(56일·입력량·종료 타입/대피 보류·보상/가격·15/16의 완전 분류 및 원본 비활성·문서/게이트) 통과. 새 종료 handler/predicate/복기/저장/claim/실제 UI/제품을 실행하거나 기존 연구 검산기를 재실행한 것은 아니다. 실제 56일 경로·플레이 시간/재미·정상 종료/장애 복구/권한/저장·출시 및 보상·세계관 조건의 실제 승인 미완. 원본·권리/지리·359 UI ID/443 정의·22 구성/41·42 소형 표본·장기 예산/51 사건·15/16 보존. 새 연구 데이터/실험/제품/자산/실제 지급0. P1 R6/P2-E 마지막/P3/U21 및 기존 이슈 유지.
+
+**다음 작업은 전체 설계 동결 전 최종 정합성/결정 감사**다. §23~29의 선택 권고와 기존 223/D-A~F/B01~11·MF01~14·G/R/T/CAT·UI/ART/엔진·저장/실제 지리/권리·제작 범위/금액/입력과 출구를 전수 연결한다. 승인 가능한 구조/수치, 아직 필수값이 없는 기능, 명시 후속 조건, 실제 인수 전 닫을 수 없는 항목을 구분한다. 연구값·CI 성공을 승인이나 개발 재개로 승격하지 않는다.

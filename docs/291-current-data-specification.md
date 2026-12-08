@@ -463,6 +463,21 @@ scale·단위의 정수 exact 계산과 3축 초기값 참조를 보존한다. p
 
 현재 원본 식음료 관련 template 23개(4 water-pack/16 food-pack/3 food-bundle)의 지원 처분은 [300 §28](300-first-release-scope-selection-proposal.md#28-음식음료의-칼로리수분-및-부분-섭취-정렬)에 정렬했다. 기존 22구성 및 작은 41원천/42몸체와 장기 수량 예산 유지. 탄산음료/커피/주스 등 별도 정확 음료 정의의 공백은 #17에서 실제 선택된 역할·구성/질량·용량·섭취/효과/품질·표현/출처를 검토할 항목으로 남긴다. 기존 생수 ID를 음료로 바꾸거나 임의 등록하지 않는다. 준비·조리·특수 식단/영유아 효과도 자동 채택하지 않는다. 실제 배정/권리/입장 및 제품/실제 출처·임상/식품 안전값 검증 아님.
 
+### 5.15 종료 세션과 최소 프로필의 데이터 경계
+
+[300 §29](300-first-release-scope-selection-proposal.md#29-거시-기간개인-종료복기보상해금-선정안)·[290 §23](290-current-technical-design-specification.md#23-개인-종료와-복기프로필-이행-계약)의 구체 선택 권고는 기존 RunBinding/Clock/Actor/Job/Event/Knowledge/CommitJournal/RequestReceipt/SaveEnvelope와 프로필의 명시 최소 책임을 연결한다. 신규 물리 테이블/스키마 판본 등록 아님. 33객체/289필드와 기존 계약을 보존한다.
+
+| 구획 | 필수 의미 | 수명/다음 run 경계 |
+|---|---|---|
+| versioned content / RunBinding | history/version/hash·정확 내부 duration 및 종료 종류/정책/규칙 버전, 승인 보상/해금 rules ref·정확 world/region/seed | immutable per run. 공개 goal/elapsed projection만, 내부 미래 마감/이정표는 비공개(첫 mode) |
+| active run / terminal receipt | runId, terminal kind/time/actual authority commit/outcome/판본, 실제 위치/transit·확정 상태/완료·미완료·기지출과 허용 원인 참조 | 이전 active와 종료를 구별. terminal이 되면 더 진행하지 않고 새 run에 상태 자동 전달 없음 |
+| terminal debrief session | 제한 원인/기여/미확인, 당시 관측·허용 후속 근거/질문 ref·표현판본·session access state | 미완료 종료 세션 하나의 읽기 전용 사고 복구 후보. 명시 이탈/새 run 뒤 접근 종료. 실제 보존/삭제 기한 미정 |
+| profile progress | profileId, 안정 semantic entitlement/claim ID, originating run/terminal authority 최소 참조·rule version, 최소 지급/확인 상태, 승인된 unlock ids | profile scope. 사용 가능한 자격만 새 준비/모드 선택의 입력. 이전 사인/힌트/관계/현물/과거 개인 관측/LLM 대화 금지 |
+| eligibility evidence (restricted) | 같은 finalized finite run·scenario family·actual approved occurred context/aftermath reference와 시각, 해당 성공 규칙, pending claim 검수의 최소 증거 | 지급/복구 권위 전용. 새 run UI/NPC/LLM/retrieval·난이도/힌트에 자동 제공 금지 |
+| new preparation/new run | 확정 profile eligibility snapshot, 새 가격/재고/선택, 신규 runId/manifest/초기 지식·인물/환경 | 준비 예산/물품·상태/시간/지식/관계·기억을 이전 run에서 자동 가져오지 않음 |
+
+stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPresetId이며 runId/seed/지역/규칙판본과 별도. 승인 규칙/지원 여부/미확정·기존 지급을 구분. 동일 terminal ref와 semantic claim의 멱등 기록·접근 제한 및 실제 durable 저장/손상 검수는 별도. 기존 `first_personal_survival_preparation_reusable_bottle`와 정확 750mL 구성, 준비4P/2P 가격/유한 원천 후보를 유지한다. 실제 지급이나 15 무한 프리셋 활성화 없음. U179 16 clause 원본과 #17/14 승인 게이트 유지. 저장 기술/보존/삭제·실제 개인 결과/보상/자격의 API 및 제품 인수는 미완.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.

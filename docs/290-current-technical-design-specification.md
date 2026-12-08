@@ -486,3 +486,43 @@ FI-SURVIVAL-A의 기존 식사 필요 축(논리 참조 mealNeed)의 **의미를
 예시: 500mL 생수를 100/100mL에서 중단하면 300mL와 원래 몸체가 남고 수분 잠재량100점이 실제 차감된 분량에 귀속된다. 280g 선정 식량 70g 섭취는 250 game kcal=125점, 남은210g=750 kcal. 가상 혼합 음료330mL(140 game kcal/300mL-equivalent) 중100mL 섭취의 잠재량은 정수 q 배분에서 약42.4242 game kcal/90.909mL-equivalent이고 두 채널 합산이 아니라 독립 적용. 남은230mL는 각각의 잔여 효과 구간을 보존한다. 이 음료는 **검산용 비등록 역할 예시**이며 실물/신규 구성 채택 아님. 실제 효과는 그 분의 상태/상하한에 따라 다르다.
 
 [257 §4.1](257-r10-functional-ui-prd.md#41-부분-섭취의-입력과-실제-결과)의 I.food/K.state/A.progress/A.receipt에 기존 FOOD-003의 분량 선택·중단·잔량/예상/실제 양쪽 효과를 연결한다. 현재 실행 보류와 기존 359 ID 유지. 정적 정수 산술·원천 대조만 수행했고 실제 scheduler/stock transfer/receipt/저장·UI/NPC/전체 기간 인수, 혼합·품질·특수 위해/음료 정의 실제 선택은 미검증이다. U21/P1 R6/P2-E/P3 유지.
+
+## 23. 개인 종료와 복기·프로필 이행 계약
+
+[300 §29](300-first-release-scope-selection-proposal.md#29-거시-기간개인-종료복기보상해금-선정안)와 [291 §5.15](291-current-data-specification.md#515-종료-세션과-최소-프로필의-데이터-경계)의 선정 권고를 기존 §5/9.2/10/18/21~22 및 [16](16-termination-policies.md)·[120](120-canonical-world-interface-and-transition-contract.md)·[215](215-cause-and-inquiry-hint-learning-study.md)·[216](216-run-isolated-knowledge-and-debrief-study.md)·[164/165](165-endless-worldview-catalogue-and-unlock-predicate-study.md)에 연결한다. 승인·제품 구현 전. 원본 legacy 정책/작성 입력과 실제 이번 first mode의 공개 projection을 분리한다.
+
+### 23.1 종료 권위와 순서
+
+첫 후보 duration은 내부 마감80640(W06)이고, 공개 목표는 종전까지 생존. 기존 §10의 공개 가능한 개인 목표/미래 사실 분리에 더해 **이 모드에서는 정확 마감/남은 시간/마감 비율을 비공개**로 선택한다. 다른 legacy 공개 duration에는 이 규칙을 소급 적용하지 않는다. RunBinding에는 정확 역사·정책/판본/마감·성공 kinds·대피 지원 유무·보상/해금 규칙 판본을 고정. UI/개인/NPC/LLM에는 현재 날짜·경과/알려진 사실·지원 목표만 투영한다. 미관측 미래 일정은 내보내지 않는다. first duration의 EVAC 비지원, legacy 대피 회귀 별도 유지.
+
+| 경계 | 권위 책임 |
+|---|---|
+| P0 | 이미 terminal인 run의 신규 의도 거부(기존 receipt 조회만). 활성 run의 포기 검토/취소·조회/저장/앱 닫기는 진행0/종료 아님. 명시 확정된 포기만 현재 경계의 terminal 요청으로 기록, 경과/새 사건/작업 완료를 만들지 않음 |
+| P1 | 실제 마지막 구간의 생리·품질·진척/시간 초안 정산. 구간 이전 종료면 진입 금지 |
+| P2 | 같은 endpoint의 due 고정/외생/실제 상태 사건 적용, W06 사실과 개인 상태 독립 |
+| P3 | 현재 사망/치명 결과 및 강제 중단 판정. P 사망은 해당 endpoint의 새 완료/대피/마감 성공보다 우선; NPC 사망은 해당 인물만 중단 |
+| P4 | 살아 있는 인물의 유효한 현재 완료/부분 소비·도착/실제 인도. 해당 모드가 승인한 정확 대피 완료는 closesAt/deadline 포함. 완료/이후 결과의 P 사망 여부를 다시 확인 후 성공 판정. 미완료 job에서 무료 효과 없음 |
+| P5/P6 | terminal endpoint에서 §13/18의 새 서비스/수신·정책/제안 생략. terminal이 아님을 확정한 경우만 진행. 경과를 다시 계산하거나 미래 성공/죽음을 추정하지 않음 |
+| P7 | 우선순위 P 사망 > 승인 대피 완료 > 유효 마감 생존 > 계속 진행. 마감 시 transit 실제 여부로 SURVIVED_IN_TRANSIT/SURVIVED 분리. 명시 포기는 별도 P0 경계. outcome/time·실제 원장/작업·bounded debrief와 terminal ref를 한 durable run commit 경계에 결속. 이후 활성 실행 금지 |
+
+P3 사망 시 해당 P의 P4 불가. 같은 시각 다른 인물의 허용 완료 범위는 기존 coordinator의 terminal 규칙과 실제 인수에서 검수; 임의 신규 효과/추가 시간 금지. 종료 시 pending 의도/작업은 종료 상태와 실제 확정 진행·예약 해제의 행정 결과로만 정리; 자산의 소유/위치/부분 진행물·기지출을 초기화하지 않는다. 기술/무결성 실패는 draft rollback/복구, 게임상의 실패/사망과 다름. terminal 성공이 W06·국가 발표·도착만으로 자동 만들어지지 않는다. terminal receipt의 정확 result/끝 시각/원인·판본/권위 commit을 확인한 경우만 실제 결과/자격 표시. 새 독립 모드는 explicit versioned endless no deadline; huge deadline/Infinity/유한 저장 수정 금지. 종료된 run의 미래 사실을 수행해 자격을 추가하지 않는다.
+
+### 23.2 복기 projection과 종료 세션
+
+실제 terminal 및 허용 기록에서 직접·기여·미확인 원인을 분리한다. 시간 선후/단순 관련성을 인과라고 승격하지 않는다. 질문은 해당 실제 원인/조건에 연결한 사전 검수 후보1~2개, 근거 없는 기술·사인·미확인 원인에 질문 생성 금지. 사용자 요청 시 검토 자료/중립 키워드, 기본 화면에는 정답/강의/최적 행동 없음. 실제 전달·당시 개인 관측과 종료 후 공개 허용된 근거를 별도 표시; 모든 숨은 사실/미발생/미래를 dump하지 않는다. LLM은 사인/안전 지식의 권위가 아니다. 동일 허용 projection의 시간순 기록이 기본이며 그래프는 기존 비교 후보. W의 표시는 읽기 전용·시간/효과/claim 지급 변화0.
+
+기존 §9.2와 POL-DATA-006/POL-ERR-004: 한 활성 run/미완료 종료 세션 하나의 읽기 전용 복구/최소 로컬 프로필. run 측 terminal과 허용 projection ref·표현판본·접근 상태를 결속. 명시 이탈/새 run 확정 시 복기 접근 종료; 이후 복기 아카이브/검색/자동노트/새 NPC/LLM/난이도·선택 정책에 입력 금지. 실제 물리 저장/삭제/복구/호환성은 기술 선택 뒤 검증. 같은 활성 run의 복원과 새 독립 run을 구별. 동일 조건/seed 재시작도 새 runId/manifest, 이전 관측·관계·소지품·인물 학습/RNG·hint 자동 이월 금지. 같은 초기 조건의 명시 선택을 지원하더라도 해당 원래 공개 설정만 사용. profile의 명시 자격만 새 준비 입력의 allowlist.
+
+### 23.3 지급/해금의 멱등 이행
+
+권위 확정된 유한 terminal을 내구성 있게 남긴 후 별도 프로필 transaction에서 승인된 규칙 판본의 성공/실제 same-run fact 조건을 평가/기록. 두 저장소의 동시 원자성을 가정하지 않는다. 실제 source/terminal/같은 run, 발생·승인·확정 시점≤terminal 및 실제 동일성/모드/판본을 검수한다. 미확정·기술 오류/소문·계획·카탈로그 참조·다른 run·미래·LLM/사용자 주장·미승인 tag로 지급 금지. 첫 FI의 최초 성공 구매 자격과 END-WAR-AFTERMATH의 후보는 각각 별도 rule이며 후자는 해금 규칙 승인 및 콘텐츠/지원 확인이 별도. 다른 세계관의 모든 요구 사실은 원본16 clause에 따라 AND, 대안만 OR; 복수 승인 world eligibility는 독립. 원본 v0.3의 15/16/비활성 그대로. 단순 정전/방송/유한 공급 실패 하나를 장기 태그로 자동 승격하지 않는다.
+
+| 이행 단계 | 경계 |
+|---|---|
+| terminal persisted | 실제 runId/outcome/finalizedAt/authority ref 및 승인된 종료 규칙을 durable 확인. 화면 진입/조회 자체가 지급 트리거 아님 |
+| evaluate | stable semantic entitlement (profile + 최초 생존 준비 자격 또는 stable worldPresetId), 동일 의미의 기존 지급 조회. 해당 실제 원천의 제한된 증거로 승인 규칙 검수. 원본 run/정책 버전은 provenance이지 중복 지급을 허용하는 새 key가 아님 |
+| apply/ack | 동일 stable ID를 프로필의 한 durable commit에서 멱등 적용. 실제 지급 결과/오류·미확정을 구별. 원래 자격이 없거나 승인 안 된 경우 새 기록/획득 표시 없음 |
+| recovery | terminal 이후 profile commit 전 장애는 같은 claim ID로 재시도; profile commit 후 ack 이전 장애는 기존 지급 조회. 증거 누락/불일치는 지급 보류/명시 복구. 복기 세션의 접근 종료와 최소 pending/claim 증거 보존을 분리 |
+| next preparation / mode admission | 내구성 있게 확인된 자격의 snapshot만 사용. 미확정 claim을 획득으로 표시하지 않으며 해결 전 기다릴지 기존 확정 자격으로 새 시작할지 명시 선택 가능. 새 준비 확정 후 자격 변경으로 현재 run에 자동 지급 없음. 실제 지원 콘텐츠/판본과 자격을 모두 확인 |
+
+이전 회차 원장 전체·복기 원문을 프로필이나 다음 run context에 복사하지 않는다. 재시도 증거는 해당 종료의 최소 권위 ref/검수된 제한 증거와 rule/version/claim 상태로 좁히며 런타임 기술 및 보존 기한은 미정. 같은 자격을 runId/seed/지역/정책 판본만 바꿔 재지급하지 않는다. 나중 사망으로 이미 얻은 정상 자격 차감하지 않음. 보상으로 준비 가격표의 구매 자격만 추가하고 현물/물/예산/능력치/이전 정보 지급 없음. 실제 구매는 §11의 별도 원자 시작 commit. 준비/현장/프로필 경제 구별. 승인되지 않은 candidate/content를 플레이 가능으로 표시하지 않는다. 실제 durable 저장/복원·중복/손상 실패·UI·전체 종료/해금 predicate 인수 미실행, U21 유지.
