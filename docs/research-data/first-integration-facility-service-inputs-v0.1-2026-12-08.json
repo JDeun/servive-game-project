@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": "0.1",
+  "documentType": "FIRST_INTEGRATION_FACILITY_SERVICE_HYPOTHESIS",
+  "basisCommit": "4334bac6a328ed8b3898a571c484e342b16ffd48",
+  "date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "epistemic": "H",
+  "approved": false,
+  "enabled": false,
+  "executionAllowed": false,
+  "actualRunFactoryAdmissionAllowed": false,
+  "wholeScenarioManifestComplete": false,
+  "productionAuthorized": false,
+  "productRuntimeImplemented": false,
+  "U21DevelopmentFreezeMaintained": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json",
+      "blob": "45a1dadde02b812dc4c0909107634a79c8ba3297"
+    },
+    {
+      "path": "docs/research-data/first-integration-actor-and-purpose-inputs-v0.1-2026-12-07.json",
+      "blob": "df1f8ab137f4c1f1756b41c6102c2d6c3fdd7a84"
+    },
+    {
+      "path": "docs/research-data/first-integration-npc-autonomy-inputs-v0.1-2026-12-08.json",
+      "blob": "6f11ecd7974464e1098e3f15fd01f1f02f0fe40b"
+    },
+    {
+      "path": "docs/research-data/first-integration-storage-and-handover-inputs-v0.1-2026-12-08.json",
+      "blob": "c9c08679de5464d4729139b7722a213670faf98b"
+    },
+    {
+      "path": "docs/116-shared-energy-facility-dependency-and-service-study.md",
+      "blob": "e65b4521e882d8a2456a73966192079ecd9a5a08"
+    },
+    {
+      "path": "docs/117-long-horizon-finite-economy-and-shelter-study.md",
+      "blob": "892711ded5d47854521159883b6ace68c98976d9"
+    },
+    {
+      "path": "docs/199-facility-fixture-and-distribution-role-study.md",
+      "blob": "041d7b27153ecba71a961fc7692c22685826f5cc"
+    },
+    {
+      "path": "docs/209-facility-service-and-emp-consequence-contract-study.md",
+      "blob": "ecdb4ed6e5ca54a1a3bfa961e05aeb8eb3028e77"
+    },
+    {
+      "path": "docs/232-first-support-selection-and-ration-opportunity-review.md",
+      "blob": "4a7186485a7a368a343c733a4b18d38eca8d9bb1"
+    },
+    {
+      "path": "docs/120-canonical-world-interface-and-transition-contract.md",
+      "blob": "bfeb4c4161384e4930174f3603155ecf3fd1d412"
+    },
+    {
+      "path": "docs/300-first-release-scope-selection-proposal.md",
+      "blob": "0cbc6ba69a3762fbbba0dbc6f8d109298e462f3c"
+    }
+  ],
+  "sourceReferenceRule": "Historical GitHub blob IDs, no independent byte hashing.",
+  "roles": {
+    "H": {
+      "services": [
+        "request_rest_permission"
+      ],
+      "actualPlace": null,
+      "actualOwner": null,
+      "actualOperator": null,
+      "actualOperatingState": null
+    },
+    "C": {
+      "services": [
+        "claim_explicit_donation"
+      ],
+      "actualPlace": null,
+      "actualOwner": null,
+      "actualOperator": null,
+      "actualOperatingState": null,
+      "stockAlias": "C.food.stock.1",
+      "actualStockAdmission": null
+    },
+    "M": {
+      "services": [
+        "request_contact"
+      ],
+      "actualPlace": null,
+      "actualOwner": null,
+      "actualOperator": null,
+      "actualOperatingState": null,
+      "clinicalCare": false
+    },
+    "G": {
+      "services": [
+        "request_report"
+      ],
+      "actualPlace": null,
+      "actualOwner": null,
+      "actualOperator": null,
+      "actualOperatingState": null
+    },
+    "R": {
+      "services": [
+        "request_rest_permission"
+      ],
+      "actualPlace": null,
+      "actualOwner": null,
+      "actualOperator": null,
+      "actualOperatingState": null
+    }
+  },
+  "comparison": {
+    "actors": [
+      "actor-slot.player",
+      "actor-slot.npc-A",
+      "actor-slot.npc-B"
+    ],
+    "initialRoles": [
+      "H",
+      "H",
+      "G"
+    ],
+    "provider": "actor-slot.npc-B",
+    "providerRoleMeaning": "Existing NPC B is explicitly placed/delegated in separate success variants only; no new staff, no actual assignment, profession, authority or movement inferred.",
+    "serviceMinutes": 1,
+    "providerCompletionsPerMinute": 1,
+    "receiptOrder": "Stable accepted sequence; no general fairness policy adopted.",
+    "C": {
+      "service": "FI.H.C.donation.1",
+      "owner": "owner-slot.C.stock",
+      "asset": "C.food.stock.1",
+      "lot": "C.food.stock.1.contents",
+      "amountG": 280,
+      "bodyG": 20,
+      "offer": "explicit owner-authorized donation of this body, never free by default",
+      "playerEndpoint": {
+        "parent": "P.bag.base",
+        "anchor": [
+          3,
+          2
+        ]
+      },
+      "npcEndpoint": {
+        "parent": "actor-slot.npc-A.possession",
+        "endpoint": "H.synthetic.receive.1",
+        "actualCapacity": null
+      }
+    },
+    "G": {
+      "service": "FI.H.G.report.1",
+      "claim": {
+        "id": "FI.H.report.C-offer.1",
+        "origin": "FI.H.authored.report.origin.1",
+        "subject": "C.food.stock.1",
+        "issuedAt": 0,
+        "meaning": "Authored claim that one pack may be offered; not stock truth, allocation, receipt or independent origin verification."
+      }
+    },
+    "M": {
+      "service": "FI.H.M.contact.1",
+      "scope": "Request and acknowledge contact only, no qualified clinician, kit activation, treatment, healing, stock or medical service."
+    },
+    "H": {
+      "service": "FI.H.H.rest-permission.1",
+      "position": "H.rest.position.1"
+    },
+    "R": {
+      "service": "FI.H.R.rest-permission.1",
+      "position": "R.rest.position.1"
+    }
+  },
+  "rules": {
+    "scope": "Service kind, role, operating state, physical entry, provider participation, exact delegated authority, recipient permission/offer, current resource and destination are separate. Baseline actual values remain unknown; service definitions are known only in comparison variants.",
+    "P0": "Known exact service reference + trusted actor, one foreground request; same ID same payload current own receipt, conflicting payload rejected. No hidden operational/stock/authority filtering, no actual auth implementation.",
+    "P2P3": "Only explicitly authored events update operation/authority/offer/provider/permission. Power or announcement is not supply, and supply restoration not repair. Selected manual interactions have no selected grid dependency; other functions remain unbound.",
+    "P4": "Recheck latest location/entry, operating service, provider present/available and scoped authority. One provider fulfills at most one request per minute in this H. C whole body changes owner/custody/parent atomically with same source/lot/quantity/condition, no needs delta. G only delivers existing known report to requesting recipient; repeated same ID is not a fresh claim. M only contact acknowledgment. H/R permission is distinct from position reservation, occupancy, membership, rest, or recovery.",
+    "P7": "One minute for all admitted jobs, neutral failure for actual denial, required row/identity corruption aborts whole draft. No new state on read/retry; terminal rejects new actions, previous receipt remains readable. No actual P5/P6 or terminal condition implementation.",
+    "finite": "No resupply source or field currency selected. No stock on return, passage of time, announcement, payment promise or reopening. No extra random failure if all explicit H conditions hold. No conditional kit activation."
+  },
+  "limits": [
+    "C donation is an optional explicitly authorized scenario comparison, not adoption of all shop inventory as free; price/barter/payment and actual allocation policy remain unselected.",
+    "H/R permissions are comparison grants only; actual rest handler and shared position competition not integrated in this script.",
+    "All provider/entry/offer/permission/stock-quality/capacity inputs are authored H. M contact is not medical service. G report delivery is authored, not actual NPC/LLM/radio integration.",
+    "No new actual source, place, staff, route, world object, clinical task, media, or geography request. No product execution, full storage, service dependencies, autonomous NPC integration or durable persistence."
+  ],
+  "verification": {
+    "caseCount": 20,
+    "checkCount": 107,
+    "passed": 107,
+    "failed": 0,
+    "checks": [
+      {
+        "caseId": "F01_source_roles",
+        "name": "roles",
+        "passed": true,
+        "actual": [
+          "H",
+          "C",
+          "M",
+          "G",
+          "R"
+        ],
+        "expected": [
+          "H",
+          "C",
+          "M",
+          "G",
+          "R"
+        ]
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "finite_C",
+        "passed": true,
+        "actual": [
+          280,
+          300
+        ],
+        "expected": [
+          280,
+          300
+        ]
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "source",
+        "passed": true,
+        "actual": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents"
+        ],
+        "expected": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents"
+        ]
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "conditional_care_inactive",
+        "passed": true,
+        "actual": false,
+        "expected": false
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "initial_operator_null",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "existing_npc_count",
+        "passed": true,
+        "actual": 3,
+        "expected": 3
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "no_extra_staff",
+        "passed": true,
+        "actual": [
+          "actor-slot.player",
+          "actor-slot.npc-A",
+          "actor-slot.npc-B"
+        ],
+        "expected": [
+          "actor-slot.player",
+          "actor-slot.npc-A",
+          "actor-slot.npc-B"
+        ]
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "prior_audits",
+        "passed": true,
+        "actual": [
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      },
+      {
+        "caseId": "F01_source_roles",
+        "name": "positions",
+        "passed": true,
+        "actual": [
+          "H.rest.position.1",
+          "R.rest.position.1"
+        ],
+        "expected": [
+          "H.rest.position.1",
+          "R.rest.position.1"
+        ]
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "admit",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "no_time",
+        "passed": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "no_move_on_offer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "owner",
+        "passed": true,
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player"
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "custodian",
+        "passed": true,
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player"
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "parent",
+        "passed": true,
+        "actual": "P.bag.base",
+        "expected": "P.bag.base"
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "exact_endpoint",
+        "passed": true,
+        "actual": {
+          "parent": "P.bag.base",
+          "anchor": [
+            3,
+            2
+          ]
+        },
+        "expected": {
+          "parent": "P.bag.base",
+          "anchor": [
+            3,
+            2
+          ]
+        }
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "physical_identity",
+        "passed": true,
+        "actual": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ],
+        "expected": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ]
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "no_need_effect",
+        "passed": true,
+        "actual": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ],
+        "expected": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ]
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "receipt",
+        "passed": true,
+        "actual": {
+          "status": "completed",
+          "effect": "body_received"
+        },
+        "expected": {
+          "status": "completed",
+          "effect": "body_received"
+        }
+      },
+      {
+        "caseId": "F02_explicit_C_transfer",
+        "name": "minute",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F03_no_default_operator",
+        "name": "same_known_admission",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F03_no_default_operator",
+        "name": "neutral",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F03_no_default_operator",
+        "name": "stock_preserved",
+        "passed": true,
+        "actual": "owner-slot.C.stock",
+        "expected": "owner-slot.C.stock"
+      },
+      {
+        "caseId": "F04_closed",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F04_closed",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F04_closed",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F04_closed",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F05_no_delegation",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F05_no_delegation",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F05_no_delegation",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F05_no_delegation",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F06_offer_withdrawn",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F06_offer_withdrawn",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F06_offer_withdrawn",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F06_offer_withdrawn",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F07_provider_leaves",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F07_provider_leaves",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F07_provider_leaves",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F07_provider_leaves",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F08_provider_interrupted",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F08_provider_interrupted",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F08_provider_interrupted",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F08_provider_interrupted",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F09_exterior",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F09_exterior",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F09_exterior",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F09_exterior",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F10_access_denied",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F10_access_denied",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F10_access_denied",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F10_access_denied",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F11_destination_occupied",
+        "name": "P0_pending",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F11_destination_occupied",
+        "name": "no_completion",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F11_destination_occupied",
+        "name": "no_transfer",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F11_destination_occupied",
+        "name": "elapsed",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "first_actor-slot.player",
+        "passed": true,
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player"
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "second_actor-slot.npc-A",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "same_body_actor-slot.player",
+        "passed": true,
+        "actual": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ],
+        "expected": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ]
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "single_minute_actor-slot.player",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "only_one_receipt_actor-slot.player",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "first_actor-slot.npc-A",
+        "passed": true,
+        "actual": "actor-slot.npc-A",
+        "expected": "actor-slot.npc-A"
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "second_actor-slot.player",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "same_body_actor-slot.npc-A",
+        "passed": true,
+        "actual": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ],
+        "expected": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ]
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "single_minute_actor-slot.npc-A",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F12_competition",
+        "name": "only_one_receipt_actor-slot.npc-A",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F13_revisit_no_restock",
+        "name": "no_restock",
+        "passed": true,
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player"
+      },
+      {
+        "caseId": "F13_revisit_no_restock",
+        "name": "no_second_body",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F13_revisit_no_restock",
+        "name": "identity",
+        "passed": true,
+        "actual": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ],
+        "expected": [
+          "C.food.stock.1",
+          "source.C.food",
+          "C.food.stock.1.contents",
+          300,
+          280,
+          "H.qualified.fixture",
+          "closed"
+        ]
+      },
+      {
+        "caseId": "F13_revisit_no_restock",
+        "name": "no_created",
+        "passed": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "caseId": "F14_G_private_claim",
+        "name": "received",
+        "passed": true,
+        "actual": {
+          "id": "FI.H.report.C-offer.1",
+          "origin": "FI.H.authored.report.origin.1",
+          "subject": "C.food.stock.1",
+          "issuedAt": 0,
+          "meaning": "Authored claim that one pack may be offered; not stock truth, allocation, receipt or independent origin verification."
+        },
+        "expected": {
+          "id": "FI.H.report.C-offer.1",
+          "origin": "FI.H.authored.report.origin.1",
+          "subject": "C.food.stock.1",
+          "issuedAt": 0,
+          "meaning": "Authored claim that one pack may be offered; not stock truth, allocation, receipt or independent origin verification."
+        }
+      },
+      {
+        "caseId": "F14_G_private_claim",
+        "name": "not_shared",
+        "passed": true,
+        "actual": {},
+        "expected": {}
+      },
+      {
+        "caseId": "F14_G_private_claim",
+        "name": "stock_unchanged",
+        "passed": true,
+        "actual": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        },
+        "expected": {
+          "id": "C.food.stock.1",
+          "source": "source.C.food",
+          "lot": "C.food.stock.1.contents",
+          "owner": "owner-slot.C.stock",
+          "custodian": "owner-slot.C.stock",
+          "parent": "place-role.C.finite-stock",
+          "mass": 300,
+          "amount": 280,
+          "condition": "H.qualified.fixture",
+          "endpoint": "closed"
+        }
+      },
+      {
+        "caseId": "F14_G_private_claim",
+        "name": "source_not_promotion",
+        "passed": true,
+        "actual": "FI.H.authored.report.origin.1",
+        "expected": "FI.H.authored.report.origin.1"
+      },
+      {
+        "caseId": "F14_G_private_claim",
+        "name": "dedupe",
+        "passed": true,
+        "actual": [
+          "FI.H.report.C-offer.1"
+        ],
+        "expected": [
+          "FI.H.report.C-offer.1"
+        ]
+      },
+      {
+        "caseId": "F14_G_private_claim",
+        "name": "duplicate_receipt",
+        "passed": true,
+        "actual": "existing_claim",
+        "expected": "existing_claim"
+      },
+      {
+        "caseId": "F15_G_no_report",
+        "name": "no_fabrication",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F15_G_no_report",
+        "name": "no_private_record",
+        "passed": true,
+        "actual": {},
+        "expected": {}
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "H_permission",
+        "passed": true,
+        "actual": [
+          "actor-slot.player"
+        ],
+        "expected": [
+          "actor-slot.player"
+        ]
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "H_not_occupancy",
+        "passed": true,
+        "actual": null,
+        "expected": null
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "H_not_reservation",
+        "passed": true,
+        "actual": null,
+        "expected": null
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "H_no_recovery",
+        "passed": true,
+        "actual": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ],
+        "expected": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ]
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "H_other_place",
+        "passed": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "R_permission",
+        "passed": true,
+        "actual": [
+          "actor-slot.player"
+        ],
+        "expected": [
+          "actor-slot.player"
+        ]
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "R_not_occupancy",
+        "passed": true,
+        "actual": null,
+        "expected": null
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "R_not_reservation",
+        "passed": true,
+        "actual": null,
+        "expected": null
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "R_no_recovery",
+        "passed": true,
+        "actual": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ],
+        "expected": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ]
+      },
+      {
+        "caseId": "F16_H_R_permission",
+        "name": "R_other_place",
+        "passed": true,
+        "actual": [],
+        "expected": []
+      },
+      {
+        "caseId": "F17_M_contact_only",
+        "name": "contact",
+        "passed": true,
+        "actual": "contact_acknowledged",
+        "expected": "contact_acknowledged"
+      },
+      {
+        "caseId": "F17_M_contact_only",
+        "name": "no_treatment",
+        "passed": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "caseId": "F17_M_contact_only",
+        "name": "no_kit",
+        "passed": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "caseId": "F17_M_contact_only",
+        "name": "no_recovery",
+        "passed": true,
+        "actual": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ],
+        "expected": [
+          {
+            "waterNeed": 400,
+            "mealNeed": 420,
+            "shortTermFatigue": 300
+          },
+          {
+            "waterNeed": 500,
+            "mealNeed": 280,
+            "shortTermFatigue": 400
+          },
+          {
+            "waterNeed": 300,
+            "mealNeed": 560,
+            "shortTermFatigue": 200
+          }
+        ]
+      },
+      {
+        "caseId": "F18_manual_not_grid",
+        "name": "manual_explicit_no_grid_dependency",
+        "passed": true,
+        "actual": "completed",
+        "expected": "completed"
+      },
+      {
+        "caseId": "F18_manual_not_grid",
+        "name": "hypothetical_dependency_blocked",
+        "passed": true,
+        "actual": "not_completed",
+        "expected": "not_completed"
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "same_known_admission",
+        "passed": true,
+        "actual": {
+          "status": "pending"
+        },
+        "expected": {
+          "status": "pending"
+        }
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "same_retry",
+        "passed": true,
+        "actual": "pending",
+        "expected": "pending"
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "conflict",
+        "passed": true,
+        "actual": "conflict",
+        "expected": "conflict"
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "one_job",
+        "passed": true,
+        "actual": 1,
+        "expected": 1
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "final_retry",
+        "passed": true,
+        "actual": "completed",
+        "expected": "completed"
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "terminal_new",
+        "passed": true,
+        "actual": "rejected",
+        "expected": "rejected"
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "terminal_unchanged",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "caseId": "F19_hidden_truth_and_retry",
+        "name": "no_future",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "caseId": "F20_unknown_and_integrity",
+        "name": "unknown_same",
+        "passed": true,
+        "actual": {
+          "status": "rejected"
+        },
+        "expected": {
+          "status": "rejected"
+        }
+      },
+      {
+        "caseId": "F20_unknown_and_integrity",
+        "name": "no_time",
+        "passed": true,
+        "actual": 0,
+        "expected": 0
+      },
+      {
+        "caseId": "F20_unknown_and_integrity",
+        "name": "fault_removeRow",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "caseId": "F20_unknown_and_integrity",
+        "name": "rollback_removeRow",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "caseId": "F20_unknown_and_integrity",
+        "name": "fault_removeAsset",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      },
+      {
+        "caseId": "F20_unknown_and_integrity",
+        "name": "rollback_removeAsset",
+        "passed": true,
+        "actual": true,
+        "expected": true
+      }
+    ],
+    "actualProductRuntimeExecuted": false,
+    "actualWorldObjectsCreated": 0,
+    "actualNpcInstancesCreated": 0,
+    "geographicRequests": 0,
+    "llmCalls": 0,
+    "environment": "Isolated pure JavaScript with pinned GitHub inputs; Node CLI wrapper authored but not independently executed.",
+    "priorCI": {
+      "commit": "4334bac6a328ed8b3898a571c484e342b16ffd48",
+      "workflow": "Prototype checks",
+      "conclusion": "success",
+      "meaning": "Existing prototype workflow only, not this research audit."
+    },
+    "sourcePinVerification": "GitHub blob IDs at basisCommit, independent bytes/hash not checked.",
+    "limitations": "Explicit comparison variants assume B's scoped provider authority, inside and eligibility, P's free receiving cells or A's synthetic slot. Not actual placement/fit, full scheduler, service dependency or prior module integration. C no-stock case is same physical body already transferred; no new supply source."
+  }
+}

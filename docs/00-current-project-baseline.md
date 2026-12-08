@@ -25,6 +25,8 @@
 
 **NPC 자율 후속:** [300 §21](300-first-release-scope-selection-proposal.md#21-npc-자율-제안개인-필요유한-경쟁의-h-연결), [291 §5.8](291-current-data-specification.md#58-npc의-개인-필요지식정책-입력), [290 §16](290-current-technical-design-specification.md#16-개인-projection-기반-npc-제안과-유한-경쟁의-연구-계약)에서 개인 필요/관측 기반의 P6 자율 제안, 유한 경쟁 및 제한 응답 후보를 검산했다. 실제 자율 이동·인계/서비스·전체 handler 통합과 U21 해제는 미완이다.
 
+**시설 서비스 후속:** [300 §22](300-first-release-scope-selection-proposal.md#22-시설-운영유한-물자-서비스의-h-연결), [291 §5.9](291-current-data-specification.md#59-시설-운영제공자유한-서비스의-연구-입력), [290 §17](290-current-technical-design-specification.md#17-시설-운영유한-인도개인-서비스의-연구-계약)에서 기존 유한 C 식량의 명시 기부, 개인 보고/접촉, H/R 자리 사용권을 H 조건에서 검산했다. 실제 시설/운영/권리·경제/의료·서비스/자율 handler 결합 및 제품 구현 미완, U21 유지.
+
 ## 2. 한 회차의 흐름과 세계
 
 | 단계 | 현행 기준 | 미확정/연구안 |

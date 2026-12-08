@@ -376,6 +376,19 @@ NPC A의 기존500mL 물병(몸체20g/물500mL, 비교 질량520g)을 통째로 
 
 새 유한 원천·정본 정의·실제 인물/자산 0, 기존41원천/42몸체·S2 유지. 비교용 공유 잔량은 이미 소비된 원천 양을 원장에 남기는 별도 초기 variant이며 이전 소비 행동의 실제 실행이 아니다. 동의 후보의 다른 물병은 projection-only 반례이며 기존 manifest에 추가되지 않는다.
 
+### 5.9 시설 운영·제공자·유한 서비스의 연구 입력
+
+[시설 서비스 입력](research-data/first-integration-facility-service-inputs-v0.1-2026-12-08.json)은 MF12의 H/C/M/G/R 역할을 그대로 보존하고 Place/Service의 운영·실제 내부 접근·제공자 참여/위임·대상 자격·원천/목적지를 분리한다. 모든 실제 place/owner/operator/operation/rights는 null이다. P+NPC2 외 새 인물0. 성공 변형에서만 기존 B를 해당 장소의 협조적 제공자로 별도 저작하고 권한·접근을 명시한다. 이는 B의 실제 직업/역할/이동/자격을 결정하거나 시설의 태그에서 제공자를 자동 생성하는 것이 아니다.
+
+| 역할 | 제한 H 서비스 | 기존 원천/경계 |
+|---|---|---|
+| C | 명시 소유자 승인 기부의 단일 몸체 인계 | `C.food.stock.1`, `source.C.food`, 기존280g 내용물/20g 포장. 판매/현장 가격·무료 기본 정책은 미선정 |
+| G | 명시 개인 보고 전달 | 같은 작성 claim ID/원천; 실제 재고/예약/운영의 진실 아님 |
+| M | 도움 접촉 요청과 응답 확인 | 제공자 의료 자격·치료·회복·구급 kit 활성화 없음 |
+| H/R | 정확한 한 휴식 자리 사용권 요청 | 서로 다른 기존 매트/담요와 자리, 권한과 예약/점유/회원·휴식 효과 분리 |
+
+C 식량의 소유/관리/배치만 인계하고 기존 source/lot/수량/상태와 needs는 보존한다. 목적지의 여유 H 비교 조건(플레이어 가방 [3,2], NPC A 이전 가상 endpoint)을 명시한다. 실제 grid/capacity/fit은 여전히 미정이다. 지원 원천/현장 화폐/외부 재보급은 추가하지 않는다. 시설 재방문·재개장·방송·시간 경과로 물품을 복제하지 않는다. 기존 41원천/42몸체·조건부 구급3 별도·S2 계획 유지.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.

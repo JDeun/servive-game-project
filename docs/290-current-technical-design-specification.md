@@ -325,3 +325,11 @@ P6는 같은 분 P4 완료/명시 P5 개인 전달 뒤 **각 idle NPC의 private
 실패는 중립 receipt와 개인의 후보/근거 token으로 남긴다. 같은 근거의 같은 실패 제안은 억제하고 새로 받은 근거에서만 다시 평가한다. 실패의 숨은 이유/다른 인물의 결과를 전파하지 않는다. P5는 명시 개인 기록 전달 fixture일 뿐 실제 radio/전력/정정 검산은 아니다. 제안·동의 후보는 권위 인계와 별개다. 279/283에 따라 실제 전달된 exact request, 자기 소유/예비량과 필요, 동기 후보만으로 refuse/accept_candidate를 비교하고 인계/약속/실제 발화/관계 수정은 실행하지 않는다. 대화 원문 해석/LLM 호출0.
 
 P7 한 draft에 시간·lot·needs·점유·own receipt·다음 queue를 연결한다. 필수 lot/자리 기록 오류는 draft 폐기; terminal endpoint의 P4는 보존하고 P5/P6 및 새 interval은 차단한다. 전체 저장/실제 terminal 조건/인물권한/전경 통합 및 배경 생리의 검증은 아니다. 17사례/95항목 모두 통과: 초기 A 음수/B 식사, 두 분의 실제 각자 slice, 공유 경쟁·부분 부족·동일 projection·실패 억제/새 근거·휴식 점유·중단·terminal·분할·자료 오류·동의 후보를 대조했다. 단일 순수 JS 실행과 고정 Git blob 참조이며 독립 bytes/hash·Node CLI·제품 CI 검증은 별도다. `node experiments/first-integration-npc-autonomy-audit.mjs`로 재현할 수 있도록 작성했다. 이전 35e0f93의 Prototype checks success는 기존 prototype CI이며 이번 검산기 실행 증거가 아니다.
+
+## 17. 시설 운영·유한 인도·개인 서비스의 연구 계약
+
+[시설 서비스 입력](research-data/first-integration-facility-service-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-facility-service-audit.mjs)는 116·117·199·209·232의 시설/경제/수령 경계를 첫 통합 역할에 연결한다. 1분 서비스와 제공자당 동일 구간 성공1건은 H 비교값이며 실제 운영시간/공정성 정책이 아니다. 알려진 정확 service ref의 P0 접수에서 숨은 실제 재고/운영/권리/점유를 선조회하지 않는다. P2/P3의 명시 운영 종료·위임 철회·기부 철회·제공자 이탈/중단 및 전원 변화 뒤 P4에서 최신 내부 접근·현재 제공자·위임·대상 자격·원천/목적지 조건을 확인한다. 하나의 정상 제공자는 이 비교에서 같은 구간 한 건만 완료하며 안정 접수 순서를 따른다. 동일 조건의 추가 실패 주사위 없음.
+
+C는 명시 승인된 기부 사례만 검산하며 같은 식량1개의 두 요청 중 하나만 완료된다. 이미 이전된 원천은 재개장/재방문으로 생기지 않는다. G는 B가 실제 전달할 수 있는 기존 작성 claim만 수령자의 개인 기록으로 남기고 같은 claim ID는 새 근거로 증식하지 않는다. M은 접촉 확인만, H/R은 정확 자리 사용권만 부여한다. 도착·입장·사용권·실제 점유·휴식·섭취·치료를 별도 결과로 유지한다. 선택한 수동 서비스에 일괄 전력 의존을 만들지 않는다. 명시 의존이 있는 가상 반례만 전원 중단 때 실패시킨다. 실제 공급/고장/복구·서비스 그래프·새 구호 원천과 가격·거래/결제는 미선정이다.
+
+모든 접수는 한 구간을 공유하며 P7 draft에서 시간/권위 효과/own receipt를 결합한다. 실제 조건 불성립은 중립 실패와 경과를, 필수 body/service/position 기록 오류는 전체 초안 폐기를 남긴다. 동일 request retry 및 terminal 신규 요청 차단을 구분한다. 20사례/107항목 전부 통과(순수 JS, pinned Git blob ID 참조). 실제 role/authority/운반·운영자 배치·의료·실제 이전 handler/자율 정책/이동·휴식의 결합·P5/P6·저장 및 전체 terminal 판정은 미실행이다. 독립 byte/hash, Node CLI 및 제품 CI를 이 결과로 승인하지 않는다. 재현 명령 `node experiments/first-integration-facility-service-audit.mjs`. 기존 4334bac의 Prototype checks success는 legacy workflow 결과다.
