@@ -562,3 +562,7 @@ RunBinding/InitialManifest의 위기 이전 유한 source로 개인/가구/피�
 ## 29. 가정 식품과 목적 행동 정산
 
 [300 §36](300-first-release-scope-selection-proposal.md#36-가정-식품냉장조리와-조작-추상화-정렬)·229/U236 우선. U210-T01 개봉 단계/시간/마모 연구는 현행 실행·지원·인수에서 제외. A26의 통상 개폐·인출은 섭취/이전/사용에 흡수, 실제 정확 도구·접근 장애/권리 및 의미 있는 봉인 이력만 guard/effect. P1 실제 경과의 site_electric allocation/출력과 해당 lot 품질을 한번 정산, P2 이후 구간 변경·P5 관측·P7 원자 commit/terminal 유지. 조리 조건부 U207-A09는 한 목적 duration, 실제 원료/물/연료와 같은 미완료 lot·시간/결과, 중단/재개 비용 및 멱등성. 별도 미세 단계/조작 엔진 금지. 실제 지원/원천/권리·정적 입장 승인 전 실행 금지, U21 유지.
+
+## 30. 실제 선정 패키지와 거처 저장 입장 계약
+
+[300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정) 및 291 §6.7. 기존 46 정의 연결의 지원 수준과 actual 입장은 분리: 16 I/1 선택 준비/19 R 검토/10 조건부. 실제 최초 상태는 fixed region/history/seed/version + exact 지원 구성/실제 source·lot/인물·공간/권리·배정·필요한 환경/서비스와 결속. 미등록 음료/미승인 조건부/미확보 지리·권리/필수값은 actual admission 차단. 적격 거처의 대형 저장 구획은 실제 질량과 선정한 유한 storage points(가상 packed footprint 단위) 후보로 검수; 배낭/작은 용기 실제 격자·인물 부담 별도, 개별 선반/개폐 마이크로 상태 없음. 같은 source/owner/parent/lot, actual accessible and eligible 조건의 §22 목적 직접 섭취/부분 q, 다른 위치의 실제 이전만 별도. 동일 거처의 반복 방문·계절 변화·저장복원으로 source/빈 몸체·권리/품질 리셋 금지. 6축/4 local 환경의 명시 구간·원인/대상과 단일 P1~P7, 실제 환경/전원·품질·권리 변경 및 개인 관측, 미작성은 중립 아님. 외부 이동·배급/기기 사용과 개인 종료는 독립. 기존 229/§34/36의 미세 조작·위생 제외 우선. 실제 OSM 및 rights/제품·DB/actual engine 입장 및 승인 미완, U21 유지.

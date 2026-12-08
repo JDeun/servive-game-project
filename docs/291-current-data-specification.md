@@ -544,6 +544,12 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 [300 §36](300-first-release-scope-selection-proposal.md#36-가정-식품냉장조리와-조작-추상화-정렬) 및 [선정 장부](research-data/household-food-preparation-selection-v0.1-2026-12-08.json). 기존443 정본과34 정의 연결에 12개 조건부 검토를 추가, 실제 정의/개체/DB 추가0. 같은 ItemProfile/Lot/AssetInstance/ResourceLedger/PartialOutputAndWIP/Job 및 실제 PlaceZoneServiceState/AccessAuthority 책임에서 정확 구성, 두 영양/수분 q, 실제 품질/적격/보관·실제 전원/열원과 유한 원천, 한 조리 목적/미완료 lot/결과/중단 기록만. U210-T01 준비·작업·확인, 개봉 도구 마모 및 미세 동작 필수 필드 제외. 기존 원본과 호환 도구/의미 있는 봉인/권리 검수 보존. 미등록 일반 음료 family/variant 두 후보(정본 추가 승인 전 false), 실제 배치/초기 수량/지역·권리·실행 미완.
 
 
+
+### 6.7 선정 입장 데이터와 필수값
+
+[300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정)·[현행 입장 선정 장부](research-data/current-world-admission-selection-v0.1-2026-12-08.json)의 기존 46 typed key, 14 MF와 현행 지원 깊이/실제 필수값/조건부를 사용. 443/33·289/26·23 원본과 exact refs·null 및 미등록 음료 두 키 보존. fixed storage cap은 기존 PlaceZoneServiceState/AssetInstance/InitialManifest/ResourceLedger의 실제 zone, owner/custody/rights, supported storage points+mass, 각 actual body/lot/parent/잔량/품질/빈 몸체와 결속; 가방/작은 용기의 grid와 별도, 실제 공간/권리/설비 지원 전 null. 초기 배정·실제 지역/관측·환경/사건·유한 원천의 출처/판본/hash와 actual rights/품질을 검수. MF13 일상 위생은 필수 아님, MF14와 미선정 실제 효과/기능은 조건부. MF별 accepted는 모두 false, 실제 OSM 객체/RegionPackage/rights/actual manifest/physical DB 없음. 혼합 56일 비교는 정적·독립 H 실행, 실제 P3/B04/B05/DB-01~03 인수 아님.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
