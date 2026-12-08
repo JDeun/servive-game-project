@@ -637,3 +637,7 @@ WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측�
 ## 33. RC3 초기 배정과 기능 적격의 결속 표본
 
 [INITIAL-BINDING-RC3](research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json)에서 실제 OSM과 독립된 가상 이름공간에 3인·H/C/G/R 구역·39 source/40 body·명시 owner/placement/lot/charge·fit/slot을 연결. RC2의 0분 상태, 각 actor 고유 지식·정상 기능3/3·긴장10/지속0·관계 기본0, 비어 있는 접수/원장, portable cell별120quanta/기기 off, 1인 휴식 자리2. 기본 H 접근 P/NA·G 접근 NB, C/R 권한 미부여. C 기부 기본 미운영, NB 실제 위임/참가의 별도 성공 variant만; G 보고는 주장, 물자/경로 사실 아님. 소형 synthetic H-G 작업량12를 재사용하고 G-C/H-R 각8은 새 검증용 가상 값; 일반4/분·제한3/분(최신3/4)으로 이전 제한2를 제품 수치로 재사용하지 않음. 실제 좌표/경로/물리 거리·알려짐은 증거가 없으며 초기 자동 공개 금지. 별도 단독 비축 fixture와 core를 중복 합산하지 않음. 실제 실행/시간·저장·권리·전체 생존은 미검증, U21 유지.
+
+## 34. RC4 사건·행동 입력 결속
+
+**RC4 사건/행동 결속 (2026-12-08):** [구조화 계약](research-data/current-action-event-binding-review-v0.1-2026-12-08.json)·[300 §46](300-first-release-scope-selection-proposal.md#46-사건행동-실행-입력과-정적-적재-검증) 우선. 51 사건/26 목적, A16의 대상 연결·조건부·미작성, 실제 없는 서비스/원천/경로 입장 거절. RC2/RC3와 원본 승인/범위 유지. 별도 연구용 정적 적재 검사 제공; 실제 실행 및 제품 승인과 분리. U21 유지.

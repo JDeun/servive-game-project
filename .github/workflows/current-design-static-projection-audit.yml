@@ -1,0 +1,25 @@
+name: Selected design static projection audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/current-design-static-projection-audit.py'
+      - '.github/workflows/current-design-static-projection-audit.yml'
+      - 'docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Load selected research projection twice
+        run: |
+          python3 experiments/current-design-static-projection-audit.py > /tmp/design-audit-1.json
+          python3 experiments/current-design-static-projection-audit.py > /tmp/design-audit-2.json
+          cmp /tmp/design-audit-1.json /tmp/design-audit-2.json
+          cat /tmp/design-audit-1.json

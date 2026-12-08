@@ -43,3 +43,5 @@ npm run experiment:sensitivity
 [RC2 정적 값 패키지](docs/research-data/current-selected-static-design-package-v0.1-2026-12-08.json) — 36 구성 값/10 조건부·26 목적, 실제 OSM source/region/rights blocked.
 
 [RC3 초기 배정 장부](docs/research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json) — 39 source/40 body, 3인과 별도 혼합 비축. 실제 지도/권리/정적 패키지 및 개발 승인 미완.
+
+[RC4 사건·행동 계약](docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json) 및 [연구용 SQLite 적재 검사](experiments/current-design-static-projection-audit.py). 실제 지역/승인 미완.
