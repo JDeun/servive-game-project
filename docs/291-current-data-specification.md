@@ -420,6 +420,19 @@ C 식량의 소유/관리/배치만 인계하고 기존 source/lot/수량/상태
 
 다수 동일 미개봉 포장은 원천별 안정 수량·개별 identity 범위와 조건을 고정해 묶어 표현할 후보를 재사용한다. 실제 획득/개봉/인계/품질 차이가 발생하면 동일 개체를 유한 묶음에서 분리하여 한 위치/원천으로 표현한다. 상세화/재방문·로드로 개체를 새로 만들거나 원본 수량을 중복 집계하지 않는다. 실제 storage/fit/capacity/권리·배정량/도착 schedule과 physical schema 승인 전 실행/입장 false. 기존 MF01~14·원본31/1119·22 구성 및 S2 보존. 실제 장기 지원에서 품질/기회·위생·추가 원천과 인물 수에 따라 기준 예산을 재검수한다.
 
+### 5.12 세계 사건의 선정 판본과 발생 이력
+
+[300 §26](300-first-release-scope-selection-proposal.md#26-거시-역사-및-가변-사건-지원-범위-선정안)와 [290 §20](290-current-technical-design-specification.md#20-선정-세계-사건의-발생과-실제-효과-계약)는 기존51 정의/19 효과의 선정 overlay다. 원본 ID·origin/scope/phase/lifecycle·guard/effectRef/rateStatus/null·비승인 및43 제한/8 context 보존. 새로운 정본 카탈로그/실제 instance/물리 DB가 아니다.
+
+| 기존 책임 | 실제 결속 및 검수 |
+|---|---|
+| RunBinding/Clock | historyId/version/hash·world/environment recipe version·region/season/calendar/seed namespace, 경과 분·고정 앵커. action/observation seed 분리 |
+| Definition/Event/CommitJournal | 정확 event ID/version/지원 등급·origin·scope/target·guard·원인/occurrence/episode·phase/시각/seq·배타/중첩·해제 대상·effect receipt/revision. 계획/발생/효과/미발생 분리 |
+| PlaceZoneServiceState/Actor/AssetInstance/Lot/ResourceLedger | 실제 기능·환경/위해·신체·원천/품질·권리·실제 이전/손실. 선정 target/조건/효과/계수·유한 원천 결속; 사건 이름으로 일괄 변경 금지 |
+| Knowledge | 보고/발행·수신/정정·관측/시각/범위·미확인. 전역 사실과 개인 기록 분리 |
+
+D/E context에는 직접 실행 효과/독립 추첨률을 만들지 않는다. A/B/C의 필수 값·target/rights·판본은 실제 선정 범위에서만 작성한다. 0/unknown/not-applicable/미발생 구분. actor/state의 비독립 발생과 환경 recipe·행동 결과 분포 분리. 실제 승인/입장/제품 실행 false, 기존41/42 비교 원본/장기 수량 overlay/무한 모드 후보 유지.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.

@@ -503,3 +503,76 @@ W04는 D+14의 국가 지원 방침 **공표**로 보존한다. 실제 입고와
 3인 기준의 예정 경계에서 직전 구간의 비교 수요를 먼저 차감한 후 인수를 가산했다. 전부 도착의 최소 직전 잔량 15, 첫 배치 미도착의 최소 잔량 3 reference-days(D+20 직전); 나머지 단일 미도착의 최소/최종 잔량도 비음수다. 첫 배치가 도착하지 않을 때 D+20 공급까지의 시간 여유는 초기 재고가 모두 적격/접근 가능하고 3인 기준 소비/손실만 있는 가정에서 1일분이다. D+56 기준 전체 물자 상한 924개 물병(462L), 462개 식량(129.36kg)은 개인 휴대량/실제 유통량/생존 충분성/도시 재고가 아니다. 배치별 원천과 실제 지역 도착 시점·경쟁·권리·용량·품질·위생 소비·작업/수면 비용을 반영하면 달라진다. 모든 원천에 접근 못 하는 반례, 첫날부터 C를 이용하지 못하는 반례, 연속 미도착·지연·품질 손실도 실제 게임 실패/재계획으로 남긴다. 정상 조건의 유효 생존 경로는 별도로 작성/검증하고 모든 seed 성공을 강제하지 않는다.
 
 **이번 확인:** 기존 입력6개 고정 Git blob 참조, 13개 정적 사실·수량/시점·prefix 산술 체크 통과. 이전 연구 스크립트나 전체 권위 엔진을 실행한 결과가 아니다. 새 source/lot/개체·실제 보급 시점/운영·위치/권리·기상/생리율·제품·지리/미디어는 생성/확정하지 않았다. [291 §5.11](291-current-data-specification.md#511-장기-유한-공급의-데이터-계약)·[290 §19](290-current-technical-design-specification.md#19-장기-유한-공급과-접근-이행-계약)가 배정/인도 책임을 소유한다. **채택 추천은 유한 원천의 구조와 위 장기 비교 예산**이며, 56일 역사/기간과 실제 공급/수요·권리·값의 동결은 별도. 다음은 거시 역사 및 가변 사건의 실제 지원 범위/발생·효과 정책을 선택하고 이어서 생리/수면/환경·물품 수치 및 개인 종료를 정렬한다. 수치 선택으로 기준 예산을 바꾸면 prefix와 실제 유효 경로를 재감사한다. D27/D26/D24/D25/U21 및 기존 승인 게이트 유지.
+
+## 26. 거시 역사 및 가변 사건 지원 범위 선정안
+
+2026-12-08 · 기준 `c8638d56972c6c0fcf89421d321323da9df39b60`. §24~25의 역사/생존 예산을 실제 제작할 사건 지원군에 연결한다. [146 D27](146-fixed-macro-world-and-procedural-survival-architecture.md)·[147](147-stochastic-macro-world-events-study.md)·[151](151-world-event-catalogue-and-effect-contract-study.md)·[152](152-world-event-generation-and-research-closure-study.md)·[159](159-domain-effect-and-dynamic-job-lifecycle-study.md)·[162](162-p1-native-validation-and-design-decision-study.md)·[209](209-facility-service-and-emp-consequence-contract-study.md)·[222](222-minimum-environment-and-scenario-scope-study.md)의 결론을 재사용한다. 아래는 **채택을 검토할 지원 범위 권고**이며 승인/활성화/제품 구현이나 수치 동결이 아니다. 새 사건 ID/연표/독립 연구 파일 없음.
+
+### 26.1 첫 고정 역사 콘텐츠
+
+**WAR-KR-01 v0.2의 W01~W06과 중앙 차원의 공식 정책·합의 이행 주체가 존속하는 창작 가정을 첫 유한 역사로 권고한다.** 중앙 정책의 존재와 지역 행정/치안 공백·부분 회복을 함께 표현할 수 있다. 중앙의 완전 소멸은 이 판본의 필수 조건이 아니며 별도 세계관 후보의 삭제도 아니다. 기존 56일은 §25 기준 예산과 이전 플레이 밀도 비교에 사용하되 실제 생리/수면·환경·접근/소비·장기 예산·개인 종료를 정렬한 뒤 승인한다. 변경 시 새 콘텐츠 판본의 단일 연표를 사용하고 같은 판본 내 재추첨 금지. D27 구조 확정과 구체 콘텐츠 승인을 분리한다.
+
+새 전국 강제 이정표를 추가하지 않는다. W04~W05 사이 장기 구간은 유한 재고 소진·별도 지원/복구/서비스·사회 및 개인 관측 변화로 경험을 구성한다. 매일 악화/사건 강제 발생의 난이도 곡선을 만들지 않는다. §25 유한 지원 4개는 국지 원천 계획 후보이며 W04 공표나 고정 앵커가 아니다. 실제 이행/실패·지연 및 개인 종료는 별도 권위 결과다.
+
+### 26.2 51개 원본 정의의 전수 선정
+
+[카탈로그](research-data/world-event-catalogue-v0.1-2026-12-03.json)의 51개 정의/19개 효과, [coverage v0.2](research-data/world-event-execution-coverage-v0.2-2026-12-03.json)의 43 제한 handler/8 비실행 context를 유지한다. 아래 등급은 출시 계획의 선정 분류이며 원본 status/implementationStatus/승인 플래그를 변경하지 않는다.
+
+| 등급 | 수 | 의미 |
+|---|---:|---|
+| A | 16 | 첫 통합 지원 계약. 가을→겨울·전원/거처/보행·유한 공급·NPC 협력의 최소군 |
+| B | 17 | 첫 출시 확장 지원 권고. 일반 사계절·생활 피해/위생·갈등/행정, 실제 지원 값·대상/효과 필요 |
+| C | 10 | 조건부 직접 효과. 차량/교통·의료/광역 보건·인구/가구·영역 통제 등 도메인 채택 시 |
+| D | 3 | 일반 전쟁의 선택적 창작 맥락. 비실행 기록/보고, 민간 상태 변경은 별도 A/B 계약 |
+| E | 5 | 특수 조건부 창작 맥락. 별도 콘텐츠·민간 효과와 관측을 선정한 경우만, context 자체는 비실행 |
+
+A/B 직접 효과33개와 D 맥락3개(총36개)를 첫 출시 검토 범위로 권고한다. C/E 15개는 조건부이며 폐기하지 않는다. 첫 통합 A16은 발생 횟수가 아니라 지원 정의 수다. 기존 작은 0/3 overlay fixture는 그대로 두고 §25 장기 예산과 A의 인수 사례를 연결한다. D는 승인 시 기록·보고/비누출의 비교 대상으로 삼으며 직접 effect handler가 아니다.
+
+Family와 suffix를 결합하면 원본 exact ID가 된다. 아래 표는 모든 정의를 한 번씩 분류한다.
+
+| Family | 원본 ID suffix | 등급 | 수 | 연결할 의미/선행 계약 |
+|---|---|---|---:|---|
+| ENV | `cold` · `snow` | A | 2 | 가을→겨울의 온열·노출/노면 잔류 |
+| ENV | `heavy_rain` · `heat` · `strong_wind` · `dry_period` | B | 4 | 나머지 계절·날씨와 실제 노출/이동/보관 |
+| PHY | `passage_blocked` · `stock_quality_loss` | A | 2 | 정확 경로 제한과 lot 품질/이력 |
+| PHY | `fire` · `inundation` · `structural_damage` | B | 3 | 장소의 접근/기능·손상·잔류 상태, 실제 피해 효과 별도 |
+| PHY | `vehicle_damage` | C | 1 | 선정 차량의 상태·운반·이용 계약 |
+| SVC | `power_interruption` · `communication_interruption` · `supply_interruption` · `thermal_service_interruption` | A | 4 | 전력·통신·유한 공급·온열 기능 |
+| SVC | `water_interruption` · `sanitation_interruption` | B | 2 | 급수·위생 기능과 물량/노출 구분 |
+| SVC | `transport_interruption` · `medical_interruption` | C | 2 | 교통 서비스/의료 기능 채택 시, 도보·비임상 도움은 공통 |
+| SOC | `cooperation` | A | 1 | 실제 협력·참여/동의/이행 |
+| SOC | `coercion_loss` · `group_conflict` | B | 2 | 실제 갈등·비동의 이전/손실과 명시 결과 |
+| SOC | `departure` · `arrival` · `household_separation` · `household_reunion` | C | 4 | 지역 경계의 인구 이전/가구·동행의 확장 |
+| HLT | `environment_assessment` · `use_hold` · `hygiene_deterioration` | B | 3 | 평가/보류와 생활 환경·위해 상태 분리 |
+| HLT | `health_burden` · `illness_context` | C | 2 | 광역 보건/돌봄 수요·질병 상황; 개인 건강은 공통 |
+| GOV | `shelter_access_change` | A | 1 | 거처의 권한·수용/운영 변화 |
+| GOV | `access_restriction` · `local_admin_change` | B | 2 | 국지 정책·권리/서비스 변화 |
+| GOV | `local_control_change` | C | 1 | 실제 영역 통제·배타 상태와 충돌 처리 |
+| REC | `aid_plan` · `aid_arrival` · `aid_distribution` · `partial_restoration` · `restriction_release` · `support_cancellation` | A | 6 | 유한 지원의 계획/실제 입고/수령·복구/해제/취소 |
+| REC | `assessment_clearance` | B | 1 | 정확 평가/보류 원인의 해제 |
+| CON | `air_conflict_context` · `shelling_context` · `ground_force_context` | D | 3 | 일반 전쟁의 창작 배경 기록; 직접 실행 없음 |
+| CON | `nuclear_context` · `biological_context` · `chemical_context` · `emp_context` | E | 4 | 특수 조건부 창작 맥락과 별도 민간 효과 계약 |
+| ENV | `earthquake_context` | E | 1 | 별도 창작 환경 배경; 일반 기상 추첨 제외 |
+
+A/B는 기존 18개 직접 효과 계열 중 15개에 연결된다. 이를 모든 관련 정의의 실제 구현·권리·조건 지원으로 해석하지 않는다. C의 인구 이전은 지역 내부 이동과 다르고 광역 보건 수요를 보류해도 개인 건강/질환·부상 계약은 유지한다. B의 갈등은 실제 상대·관계·동의/권위 결과에 연결한다. 영역 통제·가구의 확장이 실제 필요할 경우 C의 선행 값을 검토한다.
+
+### 26.3 발생 정책과 실제 효과
+
+51종 각각을 매일/매턴 독립 추첨하지 않는다. [152](152-world-event-generation-and-research-closure-study.md)의 origin과 [147](147-stochastic-macro-world-events-study.md)의 seed/episode 경계를 유지한다.
+
+| origin | 선택 방식 | 결과 경계 |
+|---|---|---|
+| authored_context | 승인 창작 기록/보고. optional 0회/단발/반복/동시/중첩 가능 | 직접 상태 쓰기 없음. 별도 민간 효과의 정확 원인·대상·권위 입력 필요 |
+| environment_schedule | 6개 기상 정의는 회차 달력/지역/계절 recipe의 질적 구간. 지진 맥락은 일반 기상 추첨과 분리 | 실제 환경/노면/노출·행동 조건, 정밀 기상예측 아님 |
+| state_transition | 현재 상태/승인 외생 민간 사실/유한 공급 계획·원인과 guard로 전이 | 별도 독립 추첨 없음; 계획과 실제 전이 분리 |
+| actor_result | P/NPC의 실제 선택·동의·소유/행동 결과에서 파생 | 실제 협력/갈등/배분/이전, 세계 외생 계획/거시 역사를 수정하지 않음 |
+
+기상은 일일 기본 구간과 중요한 변화 경계를 사용한다. 같은 scope의 배타 상태, 양립 가능한 동시/중첩, 활성 episode의 연장/종료와 잔류를 구별한다. 원본 occurrenceProbability/durationDistribution/maxOccurrences null 유지. 환경 recipe는 실제 확정할 때 시간 단위/유효조건·명시 0/미작성/비적격/미발생과 무발생 질량을 명시한다. state/actor 전이의 독립 추첨률은 해당 없음, 행동 결과 분포는 Action/Outcome 계약에 별도 선정한다. 작중 시각/원인 ID·world/action/observation seed 분리 및 UI/분할·저장/복원/방문에 따른 재추첨 금지. 세계 계획/실제 local 효과/개인 관측 분리.
+
+특수 맥락은 별도 승인한다. EMP 관련 창작의 전원/기기 기능 장애는 명시 대상의 개별 상태, 실제 공급 복구와 기기 수리를 분리한다(209). 핵/생물/화학 맥락도 위해·노출·증상·이용 평가·실제 물품과 건강의 권위 결과를 구별한다(54/213). 모든 전자제품 일괄 삭제, 맥락 이름으로 전량 오염/안전 확정, 단일 만능 회복 금지. 실제 공격 일정·위치·발생률·무기 성능/피해 산출 및 실제 지리 위험 모델은 범위 밖이다. E는 콘텐츠와 필요한 민간 효과/관측·해금 조건이 선정되기 전 비활성. 15 세계관/16 해금 조건 원본 보존.
+
+### 26.4 다음 결정과 인수
+
+권고는 기존 고정 역사 내용과 A16/B17/C10/D3/E5 지원군의 선정이다. 실제 기상 profile의 발생/지속·생리/수면/환경/물품 효과, 권위 사건의 target/원인·실제 상태/해제/복구·유한 공급 및 접근/배분, 기간/개인 종료를 정한다. A/B도 필요한 값/권리 미작성 시 활성화 금지. §25 예산/공정성은 미승인 H. 정밀 기상/군사 시뮬레이터·context별 실행기 추가를 선행 조건으로 삼지 않는다. 기술 [290 §20](290-current-technical-design-specification.md#20-선정-세계-사건의-발생과-실제-효과-계약), 데이터 [291 §5.12](291-current-data-specification.md#512-세계-사건의-선정-판본과-발생-이력). P1 R6 blocked, P2-E 마지막, P3/U21 별도 승인 유지.
+
+**검증 및 한계:** 기존 JSON5개 고정 GitHub blob 참조와 15개 정적 전수/경계 항목 통과. 51 ID 유일 분류/43·8 경계, 기존3개 사건 및 유한 공급·보류/해제, origin/null/고정 역사/게이트를 확인했다. 실제 발생 계획/handler/효과·56일 실행·실제 지리/권리·이전 실험 재실행/독립 byte hash·사용성/밸런스는 미수행. 신규 데이터/정의/연표/실험/제품/미디어0. 다음은 생리·수면·환경·물품의 실제 수치/조건을 장기 예산과 함께 선정한다.
