@@ -1,5 +1,8 @@
 # 현행 디자인 시스템 — 공통 표현 기준선 초안 (DS01)
 
+<!-- DESIGN-COMPLETION-2026-12-08 -->
+> **현재 첫 출시 설계: DESIGN-COMPLETION-2026-12-08.** 사용자의 “남은 부분을 진행해서 기획과 설계를 완성하자” 요청에 따라 첫 출시 범위와 실제 원천·인물·물자·사건·정보의 작성값을 하나로 결속했다. [통합본 §58](300-first-release-scope-selection-proposal.md#58-첫-출시-기획설계-통합본과-완료-기준-2026-12-08)과 [완료 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision 및 이 문서 끝의 최신 절이 적용된다. 아래 이전 RC/H/미승인/자료 미확보 표기는 당시 검토 이력이다. 기존 사용자 결정·정정은 계속 우선하며, 새 설계 선택은 제품 구현·S3 제작·출시를 허가하지 않는다. **U21 유지.**
+
 2026-12-07 KST · 기준 `7c9f9991973ba2fe54297919879ba909e4c53286` · [GDD](00-current-project-baseline.md) · [TDD](290-current-technical-design-specification.md) · [Data Specification](291-current-data-specification.md) · [UI PRD257](257-r10-functional-ui-prd.md) · [비교269](269-r11-design-direction-comparison-and-evaluation-plan.md) · [데스크톱270](270-desktop-ui-research-closure-and-platform-scope.md).
 
 **작업용 공통 규격 후보, 최종 스타일 승인/동결 아님.** [DS01 HTML](research-prototypes/r11-style-tiles/design-system.html)과 [공통 CSS](research-prototypes/r11-style-tiles/design-system.css)에서 기존 UI-A와 상태 표현을 검토한다. 두 파일 및 기존 ART-A PNG의 상대 경로를 유지한다. 기존 다섯 비교판·10개 상세 HTML·이미지·평가표는 원래 상태로 보존한다. 새 게임 기능·브라우저/실기기/사용자 검증·U21 해제 없음.
@@ -960,3 +963,27 @@ raw 이미지 후보 수, 실제 독립 원본, 편집 프로젝트, symbol, exp
 이번 정적 검산 16/16: 기존 원본 443/67, 120/29, 출력61+4/음향11/위생 제외, 확장19 exact 대응·6+7, raw pixel/공수/시도 한도/기존 승인 상태 확인. 새 실제 이미지/음원/구매/설치/렌더/권리 승인/사용자 시험0. **다음은 묶음4 기술 스택·엔진·물리 저장/패키징 선택(300 §30.5)**. #13/#12/#14/#15/#2의 실제 인수·S3/U21을 닫지 않는다.
 
 **후속 런타임 선정안(2026-12-08):** [290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정)의 Electron/React/CSS·Leaflet, PCM16 WAV·HTML Audio/Web Audio, 기존 61+4 PNG/TTF/11음향 및 32/64MiB raw 원장 정정 참조. 실제 파일/codec/renderer/loop·IME/양 OS/권리·성능 인수 미완. §24의 S3/비용/시도 상한은 승인되지 않았으며 U21 유지.
+
+
+## 25. 첫 출시의 실제 선정 콘텐츠에 맞춘 제작 명세 (2026-12-08)
+
+[완료 장부](research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision.presentationSelection이 첫 출시의 출력 계획을 소유한다. UI-A/A+Balanced와 ART-A의 저채도 2D 방향, 기존 제작 도구·원본/출력·권리·추가 지출 0원 목표는 유지한다. 아래 수량은 제작할 명세이며 실제 S3 제작 수량이 아니다.
+
+| 종류 | 선정 출력 | 적용 |
+|---|---:|---|
+| 장면 원본별 출력 | 6 | 주거/상점/공공 지원/야외/공동 휴식/창고, 1920×1080 |
+| 개별 초상 | 27 | P와 N01~N08의 9명×96/192/480 |
+| 공통 익명 표식 | 3 | 16명의 미확인/배경 인물에 96/192/480. 이름 확인 후에도 해당 역할에 개별 초상을 약속하지 않음 |
+| 기존 기본 물품 출력 | 17 | 정확 기존 S2 출력명 유지 |
+| 추가 공유 물품 family | 8 | 기존 19확장 구성의 필요한 시각 계열, 개별 구성은 정확 텍스트/양/상태로 구별 |
+| 공통 UI/지도 glyph | 31 | 기존 선택된 역할 재사용 |
+| **래스터 합계** | **92** | 서로 다른 배치 위치를 새 파일 수로 세지 않음 |
+| 음향 역할 | 11 | 음악 3구간·환경 loop 2·UI cue 6. 음소거와 텍스트 대안 유지 |
+
+HP/H1~H4/Z1~Z4는 주거 장면 원본을 공유하고 C는 상점, G는 공공 지원, R은 공동 휴식, W는 창고, 이동 경로는 야외에 연결한다. 각 장소 이름·알려진 상태·진행/사건 표시는 데이터로 구별한다. 실제 OSM 건물의 외관·실내·주민 사진을 확보한 것처럼 묘사하지 않는다.
+
+19개 확장 구성은 exact key→family→assetRef가 모두 결속된다. 물 크기는 기존 water-pack, 가방은 daypack, 외투는 rain-outer, 용기는 reusable-bottle과 호환되는 공통 그림을 사용하고 다른 family 8개만 추가한다. 색만으로 정체/양/위험을 구별하지 않는다. 부상·익명·정보 불확실·전원/수신 상태는 기존 텍스트와 아이콘 계약을 함께 사용한다.
+
+방송은 A/B/C의 고유 채널명·출처·수신 시각·부분 내용·정정 관계를 표시하며, 듣지 못한 세계 사실의 음성이나 연출을 생성하지 않는다. 실제 전쟁과 민간인의 피해를 장식적 보상으로 다루지 않는 기존 수위·정서 기준을 유지한다.
+
+이전 61+4 PNG는 3인 첫 통합 표본의 계획으로 보존한다. 현행 92출력과 합산하지 않는다. 글꼴 후보 Noto Sans KR·fallback과 exact 파일/버전/해시/고지는 제작 인수 항목이다. 실제 원본·이미지·음악·음원·권리 증빙·최종 UI와 두 OS 재생 검수는 S3 및 구현 후에 수행한다. 현재 이 작업에서 생산한 게임 자산은 0이며 제작/출시 허가를 주장하지 않는다.

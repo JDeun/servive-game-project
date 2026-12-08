@@ -1,0 +1,411 @@
+{
+  "schema": "selected-osm-api-bbox-source-manifest-v1",
+  "id": "OSM-SEOUL-CITYHALL-20261208",
+  "artifactFile": "selected-region-osm-source-evidence-2026-12-08.json",
+  "artifactBytes": 73486,
+  "artifactSha256": "11a03c7b8b70b9ce1195671c05762dc61a447fccc2d2d87686d6adb54c6e85c7",
+  "sourceFingerprint": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.972,37.5615,126.984,37.5715",
+    "bytes": 6933233,
+    "md5": "5c5a5dbd2c95f843cc20ddb1f1d7adb1",
+    "sha256": "a561c95ded8860711179d70452b5866fdc409e58e98add1738e4e67e0a8f8103",
+    "format": "osm_xml",
+    "httpStatus": 200,
+    "contentType": "application/xml; charset=utf-8"
+  },
+  "sourceRetrievedAtUtc": "2026-12-08T12:57:03.548354+00:00",
+  "sourceRetrievedAtKst": "2026-12-08T21:57:03.548354+09:00",
+  "responseHeaders": {
+    "date": "Tue, 08 Dec 2026 12:57:13 GMT",
+    "server": "envoy",
+    "content-encoding": "identity",
+    "cache-control": "private, max-age=0, must-revalidate",
+    "content-type": "application/xml; charset=utf-8"
+  },
+  "xmlRootMetadata": {
+    "version": "0.6",
+    "generator": "openstreetmap-cgimap 2.1.1 (2817432 spike-07.openstreetmap.org)",
+    "copyright": "OpenStreetMap and contributors",
+    "attribution": "http://www.openstreetmap.org/copyright",
+    "license": "http://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "extraction": {
+    "bboxWgs84": [
+      126.972,
+      37.5615,
+      126.984,
+      37.5715
+    ],
+    "strategy": "osm_api_0.6_map_bbox",
+    "pbf": null,
+    "xml": {
+      "bytes": 6933233,
+      "sha256": "a561c95ded8860711179d70452b5866fdc409e58e98add1738e4e67e0a8f8103"
+    },
+    "notes": "Official API map response; no osmium extraction and no historical Geofabrik snapshot substitution."
+  },
+  "validation": {
+    "duplicateTypedIds": 0,
+    "missingWayNodeReferences": 0,
+    "missingRelationMembersByGroup": {
+      "other": 25882,
+      "other_multipolygon": 16,
+      "building": 2
+    },
+    "buildingCandidates": {
+      "road": {
+        "reference_complete": 692
+      },
+      "building_way": {
+        "valid_geometry_candidate": 975
+      },
+      "building_relation": {
+        "valid_geometry_candidate": 11,
+        "unsupported_type": 3,
+        "missing_members": 1
+      }
+    },
+    "transportSelection": {
+      "highway_tag_present": 692,
+      "excluded_highway_no": 0,
+      "excluded_area_yes": 58,
+      "excluded_fewer_than_two_references": 0,
+      "excluded_missing_references": 0,
+      "excluded_invalid_coordinates": 0,
+      "selected_reference_complete_ways": 634,
+      "selected_ways_without_distinct_node_pair": 0,
+      "ignored_repeated_adjacent_references": 0
+    },
+    "independentTopologySelectionMatches": true,
+    "safeObjectFieldsAndTagsChecked": true,
+    "sourceVersionsRetained": true,
+    "selectedGeometryDependencyClosure": true,
+    "nineFootprintsValidAndPairwiseNoAreaOverlap": true,
+    "eightPathsHaveExactConsecutiveSourceNodeSegments": true,
+    "allNineEndpointsConnected": true,
+    "selectedSourceAccessReview": {
+      "scope": "Exact source raw tags of59selected road ways and138path nodes; excludes derived final-access connectors.",
+      "selectedRoadWaysChecked": 59,
+      "selectedPathNodesChecked": 138,
+      "motorwayOrTrunkWays": 0,
+      "explicitFootDeniedOrPrivate": 0,
+      "explicitAccessDeniedPrivateOrCustomerDeliveryOnly": 0,
+      "footDirectionRestrictions": 0,
+      "conditionalAccessRestrictions": 0,
+      "kerbNodes": [
+        "node/3818627581",
+        "node/4960162849",
+        "node/11277508939",
+        "node/11277508940",
+        "node/11277508941"
+      ],
+      "kerbDisposition": "Preserve source barrier=kerb. Explicit game authoring treats the selected ordinary-walking profile as eligible subject to existing participation/mobility guards; no separate free obstacle action, universal accessibility or real-world access certification.",
+      "sourceAbsenceMeansGuaranteedAccess": false,
+      "realWorldWalkabilityCertified": false
+    }
+  },
+  "publication": {
+    "attribution": "© OpenStreetMap contributors",
+    "copyrightUrl": "https://www.openstreetmap.org/copyright",
+    "extractionCode": {
+      "commit": "9b2d239268c9f79aa270da79c873f37cbd045e4e",
+      "gitBlob": "546579f4b3569ceb0592fd9cdbe6bed8b1742e82",
+      "path": "experiments/u228-source-object-evidence.py",
+      "repository": "https://github.com/JDeun/servive-game-project",
+      "url": "https://github.com/JDeun/servive-game-project/blob/9b2d239268c9f79aa270da79c873f37cbd045e4e/experiments/u228-source-object-evidence.py"
+    },
+    "fullSourcePbfOrXmlExported": false,
+    "license": {
+      "name": "Open Database License (ODbL) 1.0",
+      "scope": "This derived geographic database only; repository code licensing is unchanged.",
+      "uri": "https://opendatacommons.org/licenses/odbl/1-0/"
+    },
+    "modificationMethod": "Fetch official OSM 0.6 map XML once for the fixed bbox; verify byte count and SHA256; reuse U228 typed identity, dependency, allowlisted category and shared-node logic; omit names/addresses/contact/edit-user attributes; record unresolved relation members; add no proximity-derived route or real-world state. Select nine valid source footprints and the complete dependency closure of source ways used by eight authored game-route paths; omit all relations and unselected objects.",
+    "rawSourceRetention": "Exact original XML privately archived with recorded SHA256; full source not published in this Git derivative.",
+    "scope": "Selected derived geographic database, shared under ODbL 1.0 with contributor attribution; fictional actors/ownership/stocks/conditions are authored separately.",
+    "sourceObjectEvidenceExported": true,
+    "sourceProviderUrl": "https://api.openstreetmap.org/"
+  },
+  "officialReferences": [
+    {
+      "url": "https://www.openstreetmap.org/copyright",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "url": "https://wiki.openstreetmap.org/wiki/API_v0.6",
+      "observedDateKst": "2026-12-08"
+    },
+    {
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "observedDateKst": "2026-12-08"
+    }
+  ],
+  "provenance": {
+    "sourceKind": "osm_api_0.6_map_xml",
+    "executedCommit": "9b2d239268c9f79aa270da79c873f37cbd045e4e",
+    "sourceRetrievedAtUtc": "2026-12-08T12:57:03.548354+00:00",
+    "sourceRetrievedAtKst": "2026-12-08T21:57:03.548354+09:00",
+    "exporterGitBlob": "546579f4b3569ceb0592fd9cdbe6bed8b1742e82",
+    "exporterCodeUrl": "https://github.com/JDeun/servive-game-project/blob/9b2d239268c9f79aa270da79c873f37cbd045e4e/experiments/u228-source-object-evidence.py",
+    "newSnapshotNotHistoricalGeofabrik": true,
+    "historicalPbfHashReused": false,
+    "adaptation": "Reuse unchanged read_source/safe_tags/build_evidence topology logic, replace hard-coded Geofabrik/complete_ways/PBF provenance with observed OSM API map XML provenance before serialization. No fake PBF produced."
+  },
+  "actualRegionPackageId": "REGION-SEOUL-CITYHALL-DESIGN-20261208",
+  "actualPlaceBindings": [
+    {
+      "placeId": "place.HP",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1551642466"
+    },
+    {
+      "placeId": "place.H1",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1275728634"
+    },
+    {
+      "placeId": "place.H2",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/233593619"
+    },
+    {
+      "placeId": "place.H3",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/233593644"
+    },
+    {
+      "placeId": "place.H4",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1002205261"
+    },
+    {
+      "placeId": "place.C",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/332565595"
+    },
+    {
+      "placeId": "place.G",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1215689851"
+    },
+    {
+      "placeId": "place.R",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1002205230"
+    },
+    {
+      "placeId": "place.W",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1002205266"
+    },
+    {
+      "placeId": "place.Z1",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1275728634"
+    },
+    {
+      "placeId": "place.Z2",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/233593619"
+    },
+    {
+      "placeId": "place.Z3",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/233593644"
+    },
+    {
+      "placeId": "place.Z4",
+      "roleIsFictional": true,
+      "sourceGeometryRef": "way/1002205261"
+    }
+  ],
+  "runtimeImplemented": false,
+  "rightsApprovalClaimed": false,
+  "remaining": [
+    "Actual engine integration/play validation and product packaging acceptance remain separate; exact selected input now has concrete source identity and fictional approach bindings.",
+    "Full bbox geometry completeness and present real-world walkability/operation/occupancy are not claimed; selected derivative excludes incomplete relations."
+  ],
+  "fullSourceCounts": {
+    "sourceExtractObjects": {
+      "node": 18167,
+      "way": 2819,
+      "relation": 456
+    },
+    "exportedObjects": {
+      "node": 11832,
+      "way": 1912,
+      "relation": 22
+    },
+    "candidateObjectsInsideBbox": 3015,
+    "relationCandidatesLocationUnverified": 20,
+    "unresolvedReferences": 4,
+    "missingSourceVersion": 0
+  },
+  "counts": {
+    "exportedObjects": {
+      "node": 344,
+      "way": 68
+    },
+    "selectedWayNodeReferencesMissing": 0,
+    "duplicateTypedIds": 0,
+    "missingSourceVersion": 0,
+    "selectedBuildingWays": 9,
+    "selectedRoadPaths": 8,
+    "admittedRelations": 0
+  },
+  "selection": {
+    "backgroundSpacesSharingFootprints": 4,
+    "fullSourceAudit": {
+      "buildingCandidates": {
+        "building_relation": {
+          "missing_members": 1,
+          "unsupported_type": 3,
+          "valid_geometry_candidate": 11
+        },
+        "building_way": {
+          "valid_geometry_candidate": 975
+        },
+        "road": {
+          "reference_complete": 692
+        }
+      },
+      "duplicateTypedIds": 0,
+      "independentTopologySelectionMatches": true,
+      "missingRelationMembersByGroup": {
+        "building": 2,
+        "other": 25882,
+        "other_multipolygon": 16
+      },
+      "missingWayNodeReferences": 0,
+      "safeObjectFieldsAndTagsChecked": true,
+      "sourceVersionsRetained": true,
+      "transportSelection": {
+        "excluded_area_yes": 58,
+        "excluded_fewer_than_two_references": 0,
+        "excluded_highway_no": 0,
+        "excluded_invalid_coordinates": 0,
+        "excluded_missing_references": 0,
+        "highway_tag_present": 692,
+        "ignored_repeated_adjacent_references": 0,
+        "selected_reference_complete_ways": 634,
+        "selected_ways_without_distinct_node_pair": 0
+      }
+    },
+    "fullSourceCounts": {
+      "node": 18167,
+      "relation": 456,
+      "way": 2819
+    },
+    "places": 9,
+    "routeCount": 8,
+    "routeInputHighwayClasses": [
+      "footway",
+      "pedestrian",
+      "path",
+      "residential",
+      "living_street",
+      "service",
+      "unclassified",
+      "tertiary",
+      "secondary"
+    ],
+    "selectedComponentSourceNodeCount": 851,
+    "selectionRule": "Nine explicitly authored generic building footprints plus complete source ways/nodes used by eight shared-node shortest paths within one bounded source component; no relation geometry admitted. No actual home/store/stock/occupant/permission inferred.",
+    "sourceBuildingWayRefs": [
+      "way/1002205230",
+      "way/1002205261",
+      "way/1002205266",
+      "way/1215689851",
+      "way/1275728634",
+      "way/1551642466",
+      "way/233593619",
+      "way/233593644",
+      "way/332565595"
+    ],
+    "sourceFilter": "Exclude area=yes, explicit access no/private/customers/delivery, foot no/private/use_sidepath, indoor, steps, nonzero layer, tunnel or bridge. This filter is a design input selection, not a real-world access guarantee.",
+    "sourceRoadWayRefs": [
+      "way/1002205265",
+      "way/1002205273",
+      "way/1002205303",
+      "way/1002205312",
+      "way/1125774900",
+      "way/1125774901",
+      "way/1126008684",
+      "way/1126008685",
+      "way/117914842",
+      "way/117914849",
+      "way/1208512903",
+      "way/1208512905",
+      "way/1212442523",
+      "way/1212442531",
+      "way/1212442544",
+      "way/1217116836",
+      "way/1217116837",
+      "way/1415923125",
+      "way/1551642468",
+      "way/1556516938",
+      "way/1556516939",
+      "way/1556516940",
+      "way/1556516941",
+      "way/1556516943",
+      "way/1556516945",
+      "way/1556516946",
+      "way/1556516947",
+      "way/1556516948",
+      "way/1572334174",
+      "way/184083250",
+      "way/184443139",
+      "way/198564929",
+      "way/219096265",
+      "way/233651269",
+      "way/233651317",
+      "way/233651324",
+      "way/233651327",
+      "way/350127794",
+      "way/355655430",
+      "way/37400957",
+      "way/377289802",
+      "way/377289814",
+      "way/379237468",
+      "way/379237477",
+      "way/469260694",
+      "way/506252728",
+      "way/506252748",
+      "way/520484567",
+      "way/536153620",
+      "way/555337330",
+      "way/599946995",
+      "way/599946997",
+      "way/669061318",
+      "way/708672701",
+      "way/711239222",
+      "way/711239223",
+      "way/73541403",
+      "way/768397083",
+      "way/772539753"
+    ],
+    "sourceSnapshotId": "OSM-SEOUL-CITYHALL-20261208",
+    "explicitAccessReview": {
+      "scope": "Exact source raw tags of59selected road ways and138path nodes; excludes derived final-access connectors.",
+      "selectedRoadWaysChecked": 59,
+      "selectedPathNodesChecked": 138,
+      "motorwayOrTrunkWays": 0,
+      "explicitFootDeniedOrPrivate": 0,
+      "explicitAccessDeniedPrivateOrCustomerDeliveryOnly": 0,
+      "footDirectionRestrictions": 0,
+      "conditionalAccessRestrictions": 0,
+      "kerbNodes": [
+        "node/3818627581",
+        "node/4960162849",
+        "node/11277508939",
+        "node/11277508940",
+        "node/11277508941"
+      ],
+      "kerbDisposition": "Preserve source barrier=kerb. Explicit game authoring treats the selected ordinary-walking profile as eligible subject to existing participation/mobility guards; no separate free obstacle action, universal accessibility or real-world access certification.",
+      "sourceAbsenceMeansGuaranteedAccess": false,
+      "realWorldWalkabilityCertified": false
+    }
+  },
+  "externalSourceAcquisitionComplete": true,
+  "selectedStaticGeometryAndApproachAuthoringComplete": true
+}

@@ -2,26 +2,28 @@
 
 한국의 현대 생활권을 배경으로 하는 싱글플레이 턴제 생존 시뮬레이션. 불변 거시 역사 속에서 시작 지역·계절 및 유한 자원과 인물 상태에 따라 개인 생존 이야기가 달라진다.
 
-**현재 단계: 프리프로덕션 연구 및 상세 화면 가안.** Windows/macOS 우선, 모바일 제외. 제품 기능 개발은 U21에 따라 동결 중이다. 실제 게임 출시·사용성 검증 완료가 아니다.
+**현재 단계: 첫 출시 범위의 기획·상세설계 작성 완료 — DESIGN-COMPLETION-2026-12-08.** Windows/macOS 우선, 모바일 제외. 실제 OSM 원천과 선정 지역, 25명의 초기 상태·유한 물자, 세계·사건·방송·행동을 하나의 설계로 결속했다. 제품 기능 개발은 U21에 따라 동결 중이며 실제 게임 실행·밸런스·사용성·출시 인수는 별도다.
 
 ## 프로젝트 기준
 
-[현행 게임 기획 기준 — GDD 통합 초안](docs/00-current-project-baseline.md) — 플레이 규칙·D01~27·대체/폐기·미결정 및 개발에 사용할 명세를 한 곳에서 관리한다.
+[현행 게임 기획 기준 — GDD](docs/00-current-project-baseline.md) — 플레이 규칙·D01~27·첫 출시 선정·후속 범위 및 개발에 사용할 명세를 한 곳에서 관리한다. 현재값은 각 문서의 DESIGN-COMPLETION 최신 절이며 이전 RC/H는 이력이다.
 
 | 영역 | 문서 |
 |---|---|
 | 게임 구조와 결정 | [불변 거시 세계146](docs/146-fixed-macro-world-and-procedural-survival-architecture.md) · [결정 기록03](docs/03-decisions-and-open-questions.md) |
-| 첫 제작 범위 | [첫 출시(MVP)·첫 통합 표본 선정안300](docs/300-first-release-scope-selection-proposal.md) — 첫 통합 작업 지역·지원 프로필·정책·화면 사용 자리 구체안 및 [구조화 제작 명세](docs/research-data/first-integration-production-brief-v0.1-2026-12-07.json), 채택 전 |
+| 첫 출시 범위 | [첫 출시 통합본300 §58](docs/300-first-release-scope-selection-proposal.md#58-첫-출시-기획설계-통합본과-완료-기준-2026-12-08) · [현재 선정·완료 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision. 이전 3인 통합 표본을 실제 출시 인구·물자와 합산하지 않음 |
 | 기술·데이터 | [현행 TDD290](docs/290-current-technical-design-specification.md) · [통합 계약120](docs/120-canonical-world-interface-and-transition-contract.md) · [출구 감사223](docs/223-integrated-preproduction-exit-audit-and-decision-packet.md) · [현행 데이터 명세291](docs/291-current-data-specification.md) · [첫 지원 구성232](docs/232-first-support-selection-and-ration-opportunity-review.md) |
 | UI/UX | [기능 PRD257](docs/257-r10-functional-ui-prd.md) · [상세 화면 HTML 목록](docs/research-prototypes/r10-desktop/README.md) · [디자인 비교269](docs/269-r11-design-direction-comparison-and-evaluation-plan.md) · [디자인 시스템 후보292](docs/292-current-design-system.md) · [경량 에셋 감사299](docs/299-lightweight-asset-design-integration-audit.md) |
 | 대화 연구 | [NPC 템플릿283](docs/283-r10-npc-templates-and-intent-first-dialogue.md) · [B 의미 채점287](docs/287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md) |
 | 개발·검증 도구 후보 | [Game-Anything 검토298](docs/298-game-anything-development-harness-adoption-study.md) — 선별 재사용, 채택 미승인 |
 
-## 다음 작업
+## 완료한 설계와 다음 단계
 
-**최종 동결 감사 완료 — 설계 후보 작성 수렴, 실제 동결 차단.** [현행 감사 §47](docs/300-first-release-scope-selection-proposal.md#47-최종-설계-동결-가능-여부-감사) · [승인/게이트 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json). GDD/TDD/Data/PRD/Design/Release 6종 §0 및 RC1~RC4를 검토 기준으로 사용한다. [정적 SQLite 감사](https://github.com/JDeun/servive-game-project/actions/runs/48006230510), 기존 시제품 검사 success는 제한 연구 증거이며 제품 구현 인수가 아니다.
+현재 선정은 단일 WAR-KR-01의 56일·4계절, 실제 원천을 연결한 13장소/12경로, 처음부터 개별인 25명, 추가 준비구매 0 기준 1,960몸체와 HP 배타 비축이다. 기존 51사건은 사용28/후속15/대상부재8로 처분했고, 26행동·36지원/10보류 구성·A/B/C 방송과 기기·장애·정보 공개를 결속했다. 51주제와 14조건부 주제의 첫 출시/후속 범위를 모두 기록했다.
 
-잔여: (1) 실제 OSM 원본/지역·권리 B01/02, (2) 선택된 초기 지식·계절/이벤트/결과·지원 구성/필수값 및 실제 정적 패키지 B03~05, (3) D-A~F 사용자 승인·P1 R6/P2-E 마지막·P3/U21 별도 승인. [선정 계절·시작 작성값](docs/research-data/selected-season-and-start-authoring-2026-12-08.json)으로 지역과 독립된 저작 후보를 구체화. 실제 OSM 원본 파일 인계 필요. [고정 역사 상세 v0.3](docs/research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json) 및 [국지 사건 상세 규칙](docs/research-data/detailed-civilian-event-rules-v0.1-2026-12-08.json) 작성. [#19](https://github.com/JDeun/servive-game-project/issues/19)의 D-A/B 상세 채택·실제 가상 대상/recipe/원천 결속 및 검증은 미완. 새 일반 조사/RC 반복 금지. 실기기·저장·성능·사람·S3/실제 판매 인수는 별도. 모든 조건부/후속 기능은 승인 전 비활성.
+[완료 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision.validation과 [선정 자료 감사](experiments/selected-release-design-integrity-audit.py)에 실제 자료·원본 보존·참조·격자/수량·native SQLite 재적재/FK 검증을 기록한다. 실행: `python experiments/selected-release-design-integrity-audit.py`. 제품 엔진이나 전체 기간 플레이를 수행하는 명령이 아니다.
+
+다음 단계는 U21에 따른 개발 착수 결정 이후 제품 엔진/DDL/UI 구현, 실제 56일 플레이·밸런스·저장/복구·양 OS·접근성/성능 인수다. S3 자산 제작, 실제 제품명·스토어/서명/비용·배포 권리·최종 판매 인수도 별도다. 제작 명세는 래스터92출력·음향11역할이며 실제 제작물은 0이다. [#19](https://github.com/JDeun/servive-game-project/issues/19)는 이 후속 단계와 명세를 연결한다. 후속 차량/GPS/무한 모드/특수 재난/LLM 등을 이번에 구현·검증했다고 기록하지 않는다.
 
 ## 기존 시제품 실행 (연구용)
 
