@@ -633,3 +633,7 @@ WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측�
 ## 32. RC2 수치 결속 및 합성 환경 fixture
 
 [RC2 정적 값 패키지](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)에 WAR-KR-01 v0.2의 56일/6 anchors·미래 마감 비공개·종료 유형, FI-SURVIVAL-A의 시작값/10080q·활동/섭취·온열/건강·개인부담·검색/갈등 가중치·NPC 임계·4P/2P·최신 배급5/3(예외6), 20+6 목적의 작성값을 결속했다. 실제 outcome recipe/guard 없는 갈등 활성 금지. 신규 H 합성 6/4축 fixture는 0~360분 neutral outdoor, 이후 cold outdoor, 가상 일광 08~17시, 박명 07~08/17~18시의 독립 비교값으로 실제 지역 날씨/일출·일몰·제품 시즌 값을 대신하지 않는다. 실제 4계절 profile 및 지역 사건 target/분포는 미완. 위생·미세 개폐 제외와 유한 공급 선택 유지. 제품 실행0, U21 유지.
+
+## 33. RC3 초기 배정과 기능 적격의 결속 표본
+
+[INITIAL-BINDING-RC3](research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json)에서 실제 OSM과 독립된 가상 이름공간에 3인·H/C/G/R 구역·39 source/40 body·명시 owner/placement/lot/charge·fit/slot을 연결. RC2의 0분 상태, 각 actor 고유 지식·정상 기능3/3·긴장10/지속0·관계 기본0, 비어 있는 접수/원장, portable cell별120quanta/기기 off, 1인 휴식 자리2. 기본 H 접근 P/NA·G 접근 NB, C/R 권한 미부여. C 기부 기본 미운영, NB 실제 위임/참가의 별도 성공 variant만; G 보고는 주장, 물자/경로 사실 아님. 소형 synthetic H-G 작업량12를 재사용하고 G-C/H-R 각8은 새 검증용 가상 값; 일반4/분·제한3/분(최신3/4)으로 이전 제한2를 제품 수치로 재사용하지 않음. 실제 좌표/경로/물리 거리·알려짐은 증거가 없으며 초기 자동 공개 금지. 별도 단독 비축 fixture와 core를 중복 합산하지 않음. 실제 실행/시간·저장·권리·전체 생존은 미검증, U21 유지.

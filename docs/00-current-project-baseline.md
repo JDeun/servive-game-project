@@ -20,6 +20,8 @@
 
 **RC2 작성용 값 결속 (2026-12-08):** [정적 값 패키지](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)·[300 §44](300-first-release-scope-selection-proposal.md#44-rc2-작성값-결속-및-실제-외부-차단). 36개 구성 값/10 조건부·26 목적 및 생존/역사/합성 환경 fixture, 23/23 정적 확인. 실제 OSM API GET1 DNS 실패; source/region/rights 미확보. 실제 데이터 동결/승인/U21 해제 아님.
 
+**RC3 초기 결속 (2026-12-08):** [초기 배정 장부](research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json)·[300 §45](300-first-release-scope-selection-proposal.md#45-rc3-초기-배정의-가상-결속-및-유한-원천-검산). 39원천/40몸체(고정37/상점3)·3인/20 fit·별도 혼합 비축16/58/250몸체와 유한 저장 검산 30/30. 가상 fixture이며 실제 OSM/region/권리·필수값/승인 미확보. U21 유지.
+
 ## 1. 게임의 핵심 및 범위
 
 현대 한국 생활권을 배경으로, 전쟁·재난의 큰 흐름 속에서 민간인이 준비한 물품, 현재 몸 상태, 환경, 불완전한 정보 및 타인의 선택을 고려해 살아남는 싱글플레이 턴제 생존 시뮬레이션이다. 플레이어의 목적은 승전이나 국가 경영이 아니라 개인의 생존과 그 과정의 판단·관계·대가다.

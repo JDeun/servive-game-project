@@ -639,3 +639,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 ## 10. 선정 정적 값 패키지 RC2
 
 [DESIGN-STATIC-RC2](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)는 RC1의 포인터 색인에서 실제 작성용 값 36개(16+1+19)를 materialize하고 조건부10개를 별도 분리했다. U232의 표현 필드, authored effectiveCandidateDraft, content/household values를 exact key로 검수했다. 기존 operation 설명은 최신 행동 규칙이 아니다. 생수/건조식량의 q/품질·빈 병 구매/전지120과 분당2/1·보온 외투의 기존 단일 ensemble 보정 결속. 일반 음료의 두 typed key 후보값은 보존하되 최초 통합 등록/활성 보류. 정본443 유지. 실제 source/asset/lot/fit/권리와 네이티브 SQLite 적재는 미완, 모든 활성 false/null. 23/23 JS 정적 검산. B04/05 partially materialized, U21 유지.
+
+## 11. RC3 초기 배정 및 권위 결속 표본
+
+[INITIAL-BINDING-RC3](research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json)는 RC2 작성값에 기존 30 물품+NPC 의복12에서 위생2를 제외한 40 몸체/39 원천을 연결. 고정37·준비 상점 재고3(실제 구매 최대2, 선택 후 최대39 활성 몸체), 조건부 구급0. 가상 인물 P/NA/NB의 개별 소유·착의18 및 20 exact fit 관계, P 가방6×4/상자4×3, 두 NPC의 명시 두 손 휴대, 전지2·H/R 휴식 자리 및 H/C/G/R 가상 구역. 고정 P 내용물 1150g·지원 총질량 3910g, NPC 각각 2930g. 구매5경로(해금 여부 별도)의 질량/격자와 유한 원천을 검산. 3/14/64일 혼합 비축은 별도 독립 단독 인물의 16/58/250개 몸체 및 저장14/56/248개를 exact lot/원천 단위로 작성; RC2 기준 8,015/39,200/180,350g 및32/141/633점, 각 저장 상한·중복 배정 거부 확인. 소형 3인 표본과 혼합 비축의 개인 휴대 물/식량을 합산하지 않는다. MF14의 실제 인수 flag 유지. 실제 source/region/권리·물리 DB/전체 실행 승인 아님. 30/30 정적 JS 검사.

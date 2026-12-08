@@ -19,7 +19,7 @@
 
 ## 다음 작업
 
-**DESIGN-RC1 + STATIC-RC2: 통합 명세·작성값 결속, 실제 동결 전.** [통합 승인 패킷](docs/300-first-release-scope-selection-proposal.md#43-최종-설계-후보와-승인-패킷) · [판본·범위 장부](docs/research-data/current-design-freeze-candidate-v0.1-2026-12-08.json). GDD00, TDD290, Data291, 기능 PRD257, Design292, Release300의 §0 최신 기준과 각 문서의 명시된 상세 소유 절을 사용한다. 기존 연구·fixture는 근거이지 두 번째 개발 규칙이 아니다.
+**DESIGN-RC1 + STATIC-RC2 + INITIAL-RC3: 통합 명세·작성값·초기 가상 결속, 실제 동결 전.** [통합 승인 패킷](docs/300-first-release-scope-selection-proposal.md#43-최종-설계-후보와-승인-패킷) · [판본·범위 장부](docs/research-data/current-design-freeze-candidate-v0.1-2026-12-08.json). GDD00, TDD290, Data291, 기능 PRD257, Design292, Release300의 §0 최신 기준과 각 문서의 명시된 상세 소유 절을 사용한다. 기존 연구·fixture는 근거이지 두 번째 개발 규칙이 아니다.
 
 26 목적/46 exact 구성 후보·443 정본/359 UI·120 표현 역할 연결; 16+1 첫 통합/19 확장/10 조건부. 실제 OSM/권리·선정 필수값/정적 package 및 명시 승인 미완. B01~05/P1 R6/P2-E/P3/U21 유지. 구현 이후의 B06~11·S3·실제 기기/사람/출시 검수 별도. 이전 일반 연구 반복은 하지 않는다.
 
@@ -41,3 +41,5 @@ npm run experiment:sensitivity
 상세 문서/재현 자료는 `docs/`, `docs/research-data/`, `experiments/`에 유지한다. 현행 기준이 대체한 가설을 다시 활성화하지 않는다. 장문의 과거 루트 진행 기록은 [정리 전 README (고정 커밋)](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md)에서 확인한다.
 
 [RC2 정적 값 패키지](docs/research-data/current-selected-static-design-package-v0.1-2026-12-08.json) — 36 구성 값/10 조건부·26 목적, 실제 OSM source/region/rights blocked.
+
+[RC3 초기 배정 장부](docs/research-data/current-initial-world-binding-fixture-v0.1-2026-12-08.json) — 39 source/40 body, 3인과 별도 혼합 비축. 실제 지도/권리/정적 패키지 및 개발 승인 미완.
