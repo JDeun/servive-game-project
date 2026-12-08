@@ -67,6 +67,8 @@
 
 식품 품질의 경과 손실·보관/포장 이력과 위해 상태, 관측과 실제 섭취·노출, 증상·질병은 별개다. 재방문·재수납·시설 복구로 과거 손실/오염이 복원되지 않는다. 불확실함을 안전 또는 발병으로 확정하지 않는다. [47](47-food-decay-tools-and-faction-governance-study.md), [53](53-health-injury-illness-hygiene-and-recovery-study.md), [213](213-water-treatment-capability-and-safety-invariants-study.md). 수치와 세부 채택은 미완이다.
 
+**생존 수치 선정 권고:** [290 §21](290-current-technical-design-specification.md#21-생존-상태-수치와-단일-정산-계약)의 FI-SURVIVAL-A는 0~1000 필요/피로/수면/건강과 부호 온열, 활동·실제 섭취/수면·환경·건강/운반·품질의 단일 정산을 구체화한다. [300 §27](300-first-release-scope-selection-proposal.md#27-생존-상태와-장기-자원-수치-선정안)에서 활동·P 위생의 가상 기준 예산을 대조해 초기 H 공동 비축 수정 후보를 작성했다. 기존 legacy 및 H 비교값과 동시 적용 금지. 선택값은 실제 인체/안전 기준·전체 생존 검증 또는 사용자 채택이 아니다. [291 §5.13](291-current-data-specification.md#513-선정-생존-수치-프로필과-원천-예산).
+
 ## 5. 아이템·인벤토리·거처·경제
 
 - 물품의 형상/격자 배치, 가방 구조적 적재 한도, 총 휴대 질량, 개인의 현재 운반 기능/부담, 시작 예산을 구분한다. 전역 고정 8kg은 제품 규칙으로 사용하지 않는다. 개인·가방·상태·활동별 부담을 반영하는 방향이며 산식/계수는 미정이다.

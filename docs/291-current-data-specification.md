@@ -433,6 +433,20 @@ C 식량의 소유/관리/배치만 인계하고 기존 source/lot/수량/상태
 
 D/E context에는 직접 실행 효과/독립 추첨률을 만들지 않는다. A/B/C의 필수 값·target/rights·판본은 실제 선정 범위에서만 작성한다. 0/unknown/not-applicable/미발생 구분. actor/state의 비독립 발생과 환경 recipe·행동 결과 분포 분리. 실제 승인/입장/제품 실행 false, 기존41/42 비교 원본/장기 수량 overlay/무한 모드 후보 유지.
 
+### 5.13 선정 생존 수치 프로필과 원천 예산
+
+[290 §21](290-current-technical-design-specification.md#21-생존-상태-수치와-단일-정산-계약)의 FI-SURVIVAL-A와 [300 §27](300-first-release-scope-selection-proposal.md#27-생존-상태와-장기-자원-수치-선정안)은 하나의 미승인 수치/예산 profile이다. 기존 Actor.body/needs와 Lot/ResourceLedger, ActionDefinition/Job, Clock/CommitJournal의 소유 책임 재사용. 별도 신규 정본/물리 DB/실제 source instance 없음. 기존 legacy/H 목적·운반 수치는 별도 회귀용 판본으로 유지한다.
+
+| 데이터 | 값/단위/검수 |
+|---|---|
+| actor initial/profile | 기존 필요3축 + 수면200·온열0·건강1000 후보, 각 0~1000/온열 -1000~1000, 10080q/점. 실제 인물/episode·fit·지원/승인된 coefficient binding 필요 |
+| activity/effect profile | P1 기본1000점/일 및 활동별 q/분·임계/부호/상하한, P4 물5040q/mL·식량18000q/g·깨어 있는 휴식 -10080q/분. 실제 slice/시간/판본/원인 channel 한 번; legacy/H 동시 적용 금지 |
+| burden/profile | 인물별 comfort/hard g, 현재 기능/피로/건강 계수 및 소지 트리/실제 support에서 파생. 가방 내용물 한도와 구별, actual fit/capacity/route 여전히 미선정 |
+| food quality/condition | 동일 lot의 Q q와 포장/보관별 정산 cursor·구간/판본, 별도 위해/보류/평가·실제 잔량/원천, 관측/지식. 실제 초기 Q/적격 여부는 명시 결속 |
+| long budget overlay | §25에서 초기 H +42병/+14팩 수정 후보, 초기 총294병/140팩, 외부4×168/84 기존 계획. 기존 소형 41원천/42몸체 유지. 별도 storage/권리·실제 source/배치 생성/공급 인수/수량은 미승인 |
+
+scale·단위의 정수 exact 계산과 3축 초기값 참조를 보존한다. profile/version을 RunBinding에 고정할 후보이며 save restore·UI read·지도 이동으로 초기화하지 않는다. 원천8개/51개 사건·S2/actual null 등 기존 승인 경계는 보존하고 필요한 배경 기상/위해·NPC/전력/위생·시간 및 실제 개인별 유효 경로를 결속한 뒤 실제 입장한다. 새 source/lot/instance/실행 플래그를 설정하지 않는다.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.
