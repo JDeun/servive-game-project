@@ -663,3 +663,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 **지역 인구·NPC 장기 행동 상세 작성안(미승인, 2026-12-08):** [118 §7](118-population-lod-aggregation-and-identity-study.md#7-지역-인구-편성개별-npc-및-배경-생활의-상세-설계-2026-12-08) · [구조화 장부](research-data/local-population-npc-lifecycle-rules-v0.1-2026-12-08.json). 기존 RC3 3인 유지, 별도 13/25/45인 밀도 비교(25=1 P+8 개별 NPC+16 익명 기준 권고), 8 역할/동기·5 가구/4 cohort 유한 source, 1회 ID 식별/실제 개인·배경 시계/재고 분리. 최신 FI-SURVIVAL-A 유지, 별도 360분 익명 필요·소비 proxy와 56일 산술(실제 physiology/사망/terminal/게임 실행 아님), 43/43 검산. 실제 지역·인구 규모·배경 기능 채택/인물/자리/원천/권한/fit·품질·관측·실행 및 사람/기기 인수 미완. U21 유지.
 
 개별 actor/가구/공용·개인 source/위치/fit/권한과 익명 cohort count/joint bin/source partition의 기존 객체 연결. 실제 인물·동질 lot·이동/승격 원자·개별 이력 및 ID 중복 금지. 연구 alias/가상 예산과 실제 region manifest 구별.
+
+**지역 물자·소진·유통·가치 상세 작성안(미승인, 2026-12-08):** [50 후속](50-item-distribution-medical-and-supply-study.md) · [구조화 장부](research-data/local-stock-distribution-and-value-rules-v0.1-2026-12-08.json). 기존 25인 개인/가구·cohort 18원천 유지, 16 exact 구성·4 가상 역할의 독립 초기 물량/3 배타 profile, reference site 물170.4L/105000 game kcal/421몸체, 4×56일 유한 인계/품질·가치/교환 비교, 77/77 검산. 실제 지리 재고 추정/자동 생성·가격 없음. 실제 배정/형상·권리/품질·기능/지원 선택·승인 및 장기 플레이 검증 미완. U21 유지.
+
+기존 18 source ID 및 새 가상 역할별 source/정확 구성/수량·owner/placement/bodyId pattern, 질량·합산 grid 검산/actual null. 기존 정본 객체와 443 정의는 변경하지 않으며 실제 manifest/권리/품질·위해 및 선택 profile 결속 선행.
