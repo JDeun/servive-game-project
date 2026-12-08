@@ -502,6 +502,8 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 
 기존 재현 경로: [U208 빌더](research-data/build-p2-catalogue-review-package.py), [U217 통합 runner](../experiments/u217-catalogue-review-integration.mjs), [U225 scope 감사](../experiments/u225-catalogue-support-scope-audit.mjs), [U231 구성 감사](../experiments/u231-first-catalogue-selection-audit.mjs), U232 검증. 각 고정 입력·환경과 판본을 사용한다. 역사적 판본을 새 현행 값으로 덮거나 사용 중인 경로를 일괄 삭제하지 않는다.
 
+**후속 전수 결정 감사:** [300 §30](300-first-release-scope-selection-proposal.md#30-전체-설계-정합성-감사와-남은-결정-장부)에서 443 정본/22 exact 후보·MF01~14 및 41/42 소형 표본과 §27~28 장기 예산을 대조했다. 실제 선택 집합·필수 필드/정적 적재와 물리 저장·권위 결과를 구별하고, 전체 원본의 과거 false/null/미정 수치를 한꺼번에 채우지 않는다. 정확 음료 구성·장기 저장/서비스/권한·전지/위생·실제 생존 경로의 부족은 승인 범위 내에서만 해결한다.
+
 ## 8. 승인/인수 및 다음 작업
 
 | 게이트 | 현재 상태 | 실제 남은 조건 |

@@ -810,3 +810,5 @@ H loudness 목표는 음악 −23 LUFS-I±1·true peak≤−3 dBTP, 환경 −30
 원형 입력·XCF/SVG·출력을 별도 hash·판본·recipe로 연결한다. 관측·identity·기하/alpha·의미 구별·무음/텍스트·루프/트리거·권리의 기존 12gate를 적용한다. 생성기의 실제 해상도·seed·같은 픽셀 재생성은 보장하지 않는다. XCF·SVG·AUP3는 작업 파일 목표이며 실제 설치·제작·인수 완료가 아니다. 모든 `actualAssetId/path`는 null이고 `generated/approved/productionAuthorized/rightsApproved`는 false다.
 
 정적 검수 **32항목**에서 44자리·120 planning ID·19+3구성·기본 63/조건부 4 PNG·11음향 역할의 참조와 산술을 대조했다. 실제 그림·음악 생성, 시청·청취, 미디어 편집, 기기·runtime 검수와 비용 측정은 하지 않았다. 실제 공수·재작업·생성 시도·단가, 압축·atlas·메모리와 출시 권리는 선정 도구와 실물 검수에서 기록한다.
+
+**후속 전체 설계 감사(2026-12-08):** [300 §30](300-first-release-scope-selection-proposal.md#30-전체-설계-정합성-감사와-남은-결정-장부)은 29 V-ID·120 planning ID 및 63 component/44자리의 원래 계획 범위를 유지한다. 22구성/3인/5역할의 S2 표현 계획과 최종 출시 전체 제작량을 분리한다. UI-A/A+Balanced·ART-A/2D·시간순 기록은 우선 채택 권고이며 최종 UI/ART·그래프/표현 수위/음악·음향·제작 도구·계정/라이선스·실제 비용/시도 한도는 선정 전. S0~S4·실제 S3 생성 별도 승인과 실물/권리/사람/기기 인수 유지. 새 에셋/도구 구매/제품 구현 없음.

@@ -126,6 +126,8 @@ W의 기능 소유는 [257](257-r10-functional-ui-prd.md), 상세 표현은 [289
 
 [298 Game-Anything 검토](298-game-anything-development-harness-adoption-study.md). asset import/groundTruth/agent adapter/replay/coverage/UX 검증의 선택적 재사용 후보. 기존 120 단일 권위·actorView/typed request/receipt·save/replay 및 T01~10/X01~13 정본 유지. 내부 snapshot/hash·숨은 사실 policy/플레이어 공개 금지. 외부 reward/idle/rule schema/browser engine/모바일·GameHub 기준 도입 금지 권고. 별도 규칙 엔진·runtime 의존성·새 필수 gate 없음. #15/#13/#14/#12의 실제 선정/인수에 필요한 경우만 검증. 실제 도입 전.
 
+**후속 설계 감사:** [300 §30](300-first-release-scope-selection-proposal.md#30-전체-설계-정합성-감사와-남은-결정-장부)에서 실제 행동별 결과 분포·NPC/경제 정책·장기 시간/원천·마지막 경과의 지속 서비스 정산·반복 실행 및 기술 스택/저장/배포 선택을 핵심 미완으로 구분한다. §13~23의 선정안을 제품 실행으로 합치기 전에 정확 선택/판본·guard·권위 원천/시간·실제 결과 및 비누출을 같은 패키지에 결속한다. B01~05 사전 자료/선정과 P3 이후 T/B 인수는 동일 완료 조건이 아니다. 기존 JS Core는 회귀/도메인 재사용 후보이며 desktop runtime/엔진 선택 미완. 개발 재개 승인 아님.
+
 ## 8. 정리 결과 및 한계
 
 120과 223의 구조화 원본에서 14객체·8phase·9상태·6interface·15legacy 명령·13회귀·T01~10을 대조했다. 원본 [120 JSON](research-data/canonical-world-interface-contract-v0.1-2026-12-02.json) blob `b9bef684a7db906fa608d12571d5a4ae4d040837`, [223 JSON](research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json) blob `6f0ed4280c1f148f4161f2f7ff1041936bfc974c`. 실제 구현·native 재실행·데이터 권리·저장 내구성·사용자/실기기/LLM 성능은 미검증이다. 이전 연구/실험/기존 Core/CI는 보존한다.
