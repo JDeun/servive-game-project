@@ -440,12 +440,28 @@ D/E context에는 직접 실행 효과/독립 추첨률을 만들지 않는다. 
 | 데이터 | 값/단위/검수 |
 |---|---|
 | actor initial/profile | 기존 필요3축 + 수면200·온열0·건강1000 후보, 각 0~1000/온열 -1000~1000, 10080q/점. 실제 인물/episode·fit·지원/승인된 coefficient binding 필요 |
-| activity/effect profile | P1 기본1000점/일 및 활동별 q/분·임계/부호/상하한, P4 물5040q/mL·식량18000q/g·깨어 있는 휴식 -10080q/분. 실제 slice/시간/판본/원인 channel 한 번; legacy/H 동시 적용 금지 |
+| activity/effect profile | P1 기본1000점/일 및 활동별 q/분·임계/부호/상하한, P4 수분 공급5040q/mL-equivalent·에너지5040q/game kcal(선정 건조식만18000q/g)·깨어 있는 휴식 -10080q/분. §5.14의 lot별 효과/분할 계약 적용. 실제 slice/시간/판본/원인 channel 한 번; legacy/H 동시 적용 금지 |
 | burden/profile | 인물별 comfort/hard g, 현재 기능/피로/건강 계수 및 소지 트리/실제 support에서 파생. 가방 내용물 한도와 구별, actual fit/capacity/route 여전히 미선정 |
 | food quality/condition | 동일 lot의 Q q와 포장/보관별 정산 cursor·구간/판본, 별도 위해/보류/평가·실제 잔량/원천, 관측/지식. 실제 초기 Q/적격 여부는 명시 결속 |
 | long budget overlay | §25에서 초기 H +42병/+14팩 수정 후보, 초기 총294병/140팩, 외부4×168/84 기존 계획. 기존 소형 41원천/42몸체 유지. 별도 storage/권리·실제 source/배치 생성/공급 인수/수량은 미승인 |
 
 scale·단위의 정수 exact 계산과 3축 초기값 참조를 보존한다. profile/version을 RunBinding에 고정할 후보이며 save restore·UI read·지도 이동으로 초기화하지 않는다. 원천8개/51개 사건·S2/actual null 등 기존 승인 경계는 보존하고 필요한 배경 기상/위해·NPC/전력/위생·시간 및 실제 개인별 유효 경로를 결속한 뒤 실제 입장한다. 새 source/lot/instance/실행 플래그를 설정하지 않는다.
+
+### 5.14 섭취 구성과 잔량·효과 계보
+
+[290 §22](290-current-technical-design-specification.md#22-칼로리수분-기반-공통-부분-섭취-계약)과 [300 §28](300-first-release-scope-selection-proposal.md#28-음식음료의-칼로리수분-및-부분-섭취-정렬)의 공통 섭취 프로필은 기존 Actor.needs/ItemProfile/Lot/ResourceLedger/ActionDefinition/Job/CommitJournal의 책임을 연결하는 **미승인 논리 확장 선정안**이다. 기존 33객체/289필드와 443정의·원본 profile/operation 처분을 수정하지 않는다. 아래의 개념 필드는 실제 필요한 schema binding/판본 승인 전 물리 DB나 기존 JSON 정본에 추가하지 않는다.
+
+| 소유/참조 | 필요한 의미 |
+|---|---|
+| ItemProfile / 정확 configuration | 물리 quantity unit(g/mL), nominal amount, 별도 작성 content mass/volume basis, 실제 준비/섭취 mode·시간/한도, kcal와 hydration-equivalent의 전체 구성값·근거/판본, 저장/개봉/위해/품질 관련 profile ref |
+| Lot / ResourceLedger | 실제 현재 양/원천·owner/placement·품질/포장/보류·revision과 두 효과의 원천 lineage/정수 q 할당 구간. 양/효과 잠재량/실제 소비/이전/손실의 보존. 잠재량은 물리 stock에 중복 계상하지 않음 |
+| Actor.needs | 기존 waterNeed 및 mealNeed의 의미(에너지 필요)와 단일 fixed-point 프로필. 새 독립 hunger/calorie meter 없음. 실제 applied delta와 원인 channel 구별 |
+| ActionDefinition / Job | 정확 lot·요청 양/unit·현재 조리/적격/참가/권리, stage slice·진행/중단/재개 및 outcome. 두 채널의 효과는 한 요청/구간에서 원자 적용 |
+| CommitJournal / own receipt / Knowledge | 실제 consumed amount·source fragment·잠재 kcal/수분 q·실제 적용량·포화/남은 양·개봉/시간·중단 이유의 허용 projection. 미래/미관측 원인·영양표 미확인 구분 |
+
+기존 선택된 생수/건조식은 500mL·500mL-equivalent·0 game kcal / 280g·0mL-equivalent·1000 game kcal. 기존 750mL 병은 **용기일 뿐**이며 실제 적재 lot의 효과를 따른다. 이전/보관/준비/기부의 양 및 효과 구간을 보존하되 섭취 전 actor needs 감소는0이다. 용기 명목 용량/포장 질량과 실제 가식 내용물/효과의 구분. 동일 원천 균질 lot의 정수 q 배분은 §22의 누적 구간식으로 보존한다. split/transfer/재개/저장으로 나머지 초기화 금지; 품질이 변하거나 소비된 동일 개체가 재등장하지 않음. 미작성 실제 효과 profile과 인물에게 알려지지 않은 영양/위해는 다르다. 실행 필수 profile이 null이면 admission 금지, 사용자에게 정보가 없는 경우 허용 projection은 unknown. 승인된 위험 감수 섭취/혼합/처리·영양소 등의 기능은 별도 검토.
+
+현재 원본 식음료 관련 template 23개(4 water-pack/16 food-pack/3 food-bundle)의 지원 처분은 [300 §28](300-first-release-scope-selection-proposal.md#28-음식음료의-칼로리수분-및-부분-섭취-정렬)에 정렬했다. 기존 22구성 및 작은 41원천/42몸체와 장기 수량 예산 유지. 탄산음료/커피/주스 등 별도 정확 음료 정의의 공백은 #17에서 실제 선택된 역할·구성/질량·용량·섭취/효과/품질·표현/출처를 검토할 항목으로 남긴다. 기존 생수 ID를 음료로 바꾸거나 임의 등록하지 않는다. 준비·조리·특수 식단/영유아 효과도 자동 채택하지 않는다. 실제 배정/권리/입장 및 제품/실제 출처·임상/식품 안전값 검증 아님.
 
 ## 6. 행동·상태·결과·UI 연계
 
