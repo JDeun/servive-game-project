@@ -325,3 +325,7 @@ OSM 기본 원천 채택에 따라 실제 지리에서 필요한 입력과 작�
 진단 artifact16057592423의 ZIP1357bytes는 GitHub digest와 일치했고 내부 JSON2130bytes를 로그와 대조했다. 정확 JSON은 [진단 결과](../experiments/u228-source-connectivity-diagnostic-result.json)로 보존했다(SHA256 `3f286a6698aa3a363b2c01cf73c744d870310bb95eb3b2077cfaea6dca3178fb`). 이것은 지리 원본이나 source object artifact가 아니다. 상세 관측/검증은 [자원·준비 입력](research-data/first-integration-resource-and-preparation-inputs-v0.1-2026-12-07.json)의 `geographyDiagnostic`에서 참조한다.
 
 이번에는 전체 다운로드를 추가 실행하지 않았다. 같은 조건의 자동 재시도나 원천 판본 교체로 넘어가지 않으며 실제 원본 bytes/hash·H/C/M/G/R 장소/접근·region package는 미확보다. OSM 기본 원천 선정과 필요한 보완만 사용한다는 사용자 결정은 유지한다.
+
+## 13. RC2 제한 bbox 원천 취득 확인 (2026-12-08)
+
+[RC2](research-data/current-selected-static-design-package-v0.1-2026-12-08.json) geo.alternateAttempt. 기존 전국 PBF GET2/HEAD1 재시도 대신 동일 작업 bbox의 공식 OSM API map GET 1회를 시도했다. curl6, Could not resolve host: api.openstreetmap.org, bytes0/SHA256 null/실제 객체·패키지 없음. 이전 Geofabrik pin을 변경하지 않았으며 성공한 경우에도 새 snapshot 후보로 검수해야 한다. [OSM copyright](https://www.openstreetmap.org/copyright)·[OSMF 고지](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)·[파생 DB 지침](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline)에 따라 지도 데이터와 가상 상태를 분리하고 지도/라이선스 고지 및 적용되는 파생 DB 제공 의무 검수. 실제 파일과 권리/경계/객체/관계 검수 미완. #9/G06/B01/02 blocked 유지.

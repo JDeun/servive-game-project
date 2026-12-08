@@ -1,0 +1,2947 @@
+{
+  "schemaVersion": "0.1",
+  "id": "DESIGN-STATIC-RC2",
+  "basisCommit": "ce5bc116009deae8d7afd955b8d94aa869c867e0",
+  "status": "materialized_authoring_values_for_review_not_run_admission",
+  "approved": false,
+  "staticProductPackageFrozen": false,
+  "executionAllowed": false,
+  "productionAuthorized": false,
+  "U21": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/current-design-freeze-candidate-v0.1-2026-12-08.json",
+      "blob": "f63b6eb4b0829c88564ac0e2d151e686f9152051",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/current-world-admission-selection-v0.1-2026-12-08.json",
+      "blob": "dba2b226dca3a98165469eb930715eed556be922",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/current-content-selection-overlay-v0.1-2026-12-08.json",
+      "blob": "d3a4244cbed77983e98e2edf923daa474f616f6d",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/household-food-preparation-selection-v0.1-2026-12-08.json",
+      "blob": "8179bcbe7384ccdba19cf6f4277154bba373f38a",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json",
+      "blob": "45a1dadde02b812dc4c0909107634a79c8ba3297",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/first-integration-authored-inputs-v0.1-2026-12-07.json",
+      "blob": "8d14a0e574174cba66a5d42fcc17d6aeae89d2bc",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json",
+      "blob": "6dc3423cc95da41f474b381c736b92b3eecc9ee6",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/research-data/u229-minimum-environment-and-scenario-scope-v0.1-2026-12-04.json",
+      "blob": "3f5102b072f073e94f55682095859233da7a7be2",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/291-current-data-specification.md",
+      "blob": "fd48d8a6ccae5f95da0259ba3f01286c04d49a19",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/290-current-technical-design-specification.md",
+      "blob": "f6cedad014f6074ad440577f5b37b3eee4ca886e",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/300-first-release-scope-selection-proposal.md",
+      "blob": "ab44efd659bce528f9f4b4814ee5f2f88768b510",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/00-current-project-baseline.md",
+      "blob": "906d92c8ea8b382aef3b89247c598b01b6d1cbd2",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "README.md",
+      "blob": "aef3167be6c30716162e663f99862c6aa773ab74",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    },
+    {
+      "path": "docs/221-geographic-quality-and-region-package-scope-study.md",
+      "blob": "f1097d635f3a3b1bebd42c45e041c79390f0cd6a",
+      "ref": "ce5bc116009deae8d7afd955b8d94aa869c867e0"
+    }
+  ],
+  "scope": {
+    "firstIntegration": "20 I purposes, 16 required configurations plus optional preparation",
+    "firstRelease": "6 R purposes and 19 extension candidates",
+    "held": "10 separate conditional configurations not activated",
+    "canonicalCount": 443,
+    "beverage": "explicitly deferred from first integration; two-key proposal retained; release support requires registration"
+  },
+  "scenario": {
+    "id": "WAR-KR-01",
+    "version": "0.2-timed-research-draft",
+    "durationMinutes": 80640,
+    "anchors": [
+      {
+        "id": "W01",
+        "relativeMinute": 0,
+        "fact": "가상 한반도 무력 분쟁이 전쟁 상태로 전환된다. 조직적인 무력 충돌이 시작된다.",
+        "sets": {
+          "conflict": "active"
+        },
+        "publiclyKnownAutomatically": false
+      },
+      {
+        "id": "W02",
+        "relativeMinute": 360,
+        "fact": "중앙의 국가 비상대응 체제가 공식적으로 시행된다. 지역별 실제 집행은 별도다.",
+        "sets": {
+          "nationalPolicy": "emergency"
+        },
+        "publiclyKnownAutomatically": false
+      },
+      {
+        "id": "W03",
+        "relativeMinute": 10080,
+        "fact": "단기 비상대응에서 지속적인 비상행정으로 국가 대응 방침이 전환된다.",
+        "sets": {
+          "nationalPolicy": "sustained_emergency"
+        },
+        "publiclyKnownAutomatically": false
+      },
+      {
+        "id": "W04",
+        "relativeMinute": 20160,
+        "fact": "국가 차원의 민간 생활지원·구호 및 피란민 지원 조정 방침이 공표된다. 도착·수령은 보장하지 않는다.",
+        "sets": {
+          "supportFramework": "announced"
+        },
+        "publiclyKnownAutomatically": false
+      },
+      {
+        "id": "W05",
+        "relativeMinute": 76320,
+        "fact": "분쟁 당사자의 조직적 무력 충돌 종료 합의가 공식 발표된다. 아직 효력이 발생하지 않았다.",
+        "sets": {
+          "terminationAgreement": "announced"
+        },
+        "publiclyKnownAutomatically": false
+      },
+      {
+        "id": "W06",
+        "relativeMinute": 80640,
+        "fact": "합의 효력이 발생하여 조직적인 전쟁이 종료되고 국가 차원의 복구 전환이 개시된다. 잔류 피해와 개별 생활은 계속된다.",
+        "sets": {
+          "conflict": "ended",
+          "terminationAgreement": "effective",
+          "nationalPolicy": "recovery_transition"
+        },
+        "publiclyKnownAutomatically": false
+      }
+    ],
+    "calendar": {
+      "start": {
+        "era": "가상",
+        "year": 1,
+        "month": 11,
+        "day": 30,
+        "hour": 18,
+        "minute": 0
+      },
+      "offset": "+09:00",
+      "seasonMap": {
+        "spring": [
+          3,
+          4,
+          5
+        ],
+        "summer": [
+          6,
+          7,
+          8
+        ],
+        "autumn": [
+          9,
+          10,
+          11
+        ],
+        "winter": [
+          12,
+          1,
+          2
+        ]
+      },
+      "firstBoundary": {
+        "relativeMinute": 360,
+        "civil": "가상 1년 12월 1일 00:00 +09:00",
+        "coincidentAnchor": "W02",
+        "from": "SEASON-AUT",
+        "to": "SEASON-WIN"
+      }
+    },
+    "knownInitially": [
+      "W01"
+    ],
+    "publicGoal": "전쟁이 끝날 때까지 생존",
+    "deadlineVisible": false,
+    "terminal": {
+      "success": [
+        "SURVIVED",
+        "SURVIVED_IN_TRANSIT"
+      ],
+      "failure": [
+        "DEAD",
+        "ABANDONED"
+      ],
+      "evacuationEnabled": false,
+      "deathPrecedesCompletion": true,
+      "appCloseIsNotTerminal": true
+    },
+    "localFixture": {
+      "zeroOverlay": "FI-LOCAL-ZERO-01",
+      "comparisonRows": [
+        {
+          "id": "FI-E01",
+          "definitionId": "SVC.power_interruption",
+          "relativeMinute": 360,
+          "targetRole": "H에 연결할 외부 전력 공급 기능 하나",
+          "actualTarget": null,
+          "actualSource": null
+        },
+        {
+          "id": "FI-E02",
+          "definitionId": "PHY.passage_blocked",
+          "relativeMinute": 720,
+          "targetRole": "G 접근에 사용하는 선정 보행 구간 하나",
+          "actualTarget": null,
+          "actualSource": null
+        },
+        {
+          "id": "FI-E03",
+          "definitionId": "REC.restriction_release",
+          "relativeMinute": 1440,
+          "targetRole": "FI-E02와 같은 실제 구간·정확 제한 episode",
+          "actualTarget": null,
+          "actualSource": null
+        }
+      ],
+      "actualEventRateSelected": false
+    },
+    "approved": false
+  },
+  "survival": {
+    "id": "FI-SURVIVAL-A",
+    "pointScaleQ": 10080,
+    "intakeQPerGameKcal": 5040,
+    "intakeQPerHydrationMl": 5040,
+    "initial": {
+      "P": [
+        400,
+        420,
+        300,
+        200,
+        0,
+        1000
+      ],
+      "NA": [
+        500,
+        280,
+        400,
+        200,
+        0,
+        1000
+      ],
+      "NB": [
+        300,
+        560,
+        200,
+        200,
+        0,
+        1000
+      ]
+    },
+    "initialOrder": [
+      "water",
+      "energy",
+      "fatigue",
+      "sleep",
+      "thermal",
+      "health"
+    ],
+    "baseNeedQPerMinute": 7000,
+    "activityPerHour": {
+      "quiet": [
+        0,
+        0,
+        20
+      ],
+      "walkComfort": [
+        20,
+        10,
+        50
+      ],
+      "walkBurdened": [
+        20,
+        10,
+        70
+      ],
+      "work": [
+        10,
+        5,
+        35
+      ],
+      "rest": [
+        0,
+        0,
+        0
+      ],
+      "sleep": [
+        0,
+        0,
+        -50
+      ]
+    },
+    "activityOrder": [
+      "waterExtra",
+      "energyExtra",
+      "fatigue"
+    ],
+    "restEffectPerActualMinute": -1,
+    "sleepNeedPerHourAwake": 25,
+    "sleepNeedPerHourSleep": -50,
+    "awakeFatigueExtra": {
+      "thresholdSleepNeed": 800,
+      "pointsPerHour": 15
+    },
+    "hotWaterExtraPerHour": 20,
+    "thermal": {
+      "band": [
+        -2,
+        -1,
+        0,
+        1,
+        2
+      ],
+      "target": [
+        -800,
+        -400,
+        0,
+        400,
+        800
+      ],
+      "maxApproachPerHour": [
+        60,
+        30,
+        80,
+        30,
+        60
+      ],
+      "eligibleDryEnsembleSteps": 1,
+      "eligibleUsedBeddingSteps": 1
+    },
+    "healthLossPerHour": {
+      "waterNeedAtLeast800": 40,
+      "energyNeedAtLeast900": 10,
+      "absThermalAtLeast600": 25
+    },
+    "eligibleSleepHealPerHour": 10,
+    "eligibleSleepConditions": {
+      "waterAndEnergyMax": 500,
+      "absThermalMax": 200,
+      "noBlockingEpisode": true,
+      "noCurrentDamage": true
+    },
+    "carry": {
+      "P": [
+        6500,
+        10000
+      ],
+      "NA": [
+        6000,
+        9000
+      ],
+      "NB": [
+        7500,
+        11000
+      ],
+      "order": "comfort/hard g",
+      "fatigueAtLeast700": 0.8,
+      "healthAtMost500": 0.7,
+      "combine": "min; floor grams",
+      "burdenedProgress": [
+        3,
+        4
+      ],
+      "bagStructuralLimitSeparate": true
+    },
+    "npc": {
+      "waterNeedAtLeast": 250,
+      "waterMaxMl": 500,
+      "energyNeedAtLeast": 500,
+      "foodMaxG": 280,
+      "sleepNeedAtLeast": 500,
+      "fatigueAtLeast": 600,
+      "priorityTie": [
+        "water",
+        "energy",
+        "sleep",
+        "fatigue"
+      ],
+      "waitMaxMin": 10,
+      "proposalValidityMin": 30
+    },
+    "prep": {
+      "budgetP": 4,
+      "waterPriceP": 2,
+      "waterMax": 2,
+      "bottlePriceP": 2,
+      "bottleMax": 1,
+      "bottleInitiallyEmpty": true,
+      "bottleRequiresFirstSuccess": true,
+      "noPurchaseValid": true
+    },
+    "search": {
+      "normal": [
+        70,
+        20,
+        10
+      ],
+      "limited": [
+        35,
+        25,
+        40
+      ],
+      "outcomes": [
+        "confirmed",
+        "clue",
+        "not_found"
+      ]
+    },
+    "conflict": {
+      "neutral": [
+        45,
+        25,
+        15,
+        10,
+        5
+      ],
+      "disadvantaged": [
+        25,
+        35,
+        15,
+        15,
+        10
+      ],
+      "advantaged": [
+        65,
+        15,
+        10,
+        8,
+        2
+      ],
+      "outcomes": [
+        "succeed_no_cost",
+        "fail_no_cost",
+        "succeed_cost",
+        "fail_cost",
+        "self_interrupt"
+      ],
+      "requiresAuthoredRecipe": true,
+      "enabled": false
+    },
+    "quota": {
+      "waterBottlesPer24h": 5,
+      "foodPacksPer24h": 3,
+      "exceptionWaterBottles": 6,
+      "exceptionRequiresActualDecision": true,
+      "providerUnitsPerMinute": 1,
+      "allocationPerBatchPerPerson": [
+        56,
+        28
+      ],
+      "actualServiceRequired": true,
+      "noAutomaticRefill": true
+    },
+    "time": {
+      "minUnit": "integer game minute",
+      "planMaxMin": 60,
+      "sleepMaxMin": 720,
+      "restMaxMin": 30,
+      "restAndSleepEntryMin": 1,
+      "readKnownRecordViewMin": 0,
+      "actualRecordReadingMin": 2
+    },
+    "source": "290 §§21–22,24–30; 300 §§29,31–37; no hygiene legacy",
+    "approved": false
+  },
+  "environment": {
+    "status": "authored_synthetic_fixture_not_actual_climate",
+    "axes": [
+      "temperature",
+      "precipitation",
+      "wind",
+      "humidity",
+      "sky",
+      "daylight"
+    ],
+    "localAxes": [
+      "ground",
+      "shelter",
+      "light",
+      "item_actor_service"
+    ],
+    "seasons": [
+      {
+        "id": "spring",
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "actualProfile": null
+      },
+      {
+        "id": "summer",
+        "months": [
+          6,
+          7,
+          8
+        ],
+        "actualProfile": null
+      },
+      {
+        "id": "autumn",
+        "months": [
+          9,
+          10,
+          11
+        ],
+        "actualProfile": null
+      },
+      {
+        "id": "winter",
+        "months": [
+          12,
+          1,
+          2
+        ],
+        "actualProfile": null
+      }
+    ],
+    "fixture": {
+      "intervals": [
+        {
+          "start": 0,
+          "end": 360,
+          "outdoorTemperatureBand": 0,
+          "precipitation": "none",
+          "wind": "low",
+          "humidity": "normal",
+          "sky": "cloudy"
+        },
+        {
+          "start": 360,
+          "end": 80640,
+          "outdoorTemperatureBand": -1,
+          "precipitation": "none",
+          "wind": "low",
+          "humidity": "normal",
+          "sky": "cloudy"
+        }
+      ],
+      "daylight": {
+        "day": [
+          480,
+          1020
+        ],
+        "twilight": [
+          [
+            420,
+            480
+          ],
+          [
+            1020,
+            1080
+          ]
+        ],
+        "night": "remaining minutes of fictional day"
+      },
+      "localExample": {
+        "ground": {
+          "wetness": "dry",
+          "snow": "none",
+          "ice": false,
+          "mud": false
+        },
+        "shelter": {
+          "interiorBand": 0,
+          "waterIngress": false,
+          "heating": "not_required_in_synthetic_reference"
+        },
+        "light": {
+          "outdoor": "from fixture daylight and sky",
+          "indoor": "authored ambient/device observation only"
+        }
+      },
+      "meaning": "new authored game test defaults; not actual solar/weather/region; no inferred stock/power/contamination/health; not final seasonal profiles"
+    },
+    "approved": false
+  },
+  "actions": [
+    {
+      "sourceIndex": 0,
+      "purpose": "대기",
+      "scope": "I",
+      "inputAndTime": "1~60분·현재 위치",
+      "guard": "참가 가능",
+      "effect": "quiet; 실제 경과, P3 중단",
+      "resolution": "상태",
+      "source": "300 §31.1 row 1",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 1,
+      "purpose": "현장 수색",
+      "scope": "I",
+      "inputAndTime": "장소/범위·5분",
+      "guard": "실제 접근/조사 적격",
+      "effect": "work; 실제 미확인 대상 관측/단서/미발견",
+      "resolution": "S",
+      "source": "300 §31.1 row 2",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 2,
+      "purpose": "보행",
+      "scope": "I",
+      "inputAndTime": "알려진 edge/목적지·실제 진척",
+      "guard": "통행·현재 기능/부담",
+      "effect": "walk; §21 진척과 중단 위치",
+      "resolution": "상태",
+      "source": "300 §31.1 row 3",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 3,
+      "purpose": "출입/회항",
+      "scope": "I",
+      "inputAndTime": "입구/현재 edge 방향·출입1분/회항 실제 진척",
+      "guard": "물리 접근·사회 권리 독립",
+      "effect": "출입 quiet/회항 walk; 실제 위치·중립 실패",
+      "resolution": "상태",
+      "source": "300 §31.1 row 4",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 4,
+      "purpose": "회수/보관/수납",
+      "scope": "I",
+      "inputAndTime": "개체·목적지·1분/개체",
+      "guard": "접근/권리·용량/형태/부담",
+      "effect": "work; parent/위치 변경, 통상 개폐 포함",
+      "resolution": "확정",
+      "source": "300 §31.1 row 5",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 5,
+      "purpose": "내려놓기/남기기",
+      "scope": "I",
+      "inputAndTime": "개체·장소·1분/개체",
+      "guard": "실제 소지·받는 공간",
+      "effect": "work; 위치/점유, 권리 포기 별도",
+      "resolution": "확정",
+      "source": "300 §31.1 row 6",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 6,
+      "purpose": "착용/벗기",
+      "scope": "I",
+      "inputAndTime": "의복/가방·슬롯·1분/개체",
+      "guard": "fit/layer·목적지/부담",
+      "effect": "work; 실제 착용 관계/보호 조건",
+      "resolution": "확정",
+      "source": "300 §31.1 row 7",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 7,
+      "purpose": "음료 섭취",
+      "scope": "I",
+      "inputAndTime": "정확 lot·mL·최대100mL/분(선정 물)",
+      "guard": "접근/권리·실제량·품질 적격",
+      "effect": "quiet; 실제 slice, 두 잠재량·잔량/용기 §22",
+      "resolution": "확정",
+      "source": "300 §31.1 row 8",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 8,
+      "purpose": "음식 섭취",
+      "scope": "I",
+      "inputAndTime": "정확 lot·g·최대70g/분(선정 식량)",
+      "guard": "접근/권리·실제량·품질 적격",
+      "effect": "quiet; 실제 slice, 두 잠재량·개봉 §22",
+      "resolution": "확정",
+      "source": "300 §31.1 row 9",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 9,
+      "purpose": "물 옮기기",
+      "scope": "I",
+      "inputAndTime": "호환 용기/lot·mL·최대100mL/분 후보",
+      "guard": "실제 원천/권리/목적지 잔용량",
+      "effect": "work; 정확 양/lineage 이동, 섭취0",
+      "resolution": "확정",
+      "source": "300 §31.1 row 10",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 10,
+      "purpose": "휴식",
+      "scope": "I",
+      "inputAndTime": "자리/침구·1~30분+진입1분",
+      "guard": "자리 점유/권한·환경/참가",
+      "effect": "진입 quiet, 실제 rest -1피로/분, 수면효과0",
+      "resolution": "상태",
+      "source": "300 §31.1 row 11",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 11,
+      "purpose": "수면",
+      "scope": "I",
+      "inputAndTime": "자리/침구·1~720분+진입1분",
+      "guard": "실제 자리/사용·수면 적격",
+      "effect": "실제 sleep §21 회복, 세계 진행·각성",
+      "resolution": "상태",
+      "source": "300 §31.1 row 12",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 12,
+      "purpose": "조명 on/off",
+      "scope": "I",
+      "inputAndTime": "정확 장비·전환1분",
+      "guard": "기기/호환 전지·사용권",
+      "effect": "quiet; 다음 구간부터 출력 1quanta/분",
+      "resolution": "상태",
+      "source": "300 §31.1 row 13",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 13,
+      "purpose": "수신기/청취 on/off",
+      "scope": "I",
+      "inputAndTime": "정확 기기/채널·1~60분·전환1분",
+      "guard": "전원/기능·청취 조건",
+      "effect": "quiet; 실제 출력2quanta/분, 겹친 시각의 개인 수신",
+      "resolution": "상태",
+      "source": "300 §31.1 row 14",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 14,
+      "purpose": "전지 교체",
+      "scope": "I",
+      "inputAndTime": "기기/호환 전지·2분",
+      "guard": "off·접근/권리·호환/공간",
+      "effect": "work; 원천 교체·잔량/기존 전지 보존",
+      "resolution": "확정",
+      "source": "300 §31.1 row 15",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 15,
+      "purpose": "기록 읽기",
+      "scope": "I",
+      "inputAndTime": "실제 매체/범위·2분(기존 관측 조회0)",
+      "guard": "접근/읽을 수 있는 상태",
+      "effect": "quiet; 실제 관측/출처, 진실/믿음 아님",
+      "resolution": "상태",
+      "source": "300 §31.1 row 16",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 18,
+      "purpose": "접촉 발화/정보 교환",
+      "scope": "I",
+      "inputAndTime": "상대/284 의도·슬롯·발화1분",
+      "guard": "직접 접촉/참가·실제 전달",
+      "effect": "quiet; 요청/제안/응답/정정, 물리 이전0",
+      "resolution": "사회",
+      "source": "300 §31.1 row 19",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 19,
+      "purpose": "자발적 인계/수령",
+      "scope": "I",
+      "inputAndTime": "참가자·개체/lot/양·목적지·1분/단위",
+      "guard": "동일 장소·양쪽 동의/권리/참가·용량",
+      "effect": "work; 실제 양/소유/배치, 도움의 사실",
+      "resolution": "확정",
+      "source": "300 §31.1 row 20",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 20,
+      "purpose": "시설 지원/배급 수령",
+      "scope": "I",
+      "inputAndTime": "service/요청량/수령지·1분/단위",
+      "guard": "실제 운영/위임/자격/재고/용량",
+      "effect": "quiet; 유한 source→수령자, 제공자 1건/분",
+      "resolution": "확정",
+      "source": "300 §31.1 row 21",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 21,
+      "purpose": "물물교환 이행",
+      "scope": "R",
+      "inputAndTime": "양쪽 수락한 조건·3분/거래",
+      "guard": "양쪽 참가/동의/권리/원천·순배치",
+      "effect": "work; 마지막 분 양방향 원자 이전 또는 모두0",
+      "resolution": "확정",
+      "source": "300 §31.1 row 22",
+      "status": "release_extension_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 22,
+      "purpose": "비임상 도움/휴식 보조",
+      "scope": "R",
+      "inputAndTime": "대상/자리/물품·3분",
+      "guard": "양쪽 참가/동의·실제 기능/자리",
+      "effect": "work; 실제 도움 사실, 휴식/섭취 별도",
+      "resolution": "상태",
+      "source": "300 §31.1 row 23",
+      "status": "release_extension_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 23,
+      "purpose": "동행 이동",
+      "scope": "R",
+      "inputAndTime": "수락한 동행·각자 경로/진척",
+      "guard": "동의·각자 기능/접근, 이탈 허용",
+      "effect": "각자 walk; 실제 이동/이탈, 자동 물자공유0",
+      "resolution": "상태",
+      "source": "300 §31.1 row 24",
+      "status": "release_extension_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 24,
+      "purpose": "비동의 취득 시도",
+      "scope": "R",
+      "inputAndTime": "현재 접촉/알려진 대상·3분",
+      "guard": "선정 갈등 맥락·실제 접근/참가",
+      "effect": "work; C 결합 결과, 실제 이전만",
+      "resolution": "C",
+      "source": "300 §31.1 row 25",
+      "status": "release_extension_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 25,
+      "purpose": "저항",
+      "scope": "R",
+      "inputAndTime": "현재 갈등/자기 응답·3분",
+      "guard": "현재 갈등·참가",
+      "effect": "work; C 결합 결과·실제 대가",
+      "resolution": "C",
+      "source": "300 §31.1 row 26",
+      "status": "release_extension_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 26,
+      "purpose": "접촉 철수 시도",
+      "scope": "R",
+      "inputAndTime": "접촉/출구·3분",
+      "guard": "실제 참가·물리 접근",
+      "effect": "work; C 결합 결과, 이동/종료 구별",
+      "resolution": "C",
+      "source": "300 §31.1 row 27",
+      "status": "release_extension_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    },
+    {
+      "sourceIndex": 27,
+      "purpose": "명시 계획/반복",
+      "scope": "I",
+      "inputAndTime": "허용 목적·최대60분 묶음, 초안0",
+      "guard": "명시 범위·새 관측/중단 조건",
+      "effect": "하위 실제 구간만; 메뉴/조회/취소0",
+      "resolution": "합성",
+      "source": "300 §31.1 row 28",
+      "status": "integration_candidate",
+      "approved": false,
+      "actualHandler": null,
+      "enabled": false
+    }
+  ],
+  "configurations": [
+    {
+      "key": "item_variant/bottled-water.500ml",
+      "configurationId": "U209.configuration.water-pack-500ml.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/0"
+      },
+      "worldPointer": "/configurationDisposition/0",
+      "values": {
+        "bodyMassG": 20,
+        "capacityMl": 500,
+        "contentKind": "fictional_water_A",
+        "contentMassPerMl": 1,
+        "grid": [
+          1,
+          2
+        ],
+        "nominalContentMl": 500
+      },
+      "overrides": {
+        "gameKcal": 0,
+        "hydrationMl": 500,
+        "energyBudgetQ": 0,
+        "hydrationBudgetQ": 2520000,
+        "consumeMaxMlPerMinute": 100,
+        "transferMaxMlPerMinute": 100,
+        "closure": "ordinary opening absorbed; water time alone never creates contamination"
+      },
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/ready-food.dry-ration",
+      "configurationId": "U231.ration.A.v1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/1"
+      },
+      "worldPointer": "/configurationDisposition/1",
+      "values": {
+        "bodyMassG": 20,
+        "contentKind": "fictional_food_lot",
+        "grid": [
+          1,
+          1
+        ],
+        "nominalContentG": 280
+      },
+      "overrides": {
+        "gameKcal": 1000,
+        "hydrationMl": 0,
+        "energyBudgetQ": 5040000,
+        "hydrationBudgetQ": 0,
+        "consumeMaxGPerMinute": 70,
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 20
+        }
+      },
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/bedding.blanket",
+      "configurationId": "U231.blanket.A.v1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/2"
+      },
+      "worldPointer": "/configurationDisposition/2",
+      "values": {
+        "bodyMassG": 600,
+        "grid": [
+          2,
+          2
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/receiver.radio",
+      "configurationId": "U231.receiver-A.v1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/3"
+      },
+      "worldPointer": "/configurationDisposition/3",
+      "values": {
+        "bodyMassG": 250,
+        "grid": [
+          2,
+          1
+        ],
+        "mode": {
+          "capacityQuanta": 120,
+          "costQuantaPerMinute": 2,
+          "id": "U214-receiver-A",
+          "quantity": {
+            "quantaPerUnit": 30,
+            "resource": "electric_A",
+            "unit": "abstract_portable_energy_unit",
+            "version": 1
+          },
+          "source": {
+            "key": "u214",
+            "pointer": "/contracts/power/newModes/1"
+          }
+        },
+        "slot": {
+          "count": 1,
+          "required": "battery.a"
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/light.flashlight",
+      "configurationId": "U209-energy-config.one-a-cell-flashlight",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/4"
+      },
+      "worldPointer": "/configurationDisposition/4",
+      "values": {
+        "bodyMassG": 200,
+        "grid": [
+          1,
+          2
+        ],
+        "mode": {
+          "capacityQuanta": 120,
+          "costQuantaPerMinute": 1,
+          "id": "U212.lamp",
+          "quantity": {
+            "quantaPerUnit": 30,
+            "resource": "electric_A",
+            "unit": "abstract_portable_energy_unit",
+            "version": 1
+          },
+          "source": {
+            "key": "u212",
+            "pointer": "/energy/modes/lamp"
+          }
+        },
+        "slot": {
+          "count": 1,
+          "required": "battery.a"
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/accessory.gloves",
+      "configurationId": "U231.gloves.A.v1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/5"
+      },
+      "worldPointer": "/configurationDisposition/5",
+      "values": {
+        "bodyMassG": 100,
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/bedding.mat",
+      "configurationId": "U231.mat.A.v1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/6"
+      },
+      "worldPointer": "/configurationDisposition/6",
+      "values": {
+        "bodyMassG": 800,
+        "grid": [
+          2,
+          3
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/carry-bag.daypack",
+      "configurationId": "U231.daypack.A.v1",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/8"
+      },
+      "worldPointer": "/configurationDisposition/8",
+      "values": {
+        "bodyMassG": 650,
+        "grid": [
+          2,
+          3
+        ],
+        "internalGrid": [
+          6,
+          4
+        ],
+        "contentsLimitG": 8000
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/battery.a",
+      "configurationId": "U209-energy-config.replaceable-a",
+      "admission": "integration_support",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/9"
+      },
+      "worldPointer": "/configurationDisposition/9",
+      "values": {
+        "bodyMassG": 30,
+        "grid": [
+          1,
+          1
+        ],
+        "capacityQuanta": 120,
+        "chargeable": false,
+        "quantity": {
+          "quantaPerUnit": 30,
+          "resource": "electric_A",
+          "unit": "abstract_portable_energy_unit",
+          "version": 1
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/water-container.bottle",
+      "configurationId": "U209.configuration.reusable-water-bottle-750ml.v0.1",
+      "admission": "optional_preparation",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/10"
+      },
+      "worldPointer": "/configurationDisposition/10",
+      "values": {
+        "bodyMassG": 100,
+        "capacityMl": 750,
+        "contentKind": "fictional_water_A",
+        "contentMassPerMl": 1,
+        "grid": [
+          1,
+          2
+        ],
+        "nominalContentMl": 0
+      },
+      "overrides": {
+        "nominalContentMl": 0,
+        "transferMaxMlPerMinute": 100,
+        "consumeMaxMlPerMinute": 100,
+        "prepPriceP": 2,
+        "maxPurchase": 1,
+        "requiresApprovedFirstSuccessClaim": true
+      },
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/top.casual",
+      "configurationId": "FI-SUPPORT-CFG-TOP-CASUAL-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/0"
+      },
+      "worldPointer": "/configurationDisposition/13",
+      "values": {
+        "massG": 200,
+        "grid": [
+          2,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": "wear_slot_and_size_compatibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/trousers.casual",
+      "configurationId": "FI-SUPPORT-CFG-TROUSERS-CASUAL-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/1"
+      },
+      "worldPointer": "/configurationDisposition/14",
+      "values": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "legs",
+        "layer": "base",
+        "thermalClass": "medium",
+        "weatherCover": "none",
+        "fitClass": "wear_slot_and_size_compatibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/shoes.casual",
+      "configurationId": "FI-SUPPORT-CFG-SHOES-CASUAL-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/2"
+      },
+      "worldPointer": "/configurationDisposition/15",
+      "values": {
+        "massG": 650,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "pair",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "feet",
+        "layer": "footwear",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": "wear_slot_and_size_compatibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/accessory.socks",
+      "configurationId": "FI-SUPPORT-CFG-SOCKS-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/3"
+      },
+      "worldPointer": "/configurationDisposition/16",
+      "values": {
+        "massG": 60,
+        "grid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "feet",
+        "layer": "base",
+        "thermalClass": "low",
+        "weatherCover": "none",
+        "fitClass": "wear_slot_and_size_compatibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/midlayer.fleece",
+      "configurationId": "FI-SUPPORT-CFG-FLEECE-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/4"
+      },
+      "worldPointer": "/configurationDisposition/17",
+      "values": {
+        "massG": 400,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "mid",
+        "thermalClass": "high",
+        "weatherCover": "none",
+        "fitClass": "wear_slot_and_size_compatibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/outerwear.rain",
+      "configurationId": "FI-SUPPORT-CFG-RAIN-OUTER-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/5"
+      },
+      "worldPointer": "/configurationDisposition/18",
+      "values": {
+        "massG": 300,
+        "grid": [
+          2,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "wearSlot": "torso",
+        "layer": "outer",
+        "thermalClass": "low",
+        "weatherCover": "rain_cover",
+        "fitClass": "wear_slot_and_size_compatibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/storage-box.box",
+      "configurationId": "FI-SUPPORT-CFG-STORAGE-BOX-A.v0.1",
+      "admission": "integration_support",
+      "source": {
+        "id": "authored",
+        "pointer": "/supportConfigurations/candidateConfigurations/6"
+      },
+      "worldPointer": "/configurationDisposition/19",
+      "values": {
+        "massG": 350,
+        "grid": [
+          3,
+          2
+        ],
+        "massBasis": "empty_container",
+        "unit": "instance",
+        "valueStatus": "authored_gameplay_draft",
+        "conditionSchema": "typed_function_and_condition_candidate",
+        "massAndGridNotActualMeasurement": true,
+        "capacityKind": "grid",
+        "capacity": [
+          4,
+          3
+        ],
+        "closure": {
+          "profileRef": {
+            "namespace": "FI-SUPPORT",
+            "id": "FI-SUPPORT-CLOSURE-BOX-ROUTINE-A.v0.1",
+            "version": "0.1"
+          }
+        },
+        "contentsRef": null
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/bottled-water.200ml",
+      "configurationId": "CONTENT-REVIEW-WATER-200.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/0"
+      },
+      "worldPointer": "/configurationDisposition/20",
+      "values": {
+        "shellMassG": 15,
+        "capacityMl": 200,
+        "nominalContentMl": 200,
+        "packedGrid": [
+          1,
+          1
+        ],
+        "packedMassG": 215,
+        "contentMassGPerMl": 1,
+        "hydrationMl": 200,
+        "gameKcal": 0,
+        "consumeMaxMlPerMinute": 100,
+        "transferMaxMlPerMinute": 100,
+        "closure": "sealed_reclosable_selected_A",
+        "quality": "FI-SURVIVAL-A water: no automatic time contamination; separate actual eligibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/bottled-water.1l",
+      "configurationId": "CONTENT-REVIEW-WATER-1000.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/1"
+      },
+      "worldPointer": "/configurationDisposition/21",
+      "values": {
+        "shellMassG": 30,
+        "capacityMl": 1000,
+        "nominalContentMl": 1000,
+        "packedGrid": [
+          2,
+          2
+        ],
+        "packedMassG": 1030,
+        "contentMassGPerMl": 1,
+        "hydrationMl": 1000,
+        "gameKcal": 0,
+        "consumeMaxMlPerMinute": 100,
+        "transferMaxMlPerMinute": 100,
+        "closure": "sealed_reclosable_selected_A",
+        "quality": "FI-SURVIVAL-A water: no automatic time contamination; separate actual eligibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/bottled-water.2l",
+      "configurationId": "CONTENT-REVIEW-WATER-2000.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/2"
+      },
+      "worldPointer": "/configurationDisposition/22",
+      "values": {
+        "shellMassG": 45,
+        "capacityMl": 2000,
+        "nominalContentMl": 2000,
+        "packedGrid": [
+          2,
+          3
+        ],
+        "packedMassG": 2045,
+        "contentMassGPerMl": 1,
+        "hydrationMl": 2000,
+        "gameKcal": 0,
+        "consumeMaxMlPerMinute": 100,
+        "transferMaxMlPerMinute": 100,
+        "closure": "sealed_reclosable_selected_A",
+        "quality": "FI-SURVIVAL-A water: no automatic time contamination; separate actual eligibility"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/ready-food.can",
+      "configurationId": "CONTENT-REVIEW-CAN.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/3"
+      },
+      "worldPointer": "/configurationDisposition/23",
+      "values": {
+        "packagingMassG": 60,
+        "nominalContentG": 340,
+        "packedMassG": 400,
+        "packedGrid": [
+          1,
+          2
+        ],
+        "gameKcal": 500,
+        "hydrationMl": 120,
+        "energyBudgetQ": 2520000,
+        "hydrationBudgetQ": 604800,
+        "consumeMaxGPerMinute": 70,
+        "opening": "intact easy-open selected profile; non-easy-open requires separate tool contract",
+        "preparation": "none_for_this_authored_profile_only",
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 40,
+          "zeroQuality": "not_eligible_for_ordinary_intake_candidate",
+          "separateActualHazardAndEligibility": true
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/ready-food.pouch",
+      "configurationId": "CONTENT-REVIEW-POUCH.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/4"
+      },
+      "worldPointer": "/configurationDisposition/24",
+      "values": {
+        "packagingMassG": 20,
+        "nominalContentG": 230,
+        "packedMassG": 250,
+        "packedGrid": [
+          1,
+          2
+        ],
+        "gameKcal": 500,
+        "hydrationMl": 100,
+        "energyBudgetQ": 2520000,
+        "hydrationBudgetQ": 504000,
+        "consumeMaxGPerMinute": 70,
+        "opening": "selected tear/open ready profile",
+        "preparation": "none_for_this_authored_profile_only",
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 40,
+          "zeroQuality": "not_eligible_for_ordinary_intake_candidate",
+          "separateActualHazardAndEligibility": true
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/ready-food.retort",
+      "configurationId": "CONTENT-REVIEW-RETORT.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/5"
+      },
+      "worldPointer": "/configurationDisposition/25",
+      "values": {
+        "packagingMassG": 30,
+        "nominalContentG": 270,
+        "packedMassG": 300,
+        "packedGrid": [
+          1,
+          2
+        ],
+        "gameKcal": 450,
+        "hydrationMl": 150,
+        "energyBudgetQ": 2268000,
+        "hydrationBudgetQ": 756000,
+        "consumeMaxGPerMinute": 70,
+        "opening": "selected ready-without-heating profile; not all retort products",
+        "preparation": "none_for_this_authored_profile_only",
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 40,
+          "zeroQuality": "not_eligible_for_ordinary_intake_candidate",
+          "separateActualHazardAndEligibility": true
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/ready-food.snack",
+      "configurationId": "CONTENT-REVIEW-SNACK.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/6"
+      },
+      "worldPointer": "/configurationDisposition/26",
+      "values": {
+        "packagingMassG": 10,
+        "nominalContentG": 90,
+        "packedMassG": 100,
+        "packedGrid": [
+          1,
+          1
+        ],
+        "gameKcal": 350,
+        "hydrationMl": 0,
+        "energyBudgetQ": 1764000,
+        "hydrationBudgetQ": 0,
+        "consumeMaxGPerMinute": 70,
+        "opening": "selected dry ready profile",
+        "preparation": "none_for_this_authored_profile_only",
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 20,
+          "zeroQuality": "not_eligible_for_ordinary_intake_candidate",
+          "separateActualHazardAndEligibility": true
+        }
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/water-container.collapsible",
+      "configurationId": "CONTENT-REVIEW-COLLAPSIBLE.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/7"
+      },
+      "worldPointer": "/configurationDisposition/27",
+      "values": {
+        "shellMassG": 80,
+        "capacityMl": 1000,
+        "nominalContentMl": 0,
+        "emptyGrid": [
+          1,
+          1
+        ],
+        "nonemptyGrid": [
+          2,
+          2
+        ],
+        "selectedContentMassGPerMl": 1,
+        "transferMaxMlPerMinute": 100,
+        "consumeMaxMlPerMinute": 100,
+        "closure": "selected reclosable water_A only"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/carry-bag.duffel",
+      "configurationId": "CONTENT-REVIEW-DUFFEL.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/8"
+      },
+      "worldPointer": "/configurationDisposition/28",
+      "values": {
+        "shellMassG": 950,
+        "packedGrid": [
+          3,
+          3
+        ],
+        "internalGrid": [
+          8,
+          5
+        ],
+        "structuralContentsLimitG": 18000,
+        "handling": "carried",
+        "closure": "selected normal closure; ordinary access absorbed"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/carry-bag.hiking",
+      "configurationId": "CONTENT-REVIEW-HIKING.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/9"
+      },
+      "worldPointer": "/configurationDisposition/29",
+      "values": {
+        "shellMassG": 1300,
+        "packedGrid": [
+          3,
+          4
+        ],
+        "internalGrid": [
+          7,
+          5
+        ],
+        "structuralContentsLimitG": 14000,
+        "handling": "worn_or_carried",
+        "closure": "selected normal closure; ordinary access absorbed"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/outerwear.insulated",
+      "configurationId": "CONTENT-REVIEW-INSULATED.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/10"
+      },
+      "worldPointer": "/configurationDisposition/30",
+      "values": {
+        "massG": 850,
+        "packedGrid": [
+          3,
+          2
+        ],
+        "wearSlot": "torso",
+        "layer": "outer",
+        "thermalClass": "high",
+        "rainCover": "not_selected_no_automatic_rain_protection",
+        "effectiveThermalContribution": "pending comparison of existing ensemble rule; do not add a second automatic bonus"
+      },
+      "overrides": {
+        "thermalContribution": "existing eligible dry ensemble at most one step toward neutral, no additional independent bonus",
+        "rainProtection": false,
+        "newWorkingChoice": true
+      },
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/paper-record.note",
+      "configurationId": "CONTENT-REVIEW-NOTE.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/11"
+      },
+      "worldPointer": "/configurationDisposition/31",
+      "values": {
+        "massG": 5,
+        "packedGrid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "newHValueFromNull": true,
+        "readMinutes": 2,
+        "contentRef": "actual authored claim/record/map reference required",
+        "automaticTruthOrKnowledge": false
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/paper-record.map",
+      "configurationId": "CONTENT-REVIEW-MAP.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/12"
+      },
+      "worldPointer": "/configurationDisposition/32",
+      "values": {
+        "massG": 30,
+        "packedGrid": [
+          1,
+          1
+        ],
+        "massBasis": "whole_single_item",
+        "newHValueFromNull": true,
+        "readMinutes": 2,
+        "contentRef": "actual authored claim/record/map reference required",
+        "automaticTruthOrKnowledge": false
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/paper-record.manual",
+      "configurationId": "CONTENT-REVIEW-MANUAL.v0.1",
+      "admission": "release_extension_review",
+      "source": {
+        "id": "content",
+        "pointer": "/releaseConfigurationCandidates/13"
+      },
+      "worldPointer": "/configurationDisposition/33",
+      "values": {
+        "massG": 200,
+        "packedGrid": [
+          1,
+          2
+        ],
+        "massBasis": "whole_single_item",
+        "newHValueFromNull": true,
+        "readMinutes": 2,
+        "contentRef": "actual authored claim/record/map reference required",
+        "automaticTruthOrKnowledge": false
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/perishable-food.produce",
+      "configurationId": null,
+      "admission": "release_extension_review",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/0"
+      },
+      "worldPointer": "/configurationDisposition/34",
+      "values": {
+        "nominalContentG": 280,
+        "packagingMassG": 20,
+        "packedMassG": 300,
+        "grid": [
+          2,
+          1
+        ],
+        "gameKcal": 140,
+        "hydrationMl": 200,
+        "gameKcalQ": 705600,
+        "hydrationQ": 1008000,
+        "consumeMaxGPerMinute": 70,
+        "quality": {
+          "coldPointsPerHour": 4,
+          "ordinaryPointsPerHour": 18
+        },
+        "scope": "specific ready and eligible fictional profile only"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/perishable-food.chilled",
+      "configurationId": null,
+      "admission": "release_extension_review",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/1"
+      },
+      "worldPointer": "/configurationDisposition/35",
+      "values": {
+        "nominalContentG": 260,
+        "packagingMassG": 40,
+        "packedMassG": 300,
+        "grid": [
+          2,
+          1
+        ],
+        "gameKcal": 400,
+        "hydrationMl": 150,
+        "gameKcalQ": 2016000,
+        "hydrationQ": 756000,
+        "consumeMaxGPerMinute": 70,
+        "quality": {
+          "coldPointsPerHour": 6,
+          "ordinaryPointsPerHour": 30
+        },
+        "scope": "specific ready and eligible fictional profile only"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/prepared-food.meal",
+      "configurationId": null,
+      "admission": "release_extension_review",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/2"
+      },
+      "worldPointer": "/configurationDisposition/36",
+      "values": {
+        "nominalContentG": 360,
+        "packagingMassG": 40,
+        "packedMassG": 400,
+        "grid": [
+          2,
+          2
+        ],
+        "gameKcal": 500,
+        "hydrationMl": 180,
+        "gameKcalQ": 2520000,
+        "hydrationQ": 907200,
+        "consumeMaxGPerMinute": 70,
+        "quality": {
+          "coldPointsPerHour": 8,
+          "ordinaryPointsPerHour": 40
+        },
+        "scope": "specific ready and eligible fictional profile only"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/powered-storage.refrigerator",
+      "configurationId": null,
+      "admission": "release_extension_review",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/9"
+      },
+      "worldPointer": "/configurationDisposition/43",
+      "values": {
+        "mode": "fixed storage",
+        "storageGrid": [
+          8,
+          6
+        ],
+        "structuralContentsLimitG": 20000,
+        "massG": null,
+        "resource": "site_electric",
+        "port": "port.site",
+        "coldWhen": "actual connected operating equipment with allocated power in elapsed interval",
+        "allocationCost": "one abstract quantum per actual powered game minute; existing site source contract; H comparison",
+        "freezer": false,
+        "portable": false,
+        "doorSimulation": false
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    },
+    {
+      "key": "item_variant/water-container.tank",
+      "configurationId": null,
+      "admission": "release_extension_review",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/10"
+      },
+      "worldPointer": "/configurationDisposition/44",
+      "values": {
+        "mode": "fixed water_A storage",
+        "capacityMl": 20000,
+        "bodyMassG": 1200,
+        "nominalContentsMl": 0,
+        "fullMassG": 21200,
+        "contentsMassGPerMl": 1,
+        "portable": false,
+        "transferMlPerMinute": 100,
+        "footprintCells": [
+          4,
+          4
+        ],
+        "actualStoragePlacement": null
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null
+    }
+  ],
+  "heldConfigurations": [
+    {
+      "key": "item_variant/aid-kit.basic",
+      "configurationId": "U214-kit-two-child-A",
+      "admission": "conditional_care",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/7"
+      },
+      "worldPointer": "/configurationDisposition/7",
+      "values": {
+        "bodyMassG": 40,
+        "grid": [
+          2,
+          2
+        ],
+        "internalGrid": [
+          2,
+          1
+        ],
+        "children": [
+          {
+            "definition": "first-aid-tool.shears",
+            "grid": [
+              1,
+              1
+            ],
+            "massG": 100,
+            "position": [
+              0,
+              0
+            ]
+          },
+          {
+            "definition": "dressing.roll",
+            "grid": [
+              1,
+              1
+            ],
+            "massG": 30,
+            "position": [
+              1,
+              0
+            ]
+          }
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/first-aid-tool.shears",
+      "configurationId": "U231.kit-shears.A.v1",
+      "admission": "conditional_care",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/11"
+      },
+      "worldPointer": "/configurationDisposition/11",
+      "values": {
+        "bodyMassG": 100,
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/dressing.roll",
+      "configurationId": "U231.kit-roll.A.v1",
+      "admission": "conditional_care",
+      "source": {
+        "id": "u232",
+        "pointer": "/configurations/12"
+      },
+      "worldPointer": "/configurationDisposition/12",
+      "values": {
+        "bodyMassG": 30,
+        "grid": [
+          1,
+          1
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/cook-food.rice",
+      "configurationId": null,
+      "admission": "conditional_cooking",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/3"
+      },
+      "worldPointer": "/configurationDisposition/37",
+      "values": {
+        "rawOnly": true,
+        "nominalContentG": 980,
+        "packagingMassG": 20,
+        "gameKcalPotential": 3500,
+        "grid": [
+          2,
+          3
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/cook-food.noodle",
+      "configurationId": null,
+      "admission": "conditional_cooking",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/4"
+      },
+      "worldPointer": "/configurationDisposition/38",
+      "values": {
+        "rawOnly": true,
+        "nominalContentG": 100,
+        "packagingMassG": 20,
+        "gameKcalPotential": 400,
+        "grid": [
+          1,
+          2
+        ]
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/cooking-energy.stove",
+      "configurationId": null,
+      "admission": "conditional_cooking",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/5"
+      },
+      "worldPointer": "/configurationDisposition/39",
+      "values": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "sourceRef": "U226.stove.A.v1",
+        "mode": "cooking only; exact installed or portable supported configuration, actual safe in-game functional guard"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/cooking-energy.fuel",
+      "configurationId": null,
+      "admission": "conditional_cooking",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/6"
+      },
+      "worldPointer": "/configurationDisposition/40",
+      "values": {
+        "shellMassG": 100,
+        "contentMassPerQuantumG": 50,
+        "capacityQuanta": 4,
+        "fullMassG": 300,
+        "grid": [
+          1,
+          2
+        ],
+        "sourceRef": "U226.cooking-fuel-pack.A.v1",
+        "resource": "cooking_fuel_group",
+        "port": "port.cooking"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/cookware.vessel",
+      "configurationId": null,
+      "admission": "conditional_cooking",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/7"
+      },
+      "worldPointer": "/configurationDisposition/41",
+      "values": {
+        "massG": 500,
+        "grid": [
+          2,
+          2
+        ],
+        "capacityMl": 1000,
+        "sourceRef": "U226.vessel.food-prep-A.v1"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/cookware.utensil",
+      "configurationId": null,
+      "admission": "conditional_cooking",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/8"
+      },
+      "worldPointer": "/configurationDisposition/42",
+      "values": {
+        "massG": 80,
+        "grid": [
+          1,
+          1
+        ],
+        "role": "actual compatible food-handling tool where needed; no separate handling task"
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    },
+    {
+      "key": "item_variant/hand-tool.can-opener",
+      "configurationId": null,
+      "admission": "conditional_guard_only",
+      "source": {
+        "id": "household",
+        "pointer": "/rows/11"
+      },
+      "worldPointer": "/configurationDisposition/45",
+      "values": {
+        "massG": 80,
+        "grid": [
+          1,
+          1
+        ],
+        "role": "optional compatible tool guard for a genuinely tool-required authored package; not an independent opening task",
+        "openingDurations": null,
+        "wearCounter": null,
+        "standaloneAction": false
+      },
+      "overrides": {},
+      "approved": false,
+      "spawnEnabled": false,
+      "actualInstance": null,
+      "requiredForFirstBuild": false
+    }
+  ],
+  "beverageProposal": {
+    "status": "registration_candidate_not_registered",
+    "category": "item_category/food",
+    "proposedFamily": "item_family/packaged-beverage",
+    "proposedVariant": "item_variant/packaged-beverage.non-alcoholic",
+    "newDefinitionsIfApproved": 2,
+    "values": {
+      "capacityMl": 500,
+      "nominalContentMl": 500,
+      "bodyMassG": 20,
+      "contentMassGPerMl": 1,
+      "grid": [
+        1,
+        2
+      ],
+      "gameKcal": 100,
+      "hydrationMl": 400,
+      "energyBudgetQ": 504000,
+      "hydrationBudgetQ": 2016000,
+      "consumeMaxMlPerMinute": 100
+    },
+    "scope": "one fictional exact packaged drink; independent of water_A; no automatic mixing/transfer or caffeine effects",
+    "approved": false,
+    "spawnEnabled": false,
+    "firstIntegration": "deferred",
+    "canonicalDefinitionRegistered": false
+  },
+  "reserveCandidates": [
+    {
+      "name": "low",
+      "referenceDays": 3,
+      "entries": [
+        {
+          "typedKey": "item_variant/bottled-water.2l",
+          "count": 1,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/bottled-water.1l",
+          "count": 2,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/bottled-water.500ml",
+          "count": 4,
+          "carried": 1
+        },
+        {
+          "typedKey": "item_variant/ready-food.dry-ration",
+          "count": 4,
+          "carried": 1
+        },
+        {
+          "typedKey": "item_variant/ready-food.can",
+          "count": 2,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.pouch",
+          "count": 1,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.retort",
+          "count": 1,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.snack",
+          "count": 1,
+          "carried": 0
+        }
+      ],
+      "nominal": {
+        "waterMl": 6000,
+        "foodHydrationMl": 490,
+        "gameKcal": 6300,
+        "massG": 8835,
+        "gridCells": 35,
+        "bodyCount": 16
+      },
+      "loss5": {
+        "waterMl": 2500,
+        "foodHydrationMl": 120,
+        "gameKcal": 3500,
+        "massG": 3890,
+        "gridCells": 15,
+        "bodyCount": 8
+      },
+      "storageNominal": {
+        "massG": 8015,
+        "gridCells": 32,
+        "bodyCount": 14
+      },
+      "actualSource": null,
+      "actualPlacement": null,
+      "approved": false
+    },
+    {
+      "name": "medium",
+      "referenceDays": 14,
+      "entries": [
+        {
+          "typedKey": "item_variant/bottled-water.2l",
+          "count": 10,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/bottled-water.1l",
+          "count": 5,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/bottled-water.500ml",
+          "count": 6,
+          "carried": 1
+        },
+        {
+          "typedKey": "item_variant/ready-food.dry-ration",
+          "count": 20,
+          "carried": 1
+        },
+        {
+          "typedKey": "item_variant/ready-food.can",
+          "count": 8,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.pouch",
+          "count": 4,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.retort",
+          "count": 3,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.snack",
+          "count": 2,
+          "carried": 0
+        }
+      ],
+      "nominal": {
+        "waterMl": 28000,
+        "foodHydrationMl": 1810,
+        "gameKcal": 28050,
+        "massG": 40020,
+        "gridCells": 144,
+        "bodyCount": 58
+      },
+      "loss5": {
+        "waterMl": 24500,
+        "foodHydrationMl": 1440,
+        "gameKcal": 25250,
+        "massG": 35075,
+        "gridCells": 124,
+        "bodyCount": 50
+      },
+      "storageNominal": {
+        "massG": 39200,
+        "gridCells": 141,
+        "bodyCount": 56
+      },
+      "actualSource": null,
+      "actualPlacement": null,
+      "approved": false
+    },
+    {
+      "name": "long",
+      "referenceDays": 64,
+      "entries": [
+        {
+          "typedKey": "item_variant/bottled-water.2l",
+          "count": 50,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/bottled-water.1l",
+          "count": 20,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/bottled-water.500ml",
+          "count": 16,
+          "carried": 1
+        },
+        {
+          "typedKey": "item_variant/ready-food.dry-ration",
+          "count": 96,
+          "carried": 1
+        },
+        {
+          "typedKey": "item_variant/ready-food.can",
+          "count": 32,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.pouch",
+          "count": 16,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.retort",
+          "count": 12,
+          "carried": 0
+        },
+        {
+          "typedKey": "item_variant/ready-food.snack",
+          "count": 8,
+          "carried": 0
+        }
+      ],
+      "nominal": {
+        "waterMl": 128000,
+        "foodHydrationMl": 7240,
+        "gameKcal": 128200,
+        "massG": 181170,
+        "gridCells": 636,
+        "bodyCount": 250
+      },
+      "loss5": {
+        "waterMl": 120500,
+        "foodHydrationMl": 6750,
+        "gameKcal": 120900,
+        "massG": 170535,
+        "gridCells": 598,
+        "bodyCount": 235
+      },
+      "storageNominal": {
+        "massG": 180350,
+        "gridCells": 633,
+        "bodyCount": 248
+      },
+      "actualSource": null,
+      "actualPlacement": null,
+      "approved": false
+    }
+  ],
+  "conditionalTopics": [
+    {
+      "id": "GPS",
+      "proposal": {
+        "state": "defer",
+        "rule": "수동 지원 지역 선택 기본; 실제 GPS 권한/개인정보·측정은 별도."
+      },
+      "enabled": false
+    },
+    {
+      "id": "ENDLESS",
+      "proposal": {
+        "state": "defer_first_integration_and_recommend_post_release",
+        "rule": "해금 구조/동일 회차 증명은 보존; 실제 무한 모드 지원/표시·보상은 별도 선택. 전후 우선 후보."
+      },
+      "enabled": false
+    },
+    {
+      "id": "VEHICLE",
+      "proposal": {
+        "state": "defer_default",
+        "rule": "보행 완결, 차량6은 실제 채택 시. 자동차·자전거 소유/운행/EMP 효과를 임의 승인하지 않음."
+      },
+      "enabled": false
+    },
+    {
+      "id": "SPECIALHAZARD",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "실제 전쟁 판본에 선택된 EMP/화생방 등 특수 사건의 민간 결과·권리/관측/상태 계약이 함께 결속될 때만 활성. 기본 미활성; 기존 사용자 연구 방향 보존."
+      },
+      "enabled": false
+    },
+    {
+      "id": "NATURE",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "적합 지역·계절에서 실제 유한 채집/수렵만; 기본 도심 공급0 가능, 생산 제외."
+      },
+      "enabled": false
+    },
+    {
+      "id": "WATERTREAT",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "정확 처리 모드와 실제 적격/위해 계약 있을 때만; 처리 만능 규칙 없음."
+      },
+      "enabled": false
+    },
+    {
+      "id": "COOKING",
+      "proposal": {
+        "state": "defer_integration_conditional_release",
+        "rule": "기존 음식/부분섭취와 작동 냉장 지원을 독립 선택. 실제 조리는 rice_A/noodle_A +6 exact 구성 결속 후 출시 조건부; 생존 필수 아님."
+      },
+      "enabled": false
+    },
+    {
+      "id": "RECHARGE",
+      "proposal": {
+        "state": "defer_default",
+        "rule": "교체형 전지 우선; 실제 충전 모드 선택 시."
+      },
+      "enabled": false
+    },
+    {
+      "id": "MAINTENANCE",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "대표 실제 기능 회복만; 모든 물품 수리/마모 모델 금지."
+      },
+      "enabled": false
+    },
+    {
+      "id": "REPURPOSE",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "사용자 전용 방향 유지; 선택한 대표 목적·비용/실제 변환만."
+      },
+      "enabled": false
+    },
+    {
+      "id": "SALVAGE",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "실제 선택한 분해·회수 출력만; 일반 회수/제거는 기본 목적."
+      },
+      "enabled": false
+    },
+    {
+      "id": "RADIOAUTO",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "수동/연속/미사용 기본; 정기청취는 명시 지원 계획의 exact 계약 채택 시."
+      },
+      "enabled": false
+    },
+    {
+      "id": "COMMUNICATION",
+      "proposal": {
+        "state": "defer_default",
+        "rule": "대면 및 수신 우선; 양방향 원격은 실제 기능/채널 채택 시."
+      },
+      "enabled": false
+    },
+    {
+      "id": "LLM",
+      "proposal": {
+        "state": "conditional_selection_required",
+        "rule": "1:1 직접 대화 의도 해석 방향 보존. 작성형 fallback 완결, llama.cpp 실제 평가/권리/비용 후만 활성."
+      },
+      "enabled": false
+    }
+  ],
+  "mandatoryFields": [
+    {
+      "id": "MF01_ACTUAL_BINDING",
+      "disposition": "required",
+      "requiredEvidence": "actual source IDs, actual places, accepted configuration/version/manifest, independent actor and assets/lots; source objects and rights blocked",
+      "issues": [
+        9,
+        17,
+        15
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF02_NPC_BODY_AND_CLOTHING",
+      "disposition": "required_for_authored_actors",
+      "requiredEvidence": "actual body/needs, individual knowledge and compatible clothing; separate people, no copied fit or inventory",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF03_PLAYER_FIT_AND_BURDEN",
+      "disposition": "required_for_selected_equipment",
+      "requiredEvidence": "actual body/fit/layer, bag geometry, support mass and burden; exact actor-specific checks",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF04_INTAKE_AND_FOOD",
+      "disposition": "required_for_selected_intake",
+      "requiredEvidence": "versioned actual amount/eligibility/quality, dual q, time, lot lineage and guards; no routine opening task",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF05_REST_SPACE",
+      "disposition": "required_for_selected_rest",
+      "requiredEvidence": "actual place/access and each assigned rest position/capacity, time and occupancy",
+      "issues": [
+        9,
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF06_REST_OUTCOME",
+      "disposition": "required_for_selected_rest",
+      "requiredEvidence": "actual sleep/rest/activity intervals and environment/eligibility, state/terminal",
+      "issues": [
+        15
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF07_RECEIVE_AND_KNOWLEDGE",
+      "disposition": "required_if_receiver_supported",
+      "requiredEvidence": "actual device/channel/content and power/receipt/private projection; no listening requirement for success",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF08_LIGHT_OUTPUT",
+      "disposition": "required_if_light_supported",
+      "requiredEvidence": "actual device/current power/zone/eligible observation, no implied light",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF09_POWER_ACTUAL_BINDING",
+      "disposition": "required_if_powered_function_supported",
+      "requiredEvidence": "exact source/charge/consumer/compatibility/interval trace; site vs portable; no implicit energy",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF10_ACCESS_MOVE_AND_STORAGE",
+      "disposition": "required",
+      "requiredEvidence": "typed geography/fictional zones/authorized connectors, actual placement/rights and storage capacity/identity; no micro-opening",
+      "issues": [
+        9,
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF11_NONCLINICAL_HELP",
+      "disposition": "required_for_selected_contact",
+      "requiredEvidence": "actual actors/participation/consent and exact source/partial results, no guaranteed cooperation",
+      "issues": [
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF12_WORLD_STOCK_AND_SERVICE",
+      "disposition": "required_for_selected_sources_services",
+      "requiredEvidence": "finite source allocations, actual owner/operator/rights/stock/storage and if present supply plan/arrival, no required aid/exterior travel",
+      "issues": [
+        9,
+        15,
+        17
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF13_NPC_HYGIENE_AND_REUSE",
+      "disposition": "out_of_required_scope",
+      "requiredEvidence": "routine washing/drying/soap/towel and NPC tool allocations excluded; conditional environmental or actual other supported function only",
+      "issues": [
+        17,
+        15
+      ],
+      "actualAccepted": false
+    },
+    {
+      "id": "MF14_CONDITIONAL_CARE",
+      "disposition": "conditional_held",
+      "requiredEvidence": "actual selected care plan/inputs/qualified provider/consent only if approved, not a prerequisite to ordinary run",
+      "issues": [
+        17,
+        15
+      ],
+      "actualAccepted": false
+    }
+  ],
+  "geo": {
+    "prior": {
+      "decision": "OSM base approved by user; actual packaging not approved",
+      "workTarget": "서울시청 주변 기존 확장 연구 범위",
+      "bboxWgs84": [
+        126.972,
+        37.5615,
+        126.984,
+        37.5715
+      ],
+      "historicalSourceSnapshot": {
+        "provider": "Geofabrik",
+        "data": "OpenStreetMap",
+        "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
+        "bytes": 293269819,
+        "md5": "b23bc2ac06625e859820c5b1f757c39d",
+        "sha256": "8639ccdfd65cc5068370fff167e123d36d85bab827a96fbfb2641ce3c0cae067",
+        "attribution": "© OpenStreetMap contributors",
+        "attributionUrl": "https://www.openstreetmap.org/copyright",
+        "license": "ODbL 1.0",
+        "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "rawRetention": "temporary CI runner only; no durable raw artifact or source-data publication"
+      },
+      "priorEvidence": "221 §11–12, exact GET twice failed, diagnostic HEAD failed curl7. No durable object evidence; no new download/retry in this task.",
+      "actualRegionPackage": null,
+      "actualSourceBytesHash": null,
+      "actualPlaceAndLastAccess": null,
+      "actualRightsApproval": false,
+      "required": [
+        "source version bytes/hash/extraction provenance",
+        "typed source geometry/topology/dependencies and chosen places and authored last access, no real private data or actual inventory inference",
+        "actual finite fictional zones/rights and same region identity, no hidden automatic reachability",
+        "ODbL attribution and applicable derived database/provision/redistribution review for actual files"
+      ]
+    },
+    "alternateAttempt": {
+      "url": "https://api.openstreetmap.org/api/0.6/map?bbox=126.972,37.5615,126.984,37.5715",
+      "method": "single bounded official API GET; not replacement of previous Geofabrik pin",
+      "curlExit": 6,
+      "error": "Could not resolve host: api.openstreetmap.org",
+      "responseBytes": 0,
+      "sourceSha256": null,
+      "actualRegionPackage": null
+    },
+    "rights": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "copyright": "https://www.openstreetmap.org/copyright",
+      "guidelines": "https://osmfoundation.org/wiki/Licence/Attribution_Guidelines",
+      "policy": "separate geographic database from fictional simulation state; include attribution and actual applicable derivative DB provision; actual data rights review pending"
+    }
+  },
+  "remaining": {
+    "B01_B02": "actual source/region/rights blocked",
+    "B03": "actual selected locale/season/event targets, conditions and authored outcome recipe binding/approval",
+    "B04_B05": "actual compatibility/body/fit/source/rights, exact release support and approved native load; no false data freeze",
+    "D_F": "explicit approval, title/license, Mac cost and actual S3/user/device acceptance; U21/P2-E/P3 unchanged"
+  },
+  "verification": {
+    "checks": {
+      "all46": true,
+      "selected36": true,
+      "held10": true,
+      "valuesPresent": true,
+      "sourceIdentity": true,
+      "inactive": true,
+      "noHygiene": true,
+      "waterMass": true,
+      "foodMass": true,
+      "foodQ": true,
+      "householdQ": true,
+      "water500": true,
+      "ration280": true,
+      "power": true,
+      "anchors": true,
+      "hidden": true,
+      "baseQ": true,
+      "weights": true,
+      "environment": true,
+      "seasons": true,
+      "beverageNotRegistered": true,
+      "noGeo": true,
+      "freezeBoundary": true
+    },
+    "checkCount": 23,
+    "scope": "actual JS value extraction, typed key joins, count/mass/q/weight/calendar invariants; not native SQLite load, whole-world validation or rights approval"
+  }
+}

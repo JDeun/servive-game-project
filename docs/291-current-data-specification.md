@@ -635,3 +635,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 ## 7. 물리 저장 기술 선정과 패키지 경계
 
 [290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정) 및 [기술 선정 장부](research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json). SQLite 단일 로컬 DB, utility process의 single writer 및 `node:sqlite` adapter 우선 검증을 H 선정. 기존 33객체/289필드와 120의 14권위 객체, MF01~14 및 최신 §6의 지원/위생 제외 원래 지위를 유지. run binding·snapshot/pending events·receipt/commit journal·terminal/debrief·최소 profile claims는 같은 DB의 논리 영역, 소유·수량·시계/멱등 경계는 기존 계약. immutable 정적 catalogue/region/asset manifest는 승인된 판본/hash를 읽기 전용 결속. actual schema/DDL/DB fixture·실제 지리 패키지·권리/마이그레이션·디스크/양 OS 검증 없음. 기존 U232의 SQL 연구 투영을 그대로 제품 DDL로 채택하지 않는다. `core-save-v0.2` 명시 분리, exact binding·backup/restore 및 실패 원본 보존; 실제 승인/U21 유지.
+
+## 10. 선정 정적 값 패키지 RC2
+
+[DESIGN-STATIC-RC2](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)는 RC1의 포인터 색인에서 실제 작성용 값 36개(16+1+19)를 materialize하고 조건부10개를 별도 분리했다. U232의 표현 필드, authored effectiveCandidateDraft, content/household values를 exact key로 검수했다. 기존 operation 설명은 최신 행동 규칙이 아니다. 생수/건조식량의 q/품질·빈 병 구매/전지120과 분당2/1·보온 외투의 기존 단일 ensemble 보정 결속. 일반 음료의 두 typed key 후보값은 보존하되 최초 통합 등록/활성 보류. 정본443 유지. 실제 source/asset/lot/fit/권리와 네이티브 SQLite 적재는 미완, 모든 활성 false/null. 23/23 JS 정적 검산. B04/05 partially materialized, U21 유지.

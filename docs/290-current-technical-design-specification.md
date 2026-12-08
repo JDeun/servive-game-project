@@ -629,3 +629,7 @@ WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측�
 기존 X01~13 전수 매핑: legacy oracle, 동일 seed/요청·복원 trace(Windows/macOS SHA256 동일성), 타임라인/terminal/부분 결과, resource conservation·중복 요청·저장/복구 fault injection, NPC/known projection·map/LOD, finite economy/claim, 선택형 LLM. 기존 T01~10 및 R10/V 실제 인수 게이트 그대로. CI는 현재 Node22/브라우저 prototype 검사 유지, 제품 스택 승인 후 npm lock/정확 runtime/version/CI pin 및 Windows/macOS package matrix, packaged offline/no-network smoke·실제 device IME/Narrator/VoiceOver/확대/지도/음향·성능. [Forge](https://www.electronforge.io/) maker/native signing과 [OS 서명](https://www.electronjs.org/docs/latest/tutorial/code-signing)은 묶음5에서 결정; unsigned 배포 보안 우회 권장하지 않음.
 
 이번 24/24 정적 소스/JSON·ID·산술 확인. 실제 npm test/Playwright, Electron/SQLite/React/Leaflet 설치·실행·DDL·패키징·기기 측정/권리 인수0. 정확 판본/최종 요구 사양/실제 비용은 미완. U21/S3/제품 승인 유지. 다음 묶음5 출시·비용·운영(스토어·서명/설치·지원 OS/arch·가격·현금 상한·배포 권리/업데이트).
+
+## 32. RC2 수치 결속 및 합성 환경 fixture
+
+[RC2 정적 값 패키지](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)에 WAR-KR-01 v0.2의 56일/6 anchors·미래 마감 비공개·종료 유형, FI-SURVIVAL-A의 시작값/10080q·활동/섭취·온열/건강·개인부담·검색/갈등 가중치·NPC 임계·4P/2P·최신 배급5/3(예외6), 20+6 목적의 작성값을 결속했다. 실제 outcome recipe/guard 없는 갈등 활성 금지. 신규 H 합성 6/4축 fixture는 0~360분 neutral outdoor, 이후 cold outdoor, 가상 일광 08~17시, 박명 07~08/17~18시의 독립 비교값으로 실제 지역 날씨/일출·일몰·제품 시즌 값을 대신하지 않는다. 실제 4계절 profile 및 지역 사건 target/분포는 미완. 위생·미세 개폐 제외와 유한 공급 선택 유지. 제품 실행0, U21 유지.
