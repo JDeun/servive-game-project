@@ -645,3 +645,5 @@ WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측�
 **RC4 사건/행동 결속 (2026-12-08):** [구조화 계약](research-data/current-action-event-binding-review-v0.1-2026-12-08.json)·[300 §46](300-first-release-scope-selection-proposal.md#46-사건행동-실행-입력과-정적-적재-검증) 우선. 51 사건/26 목적, A16의 대상 연결·조건부·미작성, 실제 없는 서비스/원천/경로 입장 거절. RC2/RC3와 원본 승인/범위 유지. 별도 연구용 정적 적재 검사 제공; 실제 실행 및 제품 승인과 분리. U21 유지.
 
 **선정 계절·시작 저작값(미승인):** [300 §48](300-first-release-scope-selection-proposal.md#48-선정-환경초기-지식의-실제-저작값-및-외부-원본-인계) · [작성값 장부](research-data/selected-season-and-start-authoring-2026-12-08.json). 4계절/8 correlated block의 가상 값, 정상 시작의 명시 관측/접근 규칙, A16 지원 처분. 실제 지역·원천/권리 및 선정 입력 결속·승인 미완. RC3 negative 보존, 일반 조사/새 RC 없음. U21 유지.
+
+**상세 역사 작성안 v0.3 (2026-12-08):** [149 §8](149-single-war-logical-history-study.md#8-상세-창작-민간-역사-v03-작성안-2026-12-08) · [연표/상태/공식 안내 JSON](research-data/war-kr-01-detailed-civil-history-v0.3-2026-12-08.json). 6 원본 앵커+20 민생 보조 이정표, 6 국면, 26 안내문, 13 국가 축 초기값/전후 상태. 동일 판본 고정·지역 효과 별도·미래 마감 비공개. 기존 v0.2 연구 표본과 실제 승인 분리. #19 D-A/B 상세 설계 진행, U21 유지.
