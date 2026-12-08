@@ -19,15 +19,9 @@
 
 ## 다음 작업
 
-**사전 연구의 광범위한 탐색은 수렴했으며, 현재는 최종 승인·정본 동결 준비 단계다.** [300 §§41–42 — 출시 및 잔여 결정 감사](docs/300-first-release-scope-selection-proposal.md#41-출시비용운영-선정) · [51 주제와 기존 게이트 장부](docs/research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json).
+**DESIGN-RC1: 최종 통합 설계 후보 작성·정본 동결 준비.** [통합 승인 패킷](docs/300-first-release-scope-selection-proposal.md#43-최종-설계-후보와-승인-패킷) · [판본·범위 장부](docs/research-data/current-design-freeze-candidate-v0.1-2026-12-08.json). GDD00, TDD290, Data291, 기능 PRD257, Design292, Release300의 §0 최신 기준과 각 문서의 명시된 상세 소유 절을 사용한다. 기존 연구·fixture는 근거이지 두 번째 개발 규칙이 아니다.
 
-- 게임플레이: [300 §§31–37](docs/300-first-release-scope-selection-proposal.md#31-핵심-목적-행동조건비용결과-분포의-선정안)의 26 목적·잔류/비축·46 물품 후보(36 추천/10 조건부). 일상 위생·미세 개폐 조작 제외. 첫 소형 표본/56일 연구값과 실제 출시 범위 구분.
-- 표현: [292 §§23–24](docs/292-current-design-system.md#23-ui아트음악과-콘텐츠-명명-선정)의 UI-A/ART-A·한국어/고정 2D, 61+4 PNG/11 조건부 음향(첫 표본) 및 도구·비용 권고.
-- 기술: [290 §31](docs/290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정)의 Electron/React/SQLite/Leaflet 선정 권고. 설치/실제 runtime·저장/양 OS 테스트 미완.
-- 출시: Windows MSIX 우선·itch.io 대안, macOS 비용 및 정상 서명/공증 조건·가격/국내 등급·판매 자격 별도 승인.
-- 선행 blocker: [221 §§11–12](docs/221-geographic-quality-and-region-package-scope-study.md) 실제 OSM 원본/RegionPackage/권리 미확보, GET2/HEAD1 연결 실패. [현행 게이트](docs/00-current-project-baseline.md#12-작업-우선순위와-열린-게이트)와 P1 R6/P2-E/P3/U21 유지.
-
-다음은 선택 패킷·최신 규칙/콘텐츠의 정본 판본 정렬, 실제 지도/권리 확보 및 명시 승인. 구현 이후에만 가능한 실물/기기/저장/실제 플레이·배포 인수를 사전 연구 완료로 집계하지 않는다. 과거 연구/중간 진입점은 기존 문서와 Git 이력으로 보존한다. 개발 동결 해제나 출시 승인 없음.
+26 목적/46 exact 구성 후보·443 정본/359 UI·120 표현 역할 연결; 16+1 첫 통합/19 확장/10 조건부. 실제 OSM/권리·선정 필수값/정적 package 및 명시 승인 미완. B01~05/P1 R6/P2-E/P3/U21 유지. 구현 이후의 B06~11·S3·실제 기기/사람/출시 검수 별도. 이전 일반 연구 반복은 하지 않는다.
 
 ## 기존 시제품 실행 (연구용)
 
