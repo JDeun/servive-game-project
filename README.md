@@ -21,7 +21,7 @@
 
 **최종 동결 감사 완료 — 설계 후보 작성 수렴, 실제 동결 차단.** [현행 감사 §47](docs/300-first-release-scope-selection-proposal.md#47-최종-설계-동결-가능-여부-감사) · [승인/게이트 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json). GDD/TDD/Data/PRD/Design/Release 6종 §0 및 RC1~RC4를 검토 기준으로 사용한다. [정적 SQLite 감사](https://github.com/JDeun/servive-game-project/actions/runs/48006230510), 기존 시제품 검사 success는 제한 연구 증거이며 제품 구현 인수가 아니다.
 
-잔여: (1) 실제 OSM 원본/지역·권리 B01/02, (2) 선택된 초기 지식·계절/이벤트/결과·지원 구성/필수값 및 실제 정적 패키지 B03~05, (3) D-A~F 사용자 승인·P1 R6/P2-E 마지막·P3/U21 별도 승인. 새 일반 조사/RC 반복 금지. 실기기·저장·성능·사람·S3/실제 판매 인수는 별도. 모든 조건부/후속 기능은 승인 전 비활성.
+잔여: (1) 실제 OSM 원본/지역·권리 B01/02, (2) 선택된 초기 지식·계절/이벤트/결과·지원 구성/필수값 및 실제 정적 패키지 B03~05, (3) D-A~F 사용자 승인·P1 R6/P2-E 마지막·P3/U21 별도 승인. [선정 계절·시작 작성값](docs/research-data/selected-season-and-start-authoring-2026-12-08.json)으로 지역과 독립된 저작 후보를 구체화. 실제 OSM 원본 파일 인계 필요. 새 일반 조사/RC 반복 금지. 실기기·저장·성능·사람·S3/실제 판매 인수는 별도. 모든 조건부/후속 기능은 승인 전 비활성.
 
 ## 기존 시제품 실행 (연구용)
 

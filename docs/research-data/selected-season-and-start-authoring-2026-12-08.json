@@ -1,0 +1,868 @@
+{
+  "schemaVersion": "0.1",
+  "status": "concrete_authored_content_selection_pending_scope_and_region_binding",
+  "basisCommit": "012fde54cad02d0862ee6d9e1905fe25c6920178",
+  "approved": false,
+  "executionAllowed": false,
+  "actualRegionPackage": null,
+  "U21": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json",
+      "blob": "7695c8531ef374f2fdf710ca0061d485834c6376",
+      "ref": "012fde54cad02d0862ee6d9e1905fe25c6920178"
+    },
+    {
+      "path": "docs/research-data/current-selected-static-design-package-v0.1-2026-12-08.json",
+      "blob": "3531b773b9acc0560e703cfa2aef63899f8bcb0f",
+      "ref": "012fde54cad02d0862ee6d9e1905fe25c6920178"
+    },
+    {
+      "path": "docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json",
+      "blob": "c76d402edd3cf939e522c134bec54ef8361a8ef0",
+      "ref": "012fde54cad02d0862ee6d9e1905fe25c6920178"
+    },
+    {
+      "path": "docs/research-data/u229-minimum-environment-and-scenario-scope-v0.1-2026-12-04.json",
+      "blob": "3f5102b072f073e94f55682095859233da7a7be2",
+      "ref": "012fde54cad02d0862ee6d9e1905fe25c6920178"
+    },
+    {
+      "path": "docs/139-korean-seasons-and-survival-pressure-contract.md",
+      "blob": "9ef246471bf676e35390f908915033738c57c284",
+      "ref": "012fde54cad02d0862ee6d9e1905fe25c6920178"
+    }
+  ],
+  "environment": {
+    "choice": "Authored 14-day correlated blocks; a new finite content proposal, not new weather simulation or empirically calibrated distribution. Existing 6/4 axes and FI-SURVIVAL-A used.",
+    "calendar": {
+      "firstIntegration": {
+        "preserveExisting": "RC2 fictional Nov 30 18:00 autumn-to-winter",
+        "start": {
+          "era": "가상",
+          "year": 1,
+          "month": 11,
+          "day": 30,
+          "hour": 18,
+          "minute": 0
+        }
+      },
+      "additionalStartCandidates": [
+        {
+          "season": "spring",
+          "year": 1,
+          "month": 3,
+          "day": 1,
+          "hour": 18,
+          "minute": 0
+        },
+        {
+          "season": "summer",
+          "year": 1,
+          "month": 6,
+          "day": 1,
+          "hour": 18,
+          "minute": 0
+        },
+        {
+          "season": "autumn",
+          "year": 1,
+          "month": 9,
+          "day": 1,
+          "hour": 18,
+          "minute": 0
+        },
+        {
+          "season": "winter",
+          "year": 1,
+          "month": 12,
+          "day": 1,
+          "hour": 18,
+          "minute": 0
+        }
+      ],
+      "anchorSemantics": "W01..W06 fixed relative minutes and order of same 56-day history candidate; civil start variants translate calendar display/local season only. Bind the chosen start and region once; no change or reroll within run."
+    },
+    "blocks": {
+      "days": 14,
+      "weightsMeaning": "70/30 editorial choice between two authored weather sequences, not real event frequency; same chosen block correlated days",
+      "selectionKey": "environment domain + run seed + immutable profile version + region package + season + stable block index; stable existing seed/PRNG contract, no new implementation",
+      "startBoundary": "start at local civil day containing first elapsed minute; first partial day only consumes actual minutes; use template days in order; stop at season/date change, run termination, or block completion; new season starts new block; persist chosen IDs, local day/offset and interval values; no redraw on restore/read/player action",
+      "daylightRule": "Authored day and twilight minute-of-day intervals, rest night. Presentation and actual local obstruction remain separate; no real solar prediction."
+    },
+    "localRules": {
+      "ground": "explicit authored site/segment wetness, snow, ice, mud and residual restriction. Weather end never resets residual states; no automatic route closure, flooding or fire.",
+      "shelter": "exact zone interior thermal band/cover/ingress and actual power/heating/cooling mode required; do not infer by building tag; no free service.",
+      "light": "weather/daylight plus explicit obstruction and actual lamp/device trace; no implied light from power service.",
+      "itemActorService": "separate actual condition/source/stock/lot/actor and service state; no auto contamination, illness, replenishment or damage from season label.",
+      "health": "existing effective thermal band, 10080q and authored cost/quality rules only; no additional damage or duplicate hot-water cost."
+    },
+    "profiles": [
+      {
+        "id": "spring",
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "start": {
+          "month": 3,
+          "day": 1
+        },
+        "daylight": {
+          "day": [
+            420,
+            1080
+          ],
+          "twilight": [
+            [
+              360,
+              420
+            ],
+            [
+              1080,
+              1140
+            ]
+          ]
+        },
+        "states": {
+          "mild": {
+            "temperatureBand": 0,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "normal",
+            "sky": "clear"
+          },
+          "cool": {
+            "temperatureBand": -1,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "moderate",
+            "humidity": "dry",
+            "sky": "cloudy"
+          },
+          "rain": {
+            "temperatureBand": -1,
+            "precipitation": "rain",
+            "intensity": 1,
+            "wind": "moderate",
+            "humidity": "humid",
+            "sky": "cloudy"
+          },
+          "wind": {
+            "temperatureBand": 0,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "high",
+            "humidity": "dry",
+            "sky": "clear"
+          }
+        },
+        "templates": [
+          {
+            "id": "normal",
+            "weight": 70,
+            "runs": [
+              [
+                4,
+                "mild"
+              ],
+              [
+                2,
+                "cool"
+              ],
+              [
+                2,
+                "rain"
+              ],
+              [
+                4,
+                "mild"
+              ],
+              [
+                2,
+                "wind"
+              ]
+            ]
+          },
+          {
+            "id": "variable",
+            "weight": 30,
+            "runs": [
+              [
+                3,
+                "cool"
+              ],
+              [
+                3,
+                "rain"
+              ],
+              [
+                2,
+                "wind"
+              ],
+              [
+                4,
+                "mild"
+              ],
+              [
+                2,
+                "cool"
+              ]
+            ]
+          }
+        ],
+        "epistemic": "authored fictional game content candidate; not observed climate, probabilities or sunrise data",
+        "actualRegionRef": null,
+        "approved": false
+      },
+      {
+        "id": "summer",
+        "months": [
+          6,
+          7,
+          8
+        ],
+        "start": {
+          "month": 6,
+          "day": 1
+        },
+        "daylight": {
+          "day": [
+            360,
+            1140
+          ],
+          "twilight": [
+            [
+              300,
+              360
+            ],
+            [
+              1140,
+              1200
+            ]
+          ]
+        },
+        "states": {
+          "warm": {
+            "temperatureBand": 1,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "humid",
+            "sky": "cloudy"
+          },
+          "mild": {
+            "temperatureBand": 0,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "normal",
+            "sky": "clear"
+          },
+          "rain": {
+            "temperatureBand": 1,
+            "precipitation": "rain",
+            "intensity": 2,
+            "wind": "moderate",
+            "humidity": "humid",
+            "sky": "heavily_overcast"
+          },
+          "hot": {
+            "temperatureBand": 2,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "humid",
+            "sky": "clear"
+          }
+        },
+        "templates": [
+          {
+            "id": "normal",
+            "weight": 70,
+            "runs": [
+              [
+                4,
+                "warm"
+              ],
+              [
+                3,
+                "rain"
+              ],
+              [
+                3,
+                "mild"
+              ],
+              [
+                2,
+                "hot"
+              ],
+              [
+                2,
+                "warm"
+              ]
+            ]
+          },
+          {
+            "id": "pressure",
+            "weight": 30,
+            "runs": [
+              [
+                3,
+                "warm"
+              ],
+              [
+                4,
+                "rain"
+              ],
+              [
+                1,
+                "mild"
+              ],
+              [
+                4,
+                "hot"
+              ],
+              [
+                2,
+                "warm"
+              ]
+            ]
+          }
+        ],
+        "epistemic": "authored fictional game content candidate; not observed climate, probabilities or sunrise data",
+        "actualRegionRef": null,
+        "approved": false
+      },
+      {
+        "id": "autumn",
+        "months": [
+          9,
+          10,
+          11
+        ],
+        "start": {
+          "month": 9,
+          "day": 1
+        },
+        "daylight": {
+          "day": [
+            420,
+            1080
+          ],
+          "twilight": [
+            [
+              360,
+              420
+            ],
+            [
+              1080,
+              1140
+            ]
+          ]
+        },
+        "states": {
+          "mild": {
+            "temperatureBand": 0,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "normal",
+            "sky": "clear"
+          },
+          "cool": {
+            "temperatureBand": -1,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "dry",
+            "sky": "cloudy"
+          },
+          "rain": {
+            "temperatureBand": 0,
+            "precipitation": "rain",
+            "intensity": 1,
+            "wind": "moderate",
+            "humidity": "humid",
+            "sky": "cloudy"
+          },
+          "wind": {
+            "temperatureBand": -1,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "moderate",
+            "humidity": "dry",
+            "sky": "clear"
+          }
+        },
+        "templates": [
+          {
+            "id": "normal",
+            "weight": 70,
+            "runs": [
+              [
+                5,
+                "mild"
+              ],
+              [
+                2,
+                "rain"
+              ],
+              [
+                3,
+                "cool"
+              ],
+              [
+                2,
+                "mild"
+              ],
+              [
+                2,
+                "wind"
+              ]
+            ]
+          },
+          {
+            "id": "cooler",
+            "weight": 30,
+            "runs": [
+              [
+                3,
+                "mild"
+              ],
+              [
+                3,
+                "cool"
+              ],
+              [
+                2,
+                "rain"
+              ],
+              [
+                4,
+                "cool"
+              ],
+              [
+                2,
+                "wind"
+              ]
+            ]
+          }
+        ],
+        "epistemic": "authored fictional game content candidate; not observed climate, probabilities or sunrise data",
+        "actualRegionRef": null,
+        "approved": false
+      },
+      {
+        "id": "winter",
+        "months": [
+          12,
+          1,
+          2
+        ],
+        "start": {
+          "month": 12,
+          "day": 1
+        },
+        "daylight": {
+          "day": [
+            480,
+            1020
+          ],
+          "twilight": [
+            [
+              420,
+              480
+            ],
+            [
+              1020,
+              1080
+            ]
+          ]
+        },
+        "states": {
+          "cold": {
+            "temperatureBand": -1,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "dry",
+            "sky": "cloudy"
+          },
+          "veryCold": {
+            "temperatureBand": -2,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "moderate",
+            "humidity": "dry",
+            "sky": "clear"
+          },
+          "snow": {
+            "temperatureBand": -1,
+            "precipitation": "snow",
+            "intensity": 1,
+            "wind": "moderate",
+            "humidity": "normal",
+            "sky": "cloudy"
+          },
+          "mild": {
+            "temperatureBand": 0,
+            "precipitation": "none",
+            "intensity": 0,
+            "wind": "low",
+            "humidity": "normal",
+            "sky": "clear"
+          }
+        },
+        "templates": [
+          {
+            "id": "normal",
+            "weight": 70,
+            "runs": [
+              [
+                4,
+                "cold"
+              ],
+              [
+                2,
+                "snow"
+              ],
+              [
+                3,
+                "cold"
+              ],
+              [
+                2,
+                "mild"
+              ],
+              [
+                3,
+                "veryCold"
+              ]
+            ]
+          },
+          {
+            "id": "pressure",
+            "weight": 30,
+            "runs": [
+              [
+                4,
+                "veryCold"
+              ],
+              [
+                3,
+                "snow"
+              ],
+              [
+                4,
+                "cold"
+              ],
+              [
+                1,
+                "mild"
+              ],
+              [
+                2,
+                "veryCold"
+              ]
+            ]
+          }
+        ],
+        "epistemic": "authored fictional game content candidate; not observed climate, probabilities or sunrise data",
+        "actualRegionRef": null,
+        "approved": false
+      }
+    ]
+  },
+  "initialKnowledge": {
+    "id": "START-KNOWN-ACCESS",
+    "scope": "actual selected start manifest authoring rule; no changes to RC3 negative fixture",
+    "perActor": [
+      {
+        "actor": "P",
+        "placeRole": "H",
+        "knowledge": "own occupied zone and authorized personally familiar source-connected local geographic link(s); author separately"
+      },
+      {
+        "actor": "NA",
+        "placeRole": "H",
+        "knowledge": "own occupied zone and own familiar local link(s), independently authored"
+      },
+      {
+        "actor": "NB",
+        "placeRole": "G",
+        "knowledge": "own occupied zone and own familiar local link(s), independently authored"
+      }
+    ],
+    "requiredFields": [
+      "actorRef",
+      "regionVersion",
+      "originZoneRef",
+      "observedEdgeRef or visibleAccessScopeRef",
+      "known geometry provenance",
+      "observationMinute",
+      "known physical access claim or unknown",
+      "social permission evidence or unknown",
+      "exact entry/last access binding when a destination is entered"
+    ],
+    "policy": {
+      "normalStart": "At least one supported known local geographical link or valid local discovery scope, plus an explicitly authored possible reachable next observation. An authored known map does not certify current passability or social permission. No automatic graph reveal.",
+      "initialDiscovery": "Use existing review.search only for actual eligible local visibleAccessScopeRef; S normal/limited distribution applies to unknown observation, never manufacture an edge. A baseline viable path must not require endless retries; initial familiar local route may be explicitly known with access checked when traversed.",
+      "deliberatelyIsolatedStart": "Separate explicit authored variant: blocked access reason and available alternatives, no forced movement/aid; not accidental missing geography.",
+      "movement": "P0 known refs; P3/P4 actual edge, capacity, condition, personal fit and rights check. Known geography, current physical passability, destination entry and permission remain independent.",
+      "noLeak": "Actor view never lists hidden graph, unreceived report, actual stock, unknown authority or exact future history. Unknown is not safe or blocked."
+    },
+    "actualBindings": null,
+    "approved": false
+  },
+  "eventAdmission": [
+    {
+      "event": "ENV.snow",
+      "fixtureDisposition": "conditional_fixture",
+      "firstBuildDisposition": "only_explicit_variant",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "conditional_fixture",
+        "refs": [
+          "fixture.region"
+        ],
+        "requires": "explicit snow interval and authored residual ground transition; RC2 no snow"
+      },
+      "approved": false
+    },
+    {
+      "event": "ENV.cold",
+      "fixtureDisposition": "bound_reference",
+      "firstBuildDisposition": "selected_weather_profile_if_present",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "bound_reference",
+        "refs": [
+          "fixture.region"
+        ],
+        "variant": "RC2 cold interval at minute360; already described by environment schedule; do not add duplicate weather"
+      },
+      "approved": false
+    },
+    {
+      "event": "PHY.passage_blocked",
+      "fixtureDisposition": "bound_reference",
+      "firstBuildDisposition": "only_exact_authored_transition",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "bound_reference",
+        "refs": [
+          "fixture.edge.H-G"
+        ],
+        "variant": "route restriction comparison only"
+      },
+      "approved": false
+    },
+    {
+      "event": "PHY.stock_quality_loss",
+      "fixtureDisposition": "bound_reference",
+      "firstBuildDisposition": "only_exact_authored_transition",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "bound_reference",
+        "refs": [
+          "P.food.base"
+        ],
+        "variant": "separate positive quality transition case; no physical loss"
+      },
+      "approved": false
+    },
+    {
+      "event": "SVC.power_interruption",
+      "fixtureDisposition": "missing_target",
+      "firstBuildDisposition": "held_until_exact_selected_target",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "missing_target",
+        "refs": [],
+        "requires": "actual site power service; RC3 none, portable cells unaffected"
+      },
+      "approved": false
+    },
+    {
+      "event": "SVC.communication_interruption",
+      "fixtureDisposition": "conditional_fixture",
+      "firstBuildDisposition": "only_explicit_variant",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "conditional_fixture",
+        "refs": [
+          "H.authored-signal.A"
+        ],
+        "requires": "explicitly active fictional transmitter service; use only a separate signal fixture, no inference from radio cell"
+      },
+      "approved": false
+    },
+    {
+      "event": "SVC.thermal_service_interruption",
+      "fixtureDisposition": "missing_target",
+      "firstBuildDisposition": "held_until_exact_selected_target",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "missing_target",
+        "refs": [],
+        "requires": "actual active heating/cooling service; RC3 neutral fixture has none"
+      },
+      "approved": false
+    },
+    {
+      "event": "SVC.supply_interruption",
+      "fixtureDisposition": "conditional_fixture",
+      "firstBuildDisposition": "only_explicit_variant",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "conditional_fixture",
+        "refs": [
+          "C"
+        ],
+        "requires": "actual operating source/service with delegated operator; baseline not offering"
+      },
+      "approved": false
+    },
+    {
+      "event": "SOC.cooperation",
+      "fixtureDisposition": "conditional_fixture",
+      "firstBuildDisposition": "only_explicit_variant",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "conditional_fixture",
+        "refs": [
+          "P",
+          "NA"
+        ],
+        "requires": "accepted actual contact/consent and completed joint action; no automatic relation effect"
+      },
+      "approved": false
+    },
+    {
+      "event": "GOV.shelter_access_change",
+      "fixtureDisposition": "bound_reference",
+      "firstBuildDisposition": "only_exact_authored_transition",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "bound_reference",
+        "refs": [
+          "H.rest.position.1",
+          "R.rest.position.1"
+        ],
+        "requires": "explicit authorized change to a selected actor's permission, capacity unchanged"
+      },
+      "approved": false
+    },
+    {
+      "event": "REC.aid_plan",
+      "fixtureDisposition": "missing_target",
+      "firstBuildDisposition": "held_until_exact_selected_target",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "missing_target",
+        "refs": [],
+        "requires": "authored finite external source/plan; baseline external inflow0"
+      },
+      "approved": false
+    },
+    {
+      "event": "REC.aid_arrival",
+      "fixtureDisposition": "missing_target",
+      "firstBuildDisposition": "held_until_exact_selected_target",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "missing_target",
+        "refs": [],
+        "requires": "same selected plan and actual source/transit/arrival; no new stock in baseline"
+      },
+      "approved": false
+    },
+    {
+      "event": "REC.aid_distribution",
+      "fixtureDisposition": "conditional_fixture",
+      "firstBuildDisposition": "only_explicit_variant",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "conditional_fixture",
+        "refs": [
+          "C.food.stock.1",
+          "C"
+        ],
+        "requires": "actual finite delegated offer, eligible actor, valid destination, completed receipt; do not label C stock as external arrival"
+      },
+      "approved": false
+    },
+    {
+      "event": "REC.partial_restoration",
+      "fixtureDisposition": "missing_target",
+      "firstBuildDisposition": "held_until_exact_selected_target",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "missing_target",
+        "refs": [],
+        "requires": "existing impaired service, exact cause, actual restoration evidence"
+      },
+      "approved": false
+    },
+    {
+      "event": "REC.restriction_release",
+      "fixtureDisposition": "bound_reference",
+      "firstBuildDisposition": "only_exact_authored_transition",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "bound_reference",
+        "refs": [
+          "fixture.edge.H-G"
+        ],
+        "requires": "exact prior route restriction, authority, evaluation; preserve unrelated causes"
+      },
+      "approved": false
+    },
+    {
+      "event": "REC.support_cancellation",
+      "fixtureDisposition": "missing_target",
+      "firstBuildDisposition": "held_until_exact_selected_target",
+      "actualTarget": null,
+      "originalContract": {
+        "kind": "missing_target",
+        "refs": [],
+        "requires": "existing pending plan; no external plan in baseline"
+      },
+      "approved": false
+    }
+  ],
+  "geography": {
+    "sourceURL": "https://api.openstreetmap.org/api/0.6/map?bbox=126.972,37.5615,126.984,37.5715",
+    "bbox": [
+      126.972,
+      37.5615,
+      126.984,
+      37.5715
+    ],
+    "previousAttempts": "Geofabrik fixed source two GET and HEAD failed, bounded official API GET DNS failed; this turn web access unable to retrieve exact file. No new raw bytes or data.",
+    "nextInput": "User-provided original .osm XML or approved extract; keep raw private, check exact bytes and metadata first, use existing U228 typed geometry/topology/allowlist evidence with source-type-correct provenance, inspect completeness before role-to-place binding and ODbL review.",
+    "actualHash": null,
+    "actualRightsApproval": false
+  },
+  "verification": {
+    "checks": {
+      "season4": true,
+      "template8": true,
+      "axisValues": true,
+      "light": true,
+      "anchor": true,
+      "events16": true,
+      "identity": true,
+      "blocked": true,
+      "notApproved": true
+    },
+    "count": 9,
+    "scope": "static authored interval totals/weights, allowed values, original anchors/IDs, statuses. No real climate, geography or runtime executed."
+  },
+  "remaining": [
+    "Explicit scope/values approval; actual region and per-zone environment/initial observation mapping; chosen event targets/recipes; actual static package and rights; U21/P1 R6/P2-E/P3 unchanged"
+  ]
+}

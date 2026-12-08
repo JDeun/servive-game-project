@@ -329,3 +329,7 @@ OSM 기본 원천 채택에 따라 실제 지리에서 필요한 입력과 작�
 ## 13. RC2 제한 bbox 원천 취득 확인 (2026-12-08)
 
 [RC2](research-data/current-selected-static-design-package-v0.1-2026-12-08.json) geo.alternateAttempt. 기존 전국 PBF GET2/HEAD1 재시도 대신 동일 작업 bbox의 공식 OSM API map GET 1회를 시도했다. curl6, Could not resolve host: api.openstreetmap.org, bytes0/SHA256 null/실제 객체·패키지 없음. 이전 Geofabrik pin을 변경하지 않았으며 성공한 경우에도 새 snapshot 후보로 검수해야 한다. [OSM copyright](https://www.openstreetmap.org/copyright)·[OSMF 고지](https://osmfoundation.org/wiki/Licence/Attribution_Guidelines)·[파생 DB 지침](https://osmfoundation.org/wiki/Licence/Community_Guidelines/Produced_Work_-_Guideline)에 따라 지도 데이터와 가상 상태를 분리하고 지도/라이선스 고지 및 적용되는 파생 DB 제공 의무 검수. 실제 파일과 권리/경계/객체/관계 검수 미완. #9/G06/B01/02 blocked 유지.
+
+## 14. 실제 원본 인계 경로
+
+§13의 원본 URL은 이번 웹 조회에서도 파일 bytes를 취득하지 못했다. [공식 API](https://api.openstreetmap.org/api/0.6/map?bbox=126.972,37.5615,126.984,37.5715)에서 사용자 환경으로 저장한 원본 .osm XML 또는 승인된 적법 extract를 인계받아 원천 URL/취득 시점·bytes/hash·bbox 및 객체 ID/version/참조 완전성부터 확인한다. XML은 날짜 고정 Geofabrik PBF와 다른 원천 판본이므로 PBF hash/추출기 기록을 허위로 재사용하지 않는다. 기존 U228의 typed source, safe tag/geometry/topology 검사 재사용 및 누락 relation/경계 의존성 명시. 원본은 검수 전 공개 저장소에 자동 업로드하지 않고 실제 지리와 가상 인물/물자/권리를 분리. 실제 원본 취득0·B01/02/#9 blocked 유지. [OSM API bbox 규격](https://wiki.openstreetmap.org/wiki/API_v0.6#Retrieving_map_data_by_bounding_box:_GET_/api/0.6/map)은 모든 relation dependency나 bbox를 교차하지만 내부 node가 없는 way를 보장하지 않으므로 해당 범위는 검사 대상으로 남긴다.
