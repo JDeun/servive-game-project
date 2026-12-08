@@ -11,8 +11,9 @@ import re
 import subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-BASE='58afbb8c773e77ed449fe39c8f09456190468de1'
-MASTER='docs/research-data/product-technical-design-completion-v1-2026-12-08.json'
+BASE='36045de69b93d4649bf84e8acf35310cf7bf3ab7'
+GAME_BASE='58afbb8c773e77ed449fe39c8f09456190468de1'
+MASTER='docs/research-data/product-design-readiness-review-v1-2026-12-09.json'
 checks=[]
 
 def read(path):return json.loads((ROOT/path).read_text())
@@ -55,10 +56,18 @@ for source in master['sourcePins']:
     check('current_pin:'+source['path'],len(body)==source['bytes'] and hashlib.sha256(body).hexdigest()==source['sha256'] and
           hashlib.sha1(b'blob '+str(len(body)).encode()+b'\0'+body).hexdigest()==source['gitBlob'])
 for source in master['gameBaseline']['sourcePinsAtBaseline']:
-    body=subprocess.check_output(['git','show',BASE+':'+source['path']],cwd=ROOT)
+    body=subprocess.check_output(['git','show',GAME_BASE+':'+source['path']],cwd=ROOT)
     check('historical_game_pin:'+source['path'],hashlib.sha256(body).hexdigest()==source['sha256'])
 check('original_game_ledger_unmodified',sha(master['gameBaseline']['path'])==master['gameBaseline']['sha256'] and
-      subprocess.check_output(['git','show',BASE+':'+master['gameBaseline']['path']],cwd=ROOT)==(ROOT/master['gameBaseline']['path']).read_bytes())
+      subprocess.check_output(['git','show',GAME_BASE+':'+master['gameBaseline']['path']],cwd=ROOT)==(ROOT/master['gameBaseline']['path']).read_bytes())
+previous=master['previousTechnicalBaseline']
+check('previous_technical_verdict_preserved_as_history',previous['commit']==BASE and sha(previous['path'])==previous['sha256'] and
+      subprocess.check_output(['git','show',BASE+':'+previous['path']],cwd=ROOT)==(ROOT/previous['path']).read_bytes())
+for source in previous['sourcePinsAtBaseline']:
+    body=subprocess.check_output(['git','show',BASE+':'+source['path']],cwd=ROOT)
+    check('historical_technical_pin:'+source['path'],hashlib.sha256(body).hexdigest()==source['sha256'])
+check('universal_completion_claim_withdrawn',master['universalCompletionClaimAccepted'] is False and len(master['findings'])==6 and
+      all(f['status']=='corrected_in_design_contract' for f in master['findings']) and master['remainingResearchAndAcceptance'])
 for document_name,document in [('storage',storage),('command',command),('release',release)]:
     for source in document.get('sourcePins',[]):
         if 'path' not in source or 'sha256' not in source:continue
@@ -110,6 +119,21 @@ for document in [runtime,manifest,command,storage,release]:
             ptr(read(match[1]),match[2]);data_pointers+=1
 check('explicit_local_data_pointers_resolve',data_pointers>0)
 method_map={m['canonicalEngineMethod']:m for m in runtime['ipc']['methodMapping'] if m['domain']=='engine'}
+desktop_commands={m['command'] for m in runtime['ipc']['methodMapping'] if m['domain']=='desktop'}
+check('explicit_preparation_and_world_pause_methods',{'preparation.open','world.control'}<=desktop_commands and len(desktop_commands)==15 and len(runtime['ipc']['methodMapping'])==20)
+check('selected_player_name_has_legal_prepare_input','playerName' in command['jsonSchemas']['$defs']['preparation']['properties'] and
+      'playerName' in command['jsonSchemas']['$defs']['preparation']['required'])
+check('selected_name_format_has_native_evidence',command['jsonSchemas']['$defs']['playerName']['format']=='sg-player-name-v1' and
+      command_report['nameValidation']['status']=='passed' and command_report['nameValidation']['fixtureCount']>=30 and
+      all(command_report['nameValidation']['observed'][k]==command['nameValidation']['authoritativeRuntime'][k] for k in ['electron','node','icu','unicode']))
+actor_order=read('docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json')['finalActionAuthoring']['bindings']['actorUniverse']
+check('same_admission_actor_order_in_both_contracts',command['admissionOrdering']['actorOrder']==storage['admissionOrder']['actorAliases']==actor_order)
+meta_table=next(t for t in storage['physicalTables'] if t['name']=='meta_operation_receipt')
+check('original_begin_context_is_a_stored_identity',meta_table['primaryKey']==['request_id'] and
+      any(c['name']=='begin_preparation_binding_hash' for c in meta_table['columns']) and
+      'beginPreparationBindingHash' in storage['jsonSchemas']['$defs']['RecoveryControlV1']['properties']['metaReceipts']['items']['required'])
+meta_ops=storage['jsonSchemas']['$defs']['MetaOutcomeV1']['properties']['operation']['enum']
+check('new_metadata_operations_persist_without_gameplay_purposes',{'preparation.open','world.control'}<=set(meta_ops))
 check('five_engine_methods_match',set(method_map)=={x['canonical'] for x in command['methods']}=={'beginRun','getView','submitIntent','getReceipt','controlJob'})
 for method in command['methods']:
     other=method_map[method['canonical']]
@@ -133,6 +157,11 @@ check('radio_selected_modes_exact',command['radioSelection']['modes']==['set','l
 check('scope_10_plus4_and63_preserved',len(command['viewPolicy']['workspaces'])==10 and len(command['viewPolicy']['sharedResponsibilities'])==4 and len(command['viewPolicy']['components'])==63)
 
 check('exact_runtime_manifest_hash',runtime['runtimeManifestSha256']==sha('docs/product-design/runtime-manifest-v1.json'))
+check('strict_schema_bundle_compile_current',runtime['verification']['strictAjv']['compilePassed'] is True)
+for source in runtime['verification']['strictAjv']['schemaObjectDigests']:
+    value=ptr(read(source['path']),source['pointer'])
+    digest=hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+    check('compiled_schema_digest:'+source['id'],digest==source['sha256'])
 check('same_native_driver_versions',manifest['embeddedRuntime']['electron']=='45.6.1' and manifest['embeddedRuntime']['node']=='24.23.0' and
       manifest['embeddedRuntime']['sqlite']=='3.54.1' and manifest['embeddedRuntime']['driver']=='node:sqlite')
 for key in ['selected-build-node','selected-electron']:
@@ -151,19 +180,21 @@ check('media_92_and_memory_budget_agree',len(release['production']['rasterOutput
 check('all_three_user_facts_resolved',len(release['externalInputs'])==3 and all(x['resolvedForCurrentPlan'] for x in release['externalInputs']))
 check('zero_upfront_policy_not_silent_spending',release['budget']['incrementalCashCapKrw']==0 and release['budget']['actualCashKrw']==0 and
       'confirmed' in release['budget']['salesDeductionsAllowed'] and not release['product']['simultaneousLaunchCurrentlyFeasible'])
+check('itch_voluntary_share_has_a_design_value_without_activation',release['distribution']['itchPaymentSelection']['platformRevenueShare']['plannedPercent']==0 and
+      release['distribution']['itchPaymentSelection']['platformRevenueShare']['state']=='selected_for_first_release_not_activated')
 check('public_release_blocked_not_renamed_complete',master['publicReleaseReady'] is False and release['releaseAuthorized'] is False and
       runtime['packaging']['macos']['publicReleaseStatus'].startswith('BLOCKED'))
 
 for owner in master['owners']:
     content=(ROOT/owner['path']).read_text()
-    check('owner_current_pointer:'+owner['path'],'<!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->' in content and '## '+owner['section'] in content and
-          'product-technical-design-completion-v1-2026-12-08.json' in content)
-check('README_current_entry','PRODUCT-TECH-DESIGN-V1-2026-12-08' in (ROOT/'README.md').read_text())
+    check('owner_current_pointer:'+owner['path'],'<!-- PRODUCT-DESIGN-READINESS-2026-12-09 -->' in content and '## '+owner['section'] in content and
+          'product-design-readiness-review-v1-2026-12-09.json' in content)
+check('README_current_entry','PRODUCT-DESIGN-READINESS-2026-12-09' in (ROOT/'README.md').read_text())
 check('no_implementation_or_existing_package_mutation',subprocess.check_output(['git','diff','--name-only',BASE,'--','src','package.json','package-lock.json'],cwd=ROOT).strip()==b'')
 
-report={'status':'passed','auditVersion':1,'basisCommit':BASE,'checksPassed':len(checks),'checks':checks,
+report={'status':'passed','auditVersion':2,'basisCommit':BASE,'checksPassed':len(checks),'checks':checks,
         'resolvedLocalSchemaRefs':resolved,'schemaResources':list(registry),
-        'counts':{'physicalTables':len(tables),'logicalObjects':33,'logicalFields':289,'gameplayPurposes':26,'engineMethods':5,'workspaces':10,'commonResponsibilities':4,'uiComponents':63},
+        'counts':{'physicalTables':len(tables),'logicalObjects':33,'logicalFields':289,'gameplayPurposes':26,'engineMethods':5,'desktopMethods':len(desktop_commands),'workspaces':10,'commonResponsibilities':4,'uiComponents':63,'correctedDesignFindings':6},
         'sha256':{'master':sha(MASTER),'script':sha('experiments/product-technical-design-integration-audit.py')},
         'actualProductRuns':0,'actualWindowsMacPackagesAccepted':0,'actualAssetsCreated':0,
         'limits':'Cross-contract source/schema/scope alignment only. Individual actual DDL and builtin-driver probes retain their separate execution/platform limits; not a full gameplay, GUI, OS, durability or public-release test.'}

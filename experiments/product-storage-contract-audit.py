@@ -303,7 +303,6 @@ def fresh(db):
            control_generation=0, control_record_hash=None, created_utc=UTC)
     insert(db, 'migration_receipt', migration_id='fresh-create-v1', from_version=0, to_version=1,
            ddl_sha256=sha(DDL.encode()), contract_sha256=contract_digest(), completed_utc=UTC)
-    insert(db, 'profile', profile_id=PROFILE, profile_epoch=EPOCH, revision=0, created_utc=UTC)
     preferences = {'textScalePct': 100, 'motion': 'system', 'captions': True,
                    'audio': {'muted': False, 'masterPct': 100, 'musicPct': 50, 'ambiencePct': 70, 'effectsPct': 80}}
     insert(db, 'ui_preference', singleton=1, revision=0, preferences_json=preferences)
@@ -311,7 +310,7 @@ def fresh(db):
     return shape
 
 
-def selected_fixture(db):
+def selected_fixture(db, player_name='서하'):
     """Actual chosen spring/reference/zero-preparation finite authoring rows.
 
     Only their storage representations are inserted. This does not calculate
@@ -323,6 +322,10 @@ def selected_fixture(db):
     configs = {r['configurationId']: r for r in static['configurations'] if r['configurationId']}
     actions = load('current-action-event-binding-review-v0.1-2026-12-08.json')['actions']
     db.execute('BEGIN IMMEDIATE')
+    # The bounded selected-world fixture provisions its already authorized
+    # profile explicitly; fresh() itself has no profile or preparation side effect.
+    # The separate first-install metadata probe below exercises preparation.open.
+    insert(db, 'profile', profile_id=PROFILE, profile_epoch=EPOCH, revision=0, created_utc=UTC)
     package_hashes = {}
     for key, filename, kind in [('population', 'local-population-npc-lifecycle-rules-v0.1-2026-12-08.json', 'rules'),
                                 ('stock', 'local-stock-distribution-and-value-rules-v0.1-2026-12-08.json', 'initial_manifest'),
@@ -349,7 +352,7 @@ def selected_fixture(db):
     for index, action in enumerate(actions):
         insert(db, 'static_reference', ref_id=action['id'], ref_kind='action', version='1', source_id='source.actions',
                json_pointer='/actions/'+str(index), content_sha256=digest_json(action), selection='supported')
-    principals = {a['id']: ('actor', a['authoredName']) for a in p['actors']}
+    principals = {a['id']: ('actor', player_name if a['id']=='actor.P' else a['authoredName']) for a in p['actors']}
     for a in p['actors']:
         principals[a['householdRef']] = ('household', a['householdRef'])
     for place in p['places']:
@@ -373,7 +376,7 @@ def selected_fixture(db):
     for actor in p['actors']:
         needs = {name+'_q': value*10080 for name, value in actor['initialNeeds'].items()}
         insert(db, 'actor', actor_id=actor['id'], principal_id=actor['id'], control='player' if actor['id']=='actor.P' else 'npc',
-               lifecycle='alive', initially_identified=int(actor['id']=='actor.P'), authored_name=actor['authoredName'],
+               lifecycle='alive', initially_identified=int(actor['id']=='actor.P'), authored_name=player_name if actor['id']=='actor.P' else actor['authoredName'],
                location_kind='place', place_id=actor['initialPlaceRef'], route_id=None, transit_from_id=None,
                transit_work=None, transit_target_work=None, **needs, comfort_g=actor['burden']['comfortG'], hard_g=actor['burden']['hardG'],
                body_json={'schemaVersion': 1, 'baseMobility': 3, 'baseManipulation': 3, 'sleepState': 'awake',
@@ -489,6 +492,22 @@ def selected_fixture(db):
                    'knownSourceLabel':None,'knownOriginalTime':None,'knownScope':None,'knownCorrectionPublicRef':None,
                    'meaningTokens':[],'initialAuthoredPremise':True,'deviceObservation':None})
             insert(db,'known_reference',actor_id=actor['id'],public_ref=public,observation_id=obs,route_id=route)
+    # The selected editable name is an explicit preparation override, never a
+    # mutation of the immutable authored source or another actor's knowledge.
+    own_name={'schemaVersion':1,'topic':'own_name','claimText':player_name,'publicTargetRefs':['known.P.self_name'],
+              'quantity':None,'knownSourceLabel':None,'knownOriginalTime':None,'knownScope':'self',
+              'knownCorrectionPublicRef':None,'meaningTokens':[],'initialAuthoredPremise':True,'deviceObservation':None}
+    insert(db,'knowledge',actor_id='actor.P',observation_id='initial.P.own_name',public_ref='known.P.self_name',kind='initial',
+           evidence_receipt_id=None,issued_at=None,received_at=0,supersedes_observation_id=None,meaning_revision=0,known_json=own_name)
+    insert(db,'known_reference',actor_id='actor.P',public_ref='known.P.self_name',observation_id='initial.P.own_name',target_actor_id='actor.P')
+    manifest={'schemaVersion':1,'runId':RUN,'selectionId':'DESIGN-COMPLETION-2026-12-08','season':'spring','reserve':'reference.HP',
+              'preparation':{'requestId':'audit.selected.start','budgetPoints':4,'full500':0,'empty750':0,'spentPoints':0,'expiredPoints':4,
+                             'entitlementSnapshotHash':ZERO,'playerName':player_name},
+              'entries':[],'sourceAllocations':[],'manifestSourceHash':package_hashes['stock']}
+    # This is the existing partial storage fixture, not a product importer or a
+    # complete playable manifest; the new probe checks the name's closed field
+    # and transaction ownership only. Full domain admission remains unexecuted.
+    insert(db,'initial_manifest',manifest_id='audit.manifest.name_binding',content_hash=digest_json(manifest,'SG-MANIFEST-1\n'),manifest_json=manifest)
     journal(db)
     insert(db,'clock',singleton=1,now_minute=0,phase='P7',next_event_seq=0,next_accept_seq=0,internal_revision=0,last_commit_seq=0)
     update_checkpoint(db,0,0)
@@ -581,11 +600,29 @@ def main(write_report=False):
     checked('repeat_basis_preserves_negation',decision_basis_hash('actor.P',changed)!=original_basis)
     with tempfile.TemporaryDirectory(prefix='sg-storage-design-audit-') as temp:
         root=Path(temp);path=root/'world.sqlite3';db=connect(path);shape=fresh(db)
+        checked('fresh_create_has_no_profile_preparation_or_world',all(query_count(db,t)==0 for t in ('profile','preparation_session','run_identity','run_binding','actor','asset')))
         checked('literal_DDL_all_tables_STRICT',query_count(db,'sqlite_schema')>0 and sum(r[-1] for r in db.execute('PRAGMA table_list') if r[1] in TABLES)==len(TABLES),{'tables':len(TABLES)})
         checked('config_DELETE_EXTRA_FK_secure_delete',db.execute('PRAGMA journal_mode').fetchone()==('delete',) and db.execute('PRAGMA synchronous').fetchone()==(3,) and db.execute('PRAGMA foreign_keys').fetchone()==(1,) and db.execute('PRAGMA secure_delete').fetchone()==(1,))
         rollback=connect();rollback.executescript('BEGIN IMMEDIATE;\n'+DDL);rollback.execute('ROLLBACK')
         checked('fresh_DDL_rollback_no_partial_schema',rollback.execute("SELECT COUNT(*) FROM sqlite_schema WHERE type='table'").fetchone()[0]==0);rollback.close()
         p,s,bodies=selected_fixture(db)
+        selected_name='서하'
+        stored_manifest=strict_parse(db.execute('SELECT manifest_json FROM initial_manifest').fetchone()[0])
+        own_name=strict_parse(db.execute("SELECT known_json FROM knowledge WHERE actor_id='actor.P' AND observation_id='initial.P.own_name'").fetchone()[0])
+        # This valid one-grapheme NFC example is semantically checked by the
+        # separate pinned Electron command audit. Here check the storage shape
+        # does not silently reapply a 4096-code-point ordinary-text restriction.
+        long_name='a'+'\u0338'*4096
+        long_own_name=copy.deepcopy(own_name);long_own_name['claimText']=long_name
+        checked('own_name_storage_has_no_ordinary_text_length_intersection',strict_parse(validate_json('KnowledgeV1',long_own_name))['claimText']==long_name)
+        known_name=copy.deepcopy(long_own_name);known_name['topic']='known_name';known_name['initialAuthoredPremise']=False
+        checked('received_known_name_uses_same_exact_name_shape',strict_parse(validate_json('KnowledgeV1',known_name))['claimText']==long_name)
+        ordinary_text=copy.deepcopy(long_own_name);ordinary_text['topic']='route'
+        expected_reject('ordinary_knowledge_text_keeps_existing_4096_limit',lambda:validate_json('KnowledgeV1',ordinary_text))
+        checked('edited_name_manifest_actor_own_knowledge_same_transaction',stored_manifest['preparation']['playerName']==selected_name and
+                db.execute("SELECT authored_name FROM actor WHERE actor_id='actor.P'").fetchone()==(selected_name,) and own_name['claimText']==selected_name)
+        checked('edited_name_does_not_reveal_or_rename_other_actors',all(db.execute('SELECT authored_name FROM actor WHERE actor_id=?',(a['id'],)).fetchone()==(a['authoredName'],) for a in p['actors'] if a['id']!='actor.P') and
+                not db.execute("SELECT 1 FROM knowledge WHERE actor_id!='actor.P' AND json_extract(known_json,'$.claimText')=?",(selected_name,)).fetchone())
         checked('actual_selected_25_13_12_1960',tuple(query_count(db,t) for t in ('actor','place','route','asset'))==(25,13,12,1960))
         checked('actual_finite_mass_water_energy_charge',sum(b['shell']+b['amount'] for b in bodies.values())==897070 and sum(b['amount'] for b in bodies.values() if b['unit']=='mL')==632400 and sum(b['energy'] for b in bodies.values())==567000*5040 and sum(b.get('chargeQuanta') or 0 for b in bodies.values())==3240)
         checked('all_selected_fit_and_placement',query_count(db,'asset_fit')==151 and query_count(db,'asset_placement')==1960)
@@ -598,14 +635,50 @@ def main(write_report=False):
         db.execute('ROLLBACK');contender.close()
         # Profile-scoped rejected start and exact retry do not create a dummy Run.
         db.execute('BEGIN IMMEDIATE')
+        prepare_payload={'schemaVersion':1,'profileEpoch':EPOCH,'selectionId':'DESIGN-COMPLETION-2026-12-08',
+                         'packageHashes':{'rules':sha((DATA/'local-population-npc-lifecycle-rules-v0.1-2026-12-08.json').read_bytes()),
+                                          'catalogue':sha((DATA/'current-selected-static-design-package-v0.1-2026-12-08.json').read_bytes()),
+                                          'region':sha((DATA/'selected-region-source-and-fictional-bindings-2026-12-08.json').read_bytes()),
+                                          'scenario':sha((DATA/'local-population-npc-lifecycle-rules-v0.1-2026-12-08.json').read_bytes())},
+                         'seedEncoding':'utf8','seedText':'audit-frozen-preparation','generatorVersion':'audit.no_generator_executed',
+                         'appliedEntitlements':[],'entitlementSnapshotHash':ZERO,'finiteOffers':{'full500':2,'empty750':1},'budgetPoints':4}
+        prepare_hash=digest_json(prepare_payload,'SG-PREPARATION-1\n')
+        # Dedicated first-install metadata transaction on an independent fresh
+        # DB; no application endpoint, seed generator or world is executed.
+        first=connect();fresh(first);first.execute('BEGIN IMMEDIATE')
+        insert(first,'profile',profile_id=PROFILE,profile_epoch=EPOCH,revision=0,created_utc=UTC)
+        insert(first,'preparation_session',session_id='audit.preparation.first',profile_id=PROFILE,profile_epoch=EPOCH,
+               binding_hash=prepare_hash,session_json=prepare_payload,accepted_run_id=None)
+        first_fingerprint=digest_json({'profileEpoch':None,'operation':'preparation.open','args':{}},'SG-META-1\n')
+        first_open={'operation':'preparation.open','status':'committed','targetId':PROFILE,'profileEpoch':None,'createdRunId':None,
+                    'beginRunReceipt':None,'storageCommitted':True,'backupCommitted':False,'cleanupPending':False,'reason':None}
+        insert(first,'meta_operation_receipt',profile_epoch=None,request_id='preparation.open.first',operation='preparation.open',fingerprint=first_fingerprint,
+               target_kind='profile',target_id=PROFILE,created_run_id=None,confirmation_digest=None,status='committed',result_json=first_open,storage_tx_seq=1)
+        sql_integrity(first);first.execute('COMMIT')
+        checked('explicit_first_preparation_creates_one_profile_and_session_from_null',query_count(first,'profile')==query_count(first,'preparation_session')==1 and
+                all(query_count(first,t)==0 for t in ('run_identity','run_binding','actor','asset')) and first.execute('SELECT profile_epoch,fingerprint FROM meta_operation_receipt').fetchone()==(None,first_fingerprint))
+        first.close()
+        insert(db,'preparation_session',session_id='audit.preparation.original',profile_id=PROFILE,profile_epoch=EPOCH,
+               binding_hash=prepare_hash,session_json=prepare_payload,accepted_run_id=RUN)
+        submitted_preparation={'selection':{'seasonStart':'03-01 18:00','reserveProfile':'reference.HP'},
+                               'cart':{'full500':0,'empty750':0},'playerName':selected_name}
+        start_fingerprint=digest_json({'preparation':submitted_preparation,'profileEpoch':EPOCH,'preparationSessionBindingHash':prepare_hash},'SG-BEGIN-1\n')
         rejected_start={'operation':'run.begin','status':'rejected','targetId':PROFILE,'profileEpoch':EPOCH,'createdRunId':None,
                         'beginRunReceipt':{'requestId':'start.rejected.1','runId':None,'status':'rejected','reason':'BUSY'},
                         'storageCommitted':True,'backupCommitted':False,'cleanupPending':False,'reason':None}
-        insert(db,'meta_operation_receipt',profile_epoch=EPOCH,request_id='start.rejected.1',operation='run.begin',fingerprint=ZERO,
+        insert(db,'meta_operation_receipt',profile_epoch=EPOCH,request_id='start.rejected.1',operation='run.begin',fingerprint=start_fingerprint,begin_preparation_binding_hash=prepare_hash,
                target_kind='profile',target_id=PROFILE,created_run_id=None,confirmation_digest=None,status='rejected',result_json=rejected_start,storage_tx_seq=0)
         db.execute('COMMIT')
         checked('rejected_begin_has_null_run_no_dummy_identity',query_count(db,'run_identity')==1 and db.execute("SELECT created_run_id FROM meta_operation_receipt WHERE request_id='start.rejected.1'").fetchone()==(None,))
-        savepoint_reject(db,'global_meta_duplicate_id_even_after_epoch_change',"INSERT INTO meta_operation_receipt SELECT profile_epoch||'.new',request_id,operation,fingerprint,target_kind,target_id,created_run_id,confirmation_digest,status,result_json,storage_tx_seq FROM meta_operation_receipt WHERE request_id='start.rejected.1'")
+        savepoint_reject(db,'global_meta_duplicate_id_even_after_epoch_change',"INSERT INTO meta_operation_receipt SELECT profile_epoch||'.new',request_id,operation,fingerprint,begin_preparation_binding_hash,target_kind,target_id,created_run_id,confirmation_digest,status,result_json,storage_tx_seq FROM meta_operation_receipt WHERE request_id='start.rejected.1'")
+        savepoint_reject(db,'begin_original_binding_hash_is_immutable',"UPDATE meta_operation_receipt SET begin_preparation_binding_hash=? WHERE request_id='start.rejected.1'",(ZERO,))
+        savepoint_reject(db,'begin_requires_original_binding_hash',"INSERT INTO meta_operation_receipt SELECT profile_epoch,'start.missing.binding',operation,fingerprint,NULL,target_kind,target_id,created_run_id,confirmation_digest,status,result_json,storage_tx_seq FROM meta_operation_receipt WHERE request_id='start.rejected.1'")
+        changed_preparation=copy.deepcopy(submitted_preparation);changed_preparation['playerName']='서하나'
+        checked('changed_player_name_changes_exact_begin_fingerprint',digest_json({'preparation':changed_preparation,'profileEpoch':EPOCH,'preparationSessionBindingHash':prepare_hash},'SG-BEGIN-1\n')!=start_fingerprint)
+        actor_order=CONTRACT['admissionOrder']['actorAliases']
+        source_order=load('current-action-event-binding-review-v0.1-2026-12-08.json')['finalActionAuthoring']['bindings']['actorUniverse']
+        checked('same_P0_batch_order_explicitly_reuses_original_25_actor_order',actor_order==source_order and len(set(actor_order))==25)
+        checked('same_P0_new_ties_ignore_input_iteration_order',sorted(['N02','P','N01'],key=actor_order.index)==sorted(['N01','N02','P'],key=actor_order.index)==['P','N01','N02'])
         # Explicit directed contribution revisions retain history before clamping.
         db.execute('BEGIN IMMEDIATE')
         own_observation=db.execute("SELECT observation_id FROM knowledge WHERE actor_id='actor.P' ORDER BY observation_id LIMIT 1").fetchone()[0]
@@ -670,6 +743,7 @@ def main(write_report=False):
             saved=db.execute("SELECT fingerprint,status FROM request_receipt WHERE request_id='request.intake.1'").fetchone();require(saved==(request_fingerprint(request),'completed'),'duplicate fingerprint/outcome')
         checked('commit_ack_loss_retry_no_second_debit',db.execute("SELECT available,consumed FROM source_account WHERE source_id='HP.water' AND unit='mL'").fetchone()==debit)
         checked('partial_intake_exact_origin_and_empty_shell_retained',db.execute("SELECT balance FROM lot_balance WHERE lot_id='lot.HP.water.1'").fetchone()==(400,) and query_count(db,'asset')==1960 and 2520000*100//500==504000)
+        savepoint_reject(db,'accepted_job_sequence_cannot_be_reassigned',"UPDATE job SET accepted_seq=accepted_seq+1 WHERE job_id='job.intake.1'")
         savepoint_reject(db,'final_receipt_cannot_change',"UPDATE request_receipt SET status='failed' WHERE request_id='request.intake.1'")
         savepoint_reject(db,'stage_receipt_exactly_once',"INSERT INTO stage_receipt SELECT * FROM stage_receipt LIMIT 1")
         db.execute('BEGIN IMMEDIATE')
@@ -677,6 +751,17 @@ def main(write_report=False):
         insert(db,'request_receipt',actor_id='actor.P',request_id='control.unknown.1',request_kind='job_control',target_request_id=None,fingerprint=request_fingerprint(control,'control'),normalized_request_json=control,status='rejected',job_id=None,own_outcome_json=receipt('control.unknown.1','rejected',1,'JOB_CONTROL_UNAVAILABLE'),created_minute=1,last_storage_seq=3)
         update_checkpoint(db,1,3);db.execute('COMMIT')
         checked('unknown_job_control_durable_without_dummy_intent_or_job',query_count(db,'job')==1)
+        checked('job_control_does_not_allocate_acceptance_sequence',db.execute('SELECT next_accept_seq FROM clock').fetchone()==(1,) and db.execute('SELECT accepted_seq FROM job').fetchone()==(0,))
+        before_world_control=snapshot(db)[0]
+        db.execute('SAVEPOINT execution_metadata_probe')
+        pause_result={'operation':'world.control','status':'committed','targetId':RUN,'profileEpoch':EPOCH,'createdRunId':None,'beginRunReceipt':None,
+                      'storageCommitted':True,'backupCommitted':False,'cleanupPending':False,'reason':None}
+        pause_args={'operation':'pause','expectedPauseRevision':None}
+        insert(db,'meta_operation_receipt',profile_epoch=EPOCH,request_id='world.pause.probe',operation='world.control',
+               fingerprint=digest_json({'profileEpoch':EPOCH,'operation':'world.control','args':pause_args},'SG-META-1\n'),
+               target_kind='run',target_id=RUN,created_run_id=None,confirmation_digest=None,status='committed',result_json=pause_result,storage_tx_seq=3)
+        checked('world_control_receipt_changes_no_world_job_or_acceptance',snapshot(db)[0]==before_world_control and db.execute('SELECT next_accept_seq FROM clock').fetchone()==(1,))
+        db.execute('ROLLBACK TO execution_metadata_probe');db.execute('RELEASE execution_metadata_probe')
         before_clock=db.execute('SELECT now_minute,internal_revision FROM clock').fetchone()
         db.execute('BEGIN IMMEDIATE');insert_request(db,'request.stale.1','rejected');update_checkpoint(db,1,4);db.execute('COMMIT')
         checked('rejected_request_no_world_or_view_advance',db.execute('SELECT now_minute,internal_revision FROM clock').fetchone()==before_clock and db.execute("SELECT view_revision FROM actor WHERE actor_id='actor.P'").fetchone()==(0,))
@@ -753,17 +838,63 @@ def main(write_report=False):
         db.execute('DELETE FROM profile WHERE profile_id=?',(PROFILE,));sql_integrity(db);db.execute('COMMIT')
         checked('profile_delete_removes_terminal_claim_preserves_settings_meta',query_count(db,'profile')==query_count(db,'profile_claim')==query_count(db,'terminal_record')==0 and query_count(db,'ui_preference')==1 and query_count(db,'meta_operation_receipt')==2)
         checked('same_delete_request_found_after_epoch_gone',db.execute('SELECT profile_epoch,status FROM meta_operation_receipt WHERE request_id=?',('delete.profile.request',)).fetchone()==(EPOCH,'cleanup_pending'))
+        original_context=db.execute("SELECT profile_epoch,begin_preparation_binding_hash,fingerprint FROM meta_operation_receipt WHERE request_id='start.rejected.1'").fetchone()
+        checked('begin_retry_reconstructs_original_context_after_profile_delete',query_count(db,'preparation_session')==0 and
+                digest_json({'preparation':submitted_preparation,'profileEpoch':original_context[0],'preparationSessionBindingHash':original_context[1]},'SG-BEGIN-1\n')==original_context[2])
+        retained_begin={'requestId':'start.rejected.1','profileEpoch':original_context[0],'operation':'run.begin','fingerprint':original_context[2],
+                        'beginPreparationBindingHash':original_context[1],'targetId':PROFILE,'status':'rejected','result':rejected_start}
+        control['metaReceipts']=[retained_begin]
+        validate_json('RecoveryControlV1',control)
+        bad_control=copy.deepcopy(control);bad_control['metaReceipts'][0]['beginPreparationBindingHash']=None
+        expected_reject('recovery_begin_receipt_cannot_lose_original_binding',lambda:validate_json('RecoveryControlV1',bad_control))
         pf.unlink();control['generation']='3';control['profileLogs']=[];control['pendingDeletion']=None;frame,ch3=log_frame(control,3,ch2)
         with cp.open('ab') as f:f.write(frame);f.flush();os.fsync(f.fileno())
         for i,old in enumerate(backups):
             clean=root/f'clean-{i}.sqlite3';dest=sqlite3.connect(clean);db.backup(dest);dest.close();verify=connect(clean,existing=True);sql_integrity(verify);require(query_count(verify,'profile_claim')==0,'backup sanitization');verify.close();old.unlink()
         checked('explicit_profile_cleanup_no_eligibility_log_or_old_backup',not pf.exists() and all(not x.exists() for x in backups) and b'eligibilityProof' not in cp.read_bytes())
+        checked('recovery_log_retains_only_opaque_begin_retry_context',read_log(cp)[0][-1]['payload']['metaReceipts'][0]['beginPreparationBindingHash']==prepare_hash and b'audit-frozen-preparation' not in cp.read_bytes())
+        # Exact metadata fixture for explicit preparation after completed deletion.
+        # It models the authored transaction, not an application endpoint.
+        db.execute('BEGIN IMMEDIATE')
+        db.execute("UPDATE deletion_operation SET state='completed'")
+        new_profile,new_epoch='audit.profile.after_delete','audit.epoch.after_delete'
+        insert(db,'profile',profile_id=new_profile,profile_epoch=new_epoch,revision=0,created_utc=UTC)
+        next_preparation=copy.deepcopy(prepare_payload);next_preparation['profileEpoch']=new_epoch
+        next_preparation['seedText']='audit-frozen-next-preparation'
+        next_binding=digest_json(next_preparation,'SG-PREPARATION-1\n')
+        insert(db,'preparation_session',session_id='audit.preparation.after_delete',profile_id=new_profile,profile_epoch=new_epoch,
+               binding_hash=next_binding,session_json=next_preparation,accepted_run_id=None)
+        open_fingerprint=digest_json({'profileEpoch':None,'operation':'preparation.open','args':{}},'SG-META-1\n')
+        opened={'operation':'preparation.open','status':'committed','targetId':new_profile,'profileEpoch':None,'createdRunId':None,'beginRunReceipt':None,
+                'storageCommitted':True,'backupCommitted':False,'cleanupPending':False,'reason':None}
+        insert(db,'meta_operation_receipt',profile_epoch=None,request_id='preparation.open.after_delete',operation='preparation.open',fingerprint=open_fingerprint,
+               target_kind='profile',target_id=new_profile,created_run_id=None,confirmation_digest=None,status='committed',result_json=opened,storage_tx_seq=7)
+        sql_integrity(db);db.execute('COMMIT')
+        checked('explicit_preparation_after_delete_creates_one_profile_no_world',query_count(db,'profile')==query_count(db,'preparation_session')==1 and query_count(db,'run_identity')==query_count(db,'actor')==query_count(db,'asset')==0)
+        stored_open=db.execute("SELECT profile_epoch,fingerprint FROM meta_operation_receipt WHERE request_id='preparation.open.after_delete'").fetchone()
+        counts_before=tuple(query_count(db,t) for t in ('profile','preparation_session','run_identity'))
+        for _ in range(2):
+            require(digest_json({'profileEpoch':stored_open[0],'operation':'preparation.open','args':{}},'SG-META-1\n')==stored_open[1],'original null metadata context')
+        checked('preparation_retry_uses_original_null_context_without_new_seed',stored_open[0] is None and counts_before==tuple(query_count(db,t) for t in ('profile','preparation_session','run_identity')) and db.execute('SELECT binding_hash FROM preparation_session').fetchone()==(next_binding,))
+        savepoint_reject(db,'original_null_context_cannot_be_replaced_after_profile_creation',"UPDATE meta_operation_receipt SET profile_epoch=? WHERE request_id='preparation.open.after_delete'",(new_epoch,))
+        savepoint_reject(db,'one_unconsumed_preparation_per_profile',"INSERT INTO preparation_session SELECT session_id||'.duplicate',profile_id,profile_epoch,binding_hash,session_json,NULL FROM preparation_session")
+        savepoint_reject(db,'run_begin_cannot_use_null_profile_context',"INSERT INTO meta_operation_receipt SELECT NULL,'start.null.profile',operation,fingerprint,begin_preparation_binding_hash,target_kind,target_id,created_run_id,confirmation_digest,status,result_json,storage_tx_seq FROM meta_operation_receipt WHERE request_id='start.rejected.1'")
+        savepoint_reject(db,'world_control_cannot_use_null_profile_context',"INSERT INTO meta_operation_receipt SELECT NULL,'world.null.profile','world.control',fingerprint,NULL,target_kind,target_id,created_run_id,confirmation_digest,status,result_json,storage_tx_seq FROM meta_operation_receipt WHERE request_id='preparation.open.after_delete'")
+        null_open={'requestId':'preparation.open.after_delete','profileEpoch':None,'operation':'preparation.open','fingerprint':open_fingerprint,
+                   'beginPreparationBindingHash':None,'targetId':new_profile,'status':'committed','result':opened}
+        control['metaReceipts'].append(null_open)
+        checked('recovery_metadata_preserves_original_null_and_begin_hash',strict_parse(validate_json('RecoveryControlV1',control))['metaReceipts'][1]['profileEpoch'] is None)
+        db.execute('SAVEPOINT explicit_prepare_rollback')
+        db.execute('DELETE FROM preparation_session WHERE session_id=?',('audit.preparation.after_delete',))
+        db.execute('ROLLBACK TO explicit_prepare_rollback');db.execute('RELEASE explicit_prepare_rollback')
+        checked('failed_preparation_transaction_preserves_prior_frozen_binding',db.execute('SELECT binding_hash FROM preparation_session').fetchone()==(next_binding,))
+        actual_schema_counts=dict(db.execute("SELECT type,count(*) FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%' GROUP BY type"))
         db.close()
         runtime_counts={'sqlite':sqlite3.sqlite_version,'python':platform.python_version(),'host':platform.system(),
-                        'tables':len(TABLES),'explicitIndexes':18,'triggers':222,'derivedViews':2,'schemaShapeSha256':shape,
+                        'tables':len(TABLES),'explicitIndexes':actual_schema_counts.get('index',0),'triggers':actual_schema_counts.get('trigger',0),'derivedViews':actual_schema_counts.get('view',0),'schemaShapeSha256':shape,
                         'jsonDefinitions':len(VALIDATORS),'semanticReferenceKinds':len(semantic),'mappedLogicalObjects':33,'mappedLogicalFields':289,
                         'actualFixtureActors':25,'actualFixturePlaces':13,'actualFixtureRoutes':12,'actualFixtureBodies':1960}
-    report={'id':'PRODUCT-STORAGE-CONTRACT-AUDIT-2026-12-08','dateKst':'2026-12-08','designArtifact':True,
+    report={'id':'PRODUCT-STORAGE-CONTRACT-AUDIT-2026-12-08','dateKst':'2026-12-09','designArtifact':True,
             'productRuntimeImplemented':False,'productRuntimeExecuted':False,'userDatabaseTouched':False,'U21':True,
             'status':'passed','scope':'Literal product storage DDL and closed serialization/recovery specification only; actual selected spring/reference/zero-cart25actors and1960bodies inserted in temporary SQLite. No game engine, temporal simulation or product runtime executed.',
             'inputs':{'contract':str(CONTRACT_PATH.relative_to(ROOT)),'contractFileSha256':sha(CONTRACT_PATH.read_bytes()),'contractCanonicalSha256':contract_digest(),
@@ -772,6 +903,8 @@ def main(write_report=False):
             'limits':['No Windows/macOS filesystem or physical power-loss test; production OS gates remain unexecuted.',
                       'This is a storage contract fixture, not a complete initialized playable run: services/events/fullrights/history scheduler and all P0-P7 gameplay were not executed.',
                       'The synthetic terminal/claim rows test physical lifetime and FK behavior only, not real survival qualification.',
+                      'The edited-name manifest is a bounded name-coupling fixture, not a complete product manifest/importer. sg-player-name-v1 Unicode/grapheme boundaries are verified in the separate command audit under selected Electron ICU78.2, not re-executed by this Python storage probe.',
+                      'Preparation metadata probes exercise specified SQL transactions, uniqueness, immutable retry context and rollback only. They do not execute a product preparation.open/world.control endpoint or volatile execution gate.',
                       'JSON Schema validates shape; actual domain/evidence/admission policies remain required implementation checks exactly specified by the contract. No claim that arbitrary SQL callers are safe.',
                       'This audit is not a production admission adapter. Binding/manifest/terminal qualification and every semantic per-row hash are not claimed validated for the synthetic control/lifetime fixtures; request, schema, snapshot, package and recovery-log digests are exercised explicitly.',
                       'SQLite integrity, backup and rollback were exercised in temporary files only. No migration/converter or original user file modification.']}

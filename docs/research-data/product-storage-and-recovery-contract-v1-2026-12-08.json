@@ -144,7 +144,7 @@
   ],
   "files": {
     "ddl": "docs/product-design/product-storage-v1.sql",
-    "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+    "ddlSha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54",
     "audit": "experiments/product-storage-contract-audit.py",
     "auditReport": "docs/research-data/product-storage-contract-audit-2026-12-08.json",
     "schemaContainer": "this document#/jsonSchemas",
@@ -236,13 +236,14 @@
     "beginRunFingerprint": {
       "algorithm": "sha256",
       "domainUtf8": "SG-BEGIN-1\n",
-      "payload": "SG-CJSON-1 {preparation,profileEpoch,preparationSessionBindingHash}; preparation is the exact root beginRun preparation object, profile/seed/package/entitlement context is trusted frozen preparation_session. requestId is not part of fingerprint.",
-      "rejectedStartCreatesRun": false
+      "payload": "SG-CJSON-1 {preparation,profileEpoch,preparationSessionBindingHash}; preparation is the exact root object including canonical playerName. First look up installation request_id. Existing receipt supplies its original non-null profile_epoch and immutable begin_preparation_binding_hash before any current preparation lookup or new seed/profile work. Recompute with the newly submitted preparation and compare; identical returns original minimum result, different conflicts. Only a new request resolves the current trusted preparation_session.",
+      "rejectedStartCreatesRun": false,
+      "retainedContext": "Store original binding hash on every durable schema-valid run.begin result, including rejected starts with no created Run. Copy it into RecoveryControlV1.metaReceipts. Profile deletion removes preparation_session but not this opaque hash/epoch/fingerprint/minimal result. It is not entitlement evidence or a permission to recreate old world/profile."
     },
     "metaFingerprint": {
       "algorithm": "sha256",
       "domainUtf8": "SG-META-1\n",
-      "payload": "SG-CJSON-1 {profileEpoch,operation,args}; remove requestId and confirmationToken from args. On existing requestId use the stored original profileEpoch before current epoch/nonce checks. run.begin uses its separate SG-BEGIN-1 domain.",
+      "payload": "SG-CJSON-1 {profileEpoch,operation,args}; remove requestId and confirmationToken from args. profileEpoch is the original trusted context immediately before this operation, or null only for preparation.open/settings.update/support.export when no profile exists. Installation request_id lookup precedes current profile/nonce checks; reuse stored original value including null. A successful preparation.open that creates a profile retains its original null context. run.begin keeps the separate SG-BEGIN-1 domain.",
       "storedOutcome": "Only minimal typed status/identifiers/reason. Never store an ActorView or old debrief in meta receipts. Any response projection is freshly permission-filtered; closed/deleted run cannot re-expose a cached view."
     },
     "hashBindings": {
@@ -266,7 +267,8 @@
       "deletion_operation.fingerprint": "Exact original meta fingerprint of the stored authorized delete request; no second derived request, seed or time input.",
       "checkpoint.snapshot_hash": "Use snapshotHash above. Covers actual retained run rows, including request keys, private evidence, relation revisions, source intervals and finite state; excludes its own root.",
       "recovery": "Use exact canonical record/payload/file hash contracts in recoveryAndBackups.controlLogFormat. Global index holds only profile file handle/head digests, not its private facts.",
-      "notation": "Every textual \\n in the descriptions above denotes one byte0x0a, never the two literal backslash/n bytes. Domain strings are ASCII. No digest is treated as authentication or a substitute for actual source/permission/eligibility validation."
+      "notation": "Every textual \\n in the descriptions above denotes one byte0x0a, never the two literal backslash/n bytes. Domain strings are ASCII. No digest is treated as authentication or a substitute for actual source/permission/eligibility validation.",
+      "meta_operation_receipt.begin_preparation_binding_hash": "For run.begin only, copy the exact trusted preparation_session.binding_hash on first receipt insert. It is immutable and retained in minimum recovery metadata, including after preparation/profile deletion. Retry comparison never derives it from a new current session."
     },
     "decisionBasisHash": {
       "domainUtf8": "SG-DECISION-BASIS-1\n",
@@ -895,6 +897,8 @@
           "operation": {
             "type": "string",
             "enum": [
+              "preparation.open",
+              "world.control",
               "run.begin",
               "settings.update",
               "run.resume",
@@ -920,7 +924,14 @@
             "$ref": "#/$defs/Id"
           },
           "profileEpoch": {
-            "$ref": "#/$defs/Id"
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Id"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "createdRunId": {
             "oneOf": [
@@ -966,7 +977,15 @@
                   "CLEANUP_INCOMPLETE",
                   "EXPORT_UNCERTAIN",
                   "EXPORT_CANCELLED",
-                  "EXPORT_FAILED"
+                  "EXPORT_FAILED",
+                  "ACTIVE_RUN_EXISTS",
+                  "REVIEW_CLOSE_REQUIRED",
+                  "PREPARATION_REQUIRED",
+                  "PREPARATION_CONTEXT_STALE",
+                  "EXECUTION_PAUSED",
+                  "STALE_PAUSE_REVISION",
+                  "RESUME_BLOCKED",
+                  "NO_ACTIVE_RUN"
                 ]
               },
               {
@@ -987,7 +1006,34 @@
           "cleanupPending",
           "reason"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "not": {
+                "properties": {
+                  "operation": {
+                    "enum": [
+                      "preparation.open",
+                      "settings.update",
+                      "support.export"
+                    ]
+                  }
+                },
+                "required": [
+                  "operation"
+                ]
+              }
+            },
+            "then": {
+              "properties": {
+                "profileEpoch": {
+                  "$ref": "#/$defs/Id"
+                }
+              }
+            }
+          }
+        ]
       },
       "PreparationSessionV1": {
         "type": "object",
@@ -1264,6 +1310,9 @@
               },
               "entitlementSnapshotHash": {
                 "$ref": "#/$defs/Sha256"
+              },
+              "playerName": {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/playerName"
               }
             },
             "required": [
@@ -1273,7 +1322,8 @@
               "empty750",
               "spentPoints",
               "expiredPoints",
-              "entitlementSnapshotHash"
+              "entitlementSnapshotHash",
+              "playerName"
             ],
             "additionalProperties": false
           },
@@ -2925,13 +2975,9 @@
             "$ref": "#/$defs/Id"
           },
           "claimText": {
-            "oneOf": [
-              {
-                "$ref": "#/$defs/Text"
-              },
-              {
-                "type": "null"
-              }
+            "type": [
+              "string",
+              "null"
             ]
           },
           "publicTargetRefs": {
@@ -3029,7 +3075,64 @@
           "initialAuthoredPremise",
           "deviceObservation"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "topic": {
+                  "enum": [
+                    "own_name",
+                    "known_name"
+                  ]
+                }
+              },
+              "required": [
+                "topic"
+              ]
+            },
+            "then": {
+              "properties": {
+                "claimText": {
+                  "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/playerName"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "claimText": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/Text"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "topic": {
+                  "const": "own_name"
+                }
+              },
+              "required": [
+                "topic"
+              ]
+            },
+            "then": {
+              "properties": {
+                "initialAuthoredPremise": {
+                  "const": true
+                }
+              }
+            }
+          }
+        ]
       },
       "EditorialFrameV1": {
         "type": "object",
@@ -4047,11 +4150,20 @@
                   "$ref": "#/$defs/RunOrRequestId"
                 },
                 "profileEpoch": {
-                  "$ref": "#/$defs/Id"
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/Id"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 },
                 "operation": {
                   "type": "string",
                   "enum": [
+                    "preparation.open",
+                    "world.control",
                     "run.begin",
                     "settings.update",
                     "run.resume",
@@ -4081,6 +4193,16 @@
                 },
                 "result": {
                   "$ref": "#/$defs/MetaOutcomeV1"
+                },
+                "beginPreparationBindingHash": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/$defs/Sha256"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
                 }
               },
               "required": [
@@ -4090,9 +4212,65 @@
                 "fingerprint",
                 "targetId",
                 "status",
-                "result"
+                "result",
+                "beginPreparationBindingHash"
               ],
-              "additionalProperties": false
+              "additionalProperties": false,
+              "allOf": [
+                {
+                  "if": {
+                    "not": {
+                      "properties": {
+                        "operation": {
+                          "enum": [
+                            "preparation.open",
+                            "settings.update",
+                            "support.export"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "operation"
+                      ]
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "profileEpoch": {
+                        "$ref": "#/$defs/Id"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "operation": {
+                        "enum": [
+                          "run.begin"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "operation"
+                    ]
+                  },
+                  "then": {
+                    "properties": {
+                      "beginPreparationBindingHash": {
+                        "$ref": "#/$defs/Sha256"
+                      }
+                    }
+                  },
+                  "else": {
+                    "properties": {
+                      "beginPreparationBindingHash": {
+                        "type": "null"
+                      }
+                    }
+                  }
+                }
+              ]
             },
             "minItems": 0,
             "maxItems": 1000000
@@ -4204,7 +4382,7 @@
       "UTF-8 scalar/BOM/duplicate/prototype-key strict parse",
       "Canonical bytes exactly equal reserialization; reject numeric alternate spelling",
       "Select only the column jsonSchema mapped below and resolve every $ref in local registry",
-      "Reject unknown keys/types/conditions/size/range and apply required custom-format range assertions",
+      "Reject unknown keys/types/conditions/size/range and apply required custom-format range assertions Player names additionally require the root sg-player-name-v1 semantic format using selected Electron Intl.Segmenter; JSON codepoint minLength alone does not prove the grapheme bound.",
       "Resolve x-semanticRef against same run exact typed table or pinned static kind; actor-public refs only in the current actor known_reference, never global by guessed ID",
       "Apply cross-field meaning assertions below, then actual domain guards before P7 commit"
     ],
@@ -4221,13 +4399,14 @@
       "Meaning token refs/previous failure basis and relation contributions use only the recipient actor actually admitted knowledge; same basis/version conflicts do not overwrite",
       "Actor/route/placement/lot derived values match typed columns and current source geometry/configuration; body episode source refs are actual already committed causes",
       "StoredRequest branch exactly matches request_kind. Intent target_request_id is null; control resolved target equals raw targetRequestId and same actor, or an unresolved rejected target has relational NULL only. Final receipt statuses/payloads never update; request retries return prior committed evidence.",
-      "MetaOutcome operation/status/targetId/profileEpoch/createdRunId agree with typed columns. Only run.begin has non-null beginRunReceipt, and its runId matches createdRunId or both null for rejection. Rejected begin never has a Run FK or simulated dummy entity.",
-      "PreparationSession accepted_run_id transitions only null to its one actual run, with same profile epoch; seed uint64 text passes UInt64, utf8 passes scalar length bound and the pinned generator encoding rule.",
+      "MetaOutcome operation/status/targetId/profileEpoch/createdRunId agree with typed receipt columns; profileEpoch is original pre-operation context, nullable only for preparation.open/settings.update/support.export. New profile creation must not rewrite original null. Only run.begin has non-null beginRunReceipt and immutable begin_preparation_binding_hash; receipt runId equals createdRunId or both null for rejection. Recovery meta snapshot carries that same hash/context. No dummy run/profile is created to satisfy receipt storage.",
+      "PreparationSession accepted_run_id transitions only null to its one actual run, with same profile epoch; seed uint64 text passes UInt64, utf8 passes scalar length bound and the pinned generator encoding rule. At most one accepted_run_id NULL session per profile, selected only by explicit preparation.open. Reads and same-request retries cannot issue a replacement seed/session.",
       "DecisionContext plannedSteps contains at most16 nonPlanIntent values; nextStepIndex<=actual list length. No review.plan recursion is admitted.",
       "knowledge.known_json.deviceObservation, when non-null, belongs to same actor/public device mapping, matches exact last admitted known fields and per-actor/device knownDeviceRevision; never derive from hidden asset revision.",
       "MeaningToken publicTarget and unresolvedMention are mutually exclusive: an identified known public target uses non-null publicTarget/null mention; an unresolved literal uses null target/nonempty mention. Correction/confirmation/context/condition public refs require actual personal knowledge. Unknown semanticFamily or negation stays null. No free language parser fills these fields.",
       "ServiceOffer fixed source list is ordered, nonempty for offered quantity, same configuration/unit and actual original source; maximumQuantity>0. Receiver actual admitted offer and issuer observation are same actor; matching ID guessed from another actor is insufficient.",
-      "ProfileRecovery records permit only monotone actual minimum terminal/claim/run-delete/closed facts. Profile deletion removes the entire profile log after installation revocation barrier, plus all owned copies. Installation RecoveryControl contains opaque profile handles/head hashes and deleted epochs, never terminal/claim/eligibility bodies. Meta receipt never includes public projection/debrief."
+      "ProfileRecovery records permit only monotone actual minimum terminal/claim/run-delete/closed facts. Profile deletion removes the entire profile log after installation revocation barrier, plus all owned copies. Installation RecoveryControl contains opaque profile handles/head hashes and deleted epochs, never terminal/claim/eligibility bodies. Meta receipt never includes public projection/debrief.",
+      "InitialManifestV1.preparation.playerName is the exact already normalized root playerName input and uses the same mandatory sg-player-name-v1 validator on production admission. Its value equals P actor.authored_name and the P-owned initial knowledge topic own_name/claimText. The initial source known.ownName maps to this row; another actor ownName or knownActorNames is unchanged. Names are not interpolated SQL/HTML or new identity/rights."
     ],
     "semanticReferenceRules": {
       "baseRule": "All lookups take trusted run_id and, where private, the actual owning actor_id from the row/session. Missing/ambiguous/cross-run targets fail. Renderer cannot supply authority scope. SQL-style predicates below are parameterized lookups, not renderer-provided SQL.",
@@ -4634,7 +4813,7 @@
         {
           "name": "profile_epoch",
           "type": "TEXT",
-          "rule": "NOT NULL",
+          "rule": "",
           "jsonSchema": null
         },
         {
@@ -4646,13 +4825,19 @@
         {
           "name": "operation",
           "type": "TEXT",
-          "rule": "NOT NULL CHECK(operation IN ('run.begin','settings.update','run.resume','run.save','run.abandon','run.closeReview','run.delete','profile.delete','backup.restore','support.export'))",
+          "rule": "NOT NULL CHECK(operation IN ('preparation.open','world.control','run.begin','settings.update','run.resume','run.save','run.abandon','run.closeReview','run.delete','profile.delete','backup.restore','support.export'))",
           "jsonSchema": null
         },
         {
           "name": "fingerprint",
           "type": "TEXT",
           "rule": "NOT NULL CHECK(length(fingerprint)=64 AND fingerprint NOT GLOB '*[^0-9a-f]*')",
+          "jsonSchema": null
+        },
+        {
+          "name": "begin_preparation_binding_hash",
+          "type": "TEXT",
+          "rule": "CHECK(length(begin_preparation_binding_hash)=64 AND begin_preparation_binding_hash NOT GLOB '*[^0-9a-f]*')",
           "jsonSchema": null
         },
         {
@@ -4699,13 +4884,13 @@
         }
       ],
       "primaryKey": [
-        "profile_epoch",
         "request_id"
       ],
       "constraints": [
-        "UNIQUE(request_id)"
+        "CHECK(profile_epoch IS NOT NULL OR operation IN ('preparation.open','settings.update','support.export'))",
+        "CHECK((operation='run.begin' AND begin_preparation_binding_hash IS NOT NULL) OR (operation!='run.begin' AND begin_preparation_binding_hash IS NULL))"
       ],
-      "responsibility": "Installation-scoped request lookup survives target/profile deletion and epoch replacement. Rejected start has no Run FK/dummy run; no private world data or authority by token possession.",
+      "responsibility": "Installation-unique request identity survives target/profile deletion. profile_epoch is the original pre-operation trusted profile context, nullable only for preparation.open/settings.update/support.export when no profile existed. Never replace original NULL after creating a profile. run.begin retains its original private preparation binding hash; no world/source/seed/view snapshot is retained. Original request/context/fingerprint fields are immutable.",
       "immutable": false,
       "runScoped": false,
       "protected": false
@@ -4813,10 +4998,20 @@
         "FOREIGN KEY(profile_id,accepted_run_id) REFERENCES run_identity(profile_id,run_id) ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED",
         "UNIQUE(accepted_run_id)"
       ],
-      "responsibility": "Trusted frozen preparation/source/entitlement/seed binding. A draft or rejected start creates no run; one actual accepted run per session.",
+      "responsibility": "Trusted frozen preparation/source/entitlement/seed binding created or reused only by explicit preparation.open. Partial UNIQUE permits at most one unconsumed session per profile; accepted_run_id consumes it once. Read-only view/hello never creates it.",
       "immutable": false,
       "runScoped": false,
-      "protected": false
+      "protected": false,
+      "indexes": [
+        {
+          "name": "one_unconsumed_preparation_per_profile",
+          "unique": true,
+          "columns": [
+            "profile_id"
+          ],
+          "where": "accepted_run_id IS NULL"
+        }
+      ]
     },
     {
       "name": "terminal_record",
@@ -7143,7 +7338,7 @@
         "CHECK(committed_amount IS NULL OR requested_amount IS NOT NULL AND committed_amount<=requested_amount)",
         "CHECK(json_extract(intent_json,'$.actionId')=action_ref AND json_extract(intent_json,'$.actionVersion')=action_version)"
       ],
-      "responsibility": "Actual selected action and partial progress, not a free NPC role declaration; all arguments use the same selected intent schema.",
+      "responsibility": "Actual selected action and partial progress, not a free NPC role declaration; all arguments use the same selected intent schema. accepted_seq is SQL-immutable after admission; pause/resume/reload cannot resequence an existing Job.",
       "immutable": false,
       "runScoped": true,
       "protected": true
@@ -11630,23 +11825,23 @@
       "Acquire native installation/single-writer lock. A first install or explicit create/reset choice must be known; an unexpectedly missing prior DB is a recovery error, not fresh create.",
       "Create a new application-owned .pending DB, never overwrite an unidentified file. Set and read back the connection pragmas before any transaction; verify driver/features and BigInt binding.",
       "BEGIN IMMEDIATE; execute the exact DDL statements with no IF NOT EXISTS or OR REPLACE. Set PRAGMA application_id=1398163249; PRAGMA user_version=1 inside this creation transaction.",
-      "INSERT storage_meta(singleton,... exact DDL/schema-shape/contract hashes,storage_tx_seq=0,control_generation=0); INSERT migration_receipt(fresh-create-v1,0,1,...); INSERT one new profile epoch and ui_preference defaults validated by the exact runtime schema.",
+      "INSERT storage_meta(singleton,... exact DDL/schema-shape/contract hashes,storage_tx_seq=0,control_generation=0); INSERT migration_receipt(fresh-create-v1,0,1,...); INSERT ui_preference defaults validated by the exact runtime schema. Create no profile, preparation_session, run or world rows.",
       "Run integrity/FK/shape/JSON checks before COMMIT. COMMIT; close/fsync pending file, same-directory rename, reopen and fully verify, directory sync only where supported. Initialize fixed append-only control log and exact DB anchor before exposing preparation. Unexpected missing files later never count as first install. Actual OS power-loss/namespace gate remains unexecuted.",
-      "Create trusted preparation_session with fixed package/entitlement/seed binding in its own metadata transaction; it does not create any world actor/body or advance time."
+      "Expose entry only with world execution suspended and profile0/preparation0/world0. No profile, seed, preparation_session or world is created by freshCreate/session.hello/getView. Explicit preparation.open owns creation or reuse of the first and every later profile/preparation context."
     ],
     "beginRun": [
-      "Resolve trusted profile epoch and preparation session; strict-validate public root beginRun input. Derive SG-BEGIN-1 fingerprint from the frozen session binding. SELECT meta_operation_receipt WHERE request_id=? before new entitlement/cart checks; same fingerprint returns stored current minimal start receipt, different fingerprint conflicts.",
-      "BEGIN IMMEDIATE; repeat duplicate lookup while holding writer. Require unchanged admitted packages, eligible profile epoch, no active run and unconsumed preparation session. Validate exact selected season/reserve and finite preparation cart; no implicit defaults for missing required inputs.",
-      "For a schema-valid rejected start, insert only a rejected meta_operation_receipt targeting the profile with created_run_id NULL and root beginRunReceipt.runId NULL. Increment storage_tx_seq; COMMIT. No run_identity/binding/actor/asset/clock row or source debit is created.",
-      "For success, derive one new stable run ID and the immutable finite manifest from the session, selected profile and accepted cart. Insert run_identity(active), run_binding, source pins/static references, manifest and all25 actors/selected exact sources/bodies/placements/rights/known scopes. Use deferred cyclic FKs, not FK disabling.",
-      "Write genesis commit_journal seq0/minute0/phase order, clock(P7,minute0,next sequences), checkpoint typed-row digest, and completed meta_operation_receipt/created_run_id in the same transaction. Set preparation_session.accepted_run_id once. Validate all preCommitAssertions; COMMIT.",
+      "Strict-validate the public beginRun input including exact canonical playerName. SELECT meta_operation_receipt WHERE request_id=? before resolving or creating any current profile/preparation. Existing run.begin uses its original profile_epoch and begin_preparation_binding_hash to recompute SG-BEGIN-1 with submitted preparation; same fingerprint returns original minimum start receipt with only a fresh currently accessible view, otherwise null view. Different operation/body/hash conflicts. Profile/preparation deletion cannot turn replay into a new start.",
+      "For a new request require an existing trusted preparation binding issued by preparation.open; missing binding is PREPARATION_REQUIRED with no implicit profile/session generation. BEGIN IMMEDIATE; repeat duplicate lookup and require unchanged package/profile/entitlement binding, no active run or open review, and unconsumed same-profile preparation session. Validate exact season/reserve/cart/name; no implicit defaults or authority normalization.",
+      "For a schema-valid rejected start with an admitted original preparation context, insert only rejected meta_operation_receipt with original profile_epoch and begin_preparation_binding_hash, created_run_id NULL and beginRunReceipt.runId NULL. Increment storage sequence; COMMIT and minimum recovery barrier. A request rejected before any preparation context exists returns bounded PREPARATION_REQUIRED without a durable run.begin receipt, new profile/Run/actor/body/clock or source debit.",
+      "For success, derive one new stable run ID and the immutable finite manifest from the session, selected profile and accepted cart. Insert run_identity(active), run_binding, source pins/static references, manifest and all25 actors/selected exact sources/bodies/placements/rights/known scopes. Use deferred cyclic FKs, not FK disabling. Preserve canonical preparation.playerName in the manifest, actual P actor.authored_name and the P-owned initial ownName knowledge row in this same creation transaction. Preserve other actors original names/knowledge; no other actor learns the edited name automatically.",
+      "Write genesis commit_journal seq0/minute0/phase order, clock(P7,minute0,next sequences), checkpoint typed-row digest, and completed meta_operation_receipt/created_run_id in the same transaction. Set preparation_session.accepted_run_id once. Validate all preCommitAssertions; COMMIT. The completed meta receipt stores the original preparation binding hash before the session is consumed. Player name changes also change the exact begin fingerprint and manifest; they never change body/resources/rights/relations.",
       "Publish only committed beginRunReceipt and freshly permitted view; repeat start/reload does not allocate another set of objects. A committed start whose ack is lost is found by the identical request ID before any re-derivation."
     ],
     "submitIntent": [
       "Trusted session fixes actor/run. Decode canonical wire using exact root schema; construct CanonicalRequestV1 and SHA256. Invalid envelope/schema never gets coerced into a valid intent; bounded protocol rejection is not a world write.",
       "SELECT the actor/run/request receipt first, including on terminal. Identical fingerprint returns its latest own outcome; different kind/payload conflicts with zero effect. For a new request, BEGIN IMMEDIATE and repeat the lookup.",
       "P0 admission uses only own permitted references/viewNow/viewRev and supported purpose/shape. A valid stale/unknown/known-ineligible request may insert a rejected receipt with no Job and no world/time/view revision change; update only storage sequence/checkpoint ledger root and COMMIT.",
-      "Admitted intent inserts original request receipt and job with one actual owner participant. No hidden stock test is used to improve public admission. A current actual guard can later fail during real work under the selected action contract.",
+      "Admitted intent inserts original request receipt and job with one actual owner participant. No hidden stock test is used to improve public admission. A current actual guard can later fail during real work under the selected action contract. Freeze/process the logical P0 candidate batch under admissionOrder before assigning accepted_seq. Only an actually new admitted Job gets the next sequence; never use DB iteration or IPC arrival order for same-batch ties.",
       "Any admission world bookkeeping uses a same-minute journal record and P7 committed boundary; no minute or source is consumed merely by a proposal. Validate exact payload refs and single foreground slot, update checkpoint and COMMIT before returning pending/running receipt."
     ],
     "controlJob": [
@@ -11658,7 +11853,7 @@
     ],
     "advanceOneMinuteP7": [
       "Only internal coordinator, admitted active run and previous P7 boundary. BEGIN IMMEDIATE; capture exact expected clock/internalRevision. Run selected P0-P7 in one private draft over the same world minute; no renderer/OS timer/policy worker writes SQL independently.",
-      "P1 applies exactly the prior elapsed interval; P2 drains due events by(atMinute,phase,stableSeq); P3 mandatory death/interruption precedes completion; P4 uses stable accepted_seq and actual participant/source/permission guards.",
+      "P1 applies exactly the prior elapsed interval; P2 drains due events by(atMinute,phase,stableSeq); P3 mandatory death/interruption precedes completion; P4 uses stable accepted_seq and actual participant/source/permission guards. P0 general same-batch ties use admissionOrder, and P4 uses the persisted resulting accepted_seq. No resumed or replayed Job is resequenced.",
       "If the selected endpoint is terminal, preserve valid prior P1 and selected P2/P3/P4 consequences, skip new P5 reception/service and P6 proposals. Otherwise P5 settles each real shared service/reception once and P6 stages at most one next NPC proposal per actor; it cannot execute recursively now.",
       "Persist changed typed state, original material interval partitions, actual effect/stage/transfer/observation receipts, exact source/capacity usage, event statuses/draws, failure basis, relation evidence revision and npc_proposal atomically. No publication occurs while draft is uncommitted.",
       "Insert next commit_journal and update clock to phase P7 with +1minute (or the explicit0minute administrative terminal/admission boundary), sequences and internal revision. Every committed event/effect ID resolves; actual effect order is recorded.",
@@ -11679,13 +11874,29 @@
       "An observed malformed/missing/incompatible file is preserved in recovery mode. Never initialize a replacement run as an error fallback."
     ],
     "metaOperations": [
-      "settings.get/update, run.resume/save/abandon/closeReview/delete, profile.delete, backup.restore and meta.receipt.get use runtime closed DTOs and native handles; no raw SQL or path.",
-      "For mutating metadata use SG-META-1 and installation UNIQUE request_id. Existing receipt lookup uses its old profile_epoch before current epoch or consumed confirmation nonce. Same fingerprint returns minimal status; it never returns a saved old view.",
+      "preparation.open, world.control, settings.get/update, run.resume/save/abandon/closeReview/delete, profile.delete, backup.restore, support.export and meta.receipt.get use runtime closed DTOs and native handles; no raw SQL/path/seed/profile override.",
+      "For mutating metadata use SG-META-1 and installation PRIMARY KEY(request_id). Existing receipt supplies original profile_epoch including null before current context/confirmation checks. Only preparation.open/settings.update/support.export can originate with no profile; current-context null never creates a dummy profile. Same fingerprint returns minimum status, never a saved view or an execution-resume command.",
       "Explicit abandon writes selected ABANDONED at current P0/P7 boundary without elapsed time/new events/action completion; terminal/claim rules above still apply. Window close or save alone is not abandon.",
       "closeReview attempts pending claim reconciliation, preserves unresolved minimum terminal/claim evidence, atomically marks debrief/session access closed and persists the monotone control barrier before unload/ack. It does not require inventing or granting a missing entitlement.",
       "run.delete/profile.delete/backup.restore require runtime confirmation bound to session/epoch/exact target/revision/operation and current known handle. Token digest is saved only in minimal receipt; duplicate success is looked up before token replay rejection.",
       "meta.receipt.get returns only minimal typed status/resultCode/identifiers. Recompute any allowed current projection separately; deleted or closed run cannot regain access through the original receipt.",
       "run.resume and support.export also have minimal durable meta receipts. settings use installation scope. Export stores no chosen filesystem path or private payload; if the native output may have completed but acknowledgement is uncertain, persist pending/EXPORT_UNCERTAIN and never automatically re-write it on duplicate request. The user can inspect the chosen file and explicitly choose a new export operation."
+    ],
+    "preparationOpen": [
+      "Validate closed runtime preparation.open {requestId}; lookup installation-unique meta receipt first. Compare SG-META-1 using its original profile epoch/null and empty args. Same request returns prior minimum status plus a separately computed currently permitted readiness view; no new profile, seed or preparation is created by replay.",
+      "For a new request, require admitted healthy DB/control logs, no pending deletion/cleanup, no active run and no accessible open terminal review. ACTIVE_RUN_EXISTS, REVIEW_CLOSE_REQUIRED, CLEANUP_INCOMPLETE or STORAGE_UNAVAILABLE rejects without world time. The existing explicit run.closeReview must finish before W.retry invokes preparation.open; do not silently abandon a run or close W.",
+      "BEGIN IMMEDIATE and repeat request/guard lookup. Freeze original current profile_epoch or null before creation. If there is no profile after admitted first install or completed explicit profile deletion/cleanup, create exactly one fresh non-revoked epoch/profile here. This explicit command is the only profile-creation path. Never infer permission to create a new profile from missing/corrupt DB/log/unknown identity. Resolve at most one currently selected live profile; ambiguity blocks.",
+      "Select the same-profile preparation_session WHERE accepted_run_id IS NULL. Reuse its frozen seed/package/entitlement context when it exists; no re-roll on a new requestId, P revisit or renderer restart. Otherwise create one trusted session with exact admitted package hashes/seed/entitlement snapshot. The partial UNIQUE index makes the lookup single-valued. An accepted session is never reused; after explicit prior-run lifecycle completion a later open creates a new session.",
+      "An existing unconsumed session keeps its immutable profile/package/seed/entitlement snapshot. Require its same live profile epoch, valid original binding hash, available exact package bytes and legitimacy of every frozen entitlement. Later additional legitimate profile entitlements do not revoke or rewrite that already-issued snapshot and do not mint a replacement seed; they enter the next genuinely new preparation session after the existing one is consumed. Missing/revoked/corrupt original context returns PREPARATION_CONTEXT_STALE and preserves originals; no implicit version/source/profile fallback.",
+      "Insert completed meta receipt in the same transaction as any new profile/session, with the original pre-operation profile_epoch (possibly null), target_kind=profile and target_id=the selected/created profile ID, begin_preparation_binding_hash=NULL, created_run_id=NULL and no beginRunReceipt. Increment storage sequence, validate metadata constraints and COMMIT. Append/sync minimum control record and DB anchor before success ack. No Run, actor, body, source debit or simulated minute is created. For a newly created profile, initialize its fixed empty ProfileRecoveryV1 log and publish the exact opaque profile head before ack. After interruption, only the actual committed creation receipt and unpublished new-profile identity authorize finishing that first log; a missing previously published profile log remains a preservation error.",
+      "Bind the trusted internal session token to the exact selected preparation_session. Return only minimum receipt plus freshly computed preparationAvailable/executionState per runtime. Original success does not promise the session remains unconsumed after later actions. getView(P) remains read-only and requires the current admitted preparation binding."
+    ],
+    "worldControl": [
+      "Look up installation request_id first; compare SG-META-1 using original profile_epoch and exact runtime args excluding requestId. An identical previous resume returns its minimum receipt and current executionState but never reopens the volatile execution gate.",
+      "For a new request only, the closed runtime world.control DTO and the currently bound profile/run are eligible. This is desktop execution suspension, not a gameplay purpose or Job control. Its new profile context must be non-null; with no profile return bounded NO_ACTIVE_RUN without creating a durable receipt. This fresh-context check never precedes existing installation receipt lookup.",
+      "Pause latches the volatile stop request before waiting for the next completed P7. Persist only minimum committed/rejected operation receipt and required metadata barrier; no actor/Job status/progress/reservation/participant/opportunity/RNG/time changes arise from the control itself. A storage error retains suspension and withholds success.",
+      "Resume requires exact current pauseRevision and runtime resume blockers to clear. Serialize its minimum receipt before releasing the volatile execution gate. Crash/reopen/restore always starts suspended; stored successful world.control never auto-resumes. Reuse existing Job/accepted_seq and all committed costs/opportunities.",
+      "Automatic blur/minimize/settings/suspend/crash safety gates follow runtime authority lifecycle and do not mint a gameplay request, Job or acceptance sequence. Only explicit public world.control gets a durable metadata receipt."
     ]
   },
   "preCommitAssertions": [
@@ -11733,7 +11944,7 @@
     {
       "id": "PC08",
       "owner": "requests/proposals",
-      "assertion": "Intent kind reconstructs exact26-purpose schema and same action ref/version; control kind has only exact control schema and same-actor target. Fingerprint recomputed from canonical data and domain; no requested patch/hidden revision. P6 proposals are stored separately, not marked accepted before nextP0. Role opportunity UNIQUE and failed semantic basis survive reload/clock drift."
+      "assertion": "Intent kind reconstructs exact26-purpose schema and same action ref/version; control kind has only exact control schema and same-actor target. Fingerprint recomputed from canonical data and domain; no requested patch/hidden revision. P6 proposals are stored separately, not marked accepted before nextP0. Role opportunity UNIQUE and failed semantic basis survive reload/clock drift. New Job acceptance order follows the explicit actorUniverse P0 batch selection; next_accept_seq is greater than existing accepted_seq and never advances for duplicate/rejected/control/read/meta operations. Original meta request context is immutable and original start binding hash survives session/profile deletion."
     },
     {
       "id": "PC09",
@@ -11743,7 +11954,7 @@
     {
       "id": "PC10",
       "owner": "knowledge/provenance",
-      "assertion": "Every acquisition belongs to actual recipient principal and actual prior delivery interval. Known receipt to actor association is SQL-protected. JSONknown fields contain only disclosed material, never authority actualFact/trueOrigin/raw target ID. Correction and relation evidence refer to same actor received observation, actual required voice and same semantic claim scope. Initial authored premises are explicitly initial, not fake runtime listening."
+      "assertion": "Every acquisition belongs to actual recipient principal and actual prior delivery interval. Known receipt to actor association is SQL-protected. JSONknown fields contain only disclosed material, never authority actualFact/trueOrigin/raw target ID. Correction and relation evidence refer to same actor received observation, actual required voice and same semantic claim scope. Initial authored premises are explicitly initial, not fake runtime listening. At genesis the exact chosen playerName appears only in the P actor and P-owned own_name initial knowledge unless another actor has separately authored or actually received that name; editing the proposal does not grant it globally."
     },
     {
       "id": "PC11",
@@ -11782,7 +11993,7 @@
       "If file namespace/index/anchor publication or cleanup fails, preserve the old two verified copies and any new candidate, report backup incomplete, and do not silently select an orphan. Verify indexed paths on every startup; a missing candidate blocks that candidate, with no main/terminal rollback.",
       "After successful index publication, save/meta ack may report completed. A control-write/ack loss is recovered by its durable minimal receipt and current admitted index, not by replaying the action."
     ],
-    "criticalAckBarrier": "A terminal/claim/delete/closeReview/start or other mutating meta success requires actual DB receipt, then a complete append+sync/readback minimum log result, then exact DB-anchor transaction before success ack. On any uncertainty retain actual DB state, withhold success and reconcile only exact stored facts; do not replay effects.",
+    "criticalAckBarrier": "A terminal/claim/delete/closeReview/preparation-open/start/world-control or other mutating meta success requires actual DB receipt, then a complete append+sync/readback minimum log result, then exact DB-anchor transaction before success ack. On any uncertainty retain actual DB state, withhold success and reconcile only exact stored facts; do not replay effects.",
     "crashAfterCommitBeforeBarrier": "An intact DB ahead of log can supply its actual committed minimum facts before any ack. If DB is unreadable and log lacks the new fact, it was not safely acknowledged: do not invent it from an old backup. Report blocked/unknown critical recovery; a missing or damaged log is never assumed empty.",
     "restoreProcedure": [
       "Require explicit runtime confirmation of the known validated backup handle/revision. Freeze writer and close open DB handles; preserve corrupt main plus any existing rollback journal together for technical recovery, unless an explicit deletion scope requires their removal.",
@@ -11791,7 +12002,7 @@
       "If a candidate contains an active snapshot for a run with a known committed terminal, active resume is forbidden. Do not synthesize the missing terminal world snapshot from the minimal proof. Another compatible verified terminal copy is required; otherwise that run stays recovery-blocked and the last known terminal/entitlement remains displayed only as minimum status.",
       "Never discard a durable applied claim. Reconcile only exact same-epoch minimum terminal/claim facts from the control barrier; duplicate stable key must match its original proof. Conflicting proof or unavailable required binding blocks recovery. Old epoch after profile deletion is always ineligible.",
       "Copy eligible candidate through SQLite backup API into a fresh same-volume pending main; perform authorized forward deletion/closed/minimum-claim reconciliation in BEGIN IMMEDIATE, then validate. Close/sync and same-volume atomic rename into main, reopen/sync and fully verify. Publish exact log/DB anchor before ack. On Windows this does not claim directory namespace power-loss durability; a missing/mismatched main on restart fails closed. Preserve source/original until the operation is verified, except explicitly deleted scopes.",
-      "Append+sync minimal restore result/barrier and commit its DB anchor; invalidate every previous IPC/session epoch and in-flight automatic retry. Admit exact rows and compute fresh allowed projection. A pre-restore unknown action receipt is unknown/blocked, never automatically a fresh request. Only a new explicit action after the user sees restored state gets a new requestId. No commands/events/draws/model work are replayed."
+      "Append+sync minimal restore result/barrier and commit its DB anchor; invalidate every previous IPC/session epoch and in-flight automatic retry. Admit exact rows and compute fresh allowed projection. A pre-restore unknown action receipt is unknown/blocked, never automatically a fresh request. Only a new explicit action after the user sees restored state gets a new requestId. No commands/events/draws/model work are replayed. Restored meta receipts retain original nullable profile context and run.begin binding hash. Execution starts suspended; a restored world.control success is historical minimum status only."
     ],
     "deleteRunProcedure": [
       "After exact target confirmation and duplicate meta lookup, append+sync an authorized pendingDeletion record to the existing control log, containing exact run/profile epoch/operation fingerprint. Record its anchor; only then begin deletion. This authorized intent persists across interruption.",
@@ -11802,8 +12013,8 @@
     ],
     "deleteProfileProcedure": [
       "Same barrier/nonce/idempotency protocol, targeting exact profile epoch. Explicitly delete its run_binding rows first while run_identity still supplies deletion scope, then DELETE profile; profile cascades identities/terminal/claims/preparation sessions. No new profile or claim is implicitly created by failure handling.",
-      "Preserve only non-world meta_operation_receipt/deletion_operation and revoked opaque epoch in control, so a retry finds its result and old backups cannot revive it. Installation ui_preference is independent and remains. No old claim/entitlement or world evidence enters a new profile epoch.",
-      "Regenerate two sanitized verified backups and remove old managed copies as above before completion. A new empty profile, if requested afterward, receives a different epoch; first-success can be earned anew only under that explicitly reset profile."
+      "Preserve only non-world meta_operation_receipt/deletion_operation and revoked opaque epoch in control, so a retry finds its result and old backups cannot revive it. Installation ui_preference is independent and remains. No old claim/entitlement or world evidence enters a new profile epoch. Original metadata profile_epoch may be null for a pre-profile installation operation; preserve that original context and begin_preparation_binding_hash when present. Never overwrite it with a later new profile epoch.",
+      "Regenerate two sanitized verified backups and remove old managed copies as above before completion. A new empty profile, if requested afterward, receives a different epoch; first-success can be earned anew only under that explicitly reset profile. The new profile is created only by explicit preparation.open after cleanup completes, not by startup, hello, view, receipt lookup or replay."
     ],
     "retention": "Retained run/debrief/evidence/request keys have no time-based deletion. Paging is read-only. v1 performs no journal/evidence compaction: this explicit simple selection removes the need for an unimplemented safe-compaction algorithm. It does not advertise unlimited performance/storage. Future compaction requires a separately versioned proven replacement preserving public evidence and idempotency keys.",
     "secureDeletionLimit": "Logical deletion plus secure_delete and removal of application-managed backups/pending/corrupt copies is selected. SSD wear-leveling, OS snapshots/cloud backups/user-made copies and forensic secure erase are not guaranteed; support export is redacted metadata, never a raw save by default.",
@@ -11818,14 +12029,14 @@
       "recordHash": "sha256(UTF8(SG-RECOVERY-RECORD-1\\n with one literal LF)+canonical record bytes), lowercase64hex",
       "recordHashDomainUtf8": "SG-RECOVERY-RECORD-1\n",
       "sequence": "First sequence1/previousRecordSha256 null. Each next sequence=previous+1 and previousRecordSha256 matches actual preceding record hash. payload.generation equals sequence; payloadSha256 is sha256(canonical payload bytes).",
-      "initialCreation": "First-install only: create fixed file exclusively, write magic and initial record, write-all then FileHandle.sync, close/reopen and validate. Missing file on an existing install is not first-install permission. Creation namespace durability and power-loss acceptance on each target OS are separate mandatory packaged gates.",
+      "initialCreation": "Installation recovery-control.log: admitted first-install only. A new profile recovery file: only the exact newly created profile from a committed preparation.open transaction, initially empty, before publishing its first profile head. Create the relevant fixed file exclusively, write magic and initial record, write-all then FileHandle.sync, close/reopen and validate. Missing previously published installation/profile log is a recovery error. After interruption, only the exact committed new-profile receipt with an unpublished profile identity authorizes completing its initial log; never recreate an older missing log or infer new-profile permission. Creation namespace durability and power-loss acceptance on each target OS remain separate mandatory packaged gates.",
       "append": "Sole writer, fixed already-existing file opened append-only with no truncation. Validate whole prior chain and DB anchor; serialize complete bounded frame, loop write until every byte has been written, FileHandle.sync, close/reopen and verify the exact new tail/hash before acknowledging. A short write or sync/reopen error yields no successful ack.",
       "platformApi": "Runtime Node fs.promises FileHandle.write/append mode and sync; Windows pinned libuv fsync invokes FlushFileBuffers on the file. Do not claim that fsync of a parent directory works on Windows or that rename completion proves durable namespace publication. macOS actual hardware/cache durability including requested SQLite fullfsync remains a packaged acceptance gate.",
       "databaseAnchor": "After any critical profile fact, append+sync/readback its profile log first, then append+sync/readback an installation record pointing to the exact new profile head. storage_meta.control_generation and control_record_hash record the acknowledged exact log head. After final valid append/fsync, update these in a separate BEGIN IMMEDIATE metadata transaction, COMMIT, then ack. Crash after log append before anchor has a verifiable log-ahead state; crash after anchor cannot legitimately have an older valid log. These metadata updates do not add a game minute or change actor.viewRev.",
       "pendingOrder": "For deletion/restore/external export, append+sync the exact authorized pending intent first. For a game terminal, the DB transaction must commit actual terminal facts before they can be added as facts to the log. Append final actual result, sync/readback, update DB anchor transaction, then success ack. Never publish a predicted terminal or profile claim.",
       "missingOrDamaged": "Missing magic/file, invalid length/checksum/chain, partial tail, DB anchor ahead of or mismatching log, or contradictory minimum facts => fail-closed preservation/recovery mode. No automatic tail truncate, replacement, reset, restore or fresh profile. Keep the original bytes and main+journal.",
       "verifiedLogAhead": "With an intact DB and intact complete log, independently compare every newer minimum record against actual committed DB rows or an exact already authorized pending deletion/export. Only exact proven reconciliation may advance the DB anchor; unknown/conflicting facts block. With damaged/unreadable DB, log alone never reconstructs a missing terminal world.",
-      "retention": "No automatic compaction, file rotation or time-based truncation in v1. Explicit profile deletion first durably revokes the epoch in the installation log, then deletes the whole profile log with all its original minimum facts; no old global record ever held these facts. Failure to remove the profile log or an owned copy keeps deletion cleanup_pending. Only opaque revoked epoch/head/operation identity remains global. A damaged log is not repaired by discarding records. If both the required intact log and a compatible actual database cannot be recovered, v1 exposes a blocked state and redacted support export; a separately explicit profile reset deletes that profile under its own confirmation and must not be described as successful old-run recovery.",
+      "retention": "No automatic compaction, file rotation or time-based truncation in v1. Explicit profile deletion first durably revokes the epoch in the installation log, then deletes the whole profile log with all its original minimum facts; no old global record ever held these facts. Failure to remove the profile log or an owned copy keeps deletion cleanup_pending. Only opaque revoked epoch/head/operation identity remains global. A damaged log is not repaired by discarding records. If both the required intact log and a compatible actual database cannot be recovered, v1 exposes a blocked state and redacted support export; a separately explicit profile reset deletes that profile under its own confirmation and must not be described as successful old-run recovery. Minimum metadata retains original nullable profile context and opaque start binding hash; it does not retain deleted seed/package/entitlement session content or authorize recreation.",
       "powerLossClaim": "File write/sync/readback is the specified adapter contract, not evidence of physical power-loss durability. This Linux audit does not execute Windows or macOS and cannot pass their mandatory production gates."
     },
     "backupPlatformBoundary": "Platform branch is normative: Windows uses a unique unregistered final filename, file sync/close/reopen/validation, then synced append-log index and DB-anchor publication. No unsupported Node parent-directory flush or extra native binding is assumed. macOS pending-file rename and supported directory sync follow the runtime adapter. On startup any indexed name missing/mismatched blocks that candidate and prevents silent older/main rollback. Actual physical power-loss/namespace persistence is unproven until the mandatory per-platform production gate.",
@@ -11910,12 +12121,12 @@
   "verification": {
     "status": "passed_isolated_storage_contract_audit",
     "report": "docs/research-data/product-storage-contract-audit-2026-12-08.json",
-    "checksPassed": 102,
+    "checksPassed": 128,
     "temporaryDatabaseOnly": true,
     "productRuntimeExecuted": false,
     "userDatabaseTouched": false,
-    "scope": "Literal DDL/closed serialization/selected finite rows and targeted rollback/idempotency/reload/backup/delete probes; not a complete playable run, production adapter or OS power-loss acceptance.",
-    "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+    "scope": "The original102 isolated storage checks plus26 targeted 2026-12-09 start-retry, explicit-preparation, original-null-context, world-control metadata, immutable-sequence and exact-name counterexamples. No product engine, complete gameplay, actual endpoint or OS power-loss acceptance.",
+    "schemaShapeSha256": "efdd0a4bf873bb0128070bf260a8503c813093e08820b1d0f01d0652fec0c7cd",
     "separateNativeDDLProbe": "product-runtime-and-packaging-contract-v1-2026-12-08.json; same DDL shape independently created with actual Electron45.6.1 Node24.23.0 SQLite3.54.1, zero product world rows or engine execution."
   },
   "stableEntitlementAlias": {
@@ -11929,5 +12140,94 @@
     "storage": "knowledge.known_json.deviceObservation -> exact command $defs/deviceState; known_reference(actor_id,public_ref) points to that actor latest permitted observation_id",
     "revision": "knownDeviceRevision is a safe integer belonging only to this actor/device observed fields. It is not asset.revision, actor.view_revision or information_decision_revision. New permitted committed observation/self-result that changes one of these device fields increments it once; hidden device changes, load and queries do not. Preserve value across reload.",
     "admission": "review.set/off compare against this stored actor-owned observation. Recheck physical device/source/permission later under actual guards, without exposing a hidden revision. Nullable deviceObservation denotes a non-device knowledge row and cannot satisfy device revision admission."
+  },
+  "admissionOrder": {
+    "revisionDateKst": "2026-12-09",
+    "selection": "Explicitly select the existing actorUniverse order for same-batch general P0 admission ties; this is a new general application of an already authored finite order, not an empirical fairness guarantee. The previous H player-first comparison is not silently treated as authority.",
+    "source": "docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json#/finalActionAuthoring/bindings/actorUniverse",
+    "actorAliases": [
+      "P",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "B1.1",
+      "B1.2",
+      "B1.3",
+      "B1.4",
+      "B2.1",
+      "B2.2",
+      "B2.3",
+      "B2.4",
+      "B3.1",
+      "B3.2",
+      "B3.3",
+      "B3.4",
+      "B4.1",
+      "B4.2",
+      "B4.3",
+      "B4.4"
+    ],
+    "actorIds": [
+      "actor.P",
+      "actor.N01",
+      "actor.N02",
+      "actor.N03",
+      "actor.N04",
+      "actor.N05",
+      "actor.N06",
+      "actor.N07",
+      "actor.N08",
+      "actor.B1.1",
+      "actor.B1.2",
+      "actor.B1.3",
+      "actor.B1.4",
+      "actor.B2.1",
+      "actor.B2.2",
+      "actor.B2.3",
+      "actor.B2.4",
+      "actor.B3.1",
+      "actor.B3.2",
+      "actor.B3.3",
+      "actor.B3.4",
+      "actor.B4.1",
+      "actor.B4.2",
+      "actor.B4.3",
+      "actor.B4.4"
+    ],
+    "batch": "At one logical P0 boundary freeze the current player new intent, if any, and the prior-P7 committed NPC proposals eligible for this boundary. Process only tied newly admitted candidates in this fixed order; no hidden stock/need/personality, database scan order or OS arrival time tie-breaker.",
+    "sequence": "Assign clock.next_accept_seq monotonically only when a new Job is actually admitted and persist increment with that Job. Earlier same-minute P0/P7 batches and all existing accepted_seq values remain ordered and immutable through pause/resume/reopen. Duplicate/rejected requests, reads, job.control, world.control and preparation.open allocate zero new gameplay acceptance sequence.",
+    "sameActor": "One foreground slot per actor; multiple new candidates for the same actor in one batch are not an implicit queue. Existing shared-conflict one-Job/opportunity and authored counterpurpose handling remain unchanged."
+  },
+  "playerNameBinding": {
+    "source": "docs/research-data/current-design-name-and-asset-selection-v0.1-2026-12-08.json#/names/policy/player",
+    "selectedRule": "Use existing trim + NFC + 1..24 grapheme clusters + control-character rejection rule, as selected and fully defined by the root command playerName contract. UI explicitly normalizes and displays the value; authority validates exact canonical input without silently changing it.",
+    "input": "root preparation.playerName",
+    "storage": [
+      "InitialManifestV1.preparation.playerName",
+      "actor.authored_name where control=player",
+      "knowledge.known_json with topic=own_name, claimText=exact playerName, initialAuthoredPremise=true and owning actor=P"
+    ],
+    "atomicity": "All three are created in the original beginRun transaction and exact request/manifest hashes; failure rolls them back together. Own name is not automatically copied into another actor knownActorNames. No post-start rename feature is added.",
+    "knowledgeMapping": "The existing source ownName maps to actor-private KnowledgeV1.topic=own_name and the existing known.coResidentNames[].knownName maps to topic=known_name, with exact playerName claimText and the same owning actor known_reference/observation. own_name is an initial self premise; known_name keeps its actual authored/received provenance. Receiving a name still requires the existing selected contact/evidence rule and never grants all actors knowledge. The two name topics use the name validator alone; all other claimText keeps the existing Text4096-or-null rule.",
+    "projection": "A permitted known-name value uses command publicValue {kind:known_name,name:exact playerName}, with actor-private publicRow.subjectRef, epistemic and observation/source fields unchanged. General row labels remain static UI text; do not interpolate the exact name into bounded ordinary text/reference labels or use those bounds as an extra name limit. Retained debrief observedRows uses this same public row branch."
+  },
+  "completionRecheck": {
+    "dateKst": "2026-12-09",
+    "basisCommit": "36045de69b93d4649bf84e8acf35310cf7bf3ab7",
+    "scope": "Close confirmed start retry/preparation lifecycle/world suspension metadata/same-batch admission/name-input bindings. No actual product runtime or new gameplay purpose.",
+    "storageFindings": [
+      "original preparation binding missing from start retry context",
+      "explicit preparation/profile creation lifecycle absent"
+    ],
+    "adjacentBindings": [
+      "world.control minimal receipt without saved execution gate",
+      "general P0 tie sequence explicitly selected",
+      "selected player name bound to exact genesis data"
+    ]
   }
 }

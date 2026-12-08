@@ -2,16 +2,17 @@
 
 한국의 현대 생활권을 배경으로 하는 싱글플레이 턴제 생존 시뮬레이션. 불변 거시 역사 속에서 시작 지역·계절 및 유한 자원과 인물 상태에 따라 개인 생존 이야기가 달라진다.
 
-**현재 단계: 첫 출시 게임·제품 기술 상세설계 작성 완료 — PRODUCT-TECH-DESIGN-V1-2026-12-08.** 생활권 생존(출시 표시명 선정, 실제 이름 인수 전)은 Windows x64/macOS arm64의 오프라인 생존 게임으로 설계했다. 기존56일·25명·유한 자원·사건·복수 방송의 게임 설계에 제품 SQL·저장/복구·정확 실행 판본·행동/화면 DTO·제작 및 비용 조건을 연결했다. 실제 제품 구현은 U21 동결 중이며, 자산/플레이/양 OS 인수와 현재 비용·등록 조건의 공개 판매 보류를 구분한다.
+**현재 단계: 첫 출시 구현 인계 계약 재검토·보완 — PRODUCT-DESIGN-READINESS-2026-12-09.** 이전 완료 판정에서 실제 사용 흐름의 누락6건을 찾아 준비/재전송/세계 정지/접수 순서/이름/닫힌 회차 응답을 보완했다. [재검토서301](docs/301-product-design-readiness-review.md)와 [현재 검토·검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json)가 최신 기준이다. 모든 연구·실기 인수·출시 조건까지 완료됐다는 주장은 채택하지 않는다. 기존 U21/S3 범위와 공개 유료 출시 보류는 유지한다.
 
 ## 프로젝트 기준
 
-[현행 게임 기획 기준 — GDD](docs/00-current-project-baseline.md) — 플레이 규칙·D01~27·첫 출시 선정·후속 범위 및 개발에 사용할 명세를 한 곳에서 관리한다. 현재 게임값은 DESIGN-COMPLETION, 제품 기술값은 각 문서의 PRODUCT-TECH-DESIGN 최신 절이며 이전 RC/H·기술 미정은 이력이다.
+[현행 게임 기획 기준 — GDD](docs/00-current-project-baseline.md) — 플레이 규칙·D01~27·첫 출시 선정·후속 범위 및 개발에 사용할 명세를 한 곳에서 관리한다. 현재 게임값은 DESIGN-COMPLETION, 제품 기술값은 PRODUCT-DESIGN-READINESS-2026-12-09와 각 문서 최신 보완 절을 따른다. 이전 완료 선언/RC/H·미정은 당시 이력이다.
 
 | 영역 | 문서 |
 |---|---|
 | 게임 구조와 결정 | [불변 거시 세계146](docs/146-fixed-macro-world-and-procedural-survival-architecture.md) · [결정 기록03](docs/03-decisions-and-open-questions.md) |
-| 제품 기술 완료 | [현재 통합본300 §59](docs/300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08) · [기술 완료/실제 인수 장부](docs/research-data/product-technical-design-completion-v1-2026-12-08.json) |
+| 설계 완료 재검토 | [현재 재검토서301](docs/301-product-design-readiness-review.md) · [6개 보완·현재 검증 장부](docs/research-data/product-design-readiness-review-v1-2026-12-09.json) |
+| 2026-12-08 기술 설계 이력 | [현재 통합본300 §59](docs/300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08) · [기술 완료/실제 인수 장부](docs/research-data/product-technical-design-completion-v1-2026-12-08.json) |
 | 첫 출시 범위 | [첫 출시 통합본300 §58](docs/300-first-release-scope-selection-proposal.md#58-첫-출시-기획설계-통합본과-완료-기준-2026-12-08) · [현재 선정·완료 장부](docs/research-data/current-design-freeze-readiness-audit-2026-12-08.json)의 completionRevision. 이전 3인 통합 표본을 실제 출시 인구·물자와 합산하지 않음 |
 | 기술·데이터 | [현행 TDD290](docs/290-current-technical-design-specification.md) · [통합 계약120](docs/120-canonical-world-interface-and-transition-contract.md) · [출구 감사223](docs/223-integrated-preproduction-exit-audit-and-decision-packet.md) · [현행 데이터 명세291](docs/291-current-data-specification.md) · [첫 지원 구성232](docs/232-first-support-selection-and-ration-opportunity-review.md) |
 | UI/UX | [기능 PRD257](docs/257-r10-functional-ui-prd.md) · [상세 화면 HTML 목록](docs/research-prototypes/r10-desktop/README.md) · [디자인 비교269](docs/269-r11-design-direction-comparison-and-evaluation-plan.md) · [디자인 시스템 후보292](docs/292-current-design-system.md) · [경량 에셋 감사299](docs/299-lightweight-asset-design-integration-audit.md) |
@@ -46,3 +47,5 @@ npm run experiment:sensitivity
 ## 연구 기록
 
 상세 문서/재현 자료는 `docs/`, `docs/research-data/`, `experiments/`에 유지한다. 현행 기준이 대체한 가설을 다시 활성화하지 않는다. 장문의 과거 루트 진행 기록은 [정리 전 README (고정 커밋)](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md)에서 확인한다.
+
+현재 교차 검산은 `python experiments/product-technical-design-integration-audit.py`이며 [2026-12-09 보고서](docs/research-data/product-design-readiness-integration-audit-2026-12-09.json)에 범위를 명시한다. 이름의 의미 검증은 선정 Electron을 지정한 command audit 결과를 따른다.

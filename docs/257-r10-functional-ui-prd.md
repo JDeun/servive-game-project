@@ -1,7 +1,11 @@
 # R10 — 기능적 UI PRD v0.1 (화면 배분 기준선 검토안)
 
+<!-- PRODUCT-DESIGN-READINESS-2026-12-09 -->
+> **현재 구현 인계 기준: PRODUCT-DESIGN-READINESS-2026-12-09.** 2026-12-08 완료 판정의 실제 사용 흐름 누락 6건을 재검토하여 보완했다. [재검토서301](301-product-design-readiness-review.md)와 [현재 검토·검증 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)를 우선한다. 이전 기술 완료 장부는 commit `36045de`의 이력이다. 모든 조사·연구·실기 검증·출시 설정까지 끝났다는 포괄적 완료 주장은 채택하지 않는다. 기존 U21/S3 범위와 공개 출시 보류를 유지한다.
+<!-- /PRODUCT-DESIGN-READINESS-2026-12-09 -->
+
 <!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
-> **현재 제품 기술 설계: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
+> **2026-12-08 제품 기술 설계 이력: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 현재 보완은 위 재검토 기준을 따른다. 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
 <!-- /PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
 
 <!-- DESIGN-COMPLETION-2026-12-08 -->
@@ -518,3 +522,15 @@ getView는 actor에게 허용된 typed row/candidate만 전달한다. 각 row에
 진행 중 목적의 중단·재개·취소는 controlJob로 원래 own request를 지정한다. 중단은 허용1분 경계까지의 실제 결과/비용을 남기고, 청취 중단이 기기 전원을 끄지는 않는다. 이후 끄기는 실제1분 목적이다. 공동 갈등은 UI 취소로 회피/재추첨할 수 없다. 대화의 바깥 certainty를 지정하면 내부 claim과 반드시 같아야 하며, 발언/동의/실제 이행은 각각 구분한다.
 
 현재 종료 직후의 W만 접근할 수 있고 명시 이탈/새 시작 뒤의 과거 복기를 E.profile이나 관리 receipt로 다시 노출하지 않는다. 설정·복구·삭제·지원 export는 제한된 desktop metadata API에 연결한다. 실제63컴포넌트 화면 렌더·한글 IME·키보드·확대/무음·양 OS 사람 검증은 구현 후 인수 항목이다.
+
+## 11. 새 준비·실제 휴식·이름 편집·닫힌 회차 응답의 연결 (2026-12-09)
+
+[현재 검토 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)와 [행동/화면 계약](research-data/product-command-and-view-contract-v1-2026-12-08.json)을 §10에 추가 적용한다. 10작업공간/4공통 책임/63컴포넌트를 유지한다.
+
+E.run의 명시 새 준비는 preparation.open으로 연결한다. 프로필 삭제 후에는 같은 책임 안에서 새 프로필로 준비한다는 의도를 표시한다. W.retry는 현재 W를 명시적으로 닫는 기존 절차를 완료한 후 준비를 연다. P.stock/P.confirm은 이름·비축·장바구니 초안을 유지하고, 실제 시작은 beginRun에서만 실행한다. getView/hello는 준비 생성 명령이 아니다.
+
+P의 제안 이름은 사용자가 수락하거나 편집하는 명시 값이다. 누락된 입력을 서버가 정민재로 채우지 않는다. 정규 형태 검증과 1–24 grapheme 제한을 지킨 값만 preview와 시작에 사용한다. 이름은 표시 데이터이며 HTML·명령·능력·권한으로 해석하지 않는다.
+
+SET-004의 실제 쉬기·설정·복귀는 world.control과 현재 execution state로 표시한다. 게임 내 행동 중단인 job.control과 구별한다. 공유 갈등에서도 사용자는 현실의 휴식을 취할 수 있고, 돌아온 뒤 같은 갈등 상태를 이어간다. 세계 정지 중에는 조회·설정·저장·명시 종료를 허용하되 새 게임 행동의 접수는 명시 재개 후에 한다.
+
+닫히거나 삭제한 회차의 과거 run.resume를 재전송하면 원래 최소 결과를 확인할 수 있지만 현재 허용 view는 null이다. 신규 resume 성공은 실제 허용 view가 필요하다. 과거 성공을 접근 권한으로 재사용하지 않으며 사용자에게 과거 화면을 저장해 다시 보여 주지 않는다.

@@ -48,6 +48,11 @@
       "path": "docs/research-data/information-lifecycle-and-history-bindings-v0.1-2026-12-08.json",
       "commit": "58afbb8c773e77ed449fe39c8f09456190468de1",
       "sha256": "14a2c291f7ef566531cebda6f24475ddbf92da5f35345b360cef47814339938b"
+    },
+    {
+      "path": "docs/research-data/current-design-name-and-asset-selection-v0.1-2026-12-08.json",
+      "sha256": "34bdb2074fcd73ec42b0d1df7bc0c77693cc88e90c94246b014c40cdda4fdcb3",
+      "commit": "36045de69b93d4649bf84e8acf35310cf7bf3ab7"
     }
   ],
   "jsonSchemas": {
@@ -143,11 +148,15 @@
           },
           "cart": {
             "$ref": "#/$defs/cart"
+          },
+          "playerName": {
+            "$ref": "#/$defs/playerName"
           }
         },
         "required": [
           "selection",
-          "cart"
+          "cart",
+          "playerName"
         ],
         "additionalProperties": false
       },
@@ -599,6 +608,25 @@
           },
           {
             "$ref": "#/$defs/serviceOffer"
+          },
+          {
+            "$ref": "#/$defs/preparationPreview"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "const": "known_name"
+              },
+              "name": {
+                "$ref": "#/$defs/playerName"
+              }
+            },
+            "required": [
+              "kind",
+              "name"
+            ],
+            "additionalProperties": false
           }
         ]
       },
@@ -1357,6 +1385,28 @@
           "receipt"
         ],
         "additionalProperties": false
+      },
+      "playerName": {
+        "type": "string",
+        "minLength": 1,
+        "format": "sg-player-name-v1",
+        "description": "Exact canonical displayed fictional player name. The mandatory custom format validates 1..24 grapheme clusters with the selected authoritative Intl.Segmenter; JSON Schema minLength counts code points and is only a nonempty shape check. No maxLength24 code-point substitution, coercion, trimming or normalization by the authority."
+      },
+      "preparationPreview": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "const": "preparation_preview"
+          },
+          "preparation": {
+            "$ref": "#/$defs/preparation"
+          }
+        },
+        "required": [
+          "kind",
+          "preparation"
+        ],
+        "additionalProperties": false
       }
     }
   },
@@ -1370,7 +1420,10 @@
     "requestSizeBytes": 262144,
     "responseSizeBytes": 1048576,
     "deepestAllowedInputNesting": 16,
-    "emptyAndNull": "Only explicitly nullable fields accept null; required missing args never default to zero."
+    "emptyAndNull": "Only explicitly nullable fields accept null; required missing args never default to zero.",
+    "customFormats": {
+      "sg-player-name-v1": "#/nameValidation; mandatory authoritative assertion, no coercion/default insertion"
+    }
   },
   "methods": [
     {
@@ -1379,7 +1432,7 @@
       "input": "#/jsonSchemas/$defs/beginRunInput",
       "output": "#/jsonSchemas/$defs/beginRunOutput",
       "owner": "trusted coordinator",
-      "rule": "Check profile-scoped start/meta request ledger first. Derive exact pinned package, manifest, seed and P session internally; validate one of 16 exclusive season/reserve bases, finite cart and frozen profile entitlement. No renderer-supplied world data/actor/seed. Atomic actual start or durable bounded rejection; no start while another active/accessible ended session exists without the explicit existing lifecycle action. Rejected/system-error start has null runId and no view; completed start has its single actual runId. First success returns the first L view; replay returns only a freshly permission-filtered view if that same run is still accessible, otherwise null. Never replay a cached first view from a closed/deleted run. Store the start request fingerprint/receipt in the metadata ledger rather than creating a dummy run to satisfy a run FK."
+      "rule": "Check profile-scoped start/meta request ledger first. Derive exact pinned package, manifest, seed and P session internally; validate one of 16 exclusive season/reserve bases, finite cart and frozen profile entitlement. No renderer-supplied world data/actor/seed. Atomic actual start or durable bounded rejection; no start while another active/accessible ended session exists without the explicit existing lifecycle action. Rejected/system-error start has null runId and no view; completed start has its single actual runId. First success returns the first L view; replay returns only a freshly permission-filtered view if that same run is still accessible, otherwise null. Never replay a cached first view from a closed/deleted run. Store the start request fingerprint/receipt in the metadata ledger rather than creating a dummy run to satisfy a run FK. Require the exact canonical preparation.playerName selected in P. Include it in SG-BEGIN-1 and atomically bind manifest/actor.P own name as specified by nameValidation; other initial name knowledge and gameplay facts stay unchanged. Never supply a server-side missing-name default."
     },
     {
       "ipc": "view.get",
@@ -1387,7 +1440,7 @@
       "input": "#/jsonSchemas/$defs/getViewInput",
       "output": "#/jsonSchemas/$defs/getViewOutput",
       "owner": "projection",
-      "rule": "Read last committed actor-permitted projection only. runId null for E/P/X pre-run; preparationDraft only on P. Other workspaces require current accessible run and phase. A request for an arbitrary or closed run is uniformly unavailable. No materialization, clock step, hidden eligibility computation or new fact on query."
+      "rule": "Read last committed actor-permitted projection only. runId null for E/P/X pre-run; preparationDraft only on P. Other workspaces require current accessible run and phase. A request for an arbitrary or closed run is uniformly unavailable. No materialization, clock step, hidden eligibility computation or new fact on query. E remains a read-only entry query before any preparation is opened. Only the P preparation projection requires an already explicitly opened preparation context; E/P queries create no profile/seed/session. A P preparation_preview row echoes the same valid canonical preparationDraft, including playerName."
     },
     {
       "ipc": "action.submit",
@@ -1780,7 +1833,7 @@
         "rowSchema": "#/jsonSchemas/$defs/publicRow",
         "sourceMeaning": "새 회차/유효 활성 저장을 구분해 지원 범위와 현재 선택을 표시",
         "knowledgeBoundary": "Trusted selected scenario/preparation/profile summary only; no previous closed review or hidden macro future.",
-        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "selectedLimit": "New-run entry explicitly calls desktop preparation.open(requestId) before P. Existing run continuation uses run.resume. Read-only E/view/hello calls create no profile, seed or preparation session.",
         "sourceRequirementIds": [
           "RUN-001"
         ],
@@ -1889,9 +1942,9 @@
         "workspace": "P",
         "disposition": "selected",
         "rowSchema": "#/jsonSchemas/$defs/publicRow",
-        "sourceMeaning": "미배치/예산·중량·알려진 조건과 시작 초안",
+        "sourceMeaning": "미배치/예산·중량·알려진 조건과 시작 초안 및 명시 제안/편집한 가상 플레이어 이름",
         "knowledgeBoundary": "Non-authoritative selected 4P draft and current frozen profile entitlement; no purchase before accepted beginRun.",
-        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "selectedLimit": "Display the UI-normalized playerName and exact typed preparation_preview. Valid1..24-grapheme name is required for preview/start; no server default. Explicit start opens L under the runtime pause-latch precedence, and idle without admitted P action advances no minute.",
         "sourceRequirementIds": [
           "PREP-007"
         ],
@@ -2565,7 +2618,7 @@
         "rowSchema": "#/jsonSchemas/$defs/publicRow",
         "sourceMeaning": "지원되는 재도전 조건 및 독립 새 회차 의미",
         "knowledgeBoundary": "Current just-ended accessible review only. Show actual chronology/own visible evidence and authorized profile result; closure removes access.",
-        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "selectedLimit": "Explicit retry first completes run.closeReview under existing monotone access/claim rules, then explicitly calls preparation.open for a separate draft. No read/reconnect/retry receipt opens a new world or reopens the closed review.",
         "sourceRequirementIds": [
           "END-009"
         ],
@@ -2578,7 +2631,7 @@
         "rowSchema": "#/jsonSchemas/$defs/publicRow",
         "sourceMeaning": "지원 입력/표현/음량·자막·민감 표현/동작 감소·숙고 범위",
         "knowledgeBoundary": "Local settings, allowed active-save/recovery status and redacted support data; no arbitrary filesystem path, SQL or previous-run browsing.",
-        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "selectedLimit": "SET-004 uses desktop world.control for user world pause/resume. Settings entry, blur/minimize/suspend or renderer loss latches a global pause at a committed boundary; return/reconnect does not automatically resume. All actors/world time stop together. World pause preserves every Job status/progress/opportunity and is distinct from job.control pause/cancel, which targets one own gameplay Job.",
         "sourceRequirementIds": [
           "ONB-002",
           "SET-001",
@@ -2683,7 +2736,7 @@
         "rowSchema": "#/jsonSchemas/$defs/publicRow",
         "sourceMeaning": "실제 요청/경과·기지출/부분 효과·알려진 중단 및 남은 예상",
         "knowledgeBoundary": "Own exact draft/admitted progress/result only; no private resolution table, unrevealed chance or future guaranteed effect.",
-        "selectedLimit": "Only the selected first-release purpose/content scope.",
+        "selectedLimit": "Display both original Job progress/receipt and the separate permitted execution gate. A world pause freezes all jobs without changing their Job status or escaping shared conflict; own job.control pause/resume/cancel is a separate explicit target operation.",
         "sourceRequirementIds": [
           "ACT-007",
           "TIME-003",
@@ -2805,14 +2858,30 @@
     "rowRendering": "Text-only labels/values, integer units, stable IDs. Known geometry uses E7 coordinate integers and bounded arrays; renderer may project it with Leaflet without remote tiles/API. No real-time geolocation.",
     "phaseAccess": "W only for the current just-ended accessible review. Closing/leaving/new-start ends access; E.profile exposes minimal entitlement only. Technical retention is not UI access.",
     "settingsAndRecovery": "Desktop main owns metadata DTOs in product-runtime-and-packaging-contract; SQL/save/recovery semantics in product-storage-and-recovery-contract. A renderer never receives filesystem handles, SQLite contents or unrestricted invoke.",
-    "serviceOffers": "L.service/C.trade publishes a typed service_offer only from an already committed personally received offer or authorized initial service evidence. The opaque offerRef binds a fixed configuration/unit/provider/ordered actual finite source references and conditions in the authority store. Public rows disclose offered terms, never unseen remaining stock or source body lists. A view query never mints/reserves an offer. Expiry only follows its known stated time or actually received withdrawal; hidden source depletion cannot mark the public offer unavailable before an actual attempt/observation."
+    "serviceOffers": "L.service/C.trade publishes a typed service_offer only from an already committed personally received offer or authorized initial service evidence. The opaque offerRef binds a fixed configuration/unit/provider/ordered actual finite source references and conditions in the authority store. Public rows disclose offered terms, never unseen remaining stock or source body lists. A view query never mints/reserves an offer. Expiry only follows its known stated time or actually received withdrawal; hidden source depletion cannot mark the public offer unavailable before an actual attempt/observation.",
+    "preparationView": {
+      "input": "#/jsonSchemas/$defs/getViewInput/properties/preparationDraft",
+      "sharedPreparationSchema": "#/jsonSchemas/$defs/preparation",
+      "previewSchema": "#/jsonSchemas/$defs/preparationPreview",
+      "componentId": "P.confirm",
+      "rule": "P query requires the exact valid non-authoritative preparationDraft including playerName. Return one typed preparation_preview row echoing that same canonical draft, rather than a differently bounded generic text copy. Only the explicit preparation.open command creates/freezes a preparation session; this read creates no profile/seed/session/run/actor/body.",
+      "bounds": "The same playerName custom format and selection/cart field bounds apply to preview and beginRun. A locally incomplete/invalid edit stays in the UI with a local validation message until canonical submission is valid. P preview does not create purchases or edit an existing actor.",
+      "firstStart": "P.confirm is explicit user authorization to start the chosen run. On success enter L with the runtime execution gate running only if no newer pause latch exists and foreground requirements hold; otherwise enter paused. An idle P with no admitted action advances no game time.",
+      "resume": "A restored run, reconnect or OS foreground return stays paused until the separate explicit world.control resume; it is not a new beginRun."
+    },
+    "knownNameProjection": {
+      "value": "#/jsonSchemas/$defs/publicValue/oneOf/11",
+      "rule": "Render an exact actor name only as the typed known_name value, using the same playerName format and bounds as preparation, manifest and own-name knowledge. The containing publicRow.subjectRef/epistemic/sourceRef and existing view/receipt permission checks determine which actor, name and evidence may be shown. This does not reveal names from the world roster, grant new knowledge, confirm an unverified claim or create a new component.",
+      "labels": "Keep row.label and generic reference.text as bounded static UI/context labels. Do not interpolate the exact actor name into generic text, a reference label or a speech/source-description string to bypass or silently reinstate a code-point bound. The exact permitted name is a separate known_name value; displayed contextual prose remains the existing authored text and known references.",
+      "roundTrip": "The same exact name can appear in an authorized active view and in DebriefProjectionV1.observedRows through their existing publicRow reference. No truncation, authority renormalization or substitution of a different name is allowed; ordinary text/reference/label limits remain unchanged."
+    }
   },
   "phaseContract": {
-    "P0": "Public schema/request/revision and own-known evidence admission; replay exact duplicate first.",
+    "P0": "Public schema/request/revision and own-known evidence admission; replay exact duplicate first. New same-batch admission ties and accepted_seq allocation follow #/admissionOrdering; existing accepted Jobs/control identities are preserved.",
     "P1": "Charge actual preceding interval once for all real participants.",
     "P2": "Apply selected actual events.",
     "P3": "Current eligibility/terminal/interruption.",
-    "P4": "Execute actual supported step/observation and atomic candidate outcome.",
+    "P4": "Execute actual supported step/observation and atomic candidate outcome. Use the original stored accepted_seq for competing due Jobs, never a fresh actor/name/need sort.",
     "P5": "Only personally received/observed eligible information to individual private draft.",
     "P6": "At most one next proposal from own draft; never execute a new action at P4 retroactively.",
     "P7": "Commit world/evidence/relations/failure basis/receipts/queue atomically. Terminal blocks P5/P6/future work according to selected terminal rules."
@@ -2836,19 +2905,39 @@
     "All10 workspaces and4 shared responsibilities navigate the same committed run on both target OS with keyboard, Korean input and text/mute alternatives.",
     "Known service offers discriminate exact500mL/2L/food bodies; identical service+quantity with another offer cannot silently substitute or revive finite stock.",
     "Device observed revision changes only with the actor's permitted committed device observation, and always arrives in the typed device_state projection.",
-    "Pause/resume/cancel preserve partial cost/progress and original opportunity identity; listening stop leaves actual radio power unchanged, and shared conflict cannot be escaped by a control request."
+    "Pause/resume/cancel preserve partial cost/progress and original opportunity identity; listening stop leaves actual radio power unchanged, and shared conflict cannot be escaped by a control request.",
+    "A custom prepared player name has one exact value across P draft/typed preview/start fingerprint/manifest/actor authored_name/P own-name knowledge; omitted, invalid or differently replayed names cannot silently default, normalize or create another run.",
+    "The same logical P0 batch uses the selected actorUniverse order for new ties, preserves all prior accepted_seq values and assigns no fresh gameplay sequence for duplicate/query/control. Competition is reproducible without claiming fair allocation.",
+    "E.run and W.retry use explicit preparation.open, with current review closed first; view.get/session.hello cannot create a preparation seed or profile.",
+    "SET-004 world pause stops the whole world at the boundary while preserving Job statuses, resources and shared conflict. Foreground return/reconnect remain paused until explicit world.control resume; P.confirm initial start obeys any newer pause latch.",
+    "A valid visible one-grapheme name containing4097 code points survives exact input, manifest/own-name and typed public/debrief name projection without changing ordinary text or label bounds; each name projection still requires its original actor knowledge/permission."
   ],
   "verification": {
-    "status": "passed_schema_and_selection_audit_not_product_execution",
-    "checksPassed": 150,
+    "status": "passed_schema_mapping_and_selected_name_semantics",
+    "checksPassed": 197,
     "auditScript": "experiments/product-command-contract-audit.py",
-    "auditScriptSha256": "c64acd3b97534ea32c46ea27cf476633f40dba2b9eced86aff6602ae452f0867",
+    "auditScriptSha256": "68fe5a7cc23bf7f2a0888d27e376feca3978da4be4d06f243dfb6ecf92fb5974",
     "report": "docs/research-data/product-command-contract-audit-2026-12-08.json",
     "actualProductApiCalls": 0,
     "productViewsRendered": 0,
     "actualGameRuns": 0,
     "noEngineImplementation": true,
-    "scope": "Strict local JSON Schema admission, exact26/20/63 source mapping and public DTO shape. Semantic guards/hidden-state noninterference/IPC delivery still require implementation and actual integration tests."
+    "scope": "Local JSON Schema shape admission, exact26/20/63 source mapping and public DTO and exact-name debrief projection shape, plus30 finite sg-player-name-v1 semantic fixtures on the selected Electron45.6.1/Node24.23.0/ICU78.2/Unicode17.0. This does not execute product/UI/storage or prove P0 coordination, renderer normalization, hidden-state noninterference, crash replay or integration.",
+    "nameSemantics": {
+      "status": "passed",
+      "fixtureCount": 30,
+      "format": "sg-player-name-v1",
+      "commandOption": "--name-runtime <selected Electron executable>",
+      "runtime": {
+        "electron": "45.6.1",
+        "node": "24.23.0",
+        "icu": "78.2",
+        "unicode": "17.0",
+        "segmenterLocale": "ko-KR",
+        "granularity": "grapheme"
+      },
+      "defaultPythonInvocation": "not_run for name semantic validation; shape checks only"
+    }
   },
   "jobControl": {
     "scope": "Existing first-release partial-action interruption contract in TDD290 §28. Purpose count remains26.",
@@ -2872,5 +2961,87 @@
     ],
     "remainingMaterialGapFoundInThisReview": false,
     "runtimeExecuted": false
+  },
+  "nameValidation": {
+    "id": "SG-PLAYER-NAME-v1",
+    "format": "sg-player-name-v1",
+    "source": "docs/research-data/current-design-name-and-asset-selection-v0.1-2026-12-08.json#/names/policy/player",
+    "selection": "Explicitly adopt the existing preparation name candidate for this selected first release; this closes an omitted DTO/manifest binding, not a new gameplay purpose or post-start rename feature.",
+    "authoritativeRuntime": {
+      "electron": "45.6.1",
+      "node": "24.23.0",
+      "icu": "78.2",
+      "unicode": "17.0",
+      "segmenterLocale": "ko-KR",
+      "granularity": "grapheme"
+    },
+    "uiNormalization": "During local preparation editing, visibly apply String.prototype.trim() then normalize('NFC'); show the exact resulting name before confirmation. Raw incomplete IME/composition input remains local and is not submitted as a valid draft. Never auto-submit a changed value before the user confirms the displayed preparation.",
+    "authorityValidation": "Require a JavaScript string with isWellFormed() true, value === value.trim(), value === value.normalize('NFC'), and no Unicode General_Category Cc character. Require at least one visible base by visibleBasePredicate. Count segments from new Intl.Segmenter('ko-KR',{granularity:'grapheme'}); accept only1..24. Validate without mutating the string, adding a default, truncating or replacing characters. This exact format is mandatory for preparation preview, beginRun and stored manifest admission.",
+    "controlMeaning": "Reject C0/C1 Unicode Cc controls, including NUL/newline/tab. Format characters such as the ZWJ used in a valid emoji cluster are not Cc and can remain inside a name that satisfies visibleBasePredicate; format characters alone do not make a visible name. Reject ill-formed surrogate strings independently. Treat all accepted text as data and escape/render it through a text node, never HTML, script, path or identifier.",
+    "lengthMeaning": "The authored1..24 limit is extended grapheme clusters under the pinned runtime, not UTF-8 bytes, UTF-16 code units or Unicode code points. The ordinary262144-byte request/1048576-byte response envelopes remain separate transport bounds; no hidden standalone byte limit is invented for names.",
+    "initialUiSuggestion": "정민재",
+    "missingInput": "The UI explicitly supplies either the accepted suggestion or the edited canonical name. Missing playerName is invalid; the authority never inserts 정민재 as a default.",
+    "storageBinding": "SG-BEGIN-1 hashes the complete exact preparation including playerName. Successful beginRun writes the same value into InitialManifestV1.preparation.playerName, actor.P authored_name and the P own-name knowledge in the same actual genesis transaction. A changed name under the same original requestId is a fingerprint conflict; no new run or renamed replay is created.",
+    "knowledgeBoundary": "The source alias/actor identity, body/needs, source/rights, relationship values, NPC authored names and other actors initial unknown-name projections do not change. Name knowledge is not globally broadcast. No post-start rename API is selected.",
+    "validationBoundary": "Draft2020-12 format needs a registered assertion; plain schema compilation or a Python shape-only validator is not proof of this semantic check. Actual final name fixtures use the selected Electron builtin Intl, independently of the standalone build Node ICU78.3.",
+    "visibleBasePredicate": "[...value].some(ch => /[\\p{L}\\p{N}\\p{P}\\p{S}]/u.test(ch) && !/\\p{Default_Ignorable_Code_Point}/u.test(ch)). Under the same selected runtime, require at least one Letter, Number, Punctuation or Symbol code point that is not Default_Ignorable_Code_Point. A string made only of formatting, whitespace or combining marks is invalid, including lone ZWSP or ZWJ. A normal visible emoji joined by ZWJ remains valid. This selects the existing visible-text rule; it does not change the grapheme limit or add a byte/code-point length bound.",
+    "displayBinding": "After preparation, exact permitted names travel in publicValue kind=known_name/name with the same playerName schema, inside existing publicRow permission/evidence fields. Own-name knowledge and accessible debrief rows therefore preserve the accepted name even when one grapheme uses more than4096 code points. Other known-name and unknown-name boundaries remain unchanged; generic labels/prose are not an alternate exact-name storage or transmission channel."
+  },
+  "admissionOrdering": {
+    "id": "P0-ADMISSION-ORDER-v1",
+    "source": "docs/research-data/current-action-event-binding-review-v0.1-2026-12-08.json#/finalActionAuthoring/bindings/actorUniverse",
+    "selection": "This revision explicitly applies the existing finite actorUniverse order to general new-intent ties within one logical P0 admission batch. It is a new cross-contract binding choice; it does not silently adopt the historical3-person player-first H experiment. It guarantees a reproducible order, not fairness or priority aid.",
+    "actorOrder": [
+      "P",
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "B1.1",
+      "B1.2",
+      "B1.3",
+      "B1.4",
+      "B2.1",
+      "B2.2",
+      "B2.3",
+      "B2.4",
+      "B3.1",
+      "B3.2",
+      "B3.3",
+      "B3.4",
+      "B4.1",
+      "B4.2",
+      "B4.3",
+      "B4.4"
+    ],
+    "actorResolution": "Ranks refer to the immutable authored source aliases bound to the25 actual run actors. Do not rank runtime UUIDs, display names, DB row order, OS scheduling or private need/health/stock. An unresolved or duplicate actor mapping is an integrity error, not a fallback rank.",
+    "batchMembership": "At entry to one logical P0 admission batch, freeze the current explicit P new intent, if any, and the prior-P7 committed NPC proposals eligible for this boundary. Evaluate only the existing public/own-known admission checks and one-foreground-slot rule. No waiting timer is added to gather later UI requests, no later P5/P6 proposal joins this same batch, and the batch is not reconstructed by rereading changed hidden state.",
+    "sameBatchTie": "Process newly eligible same-batch candidates in actorOrder. Existing valid accepted Jobs and accepted shared commitments retain their already stored accepted_seq; they are never sorted again into this new candidate list.",
+    "allocation": "For each actually admitted new Job, assign the next clock.next_accept_seq once and increment that counter in the same transaction. Store job.accepted_seq before any receipt publication. A rejected/no-Job candidate, duplicate request/receipt read, query and job.control allocate no new gameplay accepted_seq.",
+    "separateBatches": "An already committed admission remains an earlier batch even when another admission has the same game minute. Preserve its sequence; later arrivals cannot reorder a published result. Existing single-writer transaction/journal order separates batches, without a wall-clock or random fairness draw.",
+    "jobLifetime": "Running, partial, paused, resumed and restored versions of the same Job keep the original accepted_seq, references, spent effects and opportunity. A control receipt has its own requestId but does not become a fresh gameplay Job.",
+    "sharedConflict": "The existing two-actor one-body shared conflict remains one physical Job/opportunity. Joining an actual counterpurpose reuses that opportunity. Simultaneous opposed take intents use the existing accepted-action sequence and this same actorUniverse tie; the loser is not silently converted into resistance/consent or queued later. Existing withdraw/resist/original-take priority and result/RNG rules are unchanged.",
+    "execution": "P4 scans actually due accepted Jobs by their stored accepted_seq and current guards. This ordering adds no free time, new source, retry, action, RNG draw or fairness guarantee."
+  },
+  "readinessRevision": {
+    "id": "COMMAND-READINESS-CLOSURE-2026-12-09",
+    "dateKst": "2026-12-09",
+    "basisCommit": "36045de69b93d4649bf84e8acf35310cf7bf3ab7",
+    "findings": [
+      "Omitted existing editable player-name input/preview/start binding",
+      "Unbound general same-P0 new-admission tie order"
+    ],
+    "unchangedCounts": {
+      "gameplayPurposes": 26,
+      "dialogueIntents": 20,
+      "components": 63,
+      "engineMethods": 5
+    },
+    "actualProductImplementation": false,
+    "scope": "Existing selected content bound through product DTO, persistence and coordinator rules; explicit preparation/world-control desktop lifecycle is owned by runtime/storage contracts."
   }
 }

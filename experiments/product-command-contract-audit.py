@@ -2,6 +2,8 @@
 """Strict DTO/selection audit only: no engine, UI, account or product DB is run.
 
 Uses locally installed jsonschema/referencing; no schema URL is fetched.
+--name-runtime optionally runs finite Unicode fixtures in the selected Electron
+builtin Node/ICU only; it does not bootstrap the product or create a window.
 Prints evidence to stdout and never edits the authored contract.
 """
 from pathlib import Path
@@ -10,14 +12,23 @@ import hashlib
 import json
 import sys
 import platform
+import argparse
+import os
+import subprocess
 from importlib.metadata import version
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--name-runtime', type=Path,
+                    help='Selected Electron executable; runs only finite Intl name fixtures in ELECTRON_RUN_AS_NODE=1 mode')
+options = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'docs/research-data'
 ACTION_PATH = ROOT / 'docs/product-design/product-action-arguments-v1.schema.json'
 CONTRACT_PATH = DATA / 'product-command-and-view-contract-v1-2026-12-08.json'
+STORAGE_PATH = DATA / 'product-storage-and-recovery-contract-v1-2026-12-08.json'
 
 def read(path):
     def unique(pairs):
@@ -33,8 +44,9 @@ def read(path):
 action = read(ACTION_PATH)
 contract = read(CONTRACT_PATH)
 wire = contract['jsonSchemas']
+storage_schema = read(STORAGE_PATH)['jsonSchemas']
 registry = Registry().with_resources([
-    (s['$id'], Resource.from_contents(s)) for s in [action, wire]
+    (s['$id'], Resource.from_contents(s)) for s in [action, wire, storage_schema]
 ])
 Draft202012Validator.check_schema(action)
 Draft202012Validator.check_schema(wire)
@@ -153,9 +165,32 @@ gv=validator(wire,'getViewInput')
 check('pre_run_E_read',gv.is_valid({'runId':None,'workspace':'E','cursor':None}))
 check('pre_run_N_not_a_free_information_oracle',not gv.is_valid({'runId':None,'workspace':'N','cursor':None}))
 check('P_requires_explicit_non_authoritative_draft',not gv.is_valid({'runId':None,'workspace':'P','cursor':None}))
-start={'requestId':'start.1','preparation':{'selection':{'seasonStart':'03-01 18:00','reserveProfile':'reference.HP'},'cart':{'full500':0,'empty750':0}}}
+start={'requestId':'start.1','preparation':{'selection':{'seasonStart':'03-01 18:00','reserveProfile':'reference.HP'},'cart':{'full500':0,'empty750':0},'playerName':'정민재'}}
 bv=validator(wire,'beginRunInput')
 check('zero_purchase_valid_start_shape',bv.is_valid(start))
+without_name=deepcopy(start);without_name['preparation'].pop('playerName')
+check('preparation_missing_player_name_rejected_without_default',not bv.is_valid(without_name))
+wrong_name=deepcopy(start);wrong_name['preparation']['playerName']=24
+check('preparation_non_string_name_rejected',not bv.is_valid(wrong_name))
+edited_name=deepcopy(start);edited_name['preparation']['playerName']='이민재'
+check('edited_player_name_has_canonical_start_shape',bv.is_valid(edited_name))
+check('P_preview_uses_same_required_preparation',gv.is_valid({'runId':None,'workspace':'P','cursor':None,'preparationDraft':edited_name['preparation']}))
+check('P_preview_cannot_omit_name',not gv.is_valid({'runId':None,'workspace':'P','cursor':None,'preparationDraft':without_name['preparation']}))
+preview={'kind':'preparation_preview','preparation':edited_name['preparation']}
+check('typed_preparation_preview_is_a_public_value',validator(wire,'publicValue').is_valid(preview))
+preview['preparation']=without_name['preparation']
+check('typed_preparation_preview_requires_same_name',not validator(wire,'publicValue').is_valid(preview))
+check('name_grapheme_bound_is_not_code_point_maxLength',wire['$defs']['playerName'].get('format')=='sg-player-name-v1' and
+      'maxLength' not in wire['$defs']['playerName'] and contract['nameValidation']['authoritativeRuntime']['icu']=='78.2')
+long_name='a'+'\u0338'*4096
+known_name={'kind':'known_name','name':long_name}
+check('long_single_grapheme_name_has_exact_public_value',validator(wire,'publicValue').is_valid(known_name))
+name_row={'componentId':'W.debrief','rowId':'own.name.1','label':'이름','subjectRef':'actor.P',
+          'value':known_name,'epistemic':'self_current','observedAt':0,'receivedAt':0,'sourceRef':None}
+check('known_name_uses_existing_public_row_authority_fields',validator(wire,'publicRow').is_valid(name_row))
+debrief={'schemaVersion':1,'terminalId':'terminal.1','outcome':'SURVIVED','atMinute':80640,
+         'causes':[],'questionRefs':[],'observedRows':[name_row],'noFutureOrWholeJournalDisclosure':True}
+check('long_known_name_round_trips_through_debrief_projection_shape',validator(storage_schema,'DebriefProjectionV1').is_valid(debrief))
 start['preparation']['cart']={'full500':2,'empty750':1}
 check('over_4P_cart_rejected',not bv.is_valid(start))
 start['preparation']['cart']={'full500':0,'empty750':0};start['seed']='invented'
@@ -194,15 +229,90 @@ by_id={x['id']:x for x in actual}
 check('original_component_requirement_ids_preserved',all(by_id[x['id']]['sourceRequirementIds']==x['primaryIds'] for x in original_components))
 check('10_workspaces_plus_4_common',len(contract['viewPolicy']['workspaces'])==10 and len(contract['viewPolicy']['sharedResponsibilities'])==4)
 check('held_features_no_false_buttons',all(not x['hiddenPlaceholderAllowed'] for x in actual) and by_id['M.vehicle']['disposition']=='held')
+actor_order=read(DATA/'current-action-event-binding-review-v0.1-2026-12-08.json')['finalActionAuthoring']['bindings']['actorUniverse']
+check('new_P0_tie_reuses_exact_authored_actor_order',contract['admissionOrdering']['actorOrder']==actor_order and len(actor_order)==25)
+check('entry_and_retry_use_explicit_preparation_command','preparation.open' in by_id['E.run']['selectedLimit'] and
+      'run.closeReview' in by_id['W.retry']['selectedLimit'] and 'preparation.open' in by_id['W.retry']['selectedLimit'])
+check('SET004_world_pause_is_separate_from_own_job_control','world.control' in by_id['X.settings']['selectedLimit'] and
+      'job.control' in by_id['X.settings']['selectedLimit'])
 for source in contract['sourcePins']:
     check('source_sha:'+source['path'],hashlib.sha256((ROOT/source['path']).read_bytes()).hexdigest()==source['sha256'])
 check('action_schema_exact_sha',hashlib.sha256(ACTION_PATH.read_bytes()).hexdigest()==contract['schemaFiles'][0]['sha256'])
 check('U21_and_implementation_boundary',contract['U21'] and not contract['productRuntimeImplemented'] and not contract['developmentAuthorized'])
 
-report={'status':'passed','auditVersion':1,'checksPassed':len(checks),'checks':checks,
+name_runtime_report={'status':'not_run','reason':'Pass --name-runtime with the selected Electron executable for authoritative Intl semantic fixtures. Python JSON Schema checks above validate shape only; custom format assertion is not claimed.'}
+if options.name_runtime:
+    family='👨\u200d👩\u200d👧\u200d👦'
+    fixtures=[
+        {'id':'one_grapheme','value':'가','valid':True},
+        {'id':'explicit_suggestion','value':'정민재','valid':True},
+        {'id':'edited_name','value':'이민재','valid':True},
+        {'id':'twenty_four_graphemes','value':'가'*24,'valid':True},
+        {'id':'twenty_five_graphemes','value':'가'*25,'valid':False},
+        {'id':'empty','value':'','valid':False},
+        {'id':'only_space','value':' ','valid':False},
+        {'id':'leading_space_not_silently_trimmed','value':' 정민재','valid':False},
+        {'id':'trailing_space_not_silently_trimmed','value':'정민재 ','valid':False},
+        {'id':'decomposed_hangul_not_silently_normalized','value':'\u1100\u1161','valid':False},
+        {'id':'composed_accent','value':'é','valid':True},
+        {'id':'decomposed_accent_not_silently_normalized','value':'e\u0301','valid':False},
+        {'id':'multi_code_point_single_grapheme','value':'a\u0338','valid':True},
+        {'id':'twenty_four_multicodepoint_graphemes','value':'a\u0338'*24,'valid':True},
+        {'id':'twenty_five_multicodepoint_graphemes','value':'a\u0338'*25,'valid':False},
+        {'id':'ZWJ_family_single_grapheme','value':family,'valid':True},
+        {'id':'twenty_four_ZWJ_graphemes','value':family*24,'valid':True},
+        {'id':'twenty_five_ZWJ_graphemes','value':family*25,'valid':False},
+        {'id':'interior_space_is_visible_text','value':'김 민재','valid':True},
+        {'id':'C0_newline','value':'가\n나','valid':False},
+        {'id':'NUL','value':'가\x00나','valid':False},
+        {'id':'C1_control','value':'가\x85나','valid':False},
+        {'id':'unpaired_high_surrogate','value':'\ud800','valid':False},
+        {'id':'unpaired_low_surrogate','value':'\udc00','valid':False},
+        {'id':'markup_is_only_data','value':'<b>가</b>','valid':True},
+        {'id':'zero_width_space_without_visible_base','value':'\u200b','valid':False},
+        {'id':'ZWJ_without_visible_base','value':'\u200d','valid':False},
+        {'id':'visible_hangul_name','value':'한글','valid':True},
+        {'id':'visible_ZWJ_scientist','value':'👩\u200d🔬','valid':True},
+        {'id':'visible_single_grapheme_4097_code_points','value':long_name,'valid':True},
+    ]
+    harness=r'''
+import { readFileSync } from 'node:fs';
+const input=JSON.parse(readFileSync(0,'utf8'));
+const observed={electron:process.versions.electron,node:process.versions.node,icu:process.versions.icu,unicode:process.versions.unicode};
+for(const [key,value] of Object.entries(input.expected)) if(observed[key]!==value) throw new Error('Wrong selected name runtime: '+key);
+const segmenter=new Intl.Segmenter('ko-KR',{granularity:'grapheme'});
+const results=input.fixtures.map(({id,value})=>{
+ const wellFormed=typeof value==='string' && value.isWellFormed();
+ const graphemes=wellFormed?[...segmenter.segment(value)].length:null;
+ const hasVisibleBase=wellFormed && [...value].some(ch=>/[\p{L}\p{N}\p{P}\p{S}]/u.test(ch) && !/\p{Default_Ignorable_Code_Point}/u.test(ch));
+ const valid=wellFormed && value===value.trim() && value===value.normalize('NFC') && !/\p{Cc}/u.test(value) && hasVisibleBase && graphemes>=1 && graphemes<=24;
+ return {id,inputEscaped:JSON.stringify(value),valid,hasVisibleBase,graphemeClusters:graphemes,codePoints:wellFormed?[...value].length:null,utf16CodeUnits:value.length};
+});
+process.stdout.write(JSON.stringify({observed,results,productBootstrapRuns:0,browserWindowsCreated:0,uiRuns:0}));
+'''
+    expected={key:contract['nameValidation']['authoritativeRuntime'][key] for key in ['electron','node','icu','unicode']}
+    environment=os.environ.copy();environment['ELECTRON_RUN_AS_NODE']='1'
+    result=subprocess.run([str(options.name_runtime.resolve()),'--input-type=module','-e',harness],
+                          input=json.dumps({'expected':expected,'fixtures':fixtures},ensure_ascii=True),
+                          text=True,capture_output=True,check=True,env=environment,timeout=30)
+    name_runtime_report=json.loads(result.stdout)
+    check('selected_authoritative_name_runtime',name_runtime_report['observed']==expected)
+    check('name_fixture_count',len(name_runtime_report['results'])==len(fixtures))
+    for fixture,actual_name in zip(fixtures,name_runtime_report['results'],strict=True):
+        check('player_name_semantic:'+fixture['id'],actual_name['id']==fixture['id'] and actual_name['valid']==fixture['valid'])
+    with options.name_runtime.open('rb') as name_binary:
+        name_binary_sha256=hashlib.file_digest(name_binary,'sha256').hexdigest()
+    name_runtime_report.update({'status':'passed','fixtureCount':len(fixtures),
+        'binarySha256':name_binary_sha256,
+        'harnessSha256':hashlib.sha256(harness.encode()).hexdigest(),
+        'scope':'Exact selected Electron builtin Intl validates finite player-name fixtures only; no GUI, runtime API, storage initialization, authority adapter or product execution.'})
+
+report={'status':'passed','auditVersion':2,'dateKst':'2026-12-09','checksPassed':len(checks),'checks':checks,
         'environment':{'python':platform.python_version(),'jsonschema':version('jsonschema'),'platform':sys.platform},
-        'sourceSha256':{'actionSchema':hashlib.sha256(ACTION_PATH.read_bytes()).hexdigest(),'commandContract':hashlib.sha256(CONTRACT_PATH.read_bytes()).hexdigest()},
-        'counts':{'purposes':26,'dialogueIntents':20,'workspaces':10,'commonResponsibilities':4,'componentMappings':63},
+        'sourceSha256':{'actionSchema':hashlib.sha256(ACTION_PATH.read_bytes()).hexdigest(),'commandContract':hashlib.sha256(CONTRACT_PATH.read_bytes()).hexdigest(),
+                        'storageSchemaForDebriefNameProjection':hashlib.sha256(json.dumps(storage_schema,ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()).hexdigest()},
+        'counts':{'purposes':26,'dialogueIntents':20,'workspaces':10,'commonResponsibilities':4,'componentMappings':63,'engineMethods':len(contract['methods'])},
+        'nameValidation':name_runtime_report,
         'actualRuntimeApiCalls':0,'actualProductUiRuns':0,'actualGameRuns':0,
-        'notProven':['P0/P7 implementation','runtime hidden-information noninterference','actual request replay after crash','Windows/macOS product integration','actual dialogue/utterance outcomes','actual radio reception']}
+        'notProven':['P0/P7 implementation','runtime hidden-information noninterference','actual request replay after crash','Windows/macOS product integration','actual dialogue/utterance outcomes','actual radio reception','actual preparation renderer normalization/text-node rendering','actual genesis actor/own-name persistence']}
 print(json.dumps(report,ensure_ascii=False))

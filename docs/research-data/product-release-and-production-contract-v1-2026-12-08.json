@@ -5019,7 +5019,19 @@
       "currency": "USD",
       "taxInterview": "actual_required_before_paid_operation/payout",
       "identityVerificationAccountDeductionUsd": 3,
-      "platformRevenueShare": "actual_setting_not_activated; sales-derived store/payment deductions allowed by EXT-FEE-DEDUCTIONS; no upfront cash/new subscription",
+      "platformRevenueShare": {
+        "plannedPercent": 0,
+        "state": "selected_for_first_release_not_activated",
+        "decisionDateKst": "2026-12-09",
+        "reason": "Use the provider-allowed zero voluntary platform share in the first-release plan. Actual payment-processing, payout, tax-identity, tax, refund and chargeback costs remain separately applicable; zero voluntary share does not mean zero total fees.",
+        "authorizationBoundary": "Design value only; no seller account opened or changed, no transaction, subscription, filing or publication performed.",
+        "sourceUrl": "https://itch.io/docs/creators/payments#open-revenue-sharing",
+        "sourceVerifiedDateKst": "2026-12-09",
+        "providerRangePercent": [
+          0,
+          100
+        ]
+      },
       "verificationChargeBoundary": "1회3USD가 실제 판매대금의 계정 공제로 처리되는지 확인한다. 별도 선결제·신규 유료구독·대금 밖 신규 청구가 요구되면 실행하지 않는다.",
       "processorPayoutWithholding": "실제 계정·계약·세금 인터뷰에 따라 기록. 일률적인 순수익·한국 조약 세율을 가정하지 않는다.",
       "sourceRefs": [
@@ -5426,5 +5438,18 @@
     "scope": "현재 원천92/11의 정확한 조인·수량·PCM/RGBA 산술·manifest 연결·권한 상태만 검사한다. 실제 파일의 품질/권리/OS/성능/판매·법적 적격성은 검사하지 않았다.",
     "passed": 36,
     "total": 36
+  },
+  "readinessReviewAmendment": {
+    "id": "PRODUCT-DESIGN-READINESS-2026-12-09",
+    "basisCommit": "36045de69b93d4649bf84e8acf35310cf7bf3ab7",
+    "finding": "The prior platformRevenueShare field only stated not activated and left the planned percentage unstated.",
+    "correction": "Select0% voluntary itch.io platform share as a concrete first-release design value; retain actual processor/payout/identity/tax costs and blocked public-release status.",
+    "notComplete": [
+      "actual seller/support/refund contact and account settings",
+      "actual store submission collateral from an accepted playable build",
+      "actual trademark/name and asset rights clearance",
+      "actual legal, rating, account, signing and upfront-cost prerequisites"
+    ],
+    "notClaimed": "No statement that every investigation, every commercial setting, or every external release verification is complete."
   }
 }

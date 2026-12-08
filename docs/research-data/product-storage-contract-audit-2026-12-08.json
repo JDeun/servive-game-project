@@ -1,6 +1,6 @@
 {
   "id": "PRODUCT-STORAGE-CONTRACT-AUDIT-2026-12-08",
-  "dateKst": "2026-12-08",
+  "dateKst": "2026-12-09",
   "designArtifact": true,
   "productRuntimeImplemented": false,
   "productRuntimeExecuted": false,
@@ -10,21 +10,21 @@
   "scope": "Literal product storage DDL and closed serialization/recovery specification only; actual selected spring/reference/zero-cart25actors and1960bodies inserted in temporary SQLite. No game engine, temporal simulation or product runtime executed.",
   "inputs": {
     "contract": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
-    "contractFileSha256": "6d8e157d73f9169893f08eb7c8016c289ab7902a570c53d2131cfe21490be32c",
-    "contractCanonicalSha256": "d401d4022e1a9389e5f5a6c0e73cba8287373ae40a8afdc4ec790c224b397cce",
+    "contractFileSha256": "21ed19fbbe120d526637612c6e4ceba078dd0124599100e526595b27fd6f34d0",
+    "contractCanonicalSha256": "20278ac238a8cc236cfb7f2c6026ca85d700923c44d9153b05399917f1611fdf",
     "ddl": "docs/product-design/product-storage-v1.sql",
-    "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
-    "auditSha256": "2af14fd84dab020d0958d20b143c0eac1a37828761e5795b1ae654e12f8596d6"
+    "ddlSha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54",
+    "auditSha256": "02e08f75accd221e127927105a16e43d458667959cb6b06070b23fede661cede"
   },
   "environment": {
     "sqlite": "3.53.1",
     "python": "3.12.16",
     "host": "Linux",
     "tables": 59,
-    "explicitIndexes": 18,
-    "triggers": 222,
+    "explicitIndexes": 19,
+    "triggers": 224,
     "derivedViews": 2,
-    "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+    "schemaShapeSha256": "efdd0a4bf873bb0128070bf260a8503c813093e08820b1d0f01d0652fec0c7cd",
     "jsonDefinitions": 52,
     "semanticReferenceKinds": 23,
     "mappedLogicalObjects": 33,
@@ -34,7 +34,7 @@
     "actualFixtureRoutes": 12,
     "actualFixtureBodies": 1960
   },
-  "checksPassed": 102,
+  "checksPassed": 128,
   "checks": [
     {
       "id": "mapping_all_33_objects_289_fields",
@@ -232,6 +232,10 @@
       "status": "passed"
     },
     {
+      "id": "fresh_create_has_no_profile_preparation_or_world",
+      "status": "passed"
+    },
+    {
       "id": "literal_DDL_all_tables_STRICT",
       "status": "passed",
       "evidence": {
@@ -244,6 +248,30 @@
     },
     {
       "id": "fresh_DDL_rollback_no_partial_schema",
+      "status": "passed"
+    },
+    {
+      "id": "own_name_storage_has_no_ordinary_text_length_intersection",
+      "status": "passed"
+    },
+    {
+      "id": "received_known_name_uses_same_exact_name_shape",
+      "status": "passed"
+    },
+    {
+      "id": "ordinary_knowledge_text_keeps_existing_4096_limit",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "'a̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸̸"
+      }
+    },
+    {
+      "id": "edited_name_manifest_actor_own_knowledge_same_transaction",
+      "status": "passed"
+    },
+    {
+      "id": "edited_name_does_not_reveal_or_rename_other_actors",
       "status": "passed"
     },
     {
@@ -266,7 +294,7 @@
       "id": "all_stored_JSON_validate",
       "status": "passed",
       "evidence": {
-        "validatedCells": 2074
+        "validatedCells": 2076
       }
     },
     {
@@ -282,6 +310,10 @@
       }
     },
     {
+      "id": "explicit_first_preparation_creates_one_profile_and_session_from_null",
+      "status": "passed"
+    },
+    {
       "id": "rejected_begin_has_null_run_no_dummy_identity",
       "status": "passed"
     },
@@ -292,6 +324,34 @@
         "rejectedBy": "IntegrityError",
         "reason": "UNIQUE constraint failed: meta_operation_receipt.request_id"
       }
+    },
+    {
+      "id": "begin_original_binding_hash_is_immutable",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "original metadata request context is immutable"
+      }
+    },
+    {
+      "id": "begin_requires_original_binding_hash",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: (operation='run.begin' AND begin_preparation_binding_hash IS NOT NULL) OR (operation!='run.begin' AND begin_preparation_binding_hash IS NULL)"
+      }
+    },
+    {
+      "id": "changed_player_name_changes_exact_begin_fingerprint",
+      "status": "passed"
+    },
+    {
+      "id": "same_P0_batch_order_explicitly_reuses_original_25_actor_order",
+      "status": "passed"
+    },
+    {
+      "id": "same_P0_new_ties_ignore_input_iteration_order",
+      "status": "passed"
     },
     {
       "id": "relation_revisions_reproject_unclamped_history",
@@ -470,6 +530,14 @@
       "status": "passed"
     },
     {
+      "id": "accepted_job_sequence_cannot_be_reassigned",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "accepted gameplay sequence is immutable"
+      }
+    },
+    {
       "id": "final_receipt_cannot_change",
       "status": "passed",
       "evidence": {
@@ -487,6 +555,14 @@
     },
     {
       "id": "unknown_job_control_durable_without_dummy_intent_or_job",
+      "status": "passed"
+    },
+    {
+      "id": "job_control_does_not_allocate_acceptance_sequence",
+      "status": "passed"
+    },
+    {
+      "id": "world_control_receipt_changes_no_world_job_or_acceptance",
       "status": "passed"
     },
     {
@@ -662,7 +738,7 @@
       "status": "passed",
       "evidence": {
         "rejectedBy": "FileNotFoundError",
-        "reason": "[Errno 2] No such file or directory: '/tmp/sg-storage-design-audit-1t3q_7p_/missing.log'"
+        "reason": "[Errno 2] No such file or directory: '/tmp/sg-storage-design-audit-d8qy6lrs/missing.log'"
       }
     },
     {
@@ -690,7 +766,71 @@
       "status": "passed"
     },
     {
+      "id": "begin_retry_reconstructs_original_context_after_profile_delete",
+      "status": "passed"
+    },
+    {
+      "id": "recovery_begin_receipt_cannot_lose_original_binding",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "ValidationError",
+        "reason": "None is not of type 'string'"
+      }
+    },
+    {
       "id": "explicit_profile_cleanup_no_eligibility_log_or_old_backup",
+      "status": "passed"
+    },
+    {
+      "id": "recovery_log_retains_only_opaque_begin_retry_context",
+      "status": "passed"
+    },
+    {
+      "id": "explicit_preparation_after_delete_creates_one_profile_no_world",
+      "status": "passed"
+    },
+    {
+      "id": "preparation_retry_uses_original_null_context_without_new_seed",
+      "status": "passed"
+    },
+    {
+      "id": "original_null_context_cannot_be_replaced_after_profile_creation",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "original metadata request context is immutable"
+      }
+    },
+    {
+      "id": "one_unconsumed_preparation_per_profile",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "UNIQUE constraint failed: preparation_session.profile_id"
+      }
+    },
+    {
+      "id": "run_begin_cannot_use_null_profile_context",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: profile_epoch IS NOT NULL OR operation IN ('preparation.open','settings.update','support.export')"
+      }
+    },
+    {
+      "id": "world_control_cannot_use_null_profile_context",
+      "status": "passed",
+      "evidence": {
+        "rejectedBy": "IntegrityError",
+        "reason": "CHECK constraint failed: profile_epoch IS NOT NULL OR operation IN ('preparation.open','settings.update','support.export')"
+      }
+    },
+    {
+      "id": "recovery_metadata_preserves_original_null_and_begin_hash",
+      "status": "passed"
+    },
+    {
+      "id": "failed_preparation_transaction_preserves_prior_frozen_binding",
       "status": "passed"
     }
   ],
@@ -698,6 +838,8 @@
     "No Windows/macOS filesystem or physical power-loss test; production OS gates remain unexecuted.",
     "This is a storage contract fixture, not a complete initialized playable run: services/events/fullrights/history scheduler and all P0-P7 gameplay were not executed.",
     "The synthetic terminal/claim rows test physical lifetime and FK behavior only, not real survival qualification.",
+    "The edited-name manifest is a bounded name-coupling fixture, not a complete product manifest/importer. sg-player-name-v1 Unicode/grapheme boundaries are verified in the separate command audit under selected Electron ICU78.2, not re-executed by this Python storage probe.",
+    "Preparation metadata probes exercise specified SQL transactions, uniqueness, immutable retry context and rollback only. They do not execute a product preparation.open/world.control endpoint or volatile execution gate.",
     "JSON Schema validates shape; actual domain/evidence/admission policies remain required implementation checks exactly specified by the contract. No claim that arbitrary SQL callers are safe.",
     "This audit is not a production admission adapter. Binding/manifest/terminal qualification and every semantic per-row hash are not claimed validated for the synthetic control/lifetime fixtures; request, schema, snapshot, package and recovery-log digests are exercised explicitly.",
     "SQLite integrity, backup and rollback were exercised in temporary files only. No migration/converter or original user file modification."

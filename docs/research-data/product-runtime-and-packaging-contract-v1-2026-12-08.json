@@ -112,8 +112,8 @@
       }
     ],
     "singleInstance": "app.requestSingleInstanceLock before opening authority; second launch focuses first window, does not create another engine or lock owner",
-    "trustedActor": "utility binds the current session to the selected player actor; actorId is absent from every renderer body and injected only at P0; NPC policies use their own internal actor projections",
-    "mainUtilityTransport": "Only dedicated utilityProcess parentPort/postMessage with SG-CJSON-1 text. Exact authorityRequest/authorityReply schemas cover six lifecycle commands plus forwarded public invoke. A private sessionBindingToken maps to authority-selected player/profile/run; renderer never receives it or the port. Main validates child process identity and epoch. Public packet is independently validated again by utility.",
+    "trustedActor": "utility binds the current session to the selected player actor; actorId is absent from every renderer body and injected only at P0; NPC policies use their own internal actor projections Entry sessions may have no current profile after first initialization or explicit profile deletion; this grants only read-only entry/settings plus the explicitly allowed profileless metadata operations. session.hello/session.open/getView never create a profile, seed or preparation session.",
+    "mainUtilityTransport": "Only dedicated utilityProcess parentPort/postMessage with SG-CJSON-1 text. Exact authorityRequest/authorityReply schemas cover seven lifecycle commands plus forwarded public invoke. A private sessionBindingToken maps to authority-selected player/profile/run; renderer never receives it or the port. Main validates child process identity and epoch. Public packet is independently validated again by utility.",
     "utilityEnvironment": "construct allowlist from minimum OS process variables; no inherited NODE_OPTIONS, NODE_PATH, ELECTRON_RUN_AS_NODE or inspector flags; no arbitrary renderer-influenced cwd/args/env",
     "authorityReadiness": [
       "exact embedded versions and SQLite source id",
@@ -132,9 +132,11 @@
       "noTransferredRendererPort": true,
       "dispatchSeq": "authority epoch-local canonical signed64 nonnegative decimal, monotonic; correlation only, never game time",
       "initializePath": "resolvedDataRoot comes only from main fixed OS appData/servive-game resolution; utility validates same allowed root and denies arbitrary per-command path/SQL. It is never copied from renderer arguments.",
-      "sessionOpen": "requestedRunId must belong to current local profile and still-eligible active/open-review state; mode does not create actor or bypass deletion/review barriers; authority selects player actor and returns private128bit sessionBindingToken",
+      "sessionOpen": "Bind only an existing selected local profile/run or a profileless entry context. requestedRunId must be owned by the current profile and eligible active/open-review state; entry mode creates no profile/seed/preparation/world. A new or rebound renderer session closes the execution gate and invalidates prior private sessionBindingToken; main discards in-flight responses from an old private binding even when the renderer still uses the same public sessionId. Same-live-session hello may refresh current ExecutionState without replacing that session.",
       "stop": "requires successful quiesce/database close boundary; no stop-ack before close succeeds",
-      "notice": "utility public event schema may be relayed only after main validates same epoch+current session; no private event payload is forwarded"
+      "notice": "utility public event schema may be relayed only after main validates same epoch+current session; no private event payload is forwarded",
+      "quiesce": "Trusted main native lifecycle events and authenticated explicit world.control pause use a priority stop-at-next-P7 latch. quiesce never changes Job.status/reservations/participants or cancels a shared conflict. Reply includes the current ExecutionState only after the committed boundary is reached; an earlier pausing status is not a completed pause acknowledgement.",
+      "nativeStateUpdate": "Only trusted main sends the closed nativeState.update lifecycle packet for its one registered BrowserWindow and current engineEpoch/sessionBindingToken. Renderer/preload has no native-state channel, field or facade. Main monotonically increments a separate UInt64 nativeRevision for every changed complete native snapshot, never reuses it inside the same engineEpoch and includes all focused/visible/minimized/osAwake/sessionActive/rendererHealthy booleans. Authority defaults native eligibility to false at startup or external session replacement until this current binding receives a valid snapshot. nativeRevision is not pauseRevision, actor.viewRev, dispatch correlation or game time."
     }
   },
   "platform": {
@@ -321,6 +323,20 @@
         "canonicalEngineMethod": "controlJob",
         "inputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobInput",
         "outputSchema": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobOutput"
+      },
+      {
+        "command": "preparation.open",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/preparationOpenInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/preparationOpenOutput"
+      },
+      {
+        "command": "world.control",
+        "domain": "desktop",
+        "canonicalEngineMethod": null,
+        "inputSchema": "urn:servive:runtime-contract:v1#/$defs/worldControlInput",
+        "outputSchema": "urn:servive:runtime-contract:v1#/$defs/worldControlOutput"
       }
     ],
     "ingressOrder": [
@@ -374,9 +390,9 @@
       "rateBurstTokens": 60,
       "unit": "transport wall time only; these limits never consume simulated minutes"
     },
-    "concurrency": "One mutable command operation at a time. A running gameplay Job is not itself a permanently occupied IPC call: submitIntent returns its durable pending receipt and later commits pump asynchronously. Each simulated minute commits P7 then yields to the event loop. Other accepted actor/NPC work shares that same minute. No auto-intent queue is introduced.",
+    "concurrency": "One normal mutable operation at a time. A gameplay Job pumps one accepted simulated minute at a time and yields after P7; only an open execution gate plus already-authorized P action/plan permits the next minute. No idle/background autonomous world advance. A separate bounded priority pause-control slot can hold the next P0 while the current P7 completes; it never runs concurrent SQL or queues gameplay intents. All other accepted actors share the same authorized minute.",
     "reads": "serve only last committed actor projection/own receipt; never inspect the in-progress draft/transaction. When a required published projection cannot fit1MiB, return a page using the root view cursor; never truncate semantic facts silently.",
-    "busy": "reject before admission with AUTHORITY_BUSY; no world mutation or receipt success claim; caller may retry original request after ready. Never silently overwrite or reorder intents.",
+    "busy": "Normal mutations reject before admission with AUTHORITY_BUSY. A valid authenticated world.control pause is not rejected solely because a normal mutation/current P7 is busy: reserve the one priority pause-control slot and hold the next P0. Identical request joins that slot; additional distinct pause requests may receive AUTHORITY_BUSY only while a stop is already reserved. Duplicate fingerprint lookup runs at the boundary before a new pause effect/revision is applied. Automatic native safety latches have no receipt queue and always stop the next P0.",
     "deadline": "TRANSPORT_TIMEOUT means outcome unknown after possible handoff; it does not cancel a Job, rewind time or create a gameplay failed result. Recover via getReceipt with original run/request id; never issue a fresh id automatically.",
     "idempotency": {
       "gameplayKey": "runId + trusted actorId + requestId",
@@ -389,12 +405,12 @@
       "newIdDoesNotResetGameplayOpportunity": "contact/target/evidence opportunity constraints remain authority-owned; a new requestId/session/contact presentation does not permit a failed identical retry",
       "beginRun": {
         "domainUtf8": "SG-BEGIN-1\n",
-        "payload": "SG-CJSON-1 {preparation,profileEpoch,preparationSessionBindingHash}; trusted frozen preparation_session chooses seed/static packages/entitlement context, requestId excluded",
+        "payload": "SG-CJSON-1 {preparation,profileEpoch,preparationSessionBindingHash}; preparation includes the exact validated playerName. For an existing request, recover original trusted profile epoch and retained begin_preparation_binding_hash from its management receipt before deriving the fingerprint; never use the current/new preparation session after deletion or new preparation. For a new request use the existing trusted open preparation session. requestId excluded.",
         "receipt": "installation-unique meta receipt contains the original actual created runId or rejection; duplicate begin does not create another run. Return fresh allowed view only while that run/review remains accessible, otherwise view=null. No old L-view is cached/re-exposed."
       }
     },
-    "events": "events are invalidation/status notices, never authoritative hidden state or a substitute for persisted receipts. public viewRev changes only when that actor projection changes; no worldRevision is encoded in event/cursor/status.",
-    "eventFlow": "preload acknowledges delivered eventSeq on the fixed ack channel. Main retains at most8 unacknowledged+32 queued notices; coalesce latest view.invalidated per run and receipt.changed per request. On overflow or sequence gap discard superseded notices and emit resync.required when credit frees; durable receipts remain queryable. No unlimited MessagePort/IPC buffer.",
+    "events": "Events contain public invalidation/status notices and current ExecutionState only. ExecutionState reports technical execution gating of the current known run, never hidden world facts. Its pauseRevision is independent of actor.viewRev and world time; metadata pause/rebind alone does not increment actor.viewRev. Durable request/management receipts remain separate.",
+    "eventFlow": "Preload acknowledges eventSeq on the fixed ack channel. Retain at most8 unacknowledged+32 queued notices; coalesce latest view.invalidated per run, receipt.changed per request and one latest execution.state per current engine/session binding. Overflow/gap emits resync.required when credit frees. Same-live-session session.hello returns a fresh ExecutionState after a gap without auto-resume or replacing that session. No stale event can reopen the gate.",
     "errorPolicy": "error codes and localized message keys are bounded; never expose SQL/stack/absolute path/private IDs/hidden eligibility/probabilities. Engine admission and gameplay outcomes remain root receipt schemas and are not mapped to transport errors.",
     "validationImplementation": {
       "library": "Ajv8.20.0 standalone precompiled validators",
@@ -441,9 +457,25 @@
           "maxLength": 5,
           "minimum": "0",
           "maximum": "80640"
+        },
+        "sg-player-name-v1": {
+          "type": "string",
+          "normalization": "Already trimmed and NFC; authority validates exact submitted text without silent replacement.",
+          "unicode": "Well-formed Unicode scalar string; reject Unicode General_Category Cc. Cf including ZWJ remains permitted by the selected name rule.",
+          "segmentation": "new Intl.Segmenter('ko-KR',{granularity:'grapheme'})",
+          "minimumGraphemeClusters": 1,
+          "maximumGraphemeClusters": 24,
+          "authorityRuntime": {
+            "electron": "45.6.1",
+            "node": "24.23.0",
+            "icu": "78.2",
+            "unicode": "17.0"
+          },
+          "reference": "docs/research-data/product-command-and-view-contract-v1-2026-12-08.json#/nameValidation",
+          "visibleBaseCharacter": "At least one Unicode L/N/P/S code point that is not Default_Ignorable_Code_Point: [...value].some(ch => /[\\p{L}\\p{N}\\p{P}\\p{S}]/u.test(ch) && !/\\p{Default_Ignorable_Code_Point}/u.test(ch)). ZWJ-only/ZWSP-only input rejects; normal ZWJ emoji remains valid."
         }
       },
-      "customFormatAlgorithm": "Register each format with type:string and a real validation function. First typeof===\"string\", then length bound, canonical regex, then exact BigInt(value) inclusive min/max; never parseInt/Number or truthiness coercion. validateFormats=true in strict Ajv. Build standalone validators reference the explicitly imported trusted local sgFormats module and bundle it; remote/eval schema loaders remain forbidden.",
+      "customFormatAlgorithm": "Register numeric sg-uint63/sg-int64/sg-uint64/sg-minute using type:string, canonical lexical/length checks and exact BigInt inclusive bounds; never Number coercion. Register sg-player-name-v1 separately: isWellFormed, exact trim equality, exact NFC equality, reject /\\p{Cc}/u, require at least one visible base L/N/P/S code point excluding Default_Ignorable_Code_Point, and count1..24 grapheme clusters using selected authoritative Electron Intl.Segmenter. validateFormats=true. Standalone validators import a trusted local sgFormats module; no remote/eval schema loaders. Build Node ICU78.3 compilation is not authority-grapheme acceptance; the selected Electron ICU78.2 fixture is reported separately.",
       "semanticAnnotation": {
         "keyword": "x-semanticRef",
         "schemaType": "string",
@@ -489,8 +521,8 @@
         "resume": "revalidate existing Job/current participants/access/inputs; use previously selected outcome/evidence, no reroll/alternative objective or second running job",
         "cancel": "only selected cancellable boundary; retain previous real effects/time and release only eligible unconsumed reservations"
       },
-      "sharedConflict": "transport/UI pause or cancel cannot erase a committed/shared conflict or bypass its fixed3-minute result/withdrawal policy; refuse control not authored for that Job",
-      "clock": "control itself does not add an arbitrary advance API or new world interval",
+      "sharedConflict": "Job pause/cancel cannot erase committed shared conflict or bypass its fixed3-minute outcome/withdrawal policy. This restriction does not prohibit technical world.control pause: all participants and that same unresolved opportunity remain frozen together until explicit world resume.",
+      "clock": "Job control adds no arbitrary interval. While world execution is paused/pausing, new action.submit and job.control are rejected with EXECUTION_PAUSED after original duplicate lookup; existing exact receipts remain readable. A world resume preserves the accepted Job status instead of resuming/cancelling a paused Job implicitly.",
       "requestKind": "job_control in own durable request ledger; never force this payload into the26 action intent schema"
     },
     "invalidEnvelopeResponse": "untrusted sender receives no app data. For registered main-frame malformed input, echo only a syntactically valid transport UUID; otherwise use a generated correlation UUID and bounded INVALID_ENVELOPE. Never reflect raw input/path/stack into an error."
@@ -512,9 +544,9 @@
     "audioGainMapping": "linear per-bus gain=pct/100; audible final gain=(masterPct/100)*(busPct/100), mute=0 with100ms fade; no additional historical -3dB gains. Output gain is not an authored world-state effect.",
     "settings": "install-scoped singleton preferences plus revision; full closed DTO replacement with expectedSettingsRev CAS; source default18 CSSpx at100%; game clock0. mute/gain/captions never change radio power/channel/reception/world hearing.",
     "confirmation": "confirmation.prepare validates known target and returns one-use random128bit token expiring after60000 real ms, bound to session/epoch/operation/exact target hash+revision and known recovery-loss summary. Destructive UI shows F confirmation; explicit confirm is required. Cancel/expiry changes no world. Idempotent prior receipt is checked before requiring a fresh token.",
-    "metaIdempotency": "installation-unique UUID request_id. First lookup meta_operation_receipt by UNIQUE(request_id); if existing, use its original trusted profile_epoch for fingerprint comparison even after profile deletion. Fingerprint=SHA256(UTF8(\"SG-META-1\\n\") || SG-CJSON-1({profileEpoch:trusted,operation,args:body without requestId/confirmationToken})). A single LF byte0x0A separates domain from canonical JSON. Same fingerprint returns the prior minimal operation outcome; changed args reject. A new mutation uses current trusted epoch and consumes valid confirmation only after no prior receipt exists. run.begin is stored in the same management ledger but uses separate SG-BEGIN-1 fingerprint defined under ipc.idempotency.beginRun, not SG-META-1.",
-    "run.resume": "after storage validation, rebind selected existing active run or the single still-open terminal review. No new seed, static generation, historical replay/LLM rerun or time advance. Closed review cannot reopen.",
-    "run.save": "pause the coordinator only at completed P7, preserve Job/progress; verify online backup+backup index commit before saved acknowledgement. No named rewind slots and no arbitrary destination. Capture of in-flight uncommitted SQLite main file is forbidden.",
+    "metaIdempotency": "Installation-unique UUID request_id. Look up meta_operation_receipt first. Reuse its original profile_epoch, including literal null only for preparation.open/settings.update/support.export, before comparing SHA256(UTF8(\"SG-META-1\\n\") || SG-CJSON-1({profileEpoch:originalOrCurrent,operation,args:body without requestId/confirmationToken})). A newly created profile never rewrites the original null context. Same fingerprint returns the prior minimum outcome, never reexecutes profile creation, preparation generation or world resume. Different args reject. New world.control requires an existing current profile; profileless requests return bounded NO_ACTIVE_RUN without a fabricated receipt. run.begin uses SG-BEGIN-1 and retained original begin_preparation_binding_hash, not SG-META-1. The SG-META-1 domain separator is exactly one literal LF byte0x0A, as fixed in storage serialization; escaped notation in prose does not select two backslash/n bytes.",
+    "run.resume": "Validate existing save, then bind only the selected current active run or still-open terminal review. It never creates profile/preparation/seed/static world and never advances time. Every fresh or rebound active session starts paused with RECONNECTED; the user explicitly resumes via world.control using current ExecutionState. Exact old request replay returns already_resumed with a fresh currently authorized view; if its target has since closed/deleted, view=null, no access revival. New requests for closed review remain REVIEW_CLOSED. A non-replay resumed result must contain a valid current view. Replaying a completed request in an already-live session is a read of its historical minimum receipt/current permitted projection: it does not quiesce, rebind, replace a session, increment pauseRevision or otherwise change a later-running execution gate.",
+    "run.save": "Latch STORAGE_OPERATION, quiesce at completed P7, preserve every Job/status/progress, then verify online backup+index before saved acknowledgement. Return fresh ExecutionState. On completion remain paused; explicitly resume with current revision. A duplicate save returns its old backupCommitted result plus fresh execution state and does not stop a later-running session or perform a new backup. No rewind slots or arbitrary destination.",
     "run.abandon": "confirmation then selected zero-minute ABANDONED transition through coordinator/P7 and durable terminal receipt; no fabricated success reward. If already terminal, return existing receipt only for same operation key or safe terminal error.",
     "run.closeReview": "idempotently process eligible pending claim against durable terminal, close the one review access and unload. Missing evidence/storage failure does not synthesize grant: pending claim is retained with explicit status; read-only review may close under storage contract without losing valid pending entitlement proof.",
     "run.delete": "confirmation; stop/unload target at boundary; persist deletion barrier+management receipt before removing run/technical backups; invalidate recovery handles. Keep already-legitimate profile entitlements and management dedup evidence. Does not create ABANDONED/success/death or reopen any review.",
@@ -522,14 +554,36 @@
     "backup.restore": "only authority-issued known verified backupHandle from recovery state; show current/backup known minute and possible loss; reject binding/schema mismatch, known terminal/claim/deletion/review-close regression. Quiesce, preserve damaged original, use validated storage recovery algorithm and rebind management receipts. No user-supplied filepath/import or normal rewind.",
     "support.export": "main opens native save dialog on explicit user request, fixed JSON extension+generated basename, at most1MiB. Export only build/protocol/OS family+arch/module versions, bounded safe error codes(max100) and pass/fail integrity status. Exclude username/home/full paths, seed/run/actor IDs, save DB, world journal, NPC/private state, arbitrary notes, credentials. Native dialog cancellation returns cancelled; no network send.",
     "metadataLookups": "run/profile/backup handles are supplied only through actor-owned entry/save/recovery projections. Handles are opaque lookup keys under trusted session, never direct paths or proof of authority.",
-    "applicationClose": "request quiescence after current P7; preserve active Job without inventing cancellation. Flush durable storage and stop utility, then window/app. Failure shows F recovery options and preserves original; never display saved after failed commit. Force process termination is OS/user action, not hidden app success.",
+    "applicationClose": "Native close latches APP_CLOSE before ordinary dispatch, then quiesces after current P7 while preserving Job/status/participants/opportunity. Flush storage and stop utility before closing. Storage failure retains the closed execution gate and F recovery; no successful saved/closed claim. OS/user force termination is external and startup returns paused; never auto-resume from a stored receipt.",
     "destructiveOperationsActuallyExecuted": 0,
-    "metaReceipt": "meta.receipt.get reads any valid stable requestId (including original beginRun ids) under current installation. Project only operation/status/storageCommitted/backupCommitted/cleanupPending/reason from the exact storage MetaOutcomeV1. Never return stored target profile details, actor view, debrief content, private rows or paths. Repeated resume obtains fresh currently authorized view; past request success never reopens closed/deleted access.",
+    "metaReceipt": "meta.receipt.get reads original minimum operation/status/storageCommitted/backupCommitted/cleanupPending/reason only, including preparation.open/world.control. Never return old views, preparation seed, profile details, pause gate snapshots or debrief. The current ExecutionState in hello/resume/save/control is a separate current projection.",
     "supportExportAtomicity": "persist minimal pending support.export before dialog; cancellation commits EXPORT_CANCELLED outcome, verified close commits successful outcome. If file IO outcome is uncertain after crash, retain pending with EXPORT_UNCERTAIN and do not auto-write/reopen dialog. Only an explicit new export may use a new requestId. Storage result types are MetaOutcomeV1; no export path/content/history is stored in receipt.",
     "settingsPreview": "renderer may preview text scale/motion/audio locally as presentation draft before persistence. If storage is blocked or CAS fails, display unsaved/session-only status and do not report successful settings update or create another database.",
     "saveResponse": "saved/already_saved acknowledges that exact operation completed a verified backup publication. It contains no cached historical view or promised permanently retained backup handle; query current X save/recovery projection for currently retained backups and known times.",
     "restoreSessionBoundary": "On successful restore the old utility quiesces/exits, main creates a fresh engineEpoch and fresh renderer session, invalidates all prior in-flight requests, drafts, known handles and auto-retries. backup.restore success carries sessionReplaced=true; new session may query original management receipt and current entry/view. If a pre-restore unknown gameplay receipt is absent in restored DB, never transform it into a fresh submit. User must see restored point/known loss and deliberately issue a new action. The new epoch is not a reset of gameplay evidence/opportunity keys.",
-    "settingsDuplicate": "For already_committed settings.update, report the prior operation status but return current install settings/revision; do not replay old preferences over later user changes."
+    "settingsDuplicate": "For already_committed settings.update, report the prior operation status but return current install settings/revision; do not replay old preferences over later user changes.",
+    "preparation.open": {
+      "input": "#/jsonSchemas/$defs/preparationOpenInput",
+      "output": "#/jsonSchemas/$defs/preparationOpenOutput",
+      "trigger": "Explicit E.run new-preparation or W.retry after successful run.closeReview. No call from hello/getView/background render.",
+      "admission": "Duplicate lookup first using original profile epoch/null. New requests require no active run, no still-open W review and completed managed-copy deletion cleanup. Do not auto-abandon/delete a run or close W; use ACTIVE_RUN_EXISTS/REVIEW_CLOSE_REQUIRED/CLEANUP_INCOMPLETE.",
+      "profile": "Only this explicit preparation operation may create a fresh local profile when none exists. It receives a new non-revoked epoch, no prior claims, no world bodies and default installed preferences retained. Profile deletion itself never creates its successor.",
+      "session": "Reuse the one unconsumed preparation session for the current live profile when its fixed package/entitlement binding remains admissible; otherwise create exactly one only when absent. An existing stale frozen context returns PREPARATION_CONTEXT_STALE rather than regenerating seed/source silently. Unconsumed open-session uniqueness is a storage constraint.",
+      "result": "Persist the minimum original metadata outcome. preparationAvailable and executionState are fresh current authorized projection fields, not stored snapshots. An old successful request replay after consumption/deletion returns the old receipt with preparationAvailable=false when no current valid open session exists; it never creates another profile/session. Obtain the current P draft with separate getView(P).",
+      "lifecycle": "Successful beginRun consumes one preparation session once. W close/new preparation creates the next independent context only through this explicit operation. No actor/body/time/resource purchase occurs until accepted beginRun."
+    },
+    "world.control": {
+      "input": "#/jsonSchemas/$defs/worldControlInput",
+      "output": "#/jsonSchemas/$defs/worldControlOutput",
+      "ownership": "Trusted desktop/authority execution gate, separate from the selected26 gameplay purposes and from controlJob. The exact current own run is resolved by the authenticated session; renderer cannot select actor/run/seed for this command.",
+      "fingerprint": "SG-META-1 with original/current non-null profile epoch, operation world.control, args {operation,expectedPauseRevision}. Transport/session epoch and requestId are excluded as in other metadata; current session checks still precede dispatch.",
+      "pause": "Input operation=pause requires expectedPauseRevision=null. At the priority boundary check prior receipt/fingerprint first. A new request closes the next-P0 gate, increases pauseRevision once, completes any in-flight P7, then commits minimum metadata receipt. It does not change Job.status, progress, reservations, participant membership, previous costs or opportunity/RNG identity. A shared conflict can freeze at this boundary without escape/cancellation.",
+      "resume": "Input operation=resume requires exact current pauseRevision. Only current paused active run, ready authority, healthy current renderer, focused visible non-minimized window, OS awake, no close/storage/recovery barrier may admit it. Recheck pauseRevision/session and foreground conditions after metadata commit and immediately before any next P0; a newer safety latch wins. No automatic backfill or additional action is created. Stale revision => STALE_PAUSE_REVISION; still-pausing/unavailable/barrier => RESUME_BLOCKED. Foreground/native eligibility is the latest accepted trusted nativeState.update snapshot for the same private session binding; positive native updates alone cannot resume.",
+      "replay": "Check durable original receipt before current pauseRevision. A duplicate old resume returns only its original minimum outcome plus fresh current ExecutionState and never opens the gate. Crash/reconnect can therefore leave paused despite an earlier committed resume receipt; only a deliberately new resume with current revision may continue.",
+      "noRun": "For a new non-duplicate request, no current profile returns bounded NO_ACTIVE_RUN without a metadata row. A current profile with no active run may receive a rejected receipt under its original epoch. Existing exact receipts are still looked up first even after their profile was deleted. Terminal runs never restart; current ExecutionState remains terminal/no_run.",
+      "failure": "The safety gate stays closed if metadata persistence fails; no committed/success acknowledgement is invented. Return storage error/outcome unknown and permit original receipt lookup after validated recovery. Save/reload never treats a stored committed resume receipt as a gate snapshot."
+    },
+    "settingsEntry": "Before navigating into X, the renderer issues world.control pause and waits for paused/terminal/no_run (or a preserved storage-blocked state). This shares USER_PAUSE reason with the explicit pause control; UI origin labels may say settings without adding hidden state or an unvalidated reason argument. Closing settings never resumes; the foreground gameplay surface offers explicit resume with the latest pauseRevision. Plain settings.get/update and getView reads do not secretly generate preparation or mutate game state."
   },
   "security": {
     "webPreferences": {
@@ -637,15 +691,16 @@
     }
   },
   "failureAndRecovery": {
-    "utilityCrash": "main invalidates epoch/session, stops all new mutation dispatch and simulated progress, marks pending transport outcomes unknown, preserves files, recreates at most1 utility per60real seconds; a second crash stays unavailable until explicit app reopen. Before ready run full storage+runtime checks and obtain original receipts; no auto action resubmit or RNG reroll.",
-    "rendererCrash": "authority quiesces at the next P7 boundary and retains accepted Jobs/receipts. Main may reload renderer once per60real seconds, creates a new session and public view; no rebind as another actor or pending draft replay.",
-    "mainCrash": "OS tears down children; startup verifies journal/DB/recovery controls, reconciles receipt before offering any repeat; no wall-time catch-up or terminal resurrection.",
+    "utilityCrash": "main invalidates epoch/session, stops all new mutation dispatch and simulated progress, marks pending transport outcomes unknown, preserves files, recreates at most1 utility per60real seconds; a second crash stays unavailable until explicit app reopen. Before ready run full storage+runtime checks and obtain original receipts; no auto action resubmit or RNG reroll. The current execution gate remains closed; fresh binding publishes paused/unavailable ExecutionState and requires a new explicit world.control resume after all guards pass. Persisted resume receipts never reopen it.",
+    "rendererCrash": "authority quiesces at the next P7 boundary and retains accepted Jobs/receipts. Main may reload renderer once per60real seconds, creates a new session and public view; no rebind as another actor or pending draft replay. The current execution gate remains closed; fresh binding publishes paused/unavailable ExecutionState and requires a new explicit world.control resume after all guards pass. Persisted resume receipts never reopen it.",
+    "mainCrash": "OS tears down children; startup verifies journal/DB/recovery controls, reconciles receipt before offering any repeat; no wall-time catch-up or terminal resurrection. The current execution gate remains closed; fresh binding publishes paused/unavailable ExecutionState and requires a new explicit world.control resume after all guards pass. Persisted resume receipts never reopen it.",
     "heartbeat": "main sends internal health probe every1000real ms; no response for10000ms shows unresponsive and disables submission. Heartbeat is not a world event. Do not kill a still-running commit automatically merely for a slow probe; explicit restart follows crash recovery and may lose only uncommitted work.",
     "uncertainCommit": "never infer rollback from missing IPC ack. Query persisted same-key receipt after validated reopen. If corruption prevents proof, remain recovery-blocked; do not manufacture failed/success receipt.",
-    "storageFailure": "no success output/clock publication until durable P7 commit. Preserve last committed state and damaged original, expose bounded F recovery options; disk-full/permission/integrity failure is infrastructure error, not a gameplay loss.",
+    "storageFailure": "no success output/clock publication until durable P7 commit. Preserve last committed state and damaged original, expose bounded F recovery options; disk-full/permission/integrity failure is infrastructure error, not a gameplay loss. The current execution gate remains closed; fresh binding publishes paused/unavailable ExecutionState and requires a new explicit world.control resume after all guards pass. Persisted resume receipts never reopen it.",
     "lateReplies": "drop any packet whose session/epoch/transport correlation no longer matches; this does not reverse already committed changes. Own durable result is recovered through receipt query.",
     "shutdown": "Application never initiates an updater/replacement during an open authority transaction. It quiesces and closes at a durable boundary. External Store/OS update or forced termination is outside app control and goes through crash recovery; no guarantee that the app can veto OS replacement. No wall-time catch-up.",
-    "restoreEpoch": "On successful restore the old utility quiesces/exits, main creates a fresh engineEpoch and fresh renderer session, invalidates all prior in-flight requests, drafts, known handles and auto-retries. backup.restore success carries sessionReplaced=true; new session may query original management receipt and current entry/view. If a pre-restore unknown gameplay receipt is absent in restored DB, never transform it into a fresh submit. User must see restored point/known loss and deliberately issue a new action. The new epoch is not a reset of gameplay evidence/opportunity keys."
+    "restoreEpoch": "On successful restore the old utility quiesces/exits, main creates a fresh engineEpoch and fresh renderer session, invalidates all prior in-flight requests, drafts, known handles and auto-retries. backup.restore success carries sessionReplaced=true; new session may query original management receipt and current entry/view. If a pre-restore unknown gameplay receipt is absent in restored DB, never transform it into a fresh submit. User must see restored point/known loss and deliberately issue a new action. The new epoch is not a reset of gameplay evidence/opportunity keys. The current execution gate remains closed; fresh binding publishes paused/unavailable ExecutionState and requires a new explicit world.control resume after all guards pass. Persisted resume receipts never reopen it.",
+    "nativeSuspend": "Trusted focus/minimize/suspend events latch executionGate as specified even during an unpausable shared Job. A missing OS callback before hard suspend cannot be claimed intercepted; on process wake/reconnect/recovery the gate is paused and wall-time catch-up is forbidden."
   },
   "packaging": {
     "asar": "main/preload/authority/renderer/validators in immutable app.asar; only hash-pinned large asset/region packages may sit in resources/packages with read-only runtime access. No save files inside ASAR. No product native addon/as-unpack binding is selected.",
@@ -853,6 +908,9 @@
           },
           "desktopProtocolVersion": {
             "const": 1
+          },
+          "executionState": {
+            "$ref": "#/$defs/executionState"
           }
         },
         "required": [
@@ -860,7 +918,8 @@
           "sessionId",
           "engineEpoch",
           "engineStatus",
-          "desktopProtocolVersion"
+          "desktopProtocolVersion",
+          "executionState"
         ],
         "additionalProperties": false
       },
@@ -978,7 +1037,17 @@
             ]
           },
           "view": {
-            "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewOutput"
+            "anyOf": [
+              {
+                "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewOutput"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "executionState": {
+            "$ref": "#/$defs/executionState"
           }
         },
         "required": [
@@ -986,9 +1055,31 @@
           "status",
           "runId",
           "mode",
-          "view"
+          "view",
+          "executionState"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "resumed"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "view": {
+                  "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/getViewOutput"
+                }
+              }
+            }
+          }
+        ]
       },
       "saveInput": {
         "type": "object",
@@ -1027,13 +1118,17 @@
           },
           "backupCommitted": {
             "const": true
+          },
+          "executionState": {
+            "$ref": "#/$defs/executionState"
           }
         },
         "required": [
           "requestId",
           "status",
           "runId",
-          "backupCommitted"
+          "backupCommitted",
+          "executionState"
         ],
         "additionalProperties": false
       },
@@ -1459,7 +1554,16 @@
               "BACKUP_NOT_ELIGIBLE",
               "EXPORT_FAILED",
               "RUNTIME_MISMATCH",
-              "INTERNAL_ERROR"
+              "INTERNAL_ERROR",
+              "ACTIVE_RUN_EXISTS",
+              "REVIEW_CLOSE_REQUIRED",
+              "PREPARATION_REQUIRED",
+              "PREPARATION_CONTEXT_STALE",
+              "EXECUTION_PAUSED",
+              "STALE_PAUSE_REVISION",
+              "RESUME_BLOCKED",
+              "NO_ACTIVE_RUN",
+              "CLEANUP_INCOMPLETE"
             ]
           },
           "category": {
@@ -2143,6 +2247,78 @@
               },
               "body": {
                 "$ref": "https://servive.invalid/design/product-command-and-view-v1.schema.json#/$defs/controlJobInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "preparation.open"
+              },
+              "body": {
+                "$ref": "#/$defs/preparationOpenInput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "request"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "world.control"
+              },
+              "body": {
+                "$ref": "#/$defs/worldControlInput"
               }
             },
             "required": [
@@ -2893,6 +3069,86 @@
                 "$ref": "#/$defs/uuid"
               },
               "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "preparation.open"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/preparationOpenOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "command": {
+                "const": "world.control"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "$ref": "#/$defs/worldControlOutput"
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "transportId",
+              "sessionId",
+              "engineEpoch",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "response"
+              },
+              "transportId": {
+                "$ref": "#/$defs/uuid"
+              },
+              "sessionId": {
                 "anyOf": [
                   {
                     "$ref": "#/$defs/nonce"
@@ -2931,7 +3187,9 @@
                   "backup.restore",
                   "support.export",
                   "meta.receipt.get",
-                  "job.control"
+                  "job.control",
+                  "preparation.open",
+                  "world.control"
                 ]
               },
               "ok": {
@@ -3166,6 +3424,42 @@
                   "reasonCode"
                 ],
                 "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "kind",
+              "sessionId",
+              "engineEpoch",
+              "eventSeq",
+              "event",
+              "body"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-ipc-1"
+              },
+              "kind": {
+                "const": "event"
+              },
+              "sessionId": {
+                "$ref": "#/$defs/nonce"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "eventSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "event": {
+                "const": "execution.state"
+              },
+              "body": {
+                "$ref": "#/$defs/executionState"
               }
             },
             "required": [
@@ -3469,7 +3763,12 @@
                       "renderer_lost",
                       "app_close",
                       "storage_operation",
-                      "explicit_restart"
+                      "explicit_restart",
+                      "user_pause",
+                      "window_blur",
+                      "window_minimized",
+                      "os_suspend",
+                      "session_rebound"
                     ]
                   }
                 },
@@ -3564,6 +3863,75 @@
               "body"
             ],
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle"
+              },
+              "command": {
+                "const": "nativeState.update"
+              },
+              "body": {
+                "type": "object",
+                "properties": {
+                  "sessionBindingToken": {
+                    "$ref": "#/$defs/nonce"
+                  },
+                  "nativeRevision": {
+                    "$ref": "#/$defs/uint64Counter"
+                  },
+                  "focused": {
+                    "type": "boolean"
+                  },
+                  "visible": {
+                    "type": "boolean"
+                  },
+                  "minimized": {
+                    "type": "boolean"
+                  },
+                  "osAwake": {
+                    "type": "boolean"
+                  },
+                  "sessionActive": {
+                    "type": "boolean"
+                  },
+                  "rendererHealthy": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "sessionBindingToken",
+                  "nativeRevision",
+                  "focused",
+                  "visible",
+                  "minimized",
+                  "osAwake",
+                  "sessionActive",
+                  "rendererHealthy"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "body"
+            ],
+            "additionalProperties": false
           }
         ]
       },
@@ -3637,11 +4005,15 @@
                       "STORAGE_CORRUPT",
                       "SOURCE_MISMATCH"
                     ]
+                  },
+                  "executionState": {
+                    "$ref": "#/$defs/executionState"
                   }
                 },
                 "required": [
                   "status",
-                  "reasonCode"
+                  "reasonCode",
+                  "executionState"
                 ],
                 "additionalProperties": false
               }
@@ -3686,11 +4058,15 @@
                   },
                   "sessionBindingToken": {
                     "$ref": "#/$defs/nonce"
+                  },
+                  "executionState": {
+                    "$ref": "#/$defs/executionState"
                   }
                 },
                 "required": [
                   "sessionId",
-                  "sessionBindingToken"
+                  "sessionBindingToken",
+                  "executionState"
                 ],
                 "additionalProperties": false
               }
@@ -3777,10 +4153,14 @@
                 "properties": {
                   "atCommittedBoundary": {
                     "const": true
+                  },
+                  "executionState": {
+                    "$ref": "#/$defs/executionState"
                   }
                 },
                 "required": [
-                  "atCommittedBoundary"
+                  "atCommittedBoundary",
+                  "executionState"
                 ],
                 "additionalProperties": false
               }
@@ -3876,11 +4256,68 @@
                       "blocked",
                       "stopping"
                     ]
+                  },
+                  "executionState": {
+                    "$ref": "#/$defs/executionState"
                   }
                 },
                 "required": [
                   "probeId",
-                  "state"
+                  "state",
+                  "executionState"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "protocol",
+              "engineEpoch",
+              "dispatchSeq",
+              "kind",
+              "command",
+              "ok",
+              "result"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "protocol": {
+                "const": "sg-authority-1"
+              },
+              "engineEpoch": {
+                "$ref": "#/$defs/nonce"
+              },
+              "dispatchSeq": {
+                "$ref": "#/$defs/counter"
+              },
+              "kind": {
+                "const": "lifecycle_reply"
+              },
+              "command": {
+                "const": "nativeState.update"
+              },
+              "ok": {
+                "const": true
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "applied": {
+                    "const": true
+                  },
+                  "nativeRevision": {
+                    "$ref": "#/$defs/uint64Counter"
+                  },
+                  "executionState": {
+                    "$ref": "#/$defs/executionState"
+                  }
+                },
+                "required": [
+                  "applied",
+                  "nativeRevision",
+                  "executionState"
                 ],
                 "additionalProperties": false
               }
@@ -3918,7 +4355,8 @@
                   "session.close",
                   "quiesce",
                   "stop",
-                  "health"
+                  "health",
+                  "nativeState.update"
                 ]
               },
               "ok": {
@@ -3931,7 +4369,8 @@
                   "RUNTIME_MISMATCH",
                   "STORAGE_UNAVAILABLE",
                   "SOURCE_MISMATCH",
-                  "INTERNAL_ERROR"
+                  "INTERNAL_ERROR",
+                  "NATIVE_STATE_STALE"
                 ]
               }
             },
@@ -3962,7 +4401,9 @@
               "run.delete",
               "profile.delete",
               "backup.restore",
-              "support.export"
+              "support.export",
+              "preparation.open",
+              "world.control"
             ]
           },
           "status": {
@@ -3996,7 +4437,15 @@
                   "CLEANUP_INCOMPLETE",
                   "EXPORT_UNCERTAIN",
                   "EXPORT_CANCELLED",
-                  "EXPORT_FAILED"
+                  "EXPORT_FAILED",
+                  "ACTIVE_RUN_EXISTS",
+                  "REVIEW_CLOSE_REQUIRED",
+                  "PREPARATION_REQUIRED",
+                  "PREPARATION_CONTEXT_STALE",
+                  "EXECUTION_PAUSED",
+                  "STALE_PAUSE_REVISION",
+                  "RESUME_BLOCKED",
+                  "NO_ACTIVE_RUN"
                 ]
               },
               {
@@ -4012,6 +4461,333 @@
           "backupCommitted",
           "cleanupPending",
           "reason"
+        ],
+        "additionalProperties": false
+      },
+      "uint64Counter": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]{0,19})$",
+        "maxLength": 20,
+        "format": "sg-uint64",
+        "description": "Canonical exact unsigned64 decimal0..18446744073709551615; never a JSON Number."
+      },
+      "executionState": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "state": {
+            "enum": [
+              "no_run",
+              "pausing",
+              "paused",
+              "running",
+              "terminal",
+              "unavailable"
+            ]
+          },
+          "pauseRevision": {
+            "$ref": "#/$defs/uint64Counter"
+          },
+          "reason": {
+            "enum": [
+              "NONE",
+              "NO_ACTIVE_RUN",
+              "STARTUP",
+              "USER_PAUSE",
+              "WINDOW_BLUR",
+              "WINDOW_MINIMIZED",
+              "OS_SUSPEND",
+              "RENDERER_LOST",
+              "RECONNECTED",
+              "STORAGE_OPERATION",
+              "STORAGE_FAILURE",
+              "APP_CLOSE",
+              "EXPLICIT_RESTART",
+              "BACKUP_RESTORE",
+              "TERMINAL",
+              "REVISION_EXHAUSTED"
+            ]
+          },
+          "canResume": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "runId",
+          "state",
+          "pauseRevision",
+          "reason",
+          "canResume"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "pausing",
+                    "paused",
+                    "running",
+                    "terminal"
+                  ]
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "runId": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "no_run"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "runId": {
+                  "type": "null"
+                },
+                "reason": {
+                  "const": "NO_ACTIVE_RUN"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "running"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "const": "NONE"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "const": "terminal"
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "reason": {
+                  "const": "TERMINAL"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "state": {
+                  "enum": [
+                    "no_run",
+                    "pausing",
+                    "running",
+                    "terminal",
+                    "unavailable"
+                  ]
+                }
+              },
+              "required": [
+                "state"
+              ]
+            },
+            "then": {
+              "properties": {
+                "canResume": {
+                  "const": false
+                }
+              }
+            }
+          }
+        ]
+      },
+      "preparationOpenInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          }
+        },
+        "required": [
+          "requestId"
+        ],
+        "additionalProperties": false
+      },
+      "preparationOpenOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "receipt": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/metaReceiptSummary"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "preparation.open"
+                  }
+                }
+              }
+            ]
+          },
+          "preparationAvailable": {
+            "type": "boolean"
+          },
+          "executionState": {
+            "$ref": "#/$defs/executionState"
+          }
+        },
+        "required": [
+          "requestId",
+          "receipt",
+          "preparationAvailable",
+          "executionState"
+        ],
+        "additionalProperties": false
+      },
+      "worldControlInput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "operation": {
+            "enum": [
+              "pause",
+              "resume"
+            ]
+          },
+          "expectedPauseRevision": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/uint64Counter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "requestId",
+          "operation",
+          "expectedPauseRevision"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "pause"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            "then": {
+              "properties": {
+                "expectedPauseRevision": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "operation": {
+                  "const": "resume"
+                }
+              },
+              "required": [
+                "operation"
+              ]
+            },
+            "then": {
+              "properties": {
+                "expectedPauseRevision": {
+                  "$ref": "#/$defs/uint64Counter"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "worldControlOutput": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "$ref": "#/$defs/uuid"
+          },
+          "receipt": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/metaReceiptSummary"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "operation": {
+                    "const": "world.control"
+                  }
+                }
+              }
+            ]
+          },
+          "executionState": {
+            "$ref": "#/$defs/executionState"
+          }
+        },
+        "required": [
+          "requestId",
+          "receipt",
+          "executionState"
         ],
         "additionalProperties": false
       }
@@ -4314,7 +5090,7 @@
     "selected-electron": {
       "report": {
         "schema": "isolated-runtime-capability-probe/1",
-        "observedAtUtc": "2026-12-08T15:10:02.437Z",
+        "observedAtUtc": "2026-12-08T16:40:47.440Z",
         "scope": "native module/API/SQLite temporary-file and selected DDL memory compatibility only",
         "host": {
           "platform": "linux",
@@ -4386,8 +5162,8 @@
         "logicalDigest": "0938f144b38a2256d63868cdde2df49b750195f0efc3884c45f024c788df73c5",
         "productDdl": {
           "scope": "exact selected product DDL in fresh memory database only",
-          "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
-          "ddlBytes": 133701,
+          "ddlSha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54",
+          "ddlBytes": 134930,
           "checks": [
             "selected_DDL_executes",
             "selected_DDL_foreign_keys_enabled",
@@ -4406,11 +5182,11 @@
           "userVersion": 1,
           "schemaCounts": {
             "table": 59,
-            "index": 18,
-            "trigger": 222,
+            "index": 19,
+            "trigger": 224,
             "view": 2
           },
-          "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+          "schemaShapeSha256": "efdd0a4bf873bb0128070bf260a8503c813093e08820b1d0f01d0652fec0c7cd",
           "passedChecks": 6,
           "applicationRowsInserted": 0,
           "productDatabaseFilesCreated": 0,
@@ -4435,8 +5211,8 @@
           "signed distribution"
         ]
       },
-      "observedAtAsiaSeoul": "2026-12-09T00:10:02.437000+09:00",
-      "stdoutSha256": "d58e654e0d7aa1d8a8b0cf2e28f925824b237d5a7405fb60fd67a85d26c4dd19",
+      "observedAtAsiaSeoul": "2026-12-09T01:40:47.440000+09:00",
+      "stdoutSha256": "65358be9a09558b3dfb8f16efa89978c86775b84fac1954dc79f73bbef8fe4c0",
       "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "scriptPath": "experiments/product-runtime-compatibility-probe.mjs",
       "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a",
@@ -4444,7 +5220,7 @@
       "officialSourceArchiveSha256": "c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c",
       "binaryHashMeaning": "SHA256 of the exact extracted executable used; officialSourceArchiveSha256 separately pins the downloaded official archive",
       "ddlPath": "docs/product-design/product-storage-v1.sql",
-      "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5"
+      "ddlSha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54"
     },
     "limits": "Linux x64 actual unmodified Electron RunAsNode and standalone selected Node builtin SQLite API/temporary-file probe; exact selected final DDL compiled in a fresh memory database with caller-owned header PRAGMAs and transaction. This is not GUI/window execution, utility bootstrap, a fused binary, populated product engine/domain behavior, Windows/macOS packaged execution, or physical power-loss acceptance.",
     "nativeDdlPreflightCorrection": {
@@ -4565,7 +5341,9 @@
       "nativeRecheckCount": 1,
       "nativeCoreChecks": 14,
       "nativeDdlChecks": 6,
-      "scope": "Exact selected DDL memory compatibility evidence after source formatting only; no new design decision or product execution."
+      "scope": "Exact selected DDL memory compatibility evidence after source formatting only; no new design decision or product execution.",
+      "historical": true,
+      "supersededBy": "#/readinessAmendment/nativeDdlUpdate"
     }
   },
   "unexecutedAcceptance": [
@@ -4581,7 +5359,7 @@
     },
     {
       "id": "RT-IPC",
-      "condition": "real sandbox/preload IPC spoofing, unknown keys, stale session, concurrent/backpressure/late-reply tests and public-view information boundaries",
+      "condition": "real sandbox/preload IPC spoofing, unknown keys, stale session, concurrent/backpressure/late-reply tests and public-view information boundaries; actual nativeState revision ordering and late-positive rejection, initial-start/later-pause precedence, next-P7 world suspension and explicit-only resume across settings/focus/OS/session transitions",
       "status": "not_run"
     },
     {
@@ -4705,6 +5483,549 @@
     "macosPackageExecutions": 0,
     "actualUiExecutions": 0,
     "strictAjv": {
+      "version": "8.20.0",
+      "node": "24.23.0",
+      "electron": "45.6.1",
+      "icu": "78.2",
+      "unicode": "17.0",
+      "strict": true,
+      "strictRequired": true,
+      "coerceTypes": false,
+      "useDefaults": false,
+      "removeAdditional": false,
+      "resources": {
+        "actionDefs": 67,
+        "commandDefs": 28,
+        "runtimeDefs": 49,
+        "storageDefs": 52
+      },
+      "compilePassed": true,
+      "customFormatBoundaryFixturesPassed": 22,
+      "readinessDtoFixturesPassed": 14,
+      "playerNameVisibilityFixturesPassed": 2,
+      "nativeStateBoundaryFixturesPassed": 4,
+      "semanticAnnotationKindCount": 23,
+      "resultSha256": "ad47b1c1a1f966fd2886a80c6505738c52c97e0f86e6db0a6562674a3d26bad8",
+      "compileHarnessSha256": "6616cc6dda48c46948cae796f14773918ecac471df8e566b5f5f4af4bbea90b6",
+      "report": {
+        "scope": "Strict selected design schema compilation and exact numeric/targeted readiness DTO fixtures only; no product/GUI/targetOS execution",
+        "status": "passed",
+        "environment": {
+          "node": "24.23.0",
+          "electron": "45.6.1",
+          "icu": "78.2",
+          "unicode": "17.0",
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "strictMode": true,
+        "strictRequired": true,
+        "results": [
+          {
+            "schema": "action",
+            "defs": 67,
+            "status": "passed",
+            "schemaJsonSha256": "a83d5bc5c8d6fc71f23f6cb23cff30ce581fd1d83983563683a74552f4bb677a"
+          },
+          {
+            "schema": "commands",
+            "defs": 28,
+            "status": "passed",
+            "schemaJsonSha256": "b46e312bb88918db3bed3a7850fdd667418a041c3b7d357f1c29d733696fc052"
+          },
+          {
+            "schema": "runtime",
+            "defs": 49,
+            "status": "passed",
+            "schemaJsonSha256": "d09bed7242af0f7df69ec02416a2f20b48226e2d1385144fbd7787db579f3b92"
+          },
+          {
+            "schema": "storage",
+            "defs": 52,
+            "status": "passed",
+            "schemaJsonSha256": "89f94db083d61ff165c3f9b3641848e88ddc0de5e284b147e6a1525a244ce0c2"
+          }
+        ],
+        "formatFixtures": {
+          "passed": 22,
+          "total": 22,
+          "checks": [
+            {
+              "format": "sg-uint63",
+              "value": "0",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-uint63",
+              "value": "9223372036854775807",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-uint63",
+              "value": "9223372036854775808",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-uint63",
+              "value": "-1",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "-9223372036854775808",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "9223372036854775807",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "-9223372036854775809",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "9223372036854775808",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-uint64",
+              "value": "18446744073709551615",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-uint64",
+              "value": "18446744073709551616",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-minute",
+              "value": "80640",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "format": "sg-minute",
+              "value": "80641",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "-0",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "+1",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "01",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "1.0",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "1e3",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": " 1",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "NaN",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "Infinity",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": "",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "format": "sg-int64",
+              "value": 0,
+              "expected": false,
+              "passed": true
+            }
+          ]
+        },
+        "readinessFixtures": {
+          "passed": 14,
+          "total": 14,
+          "checks": [
+            {
+              "id": "explicit_pause_has_null_revision",
+              "definition": "worldControlInput",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "pause_does_not_require_stale_revision",
+              "definition": "worldControlInput",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "explicit_resume_uses_uint64_decimal",
+              "definition": "worldControlInput",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "resume_requires_current_revision_shape",
+              "definition": "worldControlInput",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "resume_rejects_uint64_overflow",
+              "definition": "worldControlInput",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "world_control_has_no_actor_override",
+              "definition": "worldControlInput",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "explicit_preparation_open_shape",
+              "definition": "preparationOpenInput",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "preparation_has_no_renderer_epoch_override",
+              "definition": "preparationOpenInput",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "closed_target_resume_replay_allows_null_view",
+              "definition": "resumeOutput",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "first_resume_requires_current_authorized_view",
+              "definition": "resumeOutput",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "paused_execution_state_shape",
+              "definition": "executionState",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "running_is_not_resume_eligible",
+              "definition": "executionState",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "current_execution_separate_from_old_resume_receipt",
+              "definition": "worldControlOutput",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "execution_state_excludes_hidden_world_revision",
+              "definition": "executionState",
+              "expected": false,
+              "passed": true
+            }
+          ]
+        },
+        "playerNameVisibilityFixtures": {
+          "passed": 2,
+          "total": 2,
+          "checks": [
+            {
+              "id": "zero_width_space_only",
+              "codepoints": [
+                "U+200B"
+              ],
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "zero_width_joiner_only",
+              "codepoints": [
+                "U+200D"
+              ],
+              "expected": false,
+              "passed": true
+            }
+          ]
+        },
+        "nativeStateFixtures": {
+          "passed": 4,
+          "total": 4,
+          "checks": [
+            {
+              "id": "trusted_native_full_snapshot_shape",
+              "definition": "authorityRequest",
+              "expected": true,
+              "passed": true
+            },
+            {
+              "id": "native_snapshot_requires_private_session_binding",
+              "definition": "authorityRequest",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "native_snapshot_revision_rejects_overflow",
+              "definition": "authorityRequest",
+              "expected": false,
+              "passed": true
+            },
+            {
+              "id": "renderer_has_no_native_update_command",
+              "definition": "request",
+              "expected": false,
+              "passed": true
+            }
+          ],
+          "semanticLimit": "Shape and ingress exclusion only; runtime stale-revision ordering and actual OS event delivery remain unexecuted product acceptance."
+        },
+        "semanticRefAnnotation": {
+          "registeredRoles": [
+            "actor",
+            "agreement",
+            "asset",
+            "claim",
+            "effect",
+            "effect_or_evidence_receipt",
+            "event",
+            "evidence_receipt",
+            "job",
+            "lot",
+            "observation",
+            "observation.self",
+            "offer",
+            "origin",
+            "place",
+            "principal",
+            "restriction",
+            "route",
+            "service",
+            "space",
+            "static.configuration",
+            "static.policy",
+            "static.task"
+          ],
+          "validationClaim": "annotation only; real domain authority checks remain storage precommit responsibilities"
+        },
+        "nameFormatMeaning": "Compiled under exact authoritative Electron ICU78.2; full player-name semantic fixtures are owned by product-command-contract-audit. This harness adds only the two invisible-only regressions."
+      },
+      "schemaObjectDigests": [
+        {
+          "id": "urn:servive:runtime-contract:v1",
+          "path": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json",
+          "pointer": "/jsonSchemas",
+          "sha256": "c6f24a8c78f32d0764563e1189a91f5cab7297be5942fe8843fe70d1b1092268",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata",
+          "compiledInsertionOrderJsonSha256": "d09bed7242af0f7df69ec02416a2f20b48226e2d1385144fbd7787db579f3b92"
+        },
+        {
+          "id": "https://servive.invalid/design/product-command-and-view-v1.schema.json",
+          "path": "docs/research-data/product-command-and-view-contract-v1-2026-12-08.json",
+          "pointer": "/jsonSchemas",
+          "sha256": "e960127187209fec8c0c7d9783ec9a450dbda1959622619d999c55b7a3f0927a",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata",
+          "compiledInsertionOrderJsonSha256": "b46e312bb88918db3bed3a7850fdd667418a041c3b7d357f1c29d733696fc052"
+        },
+        {
+          "id": "https://servive.invalid/design/product-storage-v1.schema.json",
+          "path": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+          "pointer": "/jsonSchemas",
+          "sha256": "09353a7815b978c73d507c1d715be459cadda656c247f4c3c466e12cf3ea5eb9",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata",
+          "compiledInsertionOrderJsonSha256": "89f94db083d61ff165c3f9b3641848e88ddc0de5e284b147e6a1525a244ce0c2"
+        },
+        {
+          "id": "https://servive.invalid/design/product-action-arguments-v1.schema.json",
+          "path": "docs/product-design/product-action-arguments-v1.schema.json",
+          "pointer": "",
+          "sha256": "3781b96e57ef99b7bd287b18549686b36b36e8d5758a7381284f83d928dc51b9",
+          "hashFormat": "UTF-8 JSON object; sorted keys, no whitespace, ensure_ascii=false; schemas only, not surrounding evidence metadata",
+          "compiledInsertionOrderJsonSha256": "a83d5bc5c8d6fc71f23f6cb23cff30ce581fd1d83983563683a74552f4bb677a"
+        }
+      ]
+    },
+    "nativeBuiltinSubset": {
+      "standaloneNodeChecks": 13,
+      "electronEmbeddedChecks": 14,
+      "passed": 27,
+      "sqliteVersion": "3.54.1",
+      "scope": "temporary fixture schema and exact native API/backup compatibility; separate final DDL results below",
+      "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a"
+    },
+    "manifestStaticChecks": {
+      "passed": 12,
+      "scope": "Unchanged manifest exact version/integrity/lock/hash/limits/no acceptance overclaim; current20 command count checked separately."
+    },
+    "gameplayPurposeCountUnchanged": 26,
+    "engineMethods": 5,
+    "desktopMethods": 15,
+    "nativeProductDdl": {
+      "status": "passed",
+      "passed": 6,
+      "total": 6,
+      "ddlSha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54",
+      "schemaCounts": {
+        "table": 59,
+        "index": 19,
+        "trigger": 224,
+        "view": 2
+      },
+      "schemaShapeSha256": "efdd0a4bf873bb0128070bf260a8503c813093e08820b1d0f01d0652fec0c7cd",
+      "applicationRowsInserted": 0,
+      "productDatabaseFilesCreated": 0,
+      "productEngineExecution": false,
+      "sourceReportRef": "#/nativeCompatibilityEvidence/selected-electron/report/productDdl"
+    },
+    "finalCrossContractChecks": {
+      "passed": 13,
+      "total": 13,
+      "checks": [
+        "20_closed_commands_and_40_input_output_targets",
+        "five_engine_and_fifteen_desktop",
+        "profile_filename_pointer_resolves",
+        "raster_budget_pointer_resolves",
+        "display_identity_values_identical",
+        "final_storage_contract_hash",
+        "profile_hashed_filename_rule_identical",
+        "database_and_installation_log_paths_identical",
+        "manifest_pin_current",
+        "final_ddl_pin_current",
+        "both_native_reports_use_final_probe",
+        "native_core_27_and_ddl_6",
+        "product_and_target_os_executions_zero"
+      ],
+      "scope": "Final owned evidence pins and exact cross-file paths/schema targets only; no engine execution. Current4 resources were separately strict compiled under the exact authoritative Electron runtime.",
+      "readinessUpdateRef": "#/readinessAmendment/nativeDdlUpdate"
+    }
+  },
+  "executionGate": {
+    "scope": "Volatile technical execution permission for the current authenticated engine/session/run binding; no game minute, actor.viewRev or Job lifecycle mutation. UI source requirements SET-004/SET-006 remain selected.",
+    "stateSchema": "#/jsonSchemas/$defs/executionState",
+    "owner": "Utility authority owns gate and monotonic pauseRevision; main supplies trusted native focus/minimize/suspend/renderer/close events. Main and preload cannot directly tick the world. Displaying running means permission for already-authorized work, not an autonomous clock.",
+    "revision": "Canonical UInt64 decimal. Start0 on a fresh engineEpoch; increment for a new safety latch, explicit accepted gate transition, renderer/run binding replacement or terminal/unload transition. Never reset/reuse a revision inside the same engineEpoch, including across new runs. Duplicate durable requests and repeated unchanged native-state polling do not increment. Exhaustion closes the gate as unavailable/REVISION_EXHAUSTED; no wrap or silent new epoch.",
+    "priority": "At every event-loop yield and before every new P0, process native latches and the one reserved explicit pause slot before gameplay pumping. A current minute may finish its P7 once. Pending pause cannot be starved behind normal AUTHORITY_BUSY, reads, acknowledgements or an accepted multi-minute Job. SQL remains serial. The separate trusted nativeState.update ingress updates both negative safety latches and positive resume eligibility using its monotonically ordered nativeRevision.",
+    "triggers": [
+      {
+        "trigger": "explicit pause or X/settings entry",
+        "reason": "USER_PAUSE",
+        "latch": "world.control pause; minimum receipt for explicit request",
+        "release": "only a new explicit current-revision world.control resume from gameplay UI"
+      },
+      {
+        "trigger": "registered BrowserWindow loses native focus",
+        "reason": "WINDOW_BLUR",
+        "latch": "trusted main quiesce window_blur",
+        "release": "focus returning only makes resume eligible; never resumes"
+      },
+      {
+        "trigger": "registered BrowserWindow minimized/hidden",
+        "reason": "WINDOW_MINIMIZED",
+        "latch": "trusted main quiesce window_minimized",
+        "release": "restore/show+focus only makes resume eligible"
+      },
+      {
+        "trigger": "OS powerMonitor suspend/lock-screen/session deactivation",
+        "reason": "OS_SUSPEND",
+        "latch": "trusted main quiesce os_suspend when notification is deliverable; if OS suspends first, no catch-up on wake",
+        "release": "awake/unlocked/active foreground+explicit resume"
+      },
+      {
+        "trigger": "renderer lost/replaced or active session rebind",
+        "reason": "RENDERER_LOST",
+        "latch": "trusted main quiesce renderer_lost/session_rebound; retain accepted Jobs",
+        "release": "healthy reconnected renderer starts paused/RECONNECTED; explicit resume"
+      },
+      {
+        "trigger": "save/restore or storage failure",
+        "reason": "STORAGE_OPERATION",
+        "latch": "quiesce before storage operation; failure uses STORAGE_FAILURE and preserves closed gate",
+        "release": "successful operation+healthy current storage and explicit resume; restore also requires fresh epoch/session"
+      },
+      {
+        "trigger": "native close or explicit engine restart",
+        "reason": "APP_CLOSE",
+        "latch": "app_close/explicit_restart; the latter exposes EXPLICIT_RESTART",
+        "release": "close/restart itself never reopens; fresh session requires explicit resume"
+      }
+    ],
+    "initialStart": "P.confirm beginRun is the explicit permission to start a new run. Capture the gate revision and healthy foreground state at admission. After durable genesis, before applying the command-owned new-run binding transition, check that no newer external pause latch, renderer/session replacement or foreground loss occurred and no storage barrier exists. Atomically bind that new run, advance pauseRevision and select running/NONE only when those checks pass; the expected binding transition performed by this same accepted beginRun is not itself an external pause. A newer external latch always wins and L stays paused with its latest reason. Duplicate beginRun never opens a gate. No extra resume click is required in the healthy first-start case. Running does not create work: initial idle has no accepted P action and game time stays0.",
+    "reload": "Startup, run.resume, renderer reconnect, OS wake and backup restore retain/restore accepted Job state but start paused. Existing command authority or persisted resume receipt never grants automatic continuation.",
+    "whilePaused": "Permit known views/own receipts, settings, exact save/export, confirmation and explicitly authorized abandon/delete/close/recovery. Reject new action.submit and job.control with EXECUTION_PAUSED after original duplicate lookup. No new P0/P1 costs or NPC decisions run. Resume does not turn a paused/cancelled Job into running; any Job resume remains its separate control after the world gate opens.",
+    "terminal": "If the current in-flight minute reaches actual terminal, finish its existing P7 then publish terminal/TERMINAL, canResume=false; a pause acknowledgement cannot resurrect it. Leaving W/unloading yields no_run with no historical access.",
+    "stateProjection": "Current ExecutionState is returned in hello/run.resume/run.save/preparation.open/world.control and coalesced execution.state events. It contains only the current already-known run id, gate/revision/reason/eligibility, not hidden simulation data. canResume is a technical eligibility hint for the current foreground moment, not a guarantee after another native event.",
+    "hello": "A same registered healthy live-session hello is a snapshot refresh and does not reset the gate. A new/replaced renderer or session binding latches pause before returning the new hello. None of these paths creates profile/preparation.",
+    "nativeStateIngress": {
+      "schema": "#/jsonSchemas/$defs/authorityRequest/oneOf/7",
+      "source": "Main constructs the complete snapshot from registered native window/power/session/renderer state only; never from renderer claims or UI-supplied booleans. Internal engineEpoch and sessionBindingToken bind it to the current registered window/renderer session. The public20 command union deliberately has no nativeState.update branch. Every native loss/restore event first sends its new full snapshot and nativeRevision through this ingress. A quiesce request for that same loss may follow to await the completed P7 boundary; it must not bypass the corresponding native snapshot update. Thus an unversioned quiesce notice cannot leave an older positive native snapshot as current eligibility.",
+      "revision": "Main nativeRevision starts0 per authority engineEpoch and increases for each changed full snapshot, including a new private session binding; it is retained across same-epoch renderer replacements. Authority retains the highest accepted revision across those replacements and accepts snapshots only for the current private binding. A lower revision returns NATIVE_STATE_STALE without mutation. An equal revision with identical snapshot and binding is an acknowledgement replay only; different content rejects INVALID_ENVELOPE. A stale binding returns SESSION_EXPIRED. No delayed positive snapshot may overwrite a newer blur/suspend snapshot. Exhaustion fails closed with REVISION_EXHAUSTED; no wrap.",
+      "priority": "Both negative nativeState.update and quiesce use the existing priority latch. Drain deliverable trusted native updates before each next P0 and after returning from a synchronous storage commit; the utility yields to its message loop between accepted minutes. Native state updates never compete for the public mutable-command slot or write a metadata receipt. A negative update can acknowledge applied with pausing while current P7 completes; only quiesce or world.control pause acknowledges a completed safe boundary.",
+      "negative": "Any !rendererHealthy, !osAwake, !sessionActive, minimized, !visible or !focused closes the next-P0 gate. For a single snapshot with multiple unsafe fields choose RENDERER_LOST first, then OS_SUSPEND, WINDOW_MINIMIZED, WINDOW_BLUR. It cannot clear an active APP_CLOSE/storage/recovery barrier or terminal/unavailable state. An already latched identical unsafe snapshot does not increment pauseRevision again; a changed safety condition uses the existing new-latch revision rule.",
+      "positive": "All rendererHealthy/osAwake/sessionActive/focused/visible true and minimized false may update canResume only while the current active run is paused and other authority/storage barriers are clear. Positive snapshots never change paused to running, never clear the last pause reason, never advance time and never consume a gameplay action. Emit a coalesced execution.state when eligibility changes without touching actor.viewRev. Only a deliberately new world.control resume or the already authorized initial P.confirm genesis path may open the gate.",
+      "admission": "world.control resume and initial beginRun admission use the authority latest accepted native snapshot for the current private binding; main also verifies it immediately before forwarding. After receipt commit, process any newer deliverable native state/latch before next P0. A newer negative update or session replacement always defeats earlier start/resume permission.",
+      "lifetime": "An external session replacement invalidates native eligibility even if an older full snapshot was positive. The command-owned atomic first-run binding transition may preserve the same still-current registered renderer native snapshot after the initialStart check; this does not accept a stale snapshot from an external replacement. Native snapshots and revisions are volatile and never restored from run snapshots or durable receipts."
+    }
+  },
+  "readinessAmendment": {
+    "id": "PRODUCT-RUNTIME-READINESS-CLOSURE-2026-12-09",
+    "basisCommit": "36045de69b93d4649bf84e8acf35310cf7bf3ab7",
+    "findingsClosed": [
+      "Explicit profile/preparation entry after deletion and next-run transition",
+      "Original begin preparation fingerprint context on replay",
+      "User world pause separate from Job lifecycle and foreground/native suspend triggers",
+      "Nullable already_resumed view after access closure",
+      "Exact player-name format registration under authoritative Electron ICU78.2",
+      "Closed trusted native-state update and monotonic revision for foreground resume eligibility"
+    ],
+    "schemaVersionMeaning": "Unshipped v1 design amended before product implementation; this is not an in-place migration of released user saves.",
+    "previousStrictVerification": {
       "version": "8.20.0",
       "node": "24.23.0",
       "strict": true,
@@ -4947,22 +6268,146 @@
         }
       ]
     },
-    "nativeBuiltinSubset": {
-      "standaloneNodeChecks": 13,
-      "electronEmbeddedChecks": 14,
-      "passed": 27,
-      "sqliteVersion": "3.54.1",
-      "scope": "temporary fixture schema and exact native API/backup compatibility; separate final DDL results below",
-      "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a"
+    "status": "closed_design_with_targeted_validation",
+    "actualProductRuns": 0,
+    "targetOsRuns": 0,
+    "profileCreationRule": "Fresh storage initializes database/installed preferences/recovery control with profile0/preparation0/world0. Only explicit preparation.open can atomically create profile1+preparation1 from original nullable metadata context. No hello/getView/freshCreate/profile.delete fallback creates a profile.",
+    "previousNativeSelectedElectron": {
+      "report": {
+        "schema": "isolated-runtime-capability-probe/1",
+        "observedAtUtc": "2026-12-08T15:10:02.437Z",
+        "scope": "native module/API/SQLite temporary-file and selected DDL memory compatibility only",
+        "host": {
+          "platform": "linux",
+          "arch": "x64"
+        },
+        "mode": "electron_run_as_node",
+        "versions": {
+          "node": "24.23.0",
+          "acorn": "8.19.0",
+          "ada": "4.0.0",
+          "amaro": "1.1.11",
+          "ares": "1.34.9",
+          "brotli": "1.2.0",
+          "cldr": "48.0",
+          "icu": "78.2",
+          "llhttp": "9.4.4",
+          "merve": "1.2.2",
+          "modules": "150",
+          "napi": "10",
+          "nbytes": "0.1.4",
+          "ncrypto": "0.0.1",
+          "nghttp2": "1.71.0",
+          "nghttp3": "",
+          "ngtcp2": "",
+          "openssl": "0.0.0",
+          "simdjson": "5.1.1",
+          "simdutf": "7.7.0",
+          "sqlite": "3.54.1",
+          "tz": "2026e",
+          "undici": "7.30.2",
+          "unicode": "17.0",
+          "uv": "1.52.1",
+          "uvwasi": "0.0.23",
+          "v8": "15.6.75.95-electron.3a67486a9f260d90",
+          "zlib": "1.3.2.1-motley",
+          "zstd": "1.6.0",
+          "electron": "45.6.1",
+          "chrome": "156.0.8078.129"
+        },
+        "expected": {
+          "electron": "45.6.1",
+          "node": "24.23.0",
+          "sqlite": "3.54.1"
+        },
+        "checks": [
+          "exact_node_version",
+          "exact_electron_version",
+          "DatabaseSync_export",
+          "online_backup_export",
+          "exact_sqlite_version",
+          "delete_journal",
+          "extra_synchronous",
+          "foreign_keys_enabled",
+          "int64_bigint_bind_and_read_exact",
+          "FK_failure_rollback",
+          "strict_tables_and_atomic_commit",
+          "backup_integrity",
+          "backup_readonly_reopen_exact",
+          "backup_foreign_key_integrity"
+        ],
+        "productBootstrapRuns": 0,
+        "browserWindowsCreated": 0,
+        "productFilesWritten": 0,
+        "releaseAcceptanceClaimed": false,
+        "sqlite": {
+          "version": "3.54.1",
+          "sourceId": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76"
+        },
+        "logicalDigest": "0938f144b38a2256d63868cdde2df49b750195f0efc3884c45f024c788df73c5",
+        "productDdl": {
+          "scope": "exact selected product DDL in fresh memory database only",
+          "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+          "ddlBytes": 133701,
+          "checks": [
+            "selected_DDL_executes",
+            "selected_DDL_foreign_keys_enabled",
+            "selected_DDL_foreign_key_check_clean",
+            "selected_DDL_integrity_check_clean",
+            "selected_DDL_application_id",
+            "selected_DDL_user_version"
+          ],
+          "callerHeaderSetup": {
+            "applicationId": 1398163249,
+            "userVersion": 1,
+            "enclosingTransaction": "BEGIN IMMEDIATE / COMMIT",
+            "source": "selected DDL fresh-create caller contract"
+          },
+          "applicationId": 1398163249,
+          "userVersion": 1,
+          "schemaCounts": {
+            "table": 59,
+            "index": 18,
+            "trigger": 222,
+            "view": 2
+          },
+          "schemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+          "passedChecks": 6,
+          "applicationRowsInserted": 0,
+          "productDatabaseFilesCreated": 0,
+          "excludedClaims": [
+            "application FK behavior with populated rows",
+            "domain/precommit authority",
+            "product engine",
+            "filesystem crash/recovery",
+            "Windows/macOS packaged execution"
+          ]
+        },
+        "status": "passed",
+        "probeTemporaryFilesRemoved": true,
+        "passedChecks": 14,
+        "totalPassedChecks": 20,
+        "excludedClaims": [
+          "Electron utilityProcess bootstrap",
+          "Windows/macOS packaged application",
+          "product storage runtime/recovery behavior",
+          "power-loss durability",
+          "renderer IPC",
+          "signed distribution"
+        ]
+      },
+      "observedAtAsiaSeoul": "2026-12-09T00:10:02.437000+09:00",
+      "stdoutSha256": "d58e654e0d7aa1d8a8b0cf2e28f925824b237d5a7405fb60fd67a85d26c4dd19",
+      "stderrSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scriptPath": "experiments/product-runtime-compatibility-probe.mjs",
+      "scriptSha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a",
+      "probeBinarySha256": "22c9a270398df8c10980cf5607c41f3f6fccb52d943cd29b3f415c7535681d09",
+      "officialSourceArchiveSha256": "c0970f342bf3d1483195437015f1bb0d319478f6c3d210d538ed21e4222f6a3c",
+      "binaryHashMeaning": "SHA256 of the exact extracted executable used; officialSourceArchiveSha256 separately pins the downloaded official archive",
+      "ddlPath": "docs/product-design/product-storage-v1.sql",
+      "ddlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5"
     },
-    "manifestStaticChecks": {
-      "passed": 12,
-      "scope": "exact version/integrity/lock/hash/limits/no acceptance overclaim; latest command count18 checked separately"
-    },
-    "gameplayPurposeCountUnchanged": 26,
-    "engineMethods": 5,
-    "desktopMethods": 13,
-    "nativeProductDdl": {
+    "previousNativeProductDdl": {
       "status": "passed",
       "passed": 6,
       "total": 6,
@@ -4979,7 +6424,7 @@
       "productEngineExecution": false,
       "sourceReportRef": "#/nativeCompatibilityEvidence/selected-electron/report/productDdl"
     },
-    "finalCrossContractChecks": {
+    "previousCrossContractChecks": {
       "passed": 13,
       "total": 13,
       "checks": [
@@ -4999,6 +6444,46 @@
       ],
       "scope": "final owned evidence pins and exact cross-file paths/schema targets only; no engine execution",
       "sourceFormattingUpdateRef": "#/nativeCompatibilityEvidence/ddlSourceFormattingUpdate"
-    }
+    },
+    "dependencyPins": [
+      {
+        "path": "docs/research-data/product-command-and-view-contract-v1-2026-12-08.json",
+        "sha256": "561e4fe7e442e1846aafcb3d49cdcb47d424f419e056be5fc8bec613c968bfb7"
+      },
+      {
+        "path": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+        "sha256": "21ed19fbbe120d526637612c6e4ceba078dd0124599100e526595b27fd6f34d0"
+      },
+      {
+        "path": "docs/product-design/product-storage-v1.sql",
+        "sha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54"
+      },
+      {
+        "path": "docs/product-design/runtime-manifest-v1.json",
+        "sha256": "210f9d8eced6bd9677ed14b2ec06613929db93add2b9d58ea37e7e9f11764c9a"
+      },
+      {
+        "path": "experiments/product-runtime-compatibility-probe.mjs",
+        "sha256": "c9134c5dc671d827468a888af49e744c1d8c7d6a9a4cef3691795b45a1a3014a"
+      }
+    ],
+    "nativeDdlUpdate": {
+      "reason": "Readiness schema changes retain original begin preparation context, installation-unique nullable metadata receipt keys and immutable receipt replay; explicit preparation is the only profile creator. Rechecked the final selected DDL once with the unchanged native probe.",
+      "previousDdlSha256": "a118f4ae391262e4356460f66c1f02f497623ae5eaf4b482d996a662cd1e6ee5",
+      "currentDdlSha256": "642ccec941b71bd3c37a340e9e476f2850ceb013875521a629958e87f801be54",
+      "previousSchemaShapeSha256": "2e5986b5a9970885a8e617f741ba7951b768b6369013d73616e0074d8042c229",
+      "currentSchemaShapeSha256": "efdd0a4bf873bb0128070bf260a8503c813093e08820b1d0f01d0652fec0c7cd",
+      "probeScriptChanged": false,
+      "runtimeManifestChanged": false,
+      "standaloneNodeReexecuted": false,
+      "nativeRecheckCount": 1,
+      "nativeCoreChecks": 14,
+      "nativeDdlChecks": 6,
+      "scope": "Isolated exact selected native API and empty-memory DDL compatibility only; no product/GUI/OS package acceptance."
+    },
+    "internalLifecycleCount": 7,
+    "publicCommandCount": 20,
+    "validationScope": "Strict4-schema compilation and22 numeric +14 readiness DTO +2 invisible-name +4 native-ingress shape fixtures; native14 APIs +6 empty-memory final DDL checks. Execution gate scheduling/actual foreground events/product engine/OS packages remain unexecuted acceptance.",
+    "nativeStateOrderingNotExecuted": true
   }
 }

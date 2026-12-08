@@ -1,7 +1,11 @@
 # 현행 통합 데이터 명세 (Data Specification) — 기준선 초안
 
+<!-- PRODUCT-DESIGN-READINESS-2026-12-09 -->
+> **현재 구현 인계 기준: PRODUCT-DESIGN-READINESS-2026-12-09.** 2026-12-08 완료 판정의 실제 사용 흐름 누락 6건을 재검토하여 보완했다. [재검토서301](301-product-design-readiness-review.md)와 [현재 검토·검증 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)를 우선한다. 이전 기술 완료 장부는 commit `36045de`의 이력이다. 모든 조사·연구·실기 검증·출시 설정까지 끝났다는 포괄적 완료 주장은 채택하지 않는다. 기존 U21/S3 범위와 공개 출시 보류를 유지한다.
+<!-- /PRODUCT-DESIGN-READINESS-2026-12-09 -->
+
 <!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
-> **현재 제품 기술 설계: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
+> **2026-12-08 제품 기술 설계 이력: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 현재 보완은 위 재검토 기준을 따른다. 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
 <!-- /PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
 
 <!-- DESIGN-COMPLETION-2026-12-08 -->
@@ -739,3 +743,13 @@ MF01~12의 현재 필수 입력은 완료 장부의 mandatoryFieldClosure에서 
 Request의 intent/control 분류를 구별하여26목적 payload와 원래 Job 제어를 각각 검증한다. accepted Job·P6 다음 proposal·이미 관측한 실패 근거·부분 결과를 같은 상태로 복원한다. profile 최초 생존 자격의 제품 저장 키는 기존750mL 빈 병 준비 구매 자격과 정확히 연결하며 새 권리·무료 지급을 만들지 않는다.
 
 제품용 `sg-save-v1`과 이전 `core-save-v0.2`/연구 투영은 호환으로 취급하지 않는다. exact package·schema·contract hash가 다르면 원본을 보존하고 중단한다. 검증된 백업2개, 종료/지급/삭제의 최소 복구 제한, 명시 회차 삭제와 profile 삭제, 실제 중단/손상 복구 순서는 제품 계약에 작성했다. SQL 감사의 통과는 실제 엔진의 모든 commit·전체56일·OS 전원 손실 인수를 뜻하지 않는다.
+
+## 15. 원래 메타 문맥·준비 세션·플레이어 이름의 결속 (2026-12-09)
+
+[현재 검토 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)와 [저장 계약](research-data/product-storage-and-recovery-contract-v1-2026-12-08.json)을 §14의 현재 보완으로 적용한다. 논리33객체/289필드와 기존 게임 원천의 유한 수량은 유지한다.
+
+설치 전체의 요청 식별자를 메타 receipt의 기본키로 사용한다. 원래 profile epoch는 설치 작업에 한해 null일 수 있으며, run.begin은 실제 epoch와 원래 준비 binding hash를 반드시 보존한다. 프로필 삭제 후에도 이 최소 비교 문맥으로 동일 본문과 변경 본문을 구별한다. 복구 메타 기록도 같은 값과 조건을 보존하고 seed·자격 본문·이전 화면을 저장하지 않는다.
+
+프로필별 미소비 preparation_session은 최대1개다. 준비 열기/프로필 생성/receipt는 원자적으로 처리하고, accepted_run_id가 있는 소비 세션은 재사용하지 않는다. 편집 이름은 preparation.playerName의 정확 값으로 요청 지문·초기 manifest·P의 authored_name·ownName에 연결한다. 원래 불변 게임 자료는 수정하지 않으며, 허용된 준비 override로 기록한다. 다른 인물의 미확인 이름·지식·관계·능력·원천 수량에는 영향을 주지 않는다.
+
+명시 이름 규칙은 기존 후보인 앞뒤 공백 정리·NFC·1–24 grapheme clusters·제어문자 거부를 선택한다. UI가 정규화 결과를 보여 주고 제출하며 신뢰 계층은 재변환 없이 검증한다. 권위 grapheme 기준은 선정 Electron 내장 Node/ICU의 Intl.Segmenter다. 단순 UTF-16 길이나 code point 수를 grapheme 수로 대신하지 않는다.

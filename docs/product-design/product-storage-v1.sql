@@ -2,7 +2,8 @@
 -- designArtifact=true; productRuntimeImplemented=false; U21 remains frozen.
 -- This is the selected physical storage DESIGN, exercised only by an isolated audit.
 -- Fresh-create only. The caller starts BEGIN IMMEDIATE, executes this DDL, inserts
--- validated storage_meta + migration_receipt + initial profile, then COMMITs.
+-- validated storage_meta + migration_receipt + installation settings, then COMMITs.
+-- Only explicit preparation.open creates the first/later profile and preparation.
 -- Do not execute on an existing or unidentified file. No IF NOT EXISTS / REPLACE.
 -- Connection admission: foreign_keys=ON, journal_mode=DELETE, synchronous=EXTRA,
 -- busy_timeout=5000, secure_delete=ON, trusted_schema=OFF; verify returned values.
@@ -68,10 +69,11 @@ CREATE TABLE deletion_operation (
 
 -- Installation-scoped request lookup survives target/profile deletion and epoch replacement. Rejected start has no Run FK/dummy run; no private world data or authority by token possession.
 CREATE TABLE meta_operation_receipt (
-  profile_epoch TEXT NOT NULL,
+  profile_epoch TEXT,
   request_id TEXT NOT NULL,
-  operation TEXT NOT NULL CHECK(operation IN ('run.begin','settings.update','run.resume','run.save','run.abandon','run.closeReview','run.delete','profile.delete','backup.restore','support.export')),
+  operation TEXT NOT NULL CHECK(operation IN ('preparation.open','world.control','run.begin','settings.update','run.resume','run.save','run.abandon','run.closeReview','run.delete','profile.delete','backup.restore','support.export')),
   fingerprint TEXT NOT NULL CHECK(length(fingerprint)=64 AND fingerprint NOT GLOB '*[^0-9a-f]*'),
+  begin_preparation_binding_hash TEXT CHECK(length(begin_preparation_binding_hash)=64 AND begin_preparation_binding_hash NOT GLOB '*[^0-9a-f]*'),
   target_kind TEXT NOT NULL CHECK(target_kind IN ('installation','profile','run','backup')),
   target_id TEXT NOT NULL,
   created_run_id TEXT,
@@ -79,9 +81,15 @@ CREATE TABLE meta_operation_receipt (
   status TEXT NOT NULL CHECK(status IN ('pending','committed','rejected','cleanup_pending')),
   result_json TEXT NOT NULL CHECK(json_valid(result_json) AND json_type(result_json) = 'object'),
   storage_tx_seq INTEGER NOT NULL CHECK(storage_tx_seq BETWEEN 0 AND 9223372036854775807),
-  PRIMARY KEY(profile_epoch,request_id),
-  UNIQUE(request_id)
+  PRIMARY KEY(request_id),
+  CHECK(profile_epoch IS NOT NULL OR operation IN ('preparation.open','settings.update','support.export')),
+  CHECK((operation='run.begin' AND begin_preparation_binding_hash IS NOT NULL) OR (operation!='run.begin' AND begin_preparation_binding_hash IS NULL))
 ) STRICT;
+CREATE TRIGGER meta_request_context_immutable BEFORE UPDATE ON meta_operation_receipt
+WHEN OLD.request_id IS NOT NEW.request_id OR OLD.profile_epoch IS NOT NEW.profile_epoch
+  OR OLD.operation IS NOT NEW.operation OR OLD.fingerprint IS NOT NEW.fingerprint
+  OR OLD.begin_preparation_binding_hash IS NOT NEW.begin_preparation_binding_hash
+BEGIN SELECT RAISE(ABORT,'original metadata request context is immutable'); END;
 
 -- Minimal run identity survives explicit run-content deletion; it cannot authorize a new run or revive terminal.
 CREATE TABLE run_identity (
@@ -113,6 +121,7 @@ CREATE TABLE preparation_session (
   FOREIGN KEY(profile_id,accepted_run_id) REFERENCES run_identity(profile_id,run_id) ON DELETE NO ACTION DEFERRABLE INITIALLY DEFERRED,
   UNIQUE(accepted_run_id)
 ) STRICT;
+CREATE UNIQUE INDEX one_unconsumed_preparation_per_profile ON preparation_session(profile_id) WHERE accepted_run_id IS NULL;
 
 -- Minimal actual terminal + bounded entitlement evidence persists with profile, independent of run-private/debrief rows.
 CREATE TABLE terminal_record (
@@ -693,6 +702,9 @@ CREATE TABLE job (
   CHECK(json_extract(intent_json,'$.actionId')=action_ref AND json_extract(intent_json,'$.actionVersion')=action_version)
 ) STRICT;
 CREATE INDEX jobs_due ON job(run_id,status,next_due_minute,accepted_seq);
+CREATE TRIGGER job_acceptance_sequence_immutable BEFORE UPDATE OF accepted_seq ON job
+WHEN NEW.accepted_seq!=OLD.accepted_seq
+BEGIN SELECT RAISE(ABORT,'accepted gameplay sequence is immutable'); END;
 
 -- Every owner and joint participant occupies exactly one foreground slot. Late contact join pays only actual remaining interval.
 CREATE TABLE job_participant (

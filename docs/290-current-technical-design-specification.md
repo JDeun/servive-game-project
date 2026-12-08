@@ -1,7 +1,11 @@
 # 현행 통합 기술 설계서 (TDD) — 구현 기준선 초안
 
+<!-- PRODUCT-DESIGN-READINESS-2026-12-09 -->
+> **현재 구현 인계 기준: PRODUCT-DESIGN-READINESS-2026-12-09.** 2026-12-08 완료 판정의 실제 사용 흐름 누락 6건을 재검토하여 보완했다. [재검토서301](301-product-design-readiness-review.md)와 [현재 검토·검증 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)를 우선한다. 이전 기술 완료 장부는 commit `36045de`의 이력이다. 모든 조사·연구·실기 검증·출시 설정까지 끝났다는 포괄적 완료 주장은 채택하지 않는다. 기존 U21/S3 범위와 공개 출시 보류를 유지한다.
+<!-- /PRODUCT-DESIGN-READINESS-2026-12-09 -->
+
 <!-- PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
-> **현재 제품 기술 설계: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
+> **2026-12-08 제품 기술 설계 이력: PRODUCT-TECH-DESIGN-V1-2026-12-08.** 현재 보완은 위 재검토 기준을 따른다. 첫 출시 게임·콘텐츠의 선정본 `58afbb8`을 유지하고, 제품 DDL·저장/복구·입출력·실행 판본·패키징·제작 및 비용 조건의 세부 결정을 완료했다. [통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)와 [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)가 현재 기술 선택을 소유한다. 이전 절의 물리 DB/드라이버/OS/출시명 미정은 당시 기록이다. 실제 제품 구현·S3 자산·양 OS 인수·공개 판매는 완료되지 않았고 **기존 U21 동결을 유지한다.**
 <!-- /PRODUCT-TECH-DESIGN-V1-2026-12-08 -->
 
 <!-- DESIGN-COMPLETION-2026-12-08 -->
@@ -757,3 +761,15 @@ Electron **45.6.1** / 내장 Node **24.23.0** / SQLite **3.54.1**, React19.3.1·
 첫 지원 설계는 Windows11 x64와 Apple Silicon macOS다. 정확 최소 OS·현재 보안 patch floor·SDK·Xcode·MSIX/DMG 산출명은 runtime manifest/contract가 소유한다. Windows ARM·Intel Mac·Linux 제품·모바일·브라우저 배포는 현재 지원하지 않는다. Windows는 Store 관리 업데이트, macOS는 앱 종료 후 전체 DMG 교체를 선택하고 stable data root 및 저장 판본 검사를 유지한다.
 
 래스터92개를 전량 동시에 해제된 픽셀로 유지하면67,664,896bytes로64MiB를 초과한다. 현재/전환 장면과 보이는 자산만 적재하고 실제 활성/전환 목표32MiB, 논리 cache hard cap64MiB를 구분한다. 실제 Chromium/GPU 복사본·전체 RAM은 별도 측정 대상이다. 기존8GiB RAM/논리 CPU4/1280×720/여유2GiB의 시험 환경 및 receipt/긴 턴/시작/지도·RSS 목표와 표본 정의를 런타임 계약에 고정한다. 측정 전 최소 하드웨어 보장으로 쓰지 않는다.
+
+## 37. 재전송·준비 수명·세계 정지·접수 순서 보완 (2026-12-09)
+
+[현재 검토 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)와 [재검토서301](301-product-design-readiness-review.md)를 §36의 세부 보완으로 적용한다. 이전 기술 장부의 현재 pin은 commit36045de 당시를 뜻한다.
+
+beginRun은 설치 범위 requestId를 먼저 찾고, 원래 profile epoch와 begin 준비 binding hash로 같은 공개 입력을 비교한다. 프로필/준비 세션을 삭제한 뒤에도 최소 결과를 재조회할 수 있으며 과거 화면·권한을 되살리지 않는다. 메타 요청은 작업 직전의 profile epoch 또는 null을 그대로 보존한다. 요청 성공 후 새 프로필을 만들었다고 원래 null 문맥을 바꾸지 않는다.
+
+preparation.open은 E의 명시 새 준비 또는 W 명시 종료 이후에 열린 준비 하나를 재사용하거나 생성한다. 활성 회차·열린 W·미완료 삭제 정리가 있으면 해당 절차를 먼저 이행한다. profile0에서 명시 요청으로 새 epoch를 만들 수 있고, getView/hello는 프로필·seed·준비 세션을 만들지 않는다. 실제 인물·물체·게임 시계는 beginRun 성공에서만 생성한다.
+
+world.control은 게임 Job pause와 구별되는 세계 실행 gate다. 명시 쉬기·설정 진입·창 비활성/최소화·OS suspend 등에서 다음 확정 P7 경계에 멈추며 현재 Job·예약·참여·실제 비용·난수 기회를 보존한다. 공유 갈등도 세계를 정지할 수 있지만 취소하거나 새 기회로 바꾸지 않는다. 활성화/복귀/재접속 후 자동 시간 보충·재개를 하지 않는다. 현재 실행 판본의 pause revision을 확인한 명시 재개만 허용한다. 초기 P.confirm의 명시 시작은 새 회차의 실행 허가이지만, 그 뒤 발생한 pause latch를 덮어쓰지 않는다. 실행 허가가 있어도 명시 P 행동/계획 범위가 없으면 시간은 흐르지 않는다.
+
+일반 동일 P0 접수 배치의 신규 동점은 이미 작성된 actorUniverse 순서를 명시적으로 적용하도록 이번에 선택했다. 과거 H의 player-first 비교를 제품 규칙으로 묵시 승격한 것이 아니다. 고정 순서의 첫 actor가 동점에서 앞서는 성질을 숨기지 않으며 공정한 분배를 보장한다고 주장하지 않는다. 이미 접수된 seq는 보존하고, 실제 새 Job만 next_accept_seq를 증가시킨다. 조회·거절·중복·Job 제어는 새 접수 기회를 만들지 않는다.
