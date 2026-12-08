@@ -1407,3 +1407,9 @@ OSM 기본 원천 사용자 결정(220 §9) 유지. 221의 기존 서울시청 �
 [292 §24](292-current-design-system.md#24-제작-도구원본출력비용권리-및-검수-선정)·[제작 도구/비용 장부](research-data/current-asset-toolchain-budget-selection-v0.1-2026-12-08.json)에서 묶음3을 제작 선정안 수준으로 정렬. 기존 7 raster + 3 SVG master/61+4 PNG, 11 조건부 음향 역할을 유지하고 위생 2개 제외를 자원 산술에도 적용. 출시 확장19 exact에 6 신규+7 필요시 symbol(67~74 PNG, 소형 조건부4까지 최대78; 출시 전체 아님). GIMP/Inkscape/Audacity/Noto 후보와 Csound 합성·FFmpeg 계측 추가 권고, 신규 유료 지출0원 상한 권고/계정 비용 확인 전 실행 금지·21/24 raster 요청 한도, 기본 제작 29.85~63.5시간 H. 295 G01~12/297/292 V 책임 유지. 16/16 정적 검산, 실제 생성/권리/구매/설치/실행/사람 검증0. 실제 S3/사용자 승인, U21 유지.
 
 다음 **묶음4**: 290/291/45/287의 기존 기술 후보·실험을 중복하지 않고 JS 도메인 권위 재사용 및 desktop packaging vs 2D 엔진, 단일 clock/replay/저장 원자성·OSM·한글·오프라인·양 OS·테스트/빌드/최소 환경과 라이선스/비용을 비교하여 실제 제품 스택 선정안으로 수렴. LLM은 별도 조건부. #15/#14/#12 및 #2 유지. 묶음5 배포·운영, 6 명시 승인/동결/실제 인수는 별도.
+
+## 40. 제품 엔진·기술 스택 선정 수렴
+
+[290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정)·[291 §7](291-current-data-specification.md#7-물리-저장-기술-선정과-패키지-경계)·[선정 장부](research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json). 기존 JS ESM legacy oracle/점진 TS, Electron + React/CSS·Vite renderer·Forge, main IPC/utility 단일 권위 + SQLite single writer, Leaflet/오프라인 GeoJSON·실제 OSM 전처리, PNG/SVG/TTF·PCM16 후보, Node/Playwright/GitHub Actions. Tauri/Godot/MapLibre 대안은 실제 병목/지원 필요 시만. `node:sqlite` release candidate/embedded Node 실제 확인, 양 OS Windows11 x64/macOS arm64 검증 우선 및 추가 arch/최소 OS 조건부. 8GiB/4논리코어/1280×720 및 latency/RSS 등 H 검증 목표이지 최소사양이나 benchmark 아님. 선택적 llama.cpp 별도. 120/290/291 정본 및 61+4 PNG 정정·기존 B/T/X/V 유지. 24/24 정적 검산, 설치/실행/DDL/배포/실측 없음. U21 유지.
+
+다음 묶음5: 실제 첫 출시 배포 경로·가격/단품 판매·Windows/macOS 서명/스토어/세금·지원 및 최소 현금 지출, actual 승인 asset/OSM·글꼴·음향·코드 고지와 버전/백업/갱신/운영을 정렬. 묶음6 사용자 명시 승인·동결·인수 분리.

@@ -625,3 +625,7 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 | [canonical](research-data/canonical-world-interface-contract-v0.1-2026-12-02.json) | `b9bef684a7db906fa608d12571d5a4ae4d040837` |
 
 총 22/22 정적 교차 검사 통과. 49 고유 경로/blob pin의 기준 tree 일치 확인은 메타데이터 검사이며 실제 모든 종속 파일 바이트 재해시가 아니다. 2.54MB v0.3 부모 원문을 이번에 다시 materialize하지 않았으므로 443 값의 부모 원문 직접 재검증이 아니라 U225/U231/U232의 실제 typed ID·정의 내부 식별자·pointer·처분 정합성 대조다. 과거 U232의 95개 성공과 이번 검사를 합산하지 않는다. 원본 JSON/SQLite/제품 코드/테스트/CI 수정0. 논리 데이터 명세 진입점 작성이 실제 지원·스키마 freeze 또는 제품 개발 승인이 아니다.
+
+## 7. 물리 저장 기술 선정과 패키지 경계
+
+[290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정) 및 [기술 선정 장부](research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json). SQLite 단일 로컬 DB, utility process의 single writer 및 `node:sqlite` adapter 우선 검증을 H 선정. 기존 33객체/289필드와 120의 14권위 객체, MF01~14 및 최신 §6의 지원/위생 제외 원래 지위를 유지. run binding·snapshot/pending events·receipt/commit journal·terminal/debrief·최소 profile claims는 같은 DB의 논리 영역, 소유·수량·시계/멱등 경계는 기존 계약. immutable 정적 catalogue/region/asset manifest는 승인된 판본/hash를 읽기 전용 결속. actual schema/DDL/DB fixture·실제 지리 패키지·권리/마이그레이션·디스크/양 OS 검증 없음. 기존 U232의 SQL 연구 투영을 그대로 제품 DDL로 채택하지 않는다. `core-save-v0.2` 명시 분리, exact binding·backup/restore 및 실패 원본 보존; 실제 승인/U21 유지.

@@ -1,0 +1,572 @@
+{
+  "schemaVersion": "0.1",
+  "basisCommit": "70a761e82eeb2eb9395066cc2266cd115f485e56",
+  "status": "H_product_stack_selection_pending_approval_and_runtime_validation",
+  "approved": false,
+  "implementationAuthorized": false,
+  "U21": true,
+  "S3Authorized": false,
+  "sourcePins": [
+    {
+      "path": "docs/290-current-technical-design-specification.md",
+      "blob": "5bf22bc4c90b12dc7ed19363dc3489ed7e3cb6a4"
+    },
+    {
+      "path": "docs/291-current-data-specification.md",
+      "blob": "7677527d6dce2433c5f078d006779ff7c63d87dd"
+    },
+    {
+      "path": "docs/300-first-release-scope-selection-proposal.md",
+      "blob": "103acac9698f4c47eb6b571fd916a6855277648c"
+    },
+    {
+      "path": "docs/00-current-project-baseline.md",
+      "blob": "6ba3739aa1c69ffae24003ac1f51f487423be760"
+    },
+    {
+      "path": "docs/292-current-design-system.md",
+      "blob": "59298f13e08c2d411b01005e202be50efcb06140"
+    },
+    {
+      "path": "package.json",
+      "blob": "e8c7c824eb00bf30f7f1e34dd7c2c7cc140dc084"
+    },
+    {
+      "path": "src/simulation/core.mjs",
+      "blob": "ef0b09239ff53f98191ae87ab2f31bc7cb4b79c0"
+    },
+    {
+      "path": "src/simulation/contracts.mjs",
+      "blob": "fb0d2c530f9e9d278d25d14ee23e205a0bd3ec5a"
+    },
+    {
+      "path": "src/simulation/termination.mjs",
+      "blob": "b54abaac4d6d89bc0b9f82810fd794fb2be72a90"
+    },
+    {
+      "path": "prototype/app.mjs",
+      "blob": "e4f23ba5813730e234dbc4b07a04ae12df92eda6"
+    },
+    {
+      "path": "prototype/server.mjs",
+      "blob": "de3982d97d0a60a8b8be66ccee2c45137bd9bf46"
+    },
+    {
+      "path": ".github/workflows/prototype-checks.yml",
+      "blob": "c965e9ad88299b1ae0638c342edd6ff780a3e6e3"
+    },
+    {
+      "path": "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json",
+      "blob": "b9bef684a7db906fa608d12571d5a4ae4d040837"
+    },
+    {
+      "path": "docs/research-data/current-asset-toolchain-budget-selection-v0.1-2026-12-08.json",
+      "blob": "3df3819452d34434887239d5d69725923a7e3a40"
+    },
+    {
+      "path": "docs/45-first-scope-platform-and-production-study.md",
+      "blob": "93e2b3137cd0638d354047bf50c51b813e2c6802"
+    },
+    {
+      "path": "docs/274-r10-map-representation-scope.md",
+      "blob": "05460c9b33e34a1782bce2973416656214f285f7"
+    },
+    {
+      "path": "docs/287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md",
+      "blob": "9430e1448e33c8f86984145f9984aecab7bc755b"
+    },
+    {
+      "path": "docs/92-deterministic-world-generation-and-run-persistence-survey.md",
+      "blob": "53a56998400e4f1104ea2a708f24b8a07e1548be"
+    },
+    {
+      "path": "docs/225-selected-static-catalogue-load-and-schema-audit-study.md",
+      "blob": "9a3aad8984bb464035180f866339d692350c6078"
+    }
+  ],
+  "webSources": [
+    {
+      "id": "ELECTRON-PROCESS",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/process-model",
+      "evidence": "main/renderer/utility process and contextBridge",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "ELECTRON-SECURITY",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/security",
+      "evidence": "sandbox, CSP, trusted content and IPC",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "ELECTRON-ESM",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/esm",
+      "evidence": "ESM context-specific restrictions",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "ELECTRON-SUPPORT",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/electron-timelines",
+      "evidence": "latest three stable major releases supported; version pin at implementation",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "TAURI",
+      "url": "https://v2.tauri.app/concept/architecture/",
+      "evidence": "Rust and system WebView",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "GODOT",
+      "url": "https://docs.godotengine.org/en/stable/getting_started/step_by_step/scripting_languages.html",
+      "evidence": "official GDScript/C#/C/C++",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "REACT",
+      "url": "https://react.dev/learn",
+      "evidence": "component model",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "SQLITE-NODE",
+      "url": "https://nodejs.org/docs/latest-v24.x/api/sqlite.html",
+      "evidence": "DatabaseSync; 24.15+ release candidate, no tested Electron embedding",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "SQLITE-ATOMIC",
+      "url": "https://www.sqlite.org/atomiccommit.html",
+      "evidence": "rollback journal and filesystem assumptions",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "LEAFLET",
+      "url": "https://leafletjs.com/reference.html",
+      "evidence": "stable 1.9.4 linked, main ref 2.0 beta; local GeoJSON Canvas/SVG",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "MAPLIBRE",
+      "url": "https://maplibre.org/maplibre-gl-js/docs/API/classes/GeoJSONSource/",
+      "evidence": "optional scale-based alternative",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "FORGE",
+      "url": "https://www.electronforge.io/",
+      "evidence": "packaging and makers",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "FORGE-VITE",
+      "url": "https://www.electronforge.io/config/plugins/vite",
+      "evidence": "Forge Vite plugin experimental; prefer standalone Vite renderer build",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "PLAYWRIGHT",
+      "url": "https://playwright.dev/docs/api/class-electron",
+      "evidence": "Electron automation experimental",
+      "observedDate": "2026-12-08"
+    },
+    {
+      "id": "SIGNING",
+      "url": "https://www.electronjs.org/docs/latest/tutorial/code-signing",
+      "evidence": "OS signing separate cost and acceptance",
+      "observedDate": "2026-12-08"
+    }
+  ],
+  "stack": [
+    {
+      "area": "desktop",
+      "choice": "Electron",
+      "boundary": "primary recommendation; Chromium+Node, supported stable pinned only at approved implementation",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "domain",
+      "choice": "existing ESM JS + incremental strict TypeScript",
+      "boundary": "do not mechanically port legacy; vNext implements selected 120/290 contracts, legacy oracle retained",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "ui",
+      "choice": "React + TypeScript + CSS design tokens",
+      "boundary": "10 screens/4 shared responsibilities, 63 components; no new global world state",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "build",
+      "choice": "npm lockfile + standalone Vite renderer + tsc for type checks and main/utility TS compilation",
+      "boundary": "sandbox preload CJS minimal; existing ESM legacy preserved; Forge Vite plugin not selected",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "persistence",
+      "choice": "SQLite, node:sqlite DatabaseSync behind storage adapter",
+      "boundary": "release candidate on Node24 documentation; actual embedded Node ABI/module probe required; maintained compatible SQLite binding only if probe fails",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "schema",
+      "choice": "strict TS discriminated unions + JSON Schema/explicit runtime validation",
+      "boundary": "reject unknown/invalid IPC/data; validate at authority; no ORM",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "map",
+      "choice": "Leaflet stable + local filtered GeoJSON",
+      "boundary": "Canvas/SVG, plain map; MapLibre GL JS conditional scale alternative; no online tiles",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "gis",
+      "choice": "existing Python offline OSM/GEOS/PROJ pipeline research",
+      "boundary": "actual #9 input and rights not obtained; no Python shipped in baseline",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "assets",
+      "choice": "PNG/SVG/TTF + local manifest",
+      "boundary": "offline; 61+4 first subset; no art source shipped",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "audio",
+      "choice": "HTMLAudioElement long tracks + Web Audio short cues",
+      "boundary": "PCM16 WAV first review/runtime candidate; compressed long loops only after seam/size/rights measurements; streaming not asserted",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "test",
+      "choice": "Node assert/legacy test runner + Playwright",
+      "boundary": "desktop Playwright experimental, use actual packaged smoke/device acceptance separately",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "package",
+      "choice": "Electron Forge + native OS-specific makers",
+      "boundary": "Windows x64 / macOS arm64 target; other arch conditional; maker/store/signing separate step5",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "ci",
+      "choice": "GitHub Actions",
+      "boundary": "keep research workflows; pin actions and dependency lock at implementation; Linux headless and Windows/macOS product matrix",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    },
+    {
+      "area": "llm",
+      "choice": "llama.cpp optional side process, no base bundle",
+      "boundary": "287 evaluation only; typed intent, no authority; model/rights/actual device benchmark pending",
+      "approved": false,
+      "installed": false,
+      "exactVersion": null
+    }
+  ],
+  "decision": {
+    "selected": "Electron + single Node domain authority + React renderer + SQLite",
+    "alternatives": [
+      {
+        "candidate": "Tauri",
+        "disposition": "defer; smaller distribution potential but Rust/system WebView or Node sidecar introduces split execution and OS variation; reconsider if measured Electron limits fail"
+      },
+      {
+        "candidate": "Godot",
+        "disposition": "defer; strong game scene/audio tooling but port/bridge of JS/domain and DOM UI; reconsider if real-time spatial needs become material"
+      },
+      {
+        "candidate": "plain web/PWA",
+        "disposition": "legacy prototype and test oracle only; browser storage and offline app packaging do not prove durable product save"
+      },
+      {
+        "candidate": "Unity/Unreal/full 3D",
+        "disposition": "not needed for selected fixed 2D, no new comparison required"
+      }
+    ],
+    "qualitativeNotBenchmark": true
+  },
+  "authority": {
+    "processes": [
+      {
+        "name": "renderer",
+        "responsibility": "React read-only actorView/receipts and local draft UI; no authoritative state/database/raw map/LLM authority"
+      },
+      {
+        "name": "preload/main",
+        "responsibility": "sandboxed CJS preload and allowlisted typed IPC; sender validation, CSP, deny arbitrary navigation/remote content/file/SQL APIs; main lifecycle and routing"
+      },
+      {
+        "name": "utility",
+        "responsibility": "one Node UtilityProcess owns RunFactory, WorldCoordinator, selected domain logic, PRNG, CommitJournal, request ledger and single SQLite writer; no UI-to-utility bypass"
+      }
+    ],
+    "boundaries": [
+      "No new HTTP API/server required for product.",
+      "Main single instance and one serialized command queue; authority owns exact typed request and guards.",
+      "Durable commit before acknowledgment/actorView; stale/retry returns existing result; crash reopens committed checkpoint/receipt; request ID + canonical payload fingerprint, no duplicate effects.",
+      "Wall clock/frame/input timing never advances game time; explicit current selected phases/partial outcomes. U236 no microscopic phases.",
+      "Canonical fixed integer quantities and deterministic order/seed domains; persist actual model intent/response if used, not rerun.",
+      "UI/renderer only authorized projection. Local single-player files accessible to owner; not an anti-cheat guarantee."
+    ]
+  },
+  "storage": {
+    "engine": "SQLite",
+    "bindingCandidate": "node:sqlite behind adapter",
+    "logicalDatabaseCount": 1,
+    "location": "app userData writable local directory (actual per-OS resolved path and backups to verify)",
+    "connectionOwner": "utility; single writer; app single-instance lock",
+    "initialPragmas": {
+      "journal_mode": "DELETE",
+      "synchronous": "FULL",
+      "foreign_keys": "ON"
+    },
+    "transaction": "BEGIN IMMEDIATE; validate and apply one coordinator commit and journal, receipt, snapshot/checkpoint and terminal/eligible approved profile claim if same logical transition; publish only after COMMIT",
+    "logicalGroups": [
+      "immutable run binding & schema/migration metadata",
+      "current authoritative run snapshot + pending events and request/receipt ledger",
+      "bounded commit journal/checkpoints",
+      "terminal session and public debrief source references",
+      "minimal profile/claim ledger keyed by run/terminal/policy; no run state copy",
+      "UI settings separate logical area; no authority"
+    ],
+    "notDDL": true,
+    "readOnlyCatalogueAndRegion": "versioned approved package outside writable DB, hash/manifest bound; no duplicate source of truth or runtime mutation of shipped original",
+    "backup": "SQLite online backup API or controlled closed DB copy; integrity and version verification; never copy live main file alone; retain old version on failure",
+    "legacy": "core-save-v0.2 retained, explicit new version, no implicit migration; preserve original on opt-in conversion",
+    "failure": "disk full, process crash before/after commit, duplicate request, invalid schema/hash, missing package, backup corruption and migration failure; do not advance memory or report success on rolled back unit",
+    "limits": "SQLite commit depends on OS/filesystem; no claim of physical power-loss proof; WAL only if measured concurrency demands; exact SQLite/Node versions and DDL unpinned"
+  },
+  "map": {
+    "renderer": "Leaflet stable; prefer SVG for small selectable vectors and Canvas for larger base layers after measurement",
+    "format": "authority-sanitized GeoJSON features by known map/material/observations, local CRS processing then WGS84 view coords",
+    "offline": true,
+    "liveGps": false,
+    "defaultOnlineTileServer": false,
+    "display": [
+      "known geography",
+      "stale observations",
+      "received reports",
+      "current authorized conditions",
+      "draft/accepted route separately"
+    ],
+    "routeAuthority": "domain graph and action cost; map visual renderer never computes real route or discovers hidden obstruction",
+    "fallback": "keyboard-accessible known places/routes list, text equivalent; MapLibre vector/PMTiles only if profile requires and same disclosure contract",
+    "blocker": "actual OSM object/rights/quality/region #9, no substitute source or real package generated"
+  },
+  "assets": {
+    "basePNG": 61,
+    "conditionalPNG": 4,
+    "allBaseRgbaBytes": 41237504,
+    "allWithConditionalRgbaBytes": 50318336,
+    "activeRgbaBytes": 15801344,
+    "transitionRgbaBytes": 24095744,
+    "careTransitionRgbaBytes": 24882176,
+    "rawCeilingBytes": {
+      "activeTransition": 33554432,
+      "all": 67108864
+    },
+    "audioPcm16PayloadBytes": 42366720,
+    "allFloat32AudioPayloadBytes": 84733440,
+    "notes": "raw single copies, not actual package/RAM; corrected old 63 -> 61; keep 5 voices; do not equate HTMLAudioElement with guaranteed 8 MiB decode buffer; actual no-gap loops, memory and fallback required; package only approved runtime closure"
+  },
+  "platform": {
+    "requiredOS": [
+      "Windows",
+      "macOS"
+    ],
+    "firstValidationTargets": [
+      {
+        "os": "Windows 11",
+        "arch": "x64"
+      },
+      {
+        "os": "macOS",
+        "arch": "arm64",
+        "version": "supported by selected Electron and OS security policy"
+      }
+    ],
+    "conditionalArch": [
+      "macOS x64 Intel",
+      "Windows arm64"
+    ],
+    "minimumOSVersion": null,
+    "minimumHardwareApproved": false,
+    "hypotheses": {
+      "ramGiB": 8,
+      "cpuLogicalCores": 4,
+      "contentViewport": [
+        1280,
+        720
+      ],
+      "gpu": "2D browser acceleration or software fallback",
+      "workingDiskFreeGiB": 2,
+      "idleProcessTreeRssMiB": 512,
+      "peakProcessTreeRssMiB": 1024,
+      "ordinaryActionP95ms": 150,
+      "extendedTurnP95ms": 2000,
+      "coldStartP95ms": 5000,
+      "mapPanZoomTargetFps": 30
+    },
+    "notes": "H initial test targets not published spec/observed metrics. 2 GiB working disk not measured final install. Measure process tree and GPU separately, native device tests. Exact OS/arch availability and sign/store next step."
+  },
+  "build": {
+    "lockfile": "npm package-lock + npm ci; pin runtime/build tools/actions at implementation; dependency and notice manifest + build SHA256; Electron supported latest stable range",
+    "renderer": "standalone Vite output local app protocol, no runtime dev server; no Forge Vite experimental plugin required",
+    "desktop": "tsc and minimal CJS preload; packaged utility entry path test including ASAR; read-only packaged sources; save files in userData",
+    "stages": [
+      "legacy npm test and browser prototype checks unchanged",
+      "headless deterministic regression and schema/IPC checks",
+      "Windows x64 and macOS arm64 native package smoke and fault injection",
+      "manual actual IME/scale/Narrator/VoiceOver/map/audio/packaged offline evaluation",
+      "signed store distribution acceptance separately step5"
+    ],
+    "update": "manual installer/store update candidate; no silent custom updater in initial scope; preserve prior saves and bound static package; preflight backup, incompatible saves explicit, no update during active transaction",
+    "productionRuntimeInstalled": false,
+    "actualBuild": false
+  },
+  "regression": [
+    {
+      "id": "X01",
+      "originalScope": "legacy 15 commands + prepare",
+      "owner": "legacy oracle / selected request parity",
+      "actualPassed": false
+    },
+    {
+      "id": "X02",
+      "originalScope": "hidden closure vs known closure",
+      "owner": "authority projection / renderer IPC",
+      "actualPassed": false
+    },
+    {
+      "id": "X03",
+      "originalScope": "death, deadline, same-minute closure",
+      "owner": "terminal transaction and clock",
+      "actualPassed": false
+    },
+    {
+      "id": "X04",
+      "originalScope": "batch acquire/consume/aid",
+      "owner": "inventory/receipt/atomic save",
+      "actualPassed": false
+    },
+    {
+      "id": "X05",
+      "originalScope": "source, nested content, repair",
+      "owner": "source/lot/validation",
+      "actualPassed": false
+    },
+    {
+      "id": "X06",
+      "originalScope": "retries and stale requests",
+      "owner": "request dedupe/crash recovery",
+      "actualPassed": false
+    },
+    {
+      "id": "X07",
+      "originalScope": "event scheduler and partition",
+      "owner": "deterministic scheduler",
+      "actualPassed": false
+    },
+    {
+      "id": "X08",
+      "originalScope": "actor/knowledge/contact",
+      "owner": "NPC projection/contact",
+      "actualPassed": false
+    },
+    {
+      "id": "X09",
+      "originalScope": "radio and grid",
+      "owner": "radio/grid",
+      "actualPassed": false
+    },
+    {
+      "id": "X10",
+      "originalScope": "manifest and LOD",
+      "owner": "region package and LOD",
+      "actualPassed": false
+    },
+    {
+      "id": "X11",
+      "originalScope": "economy and claims",
+      "owner": "finite economy and claims",
+      "actualPassed": false
+    },
+    {
+      "id": "X12",
+      "originalScope": "durable save/migration",
+      "owner": "durable storage/backup/migration",
+      "actualPassed": false
+    },
+    {
+      "id": "X13",
+      "originalScope": "optional LLM",
+      "owner": "optional local intent adapter",
+      "actualPassed": false
+    }
+  ],
+  "verification": {
+    "checks": {
+      "packageNoRuntimeDependencies": true,
+      "legacyModuleExports": true,
+      "legacyBrowserOwnsCore": true,
+      "legacyLocalStorage": true,
+      "legacyDevHttp": true,
+      "currentTestEntry": true,
+      "legacyCiNode22": true,
+      "legacyCiPlaywright": true,
+      "authority14": true,
+      "phases8": true,
+      "requestStatus9": true,
+      "legacy15": true,
+      "interface6": true,
+      "regression13": true,
+      "dataDictionary": true,
+      "oldSaveVersion": true,
+      "correctedAssetBase": true,
+      "correctedRgba": true,
+      "correctedActive": true,
+      "pixelCeiling": true,
+      "audioRoles": true,
+      "sourceNotApproved": true,
+      "mapSeparation": true,
+      "terminalIsolation": true
+    },
+    "checkCount": 24,
+    "scope": "executed source/JSON/arithmetical static checks only; no tests/run.mjs execution, dependency install, runtime/package build or device test"
+  },
+  "remaining": [
+    "exact supported Electron/Node/SQLite versions and packages/license notices",
+    "actual OSM source/rights and selected static package",
+    "actual core migration/IPC/SQLite DDL/benchmarks",
+    "Windows/macOS device and architecture coverage, final requirements",
+    "S3 media rights; next step5 store/signing/price/support/operating costs",
+    "existing B/T/X/V gates, user decision and U21 release"
+  ]
+}

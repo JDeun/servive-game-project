@@ -566,3 +566,60 @@ RunBinding/InitialManifest의 위기 이전 유한 source로 개인/가구/피�
 ## 30. 실제 선정 패키지와 거처 저장 입장 계약
 
 [300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정) 및 291 §6.7. 기존 46 정의 연결의 지원 수준과 actual 입장은 분리: 16 I/1 선택 준비/19 R 검토/10 조건부. 실제 최초 상태는 fixed region/history/seed/version + exact 지원 구성/실제 source·lot/인물·공간/권리·배정·필요한 환경/서비스와 결속. 미등록 음료/미승인 조건부/미확보 지리·권리/필수값은 actual admission 차단. 적격 거처의 대형 저장 구획은 실제 질량과 선정한 유한 storage points(가상 packed footprint 단위) 후보로 검수; 배낭/작은 용기 실제 격자·인물 부담 별도, 개별 선반/개폐 마이크로 상태 없음. 같은 source/owner/parent/lot, actual accessible and eligible 조건의 §22 목적 직접 섭취/부분 q, 다른 위치의 실제 이전만 별도. 동일 거처의 반복 방문·계절 변화·저장복원으로 source/빈 몸체·권리/품질 리셋 금지. 6축/4 local 환경의 명시 구간·원인/대상과 단일 P1~P7, 실제 환경/전원·품질·권리 변경 및 개인 관측, 미작성은 중립 아님. 외부 이동·배급/기기 사용과 개인 종료는 독립. 기존 229/§34/36의 미세 조작·위생 제외 우선. 실제 OSM 및 rights/제품·DB/actual engine 입장 및 승인 미완, U21 유지.
+
+## 31. 제품 런타임·기술 스택 선정
+
+2026-12-08 · 기준 `70a761e82eeb2eb9395066cc2266cd115f485e56` · [선정 장부](research-data/current-product-technology-stack-selection-v0.1-2026-12-08.json). 묶음4의 H 작업 선정안. 120의 14권위 객체/8phase/9상태/15 legacy 명령/6interface/13회귀 및 최신 §24~30·291의 33객체/289필드와 U21를 유지한다. 패키지 설치·제품 구현·실제 회귀/성능 검증 및 사용자 승인 아님.
+
+### 31.1 기존 소스 대조와 기술 선택
+
+기준 tree의 `package.json`에 dependencies/devDependencies 없음. `src/simulation/core.mjs`/contracts/termination 3개 ESM module, `prototype/app.mjs`에서 core 직접 import 및 localStorage, `prototype/server.mjs`는 node:http. 기존 CI는 Ubuntu Node22·Playwright1.56.1 브라우저 검사. 현재 코어는 legacy oracle 및 검증된 로직의 재사용 후보이며 최신 120/TDD/선정 manifest 구현 완료 아님. 브라우저 직접 권위·localStorage·개발 HTTP server를 제품 구조에 복제하지 않는다.
+
+| 후보 | 현행 선택 |
+|---|---|
+| Electron | **1차 선정 권고**. 동일 Chromium 계열 렌더러·Node authority/IPC로 JS Core 및 DOM/CSS 설계 재사용. 메모리/설치 크기·보안 업데이트 비용은 단점. |
+| Tauri | 보류 대안. OS WebView/Rust host로 배포 크기 절감 가능하나 별도 backend/Node sidecar 또는 이식·양 OS 렌더 차이 비용. 측정 결과 Electron 예산 실패 시 비교. |
+| Godot | 보류. 2D 엔진 기능 강점, 공식 GDScript/C#/C/C++로 JS domain/DOM을 그대로 실행하려면 별도 연결 또는 이식. 실시간 공간/애니메이션 요구가 중요해질 때만. |
+| 웹/PWA | 기존 시제품·테스트 경로 보존. 브라우저 저장과 웹 호스팅을 제품 영속 저장·오프라인 데스크톱의 증거로 쓰지 않는다. |
+
+공식 근거: [Electron process](https://www.electronjs.org/docs/latest/tutorial/process-model), [Tauri](https://v2.tauri.app/concept/architecture/), [Godot 언어](https://docs.godotengine.org/en/stable/getting_started/step_by_step/scripting_languages.html). 정성적 프로젝트 적합성 비교이며 실제 벤치마크 아님.
+
+| 영역 | 선정 권고 및 경계 |
+|---|---|
+| Core | ESM JS 유지 + 새 경계/모델부터 strict TypeScript, discriminated union/실행 시 입력 검증. 기존 core 전체 기계적 이식 금지. |
+| UI | React/TS + 기존 CSS token·10+4 화면 책임/63 component, actorView/receipt만. Redux 등 전역 정본 복제·Next 서버 도입 없음. |
+| build | npm lockfile/npm ci, standalone Vite renderer, tsc typecheck/main·utility 컴파일. sandbox preload의 제한된 CJS bridge. Forge Vite plugin은 [공식 문서](https://www.electronforge.io/config/plugins/vite)에서 experimental로 표시되어 필수 의존 제외. |
+| 저장 | SQLite + `node:sqlite` 우선 검증, adapter로 격리; 실제 embedded Node에서 실패 시 호환 SQLite driver만 별도 선정. ORM/서버 DB 불필요. |
+| 지도 | Leaflet stable + local GeoJSON/Canvas/SVG, Python 기반 오프라인 OSM/GIS 전처리. MapLibre GL JS는 규모 병목의 조건부 대안. |
+| 에셋/음향 | PNG/SVG/TTF, PCM16 WAV 첫 출력 후보. 장음 HTML Audio, 짧은 cue Web Audio. 실제 loop/codec/메모리 검수 후 변경. |
+| 테스트 | 기존 Node test runner/Playwright 보존, selected X01~13 및 desktop smoke/실기기. Playwright Electron 지원은 [experimental](https://playwright.dev/docs/api/class-electron)이며 단독 인수 근거 아님. |
+| 배포 | Electron Forge, native OS별 package·GitHub Actions, actual maker/스토어/서명은 묶음5. |
+| LLM | 287 llama.cpp 별도 조건부 local side process. 작성형 기본 완결, 모델 기본 번들/인터넷/결과 권위 없음. |
+
+[Node24 sqlite 문서](https://nodejs.org/docs/latest-v24.x/api/sqlite.html)는 24.15+의 `node:sqlite`를 release candidate(1.2)로 표시한다. Electron 내장 Node/SQLite의 실제 module import/backup/API·아키텍처와 DB failure suite 성공 전 binding 고정하지 않는다. 정확한 제품 dependency/build/OS 판본은 사용자 승인 후 첫 구현에서 pin; [Electron 지원 정책](https://www.electronjs.org/docs/latest/tutorial/electron-timelines)의 최신 3 stable major 범위 및 보안 갱신을 고려하되 현재 최신 버전 문자열을 장기 고정하지 않는다. 실제 설치0.
+
+### 31.2 단일 권위 실행 구조
+
+`renderer (React)` → `sandbox preload/contextBridge` → `main IPC/lifecycle` → `utilityProcess (Node WorldCoordinator + SQLite single writer)`. 응답은 commit된 receipt/actorView만 역방향. Electron [utilityProcess](https://www.electronjs.org/docs/latest/api/utility-process)와 [security](https://www.electronjs.org/docs/latest/tutorial/security) 근거. React는 편집 중 draft/선택/줌/설정만 소유하며 월드, DB, 숨은 raw map/원장, 임의 FS/SQL/LLM 권위 없음. Main은 lifecycle·single instance·IPC sender 검사·요청 allowlist·오류 연결. renderer nodeIntegration=false/contextIsolation=true/sandbox=true, local trusted app content/CSP, 원격 navigation·새 window·임의 IPC/file/shell 차단. utility는 main을 통해 단일 직렬 요청을 수락하며 renderer 직접 연결/임의 command 금지. 외부 HTTP 서비스/로컬 서버/멀티플레이/실시간 tick 불필요.
+
+WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측은 기존 선정 계약을 따르고 UI 프레임/OS wall clock을 세계 경과로 사용하지 않는다. PRNG domain/seed·안정 ID·정수 단위와 정확 판본으로 replay하고 표시 난수·LLM과 분리. 요청 ID+정규 payload fingerprint로 재시도/충돌 판단, durable commit 후 ack. 오류 시 해당 미확정 단위만 rollback하고 이전 비용/commit 보존. 로컬 기기 소유자가 DB를 분석하는 것을 방지하는 anti-cheat/보안 보증은 아니다.
+
+### 31.3 저장·복구·배포와 판본
+
+하나의 writable SQLite 파일(`app.getPath('userData')` 기준 실제 경로 검수)과 읽기 전용 선정 catalogue/region/asset package를 분리. DB 내부 논리 구역은 binding/schema, active snapshot/pending events/request receipts, journal/checkpoint, terminal/debrief source, 최소 profile claim, 비권위 UI 설정. 33 객체의 물리 테이블 수/DDL은 아직 작성하지 않는다. 동일 DB transaction에서 world+clock+journal+receipt+필요 checkpoint와 해당 논리 경계에 속하는 terminal/승인된 멱등 claim을 함께 처리. 별개 claim은 기존 terminal/정책 key로 중복 방지. 과거 run의 원인/힌트·개체/지식·관계/LLM cache를 새 회차로 이월하지 않음.
+
+초기 H 선택: SQLite `journal_mode=DELETE`, `synchronous=FULL`, `foreign_keys=ON`, `BEGIN IMMEDIATE` / parameterized statements / COMMIT 또는 rollback. 단일 writer로 WAL·다중 DB·완전 event sourcing 선행 불필요. 실제 filesystem/power-loss 한계는 [SQLite atomic commit](https://www.sqlite.org/atomiccommit.html) 근거. SQLite backup API 또는 닫힌 DB의 일관된 backup/복구·integrity 검사. 열린 DB의 main 파일만 복제 금지. 저장 실패→성공 출력/분 진행 금지, 프로세스 종료 전후/COMMIT 직후 ack 손실/중복·디스크 부족·DB 손상/판본 불일치 시험. `core-save-v0.2` 원본 유지·암묵 migration 금지; 새 SaveEnvelope/contract와 exact binding/hash, old DB backup 및 opt-in migration, 실패 원본 보존. 수동 설치/스토어 갱신 권고, 실행 중 강제 갱신이나 active transaction 도중 교체 금지. 구 판본 package와 active run이 호환되지 않으면 명시 복구/보존, 무단 reset/새 세계 생성 금지.
+
+### 31.4 오프라인 지도·에셋·음향
+
+[Leaflet](https://leafletjs.com/reference.html) 공식 문서의 stable 1.9.4 경로/GeoJSON, SVG/Canvas 기능을 근거로 **첫 고정 생활권은 Leaflet**. 현재 메인 문서는 2.0 beta를 표시하므로 prerelease를 선택하지 않는다. 지역 compiler는 실제 OSM 원천/권리/품질을 검수한 220/221 계약으로 승인 package 생성, 지도 표시용 WGS84 geometry 및 domain 접근/연결 graph 분리. utility는 인물이 보유한 지리/관측/전언에 맞는 sanitized view만 제공. unknown/current/stale와 실제 연결/경로/통행 분리, 확대나 지리 검색이 숨은 상태를 공개하거나 시계를 진행하지 않음. 온라인 tile/API, CDN, GPS 추적, 실제 재고/인물 추론 없음. Canvas/SVG·접근 가능한 목적지/경로 목록 fallback; 규모·성능 때문에 필요할 때만 [MapLibre](https://maplibre.org/maplibre-gl-js/docs/API/classes/GeoJSONSource/)로 비교. #9 실제 원천 취득/권리 blocker 유지.
+
+§12 과거 63PNG/19 item에서 §23~24의 위생 제외 61/17을 빼 재계산: 기본 전체 41,237,504 bytes, 조건부 포함 50,318,336; 활성 15,801,344, 장면 전환 24,095,744, 조건부 구급 포함 전환 24,882,176. 기존 단일 RGBA8 복사본 32MiB active transition/64MiB all 원장 안에 든다. **전체 renderer/CPU/GPU/RAM/압축 용량 아님.** 한글 TTF·지도·엔진/복사본 별도. 음악/환경의 48kHz PCM16 WAV payload 42,366,720 bytes, 11역할 전량 float32 decode 84,733,440 bytes. HTML Audio 긴 loop/short Web Audio cue, 최대5 voice 원칙, 8MiB streaming 산술은 실제 HTML Audio decoder buffer 보증 아님. seam·중복 cue·mute·메모리 측정 후 Ogg 등 압축 후보 비교. 실제 음향은 S3/권리 승인 전 무음 baseline. 승인된 runtime dependency closure만 동봉, XCF/AUP3/생성 도구·개발 server/LLM 기본 제외.
+
+### 31.5 최소 환경·검증·인수 계획
+
+첫 native 검증 표적 Windows 11 x64와 macOS arm64. Intel Mac/Windows ARM64는 별도 검수·지원 비용에 따라 채택. 최소 OS 판본은 선정 Electron 지원·OS 보안 정책·실제 시험 뒤 동결; 두 OS 사용자 결정 유지. 다음은 **H 측정 목표, 출시 최소사양 아님**: RAM 8GiB/논리 CPU4/1280×720 논리 content area/작업 여유 저장 2GiB. 기존 1440×900·1920×1080 및 확대도 검수. 전체 프로세스 tree RSS idle ≤512MiB/peak ≤1024MiB, 일반 행동 receipt p95 ≤150ms, 긴 턴 p95 ≤2s, cold start p95 ≤5s, map pan/zoom 30fps 목표. 앱·지도·메모리/실제 최소 OS/CPU/GPU·실측값 null. 샘플/규모/측정 단위 pin, GPU/공유 메모리 따로 기록. 긴 작업 취소/중단은 기존 허용 경계에서만, UI progress로 hidden deadline 유출 금지. 미달 시 먼저 profile 및 병목 최적화; 실제 증거로만 runtime 대안 재검토.
+
+기존 X01~13 전수 매핑: legacy oracle, 동일 seed/요청·복원 trace(Windows/macOS SHA256 동일성), 타임라인/terminal/부분 결과, resource conservation·중복 요청·저장/복구 fault injection, NPC/known projection·map/LOD, finite economy/claim, 선택형 LLM. 기존 T01~10 및 R10/V 실제 인수 게이트 그대로. CI는 현재 Node22/브라우저 prototype 검사 유지, 제품 스택 승인 후 npm lock/정확 runtime/version/CI pin 및 Windows/macOS package matrix, packaged offline/no-network smoke·실제 device IME/Narrator/VoiceOver/확대/지도/음향·성능. [Forge](https://www.electronforge.io/) maker/native signing과 [OS 서명](https://www.electronjs.org/docs/latest/tutorial/code-signing)은 묶음5에서 결정; unsigned 배포 보안 우회 권장하지 않음.
+
+이번 24/24 정적 소스/JSON·ID·산술 확인. 실제 npm test/Playwright, Electron/SQLite/React/Leaflet 설치·실행·DDL·패키징·기기 측정/권리 인수0. 정확 판본/최종 요구 사양/실제 비용은 미완. U21/S3/제품 승인 유지. 다음 묶음5 출시·비용·운영(스토어·서명/설치·지원 OS/arch·가격·현금 상한·배포 권리/업데이트).

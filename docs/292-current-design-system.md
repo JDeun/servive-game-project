@@ -950,3 +950,5 @@ raw 이미지 후보 수, 실제 독립 원본, 편집 프로젝트, symbol, exp
 - 원본/미승인 파일은 제작 staging에 분리, 공개 repo/runtime에는 배포 권리 및 승인된 필요한 출력/notice만. 계정 비밀·개인 자료·미승인 reference를 공개 장부에 포함하지 않는다. 기존 rework/deferred/quarantined로 실패 처리하고 새 판본으로 수정, published bytes는 덮어쓰지 않는다.
 
 이번 정적 검산 16/16: 기존 원본 443/67, 120/29, 출력61+4/음향11/위생 제외, 확장19 exact 대응·6+7, raw pixel/공수/시도 한도/기존 승인 상태 확인. 새 실제 이미지/음원/구매/설치/렌더/권리 승인/사용자 시험0. **다음은 묶음4 기술 스택·엔진·물리 저장/패키징 선택(300 §30.5)**. #13/#12/#14/#15/#2의 실제 인수·S3/U21을 닫지 않는다.
+
+**후속 런타임 선정안(2026-12-08):** [290 §31](290-current-technical-design-specification.md#31-제품-런타임기술-스택-선정)의 Electron/React/CSS·Leaflet, PCM16 WAV·HTML Audio/Web Audio, 기존 61+4 PNG/TTF/11음향 및 32/64MiB raw 원장 정정 참조. 실제 파일/codec/renderer/loop·IME/양 OS/권리·성능 인수 미완. §24의 S3/비용/시도 상한은 승인되지 않았으며 U21 유지.
