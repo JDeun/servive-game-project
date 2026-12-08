@@ -203,6 +203,8 @@ H/C/M/G/R의 시설 참조는 잠재 서비스 요구를 설명한다. 특히 `f
 
 ### 5.4 선정 구성의 유한 배정과 기능 공백
 
+**현행 정정:** [300 §34](300-first-release-scope-selection-proposal.md#34-개인위생-범위-정정과-사전-비축잔류-생존의-선정)의 범위/비축 overlay가 이 절의 일상 위생 필수/장기 수치 가정을 대체한다. 기존 원본은 이력 보존.
+
 [배정·S2 입력](research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json)의 `manifestInputs`가 이 절의 구조화 원본이다.
 
 기준 main은 `e04b57df9de212b178de83665aad70dd1dca3b69`이다. 이 명세는 기존 22구성의 판본을 유지하면서, 선정한 첫 목적 대조에 필요한 물품을 개인·공동·준비 판매·조건부 원천에 배정한다. **22구성 분류와 이름을 붙인 물적 원천 배정은 닫았지만, 전체 첫 회차의 저작 manifest가 완결됐다는 주장은 하지 않는다.** NPC 신체·의복·fit, 실제 장소와 접근권, 섭취·휴식·정보·조명의 결과 연결 등은 필드별로 남아 있다.
@@ -509,7 +511,15 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 
 ### 6.3 장기 수량 overlay와 개인 배정 경계
 
+**현행 정정:** [300 §34](300-first-release-scope-selection-proposal.md#34-개인위생-범위-정정과-사전-비축잔류-생존의-선정)의 범위/비축 overlay가 이 절의 일상 위생 필수/장기 수치 가정을 대체한다. 기존 원본은 이력 보존.
+
 [300 §33](300-first-release-scope-selection-proposal.md#33-56일-유한-경제인물-경과행동-밀도의-통합-검산) H165/67·C168/84·개인3/3 및 4×168/84, 46 exact A전지(기존2 포함), 6개 exact 비누(기존1 포함), NPC 가방2·수건2 추가 권고. 기존 §5.4~5.5 소형 source/lot/fixture/구성 ID 및 41/42·22, 실제 null·승인 상태 유지. 새 실제 instance/lot/배치/지리/운영자 없음. 선택 시 InitialManifest/AssetInstance/Lot/ResourceLedger/PlaceZoneServiceState/AccessAuthority에 정확 판본, source/owner/quantity/unit/actual 적격·배치/개인 fit·격자·수용/출입 권한·운영/도착·일일 수령 상한5/3 및 승인 예외/배치별 몫/소비·손실·귀착·예약/수령 이력 결속. 빈 몸체/소진 전지 유지; 유한 저장·처리/실제 양은 동일 원장. Actor/Job/Knowledge에 실제 구간과 명시 계획/known 참조/부분 결과 및 개인 배정 증거. aggregate/개인 entitlement 비교는 소유권이나 실제 물량 아님. B04/B05/DB-01~03과 B06/실제 지리·권리·런타임 인수 별도.
+
+
+
+### 6.4 비축 원천과 필수 구성 범위 정정
+
+[300 §34](300-first-release-scope-selection-proposal.md#34-개인위생-범위-정정과-사전-비축잔류-생존의-선정) 우선. 기존 443/22 exact/41원천42몸체/10 mandatoryPurposeRows/31규칙1119·36 null 원본 유지. 현재 필수에서 FI-SUPPORT-CFG-SOAP-A.v0.1 및 FI-SUPPORT-CFG-TOWEL-HANDDRY-A.v0.1과 P.soap.base/P.towel.base 제외, 20 exact 후보(16/1/3)·39원천40몸체 비교 overlay·9 필수 목적군. MF13의 일상 위생/도구 배정은 필수 인수 아님, 조건부 실제 목적 재진입만. 현재 비누6/수건3/위생16.8L 장기 기본 예산 제거. 기존 생활 물품 definition/정확 지원의 승인·실제 source false 보존. 33의 공급 활동 비교와 별도 가정 초기 비축 variant를 함께 산입 금지. 가상 시작 profile·InitialManifest/AssetInstance/Lot/ResourceLedger/PlaceZoneServiceState/AccessAuthority에 유한 initial owner/custodian/household, storage/실제 위치·수용/적격/권한·초기 개인 관측/판본과 독립 seed, 실제 초기 물품의 개인 소지/가구 보관·준비 구매/공동 배정·이전 및 물리 잔량/품질·소비/손실/귀착 결속. 3/14/64일 H profile/가중치·exact 구성과 실제 storage는 미선정 승인 전. 새 정본 정의·논리 권위 객체/물리 DB/실제 개체·원천 생성 없음. B04/B05/DB-01~03/P3 및 #9 실제 데이터/권리 인수 유지.
 
 
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
