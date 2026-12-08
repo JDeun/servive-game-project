@@ -506,6 +506,12 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 [300 §32](300-first-release-scope-selection-proposal.md#32-부상기능정신관계-및-복합-결과의-선정안)의 기존 Actor.body/needs(episode id, cause/event, effectId/channel, 단계·기능 상한, 최초 delta 및 정수 회복 누계/blocked, 인지 기반 A/D·band·완충/누계)와 기존 Event/Knowledge/ObservationStore/CommitJournal(사실/개인 receipt/evidence id·인지 시각·정정 계보, 방향별 정보/이행/친밀과 적용 이력, 요청/약속/기한/실제 완료/원인)을 연결한다. RelationEdge/ConditionEpisode/Commitment는 논리 책임 후보/기존 상태의 결속 의미이며 새 권위 객체/물리 테이블을 선언하지 않는다. Job/ActionDefinition에 실제 기능/활동·구간 조건 및 contact resolution identity/eligible result/원천·귀착/참가/대가 recipe의 판본. AssetInstance/Lot/ResourceLedger는 실제 소유·보관·권리 주장·유한 이전/손실의 exact 참조. 미작성 recipe/기능/관계/약속/실제 원천 값은 null·미지원 보존. RunBinding의 동일 회차 판본 및 §29 회차 격리. 기존 33객체/289필드 연구 원본과 14 권위 책임, 443/23/31/1119 및 승인 false 유지. 최종 필드/정적 package·DDL·실행/검증 별도.
 
 
+
+### 6.3 장기 수량 overlay와 개인 배정 경계
+
+[300 §33](300-first-release-scope-selection-proposal.md#33-56일-유한-경제인물-경과행동-밀도의-통합-검산) H165/67·C168/84·개인3/3 및 4×168/84, 46 exact A전지(기존2 포함), 6개 exact 비누(기존1 포함), NPC 가방2·수건2 추가 권고. 기존 §5.4~5.5 소형 source/lot/fixture/구성 ID 및 41/42·22, 실제 null·승인 상태 유지. 새 실제 instance/lot/배치/지리/운영자 없음. 선택 시 InitialManifest/AssetInstance/Lot/ResourceLedger/PlaceZoneServiceState/AccessAuthority에 정확 판본, source/owner/quantity/unit/actual 적격·배치/개인 fit·격자·수용/출입 권한·운영/도착·일일 수령 상한5/3 및 승인 예외/배치별 몫/소비·손실·귀착·예약/수령 이력 결속. 빈 몸체/소진 전지 유지; 유한 저장·처리/실제 양은 동일 원장. Actor/Job/Knowledge에 실제 구간과 명시 계획/known 참조/부분 결과 및 개인 배정 증거. aggregate/개인 entitlement 비교는 소유권이나 실제 물량 아님. B04/B05/DB-01~03과 B06/실제 지리·권리·런타임 인수 별도.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
