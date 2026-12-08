@@ -23,6 +23,8 @@
 
 **이동·부담 후속:** [300 §20](300-first-release-scope-selection-proposal.md#20-이동출입과-운반-부담의-h-연결), [291 §5.7](291-current-data-specification.md#57-실제-배정-질량과-이동-부담의-연구-입력), [290 §15](290-current-technical-design-specification.md#15-이동출입과-동적-부담의-제한-연구-계약)에서 물품 질량·합성 이동/출입·현재 부담·중단/재개를 제한 검산했다. 실제 지역/개인 능력/권리·NPC 자율 판단 및 제품 구현은 미완이며 U21 유지.
 
+**NPC 자율 후속:** [300 §21](300-first-release-scope-selection-proposal.md#21-npc-자율-제안개인-필요유한-경쟁의-h-연결), [291 §5.8](291-current-data-specification.md#58-npc의-개인-필요지식정책-입력), [290 §16](290-current-technical-design-specification.md#16-개인-projection-기반-npc-제안과-유한-경쟁의-연구-계약)에서 개인 필요/관측 기반의 P6 자율 제안, 유한 경쟁 및 제한 응답 후보를 검산했다. 실제 자율 이동·인계/서비스·전체 handler 통합과 U21 해제는 미완이다.
+
 ## 2. 한 회차의 흐름과 세계
 
 | 단계 | 현행 기준 | 미확정/연구안 |

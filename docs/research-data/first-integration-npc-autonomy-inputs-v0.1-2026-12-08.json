@@ -1,0 +1,1051 @@
+{
+  "schemaVersion": "0.1",
+  "documentType": "FIRST_INTEGRATION_NPC_AUTONOMY_HYPOTHESIS",
+  "date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "basisCommit": "35e0f93d5ef8af61b4f3c4f0b5bd7914e19a5acc",
+  "epistemic": "H",
+  "approved": false,
+  "enabled": false,
+  "executionAllowed": false,
+  "actualRunFactoryAdmissionAllowed": false,
+  "wholeScenarioManifestComplete": false,
+  "productionAuthorized": false,
+  "productRuntimeImplemented": false,
+  "U21DevelopmentFreezeMaintained": true,
+  "sourcePins": [
+    {
+      "path": "docs/research-data/first-integration-manifest-and-s2-inputs-v0.1-2026-12-07.json",
+      "blob": "45a1dadde02b812dc4c0909107634a79c8ba3297"
+    },
+    {
+      "path": "docs/research-data/first-integration-actor-and-purpose-inputs-v0.1-2026-12-07.json",
+      "blob": "df1f8ab137f4c1f1756b41c6102c2d6c3fdd7a84"
+    },
+    {
+      "path": "docs/research-data/first-integration-storage-and-handover-inputs-v0.1-2026-12-08.json",
+      "blob": "c9c08679de5464d4729139b7722a213670faf98b"
+    },
+    {
+      "path": "docs/research-data/first-integration-mobility-and-burden-inputs-v0.1-2026-12-08.json",
+      "blob": "00734d3774b5e2c010715bb2b1e8ece50279a504"
+    },
+    {
+      "path": "docs/55-autonomous-characters-beliefs-goals-and-decision-study.md",
+      "blob": "e03f2cbfd903ad49767044cfae7283589e434508"
+    },
+    {
+      "path": "docs/84-npc-policy-and-run-region-binding-study.md",
+      "blob": "40a63a8b940ddd238f5518050cc61e879dcaf815"
+    },
+    {
+      "path": "docs/87-integrated-npc-world-turn-study.md",
+      "blob": "6d09f34b29d32c28c085e14413dba1869b58be61"
+    },
+    {
+      "path": "docs/113-npc-policy-upstream-reuse-and-evidence-registry-study.md",
+      "blob": "6a540ba390946e9f0e7ccdf66fab8e811b9be00f"
+    },
+    {
+      "path": "docs/120-canonical-world-interface-and-transition-contract.md",
+      "blob": "bfeb4c4161384e4930174f3603155ecf3fd1d412"
+    },
+    {
+      "path": "docs/279-r10-llm-dialogue-handoff-and-ui-contract.md",
+      "blob": "d56289b720a3a24843a5d06e0472600ffe8fadc5"
+    },
+    {
+      "path": "docs/283-r10-npc-templates-and-intent-first-dialogue.md",
+      "blob": "a6753854031b7b5259327c07fe3da2d124c8e7a1"
+    }
+  ],
+  "sourceReferenceRule": "Pinned GitHub historical blob IDs, independent byte hashing not performed.",
+  "policy": {
+    "name": "FI.H.npc-policy.v0.1",
+    "architecture": "Same bounded rule/utility selector for both actors; BDI intention retained for accepted job, not a new full BDI/GOAP engine. Pure projection -> proposal; no direct authority. No LLM or library invocation.",
+    "npcTemplates": {
+      "actor-slot.npc-A": {
+        "motivationCandidate": "PERS02",
+        "needBias": {
+          "drink": 10,
+          "eat": 0,
+          "rest": 20
+        },
+        "cooperativeBias": 80,
+        "minimumPersonalWaterReserveMl": 200
+      },
+      "actor-slot.npc-B": {
+        "motivationCandidate": "PERS05",
+        "needBias": {
+          "drink": 0,
+          "eat": 20,
+          "rest": 0
+        },
+        "cooperativeBias": 0,
+        "minimumPersonalWaterReserveMl": 300
+      }
+    },
+    "minimumNeedPoints": 200,
+    "requestPortions": {
+      "drink": 200,
+      "eat": 140,
+      "rest": 2
+    },
+    "stableTieOrder": [
+      "drink",
+      "eat",
+      "rest"
+    ],
+    "sourcePreference": "own before shared for equal score, explicit known exact refs only",
+    "sharedPreferencePenalty": 10,
+    "failedCandidateRetry": "same candidate and same private evidence token suppressed until own new evidence arrives; no proof of underlying cause, no wall-clock cooldown, no automatic knowledge of other actor activity",
+    "busyPolicy": "Keep accepted multi-minute intention; no routine preemption at P6. P3 actual interruption can stop. Urgent priority switching and general multi-step planning remain unverified.",
+    "responsePolicy": "Only a delivered exact whole-bottle request with donor's known own asset and current reserve comparison can produce accept/refuse candidate. Donor's need and own known remaining other water constrain gift; asker's claimed need is not hidden true need. NPC A's cooperative bias and B's reserve are synthetic parameters. Acceptance is neither a permission commit nor physical transfer.",
+    "scope": "New template biases, thresholds, request sizes and response rule are unapproved H comparison inputs, not psychology, demographics, final gameplay balance or actual NPC personality assignment."
+  },
+  "clock": {
+    "P0": "Trusted comparison boundary: player explicit wait/action; previously committed NPC queue promoted next interval in stable actor order; player and NPCs share one integer minute. P0 does not use hidden stock/permission to reject an otherwise known request.",
+    "P4": "Current source/lot identity, co-location, explicit use permission, actor eligibility and whole next slice checked; stable sequence. Consume 100mL/min or 70g/min, need reductions 1 or 2 per unit; rest entry one minute then 2 selected rest minutes, -5 fatigue per eligible minute. No automatic shrink of a failed slice.",
+    "P5": "Optional explicitly delivered private evidence fixture only, not radio device implementation. Original own observation retained, no remote knowledge injection.",
+    "P6": "Once per nonterminal interval, each available idle NPC reads same committed-to-be private projection, returns at most one next-boundary proposal. No same-minute execution or recursive re-evaluation. Existing job maintained.",
+    "P7": "Single cloned draft minute, outcomes, private evidence and next proposal queue; missing required row throws and aborts draft; actual failed attempt commits elapsed time. Terminal skip P5/P6 and next queue, no new effects afterwards."
+  },
+  "actualBindings": {
+    "actor": null,
+    "rights": null,
+    "fit": null,
+    "place": null,
+    "route": null,
+    "serviceOperator": null,
+    "backgroundNeedsRates": null,
+    "qualityAndDecay": null
+  },
+  "limits": [
+    "Baseline starts P/NA at H and NB at G; comparison variants with co-location or known shared lot/position explicitly author those inputs, not new map or travel execution.",
+    "NPC owns only prior assigned items. Unknown shared inventory/position/routes and other inventories remain unknown initially.",
+    "The slice/rest coordinator is a narrow independent JS comparison of earlier contracts, not a call to the previous Python/JS product-like harnesses; no actual prior module integration, movement, actual handover, general consent/negotiation, P5 radio/power, P6 physiology, storage durability, user validation or product runtime."
+  ],
+  "verification": {
+    "caseCount": 17,
+    "checkCount": 95,
+    "passed": 95,
+    "failed": 0,
+    "checks": [
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "A_need",
+        "actual": {
+          "waterNeed": 500,
+          "mealNeed": 280,
+          "shortTermFatigue": 400
+        },
+        "expected": {
+          "waterNeed": 500,
+          "mealNeed": 280,
+          "shortTermFatigue": 400
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "B_need",
+        "actual": {
+          "waterNeed": 300,
+          "mealNeed": 560,
+          "shortTermFatigue": 200
+        },
+        "expected": {
+          "waterNeed": 300,
+          "mealNeed": 560,
+          "shortTermFatigue": 200
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "private_initial_A",
+        "actual": [
+          "NA.food.base.contents",
+          "NA.water.base.contents"
+        ],
+        "expected": [
+          "NA.food.base.contents",
+          "NA.water.base.contents"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "private_initial_B",
+        "actual": [
+          "NB.food.base.contents",
+          "NB.water.base.contents"
+        ],
+        "expected": [
+          "NB.food.base.contents",
+          "NB.water.base.contents"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "locations",
+        "actual": [
+          "H",
+          "H",
+          "G"
+        ],
+        "expected": [
+          "H",
+          "H",
+          "G"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "shared_original",
+        "actual": 500,
+        "expected": 500,
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "prior_handover",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "prior_mobility",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N01_prior_baseline",
+        "name": "manifest_unapproved",
+        "actual": false,
+        "expected": false,
+        "passed": true
+      },
+      {
+        "caseId": "N02_pure_initial_selection",
+        "name": "A_drink",
+        "actual": {
+          "kind": "drink",
+          "ref": "NA.water.base.contents",
+          "amount": 200,
+          "token": 1
+        },
+        "expected": {
+          "kind": "drink",
+          "ref": "NA.water.base.contents",
+          "amount": 200,
+          "token": 1
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N02_pure_initial_selection",
+        "name": "B_eat",
+        "actual": {
+          "kind": "eat",
+          "ref": "NB.food.base.contents",
+          "amount": 140,
+          "token": 1
+        },
+        "expected": {
+          "kind": "eat",
+          "ref": "NB.food.base.contents",
+          "amount": 140,
+          "token": 1
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N02_pure_initial_selection",
+        "name": "pure",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N02_pure_initial_selection",
+        "name": "no_time",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "P6_only",
+        "actual": "drink",
+        "expected": "drink",
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "first_minute_no_debit",
+        "actual": 500,
+        "expected": 500,
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "both_slice_one",
+        "actual": [
+          400,
+          210
+        ],
+        "expected": [
+          400,
+          210
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "own_needs",
+        "actual": [
+          400,
+          420
+        ],
+        "expected": [
+          400,
+          420
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "busy_not_replaced",
+        "actual": 100,
+        "expected": 100,
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "no_next_while_busy",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "both_complete",
+        "actual": [
+          200,
+          140
+        ],
+        "expected": [
+          200,
+          140
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "one_world_clock",
+        "actual": 3,
+        "expected": 3,
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "player_unchanged",
+        "actual": {
+          "waterNeed": 400,
+          "mealNeed": 420,
+          "shortTermFatigue": 300
+        },
+        "expected": {
+          "waterNeed": 400,
+          "mealNeed": 420,
+          "shortTermFatigue": 300
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N03_next_interval_and_shared_clock",
+        "name": "shared_unchanged",
+        "actual": 500,
+        "expected": 500,
+        "passed": true
+      },
+      {
+        "caseId": "N04_hidden_stock_same_policy",
+        "name": "same_projection",
+        "actual": {
+          "who": "actor-slot.npc-A",
+          "needs": {
+            "waterNeed": 500,
+            "mealNeed": 0,
+            "shortTermFatigue": 0
+          },
+          "loc": "H",
+          "alive": true,
+          "awake": true,
+          "ready": true,
+          "known": {
+            "NA.water.base.contents": {
+              "kind": "drink",
+              "amount": 0,
+              "own": true,
+              "token": 1,
+              "place": null
+            },
+            "NA.food.base.contents": {
+              "kind": "eat",
+              "amount": 280,
+              "own": true,
+              "token": 1,
+              "place": null
+            },
+            "H.water.shared.contents": {
+              "kind": "drink",
+              "amount": 100,
+              "own": false,
+              "place": "H",
+              "token": 1
+            }
+          },
+          "failed": {},
+          "busy": false,
+          "template": {
+            "motivationCandidate": "PERS02",
+            "needBias": {
+              "drink": 10,
+              "eat": 0,
+              "rest": 20
+            },
+            "cooperativeBias": 80,
+            "minimumPersonalWaterReserveMl": 200
+          }
+        },
+        "expected": {
+          "who": "actor-slot.npc-A",
+          "needs": {
+            "waterNeed": 500,
+            "mealNeed": 0,
+            "shortTermFatigue": 0
+          },
+          "loc": "H",
+          "alive": true,
+          "awake": true,
+          "ready": true,
+          "known": {
+            "NA.water.base.contents": {
+              "kind": "drink",
+              "amount": 0,
+              "own": true,
+              "token": 1,
+              "place": null
+            },
+            "NA.food.base.contents": {
+              "kind": "eat",
+              "amount": 280,
+              "own": true,
+              "token": 1,
+              "place": null
+            },
+            "H.water.shared.contents": {
+              "kind": "drink",
+              "amount": 100,
+              "own": false,
+              "place": "H",
+              "token": 1
+            }
+          },
+          "failed": {},
+          "busy": false,
+          "template": {
+            "motivationCandidate": "PERS02",
+            "needBias": {
+              "drink": 10,
+              "eat": 0,
+              "rest": 20
+            },
+            "cooperativeBias": 80,
+            "minimumPersonalWaterReserveMl": 200
+          }
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N04_hidden_stock_same_policy",
+        "name": "same_proposal",
+        "actual": {
+          "kind": "drink",
+          "ref": "H.water.shared.contents",
+          "amount": 100,
+          "token": 1
+        },
+        "expected": {
+          "kind": "drink",
+          "ref": "H.water.shared.contents",
+          "amount": 100,
+          "token": 1
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N04_hidden_stock_same_policy",
+        "name": "same_queue",
+        "actual": {
+          "kind": "drink",
+          "ref": "H.water.shared.contents",
+          "amount": 100,
+          "token": 1
+        },
+        "expected": {
+          "kind": "drink",
+          "ref": "H.water.shared.contents",
+          "amount": 100,
+          "token": 1
+        },
+        "passed": true
+      },
+      {
+        "caseId": "N04_hidden_stock_same_policy",
+        "name": "world_results_differ",
+        "actual": [
+          "completed",
+          "not_completed"
+        ],
+        "expected": [
+          "completed",
+          "not_completed"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N04_hidden_stock_same_policy",
+        "name": "need_delta",
+        "actual": [
+          400,
+          500
+        ],
+        "expected": [
+          400,
+          500
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N04_hidden_stock_same_policy",
+        "name": "hidden_cause_not_receipt",
+        "actual": [
+          "committed",
+          "kind",
+          "minute",
+          "ref",
+          "status"
+        ],
+        "expected": [
+          "committed",
+          "kind",
+          "minute",
+          "ref",
+          "status"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N05_player_npc_compete",
+        "name": "P_wins",
+        "actual": 300,
+        "expected": 300,
+        "passed": true
+      },
+      {
+        "caseId": "N05_player_npc_compete",
+        "name": "A_loses",
+        "actual": 500,
+        "expected": 500,
+        "passed": true
+      },
+      {
+        "caseId": "N05_player_npc_compete",
+        "name": "finite_zero",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N05_player_npc_compete",
+        "name": "one_minute",
+        "actual": 2,
+        "expected": 2,
+        "passed": true
+      },
+      {
+        "caseId": "N05_player_npc_compete",
+        "name": "no_grant",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N05_player_npc_compete",
+        "name": "loser_neutral",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "N06_two_npcs_compete",
+        "name": "both_propose",
+        "actual": [
+          "H.water.shared.contents",
+          "H.water.shared.contents"
+        ],
+        "expected": [
+          "H.water.shared.contents",
+          "H.water.shared.contents"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N06_two_npcs_compete",
+        "name": "stable_order",
+        "actual": [
+          "completed",
+          "not_completed"
+        ],
+        "expected": [
+          "completed",
+          "not_completed"
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N06_two_npcs_compete",
+        "name": "one_stock",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N06_two_npcs_compete",
+        "name": "single_time",
+        "actual": 2,
+        "expected": 2,
+        "passed": true
+      },
+      {
+        "caseId": "N07_no_remote_or_unknown_grant",
+        "name": "unknown_not_candidate",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N07_no_remote_or_unknown_grant",
+        "name": "remote_not_candidate",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N07_no_remote_or_unknown_grant",
+        "name": "known_not_permission",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "N07_no_remote_or_unknown_grant",
+        "name": "stock_unchanged",
+        "actual": 100,
+        "expected": 100,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "failed_once",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "suppressed",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "no_loop",
+        "actual": 1,
+        "expected": 1,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "new_evidence_reopens",
+        "actual": 2,
+        "expected": 2,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "other_private_unchanged",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "new_attempt_still_neutral",
+        "actual": 2,
+        "expected": 2,
+        "passed": true
+      },
+      {
+        "caseId": "N08_failed_retry_evidence",
+        "name": "no_generated_stock",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "A_proposes_rest",
+        "actual": "rest",
+        "expected": "rest",
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "P_occupies",
+        "actual": "actor-slot.player",
+        "expected": "actor-slot.player",
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "entry_no_recovery",
+        "actual": 300,
+        "expected": 300,
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "A_failed",
+        "actual": "not_completed",
+        "expected": "not_completed",
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "P_rest_effect",
+        "actual": 290,
+        "expected": 290,
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "A_not_recovered",
+        "actual": 400,
+        "expected": 400,
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "released",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N09_rest_entry_and_contention",
+        "name": "minute",
+        "actual": 4,
+        "expected": 4,
+        "passed": true
+      },
+      {
+        "caseId": "N10_npc_rest",
+        "name": "entry_only",
+        "actual": 400,
+        "expected": 400,
+        "passed": true
+      },
+      {
+        "caseId": "N10_npc_rest",
+        "name": "occupant",
+        "actual": "actor-slot.npc-A",
+        "expected": "actor-slot.npc-A",
+        "passed": true
+      },
+      {
+        "caseId": "N10_npc_rest",
+        "name": "npc_recovery",
+        "actual": 390,
+        "expected": 390,
+        "passed": true
+      },
+      {
+        "caseId": "N10_npc_rest",
+        "name": "released",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N10_npc_rest",
+        "name": "P_unchanged",
+        "actual": 300,
+        "expected": 300,
+        "passed": true
+      },
+      {
+        "caseId": "N11_partial_interrupt",
+        "name": "prior_slice_retained",
+        "actual": 400,
+        "expected": 400,
+        "passed": true
+      },
+      {
+        "caseId": "N11_partial_interrupt",
+        "name": "prior_effect",
+        "actual": 400,
+        "expected": 400,
+        "passed": true
+      },
+      {
+        "caseId": "N11_partial_interrupt",
+        "name": "receipt",
+        "actual": "interrupted",
+        "expected": "interrupted",
+        "passed": true
+      },
+      {
+        "caseId": "N11_partial_interrupt",
+        "name": "no_new_proposal",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N11_partial_interrupt",
+        "name": "B_independent",
+        "actual": "completed",
+        "expected": "completed",
+        "passed": true
+      },
+      {
+        "caseId": "N12_terminal_stop",
+        "name": "terminal_P4_preserved",
+        "actual": "completed",
+        "expected": "completed",
+        "passed": true
+      },
+      {
+        "caseId": "N12_terminal_stop",
+        "name": "P5_skipped",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N12_terminal_stop",
+        "name": "queue_empty",
+        "actual": [
+          null,
+          null
+        ],
+        "expected": [
+          null,
+          null
+        ],
+        "passed": true
+      },
+      {
+        "caseId": "N12_terminal_stop",
+        "name": "no_future",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N13_rollback_and_partition",
+        "name": "missing_row_fault",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N13_rollback_and_partition",
+        "name": "draft_unchanged",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N13_rollback_and_partition",
+        "name": "partition_same",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N13_rollback_and_partition",
+        "name": "clock",
+        "actual": 7,
+        "expected": 7,
+        "passed": true
+      },
+      {
+        "caseId": "N13_rollback_and_partition",
+        "name": "finite_conservation",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N14_persona_local_variation",
+        "name": "A_tie_order",
+        "actual": "drink",
+        "expected": "drink",
+        "passed": true
+      },
+      {
+        "caseId": "N14_persona_local_variation",
+        "name": "same_state_B_bias",
+        "actual": "eat",
+        "expected": "eat",
+        "passed": true
+      },
+      {
+        "caseId": "N14_persona_local_variation",
+        "name": "stable_original_template",
+        "actual": "PERS02",
+        "expected": "PERS02",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "own_need_refusal",
+        "actual": "refuse",
+        "expected": "refuse",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "undelivered",
+        "actual": "not_applicable",
+        "expected": "not_applicable",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "only_bottle_refusal",
+        "actual": "refuse",
+        "expected": "refuse",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "cooperation_candidate",
+        "actual": "accept_candidate",
+        "expected": "accept_candidate",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "higher_reserve_refusal",
+        "actual": "refuse",
+        "expected": "refuse",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "no_actual_transfer",
+        "actual": "actor-slot.npc-A",
+        "expected": "actor-slot.npc-A",
+        "passed": true
+      },
+      {
+        "caseId": "N15_response_boundary",
+        "name": "no_time",
+        "actual": 0,
+        "expected": 0,
+        "passed": true
+      },
+      {
+        "caseId": "N16_no_same_phase_recursion",
+        "name": "at_most_one_each",
+        "actual": true,
+        "expected": true,
+        "passed": true
+      },
+      {
+        "caseId": "N16_no_same_phase_recursion",
+        "name": "new_knowledge_only_A",
+        "actual": null,
+        "expected": null,
+        "passed": true
+      },
+      {
+        "caseId": "N16_no_same_phase_recursion",
+        "name": "no_effect_yet",
+        "actual": 500,
+        "expected": 500,
+        "passed": true
+      },
+      {
+        "caseId": "N16_no_same_phase_recursion",
+        "name": "not_product",
+        "actual": false,
+        "expected": false,
+        "passed": true
+      },
+      {
+        "caseId": "N17_partial_shortage",
+        "name": "slice_100",
+        "actual": 50,
+        "expected": 50,
+        "passed": true
+      },
+      {
+        "caseId": "N17_partial_shortage",
+        "name": "no_automatic_50",
+        "actual": 50,
+        "expected": 50,
+        "passed": true
+      },
+      {
+        "caseId": "N17_partial_shortage",
+        "name": "committed_100_only",
+        "actual": 100,
+        "expected": 100,
+        "passed": true
+      },
+      {
+        "caseId": "N17_partial_shortage",
+        "name": "effect_once",
+        "actual": 400,
+        "expected": 400,
+        "passed": true
+      }
+    ],
+    "actualProductRuntimeExecuted": false,
+    "actualWorldObjectsCreated": 0,
+    "actualNpcInstancesCreated": 0,
+    "geographicRequests": 0,
+    "llmCalls": 0,
+    "environment": "Isolated pure JavaScript from pinned source payloads; Node CLI wrapper authored, not independently executed.",
+    "priorCI": {
+      "commit": "35e0f93d5ef8af61b4f3c4f0b5bd7914e19a5acc",
+      "workflow": "Prototype checks",
+      "conclusion": "success",
+      "meaning": "existing prototype CI only"
+    },
+    "sourcePinVerification": "GitHub returned exact historical blob IDs; no independent byte hashing.",
+    "limitation": "Rest and intake use a narrow re-expression of earlier contracts; prior checks not reexecuted. Response candidate variant with a second known personal bottle is an invented private projection test, not an allocated world item. Comparison depleted shared stock includes earlier consumed quantities in ledger without simulating those prior actions."
+  }
+}

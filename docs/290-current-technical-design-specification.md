@@ -315,3 +315,13 @@ P0는 알려진 route/entry와 신뢰된 actor의 own request만, 초안/재요�
 P4 도착은 G 외부까지만 확정한다. 별도 출입 작업은 같은1분의 최신 물리 접근·사회 권한·참가 조건을 확인하고 안으로 이동한다. 도착/출입이 곧 물자나 서비스 수령·안전 인증이 아니다. 거절은 중립 receipt/경과, 필수 body/parent/profile/edge 자료 누락은 전체 초안 폐기다. 새 요청/동일 요청의 own receipt, 이전 중단 결과, terminal 신규 입력 차단을 분리한다. 실제 P5/P6·다인물·전체 종료 순서·저장·UI 및 목적 작업과의 결합은 미실행이다. 사망 반례는 해당 구간 도착 차단만 확인하며 전체 terminal 판정은 아님.
 
 17사례/99항목 통과(격리 순수 JS 실행, GitHub 고정 blob ID 참조, 별도 bytes/hash 미수행). 질량/경계·동적 진행·endpoint 차단·재개·출입·요청 재시도·integrity rollback을 확인했다. Node CLI 재현 명령 `node experiments/first-integration-mobility-burden-audit.mjs` 작성, 이번 세션의 별도 CLI 실행/제품 검증 미실행. 이전 `e051b934e3b240dd6a412d599ba133a549ff6f9f`의 Prototype checks는 success이며 새 검산기를 실행하는 workflow로 해석하지 않는다.
+
+## 16. 개인 projection 기반 NPC 제안과 유한 경쟁의 연구 계약
+
+[NPC 자율 입력](research-data/first-integration-npc-autonomy-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-npc-autonomy-audit.mjs)는 55·84·87·113·120·279·283의 공통 정책/권위 분리를 기존 §13~15 뒤에 연결한다. 현재 needs+성향 bias, 알려진 원천/자리, 실패 근거로 유한 drink/eat/rest 후보를 평가한다. 점수는 H이며 행동 성공·도덕성·실제 능력이 아니다. 자기 소지 우선과 안정 동점 순서를 두고, 미지의 원천/장소·접근은 후보의 공개 정보만 사용한다. 동일 projection이면 숨은 재고가 달라도 동일 제안이다. 기존 실행 중 의도를 통상 유지하며 P3 중단 후 이미 완료한 slice는 보존한다. 실제 긴급 재계획/GOAP·이동/거래·돌봄/장기 관계는 미실행이다.
+
+P6는 같은 분 P4 완료/명시 P5 개인 전달 뒤 **각 idle NPC의 private projection을 한 번씩** 읽어 다음 경계 제안을 최대1개씩 만든다. P6에서 같은 분 실행·추가 시계·재귀 제안은 없다. 다음 P0에서 플레이어 명시 요청과 이전 NPC 제안을 안정 순서로 접수한다(이번 H에서는 같은 경계 player 먼저, NPC A→B; 기존 running Job의 seq는 유지). 일반 분배 공정성/우선순위·동시 admission의 최종 결정이 아니다. P4는 현재 원천/위치/권한/참가 상태를 검수하여 100mL 또는70g까지의 정확 다음 slice를 차감하고 해당 actor 필요점에만 적용한다. 공동 마지막100mL는 한 명만 소비하며 부족한 다음 slice는 자동 축소하지 않는다. 휴식 진입 분에는 효과0, 실제 점유자만 분별 -5/자리 해제. 모든 인물의 결과는 동일 분에 정산한다. 이전 Python/JS 검산기의 실제 handler 호출이 아닌 좁은 재표현이다.
+
+실패는 중립 receipt와 개인의 후보/근거 token으로 남긴다. 같은 근거의 같은 실패 제안은 억제하고 새로 받은 근거에서만 다시 평가한다. 실패의 숨은 이유/다른 인물의 결과를 전파하지 않는다. P5는 명시 개인 기록 전달 fixture일 뿐 실제 radio/전력/정정 검산은 아니다. 제안·동의 후보는 권위 인계와 별개다. 279/283에 따라 실제 전달된 exact request, 자기 소유/예비량과 필요, 동기 후보만으로 refuse/accept_candidate를 비교하고 인계/약속/실제 발화/관계 수정은 실행하지 않는다. 대화 원문 해석/LLM 호출0.
+
+P7 한 draft에 시간·lot·needs·점유·own receipt·다음 queue를 연결한다. 필수 lot/자리 기록 오류는 draft 폐기; terminal endpoint의 P4는 보존하고 P5/P6 및 새 interval은 차단한다. 전체 저장/실제 terminal 조건/인물권한/전경 통합 및 배경 생리의 검증은 아니다. 17사례/95항목 모두 통과: 초기 A 음수/B 식사, 두 분의 실제 각자 slice, 공유 경쟁·부분 부족·동일 projection·실패 억제/새 근거·휴식 점유·중단·terminal·분할·자료 오류·동의 후보를 대조했다. 단일 순수 JS 실행과 고정 Git blob 참조이며 독립 bytes/hash·Node CLI·제품 CI 검증은 별도다. `node experiments/first-integration-npc-autonomy-audit.mjs`로 재현할 수 있도록 작성했다. 이전 35e0f93의 Prototype checks success는 기존 prototype CI이며 이번 검산기 실행 증거가 아니다.
