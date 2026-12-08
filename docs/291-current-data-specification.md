@@ -550,6 +550,12 @@ stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPr
 [300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정)·[현행 입장 선정 장부](research-data/current-world-admission-selection-v0.1-2026-12-08.json)의 기존 46 typed key, 14 MF와 현행 지원 깊이/실제 필수값/조건부를 사용. 443/33·289/26·23 원본과 exact refs·null 및 미등록 음료 두 키 보존. fixed storage cap은 기존 PlaceZoneServiceState/AssetInstance/InitialManifest/ResourceLedger의 실제 zone, owner/custody/rights, supported storage points+mass, 각 actual body/lot/parent/잔량/품질/빈 몸체와 결속; 가방/작은 용기의 grid와 별도, 실제 공간/권리/설비 지원 전 null. 초기 배정·실제 지역/관측·환경/사건·유한 원천의 출처/판본/hash와 actual rights/품질을 검수. MF13 일상 위생은 필수 아님, MF14와 미선정 실제 효과/기능은 조건부. MF별 accepted는 모두 false, 실제 OSM 객체/RegionPackage/rights/actual manifest/physical DB 없음. 혼합 56일 비교는 정적·독립 H 실행, 실제 P3/B04/B05/DB-01~03 인수 아님.
 
 
+
+### 6.8 콘텐츠 명칭과 인물 identity
+
+[292 §23](292-current-design-system.md#23-ui아트음악과-콘텐츠-명명-선정)·[명명 장부](research-data/current-design-name-and-asset-selection-v0.1-2026-12-08.json). 기존443 Definition name/typed key와 67 ko-KR 표시명 후보 분리. locale key는 assetId/판본·configuration 및 실제 actor identity와 독립. Actor/InitialManifest/RunBinding에서 가상 이름을 초기 선택/저장, dedicated seed/version; Knowledge의 개인 claim/관측/확인·정정. 이름/초상/LLM에서 인물·권한·능력·관계를 만들지 않는다. 기존 논리 책임 내 후보, 실제 필드/DDL/이름 적용·새 정의/개체 생성 없음.
+
+
 ## 7. 기존 연구용 DB와 실제 제품 DB의 경계
 
 - U208: 43개 연구용 표/1,605행/22 맥락, 33객체/289필드. 원본 DB의 440개+3 보충=443의 typed 등록 자료 및 검토 package. U217 v0.4는 기존 값/판본/7 확장 후보를 layered manifest로 연결.
