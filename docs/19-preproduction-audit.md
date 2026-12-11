@@ -22,7 +22,7 @@
 
 **선행 연구 현황 U89 (2026-12-01):** [연구69](69-catalogue-specification-profiles-and-compatibility-study.md)에서 제품 표본4개·주장55개(F35/V20)와 출처 불일치1건을 [DB v0.2](research-data/catalogue-research-v0.2-2026-12-01.sqlite)에 적재했다. 정의440개는 그대로이고 출처는 총21개다. [18개 무결성 검사](research-data/catalogue-research-validation-v0.2-2026-12-01.json), U88 무프로필 DB 해시 재현, 숫자 단위 누락 거부/기존 출력 보존을 확인했다. 대표 사양 1차 작성이며 실측·세계 자산/행동·사람 검증과 CAT00/R/C/T 전체 완료는 아니다. U83/D24·U21 유지.
 
-**선행 연구 현황 U88 (2026-12-01):** [연구68](68-catalogue-database-and-korean-equipment-study.md)과 [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에서 아이템·차량·시설 카탈로그 확장 및 근거 연결 연구 DB를 작성·실행했다. 정의440/관계546/출처13/주장47/범위조정7, 참조·출처·범위11개 검사와 원본4 Git blob 일치·손상 원본 거부를 확인했다. 연구 데이터 무결성 결과이며 제품·사람 검증이 아니다. 실물 규격/호환·분포·가용성·권리 및 R/C/T 게이트는 미완료, U83/D24·U21 유지.
+**선행 연구 현황 U88 (2026-12-01):** [연구68](68-catalogue-database-and-korean-equipment-study.md)과 [#17 CAT00](https://github.com/JDeun/survive-game-project/issues/17)에서 아이템·차량·시설 카탈로그 확장 및 근거 연결 연구 DB를 작성·실행했다. 정의440/관계546/출처13/주장47/범위조정7, 참조·출처·범위11개 검사와 원본4 Git blob 일치·손상 원본 거부를 확인했다. 연구 데이터 무결성 결과이며 제품·사람 검증이 아니다. 실물 규격/호환·분포·가용성·권리 및 R/C/T 게이트는 미완료, U83/D24·U21 유지.
 
 **선행 연구 현황 U86 (2026-12-01):** [연구67](67-minimum-care-and-household-sanitation-scope-study.md)에서 C01/C02의 국내 근거·최소 상태/행동 연결과 P01~04를 작성했다. 해당 하위 질문은 해소로 구분하며 C01/C02 전체는 대표 조건 C08 감사 후 종료 검토한다. 기존 C06 이관·R 8/12 이력과 실제 권리/사람/제작·범위 검증, C00/R00 열린 상태·U21 동결 유지.
 
@@ -39,7 +39,7 @@
 - 최초 감사 기준일: 2026-11-30 / Asia/Seoul.
 - 감사 기준: `6e12a90d65e1bfa959df4eb58851582ed1661969`, README 및 docs/01~18 문서 구조·결정 등록부·실험/검증 기록 대조. 코드 전수 감사, 새 테스트 실행 및 사용자 플레이테스트는 아니다.
 - 사용자 요청: 개발보다 성긴 기획/조사 보완, 종합 감사와 GitHub 조사 이슈, 참고작 심층 분석 착수.
-- 상위 [R00 #2](https://github.com/JDeun/servive-game-project/issues/2). 신규 제품 기능 개발을 동결하고 기존 Core v0.3 및 브라우저 시제품 v0.1을 검증 도구로 보존한다. 연구 우선순위 및 재개 기준은 검토자의 제안이다. 게임 기능의 최종 확정이 아니다.
+- 상위 [R00 #2](https://github.com/JDeun/survive-game-project/issues/2). 신규 제품 기능 개발을 동결하고 기존 Core v0.3 및 브라우저 시제품 v0.1을 검증 도구로 보존한다. 연구 우선순위 및 재개 기준은 검토자의 제안이다. 게임 기능의 최종 확정이 아니다.
 - 관련: [기존 결정](03-decisions-and-open-questions.md), [기존 감사](09-game-design-audit.md), [참고작 1차 분석](20-reference-game-study.md).
 
 ## 1. 감사 결론과 증거의 지위
@@ -51,7 +51,7 @@
 | 01~09 | 콘셉트·D01~D22와 검토안·G/A 공백·작성 시나리오 | 디자인 헌장·핵심 재미·시장·최종 제품 결정 |
 | 10~11,13,15~16 | 임시 상태/시간/수납, 관측 경계, 저장, 기간/선택적 대피의 실행 계약 | 실제 생리 근거, 일반화된 사건/관계/탐색, 무한 생존 |
 | 17 | 96조합과 64개 공통 진행 비교, 24/72/168시간의 생존 사례 32/21/6(각 32) | 대표성·생존 확률·최적 전략·도구 가치·적응형 재계획 |
-| 18, [PR #1](https://github.com/JDeun/servive-game-project/pull/1), [CI](https://github.com/JDeun/servive-game-project/actions/runs/46367786673) | 병합된 연결 UI, Node 249개 + 모바일 Chromium 12개 이름 붙인 검사 | 사람의 조작감·이해·재시도·감정·실기기·실제 지도·교육 효과 |
+| 18, [PR #1](https://github.com/JDeun/survive-game-project/pull/1), [CI](https://github.com/JDeun/survive-game-project/actions/runs/46367786673) | 병합된 연결 UI, Node 249개 + 모바일 Chromium 12개 이름 붙인 검사 | 사람의 조작감·이해·재시도·감정·실기기·실제 지도·교육 효과 |
 
 24시간/100P/6×4/8kg/상태·이동계수는 임시 실험값이다. 문서 07의 서술 상태와 구간형 무게 벌점은 역사적 사례, 10/15/16의 규칙은 최신 시제품 계약이다. 40P 수동 잔류 사례와 96조합의 적극 매트/배급 확보는 다른 행동 정책이다. 집 경로의 난방 조건 중복, G 난방 중단에서 동일 실패 시각(38시간48분)은 고정 행동과 보온 설치 제한에 따른 결과다. 라디오·손전등 미사용, 장갑 효과 미구현을 장비의 가치 없음으로 해석하지 않는다.
 
@@ -96,22 +96,22 @@ G/A 전체를 닫지 않는다. V0은 고정 규칙과 회귀 일부 통과, 범
 
 ## 4. 연구 등록 및 순서
 
-GitHub [R00 #2](https://github.com/JDeun/servive-game-project/issues/2)의 체크리스트와 하위 이슈를 관리 기준으로 사용한다. 공식 마일스톤/라벨 조회 및 생성 기능이 제한되어 상위 이슈 및 제목의 우선순위를 사용한다. 마일스톤 생성 완료로 기록하지 않는다.
+GitHub [R00 #2](https://github.com/JDeun/survive-game-project/issues/2)의 체크리스트와 하위 이슈를 관리 기준으로 사용한다. 공식 마일스톤/라벨 조회 및 생성 기능이 제한되어 상위 이슈 및 제목의 우선순위를 사용한다. 마일스톤 생성 완료로 기록하지 않는다.
 
 | ID | 우선 | 이슈 | 내용 | 상태 |
 | --- | --- | --- | --- | --- |
-| R01 | P0 | [#3](https://github.com/JDeun/servive-game-project/issues/3) | 디자인 헌장·대상 이용자·성공 기준 | [헌장·역할·기둥](35-design-charter-and-success-criteria.md) 및 [관찰 패킷](36-charter-playtest-protocol.md) 작성, 사람 관찰·최종 선택 미완 |
-| R02 | P0 | [#4](https://github.com/JDeun/servive-game-project/issues/4) | 참고작 심층 비교 | 1차 문헌 분석, 직접 관찰 미실행 |
-| R03 | P0 | [#5](https://github.com/JDeun/servive-game-project/issues/5) | 인접 경쟁작·시장·제품 포지셔닝 | [6종 문헌·한국 가격·30개 리뷰 목적 표본](34-competition-market-and-positioning-study.md), 수요/사람 관찰 미완 |
-| R04 | P0 | [#6](https://github.com/JDeun/servive-game-project/issues/6) | 현실 재난·기반시설·지역사회 사례 | 열림 |
-| R05 | P0 | [#7](https://github.com/JDeun/servive-game-project/issues/7) | 캐릭터·생존 과학·아이템·환경 모델 | 열림 |
-| R06 | P0 | [#8](https://github.com/JDeun/servive-game-project/issues/8) | NPC·사회·정보·윤리적 선택 | 열림 |
-| R07 | P0 | [#9](https://github.com/JDeun/servive-game-project/issues/9) | 실제 지도·GPS·생활권·탐색 및 데이터 권리 | 열림 |
-| R08 | P0 | [#10](https://github.com/JDeun/servive-game-project/issues/10) | 시나리오·사건·모드·장기 세계 설계 | 열림 |
-| R09 | P1 | [#11](https://github.com/JDeun/servive-game-project/issues/11) | 회차 경제·해금·난이도·재플레이 밸런스 | 열림 |
-| R10 | P0 | [#12](https://github.com/JDeun/servive-game-project/issues/12) | UX·온보딩·플레이 관찰 계획 | 열림 |
-| R11 | P1 | [#13](https://github.com/JDeun/servive-game-project/issues/13) | 아트·사운드·서사·표현 가이드 | 열림 |
-| R12 | P1 | [#14](https://github.com/JDeun/servive-game-project/issues/14) | MVP·플랫폼·배포·콘텐츠 생산·개발 재개 | 열림 |
+| R01 | P0 | [#3](https://github.com/JDeun/survive-game-project/issues/3) | 디자인 헌장·대상 이용자·성공 기준 | [헌장·역할·기둥](35-design-charter-and-success-criteria.md) 및 [관찰 패킷](36-charter-playtest-protocol.md) 작성, 사람 관찰·최종 선택 미완 |
+| R02 | P0 | [#4](https://github.com/JDeun/survive-game-project/issues/4) | 참고작 심층 비교 | 1차 문헌 분석, 직접 관찰 미실행 |
+| R03 | P0 | [#5](https://github.com/JDeun/survive-game-project/issues/5) | 인접 경쟁작·시장·제품 포지셔닝 | [6종 문헌·한국 가격·30개 리뷰 목적 표본](34-competition-market-and-positioning-study.md), 수요/사람 관찰 미완 |
+| R04 | P0 | [#6](https://github.com/JDeun/survive-game-project/issues/6) | 현실 재난·기반시설·지역사회 사례 | 열림 |
+| R05 | P0 | [#7](https://github.com/JDeun/survive-game-project/issues/7) | 캐릭터·생존 과학·아이템·환경 모델 | 열림 |
+| R06 | P0 | [#8](https://github.com/JDeun/survive-game-project/issues/8) | NPC·사회·정보·윤리적 선택 | 열림 |
+| R07 | P0 | [#9](https://github.com/JDeun/survive-game-project/issues/9) | 실제 지도·GPS·생활권·탐색 및 데이터 권리 | 열림 |
+| R08 | P0 | [#10](https://github.com/JDeun/survive-game-project/issues/10) | 시나리오·사건·모드·장기 세계 설계 | 열림 |
+| R09 | P1 | [#11](https://github.com/JDeun/survive-game-project/issues/11) | 회차 경제·해금·난이도·재플레이 밸런스 | 열림 |
+| R10 | P0 | [#12](https://github.com/JDeun/survive-game-project/issues/12) | UX·온보딩·플레이 관찰 계획 | 열림 |
+| R11 | P1 | [#13](https://github.com/JDeun/survive-game-project/issues/13) | 아트·사운드·서사·표현 가이드 | 열림 |
+| R12 | P1 | [#14](https://github.com/JDeun/survive-game-project/issues/14) | MVP·플랫폼·배포·콘텐츠 생산·개발 재개 | 열림 |
 
 P0는 제품의 주요 결정에 필요한 조사, P1은 그 결론에 의존한 상세화다. 사회적 선택과 데이터 권리의 **조사**를 P0로 두되 바로 개발하지 않는다. P1도 MVP에 필요한 범위는 재개 전 검토한다.
 
@@ -249,19 +249,19 @@ S172~S174는 공식 공지와 개발자 증언이며 원작 내부 판정·실�
 
 | 연구 | 현재 확보한 근거 | 다음 문서·설계 작업 | 실제 결정·관찰·검증이 필요한 것 |
 | --- | --- | --- | --- |
-| R00 [#2](https://github.com/JDeun/servive-game-project/issues/2) | 연구 목록·결정/가설·검증 수준과 재개 게이트 | 아래 선후 관계와 잔여 위험을 범위안에 유지 | 핵심 과제 결과와 위험을 보고 사용자 개발 재개 판단 |
-| R01 [#3](https://github.com/JDeun/servive-game-project/issues/3) | [35 헌장](35-design-charter-and-success-criteria.md), [36 관찰 계획](36-charter-playtest-protocol.md), 역할 A/B/C·성공 기준 | 선택 역할과 생존/관계/시간 범위를 45와 연결 | 역할·대상·결과 단위 선택, 실제 이해·선택·재시도 관찰 |
-| R02 [#4](https://github.com/JDeun/servive-game-project/issues/4) | [20 핵심 참고작](20-reference-game-study.md), [39 공간 플레이](39-pokemon-go-and-hybrid-spatial-play-study.md)의 공식 기능·판본·한계 | 미관찰한 조작·리듬·반복·실패 표현의 비교와 채택/유보 이유 보완 | 직접 플레이 증거 및 실제 설계 판단. 설명에 나온 기능을 재미 입증으로 바꾸지 않음 |
-| R03 [#5](https://github.com/JDeun/servive-game-project/issues/5) | [34](34-competition-market-and-positioning-study.md)의 인접 6작품·날짜/지역 고정 가격·30고유 리뷰 목적 표본·타깃/비목표 | U36 경제 방향에 맞는 제품 설명·제공 가치와 범위 연결 | 실제 기대·비구매 이유·체험·가격 수용·해외 대상/수요. 리뷰 수를 판매량으로 전환하지 않음 |
-| R04 [#6](https://github.com/JDeun/servive-game-project/issues/6) | [22 v0.3](22-disaster-services-and-community-study.md)의 장애/복구/지원/협력과 사회 갈등의 맥락·한계 | 첫 시나리오에 필요한 서비스 의존·운영 주체·관측/공급 경계를 선택 | 사례 편향·역사/현행 구분의 추가 검토, 추상화의 사용자 판단. 임상 모델·일반 복구율·교육 전이 미입증 |
-| R05 [#7](https://github.com/JDeun/servive-game-project/issues/7) | [23](23-survival-character-and-items-study.md), [30](30-character-background-and-container-study.md), [32](32-condition-dependent-load-study.md)의 상태·가방·부담 근거와 임시 계수 구분 | 가방 외 실제 품목 사양 표본, 수면/누적 피로/즉시 스태미나, 착용/설치/휴대/보관·중복 효과 경계 | 선택 가치·다른 가방/장소·재계획과 실제 조작. 안전 중량·치료/생존시간 주장으로 확대하지 않음 |
-| R06 [#8](https://github.com/JDeun/servive-game-project/issues/8) | [25](25-social-agents-and-information-study.md)·[26](26-companion-conflict-and-loss.md)·[40](40-facility-economy-and-need-driven-expeditions-study.md)·[41](41-coercion-betrayal-and-cost-of-survival-study.md)·[44](44-communications-radio-and-rumor-study.md)의 인물·갈등·정보 인과 | 첫 범위의 동시 요청·예약/취소·실제 인계·정보 수신과 공통 시간 계약 | 역할 선택, 거절/지원 실패/기만의 이해·관리 부담. 범용 NPC 실행·저장 미구현 |
-| R07 [#9](https://github.com/JDeun/servive-game-project/issues/9) | [27](27-location-data-and-exploration-study.md)·[39](39-pokemon-go-and-hybrid-spatial-play-study.md)의 레이어·공급 경로·권리/비용·비GPS 비교 계획 | V-World 미확인 공식 조건과 선택 자료의 표시·가공·저장·재배포·갱신 경계 | 첫 지역/공급자 선택, 데이터 품질·현실 이동 없이 완주·권한 철회·오프라인·호출량/비용·삭제의 실제 증거 |
-| R08 [#10](https://github.com/JDeun/servive-game-project/issues/10) | [28](28-scenarios-events-and-long-term-world-study.md)의 모드·사건/복구 계획, [42](42-first-expedition-paper-protocol.md)·[43](43-first-expedition-observation-packet.md)의 EX01 규칙/기록 양식 | 첫 유한 시나리오의 공통/고유 사건, 동시 사건·이동 중 중단·시간 압축 경계 | 서로 다른 제약이 실제 판단·재계획을 만드는지 관찰. 무한 모드를 검토 범위에 넣는다면 채택 판단 전에 장기 공급·회복·관계·콘텐츠 지속성 증거 필요 |
-| R09 [#11](https://github.com/JDeun/servive-game-project/issues/11) | [29](29-progression-economy-and-replay-study.md)의 해금·예산·실패 파밍·리롤·필수품/성장 격차 반례 | 준비 P와 작중 자산, 실패/재시작/리롤·중복 지급·정책 이전의 경계 | 해금·예산·저장 정책 선택, 실제 절충·지급/복원·재도전 동기. 현 품목으로 8kg 준비 한도 압박을 입증하지 않음 |
-| R10 [#12](https://github.com/JDeun/servive-game-project/issues/12) | [31](31-ux-onboarding-and-playtest-study.md)·[36](36-charter-playtest-protocol.md)·[43](43-first-expedition-observation-packet.md)의 과제·공개 규칙·빈 기록 양식 | 사용할 빌드·과제·버전·노출 기회 고정. COM을 모두 추가하지 않음 | 기존 5~8명 계획의 실제 관찰, 문제 우선순위·수정/재관찰, 터치·키보드·확대·무음·낭독·중단/복원 |
-| R11 [#13](https://github.com/JDeun/servive-game-project/issues/13) | [33](33-art-audio-and-narrative-direction-study.md)의 표현/무음/정보 경계·생산 조합 예시 | 소수 장면의 자산·상태 변주·문구·캡션·권리·호환 목록과 측정 단위 | 실제 제작/수정/통합 시간과 권리, 가독성·조합 호환·정서/반복 피로. 72/22 산술은 실측 아님 |
-| R12 [#14](https://github.com/JDeun/servive-game-project/issues/14) | [45](45-first-scope-platform-and-production-study.md)의 첫 범위·플랫폼/배포·BOM·위험·검증 순서 1차 연구 | 선택 범위와 타 연구의 남은 계약을 연결하고 비용 장부를 준비 | 최종 역할/범위/플랫폼/데이터·실측 제작비/일정, 사람/기기 결과 및 개발 재개 판단 |
+| R00 [#2](https://github.com/JDeun/survive-game-project/issues/2) | 연구 목록·결정/가설·검증 수준과 재개 게이트 | 아래 선후 관계와 잔여 위험을 범위안에 유지 | 핵심 과제 결과와 위험을 보고 사용자 개발 재개 판단 |
+| R01 [#3](https://github.com/JDeun/survive-game-project/issues/3) | [35 헌장](35-design-charter-and-success-criteria.md), [36 관찰 계획](36-charter-playtest-protocol.md), 역할 A/B/C·성공 기준 | 선택 역할과 생존/관계/시간 범위를 45와 연결 | 역할·대상·결과 단위 선택, 실제 이해·선택·재시도 관찰 |
+| R02 [#4](https://github.com/JDeun/survive-game-project/issues/4) | [20 핵심 참고작](20-reference-game-study.md), [39 공간 플레이](39-pokemon-go-and-hybrid-spatial-play-study.md)의 공식 기능·판본·한계 | 미관찰한 조작·리듬·반복·실패 표현의 비교와 채택/유보 이유 보완 | 직접 플레이 증거 및 실제 설계 판단. 설명에 나온 기능을 재미 입증으로 바꾸지 않음 |
+| R03 [#5](https://github.com/JDeun/survive-game-project/issues/5) | [34](34-competition-market-and-positioning-study.md)의 인접 6작품·날짜/지역 고정 가격·30고유 리뷰 목적 표본·타깃/비목표 | U36 경제 방향에 맞는 제품 설명·제공 가치와 범위 연결 | 실제 기대·비구매 이유·체험·가격 수용·해외 대상/수요. 리뷰 수를 판매량으로 전환하지 않음 |
+| R04 [#6](https://github.com/JDeun/survive-game-project/issues/6) | [22 v0.3](22-disaster-services-and-community-study.md)의 장애/복구/지원/협력과 사회 갈등의 맥락·한계 | 첫 시나리오에 필요한 서비스 의존·운영 주체·관측/공급 경계를 선택 | 사례 편향·역사/현행 구분의 추가 검토, 추상화의 사용자 판단. 임상 모델·일반 복구율·교육 전이 미입증 |
+| R05 [#7](https://github.com/JDeun/survive-game-project/issues/7) | [23](23-survival-character-and-items-study.md), [30](30-character-background-and-container-study.md), [32](32-condition-dependent-load-study.md)의 상태·가방·부담 근거와 임시 계수 구분 | 가방 외 실제 품목 사양 표본, 수면/누적 피로/즉시 스태미나, 착용/설치/휴대/보관·중복 효과 경계 | 선택 가치·다른 가방/장소·재계획과 실제 조작. 안전 중량·치료/생존시간 주장으로 확대하지 않음 |
+| R06 [#8](https://github.com/JDeun/survive-game-project/issues/8) | [25](25-social-agents-and-information-study.md)·[26](26-companion-conflict-and-loss.md)·[40](40-facility-economy-and-need-driven-expeditions-study.md)·[41](41-coercion-betrayal-and-cost-of-survival-study.md)·[44](44-communications-radio-and-rumor-study.md)의 인물·갈등·정보 인과 | 첫 범위의 동시 요청·예약/취소·실제 인계·정보 수신과 공통 시간 계약 | 역할 선택, 거절/지원 실패/기만의 이해·관리 부담. 범용 NPC 실행·저장 미구현 |
+| R07 [#9](https://github.com/JDeun/survive-game-project/issues/9) | [27](27-location-data-and-exploration-study.md)·[39](39-pokemon-go-and-hybrid-spatial-play-study.md)의 레이어·공급 경로·권리/비용·비GPS 비교 계획 | V-World 미확인 공식 조건과 선택 자료의 표시·가공·저장·재배포·갱신 경계 | 첫 지역/공급자 선택, 데이터 품질·현실 이동 없이 완주·권한 철회·오프라인·호출량/비용·삭제의 실제 증거 |
+| R08 [#10](https://github.com/JDeun/survive-game-project/issues/10) | [28](28-scenarios-events-and-long-term-world-study.md)의 모드·사건/복구 계획, [42](42-first-expedition-paper-protocol.md)·[43](43-first-expedition-observation-packet.md)의 EX01 규칙/기록 양식 | 첫 유한 시나리오의 공통/고유 사건, 동시 사건·이동 중 중단·시간 압축 경계 | 서로 다른 제약이 실제 판단·재계획을 만드는지 관찰. 무한 모드를 검토 범위에 넣는다면 채택 판단 전에 장기 공급·회복·관계·콘텐츠 지속성 증거 필요 |
+| R09 [#11](https://github.com/JDeun/survive-game-project/issues/11) | [29](29-progression-economy-and-replay-study.md)의 해금·예산·실패 파밍·리롤·필수품/성장 격차 반례 | 준비 P와 작중 자산, 실패/재시작/리롤·중복 지급·정책 이전의 경계 | 해금·예산·저장 정책 선택, 실제 절충·지급/복원·재도전 동기. 현 품목으로 8kg 준비 한도 압박을 입증하지 않음 |
+| R10 [#12](https://github.com/JDeun/survive-game-project/issues/12) | [31](31-ux-onboarding-and-playtest-study.md)·[36](36-charter-playtest-protocol.md)·[43](43-first-expedition-observation-packet.md)의 과제·공개 규칙·빈 기록 양식 | 사용할 빌드·과제·버전·노출 기회 고정. COM을 모두 추가하지 않음 | 기존 5~8명 계획의 실제 관찰, 문제 우선순위·수정/재관찰, 터치·키보드·확대·무음·낭독·중단/복원 |
+| R11 [#13](https://github.com/JDeun/survive-game-project/issues/13) | [33](33-art-audio-and-narrative-direction-study.md)의 표현/무음/정보 경계·생산 조합 예시 | 소수 장면의 자산·상태 변주·문구·캡션·권리·호환 목록과 측정 단위 | 실제 제작/수정/통합 시간과 권리, 가독성·조합 호환·정서/반복 피로. 72/22 산술은 실측 아님 |
+| R12 [#14](https://github.com/JDeun/survive-game-project/issues/14) | [45](45-first-scope-platform-and-production-study.md)의 첫 범위·플랫폼/배포·BOM·위험·검증 순서 1차 연구 | 선택 범위와 타 연구의 남은 계약을 연결하고 비용 장부를 준비 | 최종 역할/범위/플랫폼/데이터·실측 제작비/일정, 사람/기기 결과 및 개발 재개 판단 |
 
 ### 완료 표시의 기준
 
@@ -353,16 +353,16 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U57 — 다중 지리 공급원 결합·충돌 해결 및 연구 이슈 정리 (2026-12-01)
 
-[연구 60](60-geodata-conflation-and-conflict-policy-study.md) 및 [문서 커밋](https://github.com/JDeun/servive-game-project/commit/7aa352cf03bb782a8f731e65f785fca836ad5139). 공식 GIS건물통합정보/상권정보 메타데이터, POI conflation 문헌 공개 범위, 다중 관계·원천 provenance·결측/충돌·시간·검증 게이트와 합성 종이 반례 12개(CF01~12). 실제 API·지도 통합·제품 코드/시험·사람 관찰 없음. 앞선 연구 기록의 열린 상태와 통계는 당시 값으로 보존한다.
+[연구 60](60-geodata-conflation-and-conflict-policy-study.md) 및 [문서 커밋](https://github.com/JDeun/survive-game-project/commit/7aa352cf03bb782a8f731e65f785fca836ad5139). 공식 GIS건물통합정보/상권정보 메타데이터, POI conflation 문헌 공개 범위, 다중 관계·원천 provenance·결측/충돌·시간·검증 게이트와 합성 종이 반례 12개(CF01~12). 실제 API·지도 통합·제품 코드/시험·사람 관찰 없음. 앞선 연구 기록의 열린 상태와 통계는 당시 값으로 보존한다.
 
-- [#5 R03](https://github.com/JDeun/servive-game-project/issues/5): 명시 완료 조건 3/3 충족으로 completed 종료. 가격·시장 수요·최종 타깃 확정 아님. V-R03-1~4와 비구매 이유/사용자 기대는 #12, V-R03-5 및 해외 대상·가격 수용성/제작비 비교는 #14에 미완료 체크로 이관.
+- [#5 R03](https://github.com/JDeun/survive-game-project/issues/5): 명시 완료 조건 3/3 충족으로 completed 종료. 가격·시장 수요·최종 타깃 확정 아님. V-R03-1~4와 비구매 이유/사용자 기대는 #12, V-R03-5 및 해외 대상·가격 수용성/제작비 비교는 #14에 미완료 체크로 이관.
 - #2의 R03 체크만 완료. #2~#14 중 #5를 제외한 12개 이슈는 미충족 조건 때문에 유지. 확인된 PR #1은 이미 merged/closed. 신규 PR·제품 코드·실행 스크립트 없음.
 - 기존 제품/시험·저장/종료 계약 및 U21 개발 동결 유지. 다음 종이 연구는 건물/시설별 가상 내부 공간 및 물자·시간·운영 상태의 통합이며 실제 위치의 내부 접근/위험이나 현재 재고 추정은 제외.
 
 
 ## U58 — 가상 내부 공간 추상화 (2026-12-01)
 
-[연구 61](61-fictional-interior-space-abstraction-study.md) 및 [커밋](https://github.com/JDeun/servive-game-project/commit/a275032b8b0489efabf86071fc04bca542dbc89e). OGC IndoorGML 2.0 공개 개념 설명과 S160 재확인; L0~L3 비교, L1 후보, IN01~05 작성 카드 및 INV1~8 검토 조건. 기존 18/54/17·167/20, EX01·제품/시험 및 U21 동결 보존. 실제 생성/사람/기기·권리·제작량 미확인. #2/#7/#9/#10/#14 연결, 미완료 상태 유지. 다음은 시설/구역별 물자와 시간 장부 연구.
+[연구 61](61-fictional-interior-space-abstraction-study.md) 및 [커밋](https://github.com/JDeun/survive-game-project/commit/a275032b8b0489efabf86071fc04bca542dbc89e). OGC IndoorGML 2.0 공개 개념 설명과 S160 재확인; L0~L3 비교, L1 후보, IN01~05 작성 카드 및 INV1~8 검토 조건. 기존 18/54/17·167/20, EX01·제품/시험 및 U21 동결 보존. 실제 생성/사람/기기·권리·제작량 미확인. #2/#7/#9/#10/#14 연결, 미완료 상태 유지. 다음은 시설/구역별 물자와 시간 장부 연구.
 
 
 ## U59 — R02/R04 자료조사 종료 및 미완료 검증의 이관 (2026-12-01)
@@ -376,7 +376,7 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U60 — R05 사전 자료·개념·종이 연구 종료 (2026-12-01)
 
-[23 U60](23-survival-character-and-items-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/1041593c8aee4fd03091e71d494815cab9b21760). 제조사/판매자 공개 제품 9모델(질량 9/가격 8/공간 정보 8, 미국 USD 표본), NIH 수면/CDC 열 환경·PPE·위생/WHO 서비스 연속성과 24/30/32/46/49/50/52/53/54/61의 기존 근거를 통합. 원인→매개 상태→효과의 책임, 착용/설치/보관 및 독립 제약, P01~12의 수동 종이 반례·비교 계획을 보완했다. 실물 측정/국내 대표 가격, 실제 사람·제품/기기·동적 시뮬레이션·새 계수/균형 검증 없음.
+[23 U60](23-survival-character-and-items-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/1041593c8aee4fd03091e71d494815cab9b21760). 제조사/판매자 공개 제품 9모델(질량 9/가격 8/공간 정보 8, 미국 USD 표본), NIH 수면/CDC 열 환경·PPE·위생/WHO 서비스 연속성과 24/30/32/46/49/50/52/53/54/61의 기존 근거를 통합. 원인→매개 상태→효과의 책임, 착용/설치/보관 및 독립 제약, P01~12의 수동 종이 반례·비교 계획을 보완했다. 실물 측정/국내 대표 가격, 실제 사람·제품/기기·동적 시뮬레이션·새 계수/균형 검증 없음.
 
 - #7 R05 completed: 자료·개념·종이 연구 종료. 원래 실제 선택 시험·V-R05-1~6·V-U31-1~6·RPSY-1/3/6의 실제 비교 및 사용자 판단, 계수 균형은 미완료로 명시하며 #2/#8/#10/#11/#12/#14에 이관. 기존 8종/167 후보·수치/제품 코드/시험/EX01·저장/종료 계약 및 U21 개발 동결 유지.
 - #2 체크는 #4/#5/#6/#7의 사전 연구 완료(4/12)로 갱신. 전체 재개 조건은 미체크 유지. #3/#8~#14는 열린 연구. 다음 집중 대상 R06: 공통 시간·동시 행동·예약/실제 이전, 돌봄/합의/거절/이탈 및 정보, 상실/회복·장기 사회 근거를 기존 25/26/40/41/44/47/55와 연결하고 미완료 체크를 기준으로 종료 판단.
@@ -384,12 +384,12 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U61 — 개인·가방별 휴대 한도 보완 (2026-12-01)
 
-[32 U61](32-condition-dependent-load-study.md), [연구 커밋](https://github.com/JDeun/servive-game-project/commit/a3cfa673ebb7f6e26831bf4be4a083dc66a53dff). 군 대상 하중 문헌·국내 KNHANES/국민체력100·3개 제품 모델의 공개 권장 하중을 검토하고 전역 8kg 상한과 개인 지속/행동별 가능 한도·가방 구조 한도의 구분, 가상 6개 대조를 기록. 실제 파손 한도/안전 중량·한국군 완전군장 규격/실물/사람 검증 없음. #7 closed 유지, #2/#10/#11/#12/#14에 미확정 수치·분포·균형/UX/동적·저장 검증 체크 추가. U60 사전 연구 종료 비율 4/12 유지, U21 개발 동결·기존 회귀값/제품/시험 변경 없음.
+[32 U61](32-condition-dependent-load-study.md), [연구 커밋](https://github.com/JDeun/survive-game-project/commit/a3cfa673ebb7f6e26831bf4be4a083dc66a53dff). 군 대상 하중 문헌·국내 KNHANES/국민체력100·3개 제품 모델의 공개 권장 하중을 검토하고 전역 8kg 상한과 개인 지속/행동별 가능 한도·가방 구조 한도의 구분, 가상 6개 대조를 기록. 실제 파손 한도/안전 중량·한국군 완전군장 규격/실물/사람 검증 없음. #7 closed 유지, #2/#10/#11/#12/#14에 미확정 수치·분포·균형/UX/동적·저장 검증 체크 추가. U60 사전 연구 종료 비율 4/12 유지, U21 개발 동결·기존 회귀값/제품/시험 변경 없음.
 
 
 ## U62 — R06 사전 자료·개념·종이 연구 종료 (2026-12-01)
 
-[연구25 U62](25-social-agents-and-information-study.md) · [연구 커밋](https://github.com/JDeun/servive-game-project/commit/b9f8dab29cd5ad3b9ec02554a385c25046f1317a) · [동일 시각 인계/소비 경계 정정](https://github.com/JDeun/servive-game-project/commit/4bab7dbea088ab53aad365362a5bcc91529e5ebc). 서울/안산 사회 연구와 2024 국내 회복 연구, IOM 2026/UNDP의 장기 분쟁 사회 결속·회복 공개 소개, IFRC 주민 참여 및 공동행위·상실의 학술/공식 근거를 검토했다. 기존 NPC/사회/정보/동행·건강/시간·장부와 U60~61의 개인 능력/가방/하중을 통합. 공동 목표와 개인 동의·예약/실제 이전·거절/철회/외생 실패/이탈 및 공통 세계 시간·수신과 기억/관계·객관적 책임/주관 감정·복기의 계약을 보완. 동일 가상 초기 자원 6단위의 5분기 장부를 수동 대조, RC01~10 종이 비교/요구를 작성했다. 실제 스케줄러/시뮬레이션·제품/저장·LLM/사람 실증 없음.
+[연구25 U62](25-social-agents-and-information-study.md) · [연구 커밋](https://github.com/JDeun/survive-game-project/commit/b9f8dab29cd5ad3b9ec02554a385c25046f1317a) · [동일 시각 인계/소비 경계 정정](https://github.com/JDeun/survive-game-project/commit/4bab7dbea088ab53aad365362a5bcc91529e5ebc). 서울/안산 사회 연구와 2024 국내 회복 연구, IOM 2026/UNDP의 장기 분쟁 사회 결속·회복 공개 소개, IFRC 주민 참여 및 공동행위·상실의 학술/공식 근거를 검토했다. 기존 NPC/사회/정보/동행·건강/시간·장부와 U60~61의 개인 능력/가방/하중을 통합. 공동 목표와 개인 동의·예약/실제 이전·거절/철회/외생 실패/이탈 및 공통 세계 시간·수신과 기억/관계·객관적 책임/주관 감정·복기의 계약을 보완. 동일 가상 초기 자원 6단위의 5분기 장부를 수동 대조, RC01~10 종이 비교/요구를 작성했다. 실제 스케줄러/시뮬레이션·제품/저장·LLM/사람 실증 없음.
 
 - #8 R06 completed: 기존 상단 3개 조건 및 사전 문헌/개념/종이 연구 완료. 실제 V-R06-1~6·V-NPC-1~5·RPSY-2/6 및 U60 돌봄/동행·U61 개인 능력/하중 검증, 사용자 승인, 실제 동시 행동/예약·저장·정보/표현/균형/생산 범위는 #2/#3/#10/#11/#12/#13/#14의 U62 미완료 체크로 이관했다. 실제 검증을 완료로 처리하지 않음.
 - #2 상위 체크 #4/#5/#6/#7/#8 (5/12 사전 연구) 갱신. 열린 연구 #3/#9~#14 및 상위 #2. U21 기능 개발 동결 유지, 기존 제품 코드/카탈로그/시험/EX01/저장·종료 계약 보존. 다음 집중 연구 R07: 국내 실제 생활권 자료의 권리 및 획득 가능성/정합성·결합/가상 공간의 경계, 실제 검증과 사전 연구 완료 조건을 대조.
@@ -397,14 +397,14 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U63 — R07 지도 공급원·권리·비용 및 비GPS 연구 감사 (2026-12-01)
 
-[27 U63](27-location-data-and-exploration-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/8a3d4281777a41c829d49efb4afd673d30a78039). 공식 공간정보산업진흥원/공공데이터포털에서 VWorld 지도/다운로드/API 구분 및 지오코더 실시간 전용/저장 금지를 확인했다. 통합/오픈API 원문 접근 재시도 실패(502/접근 불가), 2026-10-30 개정 관련 외부 상업 이용 해석 상충으로 권한 미확정. VWorld API/타일/3D의 데이터 축적·가공·배포는 기본 후보 보류. 개별 파일 라이선스와 데이터 생산기관/국외 반출·ODbL 파생 DB/공공누리/제3자 계약은 독립 검토. OSM 공용 타일의 오프라인 수집 금지, Geofabrik 파일 목록, Kakao 추가 과금표, NAVER Maps 전환 및 신규 가격 재확인 미완료를 기록했다. 위치정보법 공개 조문/Apple·Android의 권한·최소 데이터 흐름, GEO01~08 종이 반례와 가상 비용/패키지 산술. 실제 제품·GPS·API/지도 원본/통합/실기기/사람·저장/삭제/비용/법률 검증 없음.
+[27 U63](27-location-data-and-exploration-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/8a3d4281777a41c829d49efb4afd673d30a78039). 공식 공간정보산업진흥원/공공데이터포털에서 VWorld 지도/다운로드/API 구분 및 지오코더 실시간 전용/저장 금지를 확인했다. 통합/오픈API 원문 접근 재시도 실패(502/접근 불가), 2026-10-30 개정 관련 외부 상업 이용 해석 상충으로 권한 미확정. VWorld API/타일/3D의 데이터 축적·가공·배포는 기본 후보 보류. 개별 파일 라이선스와 데이터 생산기관/국외 반출·ODbL 파생 DB/공공누리/제3자 계약은 독립 검토. OSM 공용 타일의 오프라인 수집 금지, Geofabrik 파일 목록, Kakao 추가 과금표, NAVER Maps 전환 및 신규 가격 재확인 미완료를 기록했다. 위치정보법 공개 조문/Apple·Android의 권한·최소 데이터 흐름, GEO01~08 종이 반례와 가상 비용/패키지 산술. 실제 제품·GPS·API/지도 원본/통합/실기기/사람·저장/삭제/비용/법률 검증 없음.
 
 - #9는 **열림 유지**: 기존 VWorld 공식 약관 직접 확인 조건 및 실제/개별 자료 권리·검증 미완료. 직접 확인 실패를 체크 완료로 바꾸거나 조사 범위를 임의 축소하지 않는다. #2/#10/#12/#14 후속 검증 연결. 사전 연구 종료 5/12 유지, 상위 R00 및 U21 개발 동결. VWorld와 독립적인 L0 가상 생활권의 시나리오·사건/장기 세계 R08 연구는 병렬 진행 가능. 기존 제품/시험/저장/종료 계약 보존.
 
 
 ## U64 — R08 사전 자료·개념·종이 연구 종료 (2026-12-01)
 
-[연구28 U64](28-scenarios-events-and-long-term-world-study.md) · [연구 커밋](https://github.com/JDeun/servive-game-project/commit/c8c5afcb1a8e4f503086a2703a95f0620a8d404d). UNDRR/IFRC 회복·거처 및 IRP 2025·World Bank 2020 공개 소개, Frostpunk 2018/The Long Dark 모드 출처 보완. 기존 SC01~04를 수시간/수일/수주/장기 비교에 연결, 전역 고정 붕괴 단계 배제. U60~63 개인 상태/하중·동행/동의/정보·비GPS/지역 권리, 공급·생산/품질/거점·이주/서비스/사회·주관 정서와 공통 시계/저장·종료 계약을 통합. 동일 외생 조건의 6주기 3정책 수동 장부 및 W01~10 종이 반례; 대기/조기/지연 작업 미충족 4/0/2, 종료 재고 모두 0, 외부 유한 자산 보존. 실제 건강/품질/동적/장기/무한 모드·스케줄러·게임 플레이/저장/사람 검증 아님.
+[연구28 U64](28-scenarios-events-and-long-term-world-study.md) · [연구 커밋](https://github.com/JDeun/survive-game-project/commit/c8c5afcb1a8e4f503086a2703a95f0620a8d404d). UNDRR/IFRC 회복·거처 및 IRP 2025·World Bank 2020 공개 소개, Frostpunk 2018/The Long Dark 모드 출처 보완. 기존 SC01~04를 수시간/수일/수주/장기 비교에 연결, 전역 고정 붕괴 단계 배제. U60~63 개인 상태/하중·동행/동의/정보·비GPS/지역 권리, 공급·생산/품질/거점·이주/서비스/사회·주관 정서와 공통 시계/저장·종료 계약을 통합. 동일 외생 조건의 6주기 3정책 수동 장부 및 W01~10 종이 반례; 대기/조기/지연 작업 미충족 4/0/2, 종료 재고 모두 0, 외부 유한 자산 보존. 실제 건강/품질/동적/장기/무한 모드·스케줄러·게임 플레이/저장/사람 검증 아님.
 
 - #10 R08 completed: 상단 3조건 및 사전 연구 완료. 실제 V-R08-1~8, U60 V-R05/V-U31/RPSY, U61 하중, U62 V-R06/V-NPC 동의·예약/실제 인계/개인 활동·돌봄/관계, U63 R07 지도/권리·비GPS/기상/오프라인과 관련 V-LT/SM/CLK, 사용자 결정·유한 장기 실증·무한 모드 채택의 조건은 #2/#3/#9/#11/#12/#13/#14에 미완료 이관. 기존 96조합 고정 정책과 30/90주기 장부/25 단언 및 EX01은 소급 변경하지 않음. U21 제품 개발 동결/제품 코드·시험·카탈로그/저장/종료 계약 유지.
 - #2 상위 연구 완료 체크 #4/#5/#6/#7/#8/#10 (6/12). 열린 연구 #3/#9/#11~#14 및 상위 #2. R07 #9의 VWorld 원문 직접 확인·개별 권리 미완료는 그대로 유지. 다음 집중 R09: 기존 준비 P/회차 보상·성장/해금·재추첨/난이도 및 조건부 작중 거래와 U60/61 실제 물품/가방·하중 후보, U62/64 유한 장부·지속성/종료/복기·검증의 사전 연구 계약 정리. 실제 제품 검증·사용자 승인/R00 재개 조건은 미완료.
@@ -412,7 +412,7 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U65 — 전쟁·사회 붕괴·아포칼립스 범위 감사 및 R08 재개 (2026-12-01)
 
-[연구28 U65](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/e5cfdcd932dafc5fc105d7f190f7b418992dec10). 사용자 지적과 기존 D08/D10/D12/D17/D21에 따라 SC01~04의 재난 중심 편중을 명시. ICRC/WHO/UNHCR 및 UNDRR의 공개 소개, TWoM/CDDA/Fallout의 공식 소개를 근거로 전쟁 초기/장기/이후 W01~03, 사회 기능 붕괴/광역 아포칼립스/이후 A01~03의 가상 민간인 브리프를 작성. 실제 원작 플레이/세계·사람 실측/제품 구현 없음. 기존 #10 U64 완료 이력은 보존하되 확대된 범위의 추가 조건을 충족할 때까지 다시 open, #2 체크 미완료로 갱신. #3/#11/#12/#13/#14에 범위와 검증 연결. 현재 종료 5/12, #9 권리 미확인 유지, U21 동결. 다음 우선 연구는 U65의 전쟁·사회 붕괴·아포칼립스 비교 및 기존 시스템의 공통 계약 감사이며 기존 R09도 병렬 연구 가능. 구체 군사 작전/현실 위험 예측·초자연 설정 자동 확정 없음.
+[연구28 U65](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/e5cfdcd932dafc5fc105d7f190f7b418992dec10). 사용자 지적과 기존 D08/D10/D12/D17/D21에 따라 SC01~04의 재난 중심 편중을 명시. ICRC/WHO/UNHCR 및 UNDRR의 공개 소개, TWoM/CDDA/Fallout의 공식 소개를 근거로 전쟁 초기/장기/이후 W01~03, 사회 기능 붕괴/광역 아포칼립스/이후 A01~03의 가상 민간인 브리프를 작성. 실제 원작 플레이/세계·사람 실측/제품 구현 없음. 기존 #10 U64 완료 이력은 보존하되 확대된 범위의 추가 조건을 충족할 때까지 다시 open, #2 체크 미완료로 갱신. #3/#11/#12/#13/#14에 범위와 검증 연결. 현재 종료 5/12, #9 권리 미확인 유지, U21 동결. 다음 우선 연구는 U65의 전쟁·사회 붕괴·아포칼립스 비교 및 기존 시스템의 공통 계약 감사이며 기존 R09도 병렬 연구 가능. 구체 군사 작전/현실 위험 예측·초자연 설정 자동 확정 없음.
 
 
 ## U66 — 기존 완료 연구의 전쟁·사회 시스템 붕괴·아포칼립스 범위 재감사 (2026-12-01)
@@ -436,37 +436,37 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U67 — R04 확대 연구 재종료 및 Little City 기술 참고 감사 (2026-12-01)
 
-[연구22 U67](22-disaster-services-and-community-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/1b8aec86f880bc5da5025f11de3d3f99b43228d1). 우크라이나 초기/후속 의료 접근(WHO), 예멘 경제 분절/지역 서비스(World Bank), 시리아 귀환/재통합(NRC/UNHCR), 레바논 피해/복구 추정·사업 승인, 한국전쟁 이후 재건(서울기록원/국가기록원), 아이티 복합 위기(2026 공개 색인 초록, 상세 재열람 Loading) 및 UNDRR 시스템 위험을 비교. RW01~06, L/W/A 동일 상태 축·가상 4주기 보존 장부(소비 4/4/3, 미충족 0/0/1) 및 반례, 현실 관측과 가상 아포칼립스 구분. 실제 원자료/현장·임상/전쟁/완전 붕괴 예측 및 제품/사람 실측 없음. #6의 U66 체크 3/3 완료로 completed 재종료; #2/#7/#8/#9/#10/#11/#12/#13/#14 연결, U59 사용자/교육/실제 검증 미완료 이관 유지.
+[연구22 U67](22-disaster-services-and-community-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/1b8aec86f880bc5da5025f11de3d3f99b43228d1). 우크라이나 초기/후속 의료 접근(WHO), 예멘 경제 분절/지역 서비스(World Bank), 시리아 귀환/재통합(NRC/UNHCR), 레바논 피해/복구 추정·사업 승인, 한국전쟁 이후 재건(서울기록원/국가기록원), 아이티 복합 위기(2026 공개 색인 초록, 상세 재열람 Loading) 및 UNDRR 시스템 위험을 비교. RW01~06, L/W/A 동일 상태 축·가상 4주기 보존 장부(소비 4/4/3, 미충족 0/0/1) 및 반례, 현실 관측과 가상 아포칼립스 구분. 실제 원자료/현장·임상/전쟁/완전 붕괴 예측 및 제품/사람 실측 없음. #6의 U66 체크 3/3 완료로 completed 재종료; #2/#7/#8/#9/#10/#11/#12/#13/#14 연결, U59 사용자/교육/실제 검증 미완료 이관 유지.
 
-[연구20 U67](20-reference-game-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/06cc518cc8cb815f30f1e6ea4f84c0c74c7689b8). 사용자 제안 Little City의 [고정 커밋 b8fa39b](https://github.com/yaoderek/littlecity.io/tree/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4) tree/README/MIT 및 관련 소스를 읽기 전용으로 검토. 시드·World/Shape/Dressing/표시 분리, 규칙/파트·청크/차분 갱신 및 주민 이동/작업·인계·보관의 개념은 기술 참고 후보; 유희적 폴백 생산/스토어 제거·군중 cap 및 형상 중심 저장은 생존의 유한 자원/권위 인구·시간·상태/관계의 영속성을 대신할 수 없다. LC01~04의 제작/표현/재현·상태 보존 검증을 #4/#8/#9/#10/#13/#14에 연결. 실제 코드/의존성/자산 이식·게임 실행/테스트·벤치마크·외부 분석 서비스 도입 없음. #4의 U66 전쟁/아포칼립스 비교 미완료 유지.
+[연구20 U67](20-reference-game-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/06cc518cc8cb815f30f1e6ea4f84c0c74c7689b8). 사용자 제안 Little City의 [고정 커밋 b8fa39b](https://github.com/yaoderek/littlecity.io/tree/b8fa39b5779db8dd8d6b21bc5f3175aff5e144a4) tree/README/MIT 및 관련 소스를 읽기 전용으로 검토. 시드·World/Shape/Dressing/표시 분리, 규칙/파트·청크/차분 갱신 및 주민 이동/작업·인계·보관의 개념은 기술 참고 후보; 유희적 폴백 생산/스토어 제거·군중 cap 및 형상 중심 저장은 생존의 유한 자원/권위 인구·시간·상태/관계의 영속성을 대신할 수 없다. LC01~04의 제작/표현/재현·상태 보존 검증을 #4/#8/#9/#10/#13/#14에 연결. 실제 코드/의존성/자산 이식·게임 실행/테스트·벤치마크·외부 분석 서비스 도입 없음. #4의 U66 전쟁/아포칼립스 비교 미완료 유지.
 
 현재 확대 범위 사전 연구 종료 1/12(#6), 기존 연구 이력 보존. #9의 권리/VWorld 원문 미확인 등 미완료 유지. 다음 집중 연구는 R02 #4의 U66 전쟁·포스트 아포칼립스 참고작 비교와 적용/배제·공통 계약 매트릭스이며 Little City는 별도 기술 참고작으로 유지. 기존 제품 코드/시험/카탈로그/저장 및 U21 개발 동결 유지.
 
 
 ## U68 — R02 확대 연구 재종료 및 지역 적응형 시나리오 연구 (2026-12-01)
 
-[연구20 U68](20-reference-game-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/0de88c9e93e4892147560e3efaafb458fdf1ace4). TWoM Final Cut·CDDA 공식 문서·PZ Build42.20/2026-04 지역 시작 제한과 planned features·Fallout New Vegas·Frostpunk 원작 Endless·NEO Scavenger PC·IFZ EA 공식 자료의 7작품을 전쟁/붕괴 및 장기 세계 관점에서 비교하고 W01~03/A01~03 적용/배제·반례 및 R01/R05/R06/R07/R08/R09/R10/R11/R12의 연계를 작성. #4 U66 체크 3/3로 자료·개념 연구 completed 재종료. 직접 원작 플레이/현재 전체 판본 실측·시장/실제 제품·사용자 검증은 미완료. U67 Little City의 기술 참고는 별개.
+[연구20 U68](20-reference-game-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/0de88c9e93e4892147560e3efaafb458fdf1ace4). TWoM Final Cut·CDDA 공식 문서·PZ Build42.20/2026-04 지역 시작 제한과 planned features·Fallout New Vegas·Frostpunk 원작 Endless·NEO Scavenger PC·IFZ EA 공식 자료의 7작품을 전쟁/붕괴 및 장기 세계 관점에서 비교하고 W01~03/A01~03 적용/배제·반례 및 R01/R05/R06/R07/R08/R09/R10/R11/R12의 연계를 작성. #4 U66 체크 3/3로 자료·개념 연구 completed 재종료. 직접 원작 플레이/현재 전체 판본 실측·시장/실제 제품·사용자 검증은 미완료. U67 Little City의 기술 참고는 별개.
 
-[연구28 U68](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/40c12f431e75c8ff56edb67716877855a78b57c8). 사용자 제안에 따른 ScenarioTemplate/RegionProfile/ScenarioBinding/RunState의 독립 계약, CDDA/PZ/IFZ와 퀘스트 생성 공개 연구 및 SGIS 공식 격자통계 메타데이터의 적용 범위, 동일 템플릿/다른 가상 생활권 RB01~05 수동 비교와 RB06~09의 검증 요구. 지역 정보/결측·권리/선택 GPS와 수동 대안·시작/역할/대체/보류·실제 자원/시간/인물/지식 및 저장 보존. #3/#5/#7~#14 및 #2에 연계. 실제 데이터/권리(VWorld·SGIS 포함)/GIS 결합·자동 바인딩/완주·기기/사람·생산량/사용자 결정 없음. 전국 자동 생성 보장 아님. #9/#10과 U65 확대 시나리오·다른 U66 조건 유지.
+[연구28 U68](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/40c12f431e75c8ff56edb67716877855a78b57c8). 사용자 제안에 따른 ScenarioTemplate/RegionProfile/ScenarioBinding/RunState의 독립 계약, CDDA/PZ/IFZ와 퀘스트 생성 공개 연구 및 SGIS 공식 격자통계 메타데이터의 적용 범위, 동일 템플릿/다른 가상 생활권 RB01~05 수동 비교와 RB06~09의 검증 요구. 지역 정보/결측·권리/선택 GPS와 수동 대안·시작/역할/대체/보류·실제 자원/시간/인물/지식 및 저장 보존. #3/#5/#7~#14 및 #2에 연계. 실제 데이터/권리(VWorld·SGIS 포함)/GIS 결합·자동 바인딩/완주·기기/사람·생산량/사용자 결정 없음. 전국 자동 생성 보장 아님. #9/#10과 U65 확대 시나리오·다른 U66 조건 유지.
 
 현재 확대 사전 연구 종료 2/12(#4/#6), 기존 제품 코드/시험/카탈로그 및 U21 개발 동결 보존. 다음 집중 연구 R05 #7의 장기 전쟁·문명 붕괴에서 개인 상태/건강·돌봄/장기 품질·장비/기술·유한 물자/생산의 공통 계약과 지역 적응형 역할·능력/가방의 정합성. R00 미완료.
 
 
 ## U69 — 시설 계층 분류와 기능적 대체 연구 (2026-12-01)
 
-[연구56 U69](56-building-facility-and-vehicle-catalogue-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/0e335be444140caf288429ebc08368ab5aaee21f). 사용자 제안에 따른 보건복지부 2025년 말 보건기관 유형별 설치 현황·지역보건법/농어촌의료법 및 HIRA/OSM의 공개 분류/메타데이터 확인. 기존 18개 건물 형태의 5개 형태군 및 시설 6대/22중/54소의 문서 후보, 필요 시 세부 변형·복수 기능과 실제 가상 서비스/인력·용량·운영/권한/재고·관측 구분. 기능 기반 대체·부분 충족/실패·미지원/용도 전환과 자원 보존 FT01~08 종이 반례. #2/#7/#9/#10 연계. 실제 원본/권리·분류 정합성·지역별 시나리오 완주/기기/사람 및 임상·현실 시설 기능/위험 검증 없음. 기존 U53 JSON 및 후보 수/코드/테스트·U65/U66/U68 조건과 U21 동결 보존. 확대 사전 연구 종료 2/12 유지.
+[연구56 U69](56-building-facility-and-vehicle-catalogue-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/0e335be444140caf288429ebc08368ab5aaee21f). 사용자 제안에 따른 보건복지부 2025년 말 보건기관 유형별 설치 현황·지역보건법/농어촌의료법 및 HIRA/OSM의 공개 분류/메타데이터 확인. 기존 18개 건물 형태의 5개 형태군 및 시설 6대/22중/54소의 문서 후보, 필요 시 세부 변형·복수 기능과 실제 가상 서비스/인력·용량·운영/권한/재고·관측 구분. 기능 기반 대체·부분 충족/실패·미지원/용도 전환과 자원 보존 FT01~08 종이 반례. #2/#7/#9/#10 연계. 실제 원본/권리·분류 정합성·지역별 시나리오 완주/기기/사람 및 임상·현실 시설 기능/위험 검증 없음. 기존 U53 JSON 및 후보 수/코드/테스트·U65/U66/U68 조건과 U21 동결 보존. 확대 사전 연구 종료 2/12 유지.
 
 
 ## U70 — 지역 프리셋 연구 및 R05 확대 연구 재종료 (2026-12-01)
 
-[28 U70](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/3eda8180df98e7a4324817d206b79ff6b588f051). 사용자 제안과 OECD FUA/도시화 분류 및 2025 한국 지역 중심지 연구의 공개 HTML을 대조해 REG01~07의 거시 프리셋과 국지 생활권/산업·생계·환경 등 중첩 속성, 시나리오/지역/캐릭터·시대/시드·시설 기능 바인딩의 분리 및 RP01~07을 작성. 실제 통계/지도·권리/지역 분류/생성·시나리오 완주/검수·기기/사용자 실증 없음. U68/U69와 #9/#10 등 연결.
+[28 U70](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/3eda8180df98e7a4324817d206b79ff6b588f051). 사용자 제안과 OECD FUA/도시화 분류 및 2025 한국 지역 중심지 연구의 공개 HTML을 대조해 REG01~07의 거시 프리셋과 국지 생활권/산업·생계·환경 등 중첩 속성, 시나리오/지역/캐릭터·시대/시드·시설 기능 바인딩의 분리 및 RP01~07을 작성. 실제 통계/지도·권리/지역 분류/생성·시나리오 완주/검수·기기/사용자 실증 없음. U68/U69와 #9/#10 등 연결.
 
-[23 U70](23-survival-character-and-items-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/97b671fdb6f59e8e48388dbf2ac2cc527dbd2ed4). WHO 위기 만성 관리·영양/보건·장비 유지관리, ICRC/FAO/UNICEF 생계 및 유지관리 공개 자료, 기존 48~54/U60~61을 대조하여 장기 개인 기능·품질/유한 자산·서비스/돌봄·생산/숙련과 지역 입력을 통합. 가상 Q4/K1/H1의 3주기 4정책 수동 장부(미충족 0/1/3/2) 및 LS01~07. R05 #7 U66 추가 체크 3/3 자료·개념·종이 범위 재종료. 실제 장기 적응형 실행/상태·생리/실물·계수/저장 및 사람/제품·사용자 승인 미완료를 #2/#8/#9/#10/#11/#12/#14에 유지. 기존 제품 코드/시험/카탈로그/8kg 회귀 기준과 U21 동결 유지. 현재 확대 사전 연구 종료 3/12(#4/#6/#7). 다음 집중 #8 R06의 전쟁/붕괴·피난/귀환·복수 지역/공동체와 인구·동의/권한/분배 및 장기 사회 재건 연구. R00 미완료.
+[23 U70](23-survival-character-and-items-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/97b671fdb6f59e8e48388dbf2ac2cc527dbd2ed4). WHO 위기 만성 관리·영양/보건·장비 유지관리, ICRC/FAO/UNICEF 생계 및 유지관리 공개 자료, 기존 48~54/U60~61을 대조하여 장기 개인 기능·품질/유한 자산·서비스/돌봄·생산/숙련과 지역 입력을 통합. 가상 Q4/K1/H1의 3주기 4정책 수동 장부(미충족 0/1/3/2) 및 LS01~07. R05 #7 U66 추가 체크 3/3 자료·개념·종이 범위 재종료. 실제 장기 적응형 실행/상태·생리/실물·계수/저장 및 사람/제품·사용자 승인 미완료를 #2/#8/#9/#10/#11/#12/#14에 유지. 기존 제품 코드/시험/카탈로그/8kg 회귀 기준과 U21 동결 유지. 현재 확대 사전 연구 종료 3/12(#4/#6/#7). 다음 집중 #8 R06의 전쟁/붕괴·피난/귀환·복수 지역/공동체와 인구·동의/권한/분배 및 장기 사회 재건 연구. R00 미완료.
 
 
 ## U71 — R06 확대 연구 재종료: 인구·피난/귀환·정착 및 지역사회 (2026-12-01)
 
-[연구25 U71](25-social-agents-and-information-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/52fc2935b9fec812c1fcaed24cad745e6f8db730). IOM R24/R25의 귀환/정착 및 서비스·재이동, UNHCR 지속 가능한 해법·주민 참여, Myers et al. 2024/World Bank 2023 사회 결속 연구 공개 초록·요약, UNDP 예멘 지역 운영 및 행안부 주민등록/생활인구 공개 자료를 대조. 등록/체류와 가상 현재 인구의 차이, 고유 개인/가구·위치/이동·거처/정착·복수 소속/기관별 기능/개인 및 공동 자산·서비스/시간·동의/관측, 상세 NPC와 집계 인구의 독립 및 전환 보존. 동일 가상 초기 인구 16명/Q17의 기관 운영/부분 운영/중단 세 가지 수동 장부(최종 A/B 7/9, 8/8, 10/6; 미충족 총 0/1/2) 및 POP01~09 반례. 실제 인구/이동/피해·집단 행동·위험 예측 아님. 실제 GIS/인구 원자료·제품/시뮬레이션·자동 시험·사람 관찰 없음.
+[연구25 U71](25-social-agents-and-information-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/52fc2935b9fec812c1fcaed24cad745e6f8db730). IOM R24/R25의 귀환/정착 및 서비스·재이동, UNHCR 지속 가능한 해법·주민 참여, Myers et al. 2024/World Bank 2023 사회 결속 연구 공개 초록·요약, UNDP 예멘 지역 운영 및 행안부 주민등록/생활인구 공개 자료를 대조. 등록/체류와 가상 현재 인구의 차이, 고유 개인/가구·위치/이동·거처/정착·복수 소속/기관별 기능/개인 및 공동 자산·서비스/시간·동의/관측, 상세 NPC와 집계 인구의 독립 및 전환 보존. 동일 가상 초기 인구 16명/Q17의 기관 운영/부분 운영/중단 세 가지 수동 장부(최종 A/B 7/9, 8/8, 10/6; 미충족 총 0/1/2) 및 POP01~09 반례. 실제 인구/이동/피해·집단 행동·위험 예측 아님. 실제 GIS/인구 원자료·제품/시뮬레이션·자동 시험·사람 관찰 없음.
 
 - #8 U66 추가 체크 3/3 완료, 자료·개념·종이 연구 범위에서 completed 재종료. #2/#3/#9/#10/#11/#12/#13/#14에 실제 NPC·집계 근사/성능·인구/자산/시간/저장/관계·권리/실제 제품·사용자 검증 및 판단을 미완료로 추적. 기존 U60~70 이관, U65/U68~70와 R00 유지.
 - #2 체크 #4/#6/#7/#8, 확대 사전 연구 종료 4/12. #9 VWorld/SGIS 등 권리 및 실제 데이터 검증 미완료 유지. 다음 집중 R08 #10의 U65 W01~03/A01~03의 원인→관측→선택→결과/종료와 공통 계약·유한 자원 및 지역 프리셋/생활권·시설 역할·인구/사회 변화의 교차 종이 비교. 기존 제품 코드/시험/카탈로그/저장·종료 및 U21 개발 동결 보존.
@@ -474,25 +474,25 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U72 — NPC 페르소나 및 R08 확대 연구 재종료 (2026-12-01)
 
-[연구55 U72](55-autonomous-characters-beliefs-goals-and-decision-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/800a9f3a0d6b5ac6b4bee9460ca6c1a10764e3cc). 사용자 제안에 따라 D&D 2014/2024 공식 성향/성격·신념/유대/약점, Netflix Tudum의 오징어 게임 및 AMC의 워킹 데드 허구 인물/공식 해석, Schwartz 가치 및 Whole Trait Theory를 대조. 작성용 성향과 실제 개인 가치/유대·성향/현재 상태·관측/행동/판정·관계의 독립성, 독자적 PERS01~12 후보 및 동일 초기 4가지 자원 인계/보류 수동 비교, PV01~08 반례. 고정 선악·출신/인구집단별 성향, 작품 인물·대사 복제 및 실제 심리/행동·도덕/위험 추정 없음. #8 U71 완료 이력 유지, 실제 NPC 결정/분포/변화/사용자·저장·집계·표현/제품 검증을 관련 열린 이슈에 연결.
+[연구55 U72](55-autonomous-characters-beliefs-goals-and-decision-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/800a9f3a0d6b5ac6b4bee9460ca6c1a10764e3cc). 사용자 제안에 따라 D&D 2014/2024 공식 성향/성격·신념/유대/약점, Netflix Tudum의 오징어 게임 및 AMC의 워킹 데드 허구 인물/공식 해석, Schwartz 가치 및 Whole Trait Theory를 대조. 작성용 성향과 실제 개인 가치/유대·성향/현재 상태·관측/행동/판정·관계의 독립성, 독자적 PERS01~12 후보 및 동일 초기 4가지 자원 인계/보류 수동 비교, PV01~08 반례. 고정 선악·출신/인구집단별 성향, 작품 인물·대사 복제 및 실제 심리/행동·도덕/위험 추정 없음. #8 U71 완료 이력 유지, 실제 NPC 결정/분포/변화/사용자·저장·집계·표현/제품 검증을 관련 열린 이슈에 연결.
 
-[연구28 U72](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/d0ab05cadb25222f752122d79d9f5a819934828e). W01~03/A01~03의 6개 카드(원인/관측/선택/실제 결과 및 종료)와 SC01~04의 공통 계약 및 지역/시설/인구·개별 페르소나의 분기, 동일 가상 초기 Q6/K/H의 4주기 8가지 공급/생산 수동 장부 및 회복/중앙 기능과 지역 운영/유한 재고·인물/시간/관측 반례. #10 U65의 추가 체크 4/4 완료, 자료·개념·종이 연구 범위에서 completed 재종료. U64 및 U68~71의 실제 검증·권리/지역 생성·완주/비GPS·시드/장기 NPC/집계·저장/성능/사용자·모드/무한 생존 채택 판단을 미체크로 유지하며 #2/#3/#9/#11/#12/#13/#14에 연결. 실제 지도/GPS/시뮬레이션·제품/LLM/원작 실행·사람 관찰 및 신규 코드/테스트 없음. 
+[연구28 U72](28-scenarios-events-and-long-term-world-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/d0ab05cadb25222f752122d79d9f5a819934828e). W01~03/A01~03의 6개 카드(원인/관측/선택/실제 결과 및 종료)와 SC01~04의 공통 계약 및 지역/시설/인구·개별 페르소나의 분기, 동일 가상 초기 Q6/K/H의 4주기 8가지 공급/생산 수동 장부 및 회복/중앙 기능과 지역 운영/유한 재고·인물/시간/관측 반례. #10 U65의 추가 체크 4/4 완료, 자료·개념·종이 연구 범위에서 completed 재종료. U64 및 U68~71의 실제 검증·권리/지역 생성·완주/비GPS·시드/장기 NPC/집계·저장/성능/사용자·모드/무한 생존 채택 판단을 미체크로 유지하며 #2/#3/#9/#11/#12/#13/#14에 연결. 실제 지도/GPS/시뮬레이션·제품/LLM/원작 실행·사람 관찰 및 신규 코드/테스트 없음. 
 
 #2 현재 확대 사전 연구 종료 5/12(#4/#6/#7/#8/#10). #9의 VWorld/SGIS 및 개별 권리·실제 GIS 결합/품질 미확인, R00 미완료. 다음 집중 R03 #5의 전쟁·아포칼립스 경쟁작/시장·포지셔닝 U66 보완(기존 가격·리뷰 관측 보존) 및 이후 R09. 기존 제품 코드/시험/카탈로그·저장/종료 및 U21 기능 개발 동결 보존.
 
 
 ## U73 — 가치관의 양면성·리더십 및 R03 확대 연구 재종료 (2026-12-01)
 
-[연구55 U73](55-autonomous-characters-beliefs-goals-and-decision-study.md) · [최종 연구 커밋](https://github.com/JDeun/servive-game-project/commit/4fbc8e0d1f67c18ae5be0d704d337a1f8433484a). 사용자 지적에 따라 Decety 2021 공감/판단, Post et al. 2022 가상 위기관리 72팀의 참여/지시형 리더십, Nembhard/Edmondson 2006, Drury 및 Ntontis의 재난 협력/공동체 공개 초록/HTML을 대조. 기존 PERS01~12의 상황별 기여/부담, 원칙의 유연성 및 권한/동의·의견 전달, 의도/행위/실제 인과·피해/관계와 책임 구분, CTX01~04의 Q7 자원 장부 및 CTX05~08의 시간/정보 조건, CTX09~10의 동의/신념 반례. CTX07 첫 시도 실패 뒤 남은 시간의 재계획 별도. 실제 영화 장면 확인/원작 재시청·원문 PDF 분석·실제 NPC/사람/게임 실행 없음. #8 기존 연구 종료 보존, 후속 실제 검증 #2/#3/#11~14에 연결. 실제 사회행동/리더십 효과·위험 예측이나 강압/폭력 전술 아님.
+[연구55 U73](55-autonomous-characters-beliefs-goals-and-decision-study.md) · [최종 연구 커밋](https://github.com/JDeun/survive-game-project/commit/4fbc8e0d1f67c18ae5be0d704d337a1f8433484a). 사용자 지적에 따라 Decety 2021 공감/판단, Post et al. 2022 가상 위기관리 72팀의 참여/지시형 리더십, Nembhard/Edmondson 2006, Drury 및 Ntontis의 재난 협력/공동체 공개 초록/HTML을 대조. 기존 PERS01~12의 상황별 기여/부담, 원칙의 유연성 및 권한/동의·의견 전달, 의도/행위/실제 인과·피해/관계와 책임 구분, CTX01~04의 Q7 자원 장부 및 CTX05~08의 시간/정보 조건, CTX09~10의 동의/신념 반례. CTX07 첫 시도 실패 뒤 남은 시간의 재계획 별도. 실제 영화 장면 확인/원작 재시청·원문 PDF 분석·실제 NPC/사람/게임 실행 없음. #8 기존 연구 종료 보존, 후속 실제 검증 #2/#3/#11~14에 연결. 실제 사회행동/리더십 효과·위험 예측이나 강압/폭력 전술 아님.
 
-[연구34 U73](34-competition-market-and-positioning-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/37e51e24c98332565da50ae85815b7f058d833fe). 기존 U68/34의 경쟁 경험에 TWoM/TLD/NEO/IFZ/DR4 공식 설명과 Help Will Come Tomorrow·Dead State: Reanimated 2개 비교 추가, 전쟁·붕괴/한국 생활권·개인과 사회의 선택 가치 및 대상 H-A/B/C·T1~4와 POS01~03/비목표. 기존 2026-11-30 KST 6개 가격·3작품 30고유 리뷰 목적 표본의 시점/한계 보존, 새 가격/리뷰는 현 장르 질문에 필수적이지 않아 미수집. #5 U66 3/3 자료·개념 연구 completed 재종료. 실제 이용자/시장·가격 수용성/비구매 이유·포지셔닝 승인·제품/제작 검증 #2/#3/#11~14 및 기존 V-R03 이관 유지.
+[연구34 U73](34-competition-market-and-positioning-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/37e51e24c98332565da50ae85815b7f058d833fe). 기존 U68/34의 경쟁 경험에 TWoM/TLD/NEO/IFZ/DR4 공식 설명과 Help Will Come Tomorrow·Dead State: Reanimated 2개 비교 추가, 전쟁·붕괴/한국 생활권·개인과 사회의 선택 가치 및 대상 H-A/B/C·T1~4와 POS01~03/비목표. 기존 2026-11-30 KST 6개 가격·3작품 30고유 리뷰 목적 표본의 시점/한계 보존, 새 가격/리뷰는 현 장르 질문에 필수적이지 않아 미수집. #5 U66 3/3 자료·개념 연구 completed 재종료. 실제 이용자/시장·가격 수용성/비구매 이유·포지셔닝 승인·제품/제작 검증 #2/#3/#11~14 및 기존 V-R03 이관 유지.
 
 #2 체크 #4/#5/#6/#7/#8/#10, 확대 사전 연구 종료 6/12. 다음 집중 R09 #11 경제·해금·난이도·재플레이와 지역별 기능/거래·생산/자산, NPC의 조건부 지원/동의·선택 및 보상에 대한 자료·개념·종이 연구. #9의 실제 데이터/권리 미확인과 R00 개발 재개 게이트 유지. 제품 코드/시험/카탈로그/저장·종료 및 U21 동결 보존.
 
 
 ## U74 — R09 회차 경제·장기 시장·난이도·재플레이 사전 연구 종료 (2026-12-01)
 
-[연구29 U74](29-progression-economy-and-replay-study.md) · [연구 커밋](https://github.com/JDeun/servive-game-project/commit/3e190193cec8b57181ac0fa52ed57846b0f91f17) · [E-1 보완](https://github.com/JDeun/servive-game-project/commit/e6170a022ff08f4b4c619fae705eb5e61cde2fd4). WFP MFI/ICRC/IFRC와 세계은행 2025/26 예멘 장기 경제·Supergiant Hades FAQ 공개 근거, U36/43/60~73을 재대조. 준비 P/누적 해금/작중 자산, 지역별 화폐·물물교환/지원·실제 거래 원자적 이전 및 유한 장부 EC01~05(동일 Q6/C12/T1), 기존 가방 유효 5조합의 예산/질량과 개인 현재 부담 비율의 수동 비교, U60 공개 제품 사양 이전 관측, 수직/수평/기록 성장 및 중복 성취/재시작·난이도/고정·적응 E-1의 3개 종이 비교. 기존 6675/6556 조합·19개 단언 및 96 고정 정책은 당시 결과로 보존. 새 실물/국내 가격·Core/원작/제품/자동 시험·지도·사람 실증/코드 없음. U21 동결.
+[연구29 U74](29-progression-economy-and-replay-study.md) · [연구 커밋](https://github.com/JDeun/survive-game-project/commit/3e190193cec8b57181ac0fa52ed57846b0f91f17) · [E-1 보완](https://github.com/JDeun/survive-game-project/commit/e6170a022ff08f4b4c619fae705eb5e61cde2fd4). WFP MFI/ICRC/IFRC와 세계은행 2025/26 예멘 장기 경제·Supergiant Hades FAQ 공개 근거, U36/43/60~73을 재대조. 준비 P/누적 해금/작중 자산, 지역별 화폐·물물교환/지원·실제 거래 원자적 이전 및 유한 장부 EC01~05(동일 Q6/C12/T1), 기존 가방 유효 5조합의 예산/질량과 개인 현재 부담 비율의 수동 비교, U60 공개 제품 사양 이전 관측, 수직/수평/기록 성장 및 중복 성취/재시작·난이도/고정·적응 E-1의 3개 종이 비교. 기존 6675/6556 조합·19개 단언 및 96 고정 정책은 당시 결과로 보존. 새 실물/국내 가격·Core/원작/제품/자동 시험·지도·사람 실증/코드 없음. U21 동결.
 
 - #11 completed: 자료·개념·종이 연구 범위. 기존 D05/D06/P03/P04의 실제 정책·사용자 결정, V-R09-1~7, V-R05-1/2·V-U31-2/U61, V-R06-1/3·V-NPC-3·V-R08-3/4/7 및 U65~73의 실제 표본/생존·가방·계수·거래/배분/지역·품질·장기/저장/정책 이전·균형/사용자 검증의 미체크를 보존하고 #2/#3/#9/#12/#13/#14에 이관. 고정 예산+수평 해금은 우선 비교 후보, 최종 정책/값 아님. 실제 제품 개발 승인 아님.
 - #2 현재 확대 사전 연구 종료 7/12(#4/#5/#6/#7/#8/#10/#11). 남은 #3 R01 디자인 헌장·대상/성공 기준, #9 R07 지도/권리(미확인), #12 R10 UX/온보딩/관찰, #13 R11 아트/서사/음향, #14 R12 MVP/플랫폼/제작·개발 재개. 다음 집중 #3 R01의 확대된 핵심 경험/대상/역할·성공 기준과 사용자 판단 정리; 이후 #13/#12/#14의 사전 연구. #9의 권리 및 실제 데이터 확인은 별개 유지. R00 게이트·기존 제품 코드/시험/카탈로그/저장/종료 및 U21 동결 유지.
@@ -500,7 +500,7 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U75 — R01 통합 디자인 헌장 사전 연구 종료 (2026-12-01)
 
-[헌장35 U75](35-design-charter-and-success-criteria.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/71891b9e00da96e5302472c117b098df873e7111) · [관찰36 U75](36-charter-playtest-protocol.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/3f241895c19e7edfdbefc7e763d6c93c667dbfd8). U65~74와 기존 사용자 방향 D01~23/검토안 및 연구 범위·권위를 대조해 재난·전쟁·문명 붕괴/이후의 가상 한국 생활권과 개인의 생존 판단·관계/다음 삶, T1~4 및 기존 5기둥의 통합 계약, 역할 A/B/C와 한시적 위임/자율성·동의, 공통 루프·유한/장기/무한 및 시간/종료·평가/회차 경제를 정리. H-R01-01~10 결정표, 기존 E01~07 + E08~11 관찰 기준, HC01~05 대체 카드 후보와 기존 EX01/관찰 일정/참가자 0명·결과 0건 유지. 신규 외부 조사·제품/코드/실행·자동 시험/사람·지도/GPS·권리 실증 없음. 이전 문헌·사용자 방향·구현 사실·가설 및 미결정을 구별. B 우선 비교와 유한 가상 생활권은 연구 권고, 최종 역할/장르/첫 시나리오·제품/정책·개발 승인 아님.
+[헌장35 U75](35-design-charter-and-success-criteria.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/71891b9e00da96e5302472c117b098df873e7111) · [관찰36 U75](36-charter-playtest-protocol.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/3f241895c19e7edfdbefc7e763d6c93c667dbfd8). U65~74와 기존 사용자 방향 D01~23/검토안 및 연구 범위·권위를 대조해 재난·전쟁·문명 붕괴/이후의 가상 한국 생활권과 개인의 생존 판단·관계/다음 삶, T1~4 및 기존 5기둥의 통합 계약, 역할 A/B/C와 한시적 위임/자율성·동의, 공통 루프·유한/장기/무한 및 시간/종료·평가/회차 경제를 정리. H-R01-01~10 결정표, 기존 E01~07 + E08~11 관찰 기준, HC01~05 대체 카드 후보와 기존 EX01/관찰 일정/참가자 0명·결과 0건 유지. 신규 외부 조사·제품/코드/실행·자동 시험/사람·지도/GPS·권리 실증 없음. 이전 문헌·사용자 방향·구현 사실·가설 및 미결정을 구별. B 우선 비교와 유한 가상 생활권은 연구 권고, 최종 역할/장르/첫 시나리오·제품/정책·개발 승인 아님.
 
 - #3 completed: 상단 3조건 및 통합 헌장/관찰 설계의 사전 연구 산출물. 기존 실제 참가자 관찰 및 사용자 선택/역할·시간·관계·생존 판정/범위·성장/지역/모드·제작량 및 승인 미체크를 보존하고 #2/#9/#12/#13/#14의 U75로 연결. 기존 권리·실제 데이터/사람/제품 및 R00 게이트 미완료.
 - #2 확대 사전 연구 종료 8/12(#3/#4/#5/#6/#7/#8/#10/#11). 남은 #9 R07 공식 권리·실제 데이터/지역 검증, #12 R10 UX/온보딩 및 실제 사람 관찰, #13 R11 아트/음향/서사·권리/제작/표현, #14 R12 MVP·플랫폼·제작 및 개발 재개. 다음 집중 #13 R11의 통합 표현 설계·후보 비교 및 실제 자산/제작·권리/사람 검증의 경계, 이후 #12/#14. #9는 권리 미확인 상태 유지하며 별도 조사. 제품 기능·시험/카탈로그·기존 저장/종료 계약 및 U21 동결 유지.
@@ -508,7 +508,7 @@ V-CV-1~7은 실행 전 질문이며 완결된 참가자 카드·사람 결과·�
 
 ## U76 — R11 표현·제작 범위 및 자산 권리 후보 보완 (2026-12-01)
 
-[연구33 U76](33-art-audio-and-narrative-direction-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/cd6d822fa99c623f7dc8d05797c9b2acc0647830). 기존 2D A/B/C에 등각형 외부+2D 정보 화면 D의 비교 후보를 추가. U67 Little City 및 Three.js InstancedMesh/Godot MultiMesh 공개 기술, ink 작성 도구 후보와 XAG 103/104/105/117/123의 다중 감각/자막·음량/동작·민감 콘텐츠 안내 원리. ENV01~04의 4가상 공간·4상태·2조명·2기상, 64개 완성 장면 출력/20개 레이어 작성 단위의 가상 산술과 AV01~08 관측·음향·서사/정보 비누출 반례. 실제 작업시간/비용·파일 크기/성능·호환·가독성 실측 아님. 상태가 실제 가상 기능을 대신하거나 미래/숨은 사건·성향을 표시하지 않음. U65~75 및 지역/시설·인물·자율성·복기의 공통 계약 유지.
+[연구33 U76](33-art-audio-and-narrative-direction-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/cd6d822fa99c623f7dc8d05797c9b2acc0647830). 기존 2D A/B/C에 등각형 외부+2D 정보 화면 D의 비교 후보를 추가. U67 Little City 및 Three.js InstancedMesh/Godot MultiMesh 공개 기술, ink 작성 도구 후보와 XAG 103/104/105/117/123의 다중 감각/자막·음량/동작·민감 콘텐츠 안내 원리. ENV01~04의 4가상 공간·4상태·2조명·2기상, 64개 완성 장면 출력/20개 레이어 작성 단위의 가상 산술과 AV01~08 관측·음향·서사/정보 비누출 반례. 실제 작업시간/비용·파일 크기/성능·호환·가독성 실측 아님. 상태가 실제 가상 기능을 대신하거나 미래/숨은 사건·성향을 표시하지 않음. U65~75 및 지역/시설·인물·자율성·복기의 공통 계약 유지.
 
 Poly Haven Concrete와 Freesound #860933/#881436/#607228의 개별 CC0 표시, Noto CJK Sans OFL 1.1 및 ink MIT 공개 조건/메타데이터 확인. 실제 파일 다운로드·판본/해시·청취/자산 검수·제3자 권리/고지·제품 배포 승인 없음. Kenney/OpenGameArt 조회 robots 차단으로 보류. 지도 권리와 개별 시각/음향 자산 권리를 구분한다. 3음원 표시 용량 합74.4MB는 공개 메타데이터 산술이며 실제 게임 크기 아님. 실제 제작/외부 파일 반입·원작/제품/자동 테스트·사람 관찰 없음.
 
@@ -517,34 +517,34 @@ Poly Haven Concrete와 Freesound #860933/#881436/#607228의 개별 CC0 표시, N
 
 ## U77 — R10 참고작 기반 UX/온보딩 및 관찰 실행안 보완 (2026-12-01)
 
-[연구31 U77](31-ux-onboarding-and-playtest-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/60f9d5e70010edc9a5c715ed26cc1e35231cc80f) · [관찰36 U77](36-charter-playtest-protocol.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/1d5718249b370afbf0ff356fae09e5e77666dfca). 사용자 제안의 레퍼런스 중심 R10 보완: 60 Seconds! Reatomized(준비/현재 장소), Papers, Please 2022 모바일 개발기(문서 고정/전환·플랫폼 레이아웃), NEO Scavenger(격자/용기), TLD 공식 상태·제작 도움말, PZ Build42.20/2026 UX 개발기, TWoM 공식 소개 및 2019 제3자 UX 분석, IFZ 실제 지역, Into the Breach 알려진 선택의 미리보기, Disco Elysium 생각/서사. 9개 목적 표본의 문서 확인 범위와 판본/한계, 적용·배제 및 실제 원작 과제 미관찰 기록. WCAG 2.5.7/2.5.8·XAG UI 맥락/입력 대안. 8개 화면 책임, 장소 A/지도 B 및 플랫폼별 표시 후보, UX-R01~06 텍스트 대조·정보/관측·이행/실제 비용/복기, U36의 준비 P/작중 거래 경계 보존. 현재 prototype/app/model/browser test의 소스 재확인으로 기존 감사와 일치 확인(포커스/저장·입력 등은 관찰 질문, 실제 오류 발견/수정 결과 아님). 신규 원작/제품 실행·화면 픽셀 비교·코드/자동 시험·실제 사람/기기/GIS 없음.
+[연구31 U77](31-ux-onboarding-and-playtest-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/60f9d5e70010edc9a5c715ed26cc1e35231cc80f) · [관찰36 U77](36-charter-playtest-protocol.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/1d5718249b370afbf0ff356fae09e5e77666dfca). 사용자 제안의 레퍼런스 중심 R10 보완: 60 Seconds! Reatomized(준비/현재 장소), Papers, Please 2022 모바일 개발기(문서 고정/전환·플랫폼 레이아웃), NEO Scavenger(격자/용기), TLD 공식 상태·제작 도움말, PZ Build42.20/2026 UX 개발기, TWoM 공식 소개 및 2019 제3자 UX 분석, IFZ 실제 지역, Into the Breach 알려진 선택의 미리보기, Disco Elysium 생각/서사. 9개 목적 표본의 문서 확인 범위와 판본/한계, 적용·배제 및 실제 원작 과제 미관찰 기록. WCAG 2.5.7/2.5.8·XAG UI 맥락/입력 대안. 8개 화면 책임, 장소 A/지도 B 및 플랫폼별 표시 후보, UX-R01~06 텍스트 대조·정보/관측·이행/실제 비용/복기, U36의 준비 P/작중 거래 경계 보존. 현재 prototype/app/model/browser test의 소스 재확인으로 기존 감사와 일치 확인(포커스/저장·입력 등은 관찰 질문, 실제 오류 발견/수정 결과 아님). 신규 원작/제품 실행·화면 픽셀 비교·코드/자동 시험·실제 사람/기기/GIS 없음.
 
 36/43의 PT/RC/HC/EX01를 선택·대체하는 45~60분/성인 5~8명 관찰 계획 및 실제 자료/참가자·기기/판본/노출과 오류·도움/중단/미구현 분리·문제/수정·재관찰 게이트. 참가자 0명/실제 관찰 결과 0건 유지. #12 U77 사전 설계 보완 체크, 상단 실제 사용자 관찰 및 문제/수정 우선순위 조건 미충족으로 open 유지. #2/#9/#13/#14 연계. #2 종료 8/12 유지. 다음 집중 R12 #14의 기존 45에 확대된 헌장·지역/페르소나/경제/표현/UX를 반영한 첫 범위·플랫폼·제작/검수량·검증·리스크/재개 조건의 통합; 실제 권리(#9)/참가자(#12)/실제 시안·제작/권리(#13)와 사용자/R00 승인(#14/#2)은 충족 전 미완료. 기존 제품 코드·시험/카탈로그·저장·종료 및 U21 개발 동결 보존.
 
 
 ## U78 — R12 출시 선납비·유료 판매 및 기기 우선순위 연구 (2026-12-01)
 
-[연구45 U78](45-first-scope-platform-and-production-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/b86b5a8cc814443d69e3cb63eff035becd8858b5). 사용자 요청에 따라 출시 전 현금 지출 최소화(가능한 0원)와 단품 유료 판매 희망을 방향으로 기록. itch.io 무료 등록/다운로드 최소 가격과 HTML5 후원 제한·정산/한국 결제, MS Store 신규 개인/회사 무료 등록·12% 게임 수수료/MSIX 및 IARC/19+ 예외, 원스토어 무료 가입·유료 Android/공개 20%/자율심의·정산, Steam/Epic USD100/회수 조건, Google Play USD25/12인·14일 및 한국 수수료 정책 예정 변경, Apple USD99/년·조건부 15%, STOVE 계약 미확인을 공식 공개 자료로 대조. 국내 등급분류·게임제작/배급업/세무·정산·서명/자산 권리와 무료 등록의 구분, 동일 가정 $1/3/5 수수료 산술(세금·기타 공제 전). 최종 실제 등급·사업/등록/서명 비용·판매자 자격/계약/정산과 실제 수익은 미확인. 
+[연구45 U78](45-first-scope-platform-and-production-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/b86b5a8cc814443d69e3cb63eff035becd8858b5). 사용자 요청에 따라 출시 전 현금 지출 최소화(가능한 0원)와 단품 유료 판매 희망을 방향으로 기록. itch.io 무료 등록/다운로드 최소 가격과 HTML5 후원 제한·정산/한국 결제, MS Store 신규 개인/회사 무료 등록·12% 게임 수수료/MSIX 및 IARC/19+ 예외, 원스토어 무료 가입·유료 Android/공개 20%/자율심의·정산, Steam/Epic USD100/회수 조건, Google Play USD25/12인·14일 및 한국 수수료 정책 예정 변경, Apple USD99/년·조건부 15%, STOVE 계약 미확인을 공식 공개 자료로 대조. 국내 등급분류·게임제작/배급업/세무·정산·서명/자산 권리와 무료 등록의 구분, 동일 가정 $1/3/5 수수료 산술(세금·기타 공제 전). 최종 실제 등급·사업/등록/서명 비용·판매자 자격/계약/정산과 실제 수익은 미확인. 
 PC 우선(Windows 설치형 및 기존 웹 연구판 유지), 무료 등록 후보와 원스토어 Android 후속·iOS/유료 등록 스토어 후순위. 기존 JS Core/DOM 패키징(Electron 후보)과 Godot MIT 무료 엔진의 비교, 로컬 싱글플레이 및 최초 유한 범위/유료 지도·LLM/자체 서버 비필수화. 실제 제품 코드/엔진 이전·빌드/설치/실기기/사람 관찰·실제 계정/입점·심사/결제·출시 없음. 새 사용자 방향은 03에 기록, #2/#9/#12/#13/#14 연계. #14 U78 자료·설계 보완 체크만 추가하며 상단 P0/실제 플레이테스트/사용자 승인 미충족으로 open 유지. #2 사전 연구 종료 8/12 유지. 다음에는 #9 공식 지도/데이터 권리의 미확인 조건과 #12/#13의 실제 관찰·제작/사용 파일 권리 및 #14의 출시 비용/기기·범위 검증을 분리해 관리한다. 전체 연구 문서 작성과 개발 재개/판매 승인 구별. U21 제품 개발 동결 유지.
 
 
 ## U79 — R07 상용 오프라인 지도 권리 및 공급원 비교 (2026-12-01)
 
-[연구27 U79](27-location-data-and-exploration-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/0bacd333dd28967b9f50335e818d4306f56fdb23). U78 무선납/유료 판매 방향에 연결해 OSM ODbL 4.2~4.8과 OSMF Collective Database/Produced Work·게임/시뮬레이션 고지, 공용 타일 금지 및 Geofabrik 공개 한국 목록(PBF280MB/SHP567/GPKG583/실험적 벡터 타일459)을 재확인. 신규 Overture 2026-11-18.0/schema2.0.0의 지역 추출/테마별 라이선스와 CDLA2.0 원문, 혼합 원천과 독립 정답의 구분. GIS건물통합정보 15083092 KOGL1/무료, SGIS의 무료 CSV/경계·신청/비밀보호, 공간정보관리법 2026-07-01 시행 제16/21조 및 시행령을 대조. VWorld 공식 원문 직접 열람 재실패(502/접근 불가/timeout) 및 지오코더 저장 금지 재확인. 개별 파일/SGIS 약관·국외 반출/간행 적용 및 실제 기관 회신 미확인. 실제 원본·API/지도 파일 다운로드·GIS/제품/사람·비용/문의 발송 없음.
+[연구27 U79](27-location-data-and-exploration-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/0bacd333dd28967b9f50335e818d4306f56fdb23). U78 무선납/유료 판매 방향에 연결해 OSM ODbL 4.2~4.8과 OSMF Collective Database/Produced Work·게임/시뮬레이션 고지, 공용 타일 금지 및 Geofabrik 공개 한국 목록(PBF280MB/SHP567/GPKG583/실험적 벡터 타일459)을 재확인. 신규 Overture 2026-11-18.0/schema2.0.0의 지역 추출/테마별 라이선스와 CDLA2.0 원문, 혼합 원천과 독립 정답의 구분. GIS건물통합정보 15083092 KOGL1/무료, SGIS의 무료 CSV/경계·신청/비밀보호, 공간정보관리법 2026-07-01 시행 제16/21조 및 시행령을 대조. VWorld 공식 원문 직접 열람 재실패(502/접근 불가/timeout) 및 지오코더 저장 금지 재확인. 개별 파일/SGIS 약관·국외 반출/간행 적용 및 실제 기관 회신 미확인. 실제 원본·API/지도 파일 다운로드·GIS/제품/사람·비용/문의 발송 없음.
 
 OSM 단일 원천 우선의 지역 패키지 L1 및 Overture 별도 비교, L0 가상 대조·L2 실시간 의존 유보, 원천/파생 지리 DB와 독립 게임 코드/콘텐츠 및 실제 바인딩·회차/세이브의 산출물별 권리와 ODbL4.6/4.7·스토어 EULA 검토, LIC01~08 작성 대조와 공식 문의 항목 기록. 법률/개별 계약·권리/품질 승인과 실제 데이터/패키지·제작·비GPS·실행 비용0을 입증하지 않음. #9 U79 사전 보완 체크, 기존 상단 복합/실제 약관·권리/원본·품질/실기기·사람 미체크 유지. #2/#12/#13/#14 및 45에 연계. 사전 연구 종료 8/12 유지. 다음 집중은 #9의 기관 원문/개별 사용권·국외 배포 확인과 선택 데이터의 실제 소규모 표본 검증 준비, #12의 실제 사람 관찰, #13의 시안/제작시간 및 권리, #14/#2 승인 게이트. 사용자 결정 없이 문의/계정/비용 결제·출시/코드 개발을 시작하지 않는다. 기존 시험/카탈로그·저장/종료 및 U21 동결 유지.
 
 
 ## U80 — 개념 연구 완료 및 알고리즘 기술 설계 단계 전환 (2026-12-01)
 
-사용자 명시 지시로 게임 개념·현실 근거·참고작 조사 단계 완료. 기존 35/20/22/34 및 U65~79 기준선 보존. 기존 R01~12 종료 8/12와 #9/#12/#13/#14의 실제 권리/자료·사람·시안/제작·MVP/배포/사용자 승인 및 #2 R00의 미체크는 유지. 새로운 [T00 #15](https://github.com/JDeun/servive-game-project/issues/15)의 T01~10 기술 설계 장부는 기존 연구 분모와 별개.
+사용자 명시 지시로 게임 개념·현실 근거·참고작 조사 단계 완료. 기존 35/20/22/34 및 U65~79 기준선 보존. 기존 R01~12 종료 8/12와 #9/#12/#13/#14의 실제 권리/자료·사람·시안/제작·MVP/배포/사용자 승인 및 #2 R00의 미체크는 유지. 새로운 [T00 #15](https://github.com/JDeun/survive-game-project/issues/15)의 T01~10 기술 설계 장부는 기존 연구 분모와 별개.
 
-[연구62 U80](62-algorithmic-design-and-open-source-engine-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/1748abc1f0aba9ee1a98ca3e720523d6b00365ba). CDDA CC BY-SA/Little City MIT, Mesa Apache2/SimPy MIT/AgentScript GPLv3 및 Concordia/Generative Agents Apache2의 공식 문서, Yuka 0.7.8의 목표 중재·동점 배열순서 소스, tinyqueue 3.0.0의 custom comparator/이진 힙, ngraph.path 1.6.1/Miniplex/Mistreevous 4.3.1의 고정 refs·라이선스/패키지 및 공개 역할, Three.js/GOAP for Unity 공식 자료, Concordia 고정 ref의 순차/동시 Engine 문서와 GM 분리, Qwen3 0.6/1.7/4B Apache2 공개 가중치/llama.cpp MIT 및 제한 JSON 구문. 후보별 직접 재사용/설계 참조와 한계·상용 라이선스/전이 의존성/로컬 비용, 독자 권위 WorldKernel와 교체형 스케줄러/정책·표시/선택 LLM을 구분. T01~03의 상태/시간/행동 계약을 우선 연구하며 T04~10과 최종 기술/검증을 후속. 새 코드/패키지 설치/모델 다운로드·호출/시험·벤치마크·사람 및 비용 지출·채택/개발 승인 없음. U21 동결 유지.
+[연구62 U80](62-algorithmic-design-and-open-source-engine-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/1748abc1f0aba9ee1a98ca3e720523d6b00365ba). CDDA CC BY-SA/Little City MIT, Mesa Apache2/SimPy MIT/AgentScript GPLv3 및 Concordia/Generative Agents Apache2의 공식 문서, Yuka 0.7.8의 목표 중재·동점 배열순서 소스, tinyqueue 3.0.0의 custom comparator/이진 힙, ngraph.path 1.6.1/Miniplex/Mistreevous 4.3.1의 고정 refs·라이선스/패키지 및 공개 역할, Three.js/GOAP for Unity 공식 자료, Concordia 고정 ref의 순차/동시 Engine 문서와 GM 분리, Qwen3 0.6/1.7/4B Apache2 공개 가중치/llama.cpp MIT 및 제한 JSON 구문. 후보별 직접 재사용/설계 참조와 한계·상용 라이선스/전이 의존성/로컬 비용, 독자 권위 WorldKernel와 교체형 스케줄러/정책·표시/선택 LLM을 구분. T01~03의 상태/시간/행동 계약을 우선 연구하며 T04~10과 최종 기술/검증을 후속. 새 코드/패키지 설치/모델 다운로드·호출/시험·벤치마크·사람 및 비용 지출·채택/개발 승인 없음. U21 동결 유지.
 
 
 ## U81 — 개념 연구 완료 해석 정정, 잔여 공백 감사 및 생활 단위 연구 (2026-12-01)
 
-사용자 정정에 따라 U80 개념/현실/참고작 조사 완료 체크 해제, #2에 [#16 C00](https://github.com/JDeun/servive-game-project/issues/16) C01~08 추가 조사·포화 감사 등록. #15 T00 및 기술 후보 조사 보존, 우선 개념 공백 연구. [연구63 U81](63-concept-coverage-and-household-daily-life-study.md) · [커밋](https://github.com/JDeun/servive-game-project/commit/f67f80c63bab6b7cb8d1bec9697def1e5b6a5678). 기존 21/22/23/26/30/47/48/51/53/54/20의 목차/관련 구절을 대조(전체 본문/모든 자료 전수 아님). C01~08: 가구/가족·돌봄/동물, 위생/폐기물·재건, 생태·계절/생계, 생활제도/사회 지속, 재난 유형/복합 위기, 위기 이전 일상/시작, 인간다운 생활·장기 서사/참고작, 포화 감사. ICRC 가족 재연결, WHO AT10/보조기술, UNICEF 영유아 지원, 국회입법조사처 2025 재난 동물보호·WOAH, ICRC/UNEP 폐기물 및 재건의 공개 HTML/초록을 확인. 실제 동물/아동·의료/환경·위험 계수나 법제·실제 대피시설 운영 예측 아님. 가상 가족 지원·생활작업 시간 배정 4분기/HH01~04 및 폐기물 7단위의 3가지 장부. 공식 Sims4(2023 영아/확장팩), RimWorld, Dwarf Fortress, Oxygen Not Included의 신규 목적 표본/적용·배제. C01/C02/C07 초기 조사 보완, 모두 열린 조건 유지. 실제 원작/제품·PDF 전문/현장/데이터·코드/자동 시험·사람 관찰 없음. #9/#12/#13/#14 실제 게이트와 기존 8/12 이력 유지, 추가 C/T 연구 분모는 별도. 다음 C03/C06 및 C01/C02의 후속 사례·카탈로그, 이후 C04/C05/C07/C08. U21 개발 동결.
+사용자 정정에 따라 U80 개념/현실/참고작 조사 완료 체크 해제, #2에 [#16 C00](https://github.com/JDeun/survive-game-project/issues/16) C01~08 추가 조사·포화 감사 등록. #15 T00 및 기술 후보 조사 보존, 우선 개념 공백 연구. [연구63 U81](63-concept-coverage-and-household-daily-life-study.md) · [커밋](https://github.com/JDeun/survive-game-project/commit/f67f80c63bab6b7cb8d1bec9697def1e5b6a5678). 기존 21/22/23/26/30/47/48/51/53/54/20의 목차/관련 구절을 대조(전체 본문/모든 자료 전수 아님). C01~08: 가구/가족·돌봄/동물, 위생/폐기물·재건, 생태·계절/생계, 생활제도/사회 지속, 재난 유형/복합 위기, 위기 이전 일상/시작, 인간다운 생활·장기 서사/참고작, 포화 감사. ICRC 가족 재연결, WHO AT10/보조기술, UNICEF 영유아 지원, 국회입법조사처 2025 재난 동물보호·WOAH, ICRC/UNEP 폐기물 및 재건의 공개 HTML/초록을 확인. 실제 동물/아동·의료/환경·위험 계수나 법제·실제 대피시설 운영 예측 아님. 가상 가족 지원·생활작업 시간 배정 4분기/HH01~04 및 폐기물 7단위의 3가지 장부. 공식 Sims4(2023 영아/확장팩), RimWorld, Dwarf Fortress, Oxygen Not Included의 신규 목적 표본/적용·배제. C01/C02/C07 초기 조사 보완, 모두 열린 조건 유지. 실제 원작/제품·PDF 전문/현장/데이터·코드/자동 시험·사람 관찰 없음. #9/#12/#13/#14 실제 게이트와 기존 8/12 이력 유지, 추가 C/T 연구 분모는 별도. 다음 C03/C06 및 C01/C02의 후속 사례·카탈로그, 이후 C04/C05/C07/C08. U21 개발 동결.
 
 ## U84 — 아동·동물 돌봄 갈등과 거처·지원/복합 재난 보완 (2026-12-01)
 
@@ -572,7 +572,7 @@ C01의 과제별 지원/시간창·의사/기능·실제 담당/인계·적합�
 
 ## U87~U88 — 전체 조사 범위 재감사와 카탈로그 DB
 
-U87의 사용자 지적에 따라 C01/C02 단독 문헌 확장을 기본 대기하고 전체 생존 선택을 중심으로 남은 질문을 분리했다. U88의 아이템·차량·건물/시설과 한국 무기·방호장비 질문을 [연구68](68-catalogue-database-and-korean-equipment-study.md), [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17)에 연결한다.
+U87의 사용자 지적에 따라 C01/C02 단독 문헌 확장을 기본 대기하고 전체 생존 선택을 중심으로 남은 질문을 분리했다. U88의 아이템·차량·건물/시설과 한국 무기·방호장비 질문을 [연구68](68-catalogue-database-and-korean-equipment-study.md), [#17 CAT00](https://github.com/JDeun/survive-game-project/issues/17)에 연결한다.
 
 ### 실행으로 확인한 범위
 
@@ -621,11 +621,11 @@ U91에서는 기존 R 8/12와 #9/#12/#13/#14의 실제 조건, 당시 C/T/CAT �
 
 | 장부 | U92 판정 | 계속 남는 책임 |
 | --- | --- | --- |
-| [C00 #16](https://github.com/JDeun/servive-game-project/issues/16), C01~08 | 현행 범위의 문헌·개념 조사 종료. 연구72/73에 근거·반례·제외/이관 사유를 연결 | 기존 결정을 바꾸는 새 근거·중요한 누락/모순 발견 시 해당 질문 재개. 제품 범위 승인과 실제 검증은 별도 |
+| [C00 #16](https://github.com/JDeun/survive-game-project/issues/16), C01~08 | 현행 범위의 문헌·개념 조사 종료. 연구72/73에 근거·반례·제외/이관 사유를 연결 | 기존 결정을 바꾸는 새 근거·중요한 누락/모순 발견 시 해당 질문 재개. 제품 범위 승인과 실제 검증은 별도 |
 | R01~12 | 사전 조사 종료 이력 8/12 유지 | #9 권리/실제 데이터, #12 사람 관찰, #13 표현/제작·자산 권리, #14 첫 범위/플랫폼·배포 및 실제 조건 |
-| [T00 #15](https://github.com/JDeun/servive-game-project/issues/15), T01~10 | 72/73을 상태·행동·사건·관측의 연구 입력으로 연결 | 논리/수학·알고리즘, 실제 상태/시간·동시성/저장·상세도 보존·성능 및 기술 선택/검증 |
-| [CAT00 #17](https://github.com/JDeun/servive-game-project/issues/17) | 기존 연구 DB·프로필과 D25 기능 추상화 유지 | 유한 분포 프로필34개, 시설 공간/현재 기능·접근, 실물 자산 계약·선택에 필요한 사양/호환·권리/제작량. 모든 모델값 완성은 일괄 선행 조건에서 제외 |
-| [R00 #2](https://github.com/JDeun/servive-game-project/issues/2) / U21 | 전체 미완료 및 제품 기능 개발 동결 유지 | R/T/CAT의 필요한 증거와 사용자 범위·개발 재개 판단. C00 종료로 자동 승인하지 않음 |
+| [T00 #15](https://github.com/JDeun/survive-game-project/issues/15), T01~10 | 72/73을 상태·행동·사건·관측의 연구 입력으로 연결 | 논리/수학·알고리즘, 실제 상태/시간·동시성/저장·상세도 보존·성능 및 기술 선택/검증 |
+| [CAT00 #17](https://github.com/JDeun/survive-game-project/issues/17) | 기존 연구 DB·프로필과 D25 기능 추상화 유지 | 유한 분포 프로필34개, 시설 공간/현재 기능·접근, 실물 자산 계약·선택에 필요한 사양/호환·권리/제작량. 모든 모델값 완성은 일괄 선행 조건에서 제외 |
+| [R00 #2](https://github.com/JDeun/survive-game-project/issues/2) / U21 | 전체 미완료 및 제품 기능 개발 동결 유지 | R/T/CAT의 필요한 증거와 사용자 범위·개발 재개 판단. C00 종료로 자동 승인하지 않음 |
 
 C03의 수율·발견/성공률·시간/부담 계수와 자원 갱신 규칙은 검증할 H/V다. C08의 대표 연결 완료는 실제 사람의 판단이나 첫 제품 범위 선택을 대신하지 않는다. 기존 R10/R12·T 및 CAT의 질문을 C00의 반복 일반 문헌 수집으로 바꾸지 않는다.
 

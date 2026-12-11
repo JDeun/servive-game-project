@@ -225,13 +225,13 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 | 이슈 | 남은 현행 책임 |
 |---|---|
-| [#2 R00](https://github.com/JDeun/servive-game-project/issues/2) | D-A~F/선택·정본 동결, P1 R6 및 P2-E 마지막, P3/U21 명시 재개·별도 출시 승인 |
-| [#9 R07](https://github.com/JDeun/servive-game-project/issues/9) | OSM 원천 결정 완료, 실제 지역/bytes/hash/source object/접근·RegionPackage/ODbL 권리 미확보. [221 §§11–12](221-geographic-quality-and-region-package-scope-study.md): GET2/HEAD1 연결 실패, 이번 재시도0. |
-| [#17 CAT00](https://github.com/JDeun/servive-game-project/issues/17) | [300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정) 46 exact(36 추천/10 조건부), 등록 음료 공백·MF14/정확 값·논리 package/B04–05 동결 및 실제 manifest |
-| [#15 T00](https://github.com/JDeun/servive-game-project/issues/15) | 최신 [290 §§24–31](290-current-technical-design-specification.md#24-목적-행동과-공통-실행-경계-선정)의 26 목적·핵심 규칙/실제 선택과 single authority, Electron/SQLite/Leaflet 선정안, T01~10/X01~13 실제 인수 |
-| [#12 R10](https://github.com/JDeun/servive-game-project/issues/12) | 359 요구의 선정/연속 화면·접근성, 실제 사람/양 OS 및 선택 시 B LLM 검증 |
-| [#13 R11](https://github.com/JDeun/servive-game-project/issues/13) | [292 §§23–24](292-current-design-system.md#23-ui아트음악과-콘텐츠-명명-선정) UI/ART·명명·61+4 PNG/11 음향 첫 표본, 비용/권리/실제 S3·V 검수 |
-| [#14 R12](https://github.com/JDeun/servive-game-project/issues/14) | [300 §41](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정) 첫 출시/가격·MSIX/itch/macOS 비용/법적 자격, OS/실제 package/운영, 사용자 승인 |
+| [#2 R00](https://github.com/JDeun/survive-game-project/issues/2) | D-A~F/선택·정본 동결, P1 R6 및 P2-E 마지막, P3/U21 명시 재개·별도 출시 승인 |
+| [#9 R07](https://github.com/JDeun/survive-game-project/issues/9) | OSM 원천 결정 완료, 실제 지역/bytes/hash/source object/접근·RegionPackage/ODbL 권리 미확보. [221 §§11–12](221-geographic-quality-and-region-package-scope-study.md): GET2/HEAD1 연결 실패, 이번 재시도0. |
+| [#17 CAT00](https://github.com/JDeun/survive-game-project/issues/17) | [300 §37](300-first-release-scope-selection-proposal.md#37-실제-지원-후보초기-비축환경지역-입장-선정) 46 exact(36 추천/10 조건부), 등록 음료 공백·MF14/정확 값·논리 package/B04–05 동결 및 실제 manifest |
+| [#15 T00](https://github.com/JDeun/survive-game-project/issues/15) | 최신 [290 §§24–31](290-current-technical-design-specification.md#24-목적-행동과-공통-실행-경계-선정)의 26 목적·핵심 규칙/실제 선택과 single authority, Electron/SQLite/Leaflet 선정안, T01~10/X01~13 실제 인수 |
+| [#12 R10](https://github.com/JDeun/survive-game-project/issues/12) | 359 요구의 선정/연속 화면·접근성, 실제 사람/양 OS 및 선택 시 B LLM 검증 |
+| [#13 R11](https://github.com/JDeun/survive-game-project/issues/13) | [292 §§23–24](292-current-design-system.md#23-ui아트음악과-콘텐츠-명명-선정) UI/ART·명명·61+4 PNG/11 음향 첫 표본, 비용/권리/실제 S3·V 검수 |
+| [#14 R12](https://github.com/JDeun/survive-game-project/issues/14) | [300 §41](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정) 첫 출시/가격·MSIX/itch/macOS 비용/법적 자격, OS/실제 package/운영, 사용자 승인 |
 
 [300 §42](300-first-release-scope-selection-proposal.md#42-연구-수렴-후-잔여-결정동결-감사): 묶음1~5 선정안 정렬까지, A/B 정확 최종 승인 패킷/정본·C 실제 OSM/권리, D 동결 및 명시 재개, E 실제 인수. 승인되지 않은 선정안/실물 검증을 완료로 표시하지 않는다. 일상 개인위생·미세 개폐/시간·마모 단계·농어축산·모바일·다중 거시 역사 등의 폐기/제외를 되살리지 않는다. #16 개념 종료 이력 보존. U21 유지.
 
@@ -239,7 +239,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 - 기준 tree 917개 blob, P1 종료 장부 98개(합계 7,433,932 bytes) 확인. 이전 v0.1~v0.97은 현행 작업 입력으로 신규 재사용하지 않고, 최신 historical v0.98과 현재 GDD/이슈를 진입점으로 한다. 이전 버전 중 [v0.73](research-data/p1-research-closure-register-v0.73-2026-12-04.json)이 [U230 장부](research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json)의 고정 blob `c506c40ed779b8f379a5381e425bfd01d469b9fa` 입력이며 [재현 스크립트](../experiments/u230-preproduction-exit-audit.mjs)가 실제 경로/해시를 검사한다. 그러므로 전체 옛 판본을 일괄 물리 삭제하지 않는다.
 - R10 요구사항 원천에 01/03/35 등 원본 blob이 참조된다. [원천/요구사항 v0.7](research-data/r10-ui-requirements-inventory-v0.7-2026-12-05.json). 위 문서와 개별 연구·실험/CI를 변경하지 않는다. 정본 역할에서 제외하는 것과 근거 원본의 물리 삭제는 다르다.
-- 이번 통합은 이전 00의 짧은 상태표를 제품 범위·플레이 규칙·결정 매핑·폐기/보류·인수의 단일 GDD 초안으로 교체한다. 별도 GDD 파일을 추가하지 않는다. [직전 00](https://github.com/JDeun/servive-game-project/blob/d9edb3a0442b6681cb63ac54d386bf180a13241b/docs/00-current-project-baseline.md), [초기 정리 전 README](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md), [이전 상세 안내](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/research-prototypes/r10-desktop/README.md), [이전 PRD](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/257-r10-functional-ui-prd.md)로 이력을 확인한다.
+- 이번 통합은 이전 00의 짧은 상태표를 제품 범위·플레이 규칙·결정 매핑·폐기/보류·인수의 단일 GDD 초안으로 교체한다. 별도 GDD 파일을 추가하지 않는다. [직전 00](https://github.com/JDeun/survive-game-project/blob/d9edb3a0442b6681cb63ac54d386bf180a13241b/docs/00-current-project-baseline.md), [초기 정리 전 README](https://github.com/JDeun/survive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md), [이전 상세 안내](https://github.com/JDeun/survive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/research-prototypes/r10-desktop/README.md), [이전 PRD](https://github.com/JDeun/survive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/docs/257-r10-functional-ui-prd.md)로 이력을 확인한다.
 - 전수 문서 본문 유사도/모든 역참조·실제 실행은 이번 검토 범위가 아니다. 모든 파일의 불필요성을 입증하지 않았으며 물리 삭제0. 실제 고유 근거를 보존하고 대체된 규칙·반복 검토를 작업 기준에서 제거한다. 이전 보조 브랜치 2개의 고유 커밋0 및 삭제 기능 미지원 이력 유지.
 
 **2026-12-08 핵심 행동 선정 후속(미승인):** [300 §31](300-first-release-scope-selection-proposal.md#31-핵심-목적-행동조건비용결과-분포의-선정안)에서 28 목적(I22/R6)·27 profile/23 operation 전수 처분, 가상 조건부 결과 분포, NPC·기부/배급·물물교환, [290 §24](290-current-technical-design-specification.md#24-목적-행동과-공통-실행-경계-선정)의 단일 시계/마지막 출력 정산 및 [291 §6.1](291-current-data-specification.md#61-선정-목적행동과-분포의-데이터-연결)·[257 §4.3](257-r10-functional-ui-prd.md#43-선정-행동과-사회경제-입력의-연결)을 정렬했다. 원본 승인/미정·U21 유지. 다음은 실제 갈등/부상/기능/정신/관계·돌봄 결과 recipe 및 전체 기간 NPC/배급·전력/위생·행동 밀도의 수치 정합성이다. 새 승인 ID/게이트 없음.
@@ -265,7 +265,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 **2026-12-08 출시/잔여 결정 감사:** [300 §§41–42](300-first-release-scope-selection-proposal.md#41-출시비용운영-선정)·[장부](research-data/current-release-and-remaining-decisions-v0.1-2026-12-08.json)로 51 주제·B01~11/D-A~F 및 기존 P게이트 최신 처분 연결. 일반 조사 수렴, actual 정본/자료/권리/승인 및 U21 미완. Windows MSIX·macOS 비용 갈등과 법적 자격 미승인. 22/22 정적 검사. README 현행 진입점 정정.
 
-**RC4 실제 CI 인수 증거 (2026-12-08):** [적재 감사 실행48006230510](https://github.com/JDeun/servive-game-project/actions/runs/48006230510) 및 job147272998290 완료/success, 고정 commit `1cd4579dad42a751652d7508ae616ea1cae6020c`의 "Load selected research projection twice" 단계 success. Python sqlite3 메모리 투영 두 번 실행 및 stdout `cmp` 일치, 원천 blob 검증·46구성/39 원천/40 기본 몸체 및 독립 비축16/58/250(총364행), 51 사건·26 행동·20 fit의 선언된 적재 검사, FK/무결성과 부정 probe6개(중복 ID/없는 원천/held 구성/음수 질량/중복 배치/없는 사건 참조) 성공. 기존 [Prototype checks48006230426](https://github.com/JDeun/servive-game-project/actions/runs/48006230426)도 동일 commit success. [증거 장부](research-data/current-design-static-projection-audit-evidence-v0.1-2026-12-08.json). raw job logs 직접 요청은 connector에서 거절되어 stdout SHA256/출력 전문은 미취득; 결과 digest를 추정하지 않는다. 13 행동·사건 기대 사례는 게임 handler 실행으로 확인한 것이 아니며 실제 제품 DB/OSM·권리·환경/recipe·개발 및 최종 승인 미완. B05의 연구용 정적 적재 검증 부분만 충족, 실제 선정 정본 동결과 U21/P2-E/P3 별도.
+**RC4 실제 CI 인수 증거 (2026-12-08):** [적재 감사 실행48006230510](https://github.com/JDeun/survive-game-project/actions/runs/48006230510) 및 job147272998290 완료/success, 고정 commit `1cd4579dad42a751652d7508ae616ea1cae6020c`의 "Load selected research projection twice" 단계 success. Python sqlite3 메모리 투영 두 번 실행 및 stdout `cmp` 일치, 원천 blob 검증·46구성/39 원천/40 기본 몸체 및 독립 비축16/58/250(총364행), 51 사건·26 행동·20 fit의 선언된 적재 검사, FK/무결성과 부정 probe6개(중복 ID/없는 원천/held 구성/음수 질량/중복 배치/없는 사건 참조) 성공. 기존 [Prototype checks48006230426](https://github.com/JDeun/survive-game-project/actions/runs/48006230426)도 동일 commit success. [증거 장부](research-data/current-design-static-projection-audit-evidence-v0.1-2026-12-08.json). raw job logs 직접 요청은 connector에서 거절되어 stdout SHA256/출력 전문은 미취득; 결과 digest를 추정하지 않는다. 13 행동·사건 기대 사례는 게임 handler 실행으로 확인한 것이 아니며 실제 제품 DB/OSM·권리·환경/recipe·개발 및 최종 승인 미완. B05의 연구용 정적 적재 검증 부분만 충족, 실제 선정 정본 동결과 U21/P2-E/P3 별도.
 
 **지역 민생·사회경제 상세 작성안(미승인, 2026-12-08):** [96 §9 지역 민생 상세](96-long-term-social-economy-and-finite-resource-survey.md) · [구조화 장부](research-data/local-civil-society-transition-rules-v0.1-2026-12-08.json). 26 고정 사실의 방침/지역 효과 분리, 7 독립 상태축, 기존 31 관련 사건/effect 참조, 실제 운영자·권한·시간창·의존 capacity 및 원인 min, 유한 물자/인계·공적 도움/협력·정보의 독립 상태. I 기부/배급, R 물물교환, 현금/자동 가격 보류; 단일 붕괴 게이지·일괄 적대화/공급 생성 없음. 33/33 정적 JS 대조, 실제 지역/운영자/권한/원천/실행·56일 플레이 및 승인 미완. U21 유지.
 
@@ -293,7 +293,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 | 지역 | 실제 OSM XML을 확보한 서울시청 주변 bbox. 검증된 건물 9개에 가상 역할을 배정하고 배경 공간 4개를 추가한 13장소, 12이동 연결 |
 | 인물 | 주인공 1명, 상세 NPC 8명, 처음에는 이름을 모르는 NPC 16명. 25명 모두 독립된 동일 생리·행동 상태를 가지며, 만남은 기존 인물의 정보만 공개 |
 | 물자 | 기본 배정 1,960몸체. 실제 유한 원천·소유·보관·휴대·맞음·개별 지식을 연결. HP의 기존 3/14/64일 비축 선택은 기본 HP 음식·물만 배타 교체 |
-| 사건 | 51개 전체를 처분: 첫 출시 사용 28개, 후속 15개, 대상 부재로 적용 불가 8개. 선정 결과 17recipe와 34대상의 조건·잔류·해제·정보 범위를 연결 |
+| 사건 | 51개 전체를 처분: 첫 출시 사용 51개(Q1 답변 A 확정, 2026-12-11). 이전 처분(사용28/후속15/대상부재8)은 폐기. 선정 결과 17recipe와 34대상의 조건·잔류·해제·정보 범위를 연결 |
 | 행동 | 기존 26목적 유지. 강제 취득·저항·철수의 공동 3분 결과, H 부상, 운반·관측·재시도 경계까지 작성 |
 | 방송 | A/B/C 세 채널, 실제 기기별 한 채널 동조. 유한 수신·편집·송출 계획과 기기·전지·개인 청취·장애·부분 정보·정정 계약 |
 | 표현 | UI-A/A+Balanced, ART-A, 한국어. 선정 제작 계획은 래스터 92출력·음향 11역할이며 실제 제작물 수와 구별 |
@@ -306,7 +306,7 @@ A+Balanced/UI-A와 ART-A는 임시 비교 기준이다. UI/ART·팔레트/서체
 
 ## 15. 제품 기술 상세설계와 구현 인계 기준 (2026-12-08)
 
-사용자의 “남은 작업 진행해” 요청에 따라, §14의 첫 출시 게임 설계를 바탕으로 제품 구현에 필요했던 세부 기술 선택을 작성했다. [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)와 [출시 통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)를 현재 인계 기준으로 사용한다. 56일·25명·유한 물자·선정 26목적·28사건·A/B/C 방송·후속 기능 처분은 바뀌지 않는다.
+사용자의 “남은 작업 진행해” 요청에 따라, §14의 첫 출시 게임 설계를 바탕으로 제품 구현에 필요했던 세부 기술 선택을 작성했다. [기술 완료 장부](research-data/product-technical-design-completion-v1-2026-12-08.json)와 [출시 통합본 §59](300-first-release-scope-selection-proposal.md#59-제품-기술-상세설계와-출시-조건-확정-2026-12-08)를 현재 인계 기준으로 사용한다. 56일·25명·유한 물자·선정 26목적·51사건(Q1 A 확정, 2026-12-11)·A/B/C 방송·후속 기능 처분은 바뀌지 않는다.
 
 제품용 물리 SQL, 기존 33논리 객체/289필드의 저장 위치, 엄격한 저장/전송 판본, 원자 commit·재시도·백업·삭제, 실제 판본을 고정한 Electron/node:sqlite·패키징, 26목적/20대화 의도의 정확 입력과 10작업공간/4공통 책임의 공개 투영을 정했다. 진행 중 작업의 pause/resume/cancel은 기존 목적을 제어하는 기술 API이며 새로운 게임 목적이 아니다.
 

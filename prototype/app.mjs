@@ -13,7 +13,7 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
   function add(parent,...children){for(const child of children)if(child)parent.append(child);return parent}
   function button(text,fn,disabled=false,cls=''){const b=el('button',text,cls);b.type='button';b.disabled=disabled;b.addEventListener('click',fn);return b}
   function card(title){const s=el('section',null,'card');s.append(el('h2',title));return s}
-  function storageKey(){return 'servive-prototype-v1:'+spec.id}
+  function storageKey(){return 'survive-prototype-v1:'+spec.id}
   function stored(){try{return storage?.getItem(storageKey())??null}catch{return null}}
   function persist(){try{if(!storage)throw Error();storage.setItem(storageKey(),session.serialize());notice='이 기기에 저장했습니다.'}catch{notice='기기 저장에 실패했습니다. 현재 회차는 계속할 수 있지만 새로고침하면 잃을 수 있습니다.'}}
   function reset(index){selectedScenario=index;const cfg=scenarios[index].config;spec=publicScenario(cfg);session=createSession(createEngine(cfg));rows=[];selected=null;editing=null;mode='prepare';tab='place';notice='';last='';serial=1;render()}
