@@ -16,7 +16,7 @@ import sqlite3
 SCHEMA_VERSION = "U232.static-review.v0.1"
 BASIS_COMMIT = "21c1563895f0617b09b30707db32f7f974219868"
 U231_PATH = "docs/research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json"
-U231_BLOB = "3eff9a483c6c0ce07377801d242f80b0e44b7139"
+U231_BLOB = "0da54072470ed052bd4b7b0d00f5db1529e18211"
 MAX_INTEGER = 2**53 - 1
 ENERGY = {"resource": "electric_A", "unit": "abstract_portable_energy_unit", "quantaPerUnit": 30, "version": 1}
 

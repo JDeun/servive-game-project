@@ -1,11 +1,21 @@
 // U203 static candidate audit; no product or SQL execution.
+// Baseline (post-E1, user decision A, 2026-12-11): E1 (PR #28) migrated the
+// D2-A-approved RC2 set of 36 profiles to approved=true/spawnEnabled=true
+// (the other 149 stay unapproved/inactive); 23 profiles carry
+// draft.actualEffect and 8 core food-packs carry draft.actualFoodEffect,
+// both recorded in the draft's p0ItemEffectsMigration20261211 (E1-A). The
+// pre-E1 baseline (all profiles inactive, no effects) no longer holds; the
+// checks below assert the post-E1 baseline exactly and stay strict —
+// nothing is weakened to pass. The winter-demo pin was re-bound to the
+// PR #24 blob (3acdccf8...) after the pre-PR #24 value (92b70905...) was
+// never updated when PR #24 changed scenarios/winter-demo.json.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 function verify(d,scope,cov,legacy){
- const checks=[];const a=(id,passed)=>checks.push({id,passed:!!passed});const rows=scope.rows.filter(x=>x.kind==="item_variant"),map=new Map(d.profiles.map(x=>[x.definition.id,x])),t=new Set(d.templates.map(x=>x.id));const core=d.profiles.filter(x=>x.tier==="core_candidate");
+ const checks=[];const a=(id,passed)=>checks.push({id,passed:!!passed});const rows=scope.rows.filter(x=>x.kind==="item_variant"),map=new Map(d.profiles.map(x=>[x.definition.id,x])),t=new Set(d.templates.map(x=>x.id));const core=d.profiles.filter(x=>x.tier==="core_candidate");const m=d.p0ItemEffectsMigration20261211,rc2=new Set([...m.migratedActualEffect,...m.alreadyPresentNoOp,...m.notMigratedDraftNull.map(x=>x.item_variant)]);
  a("185_exact_typed_identity",rows.length===185&&map.size===185&&d.profiles.length===185&&rows.every(x=>map.get(x.id)?.tier===x.proposedTier));
- a("all_templates_valid_inactive",d.profiles.every(x=>t.has(x.templateId)&&!x.approved&&!x.spawnEnabled));
+ a("all_templates_valid_rc2_post_e1",d.profiles.every(x=>t.has(x.templateId))&&rc2.size===36&&d.profiles.filter(x=>x.approved&&x.spawnEnabled).length===36&&d.profiles.filter(x=>x.approved&&x.spawnEnabled).every(x=>rc2.has(x.definition.id))&&d.profiles.filter(x=>!x.approved&&!x.spawnEnabled).length===149&&d.profiles.every(x=>x.approved===x.spawnEnabled));
  a("101_core_and_other_no_draft",core.length===101&&core.every(x=>x.draft)&&d.profiles.filter(x=>x.tier!=="core_candidate").every(x=>x.draft===null));
  a("63_conditional_2_output",d.profiles.filter(x=>x.tier==="conditional_candidate").length===63&&d.profiles.filter(x=>x.tier==="output_only_candidate").length===2);
  a("16_reference_3_excluded",d.profiles.filter(x=>x.tier==="reference_only").length===16&&d.profiles.filter(x=>x.tier==="excluded_D24").length===3&&d.profiles.filter(x=>["reference_only","excluded_D24"].includes(x.tier)).every(x=>x.templateId==="reference"));
@@ -13,7 +23,7 @@ function verify(d,scope,cov,legacy){
  a("two_explicit_missing_masses",JSON.stringify(core.filter(x=>x.draft.massG===null).map(x=>x.definition.id).sort())===JSON.stringify(["aid-kit.basic","cooking-energy.fuel"]));
  const b=core.filter(x=>x.templateId==="water-pack");a("four_bottle_mass_splits",b.length===4&&b.every(x=>{const v=x.draft;return v.capacityMl===v.nominalContentMl&&v.totalPackedMassG===v.emptyMassG+v.nominalContentMl&&v.massBasis==="empty_container_plus_contents";}));
  a("empty_reusable_containers",["water-container.bottle","water-container.collapsible"].every(id=>map.get(id).draft.nominalContentMl===0&&map.get(id).draft.capacityMl>0));
- const foods=core.filter(x=>x.templateId==="food-pack");a("food_packaging_conserved",foods.length===13&&foods.every(x=>x.draft.nominalContentG>0&&x.draft.packagingMassG>=0&&x.draft.nominalContentG+x.draft.packagingMassG===x.draft.massG&&x.draft.actualFoodEffect===null));
+ const foods=core.filter(x=>x.templateId==="food-pack");const foodFx=foods.filter(x=>x.draft.actualFoodEffect!==null&&x.draft.actualFoodEffect!==undefined);a("food_packaging_conserved",foods.length===13&&foods.every(x=>x.draft.nominalContentG>0&&x.draft.packagingMassG>=0&&x.draft.nominalContentG+x.draft.packagingMassG===x.draft.massG)&&foodFx.length===8&&foodFx.every(x=>m.alreadyPresentNoOp.includes(x.definition.id))&&foods.filter(x=>x.draft.actualFoodEffect===null).length===5);const ae=d.profiles.filter(x=>x.draft&&x.draft.actualEffect!==null&&x.draft.actualEffect!==undefined);a("23_actual_effects_present",ae.length===23&&ae.every(x=>rc2.has(x.definition.id))&&m.migratedActualEffect.every(id=>ae.some(x=>x.definition.id===id)));
  a("bag_capacity_separate_from_actor",core.filter(x=>x.templateId==="carry").length===5&&core.filter(x=>x.templateId==="carry").every(x=>x.draft.internalGrid.length===2&&x.draft.nominalCapacityG>0&&x.draft.actorCarryLimit===null&&x.draft.massBasis==="empty_container"));
  a("wearable_slots_mass",core.filter(x=>x.templateId==="wearable").every(x=>x.draft.wearSlot&&x.draft.layer&&x.draft.massG>0));
  a("no_inferred_power_compatibility",d.resources.every(x=>!x.accepted&&x.conversionRules===null&&x.compatibleEndpoints===null)&&core.filter(x=>x.templateId==="device").every(x=>x.draft.requiredPowerGroup===null&&x.draft.consumptionClass===null));
