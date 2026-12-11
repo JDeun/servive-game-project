@@ -108,7 +108,7 @@ function mountPrototype(root, scenarios, createEngine, api, storage) {
     if(tab==='place')renderPlace(v);if(tab==='map')renderMap(v);if(tab==='bag')renderBag(v);if(tab==='reports')renderReports(v);if(tab==='history')renderHistory(v);
     if(!editing)add(root,button('회차 포기',()=>{if(window.confirm('현재 회차를 포기하시겠습니까?'))act({type:'abandon'},'회차 포기')},false,'quiet'))
   }
-  function render(){root.replaceChildren();const header=el('header');add(header,el('p','생활권 생존 시뮬레이션 / v0.1','eyebrow'),el('h1','불이 꺼진 동네'),el('p','가상 시나리오 · 턴제 규칙 시제품 · 실제 재난 안내가 아닙니다.','muted'));root.append(header);if(notice){const n=el('p',notice,'notice');n.setAttribute('role','status');root.append(n)}if(mode==='prepare')renderPrep();else renderPlay()}
+  function render(){root.replaceChildren();const header=el('header');add(header,el('p',"'Til When?' 시뮬레이션 / v0.1",'eyebrow'),el('h1','불이 꺼진 동네'),el('p','가상 시나리오 · 턴제 규칙 시제품 · 실제 재난 안내가 아닙니다.','muted'));root.append(header);if(notice){const n=el('p',notice,'notice');n.setAttribute('role','status');root.append(n)}if(mode==='prepare')renderPrep();else renderPlay()}
   reset(0)
 }
 const root=document.querySelector('#app');
