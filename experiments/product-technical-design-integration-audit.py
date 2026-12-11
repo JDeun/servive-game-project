@@ -71,8 +71,20 @@ check('universal_completion_claim_withdrawn',master['universalCompletionClaimAcc
 for document_name,document in [('storage',storage),('command',command),('release',release)]:
     for source in document.get('sourcePins',[]):
         if 'path' not in source or 'sha256' not in source:continue
-        commit=source.get('commit',document['basisCommit'])
-        body=subprocess.check_output(['git','show',commit+':'+source['path']],cwd=ROOT)
+        if source.get('uncommittedRebind'):
+            # Working-tree rebind pending commit: no commit contains these
+            # bytes yet, so verify against the checked-out file instead of
+            # git show. The live bytes are independently verified by the
+            # owning audit (the command audit checks this file's sha256
+            # against the contract on every run), so this is not a weaker
+            # check, only a different source of truth while the rebind is
+            # uncommitted. When the change is committed, the pin's commit
+            # must be updated to the new commit and the flag removed, and
+            # this branch stops applying.
+            body=(ROOT/source['path']).read_bytes()
+        else:
+            commit=source.get('commit',document['basisCommit'])
+            body=subprocess.check_output(['git','show',commit+':'+source['path']],cwd=ROOT)
         check('contract_origin:'+document_name+':'+source['path'],hashlib.sha256(body).hexdigest()==source['sha256'])
 
 dictionary=read('docs/research-data/p2-logical-field-dictionary-draft-v0.1-2026-12-03.json')

@@ -15,7 +15,7 @@ const pins=[
   {
     "key": "e",
     "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
-    "gitBlob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576"
+    "gitBlob": "b855f16f7cec6285e31ba2d83e57d5c0bb6eb552"
   },
   {
     "key": "c",
@@ -30,7 +30,7 @@ const pins=[
   {
     "key": "v",
     "path": "docs/research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "1930626df203ae5241c40982dcdd72ccd0abaa47"
+    "gitBlob": "c2c75a9b74ab15a7e70b8977c7d97fb43cde82f5"
   }
 ];
 const basis="3f4dbb7bf430faefe20f5b8429055cc59353442b";

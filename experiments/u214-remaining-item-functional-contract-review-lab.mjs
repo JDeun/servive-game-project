@@ -5,7 +5,7 @@ const pins=[
   {
     "key": "items",
     "path": "docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json",
-    "gitBlob": "b2025658f58b519b277145a89f60c0e3670bc894"
+    "gitBlob": "f5a459bf7f11f8f9f9c3af00f2ebd6ef3eb302cc"
   },
   {
     "key": "tasks",
@@ -35,21 +35,40 @@ const pins=[
   {
     "key": "u213",
     "path": "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "6b2944669cbd2c4b797299eff4ae95ce16c9ce25"
+    "gitBlob": "8400a3de34b9689d426e13c86be7e95b02412a96"
   }
 ];
 const basis="75223ee471c9431435f25614f01a3f757001e2ef";
 function build(input,pins,basis){
  const {items,tasks,resource,config,package:parent,u212,u213}=input;
  const assert=(v,msg)=>{if(!v)throw Error(msg);},same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ // Leaf-level diff; arrays compare as one leaf. Closed parent delta (PR #24,
+ // commit 2fd9a29) — same rule as U213: only approved/spawnEnabled false->true
+ // and a draft effect added where the parent has none. Any other difference fails.
+ const leafDiffs=(cur,par,path,out)=>{
+   if(same(cur,par))return;
+   if(cur&&par&&typeof cur==="object"&&typeof par==="object"&&!Array.isArray(cur)&&!Array.isArray(par)){
+     for(const k of new Set([...Object.keys(cur),...Object.keys(par)]))leafDiffs(cur[k],par[k],path+"."+k,out);
+   }else out.push({path,parentValue:par,currentValue:cur});
+ };
+ const allowedDelta=(d)=>{
+   if((d.path===".approved"||d.path===".spawnEnabled")&&d.parentValue===false&&d.currentValue===true)return true;
+   if((d.path===".draft.actualEffect"||d.path===".draft.actualFoodEffect")&&(d.parentValue===null||d.parentValue===undefined)&&d.currentValue!==null&&d.currentValue!==undefined&&typeof d.currentValue==="object")return true;
+   return false;
+ };
  const profiles=new Map(items.profiles.map((p,i)=>[p.definition.id,{p,i}]));
  const parentProfiles=new Map(parent.tables.itemProfiles.map((p,i)=>[p.value.definition.id,{p,i}]));
  const prior=new Set(u213.review.map(x=>x.id)),routes=new Map(u212.groups.flatMap(g=>g.entries).map(x=>[x.definitionId,x]));
  assert(profiles.size===185&&items.profiles.length===185&&prior.size===75&&routes.size===185&&parent.tables.definitions.length===443,"base coverage");
  const axes={reference:["reference_only_or_D24_excluded","no active gameplay definition from reference tier"],permission:["credential/eligibility","actual issuer scope, current authorization, possession separate from access; no normal purchase system"],assembly:["physical representation","shell and actual children or one aggregate; finite use"],"personal-care":["care eligibility and continuity","person/plan/access/fit and actual finite source; no clinical parameter"],"energy-store":["typed energy","finite capacity and current balance; exact port only"],"energy-interface":["explicit relation","connector/converter not source; conversion and charge mode must be selected"],device:["mode and condition","power, function, place, use, output/observations separated"],tool:["task/capability","specific target relation, access, condition, committed work, wear"],media:["content or memento","actual readable content and provenance; no automatic knowledge or morale"],consumable:["finite quantity","asset_count versus contents/unit; use, waste, effect authority"],material:["finite input/output","origin, selected compatibility, balance, residual and loss; output-only not spawn"],"water-treatment":["selected processing","input condition, capability, actual finite resource, observed output; no potable guarantee"]};
  const review=[];
+ const parentDelta=[];
  for(const [id,{p,i}] of profiles){
-   assert(same(p,parentProfiles.get(id)?.p.value)&&routes.get(id)?.tier===p.tier&&routes.get(id)?.originalStatus===p.status,"source/profile drift "+id);
+   const parentProfile=parentProfiles.get(id)?.p.value;
+   const diffs=[];leafDiffs(p,parentProfile,"",diffs);
+   for(const d of diffs)assert(allowedDelta(d),"parent profile non-allowed delta "+id+" "+d.path+" "+JSON.stringify(d.parentValue)+" -> "+JSON.stringify(d.currentValue));
+   if(diffs.length)parentDelta.push({definitionId:id,sourcePointer:"/profiles/"+i,parentPointer:"/tables/itemProfiles/"+parentProfiles.get(id).i+"/value",changes:diffs.map(d=>({field:d.path.replace(/^\./,""),parentPresent:d.parentValue!==undefined,parentValue:d.parentValue===undefined?null:d.parentValue,currentValue:d.currentValue}))});
+   assert(routes.get(id)?.tier===p.tier&&routes.get(id)?.originalStatus===p.status,"source/profile drift "+id);
    if(prior.has(id))continue;
    assert(axes[p.templateId],"unknown template "+p.templateId);
    review.push({id,template:p.templateId,tier:p.tier,originalStatus:p.status,sourcePointer:"/profiles/"+i,parentPointer:"/tables/itemProfiles/"+parentProfiles.get(id).i+"/value",axis:axes[p.templateId][0],rule:axes[p.templateId][1],status:p.tier==="core_candidate"?"family_contract_candidate":p.tier==="conditional_candidate"?"conditional_unselected":p.tier==="output_only_candidate"?"explicit_output_only":p.tier==="reference_only"?"reference_only":"excluded_D24",approved:false,enabled:false});
@@ -58,6 +77,14 @@ function build(input,pins,basis){
  const tiers=count(review,"tier"),templates=count(review,"template");
  assert(review.length===110&&Object.keys(templates).length===12&&same(tiers,{reference_only:16,conditional_candidate:38,core_candidate:51,excluded_D24:3,output_only_candidate:2}),"remaining scope "+JSON.stringify(tiers));
  assert(new Set([...prior,...review.map(x=>x.id)]).size===185&&review.every(x=>!prior.has(x.id)),"partition");
+ assert(parentDelta.length===36,"parent delta profile count");
+ const u213DeltaIds=new Set((u213.parentDelta?.changes||[]).map(x=>x.definitionId));
+ assert(same([...parentDelta.map(x=>x.definitionId)].sort(),[...u213DeltaIds].sort()),"u214 parent delta set must equal u213 parentDelta set");
+ const parentDeltaInLayer=parentDelta.filter(e=>!prior.has(e.definitionId));
+ assert(parentDeltaInLayer.length===6,"parent delta profiles in this layer");
+ const parentDeltaFieldCounts={};
+ for(const e of parentDelta)for(const c of e.changes)parentDeltaFieldCounts[c.field]=(parentDeltaFieldCounts[c.field]||0)+1;
+ const parentDeltaRecord={basis:{commit:"2fd9a290604bc2d06b47204213cab5b987b23a22",pullRequest:24,approval:{decision:"D2-A",decisionDateKst:"2026-12-11",record:{key:"p0effects",path:"docs/research-data/p0-item-effect-definitions-v0.1-2026-12-11.json",id:"P0-ITEM-EFFECT-DEFINITIONS-2026-12-11"}}},changedProfiles:parentDelta.length,changedProfilesInThisLayer:parentDeltaInLayer.length,unchangedProfiles:items.profiles.length-parentDelta.length,fieldCounts:parentDeltaFieldCounts,allowedDeltaKinds:["approved false->true","spawnEnabled false->true","draft.actualEffect/draft.actualFoodEffect absent-or-null->value"],note:"Parent package v0.3 (2026-12-04 history document) is byte-unchanged; its approved flags were not rewritten. All 185 profiles were compared; 36 differ from the parent only by the closed delta above (the same 36 recorded in U213 /parentDelta), of which 6 fall in this layer's 110 remaining profiles.",changes:parentDelta};
  assert(tasks.taskCards.length===12&&tasks.taskCards.every(t=>Object.values(t.durationParameters.values).every(x=>x===null)),"source task nulls");
  const get=(id)=>{const v=profiles.get(id);assert(v,"unknown definition "+id);return {id,pointer:"/profiles/"+v.i,value:v.p};};
  const cfg=(id)=>{const j=config.representationConfigurations.findIndex(x=>x.id===id);assert(j>=0,"config missing "+id);return {id,pointer:"/representationConfigurations/"+j};};
@@ -134,7 +161,7 @@ function build(input,pins,basis){
  for(const source of [0,1,5,8,120])for(const duration of [1,2,7])for(const breakAt of [null,0,1])for(const mode of contracts.power.newModes){const v=powered({mode:mode.id,resource:mode.resource,balance:source,minutes:duration,breakAt});assert(v.left>=0&&v.left+v.debit===source&&v.done<=duration&&v.debit===v.done*mode.costSubunitsPerMinute,"energy sweep");sweep++;}
  const previousSelected=[...u213.scope.selectedNewTaskVariants,"U207-T01","U207-T07"].sort(),newSelected=["U207-T03","U207-T04","U207-T06","U207-T08","U207-T12"],selectedTasks=[...previousSelected,...newSelected].sort();
  assert(new Set(selectedTasks).size===9,"task coverage");
- return {schemaVersion:"0.1",researchId:"U214",basisCommit:basis,sourcePins:pins,epistemic:"H",approved:false,enabled:false,scope:{sourceProfiles:185,priorU213:75,current:110,partitionTotal:185,templates:12,allTemplates:22,tiers,byTemplate:templates,canonicalDefinitions:443,unregisteredCandidates:16,legacyRulesUnresolved:31,legacyCellsUnresolved:1119,originalDurationNulls:36,newSelectedTaskVariants:newSelected,selectedTaskVariantsAcrossU210U213U214:selectedTasks,deferredTasks:["U207-T09","U207-T10","U207-T11"]},review,contracts,overlay:{parentPackage:{id:parent.packageId,pinKey:"package"},previous:["u212","u213"],indexes:review.map(x=>({id:x.id,template:x.template,sourcePointer:x.sourcePointer,parentPointer:x.parentPointer})),taskIndex:newSelected.map(x=>({id:x,pointer:"/contracts/"+x.replace("U207-","")})),packageBodyRebuilt:false,disposition:"pinned supplementary layer; source field values and historical 43 tables unchanged"},validation:{environment:"isolated JavaScript comparisons; native Node CLI not run yet",namedCases:cases.length,passed:cases.filter(x=>x.pass).length,propertySweep:sweep,results:cases,limitations:"finite counter/identity/quantity and receive-gate fixtures only; no actual scheduler, physical packing geometry, physical treatment, transaction/receipt idempotency, real devices, gameplay or people"}};
+ return {schemaVersion:"0.1",researchId:"U214",basisCommit:basis,sourcePins:pins,epistemic:"H",approved:false,enabled:false,scope:{sourceProfiles:185,priorU213:75,current:110,partitionTotal:185,templates:12,allTemplates:22,tiers,byTemplate:templates,canonicalDefinitions:443,unregisteredCandidates:16,legacyRulesUnresolved:31,legacyCellsUnresolved:1119,originalDurationNulls:36,newSelectedTaskVariants:newSelected,selectedTaskVariantsAcrossU210U213U214:selectedTasks,deferredTasks:["U207-T09","U207-T10","U207-T11"]},review,contracts,parentDelta:parentDeltaRecord,overlay:{parentPackage:{id:parent.packageId,pinKey:"package"},previous:["u212","u213"],indexes:review.map(x=>({id:x.id,template:x.template,sourcePointer:x.sourcePointer,parentPointer:x.parentPointer})),taskIndex:newSelected.map(x=>({id:x,pointer:"/contracts/"+x.replace("U207-","")})),packageBodyRebuilt:false,parentFileByteUnchanged:true,parentDeltaRecordedAt:"/parentDelta",disposition:"pinned supplementary layer; source field values and historical 43 tables unchanged; parent v0.3 byte-unchanged, 36-profile closed delta (6 in this layer) recorded at /parentDelta"},validation:{environment:"isolated JavaScript comparisons; native Node CLI not run yet",namedCases:cases.length,passed:cases.filter(x=>x.pass).length,propertySweep:sweep,results:cases,limitations:"finite counter/identity/quantity and receive-gate fixtures only; no actual scheduler, physical packing geometry, physical treatment, transaction/receipt idempotency, real devices, gameplay or people"}};
 }
 const inputs={};
 for(const pin of pins){const b=fs.readFileSync(pin.path);const sha=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");if(sha!==pin.gitBlob)throw Error("source blob mismatch "+pin.path);inputs[pin.key]=JSON.parse(b);}

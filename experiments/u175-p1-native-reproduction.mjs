@@ -29,29 +29,29 @@ const suites=[
     "id": "164",
     "source": "experiments/u164-world-event-catalogue-audit.mjs",
     "result": "experiments/u164-world-event-catalogue-results.json",
-    "sourceBlob": "c2422124664ea1defac46fa35d5f92f202c58e64",
-    "resultBlob": "e300a71b0b582354dc9eea85cb393657d2da4144"
+    "sourceBlob": "ddc6d4944ea0f05a18a6077e741e00c27aae0851",
+    "resultBlob": "e36ed8f1e9e10abfb5ad31925140a0f81b0dc04e"
   },
   {
     "id": "165",
     "source": "experiments/u165-world-event-generation-study.mjs",
     "result": "experiments/u165-world-event-generation-results.json",
-    "sourceBlob": "7b2685111a0c0371c0d7406b99903fa45ede7e50",
-    "resultBlob": "632f1273aedf2508449841deadd993e511725400"
+    "sourceBlob": "cbe79306b5413b81f5cb183192fda681c5ca2b99",
+    "resultBlob": "ce952119d743a57c15f2ba41cc2ff57e3664a168"
   },
   {
     "id": "166",
     "source": "experiments/u166-integrated-macro-world-study.mjs",
     "result": "experiments/u166-integrated-macro-world-results.json",
-    "sourceBlob": "bc28277bdba8adad3f252029e0f2bbf2467ea211",
-    "resultBlob": "0d8fa9274c6020ae75339830ec685857e8506afc"
+    "sourceBlob": "557623f952d7454041d5ad0771d1dc4d3b17bc33",
+    "resultBlob": "20cdb4393f66161ddaf8631e112de2fc20905d5b"
   },
   {
     "id": "167",
     "source": "experiments/u167-causal-and-exclusive-world-study.mjs",
     "result": "experiments/u167-causal-and-exclusive-world-results.json",
-    "sourceBlob": "53994a0e6ffa1d81d619ac86d691e4fa0fe8c107",
-    "resultBlob": "26a28a184348efd2f5ac885b6274e2bee275fffd"
+    "sourceBlob": "c5a61b14f8446faae598bfca44aeea71562d7d3e",
+    "resultBlob": "8a9ce03d04ca8b171500d16a830034e037839ff7"
   },
   {
     "id": "170",
@@ -64,29 +64,29 @@ const suites=[
     "id": "171",
     "source": "experiments/u171-observation-and-choice-generation-study.mjs",
     "result": "experiments/u171-observation-and-choice-generation-results.json",
-    "sourceBlob": "3535e31b4fe2da5bda7967d8eb52725b8fd85ed0",
-    "resultBlob": "94c8f9f0a5747e3f832cc1da90ef5b7623f600f4"
+    "sourceBlob": "cbf4cc28323e3ac2fbbacd7bd7f7ff563c648712",
+    "resultBlob": "d8c11aa8ca2d1501bfee44c746aabf8e1748e278"
   },
   {
     "id": "172",
     "source": "experiments/u172-hybrid-calendar-and-recurrence-study.mjs",
     "result": "experiments/u172-hybrid-calendar-and-recurrence-results.json",
-    "sourceBlob": "47a25e4b75ca09d77ba6c75f3e1ccfb0a1b97272",
-    "resultBlob": "5a8ae09e6d44339394391cde0ceae362eb4089bb"
+    "sourceBlob": "8f836f597417f3e8d88279fe0e31b72df7514db4",
+    "resultBlob": "94fc8f92e1204591365f70180a571dfd4d3399bb"
   },
   {
     "id": "173",
     "source": "experiments/u173-event-contract-coverage-and-dynamic-jobs-study.mjs",
     "result": "experiments/u173-event-contract-coverage-and-dynamic-jobs-results.json",
-    "sourceBlob": "755ea22c6eaede6204142205fa9999108eeddd76",
-    "resultBlob": "55a6f5fa56476b84d1ce69e6e13d8075a08ef71c"
+    "sourceBlob": "bc01ee41adf209ed42539d4a1db1c40041414b5d",
+    "resultBlob": "fb96739fd07fbb6bfa658bca2ababdf8d62c984a"
   },
   {
     "id": "174",
     "source": "experiments/u174-domain-effects-and-dynamic-lifecycle-study.mjs",
     "result": "experiments/u174-domain-effects-and-dynamic-lifecycle-results.json",
-    "sourceBlob": "ed207d7d1bef1b9e48d75940569063eb7f009a53",
-    "resultBlob": "ca29cd3598a92890cbb5b52d6627ea9599f8f542"
+    "sourceBlob": "cf13eba4d5120a7f9a2ba8c3f05297b90ea91365",
+    "resultBlob": "a4ea03dd1a946b04715da8cac34fca718a230b09"
   }
 ];
 const inputs=[
@@ -100,11 +100,11 @@ const inputs=[
   },
   {
     "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
-    "blob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576"
+    "blob": "b855f16f7cec6285e31ba2d83e57d5c0bb6eb552"
   },
   {
     "path": "docs/research-data/world-event-generation-policy-v0.1-2026-12-03.json",
-    "blob": "a7649c166b0360302e98553a7456f290d3bb2cad"
+    "blob": "06cdd5cd7195f1e1fba8300a6869d46d5ddda375"
   }
 ];
 function read(path,blob){const b=readFileSync(new URL("../"+path,import.meta.url));const sha=createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");if(sha!==blob)throw Error("pin mismatch: "+path);return b;}

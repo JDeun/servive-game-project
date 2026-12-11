@@ -18,11 +18,11 @@ from u233_condition_access import (
 
 BASIS = "bbb1eb4dd29b77c132638b6e742f25777b1e5416"
 PINS = [
-    ("u232", "docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json", "6dc3423cc95da41f474b381c736b92b3eecc9ee6"),
-    ("u233", "docs/research-data/u233-minimum-condition-and-access-contract-v0.1-2026-12-04.json", "276f8230cfe51e63c18392cff7a80e206180676f"),
-    ("u233_code", "experiments/u233_condition_access.py", "73b82fab54166327b3b3bc24532a579989655aa4"),
-    ("u213", "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json", "6b2944669cbd2c4b797299eff4ae95ce16c9ce25"),
-    ("u213_code", "experiments/u213-functional-contract-review-lab.mjs", "44a7629fe04ba9f6f7f34b4159acb7bf16b2103b"),
+    ("u232", "docs/research-data/u232-selected-static-load-package-v0.1-2026-12-04.json", "b97c48b14f8aeab69be5fb2d5151af570e645bbc"),
+    ("u233", "docs/research-data/u233-minimum-condition-and-access-contract-v0.1-2026-12-04.json", "01b72670d9fbdc53df579ba01b3a67e4a373f96e"),
+    ("u233_code", "experiments/u233_condition_access.py", "505b93c725cafc7f8767f6640a7ace4a93bda69c"),
+    ("u213", "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json", "8400a3de34b9689d426e13c86be7e95b02412a96"),
+    ("u213_code", "experiments/u213-functional-contract-review-lab.mjs", "fba0f11ad1d00427ae1977493a6df6a6f8519ad0"),
     ("world", "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json", "b9bef684a7db906fa608d12571d5a4ae4d040837"),
     ("stages", "docs/research-data/p2-selected-task-stage-contracts-draft-v0.1-2026-12-04.json", "71024654820e773dee1ca3a71f60b2d36bb554bc"),
 ]
