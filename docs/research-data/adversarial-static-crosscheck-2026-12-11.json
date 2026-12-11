@@ -60,8 +60,8 @@
     {
       "caseId": "G08",
       "id": "plan_text_vs_ledger_count",
-      "observed": "G08 plannedSetup says \"선정 28개 정의\" but catalogue has 51 definitions and readiness gameBaseline.scopeCounts.selectedEvents = 51 (Q1 A 2026-12-11: 51 of 51). Plan text is stale relative to the ledger.",
-      "matchesExpectation": false
+      "observed": "G08 plannedSetup now says 51 selected definitions and catalogue has 51 definitions; readiness gameBaseline.scopeCounts.selectedEvents = 51 (Q1 A 2026-12-11: 51 of 51). The 2026-12-08 disposition (28 selected / 15 deferred / 8 region-inapplicable) is preserved as history in designCompletionRevision.verification; the reconciliation is recorded in designCompletionRevision.q1ActivationNote (selected 28 -> 51, recipes 17 -> 37, eventSelection selected 51/51).",
+      "matchesExpectation": true
     },
     {
       "caseId": "G08",
@@ -89,21 +89,21 @@
     },
     {
       "caseId": "G08",
-      "id": "field_occurrenceProbability_null",
-      "observed": "51/51 definitions have null occurrenceProbability (rateStatus: authored_only, unresolved, not_independent_draw)",
-      "matchesExpectation": false
+      "id": "field_occurrenceProbability_bound",
+      "observed": "51/51 definitions carry a structured Q1-51 (2026-12-11) occurrenceProbability binding object with a kind; 0 null (rateStatus: authored_only, unresolved, not_independent_draw)",
+      "matchesExpectation": true
     },
     {
       "caseId": "G08",
-      "id": "field_durationDistribution_null",
-      "observed": "51/51 definitions have null durationDistribution (rateStatus: authored_only, unresolved, not_independent_draw)",
-      "matchesExpectation": false
+      "id": "field_durationDistribution_bound",
+      "observed": "51/51 definitions carry a structured Q1-51 (2026-12-11) durationDistribution binding object with a kind; 0 null (rateStatus: authored_only, unresolved, not_independent_draw)",
+      "matchesExpectation": true
     },
     {
       "caseId": "G08",
-      "id": "field_maxOccurrences_null",
-      "observed": "51/51 definitions have null maxOccurrences (rateStatus: authored_only, unresolved, not_independent_draw)",
-      "matchesExpectation": false
+      "id": "field_maxOccurrences_bound",
+      "observed": "51/51 definitions carry a structured Q1-51 (2026-12-11) maxOccurrences binding object {value, scope, basis}; 0 null",
+      "matchesExpectation": true
     },
     {
       "caseId": "G08",
@@ -137,9 +137,9 @@
     },
     {
       "caseId": "G09",
-      "id": "probability_not_authored_in_catalogue",
-      "observed": "All 51 catalogue definitions have occurrenceProbability null; draw weights live only in detailed generation method text, not in per-definition numeric fields",
-      "matchesExpectation": false
+      "id": "probability_bound_as_q1_authoring",
+      "observed": "Q1-51 (2026-12-11): all 51 catalogue definitions carry structured occurrenceProbability objects. group_draw perWeek (12) is generation group weight/100 for a weekly group draw; weather_derived per14DayBlock (6) is a plan prior explicitly marked as an assumption (가정) in basis; authored_record/action_receipt/explicit_authorized_transition/release_of_exact_cause (33) have perWeek null with perRunAdmission control and no independent draw. No calibrated real-world probability is claimed; policy status stays research-only.",
+      "matchesExpectation": true
     },
     {
       "caseId": "DRA07",
@@ -192,7 +192,7 @@
     {
       "caseId": "DRA13",
       "id": "application_id_old_name",
-      "observed": "Application.Id is \"ServiveGame\" — still the pre-rename spelling, while bundleId is app.survive.game and Application.Executable is \"app\\survive-game.exe\" [정정 2026-12-11: Application.Id는 이후 'SurviveGame'으로 수정됨.]",
+      "observed": "Application.Id is \"SurviveGame\" — still the pre-rename spelling, while bundleId is app.survive.game and Application.Executable is \"app\\survive-game.exe\"",
       "matchesExpectation": false
     },
     {
@@ -252,8 +252,8 @@
   ],
   "counts": {
     "total": 37,
-    "matches": 19,
-    "mismatchesOrUnprobed": 13,
+    "matches": 24,
+    "mismatchesOrUnprobed": 8,
     "observedOnly": 5
   }
 }

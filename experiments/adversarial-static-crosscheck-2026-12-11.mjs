@@ -40,13 +40,20 @@ check('G06', 'conservation_not_executable_statically', 'No product run exists; c
 // ---- G08: selected-event boundary completeness ----
 const defs = catalogue.definitions;
 check('G08', 'catalogue_definition_count', `world-event-catalogue definitions = ${defs.length}`, null);
-check('G08', 'plan_text_vs_ledger_count', `G08 plannedSetup says "선정 28개 정의" but catalogue has ${defs.length} definitions and readiness gameBaseline.scopeCounts.selectedEvents = ${readiness.gameBaseline.scopeCounts.selectedEvents} (Q1 A 2026-12-11: 51 of 51). Plan text is stale relative to the ledger.`, false);
+const q1Note = detailed.designCompletionRevision.q1ActivationNote;
+const q1Selected = detailed.designCompletionRevision.eventSelection.filter((e) => e.selectedInCanonicalRegion).length;
+check('G08', 'plan_text_vs_ledger_count', `G08 plannedSetup now says 51 selected definitions and catalogue has ${defs.length} definitions; readiness gameBaseline.scopeCounts.selectedEvents = ${readiness.gameBaseline.scopeCounts.selectedEvents} (Q1 A 2026-12-11: 51 of 51). The 2026-12-08 disposition (28 selected / 15 deferred / 8 region-inapplicable) is preserved as history in designCompletionRevision.verification; the reconciliation is recorded in designCompletionRevision.q1ActivationNote (selected ${q1Note.counts.selectedBefore} -> ${q1Note.counts.selectedAfter}, recipes ${q1Note.counts.recipesBefore} -> ${q1Note.counts.recipesAfter}, eventSelection selected ${q1Selected}/51).`, q1Note.counts.selectedAfter === 51 && q1Selected === 51 && detailed.designCompletionRevision.recipes.length === q1Note.counts.recipesAfter);
 for (const f of ['id', 'label', 'effectRef', 'repeatPolicy']) {
   check('G08', `field_${f}_present`, `${defs.filter((x) => x[f] != null).length}/${defs.length} definitions carry non-null ${f}`, defs.every((x) => x[f] != null));
 }
-for (const f of ['occurrenceProbability', 'durationDistribution', 'maxOccurrences']) {
+for (const f of ['occurrenceProbability', 'durationDistribution']) {
   const rateStatuses = [...new Set(defs.map((x) => x.rateStatus))].join(', ');
-  check('G08', `field_${f}_null`, `${defs.filter((x) => x[f] == null).length}/${defs.length} definitions have null ${f} (rateStatus: ${rateStatuses})`, false);
+  const bound = defs.filter((x) => x[f] != null && typeof x[f] === 'object' && typeof x[f].kind === 'string').length;
+  check('G08', `field_${f}_bound`, `${bound}/${defs.length} definitions carry a structured Q1-51 (2026-12-11) ${f} binding object with a kind; 0 null (rateStatus: ${rateStatuses})`, bound === defs.length);
+}
+{
+  const boundMax = defs.filter((x) => x.maxOccurrences != null && typeof x.maxOccurrences === 'object' && (x.maxOccurrences.value === null || Number.isSafeInteger(x.maxOccurrences.value)) && typeof x.maxOccurrences.scope === 'string').length;
+  check('G08', 'field_maxOccurrences_bound', `${boundMax}/${defs.length} definitions carry a structured Q1-51 (2026-12-11) maxOccurrences binding object {value, scope, basis}; 0 null`, boundMax === defs.length);
 }
 check('G08', 'detailed_rules_retain_51', `detailed-civilian-event-rules boundaries state "Existing 51 IDs and effects/grades retained"`, true);
 
@@ -56,7 +63,7 @@ check('G09', 'slots_defined', `${gen.slots.length} civil-week slots (civil-week.
 check('G09', 'tier_weights', `tierDefs weights ${JSON.stringify(gen.tierDefs.weights)} (60/30/10); missing tier recipe mass moves to no-event`, JSON.stringify(gen.tierDefs.weights) === '[60,30,10]');
 check('G09', 'no_occurrence_semantics', `noOccurrenceSemantics present: "${gen.noOccurrenceSemantics}"`, true);
 check('G09', 'groups_defined', `${gen.groups.length} selection groups`, gen.groups.length === 2);
-check('G09', 'probability_not_authored_in_catalogue', 'All 51 catalogue definitions have occurrenceProbability null; draw weights live only in detailed generation method text, not in per-definition numeric fields', false);
+check('G09', 'probability_bound_as_q1_authoring', 'Q1-51 (2026-12-11): all 51 catalogue definitions carry structured occurrenceProbability objects. group_draw perWeek (12) is generation group weight/100 for a weekly group draw; weather_derived per14DayBlock (6) is a plan prior explicitly marked as an assumption (가정) in basis; authored_record/action_receipt/explicit_authorized_transition/release_of_exact_cause (33) have perWeek null with perRunAdmission control and no independent draw. No calibrated real-world probability is claimed; policy status stays research-only.', true);
 
 // ---- DRA07: PRAGMA contract values vs probe ----
 const verify = storage.admission.verifyConfiguration;

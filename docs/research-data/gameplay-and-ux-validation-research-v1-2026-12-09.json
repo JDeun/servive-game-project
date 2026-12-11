@@ -519,7 +519,7 @@
     {
       "id": "G08",
       "title": "이벤트 대상·범위·만료",
-      "plannedSetup": "선정 28개 정의의 적격/비적격 대상, 적용 직전/시작/종료 경계를 작성된 recipe별로 관찰한다.",
+      "plannedSetup": "선정 51개 정의의 적격/비적격 대상, 적용 직전/시작/종료 경계를 작성된 recipe별로 관찰한다.",
       "expectedOracle": "선정된 목표와 recipe의 시간/효과만 적용한다. 한 원인의 만료가 다른 원인의 효과를 지우지 않는다. 보류 사건·현실 물리 피해를 새로 합성하지 않는다.",
       "method": "authored_boundary",
       "baselineRefs": [
@@ -533,14 +533,14 @@
       "dateKst": "2026-12-11",
       "kind": "static_contract_data_crosscheck_only",
       "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
-      "result": "Static mismatch recorded, no execution verdict: plannedSetup says 28 selected definitions, but world-event-catalogue has 51 definitions and readiness gameBaseline.scopeCounts.selectedEvents is 51 (Q1 A 2026-12-11). All 51 definitions have occurrenceProbability, durationDistribution and maxOccurrences null (rateStatus authored_only / unresolved / not_independent_draw); draw weights live only in detailed-civilian-event-rules generation method text. executionStatus stays not_run."
+      "result": "Static cross-check only, no execution verdict: Q1-51 execution binding (2026-12-11) bound all 51 world-event-catalogue definitions with structured occurrenceProbability/durationDistribution/maxOccurrences objects (group_draw 12 with perWeek from generation group weights/100; weather_derived 6 with per14DayBlock priors explicitly marked as assumptions; 33 no-independent-draw kinds with perWeek null and perRunAdmission control) and all 51 policy rows with finalWeight/finalDuration objects. The 2026-12-08 designCompletionRevision disposition (28 selected / 15 deferred / 8 region-inapplicable) is preserved as history in its verification text; the Q1 A 51-of-51 scope is reconciled in designCompletionRevision.q1ActivationNote (selected 28 -> 51, recipes 17 -> 37, targets 34 -> 35; eventSelection selected 51/51). executionStatus stays not_run."
     }
     },
     {
       "id": "G09",
       "title": "확률과 무발생",
       "plannedSetup": "각 저작 slot에서 부재 마스크·등급·적격성·확정 결과 키를 대조한다.",
-      "expectedOracle": "선정된 가중치/마스크/무발생 의미를 그대로 따른다. 원하는 사건을 얻기 위해 다시 추첨하거나 횟수만으로 28개가 모두 나와야 한다고 판정하지 않는다.",
+      "expectedOracle": "선정된 가중치/마스크/무발생 의미를 그대로 따른다. 원하는 사건을 얻기 위해 다시 추첨하거나 횟수만으로 51개가 모두 나와야 한다고 판정하지 않는다.",
       "method": "distribution_contract",
       "baselineRefs": [
         "B07"
@@ -553,7 +553,7 @@
       "dateKst": "2026-12-11",
       "kind": "static_contract_data_crosscheck_only",
       "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
-      "result": "Static cross-check only, no execution verdict: detailed-civilian-event-rules defines 8 civil-week slots, tier weights 60/30/10 and explicit no-occurrence semantics (none/masked/null/suppressed). Per-definition numeric probabilities are absent (see G08). executionStatus stays not_run."
+      "result": "Static cross-check only, no execution verdict: Q1-51 (2026-12-11) per-definition numeric fields now exist as structured authoring bindings (see G08); detailed-civilian-event-rules still defines 8 civil-week slots, tier weights 60/30/10 and explicit no-occurrence semantics (none/masked/null/suppressed). The numeric values are authored bindings (group weights or assumption-marked priors), not calibrated real-world probabilities; policy status stays research-only. executionStatus stays not_run."
     }
     },
     {

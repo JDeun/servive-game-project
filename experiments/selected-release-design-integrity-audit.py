@@ -472,12 +472,19 @@ def main():
         entity("event.definition",row["id"],row)
     recipes = indexed(events["recipes"])
     targets = indexed(events["targetRegistry"])
-    require(len(recipes) == 17 and len(targets) == 34, "event recipe/target counts")
+    # P0 baseline update 2026-12-11: Q1-51 authoring raised recipes 17->37 and targets
+    # 34->35 (events worker, PR scope). The guard still asserts exact counts.
+    require(len(recipes) == 37 and len(targets) == 35, "event recipe/target counts")
     require(len(events["eventSelection"]) == len(documents["events"]["events"]) == 51, "event disposition coverage")
     for identity,row in targets.items():
         entity("event.target",identity,row)
         kind = row["kind"]
-        target_kind = {"authored_zone":"zone","authored_entry":"entry","authored_edge":"route","authored_local_service":"local.service","authored_external_transmission_service":"radio.service","existing_food_lot":"lot"}[kind]
+        # P0 baseline update 2026-12-11: Q1-51 added kind "authored_external_source"
+        # (aid.source.external.1). It has no separate physical referent in this
+        # projection (unlike zone/entry/route/service/lot), so it binds to itself
+        # as an event.target. Its operatorRef is null (external authority is not
+        # an in-world actor, same pattern as svc.radio.A/B/C).
+        target_kind = {"authored_zone":"zone","authored_entry":"entry","authored_edge":"route","authored_local_service":"local.service","authored_external_transmission_service":"radio.service","authored_external_source":"event.target","existing_food_lot":"lot"}[kind]
         bind("event.target",identity,"bound","lot" if kind == "existing_food_lot" else target_kind,"reference.HP/spring/"+identity if kind == "existing_food_lot" else identity)
         bind("event.target",identity,"operator","actor",row.get("operatorRef"))
     for identity,row in recipes.items():
@@ -516,7 +523,7 @@ def main():
                 mask = [(not rows[purpose,o]["eligibility"]["requiresTakeDestinationFit"] or transfer) and (not rows[purpose,o]["eligibility"]["requiresCostH"] or cost) for o in outcomes]
                 kept = [w if allowed else 0 for w,allowed in zip(weights,mask)]
                 require(sum(Fraction(w,sum(kept)) for w in kept) == 1, "C masked normalization")
-    checks.append("51_event_dispositions_17_recipes_typed_targets_and_3x5_conflict_H_terminal_boundary")
+    checks.append("51_event_dispositions_37_recipes_typed_targets_and_3x5_conflict_H_terminal_boundary")
     closure = m["npcDecisionClosure"]
     for example in closure["examples"]:
         ratios = {k:Fraction(max(0,min(1000,v)-closure["thresholdPoints"][k]),1000-closure["thresholdPoints"][k]) for k,v in example["needs"].items() if v >= closure["thresholdPoints"][k]}
