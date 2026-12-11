@@ -172,7 +172,7 @@ native_ddl=runtime['nativeCompatibilityEvidence']['selected-electron']['report']
 check('native_and_python_ddl_source_and_shape_agree',native_ddl['ddlSha256']==storage_report['inputs']['ddlSha256'] and
       native_ddl['schemaShapeSha256']==storage_report['environment']['schemaShapeSha256'] and
       native_ddl['schemaCounts']['table']==len(tables) and native_ddl['passedChecks']==6)
-check('title_and_bundle_identity_agree',manifest['application']['displayName']==release['identity']['publicTitle']['value']=='생활권 생존' and
+check('title_and_bundle_identity_agree',manifest['application']['displayName']==release['identity']['publicTitle']['value']=="'Til When?" and
       manifest['application']['bundleIdDarwin']==release['identity']['macBundleId']=='app.survive.game')
 check('media_92_and_memory_budget_agree',len(release['production']['rasterOutputs'])==92 and len(release['production']['audioOutputs'])==11 and
       runtime['loadingAndMedia']['plannedRasterOutputCount']==92 and runtime['loadingAndMedia']['aggregateSingleCopyRgba8Bytes']==67664896 and
