@@ -1,4 +1,4 @@
-# servive-game-project
+# survive-game-project
 
 한국의 현대 생활권을 배경으로 하는 싱글플레이 턴제 생존 시뮬레이션. 불변 거시 역사 속에서 시작 지역·계절 및 유한 자원과 인물 상태에 따라 개인 생존 이야기가 달라진다.
 
@@ -30,7 +30,7 @@
 
 현재 검산 명령은 `python experiments/product-storage-contract-audit.py` 및 `python experiments/product-command-contract-audit.py`다. 전자는 임시 파일에 실제 제품 DDL을 검사하고, 후자는 닫힌 DTO/선정 연결을 검사한다. 실제 제품 P0–P7/GUI/Windows/macOS 인수는 실행하지 않는다. 원래 game audit와 이 검사들의 실제 보고서는 기술 완료 장부에 연결한다.
 
-남은 실증은 **실제 제품 구현·자산 제작 이후의 통합 플레이·사용성·OS·권리 인수와 외부 판매 조건 확인**이다. 이번 자료 조사는 그 증거와 사례를 구체화했으며, 기존 U21/S3 단계의 변경이나 구현·제작 착수를 뜻하지 않는다. 공개 판매는 한국 거주·게임 관련 사업 등록이 없는 개인의 실제 등록/등급·판매 계정과 Apple 유료 멤버십 부재/선납0원 조건 때문에 현재 보류다. 다른 업종의 사업자등록 상태까지 추정하지 않는다. 판매 후 매출에서 스토어/결제 수수료를 공제하는 것은 사용자 확인 조건으로 허용한다. 제품명·판본·배포 경로·원본 규격의 선정과 실제 권리/계정/서명/판매 인수는 구별한다. [#19](https://github.com/JDeun/servive-game-project/issues/19)가 후속 단계와 명세를 연결한다.
+남은 실증은 **실제 제품 구현·자산 제작 이후의 통합 플레이·사용성·OS·권리 인수와 외부 판매 조건 확인**이다. 이번 자료 조사는 그 증거와 사례를 구체화했으며, 기존 U21/S3 단계의 변경이나 구현·제작 착수를 뜻하지 않는다. 공개 판매는 한국 거주·게임 관련 사업 등록이 없는 개인의 실제 등록/등급·판매 계정과 Apple 유료 멤버십 부재/선납0원 조건 때문에 현재 보류다. 다른 업종의 사업자등록 상태까지 추정하지 않는다. 판매 후 매출에서 스토어/결제 수수료를 공제하는 것은 사용자 확인 조건으로 허용한다. 제품명·판본·배포 경로·원본 규격의 선정과 실제 권리/계정/서명/판매 인수는 구별한다. [#19](https://github.com/JDeun/survive-game-project/issues/19)가 후속 단계와 명세를 연결한다.
 
 ## 기존 시제품 실행 (연구용)
 
@@ -47,6 +47,6 @@ npm run experiment:sensitivity
 
 ## 연구 기록
 
-상세 문서/재현 자료는 `docs/`, `docs/research-data/`, `experiments/`에 유지한다. 현행 기준이 대체한 가설을 다시 활성화하지 않는다. 장문의 과거 루트 진행 기록은 [정리 전 README (고정 커밋)](https://github.com/JDeun/servive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md)에서 확인한다.
+상세 문서/재현 자료는 `docs/`, `docs/research-data/`, `experiments/`에 유지한다. 현행 기준이 대체한 가설을 다시 활성화하지 않는다. 장문의 과거 루트 진행 기록은 [정리 전 README (고정 커밋)](https://github.com/JDeun/survive-game-project/blob/a40e9ca8a2eca496529b1d2a03d9a4fb7ea33ea8/README.md)에서 확인한다.
 
 현재 교차 검산은 `python experiments/product-technical-design-integration-audit.py`이며 [2026-12-09 보고서](docs/research-data/product-design-readiness-integration-audit-2026-12-09.json)에 범위를 명시한다. 이름의 의미 검증은 선정 Electron을 지정한 command audit 결과를 따른다.

@@ -873,6 +873,8 @@ MF01~14는 전수 보존: 01 실제 결속은 #9/#17, 02–03 몸/착의/fit·�
 
 **현행 정정:** [§34](#34-개인위생-범위-정정과-사전-비축잔류-생존의-선정)의 개인위생 제외/잔류 및 수요·범위 overlay를 우선한다. 본 절의 이전 수치·fixture는 비교 이력이다.
 
+> 본 절의 28목적(I22/R6)은 선정안 초안이며, §34의 사용자 범위 정정(개인위생 제외)으로 현행은 26목적(I20/R6)이다. 현행 값은 00 §13·§14와 290 §34를 따른다. (C-04, 2026-12-11)
+
 2026-12-08 · 기준 `1ed71bb8766307a86ed0b887e8d92239043b8e53`. §30.5 묶음1을 구체화한다. [U207](research-data/p2-action-task-and-outcome-bindings-draft-v0.1-2026-12-03.json) 27 profile/12 task 및 [U232](research-data/u232-selected-static-load-package-v0.1-2026-12-04.json) 23 operation, [112](112-integrated-action-registry-and-authority-transition-study.md), [143](143-energy-opportunity-cost-and-probabilistic-consequences.md), [231](231-minimum-survival-purpose-outcome-selection.md), [284](284-r10-dialogue-intent-action-response-mapping.md) 재사용. 이름은 UI/설계 목적 행이지 새 권위 action ID·API·연구 번호가 아니다. I=첫 통합 권고, R=출시 핵심 확장 권고(둘 다 미승인). 새 숫자는 H 게임 조정값, 실제 성공률·의학·재난 지침 아님. FI-SURVIVAL-A와 과거 H fixture를 혼용하지 않는다.
 
 ### 31.1 28개 목적의 선정표
@@ -1440,14 +1442,14 @@ OSM 기본 원천 사용자 결정(220 §9) 유지. 221의 기존 서울시청 �
 | 경로 | 공식 공개 비용과 현행 처분 |
 |---|---|
 | Microsoft Store MSIX | 1차 Windows 판매 권고. [신규 개인/회사 등록 무료](https://learn.microsoft.com/en-us/windows/apps/publish/partner-center/open-a-developer-account), [MSIX Store 재서명](https://learn.microsoft.com/en-us/windows/apps/publish/faq/get-started-with-the-microsoft-store), [Microsoft 결제 게임 수수료 12%](https://learn.microsoft.com/en-us/windows/apps/publish/get-started). MSI/EXE 자체 서명과 구별. 실제 판매자 유형/PC 게임 제출, Forge→MSIX 패키징/인증/등급 미검증. |
-| itch.io | [무료 개설/호스팅](https://itch.io/docs/creators/faq), 유료 다운로드/Collected by itch.io 우선 비교. [결제·정산](https://itch.io/docs/creators/payments) 기본 share 10% 후보 + 통상 2.9%+$0.30, 신원 확인 $3 조정/세무 인터뷰·정산·환불 등 별도. OS 서명·등급을 해결하지 않음. |
+| itch.io | [무료 개설/호스팅](https://itch.io/docs/creators/faq), 유료 다운로드/Collected by itch.io 우선 비교. [결제·정산](https://itch.io/docs/creators/payments) 기본 share 10% 후보(미선택 — Q22 A 확정으로 계획값 0% 유지) + 통상 2.9%+$0.30, 신원 확인 $3 조정/세무 인터뷰·정산·환불 등 별도. OS 서명·등급을 해결하지 않음. |
 | Steam | [게임당 $100](https://partner.steamgames.com/doc/gettingstarted/appfee), 회수 조건과 선납 구별. 별도 비용 승인 뒤 후속. |
 | macOS | [Apple Developer Program 연 $99](https://developer.apple.com/help/account/membership/program-enrollment)(지역 가격/실제 계정 미확인), [Developer ID·hardened runtime·notary/staple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution)로 itch.io 직접 다운로드 후보. Mac App Store는 실제 sandbox/판매 정책 검수 시 비교. |
 | 자체 사이트 | 서명·결제/세금·호스팅/환불/업데이트 유지 비용으로 첫 출시 제외. |
 
 **두 OS 유지, 선납 0원 목표의 충돌은 숨기지 않는다.** Windows MSIX의 무료 등록/서명은 전체 판매·등급/사업 등록 비용0의 증거가 아니다. macOS 정식 배포에 적용 계정/합법적인 무상 경로가 확인되지 않으면 $99/년 예외 승인 또는 사용자의 명시 순차 출시/보류 결정 필요. 두 OS 동시 상업 출시·무조건 0원 어느 쪽도 임의 확정하지 않는다. 보안 우회·unsigned 앱 사용자 강제 설치를 기본 경로로 삼지 않는다. 신규 지출 승인0원, 실제 신규 지출0원, 전체 선납 비용 null. 기존 구독/장비/시간·계정 비용은 무료로 재분류하지 않는다.
 
-판매는 단품 다운로드 **USD 4.99 후보**(이전 $5 연구), 가격/지역 tier/한국 원화 가격 미확정. 45 U78의 단순 산술을 적용하면 itch 0.871p−0.30, MS 0.88p; $4.99일 때 $4.0463/$4.3912(세금·할인·환불·원천징수·출금·환전·계약별 공제 전). 판매 건수/시장 수요·실수익 예측 아님. 광고·확률형·IAP·구독·작중 P와 현금 결제·강제 온라인 DRM·클라우드·상시 서버 없음 권고. 스토어 결제/설치 절차와 게임 자체 오프라인 실행을 구분. 별도 무료 데모는 필요성과 배포/등급 요건 승인 후만.
+판매는 단품 다운로드 **USD 4.99 후보**(이전 $5 연구), 가격/지역 tier/한국 원화 가격 미확정. 45 U78의 단순 산술을 적용하면 itch 0.871p−0.30(10% 후보 기준 산술; 선택된 계획값 0% 기준으로는 0.971p−0.30), MS 0.88p; $4.99일 때 $4.0463/$4.3912(세금·할인·환불·원천징수·출금·환전·계약별 공제 전). 판매 건수/시장 수요·실수익 예측 아님. 광고·확률형·IAP·구독·작중 P와 현금 결제·강제 온라인 DRM·클라우드·상시 서버 없음 권고. 스토어 결제/설치 절차와 게임 자체 오프라인 실행을 구분. 별도 무료 데모는 필요성과 배포/등급 요건 승인 후만.
 
 [게임산업법 제21조](https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1025570237), [제25조](https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1025570319), [제21조의2](https://www.law.go.kr/lsInfoP.do?lsId=010196)의 등급 및 게임제작/배급업 등록 원칙/예외 확인. 무료 데모/해외 스토어/참여 플랫폼 IARC를 국내 자동 면제나 모든 등급의 무료 분류로 취급하지 않는다. 실제 게임 표현·판매 지역/계정·사업 형태·지정 자체등급 범위, 필요한 등급/등록/세무·통신판매/소비자 및 실제 수수료는 해당 기관/전문가/계약에서 확인한다. 개별 적용 결론과 판매 가능성 미확정. 권리/비용·심의 선행 불충족 시 공개 판매 보류.
 
@@ -1707,6 +1709,8 @@ WAR-KR-01의 불변 56일(80,640분) 역사, 6국면, 26개의 정확 사실/시
 
 출처 © OpenStreetMap contributors와 ODbL 1.0 고지·변환·파생 데이터 범위를 구체 파일에 기록했다. 전체 원본의 공개 Git 복제나 실제 주소/인명/편집자 정보의 불필요한 배포는 하지 않는다. 실제 제품의 고지·배포/DRM 조건과 나머지 자산 권리는 출시 인수에서 확인한다.
 
+> **Q2 B 대조 결과 (2026-12-11).** 원천 JSON·manifest의 hash·bytes 대조를 수행했다. 원본 XML bytes 6,933,233·SHA256 `a561c95ded8860711179d70452b5866fdc409e58e98add1738e4e67e0a8f8103`·node 344·way 68·비중첩 건물 9개가 원천 JSON·manifest·본 절의 주장과 모두 일치한다. 원천 JSON 파일 자체(73,486 bytes, SHA256 `11a03c7b8b70b9ce1195671c05762dc61a447fccc2d2d87686d6adb54c6e85c7`)도 manifest의 artifactBytes·artifactSha256과 일치한다. counts도 `objects` 배열 실측과 일치한다(344 node + 68 way = 412건; `building: yes` way 9건이 `selection.sourceBuildingWayRefs` 9개와 일치). **판정은 "조건부 일치 / 독립 검증 불가"이다.** Q2 B의 판정 규칙상 기록 간 대조는 일치에 해당하나, 실제 원본 XML 파일이 저장소에 없어(저장소 전체에 `.xml`/`.osm`/`.pbf` 파일 0건; 증거 JSON은 `publication.fullSourcePbfOrXmlExported: false`, `rawSourceRetention: "Exact original XML privately archived with recorded SHA256"`이라고만 기록) XML 자체의 해시를 직접 재계산할 수 없으므로, **B01/B02 충족을 확정할 수는 없다.** 해시·바이트는 모두 파생 JSON/manifest 내부의 자기 주장이므로, 원본 XML(또는 그 해시를 재계산할 수 있는 보관 위치·파일명)이 제시되어야 최종 충족 판정이 가능하다. §44·§48·00 §12의 실패 기록(공식 bbox API DNS 실패·bytes 0·hash null·B01/02 blocked)은 2026-12-08 21:57:03 KST 성공 취득 이전의 시도이며, 본 절이 명시하듯 이전의 "원본 bytes 0"은 이번 판본의 상태가 아니다. 다만 baseline §12는 본 절 이후에도 미확보 문구를 그대로 두고 있어, 실패 기록이 본 절에 의해 해소되었다는 것을 독립적으로 확인할 수는 없는 상태이다. 실제 원본 XML의 저장소 인계(파일 보존)는 별도 후속 과제이다.
+
 ### 58.3. 사람·초기 상태·비축·서비스
 
 25명은 주인공 1명+상세 NPC 8명+처음 익명인 NPC 16명이다. 모든 사람의 개별 몸·필요·의복 맞음·소유/권한·거처·현재 위치·알려진 경로·관계/지식·현재 작업/제안을 작성했다. 익명 인물을 만날 때 사람이나 자원을 새로 만들지 않으며 360분 집계 생리는 사용하지 않는다. 인구·물자·정보의 finalAuthoringBindings가 현재값이다.
@@ -1740,9 +1744,9 @@ WAR-KR-01의 불변 56일(80,640분) 역사, 6국면, 26개의 정확 사실/시
 
 | 처분 | 수 | 의미 |
 |---|---:|---|
-| 첫 출시 사용 | 28 | 상태/원인 결과 15+날씨 파생 6+실제 인물 결과 투영 4+배경 기록 3 |
-| 후속 기능 | 15 | 기존 C/E 조건부 기능. 활성 대상/가짜 결과를 만들지 않음 |
-| 선정 지역에 대상 부재 | 8 | 실제 원천·시설 기능이 없는 사건. 다른 대상을 대신 뽑지 않음 |
+| 첫 출시 사용 | 51 | 원본 전체 51건. Q1 답변 A(2026-12-11)에 따라 전부 첫 출시 범위. |
+
+> Q1 A 확정(2026-12-11)으로 이전 처분(첫 출시 사용 28/후속 기능 15/선정 지역 대상 부재 8)은 폐기됐다. 이전에 후속으로 분류됐던 15건(기존 C/E 조건부 기능)과 대상 부재 8건(실제 원천·시설 기능이 없는 사건)도 첫 출시 범위에 포함된다. 대상 부재 8건의 대상·원천·recipe 작성은 첫 출시 사용에 따라 새로 정해야 한다.
 
 선정 결과는 17recipe·34대상을 사용한다. C/G/R/W 실내·입구, 실제 12경로, 특정 건조식량 lot, 로컬 서비스 7개와 외부 방송 서비스/권위/채널을 구체적으로 가리킨다. 대상 부재·실행 불가 분기의 질량은 명시 none으로 보내며 임의 재추첨하지 않는다. 1분 입구에 적용할 수 없는 통행 1단계 감속도 이 규칙으로 처분한다.
 
@@ -1816,4 +1820,4 @@ macOS는 Developer ID 서명·notarization DMG와 itch.io Payouts 경로를 선�
 
 이번에 확인한 설계 결손은 계약·SQL·스키마·화면 책임에 반영하고 해당 반례를 검산했다. 실제 엔진·전체 플레이·사용성/재미·운영체제·전원 손실·자산 품질·권리·상표·계정·등록/등급·실제 판매 설정을 검증한 결과는 아니다. 현재 알려진 내부 설계 누락의 보완과 앞으로의 실증 연구/외부 인수를 구분한다. 첫 출시 인계 기준은 구체화했지만 구현 중 발견될 결함과 설계 수정 가능성을 부정하지 않는다.
 
-한국 거주 미등록 개인·Apple 유료 멤버십 없음·선납0원/매출 수수료 허용이라는 세 사용자 사실과 공개 유료 출시 보류는 유지한다. itch.io 자율 플랫폼 share는 계획값0%로 선택했으며 실제 결제/정산/세금 확인 비용과 계정 활성화는 별도다. 기존 U21 개발 착수 동결/S3 제작 범위/공개 권한은 변경하지 않는다.
+한국 거주 미등록 개인·Apple 유료 멤버십 없음·선납0원/매출 수수료 허용이라는 세 사용자 사실과 공개 유료 출시 보류는 유지한다. itch.io 자율 플랫폼 share는 계획값0%로 선택했으며(Q22 A 확정, 2026-12-11) 실제 결제/정산/세금 확인 비용과 계정 활성화는 별도다. 기존 U21 개발 착수 동결/S3 제작 범위/공개 권한은 변경하지 않는다.

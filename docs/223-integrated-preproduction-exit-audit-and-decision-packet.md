@@ -3,7 +3,7 @@
 2026-12-04 KST · 기준 main `531a8d46cf5a9273bb9639c8f745d1a879afd458`. [전수 장부](research-data/u230-integrated-preproduction-exit-audit-v0.1-2026-12-04.json) · [재현 감사](../experiments/u230-preproduction-exit-audit.mjs). 현재 범위의 광범위 문헌·알고리즘 탐색을 수렴하고 실제 의존/선택/통합 검증으로 전환하는 **연구자 제안**. “계속”은 연구 진행 승인이지 세부 규칙/개발 재개 승인 아님. U21, D01/D18/D24~27, 기존 회차/힌트/정수 규칙 유지.
 
 ## 1. 실제 U228 교정 결과
-[CI 47288514690](https://github.com/JDeun/servive-game-project/actions/runs/47288514690) job144890956449의 U228_AGGREGATE 원문을 장부에 보존. U229 환경 및 시제품 CI 성공. 동일 날짜 PBF293269819 bytes MD5/SHA256 일치, 7 pin/11 합성 검사, osmium1.16.0/Shapely2.1.2/GEOS3.13.1. 최초 U228 실패 이력도 U229 원본 그대로. -S 수정 후 성공.
+[CI 47288514690](https://github.com/JDeun/survive-game-project/actions/runs/47288514690) job144890956449의 U228_AGGREGATE 원문을 장부에 보존. U229 환경 및 시제품 CI 성공. 동일 날짜 PBF293269819 bytes MD5/SHA256 일치, 7 pin/11 합성 검사, osmium1.16.0/Shapely2.1.2/GEOS3.13.1. 최초 U228 실패 이력도 U229 원본 그대로. -S 수정 후 성공.
 
 | 집계 | complete_ways | smart(types=multipolygon) |
 |---|---:|---:|
@@ -56,17 +56,17 @@ D-C의 L1은 실제 한국 지리 목표의 삭제가 아니며 승인 전 G06 �
 ## 4. 남은 과제와 인수 조건
 | ID | 성격 | 게이트 / 이슈 | 작업 및 인수 조건 |
 |---|---|---|---|
-| B01 | external | G06 / [#9](https://github.com/JDeun/servive-game-project/issues/9) | 공식 건물통합정보·상가 CSV·SGIS 원본과 각 파일 부속 이용조건/코드북 확보. 건물 속성 충분한지 판단 후 HUB/DEM 필수 범위 결정. 정상 제공 경로 또는 적법한 사용자 제공. **인수:** 원본 hash/판본/범위/권리 및 실제 공통 지역 검수; 확보 전 blocked |
-| B02 | external | G06 / [#9](https://github.com/JDeun/servive-game-project/issues/9) | 실제 ODbL 파생/독립 DB, KOGL 및 제3자 조건·재배포/고지 및 플랫폼 제한 검토. **인수:** 선정 원천 및 실제 결합 패키지 조건 기록; 권리 승인 전 배포 금지 |
-| B03 | selection | G07 / [#15](https://github.com/JDeun/servive-game-project/issues/15) | 기준 역사·혼합형 시간·최소 환경·개인 성공 및 특수 후보 채택 결정. **인수:** D-A/B/E와 실제 선택된 자료/저작 값 |
-| B04 | selection | G05 / [#17](https://github.com/JDeun/servive-game-project/issues/17) | U225 전수 분류에서 첫 지원 set, exact modes, 필수 정적 값, U226 역할 및 미등록 결정. **인수:** 선택 버전·단위·호환·필수값·명시 미지원·권리 검수 |
-| B05 | selection | DB-01~03 / [#17](https://github.com/JDeun/servive-game-project/issues/17) | 선정 범위와 논리 스키마/적재 패키지 version freeze. **인수:** 재현·오류·누락·중복 검증 및 명시 승인; physical DB 별도 |
-| B06 | integration | P3 / [#15](https://github.com/JDeun/servive-game-project/issues/15) | 고정 RunBinding, 유한 초기 manifest 및 actual actor/asset/lot/place/stock. **인수:** 동일 seed/replay, 보존·제약/미지원 및 오류 처리; P3 선행 승인 이후 |
-| B07 | integration | P4 / [#15](https://github.com/JDeun/servive-game-project/issues/15) | 상태/행동/시간/권리/부분 결과/복구·호환 및 저장 권위, 식수 lot 섭취 연결. **인수:** 실제 엔진·비용·원자성·장부·구조/서비스/오염 원인·중복/중단 |
-| B08 | integration | P5 / [#15](https://github.com/JDeun/servive-game-project/issues/15) | 조건부 확률, 개인 관측, NPC, 관계/유한 자원/정보, 선택형 대화. **인수:** paired seed/공유 원인/비누출/권위 검증; LLM 선택형 실제 시험 |
-| B09 | human | P6/R10 / [#12](https://github.com/JDeun/servive-game-project/issues/12) | 기존 시제품으로 형성평가; 향후 통합판 실제 밸런스/반복/교육 전이. **인수:** 실제 참여자 및 관찰; 0명 상태에서 효과 주장 금지 |
-| B10 | production | P7/R11 / [#13](https://github.com/JDeun/servive-game-project/issues/13) | 시각·사운드·UI·복기와 접근성, 제작량 및 저작권 검토. **인수:** 실제 비교 화면/자산·표현·제작/사람 검증 |
-| B11 | product | R12/R00 / [#14](https://github.com/JDeun/servive-game-project/issues/14) | 플랫폼/엔진/저장·오프라인·비용/판매·MVP와 명시 개발 재개. **인수:** 실제 배포/비용 검증 및 사용자 승인; 출시 별도 |
+| B01 | external | G06 / [#9](https://github.com/JDeun/survive-game-project/issues/9) | 공식 건물통합정보·상가 CSV·SGIS 원본과 각 파일 부속 이용조건/코드북 확보. 건물 속성 충분한지 판단 후 HUB/DEM 필수 범위 결정. 정상 제공 경로 또는 적법한 사용자 제공. **인수:** 원본 hash/판본/범위/권리 및 실제 공통 지역 검수; 확보 전 blocked |
+| B02 | external | G06 / [#9](https://github.com/JDeun/survive-game-project/issues/9) | 실제 ODbL 파생/독립 DB, KOGL 및 제3자 조건·재배포/고지 및 플랫폼 제한 검토. **인수:** 선정 원천 및 실제 결합 패키지 조건 기록; 권리 승인 전 배포 금지 |
+| B03 | selection | G07 / [#15](https://github.com/JDeun/survive-game-project/issues/15) | 기준 역사·혼합형 시간·최소 환경·개인 성공 및 특수 후보 채택 결정. **인수:** D-A/B/E와 실제 선택된 자료/저작 값 |
+| B04 | selection | G05 / [#17](https://github.com/JDeun/survive-game-project/issues/17) | U225 전수 분류에서 첫 지원 set, exact modes, 필수 정적 값, U226 역할 및 미등록 결정. **인수:** 선택 버전·단위·호환·필수값·명시 미지원·권리 검수 |
+| B05 | selection | DB-01~03 / [#17](https://github.com/JDeun/survive-game-project/issues/17) | 선정 범위와 논리 스키마/적재 패키지 version freeze. **인수:** 재현·오류·누락·중복 검증 및 명시 승인; physical DB 별도 |
+| B06 | integration | P3 / [#15](https://github.com/JDeun/survive-game-project/issues/15) | 고정 RunBinding, 유한 초기 manifest 및 actual actor/asset/lot/place/stock. **인수:** 동일 seed/replay, 보존·제약/미지원 및 오류 처리; P3 선행 승인 이후 |
+| B07 | integration | P4 / [#15](https://github.com/JDeun/survive-game-project/issues/15) | 상태/행동/시간/권리/부분 결과/복구·호환 및 저장 권위, 식수 lot 섭취 연결. **인수:** 실제 엔진·비용·원자성·장부·구조/서비스/오염 원인·중복/중단 |
+| B08 | integration | P5 / [#15](https://github.com/JDeun/survive-game-project/issues/15) | 조건부 확률, 개인 관측, NPC, 관계/유한 자원/정보, 선택형 대화. **인수:** paired seed/공유 원인/비누출/권위 검증; LLM 선택형 실제 시험 |
+| B09 | human | P6/R10 / [#12](https://github.com/JDeun/survive-game-project/issues/12) | 기존 시제품으로 형성평가; 향후 통합판 실제 밸런스/반복/교육 전이. **인수:** 실제 참여자 및 관찰; 0명 상태에서 효과 주장 금지 |
+| B10 | production | P7/R11 / [#13](https://github.com/JDeun/survive-game-project/issues/13) | 시각·사운드·UI·복기와 접근성, 제작량 및 저작권 검토. **인수:** 실제 비교 화면/자산·표현·제작/사람 검증 |
+| B11 | product | R12/R00 / [#14](https://github.com/JDeun/survive-game-project/issues/14) | 플랫폼/엔진/저장·오프라인·비용/판매·MVP와 명시 개발 재개. **인수:** 실제 배포/비용 검증 및 사용자 승인; 출시 별도 |
 
 T01~T10 기존 체크박스 10개 미완료; 각각의 실제 통합 단계를 아래에 연결. 제품 코드·물리 DB·실제 지역 데이터/사용자·성능·학습 검증을 수행하지 않은 상태를 연구 자료 수로 완료 환산하지 않는다.
 
