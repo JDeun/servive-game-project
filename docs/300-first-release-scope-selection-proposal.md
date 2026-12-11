@@ -598,6 +598,8 @@ A/B는 기존 18개 직접 효과 계열 중 15개에 연결된다. 이를 모�
 
 ## 27. 생존 상태와 장기 자원 수치 선정안
 
+**정본 지정 (2026-12-11 KST, P0 보충):** 이 절의 FI-SURVIVAL-A는 **미채택**이다. 플레이어 상태 시스템의 정본은 레거시 H/W/N/S/T/I(`src/simulation/core.mjs`, docs/10 §3)로 지정됐다([결정 기록 03](03-decisions-and-open-questions.md)). 근거: 레거시는 실제 구현·실행 검증된 유일한 시스템이고, FI는 미승인 수치 권고이며, 290 §18이 동일 run 혼용을 금지한다. 아래 내용은 FI 권고의 원문 기록이며 정본 실행 기준이 아니다. FI 수치는 삭제하지 않고 권고 기록으로 보존하며, FI 채택은 별도 승인 결정으로 재검토할 수 있다(되돌릴 수 있는 결정).
+
 2026-12-08 · 기준 `935917529af851429dfe486f224e87bde5aa2d4b`. §18(TDD) 및 §25~26의 기준 구조를 실제 구현에 사용할 **단일 수치 프로필 권고 FI-SURVIVAL-A**로 구체화한다. [23](23-survival-character-and-items-study.md)·[32](32-condition-dependent-load-study.md)·[47](47-food-decay-tools-and-faction-governance-study.md)·[52](52-world-time-weather-sleep-and-field-supplies-study.md)·[53](53-health-injury-illness-hygiene-and-recovery-study.md)·[193](193-survival-first-environment-scope-correction.md)·[231](231-minimum-survival-purpose-outcome-selection.md)의 기존 기능/인과 경계를 사용한다. **아래 수치는 가상의 게임 밸런스 설계값**이며 실제 섭취·수면·운반 안전량, 실제 질환/사망/식품 안전·기상 예측이 아니다. 사용자 수치/출시/개발 재개 승인 전. 이전 legacy와 H fixture 원본은 회귀/비교 자료로 보존한다. 프로필을 채택할 때 해당 값의 중복 적용을 금지한다.
 
 ### 27.1 상태와 효과의 선택
@@ -1793,7 +1795,9 @@ Q6 B는 80개 준비 조합 중 대표 표본만 실행하고 나머지는 정�
 
 > Q1 A 확정(2026-12-11)으로 이전 처분(첫 출시 사용 28/후속 기능 15/선정 지역 대상 부재 8)은 폐기됐다. 이전에 후속으로 분류됐던 15건(기존 C/E 조건부 기능)과 대상 부재 8건(실제 원천·시설 기능이 없는 사건)도 첫 출시 범위에 포함된다. 대상 부재 8건의 대상·원천·recipe 작성은 첫 출시 사용에 따라 새로 정해야 한다.
 
-선정 결과는 17recipe·34대상을 사용한다. C/G/R/W 실내·입구, 실제 12경로, 특정 건조식량 lot, 로컬 서비스 7개와 외부 방송 서비스/권위/채널을 구체적으로 가리킨다. 대상 부재·실행 불가 분기의 질량은 명시 none으로 보내며 임의 재추첨하지 않는다. 1분 입구에 적용할 수 없는 통행 1단계 감속도 이 규칙으로 처분한다.
+**대상 부재 8건과 Q4 6건의 차이(2026-12-11 P0 보충 정리):** 2026-12-08 처분의 "대상 부재 8건"(not_applicable)은 SVC.power_interruption, SVC.water_interruption, SVC.thermal_service_interruption, SVC.sanitation_interruption, HLT.hygiene_deterioration, REC.aid_plan, REC.aid_arrival, REC.support_cancellation이다. Q4의 "대상 미작성 6건"은 그중 A등급 5건(SVC.power, SVC.thermal, REC.aid_plan, REC.aid_arrival, REC.support_cancellation)에 REC.partial_restoration을 더한 것이다. REC.partial_restoration은 이미 selected였으나 recipe.release.exact_cause만 있고 actualTarget이 null이었다. 따라서 나머지 2건은 SVC.water_interruption(B등급)과 HLT.hygiene_deterioration(B등급)이다. P0 보충으로 8건 전부에 대상·원천·recipe를 새로 작성했고, REC.partial_restoration의 실제 대상 필드도 채웠다(입구 4곳·방송 3개·배분 2곳·정보 1곳).
+
+선정 결과는 37recipe·35대상(레지스트리 기준)을 사용한다. C/G/R/W 실내·입구, 실제 12경로, 특정 건조식량 lot, 로컬 서비스 7개와 외부 방송 서비스/권위/채널, 외부 구호 원천 1개를 구체적으로 가리킨다. 조건부 휴면 3건(차량·운송·의료)의 질량은 명시 none으로 보내며 임의 재추첨하지 않는다. 1분 입구에 적용할 수 없는 통행 1단계 감속도 이 규칙으로 처분한다.
 
 화재/침수 1단계의 단순 이용 제한은 실제 허가된 5분 관측, P7 기록, 다음 P2 사전 정책을 거쳐 원인별로 해제할 수 있다. 관측만으로 전문 구조안전·오염 판정을 주지 않는다. 2단계 전문 점검과 3단계 구조 손상은 수리 기능을 선정하지 않았으므로 회차 내 잔류한다. 이번 화재/침수 변형의 직접 HP·물품 수량 손실은 0이며 이용/기능 상실이 결과다.
 
@@ -1865,7 +1869,7 @@ macOS는 Developer ID 서명·notarization DMG와 itch.io Payouts 경로를 선�
 
 **현재 기준: PRODUCT-DESIGN-READINESS-2026-12-09.** [재검토서301](301-product-design-readiness-review.md)와 [검토·검증 장부](research-data/product-design-readiness-review-v1-2026-12-09.json)가 §59를 보완한다. 사용자 재질문에 따라 독립적으로 시작→행동→휴식→종료→재시작·삭제 흐름을 대조한 결과, 기존 검사 통과에도 실제 계약 누락6건이 있음을 확인했다. “더 할 조사·연구·기획·설계가 전혀 없다”는 포괄적 완료 판정은 철회한다.
 
-보완한 항목은 원래 준비 문맥의 beginRun 재전송 보존, 명시 preparation.open과 프로필0/다음 회차 준비, 실제 사용자 휴식의 world.control, 동일 P0 배치의 신규 접수 순서, 편집 이름의 준비 DTO/초기 상태 연결, 닫힌 회차의 run.resume 재전송 반환이다. 새 게임 목적이나 세계 콘텐츠 수량을 늘리지 않는다. 기존 게임26목적/20대화/25인/56일/28사건/A·B·C/63컴포넌트는 그대로다.
+보완한 항목은 원래 준비 문맥의 beginRun 재전송 보존, 명시 preparation.open과 프로필0/다음 회차 준비, 실제 사용자 휴식의 world.control, 동일 P0 배치의 신규 접수 순서, 편집 이름의 준비 DTO/초기 상태 연결, 닫힌 회차의 run.resume 재전송 반환이다. 새 게임 목적이나 세계 콘텐츠 수량을 늘리지 않는다. 기존 게임26목적/20대화/25인/56일/51사건/A·B·C/63컴포넌트는 그대로다.
 
 이번에 확인한 설계 결손은 계약·SQL·스키마·화면 책임에 반영하고 해당 반례를 검산했다. 실제 엔진·전체 플레이·사용성/재미·운영체제·전원 손실·자산 품질·권리·상표·계정·등록/등급·실제 판매 설정을 검증한 결과는 아니다. 현재 알려진 내부 설계 누락의 보완과 앞으로의 실증 연구/외부 인수를 구분한다. 첫 출시 인계 기준은 구체화했지만 구현 중 발견될 결함과 설계 수정 가능성을 부정하지 않는다.
 

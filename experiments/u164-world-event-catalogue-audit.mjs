@@ -9,7 +9,33 @@ function audit(c){
  ck("all_effect_contracts_used",Object.keys(c.effectContracts).every(k=>d.some(x=>x.effectRef===k)));
  ck("origin_modes_resolve",d.every(x=>Object.hasOwn(modes,x.origin)));
  ck("guards_nonempty",d.every(x=>x.guardDescription.length>0));
- ck("no_calibrated_probabilities",d.every(x=>x.occurrenceProbability===null&&x.durationDistribution===null&&x.maxOccurrences===null));
+ // Q1-51 P0 보충(2026-12-11): 세 필드는 null이 아니라 구조화된 저작 바인딩 객체다.
+ // "보정된 실측 확률 없음"은 유지된다 — group_draw의 perWeek는 generation
+ // 그룹 가중치/100에서 파생된 주 1회 그룹 추첨 몫이고, weather_derived의
+ // per14DayBlock은 basis에 '가정'으로 명시된 계획 사전확률이며, 나머지
+ // 4종 kind는 독립 추첨이 없어 perWeek null이다. 실측 확률 보정은 없다.
+ const probKinds=new Set(["authored_record","group_draw","weather_derived","action_receipt","explicit_authorized_transition","release_of_exact_cause"]);
+ const durationKinds=new Set(["timed_review","instant_record","committed_action_receipt_stage","selected_interval","until_authorized_review","instant_transition","durable_transition","instant_once","until_authorized_release","until_arrival_or_cancellation","instant_transfer"]);
+ const noDrawKinds=new Set(["authored_record","action_receipt","explicit_authorized_transition","release_of_exact_cause"]);
+ const probOk=x=>{
+   const o=x.occurrenceProbability;
+   if(!o||typeof o!=="object"||!probKinds.has(o.kind)||typeof o.basis!=="string"||!o.basis.length)return false;
+   if(noDrawKinds.has(o.kind))return o.perWeek===null&&typeof o.perRunAdmission==="string";
+   if(o.kind==="group_draw")return o.perWeek&&["early","middle","late"].every(k=>typeof o.perWeek[k]==="number"&&o.perWeek[k]>=0&&o.perWeek[k]<=1);
+   if(o.kind==="weather_derived")return typeof o.per14DayBlock==="number"&&o.per14DayBlock>=0&&o.per14DayBlock<=1&&o.basis.includes("가정");
+   return false;
+ };
+ const durOk=x=>{
+   const v=x.durationDistribution;
+   if(!v||typeof v!=="object"||!durationKinds.has(v.kind)||typeof v.basis!=="string"||!v.basis.length)return false;
+   if(v.kind==="timed_review")return Array.isArray(v.tierMinutes)&&Array.isArray(v.tierWeights);
+   return true;
+ };
+ const maxOk=x=>{
+   const m=x.maxOccurrences;
+   return !!m&&typeof m==="object"&&(m.value===null||(Number.isSafeInteger(m.value)&&m.value>=0))&&typeof m.scope==="string"&&typeof m.basis==="string"&&m.basis.length>0;
+ };
+ ck("no_calibrated_probabilities",d.every(x=>probOk(x)&&durOk(x)&&maxOk(x)));
  ck("all_research_only",d.every(x=>x.implementationStatus==="research_only"));
  ck("military_context_no_direct_effects_or_geography",d.filter(x=>x.family==="CON").length===7&&d.filter(x=>x.family==="CON").every(x=>x.origin==="authored_context"&&x.scope==="fictional_zone"&&x.effectRef==="context_only"&&x.phase==="active"&&x.rateStatus==="authored_only"));
  ck("derived_and_actor_results_not_independent_draws",d.filter(x=>["state_transition","actor_result"].includes(x.origin)).every(x=>x.rateStatus==="not_independent_draw"));
@@ -91,7 +117,7 @@ function audit(c){
  ck("no_forced_initial_events",Object.keys(initial.active).length===0);
  const totals=Object.fromEntries(Object.keys(c.familyNames).map(k=>[k,d.filter(x=>x.family===k).length]));
  const origins=Object.fromEntries(Object.keys(modes).map(k=>[k,d.filter(x=>x.origin===k).length]));
- return {scope:"catalogue validation and generic synthetic state transactions; not product integration, stochastic calibration, actual military model, or full P1-C",passed:Object.values(tests).filter(Boolean).length,total:Object.keys(tests).length,tests,definitionCount:d.length,familyCounts:totals,originCounts:origins,effectContractCount:Object.keys(c.effectContracts).length,informationRecordKinds:c.authority.informationRecords.length,unresolvedOccurrenceProbabilities:d.length,allResearchOnly:d.every(x=>x.implementationStatus==="research_only")};
+ return {scope:"catalogue validation and generic synthetic state transactions; not product integration, stochastic calibration, actual military model, or full P1-C",passed:Object.values(tests).filter(Boolean).length,total:Object.keys(tests).length,tests,definitionCount:d.length,familyCounts:totals,originCounts:origins,effectContractCount:Object.keys(c.effectContracts).length,informationRecordKinds:c.authority.informationRecords.length,unresolvedOccurrenceProbabilities:d.filter(x=>x.occurrenceProbability===null).length,boundOccurrenceProbabilities:d.filter(x=>x.occurrenceProbability!==null).length,allResearchOnly:d.every(x=>x.implementationStatus==="research_only")};
 }
 const result=audit(catalog);
 console.log(JSON.stringify(result,null,2));

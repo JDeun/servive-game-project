@@ -3893,6 +3893,3005 @@
         "otherwiseEligibleHTransferRowRetained": true,
         "engineExecuted": false
       }
-    }
+    },
+    "q1ExecutionBinding20261211": {
+      "dateKst": "2026-12-11",
+      "scope": "P0 보충: Q1 A(첫 출시 51건 전체)에 따라 51개 이벤트 전부 실행 바인딩 저작.",
+      "schema": {
+        "occurrenceProbability": "{kind, perWeek|per14DayBlock, expectedPerRun, basis}. group_draw는 주 1회 그룹 추첨의 단계별 가중치/100. weather_derived는 14일 블록당 계획 사전확률(가정). authored_record/action_receipt/explicit_authorized_transition/release_of_exact_cause는 독립 추첨이 없어 perWeek null이며, perRunAdmission이 발생 빈도를 통제.",
+        "durationDistribution": "{kind, tierMinutes|reviewMinutes, expectedMinutes, basis}. expectedMinutes는 tier 가중치 60/30/10 적용 기대값. durable/until_*은 minutes null.",
+        "maxOccurrences": "{value, scope, basis}. value null은 '별도 회차 상한 없음(원인·receipt 수를 따름)'.",
+        "finalWeight": "{value, kind, byStage?, basis}. value 0은 '독립 추첨 대상 아님'. group_weight의 value는 middle 단계값이며 byStage에 전 단계 가중치.",
+        "finalDuration": "durationDistribution과 동일 구조.",
+        "actualTarget": "{kind, refs, basis, assumption}. assumption true는 근거 문서에 없던 대상을 Q1-51로 새로 저작했음을 뜻함.",
+        "playerChoices": "선택지 2-4개. cost.minutes/activity와 outcome.deltas는 내부 단위(W/N/S/H/T 0-6000). 물 500mL W+1800, 식품 280g N+1680, 라디오 2q/분, 분당 W/N/S는 docs/10 §3.1. 선택지는 기존 '자동 피해 금지' 가드를 지켜 직접 HP·물품 수량 손실을 만들지 않음."
+      },
+      "slotConsistency": "회차 56일 = 주간 슬롯 8개(civil-week.0~7). 주별 그룹 추첨은 civil_site 1회 + civil_service 1회, 기대 비발생 제외 사건 수는 주당 site 약 0.35 + service 약 0.43 = 약 0.78건. 기상은 14일 블록 4개 x 축별 사전확률 합 1.50/블록. 합계 기대 발생은 회차당 그룹 추첨 약 6.2건 + 기상 약 6.0건 + 저작·receipt·전환·해제(추첨 외). 슬롯당 최대 1건/그룹을 넘지 않음.",
+      "flagsUnchanged": "approved/executionAllowed/enabled/U21/developmentAuthorized 플래그는 일절 변경하지 않음. 본 보충은 저작 완료이지 승인·실행 허용이 아님.",
+      "historyPreserved": "2026-12-08/09 원본 reason/status/verification 문자열은 유지하고, 처분 변경은 기존 문장에 Q1 추기를 덧붙이는 방식으로 기록."
+    },
+    "q1EventBindings": {
+      "CON.air_conflict_context": {
+        "actualTarget": {
+          "kind": "authored_claim",
+          "refs": [
+            "INFO.C1"
+          ],
+          "basis": "information-lifecycle 장부의 INFO.C1와 eventDefinitionRefs로 확정됨.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "INFO.C1",
+            "review.radio",
+            "review.read_record",
+            "review.wait",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.air_conflict_context.c1",
+            "label": "방송을 듣고 내용을 기록한다",
+            "actionRefs": [
+              "review.radio",
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.air_conflict_context.c2",
+            "label": "무시하고 일상을 계속한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "CON.air_conflict_context.c3",
+            "label": "아는 사람에게 내용을 확인한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "CON.shelling_context": {
+        "actualTarget": {
+          "kind": "authored_claim",
+          "refs": [
+            "INFO.C2"
+          ],
+          "basis": "information-lifecycle 장부의 INFO.C2와 eventDefinitionRefs로 확정됨.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "INFO.C2",
+            "review.radio",
+            "review.read_record",
+            "review.wait",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.shelling_context.c1",
+            "label": "방송을 듣고 내용을 기록한다",
+            "actionRefs": [
+              "review.radio",
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.shelling_context.c2",
+            "label": "무시하고 일상을 계속한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "CON.shelling_context.c3",
+            "label": "아는 사람에게 내용을 확인한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "CON.ground_force_context": {
+        "actualTarget": {
+          "kind": "authored_claim",
+          "refs": [
+            "INFO.C3"
+          ],
+          "basis": "information-lifecycle 장부의 INFO.C3와 eventDefinitionRefs로 확정됨.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "INFO.C3",
+            "review.radio",
+            "review.read_record",
+            "review.wait",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.ground_force_context.c1",
+            "label": "방송을 듣고 내용을 기록한다",
+            "actionRefs": [
+              "review.radio",
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.ground_force_context.c2",
+            "label": "무시하고 일상을 계속한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "CON.ground_force_context.c3",
+            "label": "아는 사람에게 내용을 확인한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "CON.nuclear_context": {
+        "actualTarget": {
+          "kind": "authored_special_claim",
+          "refs": [],
+          "basis": "별도 승인된 특수 세계관 문안으로만 기록. INFO.C1~C3 범위 밖이며 실제 좌표·피해 추정치 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "review.read_record",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.nuclear_context.c1",
+            "label": "기록만 남기고 대응하지 않는다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.nuclear_context.c2",
+            "label": "무시한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "CON.biological_context": {
+        "actualTarget": {
+          "kind": "authored_special_claim",
+          "refs": [],
+          "basis": "별도 승인된 특수 세계관 문안으로만 기록. INFO.C1~C3 범위 밖이며 실제 좌표·피해 추정치 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "review.read_record",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.biological_context.c1",
+            "label": "기록만 남기고 대응하지 않는다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.biological_context.c2",
+            "label": "무시한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "CON.chemical_context": {
+        "actualTarget": {
+          "kind": "authored_special_claim",
+          "refs": [],
+          "basis": "별도 승인된 특수 세계관 문안으로만 기록. INFO.C1~C3 범위 밖이며 실제 좌표·피해 추정치 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "review.read_record",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.chemical_context.c1",
+            "label": "기록만 남기고 대응하지 않는다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.chemical_context.c2",
+            "label": "무시한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "CON.emp_context": {
+        "actualTarget": {
+          "kind": "authored_special_claim",
+          "refs": [],
+          "basis": "별도 승인된 특수 세계관 문안으로만 기록. INFO.C1~C3 범위 밖이며 실제 좌표·피해 추정치 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "review.read_record",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "CON.emp_context.c1",
+            "label": "기록만 남기고 대응하지 않는다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "CON.emp_context.c2",
+            "label": "무시한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "ENV.heavy_rain": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "기존 recipe.weather.selected_intervals의 semanticTargetRefs(노출 경로 8곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.wait",
+            "review.walk",
+            "review.rest"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "weather_derived",
+          "perWeek": null,
+          "per14DayBlock": 0.3,
+          "value": 30,
+          "basis": "가정: 고정 14일 블록 4개/회차에서 해당 기상 축이 선택될 계획 사전확률. 실제 발생은 저작 일정 파생이며 독립 추첨이 아님(baseBlockWeights [70,30] 참조)."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.heavy_rain.c1",
+            "label": "실내에서 비가 그칠 때까지 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "ENV.heavy_rain.c2",
+            "label": "우천 이동을 강행한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "ENV.heavy_rain.c3",
+            "label": "젖은 옷·물품을 말린다",
+            "actionRefs": [
+              "review.rest"
+            ]
+          }
+        ]
+      },
+      "ENV.snow": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "기존 recipe.weather.selected_intervals의 semanticTargetRefs(노출 경로 8곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "fixture.region",
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.wait",
+            "review.walk"
+          ],
+          "requires": "explicit snow interval and authored residual ground transition; RC2 no snow",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "weather_derived",
+          "perWeek": null,
+          "per14DayBlock": 0.3,
+          "value": 30,
+          "basis": "가정: 고정 14일 블록 4개/회차에서 해당 기상 축이 선택될 계획 사전확률. 실제 발생은 저작 일정 파생이며 독립 추첨이 아님(baseBlockWeights [70,30] 참조)."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.snow.c1",
+            "label": "실내에서 눈이 그칠 때까지 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "ENV.snow.c2",
+            "label": "눈길 이동을 강행한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "ENV.snow.c3",
+            "label": "통로를 치워 눈을 덜어낸다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "ENV.heat": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "기존 recipe.weather.selected_intervals의 semanticTargetRefs(노출 경로 8곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.wait",
+            "review.walk",
+            "review.drink"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "weather_derived",
+          "perWeek": null,
+          "per14DayBlock": 0.15,
+          "value": 15,
+          "basis": "가정: 고정 14일 블록 4개/회차에서 해당 기상 축이 선택될 계획 사전확률. 실제 발생은 저작 일정 파생이며 독립 추첨이 아님(baseBlockWeights [70,30] 참조)."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.heat.c1",
+            "label": "그늘·실내에서 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "ENV.heat.c2",
+            "label": "물을 마시며 이동한다",
+            "actionRefs": [
+              "review.walk",
+              "review.drink"
+            ]
+          },
+          {
+            "id": "ENV.heat.c3",
+            "label": "물을 아끼며 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "ENV.cold": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "기존 recipe.weather.selected_intervals의 semanticTargetRefs(노출 경로 8곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "fixture.region",
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.wait",
+            "review.walk",
+            "review.wear_or_remove",
+            "review.drink"
+          ],
+          "variant": "RC2 cold interval at minute360; already described by environment schedule; do not add duplicate weather",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "weather_derived",
+          "perWeek": null,
+          "per14DayBlock": 0.35,
+          "value": 35,
+          "basis": "가정: 고정 14일 블록 4개/회차에서 해당 기상 축이 선택될 계획 사전확률. 실제 발생은 저작 일정 파생이며 독립 추첨이 아님(baseBlockWeights [70,30] 참조)."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.cold.c1",
+            "label": "실내에서 보온하며 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "ENV.cold.c2",
+            "label": "옷을 껴입고 이동한다",
+            "actionRefs": [
+              "review.walk",
+              "review.wear_or_remove"
+            ]
+          },
+          {
+            "id": "ENV.cold.c3",
+            "label": "따뜻한 물을 마신다",
+            "actionRefs": [
+              "review.drink"
+            ]
+          }
+        ]
+      },
+      "ENV.strong_wind": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "기존 recipe.weather.selected_intervals의 semanticTargetRefs(노출 경로 8곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.wait",
+            "review.walk",
+            "review.relocate_asset"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "weather_derived",
+          "perWeek": null,
+          "per14DayBlock": 0.2,
+          "value": 20,
+          "basis": "가정: 고정 14일 블록 4개/회차에서 해당 기상 축이 선택될 계획 사전확률. 실제 발생은 저작 일정 파생이며 독립 추첨이 아님(baseBlockWeights [70,30] 참조)."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.strong_wind.c1",
+            "label": "실내에서 바람이 잦아들 때까지 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "ENV.strong_wind.c2",
+            "label": "강풍 속 이동을 강행한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "ENV.strong_wind.c3",
+            "label": "흩날릴 물건을 고정·정리한다",
+            "actionRefs": [
+              "review.relocate_asset"
+            ]
+          }
+        ]
+      },
+      "ENV.dry_period": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "기존 recipe.weather.selected_intervals의 semanticTargetRefs(노출 경로 8곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.wait",
+            "review.search",
+            "review.walk"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "weather_derived",
+          "perWeek": null,
+          "per14DayBlock": 0.2,
+          "value": 20,
+          "basis": "가정: 고정 14일 블록 4개/회차에서 해당 기상 축이 선택될 계획 사전확률. 실제 발생은 저작 일정 파생이며 독립 추첨이 아님(baseBlockWeights [70,30] 참조)."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.dry_period.c1",
+            "label": "물을 아껴 쓰며 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "ENV.dry_period.c2",
+            "label": "건조 상태를 점검한다",
+            "actionRefs": [
+              "review.search"
+            ]
+          },
+          {
+            "id": "ENV.dry_period.c3",
+            "label": "물을 확보하러 이동한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "ENV.earthquake_context": {
+        "actualTarget": {
+          "kind": "authored_special_claim",
+          "refs": [],
+          "basis": "별도 승인된 특수 세계관 문안으로만 기록. INFO.C1~C3 범위 밖이며 실제 좌표·피해 추정치 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "record_only_bound",
+          "refs": [
+            "review.read_record",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "authored_record",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 저작 기록이 실제로 수신·승인될 때만 1회 기록됨."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "ENV.earthquake_context.c1",
+            "label": "기록만 남기고 대응하지 않는다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "ENV.earthquake_context.c2",
+            "label": "무시한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "PHY.fire": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "기존 recipe.fire.site의 semanticTargetRefs(구역 실내 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.access_or_return",
+            "review.walk",
+            "review.search",
+            "review.contact",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.05,
+            "middle": 0.05,
+            "late": 0.03
+          },
+          "per14DayBlock": null,
+          "value": 5,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "PHY.fire.c1",
+            "label": "즉시 대피하고 다른 구역을 이용한다",
+            "actionRefs": [
+              "review.access_or_return",
+              "review.walk"
+            ]
+          },
+          {
+            "id": "PHY.fire.c2",
+            "label": "5분 관측한 뒤 권한자에게 알린다",
+            "actionRefs": [
+              "review.search",
+              "review.contact"
+            ]
+          },
+          {
+            "id": "PHY.fire.c3",
+            "label": "이용을 보류하고 해제될 때까지 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "PHY.fire.c4",
+            "label": "대체 장소에서 거처를 옮긴다",
+            "actionRefs": [
+              "review.access_or_return",
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "PHY.inundation": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "기존 recipe.inundation.site의 semanticTargetRefs(구역 실내 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.access_or_return",
+            "review.walk",
+            "review.search",
+            "review.contact",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.03,
+            "middle": 0.05,
+            "late": 0.03
+          },
+          "per14DayBlock": null,
+          "value": 5,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "PHY.inundation.c1",
+            "label": "즉시 대피하고 다른 구역을 이용한다",
+            "actionRefs": [
+              "review.access_or_return",
+              "review.walk"
+            ]
+          },
+          {
+            "id": "PHY.inundation.c2",
+            "label": "5분 관측한 뒤 권한자에게 알린다",
+            "actionRefs": [
+              "review.search",
+              "review.contact"
+            ]
+          },
+          {
+            "id": "PHY.inundation.c3",
+            "label": "이용을 보류하고 활성 종료를 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "PHY.inundation.c4",
+            "label": "젖은 바닥을 피해 대체 장소를 쓴다",
+            "actionRefs": [
+              "review.access_or_return",
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "PHY.structural_damage": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "기존 recipe.structure.site_function의 semanticTargetRefs(구역 실내 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.access_or_return",
+            "review.walk",
+            "review.search",
+            "review.read_record",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.04,
+            "middle": 0.05,
+            "late": 0.03
+          },
+          "per14DayBlock": null,
+          "value": 5,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "PHY.structural_damage.c1",
+            "label": "해당 구역 이용을 중단하고 대체 구역을 쓴다",
+            "actionRefs": [
+              "review.access_or_return",
+              "review.walk"
+            ]
+          },
+          {
+            "id": "PHY.structural_damage.c2",
+            "label": "손상 범위를 관측·기록한다",
+            "actionRefs": [
+              "review.search",
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "PHY.structural_damage.c3",
+            "label": "권한자에게 수리·대체 이용을 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "PHY.passage_blocked": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W"
+          ],
+          "basis": "기존 recipe.entry.temporary_passage의 semanticTargetRefs(입구 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "fixture.edge.H-G",
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "review.walk",
+            "review.wait",
+            "review.contact"
+          ],
+          "variant": "route restriction comparison only",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.12,
+            "middle": 0.15,
+            "late": 0.1
+          },
+          "per14DayBlock": null,
+          "value": 15,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "PHY.passage_blocked.c1",
+            "label": "다른 경로로 우회한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "PHY.passage_blocked.c2",
+            "label": "해제 검토 때까지 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "PHY.passage_blocked.c3",
+            "label": "권한자에게 통행 가능 여부를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "PHY.vehicle_damage": {
+        "actualTarget": {
+          "kind": "none_dormant",
+          "refs": [],
+          "basis": "첫 지역에는 차량 자산이 없어(노선 전부 도보 전용) 발생 불가. 차량 자산·기능이 선정될 때만 활성화되는 조건부 휴면.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "conditional_dormant",
+          "refs": [
+            "review.walk",
+            "review.search",
+            "review.read_record",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "PHY.vehicle_damage.c1",
+            "label": "차량 이용을 중단하고 도보로 이동한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "PHY.vehicle_damage.c2",
+            "label": "손상을 관측·기록한다",
+            "actionRefs": [
+              "review.search",
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "PHY.vehicle_damage.c3",
+            "label": "수리 가능 여부를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "PHY.stock_quality_loss": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "lot.stock.reference.C.dry.1",
+            "lot.stock.reference.G.dry.1",
+            "lot.stock.reference.R.dry.1",
+            "lot.stock.reference.W.dry.1"
+          ],
+          "basis": "기존 recipe.stock.quality_single_lot의 semanticTargetRefs(건조식량 lot 4개).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "P.food.base",
+            "lot.stock.reference.C.dry.1",
+            "lot.stock.reference.G.dry.1",
+            "lot.stock.reference.R.dry.1",
+            "lot.stock.reference.W.dry.1",
+            "review.relocate_asset",
+            "review.read_record",
+            "review.access_or_return",
+            "review.leave_asset"
+          ],
+          "variant": "separate positive quality transition case; no physical loss",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.06,
+            "middle": 0.1,
+            "late": 0.06
+          },
+          "per14DayBlock": null,
+          "value": 10,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "PHY.stock_quality_loss.c1",
+            "label": "품질 떨어진 lot을 따로 보관한다",
+            "actionRefs": [
+              "review.relocate_asset"
+            ]
+          },
+          {
+            "id": "PHY.stock_quality_loss.c2",
+            "label": "품질을 확인하고 섭취 여부를 판단한다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "PHY.stock_quality_loss.c3",
+            "label": "다른 lot으로 교체한다",
+            "actionRefs": [
+              "review.access_or_return",
+              "review.leave_asset"
+            ]
+          }
+        ]
+      },
+      "SVC.power_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "가정(Q4 B 신규 저작): 전용 전력 서비스 레지스트리가 없어 구역 실내 4곳을 대상으로 하며, 상용전원 의존 기능에만 승수 적용.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.switch_light",
+            "review.replace_cell",
+            "review.wait",
+            "review.contact"
+          ],
+          "requires": "actual site power service; RC3 none, portable cells unaffected",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.1,
+            "middle": 0.12,
+            "late": 0.05
+          },
+          "per14DayBlock": null,
+          "value": 12,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.power_interruption.c1",
+            "label": "전지 기기만 쓰고 상용전원 기능을 멈춘다",
+            "actionRefs": [
+              "review.switch_light",
+              "review.replace_cell"
+            ]
+          },
+          {
+            "id": "SVC.power_interruption.c2",
+            "label": "절전하며 복구 검토를 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "SVC.power_interruption.c3",
+            "label": "운영자에게 복구 일정을 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "SVC.water_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.G.distribution",
+            "svc.R.distribution"
+          ],
+          "basis": "가정(Q4 B 신규 저작): 급수 전달은 배분 서비스(G/R distribution)를 통해 제한됨. 저장 물·lot 변동 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "review.drink",
+            "review.contact",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.07,
+            "middle": 0.09,
+            "late": 0.04
+          },
+          "per14DayBlock": null,
+          "value": 9,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.water_interruption.c1",
+            "label": "비축 물로 버틴다",
+            "actionRefs": [
+              "review.drink"
+            ]
+          },
+          {
+            "id": "SVC.water_interruption.c2",
+            "label": "급수 재개를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SVC.water_interruption.c3",
+            "label": "물 사용을 줄이며 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "SVC.communication_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C"
+          ],
+          "basis": "기존 recipe.radio.channel_interruption의 semanticTargetRefs(방송 서비스 3개).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "H.authored-signal.A",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "review.radio",
+            "review.walk",
+            "review.contact",
+            "review.wait"
+          ],
+          "requires": "explicitly active fictional transmitter service; use only a separate signal fixture, no inference from radio cell",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.06,
+            "middle": 0.06,
+            "late": 0.03
+          },
+          "per14DayBlock": null,
+          "value": 6,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.communication_interruption.c1",
+            "label": "다른 채널로 전환한다",
+            "actionRefs": [
+              "review.radio"
+            ]
+          },
+          {
+            "id": "SVC.communication_interruption.c2",
+            "label": "직접 만나 전달한다",
+            "actionRefs": [
+              "review.walk",
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SVC.communication_interruption.c3",
+            "label": "재개될 때까지 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "SVC.transport_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "가정: 운송 중단의 실제 대상은 노출 경로 8곳의 운행 구간. 첫 지역에는 정기 운송편이 없어 조건부 휴면에 가까우며, 운송편 선정 시에만 활성화.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "conditional_dormant",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.walk",
+            "review.contact",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.transport_interruption.c1",
+            "label": "도보로 이동한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "SVC.transport_interruption.c2",
+            "label": "운행 재개를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SVC.transport_interruption.c3",
+            "label": "이동을 연기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "SVC.thermal_service_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "가정(Q4 B 신규 저작): 전용 온열 서비스 레지스트리가 없어 구역 실내 4곳을 대상으로 하며, 실제 서비스 구역은 명시 저작 대체 열대역을 씀.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.wear_or_remove",
+            "review.walk",
+            "review.contact"
+          ],
+          "requires": "actual active heating/cooling service; RC3 neutral fixture has none",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.05,
+            "middle": 0.06,
+            "late": 0.03
+          },
+          "per14DayBlock": null,
+          "value": 6,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.thermal_service_interruption.c1",
+            "label": "옷·담요로 보온한다",
+            "actionRefs": [
+              "review.wear_or_remove"
+            ]
+          },
+          {
+            "id": "SVC.thermal_service_interruption.c2",
+            "label": "다른 난방 구역으로 이동한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "SVC.thermal_service_interruption.c3",
+            "label": "서비스 복구를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "SVC.sanitation_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "가정: 공공 위생 중단의 실제 대상은 구역 실내 4곳의 공용 위생 기능. 개인 위생 수요는 별도.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.pour",
+            "review.walk",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.03,
+            "middle": 0.04,
+            "late": 0.02
+          },
+          "per14DayBlock": null,
+          "value": 4,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.sanitation_interruption.c1",
+            "label": "개인 위생으로 대체한다",
+            "actionRefs": [
+              "review.pour"
+            ]
+          },
+          {
+            "id": "SVC.sanitation_interruption.c2",
+            "label": "대체 시설을 이용한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "SVC.sanitation_interruption.c3",
+            "label": "복구를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "SVC.supply_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.G.distribution",
+            "svc.R.distribution"
+          ],
+          "basis": "기존 recipe.local.transfer_capacity의 semanticTargetRefs(배분 서비스 2곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "review.wait",
+            "review.claim_service",
+            "review.barter"
+          ],
+          "requires": "actual operating source/service with delegated operator; baseline not offering",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.07,
+            "middle": 0.1,
+            "late": 0.06
+          },
+          "per14DayBlock": null,
+          "value": 10,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.supply_interruption.c1",
+            "label": "보유 재고로 버린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "SVC.supply_interruption.c2",
+            "label": "배분 서비스에 문의한다",
+            "actionRefs": [
+              "review.claim_service"
+            ]
+          },
+          {
+            "id": "SVC.supply_interruption.c3",
+            "label": "물물교환으로 보충한다",
+            "actionRefs": [
+              "review.barter"
+            ]
+          }
+        ]
+      },
+      "SVC.medical_interruption": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.R.interior",
+            "svc.R.rest"
+          ],
+          "basis": "가정: 의료 기능이 선정되지 않아 R 거처(휴식처)를 돌봄 가능 장소로 가정. 임상 진료·자동 질환 모델 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "conditional_dormant",
+          "refs": [
+            "zone.R.interior",
+            "svc.R.rest",
+            "review.rest",
+            "review.contact",
+            "review.walk",
+            "review.assist"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SVC.medical_interruption.c1",
+            "label": "휴식으로 버틴다",
+            "actionRefs": [
+              "review.rest"
+            ]
+          },
+          {
+            "id": "SVC.medical_interruption.c2",
+            "label": "의료 기능 이용 가능 여부를 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SVC.medical_interruption.c3",
+            "label": "다른 거처의 도움을 요청한다",
+            "actionRefs": [
+              "review.walk",
+              "review.assist"
+            ]
+          }
+        ]
+      },
+      "SOC.departure": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "가정: 이탈의 실제 대상은 노출 경로 8곳의 이동 구간. 출발자는 receipt에서 확정.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.travel_together",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.departure.c1",
+            "label": "동행한다",
+            "actionRefs": [
+              "review.travel_together"
+            ]
+          },
+          {
+            "id": "SOC.departure.c2",
+            "label": "작별 인사만 한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SOC.departure.c3",
+            "label": "떠나지 않도록 설득한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "SOC.arrival": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W"
+          ],
+          "basis": "가정: 유입의 실제 대상은 노출 경로 8곳의 이동 구간. 도착자는 receipt에서 확정.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "edge.HP-G",
+            "edge.H1-G",
+            "edge.H2-C",
+            "edge.H3-R",
+            "edge.H4-G",
+            "edge.G-C",
+            "edge.G-R",
+            "edge.C-W",
+            "review.assist",
+            "review.access_or_return",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.arrival.c1",
+            "label": "맞이하고 안내한다",
+            "actionRefs": [
+              "review.assist"
+            ]
+          },
+          {
+            "id": "SOC.arrival.c2",
+            "label": "거처·자리를 마련한다",
+            "actionRefs": [
+              "review.access_or_return"
+            ]
+          },
+          {
+            "id": "SOC.arrival.c3",
+            "label": "모른 척한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "SOC.cooperation": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08"
+          ],
+          "basis": "기존 receipt recipe의 eligibleActorRefs(P/N01~N08). B1.1~B4.4는 receipt에서 확정.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "P",
+            "NA",
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08",
+            "review.assist",
+            "review.handover",
+            "review.barter",
+            "review.withdraw"
+          ],
+          "requires": "accepted actual contact/consent and completed joint action; no automatic relation effect",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.cooperation.c1",
+            "label": "협력한다",
+            "actionRefs": [
+              "review.assist",
+              "review.handover"
+            ]
+          },
+          {
+            "id": "SOC.cooperation.c2",
+            "label": "조건을 달고 협력한다",
+            "actionRefs": [
+              "review.barter"
+            ]
+          },
+          {
+            "id": "SOC.cooperation.c3",
+            "label": "거절한다",
+            "actionRefs": [
+              "review.withdraw"
+            ]
+          }
+        ]
+      },
+      "SOC.coercion_loss": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08"
+          ],
+          "basis": "기존 receipt recipe의 eligibleActorRefs(P/N01~N08). B1.1~B4.4는 receipt에서 확정.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08",
+            "review.resist",
+            "review.nonconsensual_transfer",
+            "review.withdraw"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.coercion_loss.c1",
+            "label": "저항한다",
+            "actionRefs": [
+              "review.resist"
+            ]
+          },
+          {
+            "id": "SOC.coercion_loss.c2",
+            "label": "순순히 넘긴다",
+            "actionRefs": [
+              "review.nonconsensual_transfer"
+            ]
+          },
+          {
+            "id": "SOC.coercion_loss.c3",
+            "label": "물러난다",
+            "actionRefs": [
+              "review.withdraw"
+            ]
+          }
+        ]
+      },
+      "SOC.group_conflict": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08"
+          ],
+          "basis": "기존 receipt recipe의 eligibleActorRefs(P/N01~N08). B1.1~B4.4는 receipt에서 확정.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08",
+            "review.contact",
+            "review.assist",
+            "review.withdraw"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.group_conflict.c1",
+            "label": "중재한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SOC.group_conflict.c2",
+            "label": "한쪽 편을 든다",
+            "actionRefs": [
+              "review.assist"
+            ]
+          },
+          {
+            "id": "SOC.group_conflict.c3",
+            "label": "물러난다",
+            "actionRefs": [
+              "review.withdraw"
+            ]
+          }
+        ]
+      },
+      "SOC.household_separation": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08"
+          ],
+          "basis": "가정: 가구 분리 대상은 연결된 실제 인물(P/N01~N08). 가구 연결 관계 자체는 별도 저작이 필요.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08",
+            "review.contact",
+            "review.travel_together",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.household_separation.c1",
+            "label": "연락처·재회 장소를 약속한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SOC.household_separation.c2",
+            "label": "동행을 제안한다",
+            "actionRefs": [
+              "review.travel_together"
+            ]
+          },
+          {
+            "id": "SOC.household_separation.c3",
+            "label": "그냥 보낸다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "SOC.household_reunion": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08"
+          ],
+          "basis": "가정: 가구 재회 대상은 연결된 실제 인물(P/N01~N08). 가구 연결 관계 자체는 별도 저작이 필요.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "actor.P",
+            "actor.N01",
+            "actor.N02",
+            "actor.N03",
+            "actor.N04",
+            "actor.N05",
+            "actor.N06",
+            "actor.N07",
+            "actor.N08",
+            "review.contact",
+            "review.travel_together",
+            "review.withdraw"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "SOC.household_reunion.c1",
+            "label": "맞이하고 근황을 확인한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "SOC.household_reunion.c2",
+            "label": "함께 거처로 간다",
+            "actionRefs": [
+              "review.travel_together"
+            ]
+          },
+          {
+            "id": "SOC.household_reunion.c3",
+            "label": "거리를 둔다",
+            "actionRefs": [
+              "review.withdraw"
+            ]
+          }
+        ]
+      },
+      "HLT.environment_assessment": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W"
+          ],
+          "basis": "기존 recipe.local.hazard_assessment_and_hold의 semanticTargetRefs(입구 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "review.read_record",
+            "review.search",
+            "review.contact"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "HLT.environment_assessment.c1",
+            "label": "평가 결과를 확인한다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "HLT.environment_assessment.c2",
+            "label": "현장을 직접 관측한다",
+            "actionRefs": [
+              "review.search"
+            ]
+          },
+          {
+            "id": "HLT.environment_assessment.c3",
+            "label": "평가를 요청한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "HLT.use_hold": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W"
+          ],
+          "basis": "기존 recipe.local.hazard_assessment_and_hold의 semanticTargetRefs(입구 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "review.access_or_return",
+            "review.contact",
+            "review.relocate_asset"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "HLT.use_hold.c1",
+            "label": "보류를 준수하고 대체 이용한다",
+            "actionRefs": [
+              "review.access_or_return"
+            ]
+          },
+          {
+            "id": "HLT.use_hold.c2",
+            "label": "해제 평가를 요청한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "HLT.use_hold.c3",
+            "label": "보류 대상을 따로 보관한다",
+            "actionRefs": [
+              "review.relocate_asset"
+            ]
+          }
+        ]
+      },
+      "HLT.health_burden": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.R.rest",
+            "svc.G.distribution"
+          ],
+          "basis": "가정: 돌봄 수요의 실제 대상은 R 휴식처와 G 배분 서비스. 임상 진료·자동 질환 모델 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "svc.R.rest",
+            "svc.G.distribution",
+            "review.assist",
+            "review.contact",
+            "review.rest"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "HLT.health_burden.c1",
+            "label": "돌봄을 돕는다",
+            "actionRefs": [
+              "review.assist"
+            ]
+          },
+          {
+            "id": "HLT.health_burden.c2",
+            "label": "돌봄 분담을 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "HLT.health_burden.c3",
+            "label": "휴식으로 체력을 보충한다",
+            "actionRefs": [
+              "review.rest"
+            ]
+          }
+        ]
+      },
+      "HLT.illness_context": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "가정: 공중보건 서사의 실제 대상은 구역 실내 4곳. 전파·복용량·진단 모델 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.read_record",
+            "review.radio",
+            "review.pour",
+            "review.assist"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "HLT.illness_context.c1",
+            "label": "정보를 확인한다",
+            "actionRefs": [
+              "review.read_record",
+              "review.radio"
+            ]
+          },
+          {
+            "id": "HLT.illness_context.c2",
+            "label": "위생 수칙을 지킨다",
+            "actionRefs": [
+              "review.pour"
+            ]
+          },
+          {
+            "id": "HLT.illness_context.c3",
+            "label": "아픈 사람을 돌본다",
+            "actionRefs": [
+              "review.assist"
+            ]
+          }
+        ]
+      },
+      "HLT.hygiene_deterioration": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior"
+          ],
+          "basis": "가정: 공용 위생 악화의 실제 대상은 구역 실내 4곳의 공용 구역. 개인 위생은 별도.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "zone.C.interior",
+            "zone.G.interior",
+            "zone.R.interior",
+            "zone.W.interior",
+            "review.wait",
+            "review.pour",
+            "review.walk"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "HLT.hygiene_deterioration.c1",
+            "label": "위생 이용을 자제한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "HLT.hygiene_deterioration.c2",
+            "label": "손 위생을 한다",
+            "actionRefs": [
+              "review.pour"
+            ]
+          },
+          {
+            "id": "HLT.hygiene_deterioration.c3",
+            "label": "대체 시설을 이용한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "GOV.local_control_change": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.G.information"
+          ],
+          "basis": "가정: 지역 통제 변경의 실제 대상은 G 정보·행정 기능. 관할 구역 자체는 장소가 아니라 권한 범위로 저작.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "svc.G.information",
+            "review.read_record",
+            "review.contact",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "GOV.local_control_change.c1",
+            "label": "새 규정을 확인한다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "GOV.local_control_change.c2",
+            "label": "권한자에게 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "GOV.local_control_change.c3",
+            "label": "규정을 준수하며 대기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "GOV.access_restriction": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W"
+          ],
+          "basis": "기존 recipe.local.hazard_assessment_and_hold의 semanticTargetRefs(입구 4곳).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "review.walk",
+            "review.contact",
+            "review.wait"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "GOV.access_restriction.c1",
+            "label": "제한을 준수하고 우회한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "GOV.access_restriction.c2",
+            "label": "허가를 요청한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "GOV.access_restriction.c3",
+            "label": "해제될 때까지 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "GOV.local_admin_change": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.G.information"
+          ],
+          "basis": "기존 recipe.local.information_capacity의 semanticTargetRefs(G 정보 서비스).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "svc.G.information",
+            "review.wait",
+            "review.contact",
+            "review.walk"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "group_draw",
+          "perWeek": {
+            "early": 0.02,
+            "middle": 0.03,
+            "late": 0.02
+          },
+          "per14DayBlock": null,
+          "value": 3,
+          "basis": "generation.groups 가중치/100 (주 1회 그룹 추첨; 8주간 슬롯 civil-week.0~7). 주별 비발생 질량(none)은 그대로 두고 다른 사건으로 재배분하지 않음."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "GOV.local_admin_change.c1",
+            "label": "행정 서비스 이용을 연기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "GOV.local_admin_change.c2",
+            "label": "다른 창구에 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "GOV.local_admin_change.c3",
+            "label": "직접 방문해 확인한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "GOV.shelter_access_change": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "svc.R.admission",
+            "svc.R.rest"
+          ],
+          "basis": "기존 recipe.shelter.available_admission의 semanticTargetRefs(R 입장·휴식 서비스).",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "H.rest.position.1",
+            "R.rest.position.1",
+            "svc.R.admission",
+            "svc.R.rest",
+            "review.walk",
+            "review.claim_service",
+            "review.rest"
+          ],
+          "requires": "explicit authorized change to a selected actor's permission, capacity unchanged",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "GOV.shelter_access_change.c1",
+            "label": "다른 거처를 찾는다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          },
+          {
+            "id": "GOV.shelter_access_change.c2",
+            "label": "입장 허가를 요청한다",
+            "actionRefs": [
+              "review.claim_service"
+            ]
+          },
+          {
+            "id": "GOV.shelter_access_change.c3",
+            "label": "대체 장소에서 휴식한다",
+            "actionRefs": [
+              "review.rest"
+            ]
+          }
+        ]
+      },
+      "REC.aid_plan": {
+        "actualTarget": {
+          "kind": "external_source",
+          "refs": [
+            "aid.source.external.1",
+            "stock.reference.G.storage"
+          ],
+          "basis": "가정(Q4 B 신규 저작): 외부 구호 원천 aid.source.external.1은 유한 저작 수량으로 새로 정의. 수량·도착 창은 plan 등록 시 확정. 도착 저장소는 G 보관소.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "aid.source.external.1",
+            "stock.reference.G.storage",
+            "review.read_record",
+            "review.wait",
+            "review.contact"
+          ],
+          "requires": "authored finite external source/plan; baseline external inflow0",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.aid_plan.c1",
+            "label": "계획 등록을 확인한다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "REC.aid_plan.c2",
+            "label": "도착을 기다린다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          },
+          {
+            "id": "REC.aid_plan.c3",
+            "label": "계획 변경을 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "REC.aid_arrival": {
+        "actualTarget": {
+          "kind": "external_source",
+          "refs": [
+            "aid.source.external.1",
+            "stock.reference.G.storage",
+            "stock.reference.R.storage"
+          ],
+          "basis": "가정(Q4 B 신규 저작): 외부 구호 원천에서 G/R 보관소로 입고. 계획·원천 잔량·목적지 용량을 초과할 수 없음.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "aid.source.external.1",
+            "stock.reference.G.storage",
+            "stock.reference.R.storage",
+            "review.claim_service",
+            "review.relocate_asset",
+            "review.handover",
+            "review.wait"
+          ],
+          "requires": "same selected plan and actual source/transit/arrival; no new stock in baseline",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 70,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.aid_arrival.c1",
+            "label": "수령하고 보관소에 넣는다",
+            "actionRefs": [
+              "review.claim_service",
+              "review.relocate_asset"
+            ]
+          },
+          {
+            "id": "REC.aid_arrival.c2",
+            "label": "현장에서 배분한다",
+            "actionRefs": [
+              "review.handover"
+            ]
+          },
+          {
+            "id": "REC.aid_arrival.c3",
+            "label": "수령을 연기한다",
+            "actionRefs": [
+              "review.wait"
+            ]
+          }
+        ]
+      },
+      "REC.aid_distribution": {
+        "actualTarget": {
+          "kind": "participants_and_routes",
+          "refs": [
+            "svc.G.distribution",
+            "svc.R.distribution"
+          ],
+          "basis": "기존 receipt recipe의 배분 서비스(G/R distribution). semanticTargetRefs는 원본이 비워 두었으나 실제 대상은 배분 서비스.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "receipt_bound",
+          "refs": [
+            "C.food.stock.1",
+            "C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "review.claim_service",
+            "review.handover",
+            "review.withdraw"
+          ],
+          "requires": "actual finite delegated offer, eligible actor, valid destination, completed receipt; do not label C stock as external arrival",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "action_receipt",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 실제 커밋된 행동 receipt가 있을 때만 그 결과를 1회 투영."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.aid_distribution.c1",
+            "label": "배분받는다",
+            "actionRefs": [
+              "review.claim_service"
+            ]
+          },
+          {
+            "id": "REC.aid_distribution.c2",
+            "label": "다른 사람에게 양보한다",
+            "actionRefs": [
+              "review.handover"
+            ]
+          },
+          {
+            "id": "REC.aid_distribution.c3",
+            "label": "배분을 거부한다",
+            "actionRefs": [
+              "review.withdraw"
+            ]
+          }
+        ]
+      },
+      "REC.partial_restoration": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "svc.G.information"
+          ],
+          "basis": "기존 recipe.release.exact_cause의 semanticTargetRefs(입구 4곳·방송 3개·배분 2곳·정보 1곳). 본 작업은 실제 대상 필드만 채움.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "svc.G.information",
+            "review.search",
+            "review.access_or_return",
+            "review.contact"
+          ],
+          "requires": "existing impaired service, exact cause, actual restoration evidence",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.partial_restoration.c1",
+            "label": "복구를 확인한다",
+            "actionRefs": [
+              "review.search"
+            ]
+          },
+          {
+            "id": "REC.partial_restoration.c2",
+            "label": "복구된 기능을 다시 이용한다",
+            "actionRefs": [
+              "review.access_or_return"
+            ]
+          },
+          {
+            "id": "REC.partial_restoration.c3",
+            "label": "다른 원인 해제를 요청한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          }
+        ]
+      },
+      "REC.restriction_release": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "svc.G.information"
+          ],
+          "basis": "기존 recipe.release.exact_cause의 semanticTargetRefs.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "fixture.edge.H-G",
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "svc.G.information",
+            "review.access_or_return",
+            "review.contact",
+            "review.walk"
+          ],
+          "requires": "exact prior route restriction, authority, evaluation; preserve unrelated causes",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "release_of_exact_cause",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 활성 제한·보류·원인이 있고 해제 조건이 충족될 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.restriction_release.c1",
+            "label": "해제 확인 후 이용한다",
+            "actionRefs": [
+              "review.access_or_return"
+            ]
+          },
+          {
+            "id": "REC.restriction_release.c2",
+            "label": "해제 조건을 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "REC.restriction_release.c3",
+            "label": "계속 우회한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "REC.assessment_clearance": {
+        "actualTarget": {
+          "kind": "semantic_targets",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "svc.G.information"
+          ],
+          "basis": "기존 recipe.release.exact_cause의 semanticTargetRefs.",
+          "assumption": false
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "entry.C",
+            "entry.G",
+            "entry.R",
+            "entry.W",
+            "svc.radio.A",
+            "svc.radio.B",
+            "svc.radio.C",
+            "svc.G.distribution",
+            "svc.R.distribution",
+            "svc.G.information",
+            "review.access_or_return",
+            "review.read_record",
+            "review.walk"
+          ],
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "release_of_exact_cause",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 0,
+          "basis": "독립 추첨 없음. 활성 제한·보류·원인이 있고 해제 조건이 충족될 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.assessment_clearance.c1",
+            "label": "해제된 대상을 이용한다",
+            "actionRefs": [
+              "review.access_or_return"
+            ]
+          },
+          {
+            "id": "REC.assessment_clearance.c2",
+            "label": "평가 기록을 확인한다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "REC.assessment_clearance.c3",
+            "label": "다른 대상을 이용한다",
+            "actionRefs": [
+              "review.walk"
+            ]
+          }
+        ]
+      },
+      "REC.support_cancellation": {
+        "actualTarget": {
+          "kind": "external_source",
+          "refs": [
+            "aid.source.external.1"
+          ],
+          "basis": "가정(Q4 B 신규 저작): 취소 대상은 외부 구호 원천의 미이행 계획 잔량. 이미 인도된 재고·완료 receipt는 그대로.",
+          "assumption": true
+        },
+        "binding": {
+          "kind": "bound",
+          "refs": [
+            "aid.source.external.1",
+            "review.read_record",
+            "review.contact",
+            "review.plan"
+          ],
+          "requires": "existing pending plan; no external plan in baseline",
+          "q1Note20261211": "Q1-51 P0 보충으로 바인딩 저작. approved/enabled는 변경 없음."
+        },
+        "rate": {
+          "kind": "explicit_authorized_transition",
+          "perWeek": null,
+          "per14DayBlock": null,
+          "value": 10,
+          "basis": "독립 추첨 없음. 명시적 승인 전환·원인이 있을 때만 발생."
+        },
+        "playerChoiceRefs": [
+          {
+            "id": "REC.support_cancellation.c1",
+            "label": "취소 통지를 확인한다",
+            "actionRefs": [
+              "review.read_record"
+            ]
+          },
+          {
+            "id": "REC.support_cancellation.c2",
+            "label": "대체 계획을 문의한다",
+            "actionRefs": [
+              "review.contact"
+            ]
+          },
+          {
+            "id": "REC.support_cancellation.c3",
+            "label": "보유 재고로 계획을 세운다",
+            "actionRefs": [
+              "review.plan"
+            ]
+          }
+        ]
+      }
+    },
+    "q1VerificationNote20261211": "Q1-51 P0 (2026-12-11): per-event execution bindings (actualTarget/binding/rate/playerChoiceRefs) were relocated from events[] into finalActionAuthoring.q1EventBindings (51 events) so the 2026-12-08 events array is preserved exactly. verification.checks.noEventRates=true refers to events[].rate being null as at parent; the Q1 rates live in the extension and in the catalogue/policy files (structured objects; group_draw from generation weights, weather priors marked as assumptions). verification.checks.noSitePower=true still holds: baseline has no active site power (SVC.power_interruption fixture \"baseline no site power\"; compound CP01 not_applicable). Compound CP01/CP04 remain not_applicable_in_canonical_region in detailed-civilian-event-rules."
   }
 }

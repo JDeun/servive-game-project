@@ -2,8 +2,12 @@ export function publicScenario(config) {
   const ids = [...new Set([config.start, ...config.known])];
   const names = {H:'집',C:'편의점',M:'관리실',G:'지원 체육관',R:'역 앞'};
   const itemNames = {water:'물',food:'식량',blanket:'보온담요',radio:'라디오',light:'손전등',gloves:'작업장갑',mat:'단열 매트',aid:'처치품'};
-  const descriptions = {water:'수분 +30',food:'영양 +28',blanket:'보온 설치 시 +6/시간',radio:'방송 확인 2회',light:'어두운 장소 탐색 2회',gloves:'현재 규칙에서 효과 미구현',mat:'보온 설치 시 +4/시간',aid:'가상 경상 해소'};
-  return {id:config.id,budget:config.budget,bag:{...config.bag},items:Object.fromEntries(Object.entries(config.items).map(([id,d])=>[id,{name:itemNames[id]??id,description:descriptions[id]??'',p:d.p,g:d.g,w:d.w,h:d.h,tool:d.tool??null,charges:d.charges??0,consumable:Boolean(d.effect),thermal:Boolean(d.thermal),treat:d.treat??0}])),
+  // 단위 관례 (docs/10 §3): 내부값 0..6000, 표시값 = 내부값/60. 아래 설명문의
+  // '+30/+28/+6/+4'는 표시 단위다. 물 W+1800(내부) = +30(표시), 식량 N+1680(내부) = +28(표시).
+  // 장갑은 보온 앙상블 구성원(손 슬롯)이며 단독 보너스가 없다 — 설치 장비가 아니므로
+  // thermal 필드를 갖지 않는다. 처치품(aid)은 역학 실험용으로, RC2에서는 held(aid-kit.basic)다.
+  const descriptions = {water:'수분 +30',food:'영양 +28',blanket:'보온 설치 시 +6/시간',radio:'방송 확인 2회',light:'어두운 장소 탐색 2회',gloves:'보온 앙상블 구성(손 슬롯)·단독 보너스 없음',mat:'보온 설치 시 +4/시간',aid:'가상 경상 해소(역학 실험용·RC2 held)'};
+  return {id:config.id,budget:config.budget,bag:{...config.bag},items:Object.fromEntries(Object.entries(config.items).map(([id,d])=>[id,{name:itemNames[id]??id,description:descriptions[id]??'',p:d.p,g:d.g,w:d.w,h:d.h,tool:d.tool??null,charges:d.charges??0,consumable:Boolean(d.effect),thermal:Boolean(d.thermal),ensemble:Boolean(d.ensemble),treat:d.treat??0}])),
     places:Object.fromEntries(ids.map(id=>{const p=config.places[id];return [id,{name:names[id]??id,rest:p.rest===true,restWhenOpen:p.restWhenOpen===true,setup:p.setup===true,dark:p.dark===true,distribution:p.distribution===true}]}))};
 }
 

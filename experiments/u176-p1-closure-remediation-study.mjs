@@ -7,11 +7,11 @@ const pins={
   },
   "catalogue": {
     "path": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
-    "blob": "bcb1b6cb0f24dc88c33e0e09b166ac4626607576"
+    "blob": "b855f16f7cec6285e31ba2d83e57d5c0bb6eb552"
   },
   "policy": {
     "path": "docs/research-data/world-event-generation-policy-v0.1-2026-12-03.json",
-    "blob": "a7649c166b0360302e98553a7456f290d3bb2cad"
+    "blob": "06cdd5cd7195f1e1fba8300a6869d46d5ddda375"
   }
 };
 const inputs={};
@@ -42,7 +42,14 @@ function study(inputs,pins){
    if(p.basisCatalogueBlob!==pins.catalogue.blob||h.status!=="timed-authoring-candidate-not-approved"||c.status!=="research-candidate-not-executable"||!p.status.includes("production weights unresolved"))throw Error("input binding");
    if(!Array.isArray(h.anchors)||h.anchors.length!==6||h.anchors.some((a,i)=>a.order!==i||!Number.isSafeInteger(a.relativeMinute)||(i===0?a.relativeMinute!==0:a.relativeMinute<=h.anchors[i-1].relativeMinute))||h.anchors.at(-1).relativeMinute!==h.durationDays*1440)throw Error("anchor order");
    if(new Set(c.definitions.map(d=>d.id)).size!==c.definitions.length||p.rows.length!==c.definitions.length||new Set(p.rows.map(d=>d.definitionId)).size!==p.rows.length)throw Error("catalogue coverage");
-   for(const row of p.rows){const def=c.definitions.find(d=>d.id===row.definitionId);if(!def||row.scope!==def.scope||row.lifecycle!==def.lifecycle||row.phaseGuard!==def.phase||row.effectRef!==def.effectRef||!Object.hasOwn(c.effectContracts,row.effectRef)||row.finalWeight!==null||row.finalDuration!==null)throw Error("policy mismatch");}
+   // Q1-51 P0 보충(2026-12-11): finalWeight/finalDuration은 null이 아니라
+   // 구조화된 저작 바인딩 객체다. 값은 저작 바인딩이지 생산 승인·보정 실측값이
+   // 아니며 정책 status는 여전히 "production weights unresolved"이다.
+   const q1FwKinds=new Set(["not_weighted","group_weight","block_share_per_14day_block","outcome_weight_as_planned","outcome_weight_cancelled"]);
+   const q1FdKinds=new Set(["timed_review","instant_record","committed_action_receipt_stage","selected_interval","until_authorized_review","instant_transition","durable_transition","timed_active_episode","instant_once","until_authorized_release","until_arrival_or_cancellation","instant_transfer"]);
+   const q1WeightOk=w=>w!==null&&typeof w==="object"&&Number.isSafeInteger(w.value)&&w.value>=0&&q1FwKinds.has(w.kind)&&typeof w.basis==="string"&&w.basis.length>0;
+   const q1DurationOk=v=>v!==null&&typeof v==="object"&&q1FdKinds.has(v.kind)&&typeof v.basis==="string"&&v.basis.length>0;
+   for(const row of p.rows){const def=c.definitions.find(d=>d.id===row.definitionId);if(!def||row.scope!==def.scope||row.lifecycle!==def.lifecycle||row.phaseGuard!==def.phase||row.effectRef!==def.effectRef||!Object.hasOwn(c.effectContracts,row.effectRef)||!q1WeightOk(row.finalWeight)||!q1DurationOk(row.finalDuration))throw Error("policy mismatch");}
    const groupIds=p.testRecipe.groups.flatMap(g=>g.members);
    if(new Set(groupIds).size!==groupIds.length||!eq([...groupIds].sort(ord),p.rows.filter(d=>d.route==="environment_recipe").map(d=>d.definitionId).sort(ord)))throw Error("group coverage");
    if(!Number.isSafeInteger(p.testRecipe.denominator)||p.testRecipe.denominator<=0||p.testRecipe.denominator>0x40000000||(p.testRecipe.denominator&(p.testRecipe.denominator-1))!==0)throw Error("bad denominator");

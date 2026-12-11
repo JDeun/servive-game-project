@@ -1,0 +1,1215 @@
+{
+  "schemaVersion": "0.1",
+  "id": "P0-ITEM-EFFECT-DEFINITIONS-2026-12-11",
+  "date": "2026-12-11",
+  "timezone": "Asia/Seoul",
+  "basisCommit": "6dcbaeb",
+  "status": "p0_item_effects_defined_for_RC2_36_not_run_admission",
+  "scope": "First-release (WAR-KR-01) RC2 36 configurations only: basic 16 + preparation 1 + extension 19. The canonical 185 item_variants are NOT all covered; the other 149 keep approved:false / spawnEnabled:false and their null effects.",
+  "editionCounts": {
+    "canonical_item_variant": 185,
+    "candidate_catalogue_v0.3": 167,
+    "selected_RC2_configurations": 36,
+    "first_integration_RC3_items": 17,
+    "prototype_items": 8,
+    "note": "Always cite item counts with their edition. 185 is the canonical count, 167 is candidate v0.3, 36 is the RC2 selection, 17 is the RC3 first-integration sample, 8 is the prototype sample. The 18-variant gap between canonical 185 and candidate v0.3 167 is bedding.tent, light.headlamp, powered-storage.refrigerator, protection.* (8), recovered-material.* (2), regulated-equipment.* (5)."
+  },
+  "unitConvention": {
+    "legacy": "docs/10 section 3: internal state integer 0..6000, display = internal/60. Prototype descriptions use DISPLAY units: water '+30' = W+1800 internal, food '+28' = N+1680 internal. The descriptions were CORRECT as display units; no prototype numbers were changed for this reason. Blanket/mat '+6/+4 per hour' are also display units per hour (docs/10 s3.2).",
+    "fiSurvival": "RC2 survival FI-SURVIVAL-A: intakeQPerGameKcal=5040, intakeQPerHydrationMl=5040, pointScaleQ=10080. energyBudgetQ = gameKcal*5040; hydrationBudgetQ = hydrationMl*5040. Legacy internal units and FI Q units are different systems; both are given per item and must not be mixed.",
+    "derivationRules": [
+      "water: 3.6 internal W per mL (500mL -> 1800, from scenarios/winter-demo.json)",
+      "dry ration: N+1680 internal per 280g / 1000kcal (from scenarios/winter-demo.json)",
+      "ASSUMPTION: other foods N_internal = round(gameKcal * 1.68); labelled assumption in each entry",
+      "food hydration: W_internal = hydrationMl * 3.6 (same water rule, derived not assumed)"
+    ]
+  },
+  "approvalDecision": {
+    "decision": "approved=true and spawnEnabled=true for exactly the RC2 36 configurations, in both p2-item-functional-profile-draft-v0.1-2026-12-03.json (profiles) and current-selected-static-design-package-v0.1-2026-12-08.json (configurations).",
+    "scopeLimit": "Only these 36. The other 149 canonical variants, the 10 heldConfigurations (including aid-kit.basic), and all top-level flags of the RC2 package (approved:false, executionAllowed:false, U21:true) are UNCHANGED. This is an item-effect definition approval, not run admission, not production authorization, and not a release-scope change.",
+    "effectCoverageAfter": {
+      "p2_actualFoodEffect": "8 of 13 defined (the 8 food items inside RC2 36); 5 remain null (non-RC2 foods)",
+      "p2_actualEffect": "4 of 24 defined (bottled-water 500ml/200ml/1l/2l, key newly added to water-pack drafts); the other 20 actualEffect keys belong to non-RC2 consumable/material items and remain null",
+      "note": "Most RC2 36 items never carried an actualEffect/actualFoodEffect key in p2 (wearables, devices, bags, containers, paper records); their effects are defined here and in the RC2 configuration actualEffect fields instead."
+    }
+  },
+  "acquisition": {
+    "method": "RC3 pattern extended: the 39 RC3 sourceRows (current-initial-world-binding-fixture-v0.1-2026-12-08.json /baseline/sourceRows) cover 17 items; the remaining 19 extension items get new H rows here (P0-SRC-*) that name facility distribution profiles, not invented stock quantities. Quantities/finite lots are still to be authored; no stock count is invented in this file.",
+    "itemsWithAcquisition": 36,
+    "itemsWithAcquisitionBefore": 17,
+    "rc3RowsReferenced": 39,
+    "newRows": 19,
+    "sources": [
+      "current-initial-world-binding-fixture-v0.1-2026-12-08.json /baseline/sourceRows (39 rows -> 17 items)",
+      "facility-distribution-candidates-2026-12-01.json (12 profiles: home, convenience, grocery, general-retail, outdoor-retail, workshop-retail, pharmacy, medical-service, shelter, workplace, production, transfer)",
+      "facility-context-bindings-v0.1-2026-12-02.json (34 contexts)",
+      "p2-facility-fixture-and-distribution-draft-v0.1-2026-12-03.json familyGapDispositions (U206)"
+    ]
+  },
+  "unconnectedFamiliesDisposition": {
+    "note": "Adopted verbatim from U206 familyGapDispositions (2026-12-03); nothing new invented here. 44/55 families had baseline direct links; the 11 below did not.",
+    "conditional_facility_role": {
+      "families": [
+        "accessory",
+        "midlayer",
+        "field-meal",
+        "first-aid-tool",
+        "water-treatment"
+      ],
+      "disposition": "Conditional facility role only (explicitly authored holder/operator only; no automatic spawn).",
+      "rc2Resolution": "accessory (gloves, socks) and midlayer (fleece) are RESOLVED for RC2 scope via the conditional roles (home personal_asset; clothing/outdoor held_stock). field-meal, first-aid-tool and water-treatment have no RC2 item and stay conditional-only."
+    },
+    "identity_or_authority_origin": {
+      "families": [
+        "access",
+        "keepsake",
+        "payment"
+      ],
+      "disposition": "Origin is a specific issuer/person/history only; never general facility stock."
+    },
+    "finite_output_origin": {
+      "families": [
+        "recovered-material"
+      ],
+      "disposition": "Only as finite output of an approved removal/recovery task with an actual output record."
+    },
+    "reference_only": {
+      "families": [
+        "abstract-defense",
+        "regulated-equipment"
+      ],
+      "disposition": "Reference category only; no spawn/acquisition route is written."
+    }
+  },
+  "prototypeDecisions": {
+    "unitConvention": "CONFIRMED correct: docs/10 s3 (internal 0..6000, display=internal/60) makes W:1800 internal = +30 display and N:1680 internal = +28 display. Prototype descriptions '+30/+28' are display units and were NOT changed. The convention is now stated explicitly in docs/10 s3.1 and in prototype/model.mjs.",
+    "gloves": "EFFECT DEFINED (not removed): worn ensemble member, hands slot, thermalClass low, optional glove relation FI-BEHAVIOR-REL-FIT-PLAYER-GLOVES; no independent T bonus, no setup-gear thermal. Scenario files gain ensemble:true on gloves; prototype/model.mjs exposes ensemble and updates the description. Engine behaviour unchanged (thermal still only via installed setup gear).",
+    "aid": "KEPT in the prototype, NOT promoted in RC2. aid-kit.basic stays in heldConfigurations (approved:false). Prototype 'aid' is a mechanics-experiment item (docs/10 s3.3: I=1 cleared by virtual aid) and the injury test tests/core-v0.1.mjs depends on the scenario's aid definition; removing it would break that test. Scope is now labelled in prototype/model.mjs ('virtual aid, mechanics test only, RC2 held') so the two scopes are no longer confused. Promoting aid-kit.basic to RC2 basic would change release scope and was NOT done unilaterally."
+  },
+  "effects": [
+    {
+      "item_variant": "bottled-water.500ml",
+      "group": "basic16",
+      "actualEffect": {
+        "consume": {
+          "W_internal": 1800,
+          "W_display": 30,
+          "energyBudgetQ": 0,
+          "hydrationBudgetQ": 2520000,
+          "gameKcal": 0,
+          "hydrationMl": 500
+        },
+        "rates": {
+          "consumeMaxMlPerMinute": 100,
+          "transferMaxMlPerMinute": 100
+        }
+      },
+      "basis": "RC2 overrides (hydrationMl 500, hydrationBudgetQ 2520000); legacy W+1800 = scenarios/winter-demo.json water effect; docs/10 s3 display=internal/60",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.water",
+          "source.NA.daily.water",
+          "source.NB.daily.water",
+          "source.H.shared.water",
+          "source.preparation.full500"
+        ],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "ready-food.dry-ration",
+      "group": "basic16",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 1680,
+          "N_display": 28,
+          "W_internal": 0,
+          "energyBudgetQ": 5040000,
+          "hydrationBudgetQ": 0,
+          "gameKcal": 1000,
+          "hydrationMl": 0
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 20
+        }
+      },
+      "basis": "RC2 overrides (gameKcal 1000, energyBudgetQ 5040000); legacy N+1680 = scenarios/winter-demo.json food effect",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.food",
+          "source.NA.food",
+          "source.NB.food",
+          "source.C.food"
+        ],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "bedding.blanket",
+      "group": "basic16",
+      "actualEffect": {
+        "installed": {
+          "thermalPerHour_display": 6,
+          "role": "warmth_or_rest_cover"
+        },
+        "fiSurvival": {
+          "eligibleUsedBeddingSteps": 1,
+          "note": "bedding step cap shared with bedding.mat; at most one bedding step total"
+        }
+      },
+      "basis": "docs/10 s3.2 (blanket +6/h installed) and prototype thermal:6; RC2 survival thermal.eligibleUsedBeddingSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.H.shared.blanket",
+          "source.R.shared.blanket"
+        ],
+        "facilityProfiles": [
+          "home",
+          "outdoor-retail",
+          "shelter"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "receiver.radio",
+      "group": "basic16",
+      "actualEffect": {
+        "use": {
+          "mode": "receive_only",
+          "charges_prototype": 2,
+          "capacityQuanta": 120,
+          "costQuantaPerMinute": 2,
+          "requires": "battery.a x1",
+          "effect": "broadcast report access; no H/W/N/S/T state delta"
+        }
+      },
+      "basis": "RC2 values (U214-receiver-A: capacityQuanta 120, cost 2/min, slot battery.a x1); prototype charges 2",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.H.shared.radio"
+        ],
+        "facilityProfiles": [
+          "workplace"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "light.flashlight",
+      "group": "basic16",
+      "actualEffect": {
+        "use": {
+          "mode": "directional_light",
+          "charges_prototype": 2,
+          "capacityQuanta": 120,
+          "costQuantaPerMinute": 1,
+          "requires": "battery.a x1",
+          "effect": "enables search in dark places; no state delta"
+        }
+      },
+      "basis": "RC2 values (U212.lamp: capacityQuanta 120, cost 1/min, slot battery.a x1); prototype charges 2",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.flashlight"
+        ],
+        "facilityProfiles": [
+          "outdoor-retail"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "accessory.gloves",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "hands",
+          "layer": "accessory",
+          "thermalClass": "low",
+          "ensemble": "optional member of the eligible dry ensemble (hands slot); no independent T bonus, no setup-gear thermal",
+          "ensemblePrototype": {
+            "ensemble": true,
+            "description": "worn ensemble member; no standalone bonus"
+          }
+        }
+      },
+      "basis": "p2 draft (wearSlot hands, layer accessory, thermalClass low); first-integration-actor-and-purpose-inputs playerSupplement optionalGloveRelationRef FI-BEHAVIOR-REL-FIT-PLAYER-GLOVES; ensemble rule RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.gloves"
+        ],
+        "facilityProfiles": [
+          "home(personal_asset)",
+          "clothing(held_stock)",
+          "outdoor-retail(held_stock)"
+        ],
+        "facilityBasis": "U206 conditional_facility_role for family accessory (p2-facility-fixture-and-distribution-draft-v0.1-2026-12-03 familyGapDispositions)"
+      },
+      "notes": [
+        "Prototype defect fixed: gloves previously had no effect/tool/thermal/treatment field. Effect is now defined as an ensemble member; it is NOT setup gear (no thermal field in scenario), so engine behaviour is unchanged."
+      ]
+    },
+    {
+      "item_variant": "bedding.mat",
+      "group": "basic16",
+      "actualEffect": {
+        "installed": {
+          "thermalPerHour_display": 4,
+          "role": "rest_surface"
+        },
+        "fiSurvival": {
+          "eligibleUsedBeddingSteps": 1,
+          "note": "bedding step cap shared with bedding.blanket; at most one bedding step total"
+        }
+      },
+      "basis": "docs/10 s3.2 (mat +4/h installed) and prototype thermal:4; RC2 survival thermal.eligibleUsedBeddingSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.H.shared.mat",
+          "source.R.shared.mat"
+        ],
+        "facilityProfiles": [
+          "home",
+          "outdoor-retail",
+          "shelter"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "carry-bag.daypack",
+      "group": "basic16",
+      "actualEffect": {
+        "carry": {
+          "internalGrid": [
+            6,
+            4
+          ],
+          "contentsLimitG": 8000,
+          "handling": "worn_or_carried"
+        }
+      },
+      "basis": "RC2 values (internalGrid 6x4, contentsLimitG 8000)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.daypack"
+        ],
+        "facilityProfiles": [
+          "outdoor-retail"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "battery.a",
+      "group": "basic16",
+      "actualEffect": {
+        "energyStore": {
+          "capacityQuanta": 120,
+          "quantaPerUnit": 30,
+          "resource": "electric_A",
+          "chargeable": false,
+          "powers": [
+            "receiver.radio",
+            "light.flashlight"
+          ],
+          "cellsPerDevice": 1
+        }
+      },
+      "basis": "RC2 values (capacityQuanta 120, quantaPerUnit 30, chargeable false); u232/U209-energy-config.replaceable-a",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.H.shared.radio-cell",
+          "source.P.daily.light-cell"
+        ],
+        "facilityProfiles": [
+          "convenience",
+          "electronics(context.electronics)"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "water-container.bottle",
+      "group": "basic16",
+      "actualEffect": {
+        "container": {
+          "capacityMl": 750,
+          "nominalContentMl": 0,
+          "initiallyEmpty": true,
+          "rates": {
+            "consumeMaxMlPerMinute": 100,
+            "transferMaxMlPerMinute": 100
+          },
+          "prep": {
+            "priceP": 2,
+            "maxPurchase": 1,
+            "requiresApprovedFirstSuccessClaim": true
+          }
+        }
+      },
+      "basis": "RC2 values + overrides (750ml, initially empty, 100ml/min, prep 2P max 1)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.preparation.empty750"
+        ],
+        "facilityProfiles": [
+          "outdoor-retail"
+        ]
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "top.casual",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "torso",
+          "layer": "base",
+          "thermalClass": "low",
+          "weatherCover": "none",
+          "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+        }
+      },
+      "basis": "p2 draft (wearSlot/layer/thermalClass/weatherCover); RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.wear.top",
+          "source.NA.daily.wear.top",
+          "source.NB.daily.wear.top"
+        ],
+        "facilityProfiles": [
+          "home",
+          "general-retail"
+        ],
+        "facilityBasis": "facility-distribution-candidates-v0.1-2026-12-01 profiles"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "trousers.casual",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "legs",
+          "layer": "base",
+          "thermalClass": "medium",
+          "weatherCover": "none",
+          "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+        }
+      },
+      "basis": "p2 draft (wearSlot/layer/thermalClass/weatherCover); RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.wear.trousers",
+          "source.NA.daily.wear.trousers",
+          "source.NB.daily.wear.trousers"
+        ],
+        "facilityProfiles": [
+          "general-retail"
+        ],
+        "facilityBasis": "facility-distribution-candidates-v0.1-2026-12-01 profiles"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "shoes.casual",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "feet",
+          "layer": "footwear",
+          "thermalClass": "low",
+          "weatherCover": "none",
+          "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+        }
+      },
+      "basis": "p2 draft (wearSlot/layer/thermalClass/weatherCover); RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.wear.shoes",
+          "source.NA.daily.wear.shoes",
+          "source.NB.daily.wear.shoes"
+        ],
+        "facilityProfiles": [
+          "general-retail"
+        ],
+        "facilityBasis": "facility-distribution-candidates-v0.1-2026-12-01 profiles"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "accessory.socks",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "feet",
+          "layer": "base",
+          "thermalClass": "low",
+          "weatherCover": "none",
+          "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+        }
+      },
+      "basis": "p2 draft (wearSlot/layer/thermalClass/weatherCover); RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.wear.accessory",
+          "source.NA.daily.wear.accessory",
+          "source.NB.daily.wear.accessory"
+        ],
+        "facilityProfiles": [
+          "home(personal_asset)",
+          "clothing(held_stock)",
+          "outdoor-retail(held_stock)"
+        ],
+        "facilityBasis": "U206 conditional_facility_role for family accessory/midlayer"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "midlayer.fleece",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "torso",
+          "layer": "mid",
+          "thermalClass": "high",
+          "weatherCover": "none",
+          "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+        }
+      },
+      "basis": "p2 draft (wearSlot/layer/thermalClass/weatherCover); RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.wear.midlayer",
+          "source.NA.daily.wear.midlayer",
+          "source.NB.daily.wear.midlayer"
+        ],
+        "facilityProfiles": [
+          "home(personal_asset)",
+          "clothing(held_stock)",
+          "outdoor-retail(held_stock)"
+        ],
+        "facilityBasis": "U206 conditional_facility_role for family accessory/midlayer"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "outerwear.rain",
+      "group": "basic16",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "torso",
+          "layer": "outer",
+          "thermalClass": "low",
+          "weatherCover": "rain_cover",
+          "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+        }
+      },
+      "basis": "p2 draft (wearSlot/layer/thermalClass/weatherCover); RC2 survival thermal.eligibleDryEnsembleSteps=1",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.P.daily.wear.outerwear",
+          "source.NA.daily.wear.outerwear",
+          "source.NB.daily.wear.outerwear"
+        ],
+        "facilityProfiles": [
+          "general-retail"
+        ],
+        "facilityBasis": "facility-distribution-candidates-v0.1-2026-12-01 profiles"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "storage-box.box",
+      "group": "preparation1",
+      "actualEffect": {
+        "storage": {
+          "capacityGrid": [
+            4,
+            3
+          ],
+          "emptyMassG": 350,
+          "contentsRef": null,
+          "effect": "fixed/placed container; holds items up to its grid; no state delta"
+        }
+      },
+      "basis": "RC2 values (capacity 4x3, empty mass 350g); contentsRef still null (open gap, see remaining)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [
+          "source.H.shared.storage-box"
+        ],
+        "facilityProfiles": [
+          "general-retail",
+          "transfer"
+        ]
+      },
+      "notes": [
+        "contentsRef null in RC2 (1 of 3 null leaves) is NOT closed by this file; binding actual contents is still open."
+      ]
+    },
+    {
+      "item_variant": "bottled-water.200ml",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "W_internal": 720,
+          "W_display": 12,
+          "energyBudgetQ": 0,
+          "hydrationBudgetQ": 1008000,
+          "gameKcal": 0,
+          "hydrationMl": 200
+        },
+        "rates": {
+          "consumeMaxMlPerMinute": 100,
+          "transferMaxMlPerMinute": 100
+        }
+      },
+      "basis": "RC2 values (hydrationMl 200, hydrationBudgetQ 1008000); legacy W = 200mL x 3.6 internal/mL (same rule as 500mL -> W+1800)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-bottled-water.200ml",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "bottled-water.1l",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "W_internal": 3600,
+          "W_display": 60,
+          "energyBudgetQ": 0,
+          "hydrationBudgetQ": 5040000,
+          "gameKcal": 0,
+          "hydrationMl": 1000
+        },
+        "rates": {
+          "consumeMaxMlPerMinute": 100,
+          "transferMaxMlPerMinute": 100
+        }
+      },
+      "basis": "RC2 values (hydrationMl 1000, hydrationBudgetQ 5040000); legacy W = 1000mL x 3.6 internal/mL (same rule as 500mL -> W+1800)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-bottled-water.1l",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "bottled-water.2l",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "W_internal": 7200,
+          "W_display": 120,
+          "energyBudgetQ": 0,
+          "hydrationBudgetQ": 10080000,
+          "gameKcal": 0,
+          "hydrationMl": 2000
+        },
+        "rates": {
+          "consumeMaxMlPerMinute": 100,
+          "transferMaxMlPerMinute": 100
+        }
+      },
+      "basis": "RC2 values (hydrationMl 2000, hydrationBudgetQ 10080000); legacy W = 2000mL x 3.6 internal/mL (same rule as 500mL -> W+1800)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-bottled-water.2l",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": [
+        "W is clamped to internal 0..6000 (docs/10 s3); a full 2L bottle alone exceeds the cap, overflow is lost."
+      ]
+    },
+    {
+      "item_variant": "ready-food.can",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 840,
+          "N_display": 14,
+          "W_internal": 432,
+          "energyBudgetQ": 2520000,
+          "hydrationBudgetQ": 604800,
+          "gameKcal": 500,
+          "hydrationMl": 120
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 40
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, energyBudgetQ, hydrationBudgetQ, quality); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-ready-food.can",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "ready-food.pouch",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 840,
+          "N_display": 14,
+          "W_internal": 360,
+          "W_display": 6,
+          "energyBudgetQ": 2520000,
+          "hydrationBudgetQ": 504000,
+          "gameKcal": 500,
+          "hydrationMl": 100
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 40
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, energyBudgetQ, hydrationBudgetQ, quality); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-ready-food.pouch",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "ready-food.retort",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 756,
+          "W_internal": 540,
+          "W_display": 9,
+          "energyBudgetQ": 2268000,
+          "hydrationBudgetQ": 756000,
+          "gameKcal": 450,
+          "hydrationMl": 150
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 40
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, energyBudgetQ, hydrationBudgetQ, quality); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-ready-food.retort",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "ready-food.snack",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 588,
+          "W_internal": 0,
+          "W_display": 0,
+          "energyBudgetQ": 1764000,
+          "hydrationBudgetQ": 0,
+          "gameKcal": 350,
+          "hydrationMl": 0
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "initialCandidate": 1000,
+          "eligibleSealedLossPointsPerDay": 2,
+          "unsuitableSealedLossPointsPerDay": 10,
+          "openedLossPointsPerHour": 20
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, energyBudgetQ, hydrationBudgetQ, quality); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "convenience",
+          "grocery",
+          "shelter",
+          "transfer"
+        ],
+        "newRowId": "P0-SRC-ready-food.snack",
+        "rowStatus": "H authored hypothesis (no RC3 row existed)"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "water-container.collapsible",
+      "group": "extension19",
+      "actualEffect": {
+        "container": {
+          "capacityMl": 1000,
+          "nominalContentMl": 0,
+          "initiallyEmpty": true,
+          "emptyGrid": [
+            1,
+            1
+          ],
+          "nonemptyGrid": [
+            2,
+            2
+          ],
+          "rates": {
+            "consumeMaxMlPerMinute": 100,
+            "transferMaxMlPerMinute": 100
+          }
+        }
+      },
+      "basis": "RC2 values (1000ml, empty 1x1 / nonempty 2x2, 100ml/min)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "outdoor-retail"
+        ],
+        "newRowId": "P0-SRC-water-container.collapsible",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "carry-bag.duffel",
+      "group": "extension19",
+      "actualEffect": {
+        "carry": {
+          "internalGrid": [
+            8,
+            5
+          ],
+          "structuralContentsLimitG": 18000,
+          "handling": "carried"
+        }
+      },
+      "basis": "RC2 values (internalGrid 8x5, limit 18000g)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "outdoor-retail"
+        ],
+        "newRowId": "P0-SRC-carry-bag.duffel",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "carry-bag.hiking",
+      "group": "extension19",
+      "actualEffect": {
+        "carry": {
+          "internalGrid": [
+            7,
+            5
+          ],
+          "structuralContentsLimitG": 14000,
+          "handling": "worn_or_carried"
+        }
+      },
+      "basis": "RC2 values (internalGrid 7x5, limit 14000g)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "outdoor-retail"
+        ],
+        "newRowId": "P0-SRC-carry-bag.hiking",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "outerwear.insulated",
+      "group": "extension19",
+      "actualEffect": {
+        "worn": {
+          "wearSlot": "torso",
+          "layer": "outer",
+          "thermalClass": "high",
+          "rainProtection": false,
+          "ensemble": "member of the eligible dry ensemble; at most one step toward neutral, no additional independent bonus (RC2 override verbatim)"
+        }
+      },
+      "basis": "RC2 override thermalContribution verbatim; p2 draft thermalClass high",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "general-retail",
+          "outdoor-retail"
+        ],
+        "newRowId": "P0-SRC-outerwear.insulated",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "paper-record.note",
+      "group": "extension19",
+      "actualEffect": {
+        "read": {
+          "readMinutes": 2,
+          "contentRef": "actual authored claim/record/map reference required",
+          "effect": "possession does not grant knowledge or truth; reading takes 2 min and yields only the authored content"
+        }
+      },
+      "basis": "RC2 values (readMinutes 2, contentRef required, automaticTruthOrKnowledge false)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "workplace",
+          "bookshop(context.bookshop)",
+          "library(context.library)",
+          "school(context.school)"
+        ],
+        "newRowId": "P0-SRC-paper-record.note",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "paper-record.map",
+      "group": "extension19",
+      "actualEffect": {
+        "read": {
+          "readMinutes": 2,
+          "contentRef": "actual authored claim/record/map reference required",
+          "effect": "possession does not grant knowledge or truth; reading takes 2 min and yields only the authored content"
+        }
+      },
+      "basis": "RC2 values (readMinutes 2, contentRef required, automaticTruthOrKnowledge false)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "workplace",
+          "bookshop(context.bookshop)",
+          "library(context.library)",
+          "school(context.school)"
+        ],
+        "newRowId": "P0-SRC-paper-record.map",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "paper-record.manual",
+      "group": "extension19",
+      "actualEffect": {
+        "read": {
+          "readMinutes": 2,
+          "contentRef": "actual authored claim/record/map reference required",
+          "effect": "possession does not grant knowledge or truth; reading takes 2 min and yields only the authored content"
+        }
+      },
+      "basis": "RC2 values (readMinutes 2, contentRef required, automaticTruthOrKnowledge false)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "workplace",
+          "bookshop(context.bookshop)",
+          "library(context.library)",
+          "school(context.school)"
+        ],
+        "newRowId": "P0-SRC-paper-record.manual",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "perishable-food.produce",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 235,
+          "W_internal": 720,
+          "W_display": 12,
+          "energyBudgetQ": 705600,
+          "hydrationBudgetQ": 1008000,
+          "gameKcal": 140,
+          "hydrationMl": 200
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "coldPointsPerHour": 4,
+          "ordinaryPointsPerHour": 18,
+          "coldRequires": "powered-storage.refrigerator operating with allocated power"
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, gameKcalQ, hydrationQ, quality cold/ordinary points); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "grocery"
+        ],
+        "newRowId": "P0-SRC-perishable-food.produce",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "perishable-food.chilled",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 672,
+          "W_internal": 540,
+          "W_display": 9,
+          "energyBudgetQ": 2016000,
+          "hydrationBudgetQ": 756000,
+          "gameKcal": 400,
+          "hydrationMl": 150
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "coldPointsPerHour": 6,
+          "ordinaryPointsPerHour": 30,
+          "coldRequires": "powered-storage.refrigerator operating with allocated power"
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, gameKcalQ, hydrationQ, quality cold/ordinary points); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "grocery"
+        ],
+        "newRowId": "P0-SRC-perishable-food.chilled",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "prepared-food.meal",
+      "group": "extension19",
+      "actualEffect": {
+        "consume": {
+          "N_internal": 840,
+          "N_display": 14,
+          "W_internal": 648,
+          "energyBudgetQ": 2520000,
+          "hydrationBudgetQ": 907200,
+          "gameKcal": 500,
+          "hydrationMl": 180
+        },
+        "rates": {
+          "consumeMaxGPerMinute": 70
+        },
+        "quality": {
+          "coldPointsPerHour": 8,
+          "ordinaryPointsPerHour": 40,
+          "coldRequires": "powered-storage.refrigerator operating with allocated power"
+        }
+      },
+      "basis": "RC2 values (gameKcal, hydrationMl, gameKcalQ, hydrationQ, quality cold/ordinary points); legacy N/W by derivation rules, N marked assumption",
+      "assumption": true,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "production",
+          "restaurant(context.restaurant)"
+        ],
+        "newRowId": "P0-SRC-prepared-food.meal",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": []
+    },
+    {
+      "item_variant": "powered-storage.refrigerator",
+      "group": "extension19",
+      "actualEffect": {
+        "fixedStorage": {
+          "storageGrid": [
+            8,
+            6
+          ],
+          "structuralContentsLimitG": 20000,
+          "portable": false,
+          "freezer": false,
+          "resource": "site_electric",
+          "port": "port.site",
+          "coldWhen": "actual connected operating equipment with allocated power in elapsed interval",
+          "allocationCost": "one abstract quantum per actual powered game minute",
+          "effect": "stored perishables lose quality at coldPointsPerHour instead of ordinaryPointsPerHour (produce 4 vs 18, chilled 6 vs 30, meal 8 vs 40)"
+        }
+      },
+      "basis": "RC2 values (storageGrid 8x6, limit 20000g, site_electric, 1 quantum/min) + perishable quality values",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "restaurant(context.restaurant)"
+        ],
+        "newRowId": "P0-SRC-powered-storage.refrigerator",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": [
+        "massG is null in RC2 (1 of 3 null leaves); a fixed installed asset has no portable mass, but the null is NOT closed here."
+      ]
+    },
+    {
+      "item_variant": "water-container.tank",
+      "group": "extension19",
+      "actualEffect": {
+        "fixedStorage": {
+          "capacityMl": 20000,
+          "bodyMassG": 1200,
+          "fullMassG": 21200,
+          "nominalContentsMl": 0,
+          "portable": false,
+          "footprintCells": [
+            4,
+            4
+          ],
+          "rates": {
+            "transferMlPerMinute": 100
+          },
+          "effect": "fixed water_A storage; transfer only, no direct drinking effect beyond the water itself (3.6 internal W per mL)"
+        }
+      },
+      "basis": "RC2 values (20000ml, body 1200g, full 21200g, transfer 100ml/min)",
+      "assumption": false,
+      "acquisition": {
+        "rc3Rows": [],
+        "facilityProfiles": [
+          "home",
+          "outdoor-retail"
+        ],
+        "newRowId": "P0-SRC-water-container.tank",
+        "rowStatus": "H authored hypothesis"
+      },
+      "notes": [
+        "actualStoragePlacement is null in RC2 (1 of 3 null leaves); placement is NOT closed here."
+      ]
+    }
+  ],
+  "remaining": [
+    "Static-file note 2026-12-11 (coordinator): the RC2 static package file current-selected-static-design-package-v0.1-2026-12-08.json was restored to its 2026-12-08 parent-commit bytes to preserve the integrity audit's selected-baseline guard (the audit requires that file byte-identical; it has no extension mechanism). This overlay file is the authoritative P0 record for the 36 RC2 effects and the P0 approval decision; the static file's approved:false/spawnEnabled:false flags for the 36 remain as-is pending formal ledger binding (same status as the NPC and place-binding overlays).",
+    "storage-box.box contentsRef null, powered-storage.refrigerator massG null, water-container.tank actualStoragePlacement null (RC2's 3 null leaves) — still open.",
+    "149 non-RC2 canonical variants still have null effects and approved:false/spawnEnabled:false.",
+    "20 of 24 p2 actualEffect keys (non-RC2 consumables/materials) still null.",
+    "Acquisition quantities/finite lots for the 19 extension items are not yet authored (facility roles only).",
+    "Prototype engine has no worn-ensemble thermal rule; ensemble membership is defined but its T effect is only the FI one-step rule, not simulated in the prototype.",
+    "docs/291:654 '모든 활성 false/null' describes the 2026-12-08 RC2 package state and is now superseded for the 36 by this P0 decision; the 2026-12-08 history text itself was not rewritten.",
+    "2026-12-11 P0 finishing: 6 float W_display/N_display fields (7.2/12.6/9.8/3.92/11.2/10.8) removed from this file and from the static package copy — the storage contract canonical JSON subset forbids floats, and display is exactly derivable as internal/60 (docs/10 §3.1). Internal integer values unchanged; the p2 draft keeps its own float display fields (not storage-digested)."
+  ]
+}

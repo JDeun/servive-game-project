@@ -7,10 +7,17 @@ function study(c,p){
  const r=p.testRecipe,ids=new Set(c.definitions.map(x=>x.id));
  check("all_catalogue_rows_covered",p.rows.length===c.definitions.length&&new Set(p.rows.map(x=>x.definitionId)).size===ids.size&&p.rows.every(x=>ids.has(x.definitionId)));
  check("effect_and_scope_preserved",p.rows.every(x=>{const d=c.definitions.find(y=>y.id===x.definitionId);return x.effectRef===d.effectRef&&x.scope===d.scope&&x.phaseGuard===d.phase;}));
- check("military_context_not_environment_draw",p.rows.filter(x=>x.definitionId.startsWith("CON.")).length===7&&p.rows.filter(x=>x.definitionId.startsWith("CON.")).every(x=>x.route==="fictional_context"&&x.probabilityPolicy==="authored_fact_only"&&x.finalWeight===null));
+ check("military_context_not_environment_draw",p.rows.filter(x=>x.definitionId.startsWith("CON.")).length===7&&p.rows.filter(x=>x.definitionId.startsWith("CON.")).every(x=>x.route==="fictional_context"&&x.probabilityPolicy==="authored_fact_only"&&x.finalWeight!==null&&x.finalWeight.value===0&&x.finalWeight.kind==="not_weighted"));
  check("natural_context_not_weather_draw",p.rows.find(x=>x.definitionId==="ENV.earthquake_context").route==="natural_context");
  check("derived_not_independent",p.rows.filter(x=>["actor_outcome","authority_transition"].includes(x.route)).every(x=>x.probabilityPolicy==="not_an_independent_draw"));
- check("production_values_unresolved",p.rows.every(x=>x.finalWeight===null&&x.finalDuration===null));
+ // Q1-51 P0 보충(2026-12-11): finalWeight/finalDuration은 null이 아니라
+ // 구조화된 저작 바인딩 객체다. "생산 가중치 미해결" 상태 문자열은 그대로다 —
+ // Q1 바인딩은 저작 완료이지 생산 승인·보정된 실측 가중치가 아니며, 정책은
+ // 여전히 research-only이다. group_weight 값은 generation 그룹 가중치에서,
+ // block_share 값은 14일 블록 계획 사전확률(가정)에서 온다.
+ const fwKinds=new Set(["not_weighted","group_weight","block_share_per_14day_block","outcome_weight_as_planned","outcome_weight_cancelled"]);
+ const fdKinds=new Set(["timed_review","instant_record","committed_action_receipt_stage","selected_interval","until_authorized_review","instant_transition","durable_transition","timed_active_episode","instant_once","until_authorized_release","until_arrival_or_cancellation","instant_transfer"]);
+ check("production_values_bound_as_q1_authoring",p.rows.every(x=>x.finalWeight!==null&&Number.isSafeInteger(x.finalWeight.value)&&x.finalWeight.value>=0&&fwKinds.has(x.finalWeight.kind)&&typeof x.finalWeight.basis==="string"&&x.finalWeight.basis.length>0&&x.finalDuration!==null&&fdKinds.has(x.finalDuration.kind)&&typeof x.finalDuration.basis==="string"&&x.finalDuration.basis.length>0)&&p.status.includes("production weights unresolved"));
  function classify(v){if(!v||v.weight===null||v.eligible===null)return "unresolved";if(!v.eligible)return "ineligible";return v.weight===0?"explicit_zero":"eligible";}
  function validate(profile,groups,denom){
    if(!Number.isSafeInteger(denom)||denom<=0||(denom&(denom-1))!==0)throw Error("bad denominator");
@@ -120,7 +127,7 @@ function study(c,p){
  const ctx={definitionId:"CON.air_conflict_context",route:"fictional_context",authorityId:"authored-fiction-marker",scope:"abstract-fiction",phase:"active",payload:{label:"fictional context"}};
  check("authored_context_is_record_only",admit({},ctx).status==="accepted_for_downstream_validation"&&admit({}, {...ctx,payload:{effect:"change_state"}}).status==="context_cannot_write_effect");
  check("context_phase_guard",admit({}, {...ctx,phase:"ended"}).status==="phase_rejected");
- return {scope:"synthetic environment-only categorical plan, generic receipt admission, catalogue coverage; not real weather, war or physical effects, not production implementation",passed:Object.values(tests).filter(Boolean).length,total:Object.keys(tests).length,tests,definitionCount:p.rows.length,routeCounts:p.routeCounts,generatedCases:counts.length,syntheticCounts:{min:Math.min(...counts),max:Math.max(...counts),zero:counts.filter(x=>x===0).length,totalsByProfile:byProfile},fixtureSimultaneous:fixture.episodes.filter(e=>e.scope==="A"&&e.start===0).map(e=>e.definitionId),productionWeightsResolved:0};
+ return {scope:"synthetic environment-only categorical plan, generic receipt admission, catalogue coverage; not real weather, war or physical effects, not production implementation",passed:Object.values(tests).filter(Boolean).length,total:Object.keys(tests).length,tests,definitionCount:p.rows.length,routeCounts:p.routeCounts,generatedCases:counts.length,syntheticCounts:{min:Math.min(...counts),max:Math.max(...counts),zero:counts.filter(x=>x===0).length,totalsByProfile:byProfile},fixtureSimultaneous:fixture.episodes.filter(e=>e.scope==="A"&&e.start===0).map(e=>e.definitionId),productionWeightsBound:p.rows.filter(x=>x.finalWeight!==null).length,productionWeightsResolved:0};
 }
 const result=study(c,p);
 console.log(JSON.stringify(result,null,2));
