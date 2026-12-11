@@ -493,7 +493,13 @@
       "failureOrObservationImpact": "원천·거래/소비·손실 처리 수정",
       "executionStatus": "not_run",
       "actualResult": null,
-      "executionEvidence": null
+      "executionEvidence": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+    "staticCheck": {
+      "dateKst": "2026-12-11",
+      "kind": "static_contract_data_crosscheck_only",
+      "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+      "result": "Resource channels are defined in design data (waterMl values in current-content-selection-overlay; kcal term in product contracts; battery item id in catalogue-action-coverage), but no conservation ledger execution exists: double pay/consume cannot be proven statically. This is NOT an execution verdict; executionStatus stays not_run."
+    }
     },
     {
       "id": "G07",
@@ -522,7 +528,13 @@
       "failureOrObservationImpact": "효과 원인·범위·만료 설계/구현 수정",
       "executionStatus": "not_run",
       "actualResult": null,
-      "executionEvidence": null
+      "executionEvidence": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+    "staticCheck": {
+      "dateKst": "2026-12-11",
+      "kind": "static_contract_data_crosscheck_only",
+      "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+      "result": "Static mismatch recorded, no execution verdict: plannedSetup says 28 selected definitions, but world-event-catalogue has 51 definitions and readiness gameBaseline.scopeCounts.selectedEvents is 51 (Q1 A 2026-12-11). All 51 definitions have occurrenceProbability, durationDistribution and maxOccurrences null (rateStatus authored_only / unresolved / not_independent_draw); draw weights live only in detailed-civilian-event-rules generation method text. executionStatus stays not_run."
+    }
     },
     {
       "id": "G09",
@@ -536,7 +548,13 @@
       "failureOrObservationImpact": "추첨/마스크 구현 수정; 확률 조정은 별도 판본",
       "executionStatus": "not_run",
       "actualResult": null,
-      "executionEvidence": null
+      "executionEvidence": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+    "staticCheck": {
+      "dateKst": "2026-12-11",
+      "kind": "static_contract_data_crosscheck_only",
+      "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+      "result": "Static cross-check only, no execution verdict: detailed-civilian-event-rules defines 8 civil-week slots, tier weights 60/30/10 and explicit no-occurrence semantics (none/masked/null/suppressed). Per-definition numeric probabilities are absent (see G08). executionStatus stays not_run."
+    }
     },
     {
       "id": "G10",
@@ -706,7 +724,12 @@
       "failureOrObservationImpact": "입력 처리·확정 제어 수정",
       "executionStatus": "not_run",
       "actualResult": null,
-      "executionEvidence": null
+      "executionEvidence": null,
+    "staticCheck": {
+      "dateKst": "2026-12-11",
+      "kind": "static_readiness_defect",
+      "defect": "Prototype has no IME handling at all: grep over prototype/ and src/ finds 0 occurrences of composition, isComposing or pause, and no keydown/composition event listener exists (only click and input listeners in prototype/app.mjs). The prerequisite function for this case (Korean IME composition/confirm handling) does not exist in the prototype code. This is a statically confirmed readiness defect, not a failed execution; executionStatus stays not_run because native IME observation still requires a real Windows/macOS IME session."
+    }
     },
     {
       "id": "U03",
@@ -722,7 +745,12 @@
       "failureOrObservationImpact": "세계 정지 표시·초점·재개 연결 수정",
       "executionStatus": "not_run",
       "actualResult": null,
-      "executionEvidence": null
+      "executionEvidence": null,
+    "staticCheck": {
+      "dateKst": "2026-12-11",
+      "kind": "static_readiness_defect",
+      "defect": "Prototype has no pause/resume handling at all: grep over prototype/ and src/ finds 0 occurrences of pause, visibilitychange, blur/focus handling for pausing, and no explicit resume control exists (only time-based actions wait/rest in prototype/app.mjs). The prerequisite function for this case (explicit pause state and resume) does not exist in the prototype code. This is a statically confirmed readiness defect, not a failed execution; executionStatus stays not_run because moderated observation still requires a real session."
+    }
     },
     {
       "id": "U04",
