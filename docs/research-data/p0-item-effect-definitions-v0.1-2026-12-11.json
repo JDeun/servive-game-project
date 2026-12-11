@@ -4,7 +4,16 @@
   "date": "2026-12-11",
   "timezone": "Asia/Seoul",
   "basisCommit": "6dcbaeb",
-  "status": "p0_item_effects_defined_for_RC2_36_not_run_admission",
+  "status": "p0_item_effects_approved_2026-12-11_D2-A_for_RC2_36_not_run_admission",
+  "approval": {
+    "decision": "D2-A",
+    "decisionDateKst": "2026-12-11",
+    "decisionBy": "user (widget selection D2=A)",
+    "approved": true,
+    "boundTo": "RC2 36 configurations: p2-item-functional-profile-draft-v0.1-2026-12-03.json (profiles) and current-selected-static-design-package-v0.1-2026-12-08.json (configurations). Binding recorded in this overlay and in docs/03-decisions-and-open-questions.md decision D2-A; the 2026-12-08 static package file itself is byte-unchanged (its integrity-audit guard requires byte-identity; see remaining note). This overlay file is the authoritative P0 record for the 36 RC2 effects.",
+    "scopeNote": "Approval covers the 36 RC2 effect definitions only. It is NOT run admission, NOT production authorization, NOT a release-scope change. The other 149 canonical variants, the 10 heldConfigurations (including aid-kit.basic), and all top-level flags of the RC2 package (approved:false, executionAllowed:false, U21:true) are UNCHANGED.",
+    "assumptionsRemainAssumptions": "The 7 assumption:true effect entries (ready-food.can/pouch/retort/snack, perishable-food.produce/chilled, prepared-food.meal - legacy N_internal by the 1.68 derivation rule) remain 가정 and require later verification; they are approved as assumptions, not as established facts. The 19 P0-SRC-* acquisition rows also remain H authored hypotheses (facility roles only, no invented stock quantities)."
+  },
   "scope": "First-release (WAR-KR-01) RC2 36 configurations only: basic 16 + preparation 1 + extension 19. The canonical 185 item_variants are NOT all covered; the other 149 keep approved:false / spawnEnabled:false and their null effects.",
   "editionCounts": {
     "canonical_item_variant": 185,
@@ -1203,7 +1212,7 @@
     }
   ],
   "remaining": [
-    "Static-file note 2026-12-11 (coordinator): the RC2 static package file current-selected-static-design-package-v0.1-2026-12-08.json was restored to its 2026-12-08 parent-commit bytes to preserve the integrity audit's selected-baseline guard (the audit requires that file byte-identical; it has no extension mechanism). This overlay file is the authoritative P0 record for the 36 RC2 effects and the P0 approval decision; the static file's approved:false/spawnEnabled:false flags for the 36 remain as-is pending formal ledger binding (same status as the NPC and place-binding overlays).",
+    "Static-file note 2026-12-11 (coordinator): the RC2 static package file current-selected-static-design-package-v0.1-2026-12-08.json was restored to its 2026-12-08 parent-commit bytes to preserve the integrity audit's selected-baseline guard (the audit requires that file byte-identical; it has no extension mechanism). This overlay file is the authoritative P0 record for the 36 RC2 effects and the P0 approval decision; the static file's approved:false/spawnEnabled:false flags for the 36 remain as-is by design: the static package file is byte-identical by the integrity audit's guard and is NOT edited. Formal ledger binding is now recorded by decision D2-A (2026-12-11) in this overlay (approval) and in docs/03-decisions-and-open-questions.md; this overlay is the authoritative P0 record.",
     "storage-box.box contentsRef null, powered-storage.refrigerator massG null, water-container.tank actualStoragePlacement null (RC2's 3 null leaves) — still open.",
     "149 non-RC2 canonical variants still have null effects and approved:false/spawnEnabled:false.",
     "20 of 24 p2 actualEffect keys (non-RC2 consumables/materials) still null.",
