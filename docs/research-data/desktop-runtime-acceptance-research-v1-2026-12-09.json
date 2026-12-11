@@ -485,7 +485,13 @@
         "DRS09"
       ],
       "currentOwner": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json#/admission",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: storage admission verifyConfiguration (foreign_keys 1, journal_mode delete, synchronous 3, secure_delete 1, trusted_schema 0) compared with the Electron 45.6.1 probe run of 2026-12-11, which verified delete journal, EXTRA synchronous and foreign_keys enabled; secure_delete and trusted_schema were NOT probed, so those two values remain contract text only."
+      }
     },
     {
       "id": "DRA08",
@@ -505,7 +511,13 @@
         "DRS09"
       ],
       "currentOwner": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json#/recoveryAndBackups/criticalAckBarrier",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: criticalAckBarrier is defined in the storage contract (DB receipt, then append+sync/readback log, then DB-anchor transaction before success ack; no effect replay on uncertainty), but the runtime contract failureAndRecovery does not mention it by name. No interruption run exists."
+      }
     },
     {
       "id": "DRA09",
@@ -599,7 +611,13 @@
         "DRS10"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/packaging/windows",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: packaging.windows MSIX fields exist, but Identity.Name and Identity.Publisher are placeholders ('required real Store Package/Identity/Name' / 'required real Store Package/Identity/Publisher') with no real Store identity, and Application.Id is still 'ServiveGame' (pre-rename spelling) while bundleId is app.survive.game. No install/update run exists. [정정 2026-12-11: Application.Id는 이후 'SurviveGame'으로 수정됨.]"
+      }
     },
     {
       "id": "DRA14",
@@ -617,7 +635,13 @@
         "DRS11"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/storagePaths/windowsMsix",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: storagePaths.windowsMsix states Repair/Reset and uninstall data semantics in contract text only; no Repair or Reset run exists."
+      }
     },
     {
       "id": "DRA15",
@@ -635,7 +659,13 @@
         "DRS11"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/storagePaths",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: storagePaths.windowsMsix states no guaranteed uninstall retention and no cross-profile sharing in contract text only; no removal/reinstall run exists."
+      }
     },
     {
       "id": "DRA16",
@@ -653,7 +683,12 @@
         "DRS13"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/packaging/macos",
-      "status": "not_run"
+      "status": "blocked",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "blocked_missing_prerequisite",
+        "reason": "Blocked by absence of known prerequisites, not by an unattempted run: docs/303-desktop-runtime-acceptance-research.md §5 records that there is no paid Developer ID membership (zero upfront spend), and no actual Developer ID certificate, notarization ticket or stapled file exists. The case prerequisites (real Developer ID credential and final stapled DMG/app) cannot be met. Resolution requires acquiring the paid membership/certificate (adversarial review D7), not merely scheduling the run."
+      }
     },
     {
       "id": "DRA17",
@@ -671,7 +706,12 @@
         "DRS13"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/packaging/downgradePolicy",
-      "status": "not_run"
+      "status": "blocked",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "blocked_missing_prerequisite",
+        "reason": "Blocked by absence of known prerequisites, not by an unattempted run: DRA17 requires the signed/notarized app and stable data root produced under DRA16's prerequisites, and docs/303-desktop-runtime-acceptance-research.md §5 records that there is no paid Developer ID membership, certificate or notarization file. The compatible/incompatible replacement apps cannot be produced or signed. Resolution requires the same paid membership/certificate as DRA16 (adversarial review D7)."
+      }
     },
     {
       "id": "DRA18",
@@ -744,7 +784,13 @@
         "DRS05"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/performanceAcceptance",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: performanceAcceptance thresholds are listed (RSS idle 512 MiB, peak 1 GiB, durable receipt p95 150 ms, long turn p95 2000 ms, cold start p95 5000 ms, map pan/zoom 30 fps, soft decoded cache 32 MiB, hard 64 MiB) with status 'selected measurable acceptance targets; no device benchmark performed'; 8 GiB is a target test configuration, not a validated minimum."
+      }
     },
     {
       "id": "DRA22",
@@ -782,7 +828,13 @@
         "DRS05"
       ],
       "currentOwner": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json#/security",
-      "status": "not_run"
+      "status": "not_run",
+      "staticCheck": {
+        "dateKst": "2026-12-11",
+        "kind": "static_contract_data_crosscheck_only",
+        "resultFile": "docs/research-data/adversarial-static-crosscheck-2026-12-11.json",
+        "result": "Static cross-check only, no execution verdict: ipc protocol sg-ipc-1 with 3 channels and 20 method mappings; security webPreferences sandbox/contextIsolation true, nodeIntegration false; fuses RunAsNode false, OnlyLoadAppFromAsar true. No negative-input fixture run exists, so allowlist enforcement is contract text only."
+      }
     },
     {
       "id": "DRA24",

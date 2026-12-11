@@ -1,0 +1,259 @@
+{
+  "schema": "adversarial-static-crosscheck/1",
+  "dateKst": "2026-12-11",
+  "basisCommit": "d56f1c0",
+  "scope": "Static contract/data cross-check only. No product execution, no OS run, no acceptance verdict. matchesExpectation null = observed without a pass/fail claim; false = static mismatch or unprobed contract text, not a failed execution.",
+  "cases": [
+    "G06",
+    "G08",
+    "G09",
+    "DRA07",
+    "DRA08",
+    "DRA13",
+    "DRA14",
+    "DRA15",
+    "DRA21",
+    "DRA23"
+  ],
+  "probeRef": "experiments/product-runtime-compatibility-probe-electron-2026-12-11.json",
+  "sources": {
+    "gameplay": "docs/research-data/gameplay-and-ux-validation-research-v1-2026-12-09.json",
+    "desktop": "docs/research-data/desktop-runtime-acceptance-research-v1-2026-12-09.json",
+    "runtimeContract": "docs/research-data/product-runtime-and-packaging-contract-v1-2026-12-08.json",
+    "storageContract": "docs/research-data/product-storage-and-recovery-contract-v1-2026-12-08.json",
+    "readinessLedger": "docs/research-data/product-design-readiness-review-v1-2026-12-09.json",
+    "eventCatalogue": "docs/research-data/world-event-catalogue-v0.1-2026-12-03.json",
+    "detailedEventRules": "docs/research-data/detailed-civilian-event-rules-v0.1-2026-12-08.json",
+    "contentOverlay": "docs/research-data/current-content-selection-overlay-v0.1-2026-12-08.json"
+  },
+  "findings": [
+    {
+      "caseId": "G06",
+      "id": "water_channel_defined",
+      "observed": "current-content-selection-overlay has 6 \"waterMl\" value entries (mL unit)",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G06",
+      "id": "kcal_mentioned_in_contracts",
+      "observed": "\"kcal\" appears in product-command-and-view-contract-v1-2026-12-08.json, product-storage-and-recovery-contract-v1-2026-12-08.json (term present; no single canonical kcal ledger field asserted)",
+      "matchesExpectation": null
+    },
+    {
+      "caseId": "G06",
+      "id": "battery_item_defined",
+      "observed": "\"battery\" item id exists in catalogue-action-coverage (familyId battery); no battery-q conservation ledger found in first-integration-resource file",
+      "matchesExpectation": null
+    },
+    {
+      "caseId": "G06",
+      "id": "conservation_not_executable_statically",
+      "observed": "No product run exists; conservation (no double pay/consume) cannot be proven by static presence of channel definitions. tests/core-boundaries.mjs covers same-type invariants (death priority, hidden stock) but not resource conservation.",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "G08",
+      "id": "catalogue_definition_count",
+      "observed": "world-event-catalogue definitions = 51",
+      "matchesExpectation": null
+    },
+    {
+      "caseId": "G08",
+      "id": "plan_text_vs_ledger_count",
+      "observed": "G08 plannedSetup says \"선정 28개 정의\" but catalogue has 51 definitions and readiness gameBaseline.scopeCounts.selectedEvents = 51 (Q1 A 2026-12-11: 51 of 51). Plan text is stale relative to the ledger.",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "G08",
+      "id": "field_id_present",
+      "observed": "51/51 definitions carry non-null id",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G08",
+      "id": "field_label_present",
+      "observed": "51/51 definitions carry non-null label",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G08",
+      "id": "field_effectRef_present",
+      "observed": "51/51 definitions carry non-null effectRef",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G08",
+      "id": "field_repeatPolicy_present",
+      "observed": "51/51 definitions carry non-null repeatPolicy",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G08",
+      "id": "field_occurrenceProbability_null",
+      "observed": "51/51 definitions have null occurrenceProbability (rateStatus: authored_only, unresolved, not_independent_draw)",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "G08",
+      "id": "field_durationDistribution_null",
+      "observed": "51/51 definitions have null durationDistribution (rateStatus: authored_only, unresolved, not_independent_draw)",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "G08",
+      "id": "field_maxOccurrences_null",
+      "observed": "51/51 definitions have null maxOccurrences (rateStatus: authored_only, unresolved, not_independent_draw)",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "G08",
+      "id": "detailed_rules_retain_51",
+      "observed": "detailed-civilian-event-rules boundaries state \"Existing 51 IDs and effects/grades retained\"",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G09",
+      "id": "slots_defined",
+      "observed": "8 civil-week slots (civil-week.0..7, 0-56 days) with selection/apply boundary minutes",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G09",
+      "id": "tier_weights",
+      "observed": "tierDefs weights [60,30,10] (60/30/10); missing tier recipe mass moves to no-event",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G09",
+      "id": "no_occurrence_semantics",
+      "observed": "noOccurrenceSemantics present: \"none=explicit no occurrence, masked=ineligible, null=missing required design/admission, suppressed=active/revision; distinct receipts; no mass redistribution to other candidates, no UI reroll.\"",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G09",
+      "id": "groups_defined",
+      "observed": "2 selection groups",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "G09",
+      "id": "probability_not_authored_in_catalogue",
+      "observed": "All 51 catalogue definitions have occurrenceProbability null; draw weights live only in detailed generation method text, not in per-definition numeric fields",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA07",
+      "id": "contract_verify_configuration",
+      "observed": "{\"foreign_keys\":1,\"journal_mode\":\"delete\",\"synchronous\":3,\"secure_delete\":1,\"trusted_schema\":0}",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA07",
+      "id": "probe_matches_journal_synchronous_fk",
+      "observed": "Electron 45.6.1 probe (2026-12-11) verified journal_mode=delete, synchronous=3, foreign_keys=1; matches contract verifyConfiguration",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA07",
+      "id": "secure_delete_trusted_schema_not_probed",
+      "observed": "Contract requires secure_delete=1 and trusted_schema=0; the probe does not set or read either pragma, so those two values are contract text only, not probe-verified",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA07",
+      "id": "configuration_sql_present",
+      "observed": "6 configuration PRAGMA statements in storage admission",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA08",
+      "id": "critical_ack_barrier_defined",
+      "observed": "storage contract defines criticalAckBarrier (363 chars): DB receipt -> append+sync/readback log -> DB-anchor transaction before success ack; no effect replay on uncertainty",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA08",
+      "id": "runtime_contract_no_barrier_mention",
+      "observed": "product-runtime-and-packaging-contract failureAndRecovery does not mention criticalAckBarrier by name (0 occurrences); barrier lives only in the storage contract",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA13",
+      "id": "msix_fields_present",
+      "observed": "packaging.windows fields: Identity.Name/Publisher/ProcessorArchitecture/Version, TargetDeviceFamily, Application.Id/Executable/EntryPoint, Capabilities [\"runFullTrust\"]",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA13",
+      "id": "identity_name_publisher_placeholders",
+      "observed": "Identity.Name and Identity.Publisher are placeholders (\"required real Store Package/Identity/Name\", \"required real Store Package/Identity/Publisher\") — no real Store identity exists yet",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA13",
+      "id": "application_id_old_name",
+      "observed": "Application.Id is \"ServiveGame\" — still the pre-rename spelling, while bundleId is app.survive.game and Application.Executable is \"app\\survive-game.exe\" [정정 2026-12-11: Application.Id는 이후 'SurviveGame'으로 수정됨.]",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA14",
+      "id": "repair_reset_semantics_in_contract",
+      "observed": "storagePaths.windowsMsix states Repair preserves data semantics and uninstall may remove package data; no actual Repair/Reset run exists",
+      "matchesExpectation": null
+    },
+    {
+      "caseId": "DRA15",
+      "id": "uninstall_retention_not_guaranteed",
+      "observed": "storagePaths.windowsMsix: \"No cross-profile/other-app sharing or guaranteed uninstall retention\" — contract text only, no removal/reinstall run",
+      "matchesExpectation": null
+    },
+    {
+      "caseId": "DRA13",
+      "id": "macos_public_release_blocked",
+      "observed": "packaging.macos.publicReleaseStatus = \"BLOCKED_NO_APPLE_DEVELOPER_MEMBERSHIP_WITH_ZERO_ADDITIONAL_SPEND\"; unsignedPublicFallbackSelected = false",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA21",
+      "id": "thresholds_listed",
+      "observed": "performanceAcceptance.thresholds: {\"processTreeRssIdleBytes\":536870912,\"processTreeRssPeakBytes\":1073741824,\"durableReceiptP95Ms\":150,\"longTurnP95Ms\":2000,\"processColdStartP95Ms\":5000,\"mapPanZoomMinimumTargetFps\":30,\"activeTransitionSoftDecodedBytes\":33554432,\"hardLogicalDecodedCacheBytes\":67108864}",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA21",
+      "id": "no_device_benchmark",
+      "observed": "performanceAcceptance.status = \"selected measurable acceptance targets; no device benchmark performed\"; testHardwareTarget RAM 8589934592 bytes (8 GiB target config, not a validated minimum)",
+      "matchesExpectation": false
+    },
+    {
+      "caseId": "DRA23",
+      "id": "ipc_channels",
+      "observed": "ipc protocol sg-ipc-1, channels {\"request\":\"sg:v1:invoke\",\"event\":\"sg:v1:event\",\"ack\":\"sg:v1:event-ack\"}; methodMapping = 20 commands",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA23",
+      "id": "renderer_sandbox",
+      "observed": "security.webPreferences: sandbox=true, contextIsolation=true, nodeIntegration=false, webviewTag=false",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA23",
+      "id": "fuses",
+      "observed": "fuses: RunAsNode=false, OnlyLoadAppFromAsar=true, EnableEmbeddedAsarIntegrityValidation=true",
+      "matchesExpectation": true
+    },
+    {
+      "caseId": "DRA23",
+      "id": "no_negative_fixture_run",
+      "observed": "No negative-input fixture run exists; allowlist enforcement is contract text only, not an executed DRA23 run",
+      "matchesExpectation": false
+    }
+  ],
+  "counts": {
+    "total": 37,
+    "matches": 19,
+    "mismatchesOrUnprobed": 13,
+    "observedOnly": 5
+  }
+}
