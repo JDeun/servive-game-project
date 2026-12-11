@@ -4,7 +4,16 @@
   "dateKst": "2026-12-11",
   "timezone": "Asia/Seoul",
   "basisCommit": "6dcbaeb",
-  "status": "authored draft; not approved; not runtime; executionEnabled false",
+  "status": "approved 2026-12-11 (decision D2-A); bound to population ledger; not runtime; executionEnabled false",
+  "approval": {
+    "decision": "D2-A",
+    "decisionDateKst": "2026-12-11",
+    "decisionBy": "user (widget selection D2=A)",
+    "approved": true,
+    "boundTo": "docs/research-data/local-population-npc-lifecycle-rules-v0.1-2026-12-08.json (population ledger, N01-N08 actors; binding recorded in this overlay and in docs/03-decisions-and-open-questions.md decision D2-A; the ledger file itself is byte-unchanged)",
+    "scopeNote": "Approval covers this overlay's authored values only (dialogue 34, initial jobs 8, initial proposals 8, initial requests 9, directed relation seeds 18, daily schedules 6 slots/day, B1.1-B4.4 template decision). It is NOT run admission, NOT runtime implementation, NOT population approval (ledger approved/executionAllowed flags untouched).",
+    "assumptionsRemainAssumptions": "All 18 directed relation seeds remain 가정 (assumption) and require later verification; they are approved as assumptions, not as established facts. The 0-100 acute/distress scale bounds also remain 가정. See numberRules.relationSeedsAreAssumptions."
+  },
   "kind": "NPC authoring overlay: dialogue samples, initial jobs/proposals/requests, directed relation seeds, and daily schedule tables for N01-N08; template decision and minimum differentiators for B1.1-B4.4",
   "scope": "First release WAR-KR-01, 56 days / 4 seasons. Player P (actor.P, 정민재) plus 8 individually authored NPCs (N01-N08) plus 16 template NPCs (B1.1-B4.4).",
   "sourcePins": {
@@ -18,7 +27,7 @@
   },
   "doesNotChange": [
     "The 2026-12-08 population ledger is untouched: its approved / executionAllowed / developmentAuthorized / releaseAuthorized / U21 flags, its roster actualName/actualPlaceId/actualBodyFit/actualServiceDelegation nulls, and its actors' initialJob/initialProposal/initialRequests/initialRelations fields are NOT edited by this file.",
-    "This overlay does not bind roster actuals, does not approve the population, does not create runtime instances, and does not authorize execution. Binding the values below into the ledger and flipping any approval flag is a separate decision.",
+    "This overlay does not itself rewrite the ledger file, does not approve the population, does not create runtime instances, and does not authorize execution. Decision D2-A (2026-12-11) approves this overlay and records its binding to the ledger (see approval.boundTo); the physical copying of values into the ledger file and any flip of a ledger approval flag remain separate work, and the 2026-12-08 ledger file is byte-unchanged.",
     "No new stock, item, place, event, or service is created. Items named in jobs/requests/dialogue are the already-defined 500mL water bottle, 280g dry ration pack, and battery cell references from the stock ledger.",
     "No 2026-12-08/09 historical record is edited."
   ],
@@ -495,7 +504,7 @@
     ]
   },
   "remaining": [
-    "Bind this overlay into the ledger (actors' initialJob/initialProposal/initialRequests, directed relation seeds into whatever relation store is chosen, roster actuals) — separate decision, not done here.",
+    "Bind this overlay into the ledger — APPROVED and RECORDED by decision D2-A (2026-12-11): binding is recorded in this file (approval) and in docs/03-decisions-and-open-questions.md. The physical copying of initialJob/initialProposal/initialRequests, directed relation seeds into the chosen relation store, and roster actuals into the ledger file is still open work; the ledger file itself is untouched.",
     "Approve the population (approved/executionAllowed) — separate decision, not done here.",
     "Runtime implementation of schedules, jobs, proposals, and relation seeds — not done here.",
     "Event casting for NPCs, knowledge rows for B 16, and service distribution beyond N03/N04/N05 remain open per the coverage review §4 (c) items 3, 6, 7.",

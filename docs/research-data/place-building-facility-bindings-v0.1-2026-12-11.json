@@ -3,12 +3,20 @@
  "id": "PLACE-BUILDING-FACILITY-BINDINGS-2026-12-11",
  "dateKst": "2026-12-11",
  "basisCommit": "6dcbaeb",
- "status": "authored_binding_overlay_draft_not_approved",
- "approved": false,
+ "status": "approved_binding_overlay_2026-12-11_D2-A",
+ "approved": true,
  "enabled": false,
  "executionAllowed": false,
  "runtimeImplemented": false,
  "actualRuntimeInstancesCreated": 0,
+ "approval": {
+  "decision": "D2-A",
+  "decisionDateKst": "2026-12-11",
+  "decisionBy": "user (widget selection D2=A)",
+  "boundTo": "docs/research-data/local-population-npc-lifecycle-rules-v0.1-2026-12-08.json finalAuthoringBindings.places (13 places; binding recorded in this overlay and in docs/03-decisions-and-open-questions.md decision D2-A; the ledger file itself is byte-unchanged)",
+  "scopeNote": "Approval covers this overlay's authored bindings only (facility 55 types accounted: 22 bound in 33 instances, 32 background, 1 reference; 18 site services for 9 residences). It is NOT run admission, NOT runtime implementation (runtimeImplemented false, actualRuntimeInstancesCreated 0), and does NOT flip any 2026-12-08/09 ledger or history flag.",
+  "assumptionsRemainAssumptions": "All 가정 values in this file remain assumptions and require later verification: interiorBand derivation rule, damage levels/kinds, risk bands, background dispositions (32 types), ground wetness/snow/ice/mud assignments, and authored building forms. They are approved as assumptions (epistemic H), not as established facts."
+ },
  "U21": true,
  "epistemic": "H",
  "scope": "13개 장소의 건물 형태·시설 인스턴스·구역(L1)·차별화된 초기 상태(대피소·인프라·지면)·전쟁 영향·주거 9곳의 사이트 재고·서비스·의료(M) 기능 바인딩. 저작 오버레이이며 기존 장부의 값을 직접 고치지 않음.",
@@ -59,7 +67,7 @@
   }
  ],
  "method": "기존 장부 파일은 일절 수정하지 않음. 이 파일은 placeRef를 키로 하는 저작 오버레이이며, initialState.supersedes가 가리키는 FAB 필드의 값을 갈아끼운다. 시설 인스턴스는 카탈로그 ID를 그대로 쓰고, 수치는 기존 장부의 값(재고 수량·용량·휴식 자리 수·서비스 창구)에서만 파생하거나 가정으로 명시한다. 새 몸체·새 NPC·새 서비스를 만들지 않음. 단, 주거 9곳의 사이트 서비스 18건(svc.<X>.rest/storage)은 기존 휴식 자리·보관 레이아웃을 바인딩하는 새 바인딩 ID이며 런타임 서비스가 아니다.",
- "priorContentPolicy": "기존 장부의 approved/developmentAuthorized/releaseAuthorized/U21 플래그와 2026-12-08/09 역사 기록을 수정하지 않음. 본 파일의 플래그는 본 파일에만 적용되며 전부 미승인·미실행 상태다.",
+ "priorContentPolicy": "기존 장부의 approved/developmentAuthorized/releaseAuthorized/U21 플래그와 2026-12-08/09 역사 기록을 수정하지 않음. 본 파일의 플래그는 본 파일에만 적용되며, D2-A(2026-12-11)로 승인됐으나 미실행 상태다(approved true, executionAllowed/runtimeImplemented false).",
  "vocabulary": {
   "infrastructureStates": {
    "operating": "해당 서비스가 회차 시작 시점에 가동 중. SVC 중단 사건의 적용 대상이 될 수 있음.",
@@ -2425,11 +2433,11 @@
   ]
  },
  "remaining": [
-  "승인: 본 파일은 미승인 초안. approved/executionAllowed/runtimeImplemented 전부 false. 승인 주체·조건은 별도 결정 필요.",
+  "승인: D2-A(2026-12-11, 사용자 위젯 선택)로 승인됨. approved true. executionAllowed/runtimeImplemented는 여전히 false이며 런타임 구현·실행 승인은 별도 결정이다.",
   "이벤트 바인딩: 51개 사건의 actualTarget은 본 과제 범위 밖이라 건드리지 않음. 다만 SVC 5종(전력·급수·난방·위생·의료)의 적용 대상이 본 파일로 생겼음(가동 중인 인프라·G 의원).",
   "NPC 바인딩: local-population 파일 미수정. N03/N04/N05의 초기 위치-거처 불일치는 해소하지 않음.",
   "G 출입 창구([0,1440])와 G 서비스 창구([540,1020]) 불일치, Z 출입 정의의 장부 간 차이(보고서 §3 #6·#7)는 문서 정합성 문제라 본 파일에서 바꾸지 않음. 마무리 단계에서 정본 지정 필요.",
   "날씨·야간 이동 계수, 경로별 위험도는 본 과제 범위 밖.",
-  "본 파일의 가정 값(interiorBand 파생 규칙·손상 수준·위험도·배경 처분)은 H(가정)이며 실측·실증이 아님."
+  "본 파일의 가정 값(interiorBand 파생 규칙·손상 수준·위험도·배경 처분)은 H(가정)이며 실측·실증이 아님. D2-A 승인 뒤에도 승인된 가정으로 남으며, 이후 검증이 필요하다."
  ]
 }
