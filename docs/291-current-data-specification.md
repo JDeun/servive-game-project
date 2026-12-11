@@ -501,6 +501,8 @@ scale·단위의 정수 exact 계산과 3축 초기값 참조를 보존한다. p
 
 stable ID는 최초 개인 성공의 준비 구매 자격 또는 profile+worldPresetId이며 runId/seed/지역/규칙판본과 별도. 승인 규칙/지원 여부/미확정·기존 지급을 구분. 동일 terminal ref와 semantic claim의 멱등 기록·접근 제한 및 실제 durable 저장/손상 검수는 별도. 기존 `first_personal_survival_preparation_reusable_bottle`와 정확 750mL 구성, 준비4P/2P 가격/유한 원천 후보를 유지한다. 실제 지급이나 15 무한 프리셋 활성화 없음. U179 16 clause 원본과 #17/14 승인 게이트 유지. 저장 기술/보존/삭제·실제 개인 결과/보상/자격의 API 및 제품 인수는 미완.
 
+종료 표시 문자열의 데이터 경계는 본 §5.15를 따르며, 문자열 값 자체는 300 §29.2.1 초안에 있다(초안, 미승인). 세계관 자격의 stable grant ID·판본·원천 runId 기록은 290 §23.3의 멱등 이행 계약을 따른다.
+
 ## 6. 행동·상태·결과·UI 연계
 
 정적 구성 → 승인된 ActionDefinition/과제 binding → RunBinding·유한 InitialManifest → 실제 AssetInstance/Lot/PlaceZoneServiceState/Actor → 개인이 알고 있는 후보 → 권위 검수/Job·효과 → RequestReceipt/CommitJournal → Knowledge/actorView/UI. 한 상태를 여러 정본으로 두지 않는다.

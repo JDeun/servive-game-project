@@ -19,11 +19,11 @@ import u234_operation_binding as water
 
 BASIS = "d1ba53371033d40b322c76ef3191c4450941d563"
 PINS = [
-    ("u231", "docs/research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json", "fa4a1bde2a4657bbd990b93cee669d8cd6471d2f"),
-    ("u233", "docs/research-data/u233-minimum-condition-and-access-contract-v0.1-2026-12-04.json", "01b72670d9fbdc53df579ba01b3a67e4a373f96e"),
-    ("u233_code", "experiments/u233_condition_access.py", "505b93c725cafc7f8767f6640a7ace4a93bda69c"),
-    ("u234", "docs/research-data/u234-minimum-operation-binding-v0.1-2026-12-04.json", "2afe9939f4ec50eb10a4c6cd8b7de60e320e6604"),
-    ("u234_code", "experiments/u234_operation_binding.py", "185619459393c5e1b9fd085c762ff07e5b5ae0a8"),
+    ("u231", "docs/research-data/u231-first-catalogue-configuration-selection-v0.1-2026-12-04.json", "3eff9a483c6c0ce07377801d242f80b0e44b7139"),
+    ("u233", "docs/research-data/u233-minimum-condition-and-access-contract-v0.1-2026-12-04.json", "3658bb704ddb03e74872df125d042c5c9314b197"),
+    ("u233_code", "experiments/u233_condition_access.py", "380fcab3a9ce8b76c087bb94ff3a8c3279924aeb"),
+    ("u234", "docs/research-data/u234-minimum-operation-binding-v0.1-2026-12-04.json", "1d3be2212442f95e8f340ab0954dad091def7b45"),
+    ("u234_code", "experiments/u234_operation_binding.py", "b701349a0094c4f7ce75ca2a9cb085ac2114f8ad"),
     ("stages", "docs/research-data/p2-selected-task-stage-contracts-draft-v0.1-2026-12-04.json", "71024654820e773dee1ca3a71f60b2d36bb554bc"),
     ("world", "docs/research-data/canonical-world-interface-contract-v0.1-2026-12-02.json", "b9bef684a7db906fa608d12571d5a4ae4d040837"),
     ("nested", "docs/109-nested-asset-content-and-attachment-action-study.md", "b8258a845773968952f5d4a8b4d5ef0d2be689ec"),

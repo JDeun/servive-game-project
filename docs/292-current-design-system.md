@@ -1019,7 +1019,7 @@ raw 이미지 후보 수, 실제 독립 원본, 편집 프로젝트, symbol, exp
 | **래스터 합계** | **92** | 서로 다른 배치 위치를 새 파일 수로 세지 않음 |
 | 음향 역할 | 11 | 음악 3구간·환경 loop 2·UI cue 6(정본 §19.2.1). 음소거와 텍스트 대안 유지 |
 
-HP/H1~H4/Z1~Z4는 주거 장면 원본을 공유하고 C는 상점, G는 공공 지원, R은 공동 휴식, W는 창고, 이동 경로는 야외에 연결한다. 각 장소 이름·알려진 상태·진행/사건 표시는 데이터로 구별한다. 실제 OSM 건물의 외관·실내·주민 사진을 확보한 것처럼 묘사하지 않는다. **결속 D2-A (2026-12-11):** 장소·건물·시설 바인딩 오버레이([PLACE-BUILDING-FACILITY-BINDINGS-2026-12-11](research-data/place-building-facility-bindings-v0.1-2026-12-11.json))가 승인돼 인구 장부의 finalAuthoringBindings.places 13곳에 결속됐다([03 결정 D2-A](03-decisions-and-open-questions.md)). 장소 장면(VIS-01/02)의 상태 변형(손상·젖음·정전 등)은 이 오버레이의 승인된 초기 상태를 따르며, 배경 32종·손상 수준·위험도는 승인된 가정으로 남아 이후 검증이 필요하다.
+HP/H1~H4/Z1~Z4는 주거 장면 원본을 공유하고 C는 상점, G는 공공 지원, R은 공동 휴식, W는 창고, 이동 경로는 야외에 연결한다. 각 장소 이름·알려진 상태·진행/사건 표시는 데이터로 구별한다. 실제 OSM 건물의 외관·실내·주민 사진을 확보한 것처럼 묘사하지 않는다. **결속 D2-A (2026-12-11):** 장소·건물·시설 바인딩 오버레이([PLACE-BUILDING-FACILITY-BINDINGS-2026-12-11](research-data/place-building-facility-bindings-v0.1-2026-12-11.json))가 승인돼 인구 장부의 finalAuthoringBindings.places 13곳에 결속됐다([03 결정 D2-A](03-decisions-and-open-questions.md)). 장소 장면(VIS-01/02)의 상태 변형(손상·젖음·정전 등)은 이 오버레이의 승인된 초기 상태를 따르며, 배경 32종·손상 수준·위험도는 승인된 가정으로 남아 이후 검증이 필요하다. **물리 이관 E1-A (2026-12-11):** 장소 초기 상태·건물 형태·구역·시설 인스턴스·사이트 서비스가 인구 장부의 `finalAuthoringBindings.places` 13곳에 이관됐다(가정 표시 유지).
 
 19개 확장 구성은 exact key→family→assetRef가 모두 결속된다. 물 크기는 기존 water-pack, 가방은 daypack, 외투는 rain-outer, 용기는 reusable-bottle과 호환되는 공통 그림을 사용하고 다른 family 8개만 추가한다. 색만으로 정체/양/위험을 구별하지 않는다. 부상·익명·정보 불확실·전원/수신 상태는 기존 텍스트와 아이콘 계약을 함께 사용한다.
 
