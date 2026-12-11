@@ -92,6 +92,8 @@ NPC: 공통 정책/템플릿 및 개인 목적·가치·관계·현재 능력/�
 
 LLM: 플레이어↔단일 유효 접촉에 선택적 자유 입력. 기본 규칙/작성 선택지로 완결. B(의도·슬롯→동일 NPC 정책/권위→작성 응답) 우선, C/D의 표현/적격 반응 제안은 후속. 20 의도/6 행동 계열/24 응답 역할, 95 작성 자료와 첫 12 고유 입력 rubric은 모델 성능이 아니다. llama.cpp+Qwen3-1.7B Q8_0/4B 비교는 추천 연구 조건, 실제 파일 hash/runtime/장비/토큰/실행 미확정. 오류/지연/낡은 응답과 실제 확정 효과 분리. 자연어 원문이나 모델 출력에 직접 실행·세계 쓰기 권한 없음. [279](279-r10-llm-dialogue-handoff-and-ui-contract.md), [284](284-r10-dialogue-intent-action-response-mapping.md), [286](286-r10-dialogue-b-adapter-and-validation-study.md), [287](287-r10-dialogue-b-semantic-rubric-and-first-runtime-study.md).
 
+> **직접 대화 B 모델·배포 추천 (2026-12-11 조사 제안, 미승인).** 1차: **llama.cpp v1.1.x + Qwen3-1.7B Q8_0(non-thinking 고정)**, 게임에 GGUF 내장 또는 첫 실행 다운로드, 로컬 루프백 서빙(127.0.0.1:9931). 파일 약 1.7~1.8 GB, 4K 컨텍스트 기준 총 약 2.6 GB로 8 GB RAM 기기에서도 게임과 공존 가능. 로컬이라 호출당 0원·오프라인 가능(DRA22). 온도 0 + GBNF 문법 구속 디코딩으로 wire schema 강제, 출력은 구조화 JSON(의도·슬롯)만 받고 앱 검수기(286 §3.3) 통과분만 NPC 정책/권위에 전달. 비교군은 **Qwen3-4B-Instruct-2507 Q8_0** 한 개만 유지하고, 1.7B가 12고유 입력 rubric에서 체계적으로 실패할 때만 같은 rubric으로 교체 여부를 확인한다. **KRAFTON Raon-1 nano는 지켜볼 후보** — 한국어 점수는 동급 최상이나 상류 llama.cpp 미지원(포크 필요)이라 지금 채택 불가. **API는 기본값에서 제외** — 0원 예산·오프라인 필수(DRA22)·지연·플레이어 발화 외부 전송 이유로 첫 출시 기본값이 될 수 없으며, 출시 후 선택 기능(플레이어 본인 키)으로만 검토한다. **아직 증명되지 않은 게이트:** (1) 한국어 의도/슬롯 정확도(12고유 입력 rubric + 286 검수), (2) 지연·피크 메모리·콜드 로딩 실측(실제 Windows/macOS 기기, 최소 사양 DRA21 확정은 그 뒤), (3) GGUF·런타임·템플릿 revision·SHA-256 고정(획득 시). 이 추천은 시험할 조건의 선정이지 성능·채택의 증명이 아니다.
+
 ## 5. 저장·종료·복기·프로필 — W 기술 의존
 
 W의 기능 소유는 [257](257-r10-functional-ui-prd.md), 상세 표현은 [289](289-r10-desktop-end-debrief-detailed-design.md). 아래는 논리 책임이고 새 API/DB 테이블이 아니다.
