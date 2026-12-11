@@ -9125,6 +9125,55 @@
         "initialState.relativeMinute (0) and seasonAtStart (autumn) have no FAB place field and were not copied; start season is canonical in selected-season-and-start-authoring-2026-12-08.json (frozen baseline, untouched).",
         "No approval/execution flag changed by this migration."
       ]
+    },
+    "e1fPd1Pd2Approval": {
+      "id": "E1F-PD1-PD2-APPROVAL-2026-12-12",
+      "decisions": [
+        "E1F-PD1=C",
+        "E1F-PD2=C"
+      ],
+      "decisionDateKst": "2026-12-12",
+      "decisionWidget": "widget-6680ed95-39a0-43b6-8895-998efad9221d",
+      "scope": "E1-migrated values only: (1) NPC authoring N01-N08 in finalAuthoringBindings.npcAuthoring20261211 (initialJob, initialProposal, initialRequests, goals, 18 relationship seeds, 34 dialogues, 48 schedule slots); (2) place-building-facility bindings for 13 places / 41 supersedes in finalAuthoringBindings.placeBuildingFacilityBindings20261211 and finalAuthoringBindings.places; (3) p2 draft RC2 36 item effects (draft.actualEffect 19 migrated + 4 pre-existing + 12 consumable effects already present) and E1 follow-ups (draft-null 5 attribution, rates/quality 12 attribution, float display 6 verification). Does NOT cover non-migrated 2026-12-08 content, non-RC2 149 variants, the RC2 static package (integrity guard, unmigrated), or release scope.",
+      "pd1": {
+        "decision": "C",
+        "action": "Full transition for the migrated values in scope: approved, executionAllowed, developmentAuthorized.",
+        "approved": true,
+        "executionAllowed": true,
+        "developmentAuthorized": true,
+        "note": "Applies to the migrated values in scope only. Recorded here as a scoped decision record."
+      },
+      "pd2": {
+        "decision": "C",
+        "action": "Runtime implementation approval for the migrated values in scope.",
+        "runtimeImplementationApproved": true,
+        "note": "Approves using the migrated values in the runtime. Does NOT claim a runtime exists: actualRuntimeInstancesCreated remains 0 and FAB runtimeImplemented remains false. Execution verification (prototype execution and regression tests) is still required."
+      },
+      "flagsNotFlipped": {
+        "reason": "The existing top-level and FAB flags were NOT flipped. (1) The integrity audit (selected-release-design-integrity-audit.py) requires all non-extension, non-sourcePins top-level keys to match parent commit 9b2d2392 byte-for-byte, so top-level approved/executionAllowed cannot change. (2) The same audit requires FAB runtimeEnabled/runtimeImplemented/executionAllowed/developmentAuthorized/releaseAuthorized to be False and U21 True. (3) The integration audit requires the readiness review developmentAuthorized/productionAuthorized/releaseAuthorized to be False. (4) FAB approved covers both migrated and non-migrated 2026-12-08 content, so its scope is ambiguous. The approval is therefore recorded here as a scoped decision record (following the D2-A precedent, where approval lived in overlay approval blocks + docs/03 while ledger flags stayed false), not as a flag flip. Flipping the guarded flags would require changing the integrity/integration audits, which is a separate decision.",
+        "topLevelUnchanged": {
+          "approved": false,
+          "enabled": false,
+          "executionAllowed": false,
+          "U21": true
+        },
+        "fabUnchanged": {
+          "approved": false,
+          "executionAllowed": false,
+          "developmentAuthorized": false,
+          "releaseAuthorized": false,
+          "runtimeImplemented": false,
+          "actualRuntimeInstancesCreated": 0,
+          "U21": true
+        }
+      },
+      "remainingConditions": [
+        "Actual scene/content/asset load and person-play density verification (ledger remaining conditions) still open (PD1 option C effect note).",
+        "Execution verification - prototype execution and regression tests - still required (PD2 option C effect note).",
+        "Release authorization (releaseAuthorized) is NOT granted by PD1/PD2 and remains false.",
+        "U21 remains true.",
+        "If the guarded flags are to be flipped literally in the future, the integrity/integration audits must be changed first (separate decision)."
+      ]
     }
   }
 }

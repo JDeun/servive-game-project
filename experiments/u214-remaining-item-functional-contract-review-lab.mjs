@@ -5,7 +5,7 @@ const pins=[
   {
     "key": "items",
     "path": "docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json",
-    "gitBlob": "ac255eb7ac0005f9a109aa96d31abcd28aea0b86"
+    "gitBlob": "a913966a366330fa4f105cb033709b9a09acf74c"
   },
   {
     "key": "tasks",
@@ -35,7 +35,7 @@ const pins=[
   {
     "key": "u213",
     "path": "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "7b6294f79728dc314ca233775200eaa7bdcd4663"
+    "gitBlob": "c91a1a047078bca89886c290c4c800536fb20ae8"
   }
 ];
 const basis="75223ee471c9431435f25614f01a3f757001e2ef";

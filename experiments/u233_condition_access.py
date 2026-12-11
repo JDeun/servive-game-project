@@ -15,10 +15,10 @@ from pathlib import Path
 BASIS = "8b0e41df771378bc30368836b22be1d40db86da7"
 DATA = "docs/research-data/"
 PINS = [
-    ("u232", "u232-selected-static-load-package-v0.1-2026-12-04.json", "92eac10d52af6879205e6a0ec04d4b6547d17bfb"),
+    ("u232", "u232-selected-static-load-package-v0.1-2026-12-04.json", "69dd75b7d1421ca2b91cba5cea1d748a7ecfbad0"),
     ("dictionary", "p2-logical-field-dictionary-draft-v0.1-2026-12-03.json", "b73b4780f1d5e1c5a4f9732e4ce6db161804c583"),
-    ("u213", "u213-functional-contract-review-v0.1-2026-12-04.json", "7b6294f79728dc314ca233775200eaa7bdcd4663"),
-    ("u214", "u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json", "af934f0ec9fc6678fb6911e9129ee8cbdc63717c"),
+    ("u213", "u213-functional-contract-review-v0.1-2026-12-04.json", "c91a1a047078bca89886c290c4c800536fb20ae8"),
+    ("u214", "u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json", "0314beb65890dc0a0af3029e7110ec2768c8811f"),
     ("u220", "u220-water-treatment-capability-and-safety-invariants-v0.1-2026-12-04.json", "ec0ff072e5e8f8352b6910f77e24ac4a82053b72"),
     ("u222", "u222-cause-and-inquiry-hint-contract-v0.1-2026-12-04.json", "f7efdaf5e82c4091a30a2a1dcd26de19e7b90302"),
     ("u223", "u223-run-isolated-knowledge-and-debrief-contract-v0.1-2026-12-04.json", "83433ba08f1ea3101bc9c18af71e732e51b58731"),
