@@ -159,8 +159,10 @@ function resourceBalance() {
 
 // --- 구호 배치(D1 승인): 지역 총량 168/84 중 플레이어 몫 56/28을 G에 입고 ---
 // 프로파일: 'asPlanned'(4배치 정시) / 'cancel4'(4번째 배치 취소) /
-// 'delay2'(2번째 배치 2일 지연, D+22 도착). 가중치 70/20/10의 확률 추첨이
-// 아니라 각 결과를 고정한 결정적 실행이다.
+// 'delay2'(2번째 배치 2일 지연, D+22 도착) / 'cancel34'(3·4번째 배치 취소, 2개 취소) /
+// 'cancel234'(2·3·4번째 배치 취소, 3개 취소). 가중치 70/20/10의 확률 추첨이
+// 아니라 각 결과를 고정한 결정적 실행이다. cancel34/cancel234는 E1–E5 작업(2026-12-11)에서
+// "두 배치 이상 취소" 민감도를 실행하기 위해 추가했다.
 const AID_BATCHES = [
   { id: 'civil.aid.batch.1', day: 16, at: 16 * DAY, water: 56, food: 28 },
   { id: 'civil.aid.batch.2', day: 20, at: 20 * DAY, water: 56, food: 28 },
@@ -170,6 +172,8 @@ const AID_BATCHES = [
 function aidEvents(profile) {
   return AID_BATCHES.filter((b) => {
     if (profile === 'cancel4' && b.id === 'civil.aid.batch.4') return false;
+    if (profile === 'cancel34' && (b.id === 'civil.aid.batch.3' || b.id === 'civil.aid.batch.4')) return false;
+    if (profile === 'cancel234' && b.id !== 'civil.aid.batch.1') return false;
     return true;
   }).map((b) => ({
     id: 'aid-batch-' + b.day,
@@ -183,6 +187,8 @@ function aidEvents(profile) {
 function aidDayOf(profile, batch) {
   if (profile === 'delay2' && batch.id === 'civil.aid.batch.2') return batch.day + 2;
   if (profile === 'cancel4' && batch.id === 'civil.aid.batch.4') return null;
+  if (profile === 'cancel34' && (batch.id === 'civil.aid.batch.3' || batch.id === 'civil.aid.batch.4')) return null;
+  if (profile === 'cancel234' && batch.id !== 'civil.aid.batch.1') return null;
   return batch.day;
 }
 
@@ -536,6 +542,10 @@ const resultBCancel1 = runScenario('B-cancel1', 'cancel4',
   '민감도: 권리 준수 경로와 같되 4번째 구호 배치(D+44) 취소');
 const resultBDelay2d = runScenario('B-delay2d', 'delay2',
   '민감도: 권리 준수 경로와 같되 2번째 구호 배치 2일 지연(D+22 도착)');
+const resultBCancel2 = runScenario('B-cancel2', 'cancel34',
+  '민감도: 권리 준수 경로와 같되 3·4번째 구호 배치(D+32·D+44) 취소 — 두 배치 취소');
+const resultBCancel3 = runScenario('B-cancel3', 'cancel234',
+  '민감도: 권리 준수 경로와 같되 2·3·4번째 구호 배치(D+20·D+32·D+44) 취소 — 세 배치 취소');
 
 const bFoodMargin = resultB.bagAtEnd.food + resultB.remainingSiteStock.G.food + resultB.remainingSiteStock.R.food;
 const report = {
@@ -548,7 +558,7 @@ const report = {
   canonicalStatusNote: '플레이어 상태 시스템의 정본은 2026-12-11 P0 보충 결정으로 레거시 H/W/N/S/T/I로 지정됐다(FI-SURVIVAL-A 미채택, docs/03). '
     + '이 검증은 정본(레거시) 기준으로 계산한 결과이다.',
   resourceBalance: balance,
-  scenarios: { A: resultA, B: resultB, 'B-cancel1': resultBCancel1, 'B-delay2d': resultBDelay2d },
+  scenarios: { A: resultA, B: resultB, 'B-cancel1': resultBCancel1, 'B-delay2d': resultBDelay2d, 'B-cancel2': resultBCancel2, 'B-cancel3': resultBCancel3 },
   verdict: {
     scenarioA: resultA.survived56Days
       ? 'SURVIVED: 엔진 상한 내에서는 56일 생존 경로가 존재한다(단, 사이트 무료 접근 가정 위).'
@@ -563,6 +573,12 @@ const report = {
       'B-delay2d': resultBDelay2d.survived56Days
         ? 'SURVIVED: 2번째 배치 2일 지연(D+22 도착)에도 권리 준수 경로로 56일 생존이 가능하다.'
         : `FAILED: 2번째 배치 2일 지연 시 권리 준수 경로는 ${resultBDelay2d.endDay}일차에 사망한다.`,
+      'B-cancel2': resultBCancel2.survived56Days
+        ? 'SURVIVED: 3·4번째 배치(D+32·D+44) 취소에도 권리 준수 경로로 56일 생존이 가능하다.'
+        : `FAILED: 3·4번째 배치(D+32·D+44) 취소 시 권리 준수 경로는 ${resultBCancel2.endDay}일차에 사망한다.`,
+      'B-cancel3': resultBCancel3.survived56Days
+        ? 'SURVIVED: 2·3·4번째 배치(D+20·D+32·D+44) 취소에도 권리 준수 경로로 56일 생존이 가능하다.'
+        : `FAILED: 2·3·4번째 배치(D+20·D+32·D+44) 취소 시 권리 준수 경로는 ${resultBCancel3.endDay}일차에 사망한다.`,
     },
     bindingConstraint: resultB.survived56Days
       ? `D1 이전 권리 준수 경로(B)는 식품 고갈로 18일차(t=25,874분)에 사망했다(접근 가능 식품 28팩). D1 구호 개인 몫(배치당 물 56병/식량 28팩 × 4배치)을 G 수령으로 포함하자 B는 56일 생존에 도달했다. `
@@ -570,14 +586,15 @@ const report = {
         + `구호 입고 물 ${resultB.totals.aidWater}병/식품 ${resultB.totals.aidFood}팩(G 재고에 입고된 양; 수령분 외 나머지는 마감 시점 G 잔여 물 ${resultB.remainingSiteStock.G.water}병/식품 ${resultB.remainingSiteStock.G.food}팩에 포함), `
         + `마감 시점 가방 물 ${resultB.bagAtEnd.water}병/식품 ${resultB.bagAtEnd.food}팩, G/R 잔여 식품 ${resultB.remainingSiteStock.G.food + resultB.remainingSiteStock.R.food}팩. `
         + `식품이 여전히 가장 빠듯한 축이다(상한 경로(A)도 D1 이전에는 식품 여유가 정확히 0이었다). `
-        + `B의 생존은 최소 3개 배치 도착에 의존한다: 4번째 배치 취소 시 ${resultBCancel1.survived56Days ? '생존' : `${resultBCancel1.endDay}일차 사망`}, 2번째 배치 2일 지연 시 ${resultBDelay2d.survived56Days ? '생존' : `${resultBDelay2d.endDay}일차 사망`}. `
-        + `두 배치 이상 취소되는 경우(미실행)는 산술상 식품이 부족해지므로 별도 실행 없이 생존을 주장하지 않는다.`
+        + `B의 생존은 최소 3개 배치 도착에 의존한다: 4번째 배치 취소 시 ${resultBCancel1.survived56Days ? '생존' : `${resultBCancel1.endDay}일차 사망`}, 2번째 배치 2일 지연 시 ${resultBDelay2d.survived56Days ? '생존' : `${resultBDelay2d.endDay}일차 사망`}, `
+        + `3·4번째 배치 취소(두 배치 취소) 시 ${resultBCancel2.survived56Days ? '생존' : `${resultBCancel2.endDay}일차 사망`}, 2·3·4번째 배치 취소(세 배치 취소) 시 ${resultBCancel3.survived56Days ? '생존' : `${resultBCancel3.endDay}일차 사망`}. `
+        + `두 배치 이상 취소 민감도는 2026-12-11 E1–E5 작업에서 실행했다(B-cancel2·B-cancel3).`
       : `D1 구호를 포함했음에도 권리 준수 경로(B)는 ${resultB.endDay}일차(t=${resultB.endT}분)에 사망했다. `
         + `사망 시점 소비 물 ${resultB.totals.consumedWater}병/식품 ${resultB.totals.consumedFood}팩, 수령 물 ${resultB.totals.acquiredWater}병/식품 ${resultB.totals.acquiredFood}팩(구호 입고 물 ${resultB.totals.aidWater}병/식품 ${resultB.totals.aidFood}팩 포함). `
         + `구호만으로는 부족하며, 추가 조정(아래 caveats의 조정안 참조)이 필요하다. 수치는 부풀리지 않았다.`,
     caveats: [
       '시나리오 A의 생존은 "사이트 재고를 무료로 가져갈 수 있다"는 가정에 의존한다. 원본은 4곳 전부 publicTakingAllowed=false이며, C는 소매 교환(N03), W는 조건부 보관으로 무료 수령 경로가 없다. 엔진은 권리·배급 상한을 집행하지 않으므로 A는 상한 증명일 뿐 정당한 접근의 증명이 아니다.',
-      '시나리오 B의 생존은 구호 4배치 정시 도착(asPlanned, 가중치 70) 가정에 의존한다. delayed2d(20)·cancelled(10) 결과는 민감도 실행(B-delay2d·B-cancel1)으로만 확인했으며, 두 배치 이상 취소·연속 지연은 실행하지 않았고 생존을 주장하지 않는다. 배치 결과는 회차당 1회 고정 선택이며 재추첨하지 않는다(장부 selectionPolicy).',
+      '시나리오 B의 생존은 구호 4배치 정시 도착(asPlanned, 가중치 70) 가정에 의존한다. delayed2d(20)·cancelled(10) 결과는 민감도 실행(B-delay2d·B-cancel1)으로만 확인했으며, 두 배치 이상 취소 민감도는 2026-12-11 E1–E5 작업에서 실행했다(B-cancel2: 3·4번째 배치 취소, B-cancel3: 2·3·4번째 배치 취소). 연속 지연 2회 이상은 실행하지 않았고 생존을 주장하지 않는다. 배치 결과는 회차당 1회 고정 선택이며 재추첨하지 않는다(장부 selectionPolicy).',
       'C 교환·W 보관 접근 규칙(D1)은 문서에 명문화했으나 엔진 실행에는 반영하지 않았다. 엔진에 물물교환 명령이 없어, 교환으로 얻을 수 있는 식품 상한(C 식량 24팩 + W 식량 48팩 = 72팩, 대가 물 72병 1:1)은 산술 envelope으로만 resourceBalance.exchangeAccess에 기록한다. B 엔진 실행은 교환을 사용하지 않았으므로, 교환은 B 생존의 근거가 아니라 별도 완충분이다. 엔진에 교환 명령을 추가하는 것은 후속 작업이다.',
       '식품 수지는 건조식(dry-ration, 1,000kcal/팩)만으로 계산했다. snack/can/pouch/retort(합 13,000kcal)와 w1/w2/w200(합 74,400mL)은 엔진에 소비 효과가 정의돼 있지 않아 제외했다. 이들을 kcal/mL로 합산하면 수치가 달라지지만, 엔진 효과 없는 합산은 부풀리기가 되므로 제안 단계에서만 다룬다.',
       '외생 사건은 구호 입고만 있고, NPC 경쟁 0명, 날씨·계절 효과 없음, 휴식 위주 경로로 검증했다. 실제 56일 회차는 사건·이동·NPC 수요가 추가 소모를 만들므로, 이 결과는 필요조건(최소 경로 존재) 수준이다. 구호 비플레이어 몫(배치당 물 112병/식량 56팩)은 다른 24인의 몫으로 원장에만 남기고 시뮬레이션하지 않았다.',

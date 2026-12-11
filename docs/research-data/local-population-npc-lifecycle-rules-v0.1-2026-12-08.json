@@ -1778,9 +1778,30 @@
           "comfortG": 6000,
           "hardG": 9000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N01.household-help",
+          "label": "H1 가구 돌봄 및 이웃 돕기",
+          "placeRef": "place.H1",
+          "window": "daytime, no fixed clock",
+          "description": "가정: H1 집안일과 물·식량 나누기, 이웃의 이동 동행을 돕는다. 운영하는 서비스가 없으므로 고정 창구가 없다. 도움은 실제 소유·권한 범위에서만, 수락된 제안·요청에 따라 행한다."
+        },
+        "initialProposal": {
+          "id": "proposal.N01.companionship-to-G",
+          "type": "propose_companionship",
+          "summary": "플레이어와 함께 G까지 동행한다. 길 안내와 짐 나누기가 목적이며, 이동·동행의 실제 비용과 위험은 별도 검수 대상이다.",
+          "validityMin": 30,
+          "note": "가정: P6 제안 틀(최대 1개, 유효 30분)에 맞춘 초기 상시 제안. 수락만으로 이동·동행이 성립하지 않는다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N01.water-1",
+            "intent": "request_item",
+            "item": "500mL water bottle",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: H1 비축은 가구 공용분이 있으나 휴대분이 부족하다는 설정의 요청. 실제 지급은 상대의 소유·동의·검수 뒤에만 성립한다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -1824,7 +1845,90 @@
           "sharedStockEvidenceScope": "Only the authored household storage remainder after all portable allocations; not the full source budget or another co-resident portable inventory. Replace HP source/lot refs if a reserve alternative is selected.",
           "initialServiceKnowledge": []
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 0,
+            "reliability": 0,
+            "affinity": 1,
+            "basis": "가정: 이웃으로서의 첫 호감. PERS02 공감형에 맞는 작은 양수이며, 도움·약속의 실제 이력은 없다."
+          },
+          {
+            "targetRef": "actor.N02",
+            "information": 2,
+            "reliability": 2,
+            "affinity": 3,
+            "basis": "가정: H1 동거인. 함께 생활하며 보고가 맞고 도움을 주고받은 이력을 +1/+2 단위로 환산한 값이며, 실제 사건 기록은 아니다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "small_talk",
+            "utterance": "날이 많이 쌀쌀해졌네요. 밤에는 꼭 따뜻하게 주무세요."
+          },
+          {
+            "intent": "share_claim",
+            "utterance": "어제 저녁에 G쪽에서 배급 안내가 있었다고 들었어요. 직접 확인한 건 아니에요."
+          },
+          {
+            "intent": "propose_companionship",
+            "utterance": "혼자 가시기보다 같이 가는 게 어떨까요? 길이 어두우면 위험하니까요."
+          },
+          {
+            "intent": "thank",
+            "utterance": "물 나눠주셔서 정말 고마워요. 다음에는 제가 도와드릴게요."
+          },
+          {
+            "intent": "request_item",
+            "utterance": "혹시 물 한 병만 나눠주실 수 있을까요? 집에 남은 게 거의 없어서요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "집안 정리, 물·식량 확인",
+            "note": "기본 위치. 필요 임계 초과 시 우선 행동으로 대체 가능."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "H1 주변 살피기, 이웃과 안부 확인",
+            "note": "고정 창구 없음."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "점심 식사, 휴식",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.G",
+            "zoneRef": "zone.G.interior",
+            "activity": "G 방문, 안내·소식 확인",
+            "note": "이동은 실제 경로·권한 검수 뒤에만. 동행 제안이 수락되면 이 행과 함께 수행."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "귀가, 저녁 식사, N02와 하루 정리",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다. 일정이 수면을 강제하지 않는다."
+          }
+        ],
+        "goal": "가까운 사람의 필요를 살피고, 할 수 있는 범위에서 돕는다. 자신의 소진을 감수하는 선을 넘지 않는 것이 과제이다."
       },
       {
         "id": "actor.N02",
@@ -1863,9 +1967,30 @@
           "comfortG": 6500,
           "hardG": 10000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N02.household-self",
+          "label": "H1 가구 자립 유지",
+          "placeRef": "place.H1",
+          "window": "daytime, no fixed clock",
+          "description": "가정: H1 집안일과 자기 몫의 물·식량 관리. 운영하는 서비스가 없고, 남의 일에 먼저 나서지 않는다."
+        },
+        "initialProposal": {
+          "id": "proposal.N02.conditional-route-info",
+          "type": "ask_information",
+          "summary": "조건부 협력: 플레이어가 먼저 묻는 경우에 한해 자신이 아는 경로·시간 정보를 나눈다. 먼저 제안하거나 동행하지 않는다.",
+          "validityMin": 30,
+          "note": "가정: P6 틀에 맞춘 초기 상시 제안. 정보 공유는 실제 아는 범위에서만 하며, 숨은 상태는 누설하지 않는다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N02.info-G-hours",
+            "intent": "ask_information",
+            "item": "G distribution hours",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: 시간 정보 1건에 대한 질문. 답변은 플레이어가 실제로 아는 범위에서만 유효하다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -1909,7 +2034,86 @@
           "sharedStockEvidenceScope": "Only the authored household storage remainder after all portable allocations; not the full source budget or another co-resident portable inventory. Replace HP source/lot refs if a reserve alternative is selected.",
           "initialServiceKnowledge": []
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 0,
+            "reliability": 0,
+            "affinity": 0,
+            "basis": "가정: PERS06 독립형. 플레이어와 아직 맺은 것이 없어 0으로 둔다. 0은 적대가 아니라 미지의 관계이다."
+          },
+          {
+            "targetRef": "actor.N01",
+            "information": 2,
+            "reliability": 2,
+            "affinity": 3,
+            "basis": "가정: H1 동거인. N01의 동거인 관계와 대칭으로 두며, 실제 사건 기록은 아니다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "ask_information",
+            "utterance": "G 배급이 오늘도 하는지 아세요? 시간만 알면 돼요."
+          },
+          {
+            "intent": "refuse_disclosure",
+            "utterance": "집에 뭐가 있는지는 말씀드리기 어려워요. 양해해 주세요."
+          },
+          {
+            "intent": "respond_proposal",
+            "utterance": "제안은 알겠어요. 그런데 지금은 혼자 해결해 볼게요."
+          },
+          {
+            "intent": "close_contact",
+            "utterance": "오늘은 여기까지 할게요. 또 필요하면 찾아갈게요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "집안 정리, 자기 몫 물·식량 확인",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "H1에서 머무르기, 필요한 물건 손질",
+            "note": "외출하지 않는 것이 기본."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "점심 식사, 휴식",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "H1 주변 짧은 외출 또는 집에서 대기",
+            "note": "외출 여부는 당일 필요에 따라. 강제 이동 없음."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "귀가, 저녁 식사",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H1",
+            "zoneRef": "zone.H1.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "자기결정과 개인 공간을 지키며 혼자 해결하는 것을 우선한다. 필요할 때만 조건부로 협력한다."
       },
       {
         "id": "actor.N03",
@@ -1948,9 +2152,38 @@
           "comfortG": 7500,
           "hardG": 11000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N03.retail-storage",
+          "label": "C 교환 창구 운영 및 W 보관 위탁 관리",
+          "placeRef": "place.C",
+          "window": "09:00-18:00 (svc.C.exchange [[540, 1080]]); svc.W.storage all day",
+          "description": "장부 정의 그대로: svc.C.exchange 운영자(물 500mL 1병 ↔ 건조식 280g 1팩, 어느 방향이든 합의 시) 및 svc.W.storage 위탁 보관자. 창구 시간 외에는 서비스를 제공하지 않는다. rolePolicies ROLE-N03-RETAIL-STORAGE-v1이 적용된다."
+        },
+        "initialProposal": {
+          "id": "proposal.N03.standing-barter",
+          "type": "propose_trade",
+          "summary": "상시 교환 조건: 밀봉된 500mL 물 1병 ↔ 건조식 280g 1팩. 양쪽 실제 재고와 상호 동의가 있을 때만 성립하며, 정해진 가격이나 강제 수락은 없다.",
+          "validityMin": 30,
+          "note": "장부의 svc.C.exchange terms를 그대로 옮긴 초기 상시 제안. 실제 이전은 3분 공유 작업(Job)으로 처리된다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N03.dry-1",
+            "intent": "request_item",
+            "item": "280g dry ration pack",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: 교환 재고 균형을 위한 요청. 교환 조건(1병↔1팩)과 같은 거래이며, 일방 지급이 아니다."
+          },
+          {
+            "id": "req.N03.info-C-stock",
+            "intent": "ask_information",
+            "item": "C stock scope",
+            "quantity": 1,
+            "targetRef": "actor.N04",
+            "note": "가정: G 배급 재고 범위를 묻는 운영자 간 확인. N04가 실제로 아는 범위에서만 답할 수 있다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -2007,7 +2240,86 @@
             "basis": "Explicit authored initial role delegation and timetable, separate from profession. Known routeRefs remain the exact separately declared private set, not a global map."
           }
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 0,
+            "basis": "가정: 손님으로서의 플레이어를 아는 정도. 거래 조건을 아는 정보 기대 +1, 한 번의 정확한 안내를 +1로 환산. 친밀은 0이다."
+          },
+          {
+            "targetRef": "actor.N04",
+            "information": 2,
+            "reliability": 2,
+            "affinity": 2,
+            "basis": "가정: H2 동거인 + C/G 운영자 간 협력 관계. 동거인 기본값에 운영 협력을 더한 값이며, 실제 사건 기록은 아니다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "propose_trade",
+            "utterance": "물 500mL 한 병이면 건조식 한 팩이랑 바꿔드릴게요. 그게 오늘 조건이에요."
+          },
+          {
+            "intent": "amend_terms",
+            "utterance": "한 병은 어렵고, 반 병이라면 얘기해 볼 수 있어요."
+          },
+          {
+            "intent": "share_claim",
+            "utterance": "C쪽 재고는 제가 아는 범위에서만 말씀드릴 수 있어요. 나머지는 확인이 안 돼요."
+          },
+          {
+            "intent": "request_completion",
+            "utterance": "약속한 대로 오늘 안에 가져다주시면 돼요. 늦으면 다음으로 미뤄요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H2",
+            "zoneRef": "zone.H2.interior",
+            "activity": "기상, 집안 정리, C로 이동 준비",
+            "note": "거처 H2. 이동은 실제 경로 검수 뒤에만."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.C",
+            "zoneRef": "zone.C.interior",
+            "activity": "svc.C.exchange 창구 운영",
+            "note": "창구 시간 09:00-18:00. 실제로 present/eligible할 때만 제공."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.C",
+            "zoneRef": "zone.C.interior",
+            "activity": "점심 식사, 창구 대기",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.C",
+            "zoneRef": "zone.C.interior",
+            "activity": "svc.C.exchange 창구 운영, W 보관 위탁 확인",
+            "note": "W 보관은 위탁 권한 범위에서만. 원격 조작·자동 이전 없음."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H2",
+            "zoneRef": "zone.H2.interior",
+            "activity": "귀가, 저녁 식사, 재고 정리",
+            "note": "창구 종료 뒤 거처로 복귀."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H2",
+            "zoneRef": "zone.H2.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "생활 안정과 가용 자원을 지키며, 비용을 따져 실제로 가능한 교환·보관만 맡는다."
       },
       {
         "id": "actor.N04",
@@ -2046,9 +2358,30 @@
           "comfortG": 6500,
           "hardG": 10000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N04.public-service",
+          "label": "G 배급·안내 운영",
+          "placeRef": "place.G",
+          "window": "09:00-17:00 (svc.G.distribution / svc.G.information [[540, 1020]])",
+          "description": "장부 정의 그대로: svc.G.distribution 및 svc.G.information 운영자. INFO.maintenance.G.radio.1.N04의 예비 전지 5개 범위를 안다. rolePolicies ROLE-N04가 적용된다."
+        },
+        "initialProposal": {
+          "id": "proposal.N04.distribution-info",
+          "type": "propose_promise",
+          "summary": "창구 시간 안에 G 배급·안내를 순서대로 처리한다. 수량·순서·시간을 먼저 확인하고, 정해진 범위를 벗어난 약속은 하지 않는다.",
+          "validityMin": 30,
+          "note": "가정: P6 틀에 맞춘 초기 상시 제안. 약속은 명시된 due/terms의 당사자에게만 유효하다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N04.confirm-quantity",
+            "intent": "ask_clarification",
+            "item": "requested quantity",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: 플레이어의 요청 수량을 확인하는 질문 1건. 수량 미정(null)은 임의로 채우지 않는다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -2106,7 +2439,93 @@
             "basis": "Explicit authored initial role delegation and timetable, separate from profession. Known routeRefs remain the exact separately declared private set, not a global map."
           }
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 1,
+            "basis": "가정: G를 찾는 플레이어에게 안내를 한 이력. 보고 일치 +1, 약속 이행 +2 단위 중 일부를 환산한 작은 값이며, 실제 사건 기록은 아니다."
+          },
+          {
+            "targetRef": "actor.N03",
+            "information": 2,
+            "reliability": 2,
+            "affinity": 2,
+            "basis": "가정: H2 동거인 + C/G 운영자 간 협력 관계. N03의 값과 대칭이다."
+          },
+          {
+            "targetRef": "actor.N05",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 0,
+            "basis": "가정: G/R 운영자 간 안내·연락 관계. R의 방문 정책을 아는 정도이다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "ask_clarification",
+            "utterance": "물 두 병이 아니라 한 병이 맞죠? 수량을 먼저 확인하고 싶어요."
+          },
+          {
+            "intent": "explain_past_action",
+            "utterance": "어제 배급을 일찍 마친 건 정해진 수량이 다 떨어져서예요."
+          },
+          {
+            "intent": "propose_promise",
+            "utterance": "내일 오전 아홉 시에 오시면 안내해 드릴게요. 그 시간은 지킬 수 있어요."
+          },
+          {
+            "intent": "share_correction",
+            "utterance": "아까 말씀드린 시간은 틀렸어요. 배급은 열 시부터가 맞아요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H2",
+            "zoneRef": "zone.H2.interior",
+            "activity": "기상, 집안 정리, G로 이동 준비",
+            "note": "거처 H2."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.G",
+            "zoneRef": "zone.G.interior",
+            "activity": "svc.G.distribution / svc.G.information 운영",
+            "note": "창구 시간 09:00-17:00."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.G",
+            "zoneRef": "zone.G.interior",
+            "activity": "점심 식사, 배급 기록 정리",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.G",
+            "zoneRef": "zone.G.interior",
+            "activity": "svc.G.distribution / svc.G.information 운영 (17:00까지)",
+            "note": "17:00 이후 창구 종료. 17:00-18:00은 정리·귀가 준비."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H2",
+            "zoneRef": "zone.H2.interior",
+            "activity": "귀가, 저녁 식사, N03와 하루 정리",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H2",
+            "zoneRef": "zone.H2.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "일관된 규칙과 기록에 따라 배급·안내를 처리한다. 규칙이 목적에 맞지 않을 때는 수정할지 유지할지 따져본다."
       },
       {
         "id": "actor.N05",
@@ -2145,9 +2564,30 @@
           "comfortG": 6000,
           "hardG": 9000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N05.community-support",
+          "label": "R 접수·휴식·배급 운영",
+          "placeRef": "place.R",
+          "window": "svc.R.admission / svc.R.rest all day; svc.R.distribution 09:00-19:00 ([[540, 1140]])",
+          "description": "장부 정의 그대로: svc.R.admission(방문 정책), svc.R.rest(설치된 자리 4개), svc.R.distribution(식량·물 범위) 운영자. rolePolicies ROLE-N05가 적용된다."
+        },
+        "initialProposal": {
+          "id": "proposal.N05.rest-admission",
+          "type": "propose_companionship",
+          "summary": "R에 쉴 자리가 필요하면 접수 정책에 따라 안내하고 자리를 봐준다. 자리 4개 범위에서만, 순서와 규칙을 지킨다.",
+          "validityMin": 30,
+          "note": "가정: P6 틀에 맞춘 초기 상시 제안. 자리 배정은 실제 자리·권한 검수 뒤에만 성립한다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N05.water-1",
+            "intent": "request_item",
+            "item": "500mL water bottle",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: R 배급용 물 보충 요청. 실제 지급은 상대의 소유·동의·검수 뒤에만 성립한다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -2204,7 +2644,93 @@
             "basis": "Explicit authored initial role delegation and timetable, separate from profession. Known routeRefs remain the exact separately declared private set, not a global map."
           }
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 2,
+            "basis": "가정: R을 찾는 플레이어에게 자리를 안내한 이력. 도움 수령 시 친밀 +2 단위를 환산한 값이며, 실제 사건 기록은 아니다."
+          },
+          {
+            "targetRef": "actor.N06",
+            "information": 2,
+            "reliability": 3,
+            "affinity": 4,
+            "basis": "가정: H3 동거인. N06의 가족 우선 성향과 맞물린 가장 강한 동거 관계로 두며, 실제 사건 기록은 아니다."
+          },
+          {
+            "targetRef": "actor.N04",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 0,
+            "basis": "가정: R/G 운영자 간 안내·연락 관계. G 배급 정책을 아는 정도이다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "propose_companionship",
+            "utterance": "밤에는 혼자 다니지 마세요. R에 자리가 있으니 필요하면 쉬었다 가세요."
+          },
+          {
+            "intent": "apologize",
+            "utterance": "기다리게 해서 죄송해요. 순서대로 안내하느라 늦었어요."
+          },
+          {
+            "intent": "request_item",
+            "utterance": "쉴 자리가 필요하신 분이 있으면 알려주세요. 제가 자리를 봐 드릴게요."
+          },
+          {
+            "intent": "reference_memory",
+            "utterance": "지난주에 약속하신 대로 와 주셔서 고마워요. 그때 일은 기억하고 있어요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "기상, 집안 정리, R로 이동 준비",
+            "note": "거처 H3."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.R",
+            "zoneRef": "zone.R.interior",
+            "activity": "svc.R.admission / svc.R.rest / svc.R.distribution 운영",
+            "note": "배급 창구 09:00-19:00, 접수·휴식은 종일."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.R",
+            "zoneRef": "zone.R.interior",
+            "activity": "점심 식사, 자리·접수 기록 정리",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.R",
+            "zoneRef": "zone.R.interior",
+            "activity": "svc.R.admission / svc.R.rest / svc.R.distribution 운영",
+            "note": "자리 4개 범위에서만 안내."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "귀가, 저녁 식사, N06과 하루 정리",
+            "note": "19:00 배급 종료 뒤 거처로 복귀."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "공동 규칙에 따라 사람을 돌보고 지원한다. 원칙과 가족의 필요가 충돌할 때는 예외를 고민한다."
       },
       {
         "id": "actor.N06",
@@ -2243,9 +2769,30 @@
           "comfortG": 6500,
           "hardG": 10000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N06.household-family",
+          "label": "H3 가구 돌봄 및 가족 연락",
+          "placeRef": "place.H3",
+          "window": "daytime, no fixed clock",
+          "description": "가정: H3 집안일과 가족의 필요 챙기기, R 소식 확인. 운영하는 서비스가 없다. N05의 R 운영을 돕는 일은 실제 요청·수락이 있을 때만 한다."
+        },
+        "initialProposal": {
+          "id": "proposal.N06.family-check-in",
+          "type": "propose_promise",
+          "summary": "내일 아침에 다시 와서 H3 주변 소식을 전한다. 물이 남으면 나눈다. 약속은 명시된 시간·조건 범위에서만 유효하다.",
+          "validityMin": 30,
+          "note": "가정: P6 틀에 맞춘 초기 상시 제안. 약속 이행 여부는 실제 완료 뒤에만 관계에 반영된다(300 §32.3)."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N06.water-1",
+            "intent": "request_item",
+            "item": "500mL water bottle",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: 집에 기다리는 사람을 위한 물 요청. 실제 지급은 상대의 소유·동의·검수 뒤에만 성립한다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -2289,7 +2836,86 @@
           "sharedStockEvidenceScope": "Only the authored household storage remainder after all portable allocations; not the full source budget or another co-resident portable inventory. Replace HP source/lot refs if a reserve alternative is selected.",
           "initialServiceKnowledge": []
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 0,
+            "reliability": 0,
+            "affinity": 0,
+            "basis": "가정: 플레이어와 아직 맺은 것이 없어 0으로 둔다. 0은 적대가 아니라 미지의 관계이다."
+          },
+          {
+            "targetRef": "actor.N05",
+            "information": 2,
+            "reliability": 3,
+            "affinity": 4,
+            "basis": "가정: H3 동거인. N05의 값과 대칭이며, 가족 우선 유대의 가장 강한 관계로 둔다. 실제 사건 기록은 아니다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "request_item",
+            "utterance": "물 한 병만 부탁드려요. 집에 기다리는 사람이 있어서요."
+          },
+          {
+            "intent": "share_claim",
+            "utterance": "H3 근처는 아직 조용해요. 밤에만 조금 시끄럽고요."
+          },
+          {
+            "intent": "propose_promise",
+            "utterance": "내일 아침에 다시 올게요. 그때 물이 남으면 나눠드릴게요."
+          },
+          {
+            "intent": "small_talk",
+            "utterance": "오늘 날씨가 좋아서 다행이에요. 빨래라도 말릴 수 있겠네요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "기상, 집안 정리, 가족 몫 물·식량 확인",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "H3에서 머무르기, 집안일",
+            "note": "고정 창구 없음."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "점심 식사, 휴식",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.R",
+            "zoneRef": "zone.R.interior",
+            "activity": "R 방문, 소식 확인, N05 돕기(요청·수락 시에만)",
+            "note": "이동은 실제 경로·권한 검수 뒤에만. 돕는 일은 서비스 운영이 아니다."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "귀가, 저녁 식사, N05와 하루 정리",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H3",
+            "zoneRef": "zone.H3.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "특정 사람의 돌봄과 책임을 우선한다. 넓은 공동체와 특정 유대 사이에서 갈등할 수 있다."
       },
       {
         "id": "actor.N07",
@@ -2328,9 +2954,30 @@
           "comfortG": 6000,
           "hardG": 9000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N07.household-verify",
+          "label": "H4 가구 관리 및 정보 확인",
+          "placeRef": "place.H4",
+          "window": "daytime, no fixed clock",
+          "description": "가정: H4 집안일과 들은 소식을 확인하는 일. 운영하는 서비스가 없다. 확인되지 않은 소식을 사실처럼 전하지 않는다."
+        },
+        "initialProposal": {
+          "id": "proposal.N07.verification-request",
+          "type": "ask_information",
+          "summary": "상대가 전한 소식의 출처를 묻고, 확인된 범위에서만 함께 판단한다. 출처가 확인되지 않으면 보류한다.",
+          "validityMin": 30,
+          "note": "가정: P6 틀에 맞춘 초기 상시 제안. 보류는 거절이 아니며, 임의 바인딩·날조를 하지 않는다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N07.source-G",
+            "intent": "ask_information",
+            "item": "source of G news",
+            "quantity": 1,
+            "targetRef": "actor.P",
+            "note": "가정: 소식 출처 1건에 대한 질문. 출처 확인은 정보 판단의 근거이며, 숨은 상태를 요구하지 않는다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -2374,7 +3021,86 @@
           "sharedStockEvidenceScope": "Only the authored household storage remainder after all portable allocations; not the full source budget or another co-resident portable inventory. Replace HP source/lot refs if a reserve alternative is selected.",
           "initialServiceKnowledge": []
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 0,
+            "reliability": 0,
+            "affinity": 0,
+            "basis": "가정: PERS08 신중한 확인형. 확인된 것이 없어 0으로 둔다. 0은 적대가 아니라 미지의 관계이다."
+          },
+          {
+            "targetRef": "actor.N08",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 1,
+            "basis": "가정: H4 동거인. 함께 산 이력은 있으나 확인을 중시하는 성향상 관계를 작게 둔다. 실제 사건 기록은 아니다."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "ask_information",
+            "utterance": "그 소식은 어디서 들으셨어요? 출처를 알면 저도 판단이 돼요."
+          },
+          {
+            "intent": "ask_clarification",
+            "utterance": "그거 하나가 정확히 뭘 말하는 거예요? 물병을 말하는 거죠?"
+          },
+          {
+            "intent": "refuse_disclosure",
+            "utterance": "그건 제가 아는 범위 밖이라 말씀드릴 수 없어요."
+          },
+          {
+            "intent": "withdraw_proposal",
+            "utterance": "아까 드린 말씀은 없던 걸로 해 주세요. 아직 확인이 안 됐어요."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "기상, 집안 정리, 전날 소식 되짚기",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "H4에서 머무르기, 물건·기록 정리",
+            "note": "고정 창구 없음."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "점심 식사, 휴식",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.G",
+            "zoneRef": "zone.G.interior",
+            "activity": "G 방문, 안내·소식 출처 확인",
+            "note": "이동은 실제 경로·권한 검수 뒤에만. 확인되지 않은 소식은 전하지 않는다."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "귀가, 저녁 식사, N08과 하루 정리",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "예측 가능성과 정보의 근거를 중시한다. 확인하고, 기다리고, 가용 정보를 비교한 뒤에 움직인다."
       },
       {
         "id": "actor.N08",
@@ -2413,9 +3139,30 @@
           "comfortG": 7500,
           "hardG": 11000
         },
-        "initialJob": null,
-        "initialProposal": null,
-        "initialRequests": [],
+        "initialJob": {
+          "id": "job.N08.household-stock",
+          "label": "H4 가구 재고 관리 및 조건부 교환",
+          "placeRef": "place.H4",
+          "window": "daytime, no fixed clock",
+          "description": "가정: H4 자기 몫의 물·식량·전지 관리와 조건부 교환. 운영하는 서비스가 없고, 교환은 실제 소유·합의·검수 뒤에만 성립한다. PERS11을 악인 자동 행동 스크립트로 쓰지 않는다(55 §C)."
+        },
+        "initialProposal": {
+          "id": "proposal.N08.conditional-exchange",
+          "type": "propose_trade",
+          "summary": "조건부 교환: 배터리 셀 1개 → 물 500mL 2병. 조건이 맞을 때만 하며, 물로만 받고 건조식은 받지 않는다. 실제 재고·합의가 없으면 성립하지 않는다.",
+          "validityMin": 30,
+          "note": "가정: P6 틀에 맞춘 초기 상시 제안. N03의 1병↔1팩 상시 조건과 별개이며, 어느 쪽도 정해진 가격이 아니다."
+        },
+        "initialRequests": [
+          {
+            "id": "req.N08.water-2",
+            "intent": "request_item",
+            "item": "500mL water bottle",
+            "quantity": 2,
+            "targetRef": "actor.P",
+            "note": "가정: 교환의 대가로 물을 요청하는 것(일방 지급 요청이 아님). proposal.N08.conditional-exchange의 상대 조건이다."
+          }
+        ],
         "initialRelations": {
           "information": 0,
           "reliability": 0,
@@ -2459,7 +3206,91 @@
           "sharedStockEvidenceScope": "Only the authored household storage remainder after all portable allocations; not the full source budget or another co-resident portable inventory. Replace HP source/lot refs if a reserve alternative is selected.",
           "initialServiceKnowledge": []
         },
-        "actualRuntimeId": null
+        "actualRuntimeId": null,
+        "initialRelationsDirected": [
+          {
+            "targetRef": "actor.P",
+            "information": 0,
+            "reliability": 0,
+            "affinity": -1,
+            "basis": "가정: PERS11 자기이익 우선형의 경계심. -1은 적대가 아니라 낯선 상대에 대한 낮은 친밀이다. 관계만으로 거절·지원 차단을 하지 않는다(300 §32.3)."
+          },
+          {
+            "targetRef": "actor.N07",
+            "information": 1,
+            "reliability": 1,
+            "affinity": 0,
+            "basis": "가정: H4 동거인. 함께 산 이력은 있으나 친밀은 0으로 둔다. N07의 값과 비대칭이며, 방향성 관계는 독립이다(300 §32.3)."
+          }
+        ],
+        "dialogueSamples": [
+          {
+            "intent": "propose_trade",
+            "utterance": "배터리 하나 줄 테니 물 두 병 받을 수 있어요? 그 조건이면 할게요."
+          },
+          {
+            "intent": "respond_proposal",
+            "utterance": "그 조건은 저한테 안 맞아요. 물 한 병이면 생각해 볼게요."
+          },
+          {
+            "intent": "amend_terms",
+            "utterance": "건조식 말고 물로만 바꿔요. 그게 저한테는 더 필요해요."
+          },
+          {
+            "intent": "close_contact",
+            "utterance": "더 얘기해도 결론이 안 나올 것 같아요. 다음에 다시 해요."
+          },
+          {
+            "intent": "threaten",
+            "utterance": "더 가져가시면 그냥 넘어가지 않을 거예요. 제 몫은 제가 지킬 거예요.",
+            "note": "경계 예시: 비폭력적 권리 주장만 담았으며, 무기·공격 방법·상해에 대한 언급은 없다. 300 §32.4의 지원 범위를 벗어나지 않는다."
+          }
+        ],
+        "dailySchedule": [
+          {
+            "slot": "06:00-09:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "기상, 자기 몫 물·식량·전지 확인",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "09:00-12:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "H4에서 머무르기, 물건 정리",
+            "note": "고정 창구 없음."
+          },
+          {
+            "slot": "12:00-14:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "점심 식사, 휴식",
+            "note": "식사는 실제 소유분 범위에서만."
+          },
+          {
+            "slot": "14:00-18:00",
+            "placeRef": "place.C",
+            "zoneRef": "zone.C.interior",
+            "activity": "C 방문, 교환 조건 살피기",
+            "note": "이동은 실제 경로·권한 검수 뒤에만. 교환은 합의·검수 뒤에만 성립."
+          },
+          {
+            "slot": "18:00-21:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "귀가, 저녁 식사",
+            "note": "기본 위치."
+          },
+          {
+            "slot": "21:00-06:00",
+            "placeRef": "place.H4",
+            "zoneRef": "zone.H4.interior",
+            "activity": "수면",
+            "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+          }
+        ],
+        "goal": "개인 이익과 자원 유지를 우선한다. 비용이 큰 제안은 거절하고, 조건이 맞을 때만 교환한다. 신뢰·장기 관계와 개인 이익 사이의 충돌이 과제이다."
       },
       {
         "id": "actor.B1.1",
@@ -4016,17 +4847,140 @@
         "shelter": {
           "interiorBand": 0,
           "waterIngress": false,
-          "heating": "not_installed",
+          "heating": "installed_operating",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "operating",
+          "thermalService": "operating",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.detached",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.dwelling",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.HP.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.dwelling",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "플레이어 주거. 기존 개인 비축의 보관처.",
+            "profileRef": "home",
+            "refs": [
+              "storage.HP"
+            ]
+          },
+          {
+            "instanceId": "inst.HP.guest",
+            "facilityId": "facility.guest",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.dwelling"
+            ],
+            "note": "가정: 빈방을 손님 거처 기능으로 둠. 배정된 손님 NPC 없음.",
+            "profileRef": "home"
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "none",
+          "damageKind": "none",
+          "riskBand": "low",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.home"
+          ],
+          "limitedFacilityIds": [
+            "facility.guest"
+          ],
+          "note": "전쟁 시작 시점에도 온전한 주거. C01의 '기존 일상' 기준선."
+        },
+        "siteStock": {
+          "storageRef": "storage.HP",
+          "owner": "household.HP",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 11,
+            "storedIndexRange": [
+              2,
+              12
+            ],
+            "bodyIdPattern": "HP.water.<1..12>",
+            "waterMl": 5500,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 5,
+            "storedIndexRange": [
+              2,
+              6
+            ],
+            "bodyIdPattern": "HP.food.<1..6>",
+            "gameKcal": 5000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.HP.autumn",
+          "layoutGrid": [
+            10,
+            6
+          ],
+          "layoutMassCapacityG": 15000,
+          "layoutPackedMassG": 7520,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.HP.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.HP",
+            "permission": [
+              "actor.P"
+            ],
+            "capacity": 1,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.P.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.HP.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.HP",
+            "permission": [
+              "actor.P"
+            ],
+            "capacity": 15000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.HP",
+            "layoutRef": "layout.HP.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "authoredRole": "private_home"
       },
       {
         "id": "place.H1",
@@ -4046,7 +5000,7 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "damp",
           "snow": "none",
           "ice": false,
           "mud": false
@@ -4054,17 +5008,130 @@
         "shelter": {
           "interiorBand": 0,
           "waterIngress": false,
-          "heating": "not_installed",
+          "heating": "installed_operating",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "operating",
+          "thermalService": "operating",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.lowrise-multi",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.dwelling",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.H1.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.dwelling",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "N01·N02 주거.",
+            "profileRef": "home",
+            "refs": [
+              "storage.H1"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "none",
+          "damageKind": "none",
+          "riskBand": "low",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.home"
+          ],
+          "limitedFacilityIds": [],
+          "note": "온전한 주거. Z1과 같은 footprint를 공유하나 손상 없음. 지면만 damp(그늘진 진입로, 가정)."
+        },
+        "siteStock": {
+          "storageRef": "storage.H1",
+          "owner": "household.H1",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 110,
+            "storedIndexRange": [
+              3,
+              112
+            ],
+            "bodyIdPattern": "H1.water.<1..112>",
+            "waterMl": 55000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 54,
+            "storedIndexRange": [
+              3,
+              56
+            ],
+            "bodyIdPattern": "H1.food.<1..56>",
+            "gameKcal": 54000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.H1.autumn",
+          "layoutGrid": [
+            10,
+            32
+          ],
+          "layoutMassCapacityG": 85000,
+          "layoutPackedMassG": 74000,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.H1.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.H1",
+            "permission": [
+              "actor.N01",
+              "actor.N02"
+            ],
+            "capacity": 2,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.N01.floor",
+              "rest.N02.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.H1.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.H1",
+            "permission": [
+              "actor.N01",
+              "actor.N02"
+            ],
+            "capacity": 85000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.H1",
+            "layoutRef": "layout.H1.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "authoredRole": "private_home"
       },
       {
         "id": "place.H2",
@@ -4074,7 +5141,7 @@
         "entryRef": "entry.H2",
         "owner": "household.H2",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "minor_structural_damage_authored_not_real_safety_certification",
         "initialSocialEntry": [
           "actor.N03",
           "actor.N04"
@@ -4084,25 +5151,138 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "damp",
           "snow": "none",
           "ice": false,
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
-          "heating": "not_installed",
+          "heating": "installed_not_operating",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "interrupted_at_start",
+          "pipedWater": "operating",
+          "thermalService": "interrupted_at_start",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.lowrise-multi",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.dwelling",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.H2.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.dwelling",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "전력·난방 중단으로 제한 운용. 휴식·보관은 가능.",
+            "profileRef": "home",
+            "refs": [
+              "storage.H2"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "minor",
+          "damageKind": "structure",
+          "riskBand": "moderate",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [],
+          "limitedFacilityIds": [
+            "facility.home"
+          ],
+          "note": "경미한 구조 손상(창호·외벽 갈라짐 수준의 저작 조건)으로 전력·난방 중단. 실제 피해 계산 아님."
+        },
+        "siteStock": {
+          "storageRef": "storage.H2",
+          "owner": "household.H2",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 22,
+            "storedIndexRange": [
+              3,
+              24
+            ],
+            "bodyIdPattern": "H2.water.<1..24>",
+            "waterMl": 11000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 10,
+            "storedIndexRange": [
+              3,
+              12
+            ],
+            "bodyIdPattern": "H2.food.<1..12>",
+            "gameKcal": 10000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.H2.autumn",
+          "layoutGrid": [
+            10,
+            10
+          ],
+          "layoutMassCapacityG": 25000,
+          "layoutPackedMassG": 15040,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.H2.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.H2",
+            "permission": [
+              "actor.N03",
+              "actor.N04"
+            ],
+            "capacity": 2,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.N03.floor",
+              "rest.N04.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.H2.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.H2",
+            "permission": [
+              "actor.N03",
+              "actor.N04"
+            ],
+            "capacity": 25000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.H2",
+            "layoutRef": "layout.H2.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "authoredRole": "private_home"
       },
       {
         "id": "place.H3",
@@ -4112,7 +5292,7 @@
         "entryRef": "entry.H3",
         "owner": "household.H3",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "water_ingress_authored_not_real_safety_certification",
         "initialSocialEntry": [
           "actor.N05",
           "actor.N06"
@@ -4122,25 +5302,138 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "wet",
           "snow": "none",
           "ice": false,
-          "mud": false
+          "mud": true
         },
         "shelter": {
           "interiorBand": 0,
-          "waterIngress": false,
-          "heating": "not_installed",
-          "cover": "authored_covered_dry_interior"
+          "waterIngress": true,
+          "heating": "installed_operating",
+          "cover": "authored_covered_damp_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "interrupted_at_start",
+          "thermalService": "operating",
+          "sanitationService": "interrupted_at_start"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.apartment-block",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.dwelling",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.H3.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.dwelling",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "급수·위생 중단으로 제한 운용. 침수 흔적 있음.",
+            "profileRef": "home",
+            "refs": [
+              "storage.H3"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "minor",
+          "damageKind": "inundation",
+          "riskBand": "moderate",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [],
+          "limitedFacilityIds": [
+            "facility.home"
+          ],
+          "note": "침수(배관 누수 계열의 저작 조건)로 급수·위생 중단. 실제 피해 계산 아님."
+        },
+        "siteStock": {
+          "storageRef": "storage.H3",
+          "owner": "household.H3",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 110,
+            "storedIndexRange": [
+              3,
+              112
+            ],
+            "bodyIdPattern": "H3.water.<1..112>",
+            "waterMl": 55000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 54,
+            "storedIndexRange": [
+              3,
+              56
+            ],
+            "bodyIdPattern": "H3.food.<1..56>",
+            "gameKcal": 54000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.H3.autumn",
+          "layoutGrid": [
+            10,
+            32
+          ],
+          "layoutMassCapacityG": 85000,
+          "layoutPackedMassG": 74000,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.H3.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.H3",
+            "permission": [
+              "actor.N05",
+              "actor.N06"
+            ],
+            "capacity": 2,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.N05.floor",
+              "rest.N06.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.H3.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.H3",
+            "permission": [
+              "actor.N05",
+              "actor.N06"
+            ],
+            "capacity": 85000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.H3",
+            "layoutRef": "layout.H3.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "authoredRole": "private_home"
       },
       {
         "id": "place.H4",
@@ -4150,7 +5443,7 @@
         "entryRef": "entry.H4",
         "owner": "household.H4",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "moderate_structural_damage_authored_not_real_safety_certification",
         "initialSocialEntry": [
           "actor.N07",
           "actor.N08"
@@ -4160,25 +5453,138 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "damp",
           "snow": "none",
           "ice": false,
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
-          "heating": "not_installed",
-          "cover": "authored_covered_dry_interior"
+          "heating": "installed_not_operating",
+          "cover": "authored_partial_cover_damaged_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "interrupted_at_start",
+          "pipedWater": "interrupted_at_start",
+          "thermalService": "interrupted_at_start",
+          "sanitationService": "interrupted_at_start"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.apartment-block",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.dwelling",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.H4.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.dwelling",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "중간 구조 손상 + 전력·급수·위생 중단으로 제한 운용.",
+            "profileRef": "home",
+            "refs": [
+              "storage.H4"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "moderate",
+          "damageKind": "structure",
+          "riskBand": "high",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [],
+          "limitedFacilityIds": [
+            "facility.home"
+          ],
+          "note": "13곳 중 가장 큰 저작 손상. 전력·급수·난방·위생 전부 중단. 실제 피해 계산 아님."
+        },
+        "siteStock": {
+          "storageRef": "storage.H4",
+          "owner": "household.H4",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 54,
+            "storedIndexRange": [
+              3,
+              56
+            ],
+            "bodyIdPattern": "H4.water.<1..56>",
+            "waterMl": 27000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 26,
+            "storedIndexRange": [
+              3,
+              28
+            ],
+            "bodyIdPattern": "H4.food.<1..28>",
+            "gameKcal": 26000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.H4.autumn",
+          "layoutGrid": [
+            10,
+            18
+          ],
+          "layoutMassCapacityG": 45000,
+          "layoutPackedMassG": 36480,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.H4.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.H4",
+            "permission": [
+              "actor.N07",
+              "actor.N08"
+            ],
+            "capacity": 2,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.N07.floor",
+              "rest.N08.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.H4.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.H4",
+            "permission": [
+              "actor.N07",
+              "actor.N08"
+            ],
+            "capacity": 45000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.H4",
+            "layoutRef": "layout.H4.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "authoredRole": "private_home"
       },
       {
         "id": "place.C",
@@ -4206,19 +5612,143 @@
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
           "heating": "not_installed",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "operating",
+          "thermalService": "not_installed",
+          "sanitationService": "not_installed"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.small-shop",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.retail",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.C.convenience",
+            "facilityId": "facility.convenience",
+            "scope": "I_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.retail",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "소형 소매. 교환 서비스 운영처.",
+            "profileRef": "convenience",
+            "operatorRef": "actor.N03",
+            "refs": [
+              "svc.C.exchange",
+              "stock.reference.C.storage"
+            ]
+          },
+          {
+            "instanceId": "inst.C.grocery",
+            "facilityId": "facility.grocery",
+            "scope": "R_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.retail",
+              "zone.storage"
+            ],
+            "note": "소매 대안. C의 기존 식품 재고를 공유하며 별도 재고 없음.",
+            "profileRef": "grocery",
+            "operatorRef": "actor.N03",
+            "refs": [
+              "stock.reference.C.storage"
+            ]
+          },
+          {
+            "instanceId": "inst.C.supermarket",
+            "facilityId": "facility.supermarket",
+            "scope": "R_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.retail",
+              "zone.storage"
+            ],
+            "note": "소매 대안. 같은 소매 원천의 여러 구획이라는 overlay 주석을 따름. 구역마다 재고 복제 금지.",
+            "profileRef": "grocery",
+            "operatorRef": "actor.N03",
+            "refs": [
+              "stock.reference.C.storage"
+            ]
+          },
+          {
+            "instanceId": "inst.C.household",
+            "facilityId": "facility.household",
+            "scope": "C_other",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.retail",
+              "zone.storage"
+            ],
+            "note": "생활용품 소매. C 기존 재고(보관함·전지·조명)와 일치.",
+            "profileRef": "general-retail",
+            "operatorRef": "actor.N03",
+            "refs": [
+              "stock.reference.C.storage"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "none",
+          "damageKind": "none",
+          "riskBand": "moderate",
+          "anchorRefs": [
+            "W01",
+            "W02"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.convenience",
+            "facility.household"
+          ],
+          "limitedFacilityIds": [
+            "facility.grocery",
+            "facility.supermarket"
+          ],
+          "note": "건물 손상 없음. 다만 낮 시간대 공용 소매라 비상 시 인파·접근 부담이 있어 위험도만 중간."
+        },
+        "siteStock": {
+          "storageRef": "stock.reference.C.storage",
+          "owner": "fictional.retail.C",
+          "basis": "existing_siteBodyPlacements_only_no_new_bodies",
+          "bodiesByKey": {
+            "bag": 1,
+            "can": 8,
+            "cell": 4,
+            "dry": 24,
+            "light": 2,
+            "pouch": 6,
+            "retort": 4,
+            "snack": 12,
+            "w1": 12,
+            "w200": 12,
+            "w500": 48
+          },
+          "totalBodies": 133,
+          "waterMl": 38400,
+          "gameKcal": 37000,
+          "note": "기존 siteBodyPlacements 421몸체 중 해당 장소분. 설치 몸체(라디오·매트·담요 포함) 기준."
+        },
+        "existingServices": [
+          "svc.C.exchange"
+        ],
+        "authoredRole": "small_retail"
       },
       {
         "id": "place.G",
@@ -4246,19 +5776,192 @@
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
-          "heating": "not_installed",
+          "heating": "installed_operating",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "operating",
+          "thermalService": "operating",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.large-hall",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.common",
+          "zone.shared-living",
+          "zone.public-service",
+          "zone.care",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.G.community",
+            "facilityId": "facility.community",
+            "scope": "I_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.common",
+              "zone.shared-living",
+              "zone.public-service"
+            ],
+            "note": "공동체 지원 거점. 배급·정보 서비스 운영처.",
+            "operatorRef": "actor.N04",
+            "refs": [
+              "svc.G.distribution",
+              "svc.G.information"
+            ]
+          },
+          {
+            "instanceId": "inst.G.clinic",
+            "facilityId": "facility.clinic",
+            "scope": "C_care_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.care"
+            ],
+            "note": "M 역할 장소. 문의·연락·의뢰만 가능. clinicalCare false 유지. 진단·용량·처치 효과 없음.",
+            "profileRef": "medical-service",
+            "operatorRef": "actor.N04",
+            "refs": [
+              "svc.G.information"
+            ]
+          },
+          {
+            "instanceId": "inst.G.pharmacy",
+            "facilityId": "facility.pharmacy",
+            "scope": "C_care_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.retail",
+              "zone.care"
+            ],
+            "note": "조건부. 약품 실재고 없음. OTC·드레싱 맥락만. 실제 약품은 별도 임상 선정 필요(MF14).",
+            "profileRef": "pharmacy",
+            "operatorRef": "actor.N04"
+          },
+          {
+            "instanceId": "inst.G.library",
+            "facilityId": "facility.library",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.common",
+              "zone.public-service"
+            ],
+            "note": "정보 서비스의 열람·자료 기능. 대출 재고 없음.",
+            "operatorRef": "actor.N04",
+            "refs": [
+              "svc.G.information"
+            ]
+          },
+          {
+            "instanceId": "inst.G.sports",
+            "facilityId": "facility.sports",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.common"
+            ],
+            "note": "대형 홀의 운동 이용. 장비 재고·전용 서비스 없음. 프로토타입 '지원 체육관' 명칭의 대응처."
+          },
+          {
+            "instanceId": "inst.G.civic",
+            "facilityId": "facility.civic",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.public-service",
+              "zone.common"
+            ],
+            "note": "행정 문의 연락처. 행정 권한·직원 없음. N04 정보 서비스를 통한 연락만.",
+            "operatorRef": "actor.N04",
+            "refs": [
+              "svc.G.information"
+            ]
+          },
+          {
+            "instanceId": "inst.G.utility-service",
+            "facilityId": "facility.utility-service",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.public-service"
+            ],
+            "note": "생활 기반시설 현황 안내·연락처. 공급자 아님. 전력·급수를 생성·복구하지 않음.",
+            "operatorRef": "actor.N04",
+            "refs": [
+              "svc.G.information"
+            ]
+          },
+          {
+            "instanceId": "inst.G.emergency-service",
+            "facilityId": "facility.emergency-service",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.public-service"
+            ],
+            "note": "공적 응급 지원 문의·연락만. 출동 인력·차량 없음. 출동 능력을 만들지 않음.",
+            "operatorRef": "actor.N04",
+            "refs": [
+              "svc.G.information"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "none",
+          "damageKind": "none",
+          "riskBand": "low",
+          "anchorRefs": [
+            "W01",
+            "W02"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.community"
+          ],
+          "limitedFacilityIds": [
+            "facility.clinic",
+            "facility.pharmacy",
+            "facility.library",
+            "facility.sports",
+            "facility.civic",
+            "facility.utility-service",
+            "facility.emergency-service"
+          ],
+          "note": "완전 가동 중인 공동체 거점. W02 비상대응 체제 아래 지역 조정·안내의 중심. 대형 홀이라 난방 가동에도 실내 밴드 -1(가정)."
+        },
+        "siteStock": {
+          "storageRef": "stock.reference.G.storage",
+          "owner": "fictional.community.G",
+          "basis": "existing_siteBodyPlacements_only_no_new_bodies",
+          "bodiesByKey": {
+            "blanket": 4,
+            "cell": 6,
+            "dry": 12,
+            "radio": 2,
+            "w2": 6,
+            "w500": 24
+          },
+          "totalBodies": 54,
+          "waterMl": 24000,
+          "gameKcal": 12000,
+          "note": "기존 siteBodyPlacements 421몸체 중 해당 장소분. 설치 몸체(라디오·매트·담요 포함) 기준."
+        },
+        "existingServices": [
+          "svc.G.distribution",
+          "svc.G.information"
+        ],
+        "authoredRole": "community_support"
       },
       {
         "id": "place.R",
@@ -4268,7 +5971,7 @@
         "entryRef": "entry.R",
         "owner": "fictional.refuge.R",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "access_impaired_authored_not_real_safety_certification",
         "initialSocialEntry": "public_visitors",
         "entryPolicy": "public foyer during authored window; no storage/private room/asset-taking right",
         "visitorClockWindows": [
@@ -4280,7 +5983,7 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "damp",
           "snow": "none",
           "ice": false,
           "mud": false
@@ -4288,17 +5991,134 @@
         "shelter": {
           "interiorBand": 0,
           "waterIngress": false,
-          "heating": "not_installed",
+          "heating": "installed_operating",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "interrupted_at_start",
+          "pipedWater": "operating",
+          "thermalService": "operating",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.institutional",
+          "scope": "R_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.shared-living",
+          "zone.sleep",
+          "zone.storage",
+          "zone.public-service",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.R.shelter",
+            "facilityId": "facility.shelter",
+            "scope": "I_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep",
+              "zone.storage"
+            ],
+            "note": "대체 거처·대피소. 휴식 4자리 운영처.",
+            "profileRef": "shelter",
+            "operatorRef": "actor.N05",
+            "refs": [
+              "svc.R.admission",
+              "svc.R.rest",
+              "svc.R.distribution"
+            ]
+          },
+          {
+            "instanceId": "inst.R.public-health",
+            "facilityId": "facility.public-health",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.public-service"
+            ],
+            "note": "보건 안내·접수·의뢰만. 임상 기능 없음. G 의원으로의 의뢰 경로.",
+            "operatorRef": "actor.N05",
+            "refs": [
+              "svc.R.admission"
+            ]
+          },
+          {
+            "instanceId": "inst.R.religious",
+            "facilityId": "facility.religious",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living"
+            ],
+            "note": "가정: 대피소 내 조용한 모임·기도 구역. 전용 인력·물품 없음."
+          },
+          {
+            "instanceId": "inst.R.temporary",
+            "facilityId": "facility.temporary",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep"
+            ],
+            "note": "대피소 내 구획된 임시 개별 거처 기능. 휴식 자리 4개와 동일 범위. 별도 침상 없음.",
+            "profileRef": "shelter",
+            "operatorRef": "actor.N05",
+            "refs": [
+              "svc.R.rest"
+            ]
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "minor",
+          "damageKind": "access",
+          "riskBand": "moderate",
+          "anchorRefs": [
+            "W01",
+            "W02",
+            "H04"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.shelter"
+          ],
+          "limitedFacilityIds": [
+            "facility.public-health",
+            "facility.religious",
+            "facility.temporary"
+          ],
+          "note": "진입로 접근 저하(저작 조건) + 전력 중단. H04의 피란 수요 취합 대상 시설. 수용 자체는 가능."
+        },
+        "siteStock": {
+          "storageRef": "stock.reference.R.storage",
+          "owner": "fictional.refuge.R",
+          "basis": "existing_siteBodyPlacements_only_no_new_bodies",
+          "bodiesByKey": {
+            "blanket": 4,
+            "cell": 4,
+            "dry": 8,
+            "light": 2,
+            "mat": 4,
+            "w500": 24
+          },
+          "totalBodies": 46,
+          "waterMl": 12000,
+          "gameKcal": 8000,
+          "note": "기존 siteBodyPlacements 421몸체 중 해당 장소분. 설치 몸체(라디오·매트·담요 포함) 기준."
+        },
+        "existingServices": [
+          "svc.R.admission",
+          "svc.R.rest",
+          "svc.R.distribution"
+        ],
+        "authoredRole": "exchange_point"
       },
       {
         "id": "place.W",
@@ -4323,19 +6143,114 @@
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
           "heating": "not_installed",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "not_installed",
+          "thermalService": "not_installed",
+          "sanitationService": "not_installed"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.warehouse",
+          "scope": "R_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.storage",
+          "zone.circulation",
+          "zone.work"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.W.warehouse",
+            "facilityId": "facility.warehouse",
+            "scope": "R_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "보관·창고. 보관 서비스 운영처.",
+            "profileRef": "transfer",
+            "operatorRef": "actor.N03",
+            "refs": [
+              "svc.W.storage",
+              "stock.reference.W.storage"
+            ]
+          },
+          {
+            "instanceId": "inst.W.distribution",
+            "facilityId": "facility.distribution",
+            "scope": "R_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.storage",
+              "zone.public-service"
+            ],
+            "note": "유한 이전·보관 기능만. 기존 요구가 storage/parking이므로 식량·물 배급으로 치환하지 않음.",
+            "profileRef": "transfer",
+            "operatorRef": "actor.N03",
+            "refs": [
+              "svc.W.storage"
+            ]
+          },
+          {
+            "instanceId": "inst.W.office",
+            "facilityId": "facility.office",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.work"
+            ],
+            "note": "가정: 보관 관리자(N03)의 행정 구역. 별도 직원·장비 없음.",
+            "profileRef": "workplace",
+            "operatorRef": "actor.N03"
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "none",
+          "damageKind": "none",
+          "riskBand": "low",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.warehouse"
+          ],
+          "limitedFacilityIds": [
+            "facility.distribution",
+            "facility.office"
+          ],
+          "note": "보관 전용. 관리자만 출입. 손상 없음."
+        },
+        "siteStock": {
+          "storageRef": "stock.reference.W.storage",
+          "owner": "fictional.storage.W",
+          "basis": "existing_siteBodyPlacements_only_no_new_bodies",
+          "bodiesByKey": {
+            "box": 8,
+            "cell": 12,
+            "dry": 48,
+            "w2": 24,
+            "w500": 96
+          },
+          "totalBodies": 188,
+          "waterMl": 96000,
+          "gameKcal": 48000,
+          "note": "기존 siteBodyPlacements 421몸체 중 해당 장소분. 설치 몸체(라디오·매트·담요 포함) 기준."
+        },
+        "existingServices": [
+          "svc.W.storage"
+        ],
+        "authoredRole": "limited_store"
       },
       {
         "id": "place.Z1",
@@ -4363,19 +6278,152 @@
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
           "heating": "not_installed",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "operating",
+          "thermalService": "not_installed",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.lowrise-multi",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.shared-living",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.Z1.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "H1과 footprint 공유하는 별도 배경 공간의 주거 기능.",
+            "profileRef": "home",
+            "refs": [
+              "storage.B1"
+            ]
+          },
+          {
+            "instanceId": "inst.Z1.dorm",
+            "facilityId": "facility.dorm",
+            "scope": "C_other",
+            "status": "operating",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep"
+            ],
+            "note": "B1 4명의 공동거주 기능.",
+            "profileRef": "home"
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "none",
+          "damageKind": "none",
+          "riskBand": "low",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [
+            "facility.home",
+            "facility.dorm"
+          ],
+          "limitedFacilityIds": [],
+          "note": "H1과 같은 footprint·같은 온전 상태 공유."
+        },
+        "siteStock": {
+          "storageRef": "storage.B1",
+          "owner": "household.B1",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 44,
+            "storedIndexRange": [
+              5,
+              48
+            ],
+            "bodyIdPattern": "B1.water.<1..48>",
+            "waterMl": 22000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 20,
+            "storedIndexRange": [
+              5,
+              24
+            ],
+            "bodyIdPattern": "B1.food.<1..24>",
+            "gameKcal": 20000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.B1.autumn",
+          "layoutGrid": [
+            10,
+            18
+          ],
+          "layoutMassCapacityG": 40000,
+          "layoutPackedMassG": 30080,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.Z1.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.B1",
+            "permission": [
+              "actor.B1.1",
+              "actor.B1.2",
+              "actor.B1.3",
+              "actor.B1.4"
+            ],
+            "capacity": 4,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.B1.1.floor",
+              "rest.B1.2.floor",
+              "rest.B1.3.floor",
+              "rest.B1.4.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.Z1.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.B1",
+            "permission": [
+              "actor.B1.1",
+              "actor.B1.2",
+              "actor.B1.3",
+              "actor.B1.4"
+            ],
+            "capacity": 40000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.B1",
+            "layoutRef": "layout.B1.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "sharedFootprintWith": "place.H1",
+        "addsBuilding": false
       },
       {
         "id": "place.Z2",
@@ -4385,7 +6433,7 @@
         "entryRef": "entry.Z2",
         "owner": "household.B2",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "minor_structural_damage_authored_not_real_safety_certification",
         "initialSocialEntry": [
           "actor.B2.1",
           "actor.B2.2",
@@ -4397,25 +6445,158 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "damp",
           "snow": "none",
           "ice": false,
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
           "heating": "not_installed",
           "cover": "authored_covered_dry_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "interrupted_at_start",
+          "pipedWater": "operating",
+          "thermalService": "not_installed",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.lowrise-multi",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.shared-living",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.Z2.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "H2와 footprint·구조 손상 공유. 전력 중단.",
+            "profileRef": "home",
+            "refs": [
+              "storage.B2"
+            ]
+          },
+          {
+            "instanceId": "inst.Z2.dorm",
+            "facilityId": "facility.dorm",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep"
+            ],
+            "note": "B2 4명의 공동거주 기능. 전력 중단으로 제한.",
+            "profileRef": "home"
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "minor",
+          "damageKind": "structure",
+          "riskBand": "moderate",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [],
+          "limitedFacilityIds": [
+            "facility.home",
+            "facility.dorm"
+          ],
+          "note": "H2와 같은 footprint·같은 경미 구조 손상 공유."
+        },
+        "siteStock": {
+          "storageRef": "storage.B2",
+          "owner": "household.B2",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 108,
+            "storedIndexRange": [
+              5,
+              112
+            ],
+            "bodyIdPattern": "B2.water.<1..112>",
+            "waterMl": 54000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 52,
+            "storedIndexRange": [
+              5,
+              56
+            ],
+            "bodyIdPattern": "B2.food.<1..56>",
+            "gameKcal": 52000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.B2.autumn",
+          "layoutGrid": [
+            10,
+            34
+          ],
+          "layoutMassCapacityG": 90000,
+          "layoutPackedMassG": 72960,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.Z2.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.B2",
+            "permission": [
+              "actor.B2.1",
+              "actor.B2.2",
+              "actor.B2.3",
+              "actor.B2.4"
+            ],
+            "capacity": 4,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.B2.1.floor",
+              "rest.B2.2.floor",
+              "rest.B2.3.floor",
+              "rest.B2.4.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.Z2.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.B2",
+            "permission": [
+              "actor.B2.1",
+              "actor.B2.2",
+              "actor.B2.3",
+              "actor.B2.4"
+            ],
+            "capacity": 90000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.B2",
+            "layoutRef": "layout.B2.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "sharedFootprintWith": "place.H2",
+        "addsBuilding": false
       },
       {
         "id": "place.Z3",
@@ -4425,7 +6606,7 @@
         "entryRef": "entry.Z3",
         "owner": "household.B3",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "water_ingress_authored_not_real_safety_certification",
         "initialSocialEntry": [
           "actor.B3.1",
           "actor.B3.2",
@@ -4437,25 +6618,158 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "wet",
           "snow": "none",
           "ice": false,
-          "mud": false
+          "mud": true
         },
         "shelter": {
-          "interiorBand": 0,
-          "waterIngress": false,
+          "interiorBand": -1,
+          "waterIngress": true,
           "heating": "not_installed",
-          "cover": "authored_covered_dry_interior"
+          "cover": "authored_covered_damp_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "operating",
+          "pipedWater": "interrupted_at_start",
+          "thermalService": "not_installed",
+          "sanitationService": "operating"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.apartment-block",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.shared-living",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.Z3.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "H3와 footprint·침수 공유. 급수 중단.",
+            "profileRef": "home",
+            "refs": [
+              "storage.B3"
+            ]
+          },
+          {
+            "instanceId": "inst.Z3.dorm",
+            "facilityId": "facility.dorm",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep"
+            ],
+            "note": "B3 4명의 공동거주 기능. 급수 중단으로 제한.",
+            "profileRef": "home"
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "minor",
+          "damageKind": "inundation",
+          "riskBand": "moderate",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [],
+          "limitedFacilityIds": [
+            "facility.home",
+            "facility.dorm"
+          ],
+          "note": "H3와 같은 footprint·같은 침수 공유."
+        },
+        "siteStock": {
+          "storageRef": "storage.B3",
+          "owner": "household.B3",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 220,
+            "storedIndexRange": [
+              5,
+              224
+            ],
+            "bodyIdPattern": "B3.water.<1..224>",
+            "waterMl": 110000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 108,
+            "storedIndexRange": [
+              5,
+              112
+            ],
+            "bodyIdPattern": "B3.food.<1..112>",
+            "gameKcal": 108000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.B3.autumn",
+          "layoutGrid": [
+            10,
+            62
+          ],
+          "layoutMassCapacityG": 160000,
+          "layoutPackedMassG": 148000,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.Z3.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.B3",
+            "permission": [
+              "actor.B3.1",
+              "actor.B3.2",
+              "actor.B3.3",
+              "actor.B3.4"
+            ],
+            "capacity": 4,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.B3.1.floor",
+              "rest.B3.2.floor",
+              "rest.B3.3.floor",
+              "rest.B3.4.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.Z3.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.B3",
+            "permission": [
+              "actor.B3.1",
+              "actor.B3.2",
+              "actor.B3.3",
+              "actor.B3.4"
+            ],
+            "capacity": 160000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.B3",
+            "layoutRef": "layout.B3.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "sharedFootprintWith": "place.H3",
+        "addsBuilding": false
       },
       {
         "id": "place.Z4",
@@ -4465,7 +6779,7 @@
         "entryRef": "entry.Z4",
         "owner": "household.B4",
         "sourceDoesNotEstablishOwnerOrUse": true,
-        "initialPhysicalCondition": "normal_authored_access_not_real_safety_certification",
+        "initialPhysicalCondition": "moderate_structural_damage_authored_not_real_safety_certification",
         "initialSocialEntry": [
           "actor.B4.1",
           "actor.B4.2",
@@ -4477,25 +6791,158 @@
         "entryPurpose": "review.access_or_return",
         "entryMinutes": 1,
         "initialGround": {
-          "wetness": "dry",
+          "wetness": "damp",
           "snow": "none",
           "ice": false,
           "mud": false
         },
         "shelter": {
-          "interiorBand": 0,
+          "interiorBand": -1,
           "waterIngress": false,
           "heating": "not_installed",
-          "cover": "authored_covered_dry_interior"
+          "cover": "authored_partial_cover_damaged_interior"
         },
         "shelterMeaning": "Interior band is an authored gameplay condition, not proof of operating heating or a source of electricity. If selected incident removes this exact cover, existing effective-environment rules apply.",
         "infrastructure": {
-          "mainsPower": "not_assigned",
-          "pipedWater": "not_assigned",
-          "thermalService": "not_assigned",
-          "sanitationService": "not_assigned"
+          "mainsPower": "interrupted_at_start",
+          "pipedWater": "interrupted_at_start",
+          "thermalService": "not_installed",
+          "sanitationService": "interrupted_at_start"
         },
-        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge."
+        "observation": "Initial actor knows its actual occupied interior and own granted scope; other interiors/stock/current passage require an eligible observation. No source-map bulk knowledge.",
+        "buildingForm": {
+          "formId": "form.apartment-block",
+          "scope": "I_context",
+          "basis": "authored_assumption",
+          "note": "OSM 태그는 building=yes만 있어 형태를 추정하지 않음. 역할·공유 구조에 따른 저작 배정."
+        },
+        "zonesL1": [
+          "zone.shared-living",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation"
+        ],
+        "facilityInstances": [
+          {
+            "instanceId": "inst.Z4.home",
+            "facilityId": "facility.home",
+            "scope": "I_context",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep",
+              "zone.storage",
+              "zone.circulation"
+            ],
+            "note": "H4와 footprint·중간 구조 손상 공유.",
+            "profileRef": "home",
+            "refs": [
+              "storage.B4"
+            ]
+          },
+          {
+            "instanceId": "inst.Z4.dorm",
+            "facilityId": "facility.dorm",
+            "scope": "C_other",
+            "status": "limited",
+            "zoneRefs": [
+              "zone.shared-living",
+              "zone.sleep"
+            ],
+            "note": "B4 4명의 공동거주 기능. 전력·급수 중단으로 제한.",
+            "profileRef": "home"
+          }
+        ],
+        "warImpact": {
+          "damageLevel": "moderate",
+          "damageKind": "structure",
+          "riskBand": "high",
+          "anchorRefs": [
+            "W01"
+          ],
+          "chapterRef": "C01",
+          "usableFacilityIds": [],
+          "limitedFacilityIds": [
+            "facility.home",
+            "facility.dorm"
+          ],
+          "note": "H4와 같은 footprint·같은 중간 구조 손상 공유."
+        },
+        "siteStock": {
+          "storageRef": "storage.B4",
+          "owner": "household.B4",
+          "basis": "existing_private_lots_only_no_new_bodies",
+          "water": {
+            "storedBodies": 220,
+            "storedIndexRange": [
+              5,
+              224
+            ],
+            "bodyIdPattern": "B4.water.<1..224>",
+            "waterMl": 110000,
+            "configurationRef": "U209.configuration.water-pack-500ml.v0.1"
+          },
+          "food": {
+            "storedBodies": 108,
+            "storedIndexRange": [
+              5,
+              112
+            ],
+            "bodyIdPattern": "B4.food.<1..112>",
+            "gameKcal": 108000,
+            "configurationRef": "U231.ration.A.v1"
+          },
+          "layoutRef": "layout.B4.autumn",
+          "layoutGrid": [
+            10,
+            62
+          ],
+          "layoutMassCapacityG": 160000,
+          "layoutPackedMassG": 148000,
+          "note": "사이트 재고는 기존 개인 비축 lot 중 휴대 중이 아닌 보관분만을 사이트 단위로 노출한 것. 새 몸체 0개. 보존 합계(물 899몸체·식량 437몸체) 유지."
+        },
+        "siteServices": [
+          {
+            "id": "svc.Z4.rest",
+            "purpose": "review.rest",
+            "operatorRef": null,
+            "authority": "household.B4",
+            "permission": [
+              "actor.B4.1",
+              "actor.B4.2",
+              "actor.B4.3",
+              "actor.B4.4"
+            ],
+            "capacity": 4,
+            "unit": "distinct occupied rest positions",
+            "restPositionRefs": [
+              "rest.B4.1.floor",
+              "rest.B4.2.floor",
+              "rest.B4.3.floor",
+              "rest.B4.4.floor"
+            ],
+            "note": "기존 휴식 자리 바인딩. 신규 자리 없음."
+          },
+          {
+            "id": "svc.Z4.storage",
+            "purpose": "review.relocate_asset",
+            "operatorRef": null,
+            "authority": "household.B4",
+            "permission": [
+              "actor.B4.1",
+              "actor.B4.2",
+              "actor.B4.3",
+              "actor.B4.4"
+            ],
+            "capacity": 160000,
+            "unit": "mass capacity grams in authored autumn layout",
+            "storageRef": "storage.B4",
+            "layoutRef": "layout.B4.autumn",
+            "note": "동거인 전용 보관 접근. 소유권 병합·원격 조작 없음."
+          }
+        ],
+        "sharedFootprintWith": "place.H4",
+        "addsBuilding": false
       }
     ],
     "routes": [
@@ -6089,6 +8536,595 @@
       "npcRuns": 0,
       "wholeRunPlays": 0,
       "newCIExecuted": false
+    },
+    "npcAuthoring20261211": {
+      "id": "NPC-AUTHORING-MIGRATION-E1-2026-12-11",
+      "decision": "E1-A",
+      "decisionDateKst": "2026-12-11",
+      "sourceFile": "docs/research-data/npc-authoring-n01-n08-v0.1-2026-12-11.json",
+      "sourceId": "NPC-AUTHORING-N01-N08-v0.1-2026-12-11",
+      "scope": "FAB actors actor.N01-actor.N08 only. actor.P and actor.B1.1-B4.4 untouched.",
+      "counts": {
+        "individuallyAuthoredNpcs": 8,
+        "dialogueSamplesTotal": 34,
+        "dialogueSamplesPerNpc": {
+          "N01": 5,
+          "N02": 4,
+          "N03": 4,
+          "N04": 4,
+          "N05": 4,
+          "N06": 4,
+          "N07": 4,
+          "N08": 5
+        },
+        "intentsCovered": 20,
+        "intentsNotCovered": 0,
+        "initialJobsDefined": 8,
+        "initialProposalsDefined": 8,
+        "initialRequestsTotal": 9,
+        "directedRelationSeeds": 18,
+        "scheduleSlotsPerNpc": 6,
+        "scheduleSlotsTotal": 48,
+        "templateNpcs": 16,
+        "templateDifferentiators": 16
+      },
+      "numberRules": {
+        "relationRange": "Directed information/reliability/affinity each in [-10, +10], per 300 §32.3. A->B and B->A are independent.",
+        "relationSeedsAreAssumptions": "Every relation seed value in this file is marked 가정 (assumption). No source records any initial relation value: the ledger has all initialRelations 0 and only co-resident name knowledge. Seed magnitudes reuse only the 300 §32.3 step sizes (+1 for a matched report, +2 for received help / kept promise) and never exceed +4, so no seed claims a strong bond the fiction has not established.",
+        "mentalAndBodyUnchanged": "mental (acute 10, distress 0) and body (alive, awake, mobilityBand 3, handBand 3, episodes []) are carried over unchanged from the ledger for all 24 NPCs. The 0-100 scale for acute/distress is a 가정: no source states the scale bounds; the values themselves are the ledger's, not new inventions.",
+        "needsUnchanged": "initialNeeds 6-axis values are carried over unchanged from the ledger for all 24 NPCs. This file adds no new needs numbers.",
+        "quantities": "Request/proposal quantities are positive integers of already-defined units (500mL bottle, 280g pack, 1 battery cell). No new unit is introduced."
+      },
+      "scheduleFormat": {
+        "name": "dailySchedule: time-slot x place table (minimum form)",
+        "slots": [
+          {
+            "slot": "06:00-09:00",
+            "label": "아침"
+          },
+          {
+            "slot": "09:00-12:00",
+            "label": "오전"
+          },
+          {
+            "slot": "12:00-14:00",
+            "label": "점심"
+          },
+          {
+            "slot": "14:00-18:00",
+            "label": "오후"
+          },
+          {
+            "slot": "18:00-21:00",
+            "label": "저녁"
+          },
+          {
+            "slot": "21:00-06:00",
+            "label": "밤/수면"
+          }
+        ],
+        "rowFields": [
+          "slot",
+          "placeRef",
+          "zoneRef",
+          "activity",
+          "note"
+        ],
+        "semantics": [
+          "A schedule row is a default location / opportunity, NOT a forced job. This follows npcPolicy.daily ('No mandatory sleep/eating schedule for all named NPCs') and the service autonomyBoundary ('A timetable is an opportunity, not a forced NPC job. A travelling, sleeping, dead, occupied, unwilling or absent operator cannot provide an actual service.').",
+          "An NPC may deviate from its row when its own needs cross the FI thresholds (118 §7.4: water/energy/sleep/fatigue), when a P3 interruption applies, or when an accepted Job/proposal takes precedence (rolePolicies commonOrder). Deviation is not a schedule violation and creates no penalty by itself.",
+          "Service windows are the only rows with clock authority: svc.C.exchange 09:00-18:00, svc.G.distribution/information 09:00-17:00, svc.R.distribution 09:00-19:00, svc.R.admission/rest all day, svc.W.storage all day. Outside its window an operator row still names the place but the service is not offered.",
+          "Night rows (21:00-06:00) are rest/sleep at the NPC's home place. They do not assert a sleep need value or a sleep effect; sleep need and effects remain governed by FI-SURVIVAL-A.",
+          "N03/N04/N05 rows resolve the home-vs-starting-place split in the ledger (N03 home H2 / starts at C, N04 home H2 / starts at G, N05 home H3 / starts at R): daytime rows are at the service place, morning/evening/night rows at home. No new place is claimed."
+        ]
+      },
+      "intentCoverage": {
+        "registry": "20 speech intents from dialogue-intent-registry-v0.1-2026-12-06.json",
+        "intents": [
+          "request_item",
+          "propose_trade",
+          "withdraw_proposal",
+          "propose_promise",
+          "ask_information",
+          "share_claim",
+          "share_correction",
+          "apologize",
+          "reference_memory",
+          "explain_past_action",
+          "propose_companionship",
+          "small_talk",
+          "request_completion",
+          "ask_clarification",
+          "respond_proposal",
+          "amend_terms",
+          "refuse_disclosure",
+          "threaten",
+          "close_contact",
+          "thank"
+        ],
+        "coverageNote": "All 20 intents are used by at least one sample across N01-N08 (threaten only by N08, as a boundary example). Samples are authored voice examples for the NPC's tone and intent use, not runtime-generated lines and not a per-NPC long persona script (per 284: no per-NPC long persona or script is added). LLM B interprets player input only; NPC replies are composed from approved templates and these samples guide tone.",
+        "languageNote": "Samples are natural contemporary Korean for a modern-Korea war-survival setting over 56 days. They assert no hidden world state, no other NPC's stock, and no future event. Claims are hedged where the NPC has not verified them ('직접 확인한 건 아니에요', '제가 아는 범위에서만')."
+      },
+      "templateDecision": {
+        "scope": [
+          "actor.B1.1",
+          "actor.B1.2",
+          "actor.B1.3",
+          "actor.B1.4",
+          "actor.B2.1",
+          "actor.B2.2",
+          "actor.B2.3",
+          "actor.B2.4",
+          "actor.B3.1",
+          "actor.B3.2",
+          "actor.B3.3",
+          "actor.B3.4",
+          "actor.B4.1",
+          "actor.B4.2",
+          "actor.B4.3",
+          "actor.B4.4"
+        ],
+        "decision": "template (템플릿으로 둔다). 개별 저작하지 않는다.",
+        "reasons": [
+          "LLM 직접 대화 B의 범위는 '유효한 플레이어와 한 NPC의 직접 대화'뿐이며(279), 배경 인물에게는 LLM을 호출하지 않는다(118 §7.4). B 16명에게는 대화 저작이 필요하지 않다.",
+          "B 16명은 '처음에는 이름을 모르는 NPC'(initiallyUnidentifiedIndividualNpc)이다. 이름을 모르는 인물에게 개별 말투·대사를 붙이면 식별 전부터 개성을 노출해 설계와 모순된다.",
+          "장부의 B 16명은 needs(300/350/200/250)·mental(acute 10, distress 0)·body가 완전히 동일하도록 이미 정해져 있다. 이를 개별화하면 장부의 비교 계정(B1 3일, B2 7일, B3 14일, B4 14일 비축 비교, 118 §7.2)이 깨진다.",
+          "118 §7.3에 따라 익명의 개별화는 실제 적격 접촉·명시 작중 사건을 통해서만 일어나며, 과거 이름·소유·관계·기억을 발명하지 않는다. 지금 16명을 개별 저작하는 것은 그 규칙을 어기는 사전 발명이다.",
+          "첫 출시 콘텐츠 예산상, 대화 상대가 아닌 16명에게 8명과 같은 수준의 저작을 들이는 것은 비례하지 않는다."
+        ],
+        "limits": [
+          "B 16명은 '개별 NPC'로 세지 않는다. 첫 출시 범위를 말할 때는 '개별 저작 8명 + 템플릿 16명'으로 구분해 표기해야 한다(커버리지 보고서 §4 (b) 항목 1).",
+          "B 16명에게는 대사 샘플이 없다. LLM B 대화 대상이 아니며, NPC별 voice 가이드도 없다.",
+          "B 16명에게는 개별 일정이 없다. 구역 단위(Z1-Z4) 체류만 있으며, 개별 이동·직업·서비스 운영이 정의되지 않았다.",
+          "B 16명에게는 개별 지식 행이 없다(informationAccessRevision.initialActors는 P+N01-N08 9행뿐). 개별 채널 지식·서비스 지식은 없다.",
+          "B 16명의 needs·mental·body는 템플릿 복사본 그대로이다. 아래 차별화 요소는 식별용 최소 표식일 뿐, 개별 능력·성격·이력의 정의가 아니다.",
+          "B 16명은 서비스를 운영하지 않으며, 이벤트에 캐스팅되지 않는다. 개별화가 실제로 일어나면(118 §7.3) 그때 이 템플릿 표식은 교체되며, 템플릿 시절의 표식을 과거 이력으로 소급하지 않는다."
+        ],
+        "templateRelations": {
+          "note": "동거인(같은 B 가구 4인) 사이의 템플릿 관계 시드. 가정이며, 모든 B 동거인 쌍에 동일하게 적용한다. 그 외의 모든 방향성 관계는 0(미지)이다.",
+          "coResident": {
+            "information": 1,
+            "reliability": 1,
+            "affinity": 2,
+            "basis": "가정: 같은 구역에서 함께 생활한다는 최소 전제만 반영한 작은 값. 300 §32.3의 도움 수령 시 친밀 +2 단위를 상한으로 삼았다."
+          }
+        },
+        "templateSchedule": {
+          "note": "B 16명 전원 공통. 구역 단위 체류만 정의한다. 개별 시간대 이동은 없다.",
+          "rows": [
+            {
+              "slot": "06:00-21:00",
+              "placeRef": "own zone place (place.Z1/Z2/Z3/Z4)",
+              "zoneRef": "zone.Zn.interior",
+              "activity": "구역 내 체류, 가구 공용 비축 관리",
+              "note": "개별 직업·외출·서비스 없음. 118 §7.4의 익명 360분 joint 결핍 proxy가 적용되는 단위이다."
+            },
+            {
+              "slot": "21:00-06:00",
+              "placeRef": "own zone place (place.Z1/Z2/Z3/Z4)",
+              "zoneRef": "zone.Zn.interior",
+              "activity": "수면",
+              "note": "수면 효과는 FI-SURVIVAL-A가 정한다."
+            }
+          ]
+        },
+        "differentiators": [
+          {
+            "actorRef": "actor.B1.1",
+            "authoredName": "김민수",
+            "profileRef": "PERS02",
+            "zoneRef": "place.Z1",
+            "appearance": "가정: 짧은 머리, 낡은 회색 점퍼.",
+            "distinguishingItem": "가정: 손목에 낡은 시계 하나. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z1 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B1.2",
+            "authoredName": "이혜진",
+            "profileRef": "PERS06",
+            "zoneRef": "place.Z1",
+            "appearance": "가정: 머리를 뒤로 묶음, 검은색 긴 외투.",
+            "distinguishingItem": "가정: 작은 메모장과 연필. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z1 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B1.3",
+            "authoredName": "박도윤",
+            "profileRef": "PERS07",
+            "zoneRef": "place.Z1",
+            "appearance": "가정: 키가 크고, 어깨에 멘 낡은 가방.",
+            "distinguishingItem": "가정: 가방에 매단 열쇠고리 하나. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z1 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B1.4",
+            "authoredName": "최지은",
+            "profileRef": "PERS08",
+            "zoneRef": "place.Z1",
+            "appearance": "가정: 짧은 단발, 베이지색 니트.",
+            "distinguishingItem": "가정: 목에 두른 얇은 스카프. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z1 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B2.1",
+            "authoredName": "정준호",
+            "profileRef": "PERS02",
+            "zoneRef": "place.Z2",
+            "appearance": "가정: 안경을 쓰고, 남색 점퍼를 입음.",
+            "distinguishingItem": "가정: 안경줄 하나. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z2 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B2.2",
+            "authoredName": "강유진",
+            "profileRef": "PERS06",
+            "zoneRef": "place.Z2",
+            "appearance": "가정: 긴 머리, 갈색 코트.",
+            "distinguishingItem": "가정: 손에 든 낡은 장바구니. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z2 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B2.3",
+            "authoredName": "조성민",
+            "profileRef": "PERS07",
+            "zoneRef": "place.Z2",
+            "appearance": "가정: 모자를 쓰고, 회색 후드티를 입음.",
+            "distinguishingItem": "가정: 모자에 붙은 작은 배지. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z2 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B2.4",
+            "authoredName": "윤소연",
+            "profileRef": "PERS08",
+            "zoneRef": "place.Z2",
+            "appearance": "가정: 어깨까지 오는 머리, 검은색 패딩.",
+            "distinguishingItem": "가정: 주머니에 넣은 작은 손전등. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z2 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B3.1",
+            "authoredName": "장태현",
+            "profileRef": "PERS02",
+            "zoneRef": "place.Z3",
+            "appearance": "가정: 수염이 있고, 카키색 야상 점퍼를 입음.",
+            "distinguishingItem": "가정: 허리에 찬 물병 파우치. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z3 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B3.2",
+            "authoredName": "임서윤",
+            "profileRef": "PERS06",
+            "zoneRef": "place.Z3",
+            "appearance": "가정: 머리를 높게 묶음, 흰색 셔츠에 조끼.",
+            "distinguishingItem": "가정: 손목에 두른 고무줄 몇 개. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z3 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B3.3",
+            "authoredName": "한동현",
+            "profileRef": "PERS07",
+            "zoneRef": "place.Z3",
+            "appearance": "가정: 체격이 크고, 검은색 비니를 씀.",
+            "distinguishingItem": "가정: 어깨에 멘 수건 한 장. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z3 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B3.4",
+            "authoredName": "오지현",
+            "profileRef": "PERS08",
+            "zoneRef": "place.Z3",
+            "appearance": "가정: 긴 생머리, 남색 코트.",
+            "distinguishingItem": "가정: 가방에 꽂은 우산 한 자루. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z3 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B4.1",
+            "authoredName": "서지호",
+            "profileRef": "PERS02",
+            "zoneRef": "place.Z4",
+            "appearance": "가정: 짧은 스포츠머리, 초록색 점퍼.",
+            "distinguishingItem": "가정: 목에 건 출입증 줄. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z4 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B4.2",
+            "authoredName": "신수현",
+            "profileRef": "PERS06",
+            "zoneRef": "place.Z4",
+            "appearance": "가정: 단발머리, 회색 코트.",
+            "distinguishingItem": "가정: 손에 든 천 가방. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z4 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B4.3",
+            "authoredName": "권하늘",
+            "profileRef": "PERS07",
+            "zoneRef": "place.Z4",
+            "appearance": "가정: 곱슬머리, 갈색 가죽 재킷.",
+            "distinguishingItem": "가정: 허리춤에 찬 다용도 주머니. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z4 구역에 오래 산 주민."
+          },
+          {
+            "actorRef": "actor.B4.4",
+            "authoredName": "황연우",
+            "profileRef": "PERS08",
+            "zoneRef": "place.Z4",
+            "appearance": "가정: 긴 머리, 검은색 롱패딩.",
+            "distinguishingItem": "가정: 목에 건 얇은 목도리. 재고 바인딩이 아닌 식별용 표식이다.",
+            "oneLineBackground": "가정: Z4 구역에 오래 산 주민."
+          }
+        ]
+      },
+      "notes": [
+        "initialJob/initialProposal/initialRequests copied verbatim into the matching FAB actor fields (were null/[]).",
+        "initialRelations scalar triple per actor left untouched (0/0/0): it is not a directed-pair store. Directed seeds live in each actor's initialRelationsDirected, with their basis strings kept, and remain approved assumptions (assumption markers preserved, not converted to facts).",
+        "Per-actor 'goal' strings copied verbatim as a new per-actor key (FAB actors had no goal field).",
+        "dialogueSamples and dailySchedule have no pre-existing FAB field; added as new per-actor keys.",
+        "B1.1-B4.4 template NPCs: no individual authoring per templateDecision; their FAB actor rows are untouched.",
+        "No approval/execution flag changed by this migration. executionEnabled/runtime implementation remain separate decisions."
+      ]
+    },
+    "placeBuildingFacilityBindings20261211": {
+      "id": "PLACE-BUILDING-FACILITY-BINDINGS-MIGRATION-E1-2026-12-11",
+      "decision": "E1-A",
+      "decisionDateKst": "2026-12-11",
+      "sourceFile": "docs/research-data/place-building-facility-bindings-v0.1-2026-12-11.json",
+      "sourceId": "PLACE-BUILDING-FACILITY-BINDINGS-2026-12-11",
+      "scope": "FAB places (13) only. Supersedes applied per initialState.supersededFields.",
+      "facilityCoverage": {
+        "totalTypes": 55,
+        "boundToPlaces": [
+          "facility.civic",
+          "facility.clinic",
+          "facility.community",
+          "facility.convenience",
+          "facility.distribution",
+          "facility.dorm",
+          "facility.emergency-service",
+          "facility.grocery",
+          "facility.guest",
+          "facility.home",
+          "facility.household",
+          "facility.library",
+          "facility.office",
+          "facility.pharmacy",
+          "facility.public-health",
+          "facility.religious",
+          "facility.shelter",
+          "facility.sports",
+          "facility.supermarket",
+          "facility.temporary",
+          "facility.utility-service",
+          "facility.warehouse"
+        ],
+        "boundTypeCount": 22,
+        "totalInstances": 33,
+        "backgroundOnly": {
+          "facility.factory": "overlay background_only. D24 생산 제외. 배경으로만 유지.",
+          "facility.farm": "overlay background_only. D24 생산 제외. 배경으로만 유지.",
+          "facility.school": "R_context 공공 대안이나 13곳 중 학교 없음. 대피소로 자동 전환하지 않음(overlay 주석). 배경으로만 유지.",
+          "facility.park": "R_context 야외 랜드마크이나 13곳 중 공원 없음. D24 자연 식량 기본 제외 유지. 배경으로만 유지.",
+          "facility.rail-station": "R_context 환승 랜드마크이나 13곳 중 역 없음. 노선은 도보 전용. 배경으로만 유지.",
+          "facility.hospital": "13곳 중 병원 없음. 가장 가까운 병원은 저작 지역 밖. 임상 기능 없음. 배경으로만 유지.",
+          "facility.dental": "13곳 중 치과 없음. 인력·장비 없음. 배경으로만 유지.",
+          "facility.care-centre": "13곳 중 돌봄·요양시설 없음. 인력 없음. 배경으로만 유지.",
+          "facility.childcare": "13곳 중 보육시설 없음. 인력 없음. 배경으로만 유지.",
+          "facility.bookshop": "13곳 중 서점 없음. G 도서관 기능과 별개. 배경으로만 유지.",
+          "facility.clothing": "13곳 중 의류 판매처 없음. C 재고에 의류 없음. 배경으로만 유지.",
+          "facility.electronics": "13곳 중 전자·통신용품점 없음. 배경으로만 유지.",
+          "facility.outdoor": "13곳 중 야외활동용품점 없음. C의 조명·가방만으로 해당 기능을 만들지 않음. 배경으로만 유지.",
+          "facility.hardware": "13곳 중 공구점 없음. 공구·부품 재고 없음. 배경으로만 유지.",
+          "facility.market": "13곳 중 시장 없음. C는 단일 소형 소매. 배경으로만 유지.",
+          "facility.department": "13곳 중 백화점·복합 쇼핑시설 없음. 배경으로만 유지.",
+          "facility.restaurant": "13곳 중 음식점 없음. 조리는 조건부 보류. 배경으로만 유지.",
+          "facility.cafe": "13곳 중 카페 없음. 조리·제공 기능 없음. 배경으로만 유지.",
+          "facility.laundry": "13곳 중 세탁 시설 없음. 설비 없음. 배경으로만 유지.",
+          "facility.personal-care": "13곳 중 개인 관리 서비스처 없음. 인력 없음. 배경으로만 유지.",
+          "facility.culture": "13곳 중 문화·집회 전용 시설 없음. G 대형 홀의 모임 기능과 별개. 배경으로만 유지.",
+          "facility.university": "13곳 중 대학 없음. 배경으로만 유지.",
+          "facility.bus-stop": "13곳 중 정류장 없음. 노선은 도보 전용. 배경으로만 유지.",
+          "facility.bus-terminal": "13곳 중 버스 터미널 없음. 운행 서비스 없음. 배경으로만 유지.",
+          "facility.ferry-terminal": "13곳 중 여객선 터미널 없음. 배경으로만 유지.",
+          "facility.fuel-service": "13곳 중 연료 공급처 없음. 차량 0대. U93-U01 미결. 배경으로만 유지.",
+          "facility.charge-service": "13곳 중 충전처 없음. 차량 0대. 배경으로만 유지.",
+          "facility.bicycle-rental": "13곳 중 자전거 대여소 없음. 자전거 0대. 배경으로만 유지.",
+          "facility.hotel": "13곳 중 숙박 시설 없음. R의 휴식은 바닥 매트이지 숙박이 아님. 배경으로만 유지.",
+          "facility.parking": "차량 주차 기능. 차량 0대. C/G/R의 2x2 바닥 보관함은 차량 주차가 아님(보고서 §2 #5). 배경으로만 유지.",
+          "facility.repair": "13곳 중 수리처 없음. 공구·부품 재고 없음. 배경으로만 유지.",
+          "facility.workshop": "13곳 중 작업장 없음. 생산 프로필. 배경으로만 유지."
+        },
+        "backgroundOnlyCount": 32,
+        "referenceOnly": {
+          "facility.unknown": "overlay reference_only. 'existing reference not new playable object'. 장소에 바인딩하지 않음. mappingRules 'unknown facility remains unknown'을 따름."
+        },
+        "scopeCheck": {
+          "I_context": 4,
+          "C_care_context": 2,
+          "R_context_bound": 6,
+          "R_context_background": 3,
+          "C_other_bound": 10,
+          "C_other_background": 27,
+          "background_only_overlay": 2,
+          "reference_only": 1,
+          "note": "R_context 9종 중 grocery·supermarket·warehouse·distribution·sports·civic 6종은 장소 바인딩, school·park·rail-station 3종은 배경. C_other 37종 중 10종은 장소 바인딩, 27종은 배경."
+        }
+      },
+      "formCoverage": {
+        "totalForms": 18,
+        "assigned": {
+          "form.apartment-block": [
+            "place.H3",
+            "place.H4",
+            "place.Z3",
+            "place.Z4"
+          ],
+          "form.detached": [
+            "place.HP"
+          ],
+          "form.institutional": [
+            "place.R"
+          ],
+          "form.large-hall": [
+            "place.G"
+          ],
+          "form.lowrise-multi": [
+            "place.H1",
+            "place.H2",
+            "place.Z1",
+            "place.Z2"
+          ],
+          "form.small-shop": [
+            "place.C"
+          ],
+          "form.warehouse": [
+            "place.W"
+          ]
+        },
+        "assignedCount": 7,
+        "assignedPlaces": 13,
+        "notAssigned": {
+          "form.agricultural": "background_only",
+          "form.other-unknown": "reference_only",
+          "form.industrial": "C_other_not_assigned",
+          "form.lodging-block": "C_other_not_assigned",
+          "form.office-block": "C_other_not_assigned",
+          "form.parking-structure": "C_other_not_assigned",
+          "form.temporary-unit": "C_other_not_assigned",
+          "form.underground": "C_other_not_assigned",
+          "form.workshop": "C_other_not_assigned",
+          "form.commercial-complex": "R_context_not_assigned",
+          "form.mixed-use": "R_context_not_assigned"
+        },
+        "notAssignedCount": 11,
+        "note": "Z1~Z4는 H1~H4와 같은 formId를 공유하며 addsBuilding false. footprint 자체는 바꾸지 않음(9개 way 참조 유지)."
+      },
+      "zoneCoverage": {
+        "totalZones": 17,
+        "boundToPlaces": [
+          "zone.dwelling",
+          "zone.sleep",
+          "zone.storage",
+          "zone.circulation",
+          "zone.shared-living",
+          "zone.retail",
+          "zone.common",
+          "zone.public-service",
+          "zone.care",
+          "zone.work"
+        ],
+        "routeSide": {
+          "zone.outdoor": "장소 내부 구역이 아니라 8개 외부 노선 쪽의 개방 공간. 장소에 바인딩하지 않음."
+        },
+        "notBound": {
+          "zone.food-prep": "C_context. 조리 시스템 조건부 보류라 바인딩하지 않음.",
+          "zone.sanitation": "C_context. 일상 위생은 필수 지원에서 제외(D04/D25)라 바인딩하지 않음.",
+          "zone.learning": "C_other. 13곳 중 학습 전용 구역 없음.",
+          "zone.parking": "C_context. 차량 0대라 바인딩하지 않음.",
+          "zone.production": "background_only. D24 생산 제외.",
+          "zone.unknown": "reference_only."
+        }
+      },
+      "vocabulary": {
+        "infrastructureStates": {
+          "operating": "해당 서비스가 회차 시작 시점에 가동 중. SVC 중단 사건의 적용 대상이 될 수 있음.",
+          "interrupted_at_start": "회차 시작 시점에 이미 중단. SVC 중단 사건의 재발 대상이 아니라 복구(REC.partial_restoration) 대상으로만 취급.",
+          "not_installed": "해당 장소에 그 서비스 설비 자체가 없음. 중단 사건의 대상이 될 수 없음.",
+          "not_assigned": "미배정. 본 바인딩 이후 13곳 중 해당 값은 0건이어야 함."
+        },
+        "heatingStates": {
+          "installed_operating": "난방 설비 설치 + 가동 중. thermalService operating과 대응.",
+          "installed_not_operating": "난방 설비 설치 + 가동 불가(전력·난방 중단). thermalService interrupted_at_start와 대응.",
+          "not_installed": "난방 설비 없음. thermalService not_installed와 대응.",
+          "not_required_in_synthetic_reference": "합성 참조용 값. 본 바인딩에서는 사용하지 않음."
+        },
+        "interiorBandRule": "가정: interiorBand는 난방 상태에서 파생. installed_operating이면 0, 그 외(-1)는 installed_not_operating 또는 not_installed. 예외: G는 대형 홀 체적상 난방 가동에도 -1(가정). 기존 FAB 값은 13곳 전부 0이었음.",
+        "coverValues": {
+          "authored_covered_dry_interior": "기존 값. 덮개 있는 건조 실내.",
+          "authored_covered_damp_interior": "신규 가정 값. 덮개는 있으나 침수로 damp한 실내.",
+          "authored_partial_cover_damaged_interior": "신규 가정 값. 구조 손상으로 덮개가 부분적인 실내."
+        },
+        "groundValues": {
+          "wetness": "dry/damp/wet. damp는 누수·젖은 진입로, wet은 침수.",
+          "snow": "전부 none. 회차 시작 11/30 18:00은 가을이며 첫눈 전으로 가정.",
+          "ice": "전부 false. 시작 시점 결빙 없음으로 가정.",
+          "mud": "wet인 장소(H3·Z3)만 true."
+        },
+        "damageLevels": {
+          "none": "저작 손상 없음.",
+          "minor": "경미한 저작 손상. 게임 내 조건일 뿐 실제 피해 추정이 아님.",
+          "moderate": "중간 저작 손상. 13곳 중 최대. 게임 내 조건일 뿐 실제 피해 추정이 아님."
+        },
+        "damageKinds": "detailed-civilian-event-rules의 civil_site 생성 그룹 어휘를 재사용: none/access/fire/inundation/structure/quality. 본 바인딩에서는 access(진입로 저하)·inundation(침수)·structure(구조 손상)만 사용. fire·quality는 초기 상태로 배정하지 않음.",
+        "riskBands": {
+          "low": "온전 + 가동 중이거나 출입이 제한된 보관 전용.",
+          "moderate": "부분 중단·경미 손상·공용 소매의 인파 부담 중 하나 이상.",
+          "high": "중간 구조 손상 + 다축 중단(H4·Z4만)."
+        },
+        "facilityBindingStatuses": {
+          "operating": "장소에서 기능 가동 중.",
+          "limited": "장소에 있으나 중단·조건·재고 부재로 기능 제한.",
+          "background_only": "저작 지역 배경으로만 유지. 장소 인스턴스·기능·재고·서비스 없음. 300 §35.4의 '미선정 시설은 배경으로 남되 기능·원천·전리품을 생성하지 않는다' 규칙을 따름.",
+          "reference_only": "참조용 표기. 플레이 가능한 대상이 아님."
+        },
+        "warGrounding": "초기 상태는 상대분 0(W01 전쟁 시작, 11/30 18:00, 국면 C01) 기준. 장소별 차이는 W01 보고서 문안('지역별 교통·시설·공공서비스의 상태는 각각 확인해야 합니다')과 C02의 '지역별 운영 상태의 차이'에 근거한 저작 배정이며, 전선·표적·공격 시간표·실제 피해 계산은 fiction.excluded에 따라 만들지 않음. 손상 수치는 게임 조건이지 실제 피해 추정이 아님. H04(D+6 피란 수요 취합)는 R의 장래 맥락 참조일 뿐 초기 상태의 원인이 아님."
+      },
+      "medicalBinding": {
+        "decision": "M(의료·도움) 기능을 새 장소 없이 기존 13곳 중 place.G에 둔다.",
+        "placeRef": "place.G",
+        "facilityIds": [
+          "facility.clinic",
+          "facility.pharmacy"
+        ],
+        "instanceIds": [
+          "inst.G.clinic",
+          "inst.G.pharmacy"
+        ],
+        "contactChannel": "svc.G.information (기존, 운영자 actor.N04)",
+        "operatorRef": "actor.N04",
+        "operatorRole": "contact/referral only. 임상가가 아님. 진단·용량·대체·임상 효능은 정의하지 않음(medicalPolicy).",
+        "clinicalCare": false,
+        "stockCreated": 0,
+        "limits": [
+          "약품 실재고 0개. aid-kit·first-aid-tool·dressing은 조건부 보류(MF14) 유지.",
+          "치료 효과 없음. 의원·구급함은 도움 요청·물품 인계의 맥락일 뿐 치료 과제/효과를 자동 지원하지 않음(300:224).",
+          "SVC.medical_interruption의 대상은 G 의원의 문의·연락 기능으로 한정.",
+          "facility.public-health는 place.R에 별도 바인딩(보건 안내·접수·의뢰만, 임상 없음).",
+          "facility.hospital·facility.dental·facility.care-centre는 배경으로 유지(13곳 중 해당 시설 없음)."
+        ],
+        "alternativesConsidered": [
+          {
+            "placeRef": "place.R",
+            "rejectedBecause": "대피소 역할이 우선이며 회차 시작 시 전력 중단. 다만 보건 안내·의뢰 기능(public-health)은 R에 둠."
+          },
+          {
+            "placeRef": "place.C",
+            "rejectedBecause": "낮 시간대(09:00-18:00)만 개방하는 소매 역할이며 정보 서비스가 없음."
+          },
+          {
+            "placeRef": null,
+            "note": "새 장소 추가안은 과제 지시로 기각. 13곳 구조 유지."
+          }
+        ],
+        "whyG": "외부 노선 8개 중 5개가 G와 연결되는 최다 연결 거점, 24시간 출입, 기존 정보 서비스(svc.G.information) 보유, community_support 역할. 300 §35.4는 M 역할의 시설을 facility.clinic으로 지정."
+      },
+      "residenceSummary": {
+        "residences": 9,
+        "siteStockBodiesStored": {
+          "water": 899,
+          "food": 437,
+          "waterMl": 449500,
+          "gameKcal": 437000
+        },
+        "siteServicesNew": 18,
+        "conservationCheck": "보관분 899/437은 기존 보존 합계(privateStoredWaterBodies 899·privateStoredFoodBodies 437)와 일치. 새 몸체 0개. globalBodyCount 1960·globalInitialMassG 897070 변경 없음."
+      },
+      "notes": [
+        "Per-place supersedes applied in place inside FAB places (the overlay's declared supersede target). Fields already equal to the overlay are recorded as no-ops, not rewritten.",
+        "Background-only facility types (32) and the reference-only type (facility.unknown) have no place binding by design; they live here in facilityCoverage only.",
+        "Background types, interiorBand derivation rule, damage levels/kinds, risk bands, ground wetness/snow/ice/mud assignments and building forms remain approved assumptions (H), not verified facts.",
+        "initialState.relativeMinute (0) and seasonAtStart (autumn) have no FAB place field and were not copied; start season is canonical in selected-season-and-start-authoring-2026-12-08.json (frozen baseline, untouched).",
+        "No approval/execution flag changed by this migration."
+      ]
     }
   }
 }

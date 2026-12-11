@@ -423,7 +423,19 @@
         "layer": "accessory",
         "thermalClass": "low",
         "weatherCover": "none",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "hands",
+            "layer": "accessory",
+            "thermalClass": "low",
+            "ensemble": "optional member of the eligible dry ensemble (hands slot); no independent T bonus, no setup-gear thermal",
+            "ensemblePrototype": {
+              "ensemble": true,
+              "description": "worn ensemble member; no standalone bonus"
+            }
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -481,7 +493,16 @@
         "layer": "base",
         "thermalClass": "low",
         "weatherCover": "none",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "feet",
+            "layer": "base",
+            "thermalClass": "low",
+            "weatherCover": "none",
+            "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -645,7 +666,20 @@
         "capacityUnits": 4,
         "chargeable": null,
         "portGroup": null,
-        "powerCompatibilityApproved": false
+        "powerCompatibilityApproved": false,
+        "actualEffect": {
+          "energyStore": {
+            "capacityQuanta": 120,
+            "quantaPerUnit": 30,
+            "resource": "electric_A",
+            "chargeable": false,
+            "powers": [
+              "receiver.radio",
+              "light.flashlight"
+            ],
+            "cellsPerDevice": 1
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -701,7 +735,17 @@
         "massAndGridNotActualMeasurement": true,
         "restRole": "warmth_or_rest_cover",
         "deployedSpaceClass": null,
-        "componentRefs": null
+        "componentRefs": null,
+        "actualEffect": {
+          "installed": {
+            "thermalPerHour_display": 6,
+            "role": "warmth_or_rest_cover"
+          },
+          "fiSurvival": {
+            "eligibleUsedBeddingSteps": 1,
+            "note": "bedding step cap shared with bedding.mat; at most one bedding step total"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -728,7 +772,17 @@
         "massAndGridNotActualMeasurement": true,
         "restRole": "rest_surface",
         "deployedSpaceClass": null,
-        "componentRefs": null
+        "componentRefs": null,
+        "actualEffect": {
+          "installed": {
+            "thermalPerHour_display": 4,
+            "role": "rest_surface"
+          },
+          "fiSurvival": {
+            "eligibleUsedBeddingSteps": 1,
+            "note": "bedding step cap shared with bedding.blanket; at most one bedding step total"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -992,7 +1046,17 @@
         "nominalCapacityG": 8000,
         "handling": "worn_or_carried",
         "closure": "profile_required",
-        "actorCarryLimit": null
+        "actorCarryLimit": null,
+        "actualEffect": {
+          "carry": {
+            "internalGrid": [
+              6,
+              4
+            ],
+            "contentsLimitG": 8000,
+            "handling": "worn_or_carried"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -1024,7 +1088,17 @@
         "nominalCapacityG": 18000,
         "handling": "carried",
         "closure": "profile_required",
-        "actorCarryLimit": null
+        "actorCarryLimit": null,
+        "actualEffect": {
+          "carry": {
+            "internalGrid": [
+              8,
+              5
+            ],
+            "structuralContentsLimitG": 18000,
+            "handling": "carried"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -1069,7 +1143,17 @@
         "nominalCapacityG": 14000,
         "handling": "worn_or_carried",
         "closure": "profile_required",
-        "actorCarryLimit": null
+        "actorCarryLimit": null,
+        "actualEffect": {
+          "carry": {
+            "internalGrid": [
+              7,
+              5
+            ],
+            "structuralContentsLimitG": 14000,
+            "handling": "worn_or_carried"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -2437,7 +2521,17 @@
         "massAndGridNotActualMeasurement": true,
         "role": "directional_light",
         "requiredPowerGroup": null,
-        "consumptionClass": null
+        "consumptionClass": null,
+        "actualEffect": {
+          "use": {
+            "mode": "directional_light",
+            "charges_prototype": 2,
+            "capacityQuanta": 120,
+            "costQuantaPerMinute": 1,
+            "requires": "battery.a x1",
+            "effect": "enables search in dark places; no state delta"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -2729,7 +2823,16 @@
         "layer": "mid",
         "thermalClass": "high",
         "weatherCover": "none",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "torso",
+            "layer": "mid",
+            "thermalClass": "high",
+            "weatherCover": "none",
+            "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -2956,7 +3059,16 @@
         "layer": "outer",
         "thermalClass": "high",
         "weatherCover": "profile_required",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "torso",
+            "layer": "outer",
+            "thermalClass": "high",
+            "rainProtection": false,
+            "ensemble": "member of the eligible dry ensemble; at most one step toward neutral, no additional independent bonus (RC2 override verbatim)"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -2985,7 +3097,16 @@
         "layer": "outer",
         "thermalClass": "low",
         "weatherCover": "rain_cover",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "torso",
+            "layer": "outer",
+            "thermalClass": "low",
+            "weatherCover": "rain_cover",
+            "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -3781,7 +3902,17 @@
         "massAndGridNotActualMeasurement": true,
         "role": "receive_information",
         "requiredPowerGroup": null,
-        "consumptionClass": null
+        "consumptionClass": null,
+        "actualEffect": {
+          "use": {
+            "mode": "receive_only",
+            "charges_prototype": 2,
+            "capacityQuanta": 120,
+            "costQuantaPerMinute": 2,
+            "requires": "battery.a x1",
+            "effect": "broadcast report access; no H/W/N/S/T state delta"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -3927,7 +4058,16 @@
         "layer": "footwear",
         "thermalClass": "low",
         "weatherCover": "none",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "feet",
+            "layer": "footwear",
+            "thermalClass": "low",
+            "weatherCover": "none",
+            "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -4093,7 +4233,18 @@
           4,
           3
         ],
-        "closure": "profile_required"
+        "closure": "profile_required",
+        "actualEffect": {
+          "storage": {
+            "capacityGrid": [
+              4,
+              3
+            ],
+            "emptyMassG": 350,
+            "contentsRef": null,
+            "effect": "fixed/placed container; holds items up to its grid; no state delta"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -4183,7 +4334,16 @@
         "layer": "base",
         "thermalClass": "low",
         "weatherCover": "none",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "torso",
+            "layer": "base",
+            "thermalClass": "low",
+            "weatherCover": "none",
+            "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -4267,7 +4427,16 @@
         "layer": "base",
         "thermalClass": "medium",
         "weatherCover": "none",
-        "fitClass": null
+        "fitClass": null,
+        "actualEffect": {
+          "worn": {
+            "wearSlot": "legs",
+            "layer": "base",
+            "thermalClass": "medium",
+            "weatherCover": "none",
+            "ensemble": "member of the eligible dry ensemble; ensemble as a whole at most one step toward neutral, no per-item independent T bonus"
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -4380,7 +4549,23 @@
         "nominalContentMl": 0,
         "emptyMassG": 100,
         "contentMassBasis": "actual_content_profile_required",
-        "contentStateSchema": "separate_lot_quality_and_amount"
+        "contentStateSchema": "separate_lot_quality_and_amount",
+        "actualEffect": {
+          "container": {
+            "capacityMl": 750,
+            "nominalContentMl": 0,
+            "initiallyEmpty": true,
+            "rates": {
+              "consumeMaxMlPerMinute": 100,
+              "transferMaxMlPerMinute": 100
+            },
+            "prep": {
+              "priceP": 2,
+              "maxPurchase": 1,
+              "requiresApprovedFirstSuccessClaim": true
+            }
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -4409,7 +4594,26 @@
         "nominalContentMl": 0,
         "emptyMassG": 80,
         "contentMassBasis": "actual_content_profile_required",
-        "contentStateSchema": "separate_lot_quality_and_amount"
+        "contentStateSchema": "separate_lot_quality_and_amount",
+        "actualEffect": {
+          "container": {
+            "capacityMl": 1000,
+            "nominalContentMl": 0,
+            "initiallyEmpty": true,
+            "emptyGrid": [
+              1,
+              1
+            ],
+            "nonemptyGrid": [
+              2,
+              2
+            ],
+            "rates": {
+              "consumeMaxMlPerMinute": 100,
+              "transferMaxMlPerMinute": 100
+            }
+          }
+        }
       },
       "status": "core_authored_property_draft",
       "approved": true,
@@ -4831,5 +5035,117 @@
     "runner": "experiments/u203-item-functional-profile-audit.mjs",
     "newCanonicalDefinitions": 0,
     "worldInstances": 0
+  },
+  "p0ItemEffectsMigration20261211": {
+    "id": "P0-ITEM-EFFECTS-MIGRATION-E1-2026-12-11",
+    "decision": "E1-A",
+    "decisionDateKst": "2026-12-11",
+    "sourceFile": "docs/research-data/p0-item-effect-definitions-v0.1-2026-12-11.json",
+    "sourceId": "P0-ITEM-EFFECT-DEFINITIONS-2026-12-11",
+    "scope": "RC2 36 profiles in the p2 draft only. The frozen static package was not touched.",
+    "migratedActualEffect": [
+      "bedding.blanket",
+      "receiver.radio",
+      "light.flashlight",
+      "accessory.gloves",
+      "bedding.mat",
+      "carry-bag.daypack",
+      "battery.a",
+      "water-container.bottle",
+      "top.casual",
+      "trousers.casual",
+      "shoes.casual",
+      "accessory.socks",
+      "midlayer.fleece",
+      "outerwear.rain",
+      "storage-box.box",
+      "water-container.collapsible",
+      "carry-bag.duffel",
+      "carry-bag.hiking",
+      "outerwear.insulated"
+    ],
+    "alreadyPresentNoOp": [
+      "bottled-water.500ml",
+      "ready-food.dry-ration",
+      "bottled-water.200ml",
+      "bottled-water.1l",
+      "bottled-water.2l",
+      "ready-food.can",
+      "ready-food.pouch",
+      "ready-food.retort",
+      "ready-food.snack",
+      "perishable-food.produce",
+      "perishable-food.chilled",
+      "prepared-food.meal"
+    ],
+    "notMigratedDraftNull": [
+      {
+        "item_variant": "paper-record.note",
+        "group": "extension19",
+        "reason": "draft is null in both the p2 draft and the parent v0.3 package; creating a draft object would be a '.draft' leaf diff, which is NOT an allowed delta kind in U213/U214/U217 (only '.draft.actualEffect'/'.draft.actualFoodEffect' absent-or-null->value is allowed). Effect stays in the overlay only."
+      },
+      {
+        "item_variant": "paper-record.map",
+        "group": "extension19",
+        "reason": "draft is null in both the p2 draft and the parent v0.3 package; creating a draft object would be a '.draft' leaf diff, which is NOT an allowed delta kind in U213/U214/U217 (only '.draft.actualEffect'/'.draft.actualFoodEffect' absent-or-null->value is allowed). Effect stays in the overlay only."
+      },
+      {
+        "item_variant": "paper-record.manual",
+        "group": "extension19",
+        "reason": "draft is null in both the p2 draft and the parent v0.3 package; creating a draft object would be a '.draft' leaf diff, which is NOT an allowed delta kind in U213/U214/U217 (only '.draft.actualEffect'/'.draft.actualFoodEffect' absent-or-null->value is allowed). Effect stays in the overlay only."
+      },
+      {
+        "item_variant": "powered-storage.refrigerator",
+        "group": "extension19",
+        "reason": "draft is null in both the p2 draft and the parent v0.3 package; creating a draft object would be a '.draft' leaf diff, which is NOT an allowed delta kind in U213/U214/U217 (only '.draft.actualEffect'/'.draft.actualFoodEffect' absent-or-null->value is allowed). Effect stays in the overlay only."
+      },
+      {
+        "item_variant": "water-container.tank",
+        "group": "extension19",
+        "reason": "draft is null in both the p2 draft and the parent v0.3 package; creating a draft object would be a '.draft' leaf diff, which is NOT an allowed delta kind in U213/U214/U217 (only '.draft.actualEffect'/'.draft.actualFoodEffect' absent-or-null->value is allowed). Effect stays in the overlay only."
+      }
+    ],
+    "ratesAndQualityNotMigrated": {
+      "items": [
+        "bottled-water.500ml",
+        "ready-food.dry-ration",
+        "bottled-water.200ml",
+        "bottled-water.1l",
+        "bottled-water.2l",
+        "ready-food.can",
+        "ready-food.pouch",
+        "ready-food.retort",
+        "ready-food.snack",
+        "perishable-food.produce",
+        "perishable-food.chilled",
+        "prepared-food.meal"
+      ],
+      "reason": "For the 12 consume profiles the overlay actualEffect is {consume, rates, quality} while the p2 draft holds the flat consume dict as actualEffect/actualFoodEffect. The consume values are already present (no-op, not rewritten). The rates/quality sub-objects have no fitting p2 draft field; adding new draft keys would be a non-allowed leaf diff under the U213/U214/U217 closed parent delta. The overlay remains the record for rates/quality."
+    },
+    "floatDisplayFieldsLeftAsIs": {
+      "fields": [
+        "ready-food.can.actualFoodEffect.W_display=7.2",
+        "ready-food.retort.actualFoodEffect.N_display=12.6",
+        "ready-food.snack.actualFoodEffect.N_display=9.8",
+        "perishable-food.produce.actualFoodEffect.N_display=3.92",
+        "perishable-food.chilled.actualFoodEffect.N_display=11.2",
+        "prepared-food.meal.actualFoodEffect.W_display=10.8"
+      ],
+      "reason": "P0 decision (p0-supplementation-2026-12-11): the p2 draft's float display values are left as-is because the storage contract audit does not read the p2 draft; the overlay's float-free consume values are the canonical-subset-clean form."
+    },
+    "assumptionsPreserved": [
+      "ready-food.can",
+      "ready-food.pouch",
+      "ready-food.retort",
+      "ready-food.snack",
+      "perishable-food.produce",
+      "perishable-food.chilled",
+      "prepared-food.meal"
+    ],
+    "notes": [
+      "approved/spawnEnabled were already true for all 36 (PR #24); not rewritten.",
+      "The 7 assumption:true effects keep their assumption markers in the overlay; the 19 migrated non-consume effects are all assumption:false, so no assumption marker needed to be carried into the p2 draft for them. The 7 assumption items are all consume profiles whose effect values were already present (no-op) — their assumption status lives in the overlay.",
+      "No other profile field changed; the other 149 profiles are untouched."
+    ]
   }
 }

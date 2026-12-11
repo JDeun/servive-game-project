@@ -20,12 +20,12 @@ const pins=[
   {
     "key": "u213",
     "path": "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "8400a3de34b9689d426e13c86be7e95b02412a96"
+    "gitBlob": "927294785c049b420e1763767a59f041494aacec"
   },
   {
     "key": "u214",
     "path": "docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "0ccd54d1f6b5f79e86b023a49c64f1acf6562593"
+    "gitBlob": "bd60151ae47cc900dfeba8f9a756fee069791d1e"
   },
   {
     "key": "u215",

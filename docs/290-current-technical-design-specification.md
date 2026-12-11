@@ -343,7 +343,7 @@ P4 도착은 G 외부까지만 확정한다. 별도 출입 작업은 같은1분�
 
 ## 16. 개인 projection 기반 NPC 제안과 유한 경쟁의 연구 계약
 
-[NPC 자율 입력](research-data/first-integration-npc-autonomy-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-npc-autonomy-audit.mjs)는 55·84·87·113·120·279·283의 공통 정책/권위 분리를 기존 §13~15 뒤에 연결한다. 현재 needs+성향 bias, 알려진 원천/자리, 실패 근거로 유한 drink/eat/rest 후보를 평가한다. 점수는 H이며 행동 성공·도덕성·실제 능력이 아니다. 자기 소지 우선과 안정 동점 순서를 두고, 미지의 원천/장소·접근은 후보의 공개 정보만 사용한다. 동일 projection이면 숨은 재고가 달라도 동일 제안이다. 기존 실행 중 의도를 통상 유지하며 P3 중단 후 이미 완료한 slice는 보존한다. 실제 긴급 재계획/GOAP·이동/거래·돌봄/장기 관계는 미실행이다. **결속 D2-A (2026-12-11):** NPC 저작 오버레이([NPC-AUTHORING-N01-N08-v0.1-2026-12-11](research-data/npc-authoring-n01-n08-v0.1-2026-12-11.json), 대사 34줄·초기 직업 8건·상시 제안 8건·초기 요청 9건·관계 시드 18쌍·일정 6슬롯/일)가 승인돼 인구 장부 N01~N08에 결속됐다. 관계 시드 18쌍은 승인된 가정으로 남아 이후 검증이 필요하다. 결속은 오버레이의 approval 기록과 [03 결정 D2-A](03-decisions-and-open-questions.md)로 하며 인구 장부 파일 자체는 건드리지 않는다. 런타임 구현·실행 승인은 아니다.
+[NPC 자율 입력](research-data/first-integration-npc-autonomy-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-npc-autonomy-audit.mjs)는 55·84·87·113·120·279·283의 공통 정책/권위 분리를 기존 §13~15 뒤에 연결한다. 현재 needs+성향 bias, 알려진 원천/자리, 실패 근거로 유한 drink/eat/rest 후보를 평가한다. 점수는 H이며 행동 성공·도덕성·실제 능력이 아니다. 자기 소지 우선과 안정 동점 순서를 두고, 미지의 원천/장소·접근은 후보의 공개 정보만 사용한다. 동일 projection이면 숨은 재고가 달라도 동일 제안이다. 기존 실행 중 의도를 통상 유지하며 P3 중단 후 이미 완료한 slice는 보존한다. 실제 긴급 재계획/GOAP·이동/거래·돌봄/장기 관계는 미실행이다. **결속 D2-A (2026-12-11):** NPC 저작 오버레이([NPC-AUTHORING-N01-N08-v0.1-2026-12-11](research-data/npc-authoring-n01-n08-v0.1-2026-12-11.json), 대사 34줄·초기 직업 8건·상시 제안 8건·초기 요청 9건·관계 시드 18쌍·일정 6슬롯/일)가 승인돼 인구 장부 N01~N08에 결속됐다. 관계 시드 18쌍은 승인된 가정으로 남아 이후 검증이 필요하다. 결속은 오버레이의 approval 기록과 [03 결정 D2-A](03-decisions-and-open-questions.md)로 하며 인구 장부 파일 자체는 건드리지 않는다. 런타임 구현·실행 승인은 아니다. **물리 이관 E1-A (2026-12-11):** NPC 저작 값(initialJob·initialProposal·initialRequests·goal, 방향성 관계 시드 18쌍, 대사 34줄, 일정 48슬롯)이 인구 장부의 `finalAuthoringBindings`에 이관됐다(가정 표시 유지).
 
 P6는 같은 분 P4 완료/명시 P5 개인 전달 뒤 **각 idle NPC의 private projection을 한 번씩** 읽어 다음 경계 제안을 최대1개씩 만든다. P6에서 같은 분 실행·추가 시계·재귀 제안은 없다. 다음 P0에서 플레이어 명시 요청과 이전 NPC 제안을 안정 순서로 접수한다(이번 H에서는 같은 경계 player 먼저, NPC A→B; 기존 running Job의 seq는 유지). 일반 분배 공정성/우선순위·동시 admission의 최종 결정이 아니다. P4는 현재 원천/위치/권한/참가 상태를 검수하여 100mL 또는70g까지의 정확 다음 slice를 차감하고 해당 actor 필요점에만 적용한다. 공동 마지막100mL는 한 명만 소비하며 부족한 다음 slice는 자동 축소하지 않는다. 휴식 진입 분에는 효과0, 실제 점유자만 분별 -5/자리 해제. 모든 인물의 결과는 동일 분에 정산한다. 이전 Python/JS 검산기의 실제 handler 호출이 아닌 좁은 재표현이다.
 
@@ -355,7 +355,7 @@ P7 한 draft에 시간·lot·needs·점유·own receipt·다음 queue를 연결�
 
 [시설 서비스 입력](research-data/first-integration-facility-service-inputs-v0.1-2026-12-08.json)과 [격리 검산기](../experiments/first-integration-facility-service-audit.mjs)는 116·117·199·209·232의 시설/경제/수령 경계를 첫 통합 역할에 연결한다. 1분 서비스와 제공자당 동일 구간 성공1건은 H 비교값이며 실제 운영시간/공정성 정책이 아니다. 알려진 정확 service ref의 P0 접수에서 숨은 실제 재고/운영/권리/점유를 선조회하지 않는다. P2/P3의 명시 운영 종료·위임 철회·기부 철회·제공자 이탈/중단 및 전원 변화 뒤 P4에서 최신 내부 접근·현재 제공자·위임·대상 자격·원천/목적지 조건을 확인한다. 하나의 정상 제공자는 이 비교에서 같은 구간 한 건만 완료하며 안정 접수 순서를 따른다. 동일 조건의 추가 실패 주사위 없음.
 
-C는 명시 승인된 기부 사례만 검산하며 같은 식량1개의 두 요청 중 하나만 완료된다. 이미 이전된 원천은 재개장/재방문으로 생기지 않는다. G는 B가 실제 전달할 수 있는 기존 작성 claim만 수령자의 개인 기록으로 남기고 같은 claim ID는 새 근거로 증식하지 않는다. M은 접촉 확인만, H/R은 정확 자리 사용권만 부여한다. 도착·입장·사용권·실제 점유·휴식·섭취·치료를 별도 결과로 유지한다. 선택한 수동 서비스에 일괄 전력 의존을 만들지 않는다. 명시 의존이 있는 가상 반례만 전원 중단 때 실패시킨다. 실제 공급/고장/복구·서비스 그래프·새 구호 원천과 가격·거래/결제는 미선정이다. **결속 D2-A (2026-12-11):** 장소·건물·시설 바인딩 오버레이([PLACE-BUILDING-FACILITY-BINDINGS-2026-12-11](research-data/place-building-facility-bindings-v0.1-2026-12-11.json), 시설 55종 커버·33인스턴스·주거 9곳 사이트 서비스 18건)가 승인돼 인구 장부의 finalAuthoringBindings.places 13곳에 결속됐다. 배경 32종·손상 수준·위험도 등 가정값은 승인된 가정으로 남아 이후 검증이 필요하다. 결속은 오버레이의 approval 기록과 [03 결정 D2-A](03-decisions-and-open-questions.md)로 하며 장부 파일 자체는 건드리지 않는다. 런타임 구현·실행 승인은 아니다.
+C는 명시 승인된 기부 사례만 검산하며 같은 식량1개의 두 요청 중 하나만 완료된다. 이미 이전된 원천은 재개장/재방문으로 생기지 않는다. G는 B가 실제 전달할 수 있는 기존 작성 claim만 수령자의 개인 기록으로 남기고 같은 claim ID는 새 근거로 증식하지 않는다. M은 접촉 확인만, H/R은 정확 자리 사용권만 부여한다. 도착·입장·사용권·실제 점유·휴식·섭취·치료를 별도 결과로 유지한다. 선택한 수동 서비스에 일괄 전력 의존을 만들지 않는다. 명시 의존이 있는 가상 반례만 전원 중단 때 실패시킨다. 실제 공급/고장/복구·서비스 그래프·새 구호 원천과 가격·거래/결제는 미선정이다. **결속 D2-A (2026-12-11):** 장소·건물·시설 바인딩 오버레이([PLACE-BUILDING-FACILITY-BINDINGS-2026-12-11](research-data/place-building-facility-bindings-v0.1-2026-12-11.json), 시설 55종 커버·33인스턴스·주거 9곳 사이트 서비스 18건)가 승인돼 인구 장부의 finalAuthoringBindings.places 13곳에 결속됐다. 배경 32종·손상 수준·위험도 등 가정값은 승인된 가정으로 남아 이후 검증이 필요하다. 결속은 오버레이의 approval 기록과 [03 결정 D2-A](03-decisions-and-open-questions.md)로 하며 장부 파일 자체는 건드리지 않는다. 런타임 구현·실행 승인은 아니다. **물리 이관 E1-A (2026-12-11):** 장소 초기 상태·건물 형태·구역·시설 인스턴스·사이트 서비스가 인구 장부의 `finalAuthoringBindings.places` 13곳에 이관됐다(가정 표시 유지).
 
 모든 접수는 한 구간을 공유하며 P7 draft에서 시간/권위 효과/own receipt를 결합한다. 실제 조건 불성립은 중립 실패와 경과를, 필수 body/service/position 기록 오류는 전체 초안 폐기를 남긴다. 동일 request retry 및 terminal 신규 요청 차단을 구분한다. 20사례/107항목 전부 통과(순수 JS, pinned Git blob ID 참조). 실제 role/authority/운반·운영자 배치·의료·실제 이전 handler/자율 정책/이동·휴식의 결합·P5/P6·저장 및 전체 terminal 판정은 미실행이다. 독립 byte/hash, Node CLI 및 제품 CI를 이 결과로 승인하지 않는다. 재현 명령 `node experiments/first-integration-facility-service-audit.mjs`. 기존 4334bac의 Prototype checks success는 legacy workflow 결과다.
 
@@ -538,6 +538,8 @@ P3 사망 시 해당 P의 P4 불가. 같은 시각 다른 인물의 허용 완�
 
 기존 §9.2와 POL-DATA-006/POL-ERR-004: 한 활성 run/미완료 종료 세션 하나의 읽기 전용 복구/최소 로컬 프로필. run 측 terminal과 허용 projection ref·표현판본·접근 상태를 결속. 명시 이탈/새 run 확정 시 복기 접근 종료; 이후 복기 아카이브/검색/자동노트/새 NPC/LLM/난이도·선택 정책에 입력 금지. 실제 물리 저장/삭제/복구/호환성은 기술 선택 뒤 검증. 같은 활성 run의 복원과 새 독립 run을 구별. 동일 조건/seed 재시작도 새 runId/manifest, 이전 관측·관계·소지품·인물 학습/RNG·hint 자동 이월 금지. 같은 초기 조건의 명시 선택을 지원하더라도 해당 원래 공개 설정만 사용. profile의 명시 자격만 새 준비 입력의 allowlist.
 
+종료 문구·연출의 표시 텍스트는 300 §29.2.1 초안을 따른다(초안, 미승인). 판정·순서·복기 경계는 본 §23이 소유한다.
+
 ### 23.3 지급/해금의 멱등 이행
 
 권위 확정된 유한 terminal을 내구성 있게 남긴 후 별도 프로필 transaction에서 승인된 규칙 판본의 성공/실제 same-run fact 조건을 평가/기록. 두 저장소의 동시 원자성을 가정하지 않는다. 실제 source/terminal/같은 run, 발생·승인·확정 시점≤terminal 및 실제 동일성/모드/판본을 검수한다. 미확정·기술 오류/소문·계획·카탈로그 참조·다른 run·미래·LLM/사용자 주장·미승인 tag로 지급 금지. 첫 FI의 최초 성공 구매 자격과 END-WAR-AFTERMATH의 후보는 각각 별도 rule이며 후자는 해금 규칙 승인 및 콘텐츠/지원 확인이 별도. 다른 세계관의 모든 요구 사실은 원본16 clause에 따라 AND, 대안만 OR; 복수 승인 world eligibility는 독립. 원본 v0.3의 15/16/비활성 그대로. 단순 정전/방송/유한 공급 실패 하나를 장기 태그로 자동 승격하지 않는다.
@@ -559,6 +561,10 @@ P3 사망 시 해당 P의 P4 불가. 같은 시각 다른 인물의 허용 완�
 **마지막 경과·지속 출력의 충돌 해소 권고:** P1의 이전 확정 구간 trace에 그 분 실제 출력/전지 차감을 결속하고 P5는 그 trace의 적격 개인 관측/수신 전달만. 실제 가동 없음 charge0, 청취자 수와 무관. P2/P3 경계 사건은 이미 실제 경과한 비용을 되돌리지 않고 다음 구간 가동 차단. P4 on/off·교체는 다음 구간부터; 같은 분의 미확정 빛에 의존한 수색 금지. terminal의 새로운 P5/P6 효과/receipt 및 추가 시간 차단(§23), 이미 경과한 P1 charge만 보존. P7 오류는 미확정 trace/charge/시간 함께 rollback. §13의 H P5 비용 fixture는 소급 변경하지 않으며 실제 승인 계약에서는 P1/P5 이중 차감 방지 및 마지막 관측/receipt 인수 필요.
 
 반복 계획은 기존 하위 요청만(최대60분, 수면 별도 최대720), 실제 조건·관측·긴급/terminal 경계에서 중단. hidden 사실/정확 마감 사용, 자동 다른 lot/거래·위험 섭취·갈등 실행 금지. 실제 handler·저장/replay·종료/균형/권리 및 R의 outcome recipe 미인수, U21 유지.
+
+### 24.1 C 교환 바터 명령의 공통 실행 경계 (E2 초안)
+
+초안(2026-12-11, E2). 미승인. `review.barter`는 26개 목적 중 R 물물교환 이행의 실행 계약을 300 §31.4.1에서 받는다. 3분 공동 Job, 마지막 분 양방향 원자 이전, 6분 창에 명목 2건, C에서만, N03 참가 필수, W는 위탁 운반으로만 연결한다. 합의는 대화에서 성립하고 명령은 실행만 한다. 이 절의 P0/P4 검수·예약·원자성·중단 규칙을 그대로 따른다.
 
 ## 25. 원인별 상태와 복합 결과 실행 계약
 
@@ -649,7 +655,7 @@ WorldCoordinator의 정수분/원천/phase·terminal/partial 결과·NPC/관측�
 
 ## 32. RC2 수치 결속 및 합성 환경 fixture
 
-[RC2 정적 값 패키지](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)에 WAR-KR-01 v0.2의 56일/6 anchors·미래 마감 비공개·종료 유형, FI-SURVIVAL-A의 시작값/10080q·활동/섭취·온열/건강·개인부담·검색/갈등 가중치·NPC 임계·4P/2P·최신 배급5/3(예외6), 20+6 목적의 작성값을 결속했다. 실제 outcome recipe/guard 없는 갈등 활성 금지. 신규 H 합성 6/4축 fixture는 0~360분 neutral outdoor, 이후 cold outdoor, 가상 일광 08~17시, 박명 07~08/17~18시의 독립 비교값으로 실제 지역 날씨/일출·일몰·제품 시즌 값을 대신하지 않는다. 실제 4계절 profile 및 지역 사건 target/분포는 미완. 위생·미세 개폐 제외와 유한 공급 선택 유지. 제품 실행0, U21 유지. **결속 D2-A (2026-12-11):** P0 아이템 효과 정의 오버레이([P0-ITEM-EFFECT-DEFINITIONS-2026-12-11](research-data/p0-item-effect-definitions-v0.1-2026-12-11.json))가 승인돼 RC2 36개 구성에 결속됐다. 결속은 오버레이의 approval 기록과 [03 결정 D2-A](03-decisions-and-open-questions.md)로 하며, 2026-12-08 RC2 정적 패키지 파일 자체는 무결성 감사 guard 때문에 바이트 동일을 유지한다. 가정 7건(legacy N_internal)은 승인된 가정으로 남아 이후 검증이 필요하다. 런타임 구현·실행 승인은 아니다.
+[RC2 정적 값 패키지](research-data/current-selected-static-design-package-v0.1-2026-12-08.json)에 WAR-KR-01 v0.2의 56일/6 anchors·미래 마감 비공개·종료 유형, FI-SURVIVAL-A의 시작값/10080q·활동/섭취·온열/건강·개인부담·검색/갈등 가중치·NPC 임계·4P/2P·최신 배급5/3(예외6), 20+6 목적의 작성값을 결속했다. 실제 outcome recipe/guard 없는 갈등 활성 금지. 신규 H 합성 6/4축 fixture는 0~360분 neutral outdoor, 이후 cold outdoor, 가상 일광 08~17시, 박명 07~08/17~18시의 독립 비교값으로 실제 지역 날씨/일출·일몰·제품 시즌 값을 대신하지 않는다. 실제 4계절 profile 및 지역 사건 target/분포는 미완. 위생·미세 개폐 제외와 유한 공급 선택 유지. 제품 실행0, U21 유지. **결속 D2-A (2026-12-11):** P0 아이템 효과 정의 오버레이([P0-ITEM-EFFECT-DEFINITIONS-2026-12-11](research-data/p0-item-effect-definitions-v0.1-2026-12-11.json))가 승인돼 RC2 36개 구성에 결속됐다. 결속은 오버레이의 approval 기록과 [03 결정 D2-A](03-decisions-and-open-questions.md)로 하며, 2026-12-08 RC2 정적 패키지 파일 자체는 무결성 감사 guard 때문에 바이트 동일을 유지한다. 가정 7건(legacy N_internal)은 승인된 가정으로 남아 이후 검증이 필요하다. 런타임 구현·실행 승인은 아니다. **물리 이관 E1-A (2026-12-11):** P0 아이템 효과 중 비소비 효과 19개가 p2 초안의 `draft.actualEffect`에 이관됐다. 2026-12-08 RC2 정적 패키지는 무결성 감사 guard 때문에 이관하지 않았다.
 
 ## 33. RC3 초기 배정과 기능 적격의 결속 표본
 
