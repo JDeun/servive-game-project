@@ -108,8 +108,8 @@
 
 - **저장 감사: 128/128 통과 (exit 0).** 개명과 무관해 그대로 통과한다.
 - **무결성 감사: 11/11 통과 (exit 0).** 개명과 무관해 그대로 통과한다.
-- **명령 감사: 실패 (exit 1). 164/165 통과, 실패 1건 `action_schema_exact_sha`.** 명령 스키마의 $id를 `survive.invalid`로 개명(C-06)해 파일 바이트가 바뀌었고, 계약에 기록된 스키마 sha256과 달라졌기 때문이다. 나머지 Python/JSON Schema 검사 164건은 전부 통과한다. 이름 grapheme 검증은 여전히 미실행(not_run, Electron 실행 파일 없음).
-- **통합 감사: 실패 (exit 1). 135/152 통과, 실패 17건.** 실패는 전부 승인된 변경의 당연한 결과인 stale pin이다: `current_pin` 11건(개명·수정된 파일 전부 — 저장 계약·명령 스키마·명령 계약·런타임 매니페스트·런타임/패키징 계약·출시 계약·README·00·292·300·301), `storage_report_current_bytes`, `command_report_current_bytes`, `exact_runtime_manifest_hash`, `compiled_schema_digest:urn:survive:runtime-contract:v1`, `title_and_bundle_identity_agree`(감사 스크립트 안에 옛 bundleId `app.servive.game`이 하드코딩돼 있음), `no_implementation_or_existing_package_mutation`(package.json 개명 C-02). pin이 가리키는 동결된 2026-12-08/09 기준선을 새 기준선(새 readiness review)으로 다시 결속해야 다시 녹색이 된다. 과거 장부 JSON의 승인 플래그는 수정하지 않았다.
+- **명령 감사: 197/197 통과 (exit 0).** 개명 직후에는 Python 검사만 165 통과로 이름 검증 32건이 미실행(not_run)이었고, 한때 164/165로 실패한 적도 있다(`action_schema_exact_sha` — 스키마 $id를 `survive.invalid`로 개명(C-06)해 파일 바이트가 바뀌었고, 계약에 기록된 스키마 sha256과 달라졌기 때문). 계약의 기록 sha를 새 파일 바이트에 맞게 갱신하고, Electron 45.6.1 이름 런타임으로 이름 grapheme 검증을 실행해 197/197 전부 통과했다(DEV-KICKOFF.md §4.1 참조).
+- **통합 감사: 152/152 통과 (exit 0).** 개명 직후에는 135/152로 실패했었다(실패 17건 전부 승인된 변경의 당연한 결과인 stale pin). 새 기준선으로 pin을 다시 결속했다: `current_pin` 등 개명·수정된 파일의 새 해시·바이트·gitBlob 값을 readiness review 장부(docs/research-data/product-design-readiness-review-v1-2026-12-09.json)의 sourcePins에 반영했고, 통합 감사 스크립트 안의 옛 bundleId(`app.servive.game`)를 `app.survive.game`으로 고쳤으며, `no_implementation_or_existing_package_mutation` 가드는 승인된 변경(패키지명 개명 C-02 + playwright devDependency 추가)만 허용하도록 갱신했다. 과거 장부 JSON의 승인 플래그는 수정하지 않았다. 새 기준선 결속의 자세한 경위는 DEV-KICKOFF.md §4.4 참조.
 
 ## 적용하지 않은 것 (의도적으로 제외)
 

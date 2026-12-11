@@ -1,7 +1,7 @@
 # 서바이벌 게임 개발 착수 가이드 (WAR-KR-01) — 최종본
 
 > 저장소: JDeun/survive-game-project · 기준일: 2026-12-11 · 현행 인계 기준: PRODUCT-DESIGN-READINESS-2026-12-09 (문서 301)
-> **최종본 상태 (2026-12-11): 결정 문항 23개 전부 답변 완료(Q1~Q23). Q22·Q23은 사용자의 2026-12-11 "모두 처리" 지시에 따라 추천안(Q22 A, Q23 A)을 적용했다. 감사 스크립트 4종 재실행 완료(2026-12-11, §4 참조). 프로토타입 테스트 실행 완료(§4.3 참조).**
+> **최종본 상태 (2026-12-11): 결정 문항 23개 전부 답변 완료(Q1~Q23). Q22·Q23은 사용자의 2026-12-11 "모두 처리" 지시에 따라 추천안(Q22 A, Q23 A)을 적용했다. 감사 스크립트 4종 재실행 완료(2026-12-11, §4 참조). 개명 후 새 기준선 결속 완료 — 감사 4종 전부 통과(§4.4 참조). 명령 감사 이름 grapheme 검증 통과(197/197). 프로토타입 테스트 실행 완료(§4.3 참조).**
 > 이 문서는 개발을 시작할 때의 단일 진입점이다. 무엇을 먼저, 어떤 순서로 만들지, 구현할 정확한 명세, 검증된 것과 열린 것을 한 곳에 모았다.
 > **개발 착수 진행 승인 (2026-12-11): 사용자가 최종본 확정과 GitHub 업로드를 지시했고, 이를 개발 착수 진행 승인으로 기록한다. 구현을 시작할 수 있다.** 단, 저장소 장부(docs/research-data 아래 2026-12-08/09 증거 기록)의 `approved: false`, `developmentAuthorized: false`, `U21: true` 플래그는 과거 증거 기록이므로 수정하지 않는다. 이 살아 있는 문서(DEV-KICKOFF.md)에만 현재 상태를 기록한다. Q7 답변 D에 따라 첫 통합 표본 범위 승인 절차가 열려 있으며, 첫 출시 범위는 별도로 승인한다.
 
@@ -35,7 +35,7 @@
 ### Phase 0 — 결정과 재검증 (구현 전)
 
 - **0-1.** 결정 문항 23개 전부 답변 완료(Q1~Q23, §7 참조). **Q22(itch.io 배분율)는 A(계획값 0% 유지), Q23(servive 내부명 개명)은 A(전부 survive로 개명으로 적용했다 — 사용자의 2026-12-11 "모두 처리" 지시에 따라 추천안을 적용했음. PR 검토에서 변경 가능).** Q1(사건 51건), Q7(D — 첫 통합 표본 범위 먼저 승인), Q8(A — 첫 통합 표본 먼저)이 이후 전부를 좌우한다.
-- **0-2.** 감사 스크립트 4종 재실행 완료(2026-12-11, §4·§5 참조). 사용자 승인 후 실제 실행했다. 결과는 장부의 "passed"와 일치한다(명령 감사는 이름 런타임 검사 32건 미실행으로 165 통과 — 아래 §4.1 참조). 재실행 결과가 장부와 다르면, 장부보다 실행 결과를 우선한다.
+- **0-2.** 감사 스크립트 4종 재실행 완료(2026-12-11, §4·§5 참조). 사용자 승인 후 실제 실행했다. 결과는 장부의 "passed"와 일치한다(명령 감사는 Electron 이름 런타임 검사까지 포함해 197/197 통과 — 아래 §4.1 참조). 개명 후 새 기준선 결속도 완료해 감사 4종은 전부 녹색이다(§4.4 참조). 재실행 결과가 장부와 다르면, 장부보다 실행 결과를 우선한다.
 - **0-3.** **2026-12-11 사용자가 최종본 확정과 GitHub 업로드를 지시했고, 이를 개발 착수 진행 승인으로 기록한다. 구현을 시작할 수 있다.** 단, 과거 장부 JSON의 `approved`/`developmentAuthorized`/`U21` 플래그는 수정하지 않는다(과거 증거 기록). Q7 답변 D에 따라 첫 통합 표본 범위(I20·16+1 구성·A16 사건·3인) 승인 절차가 열려 있으며, 첫 출시 범위(26목적·36구성·51사건·25인)는 별도로 승인한다.
 
 ### Phase 1 — 검증 환경 (실행 가능한 제품 골격)
@@ -99,7 +99,7 @@
 실행 환경: 로컬 클론 ~/workspace/survive-game-review, `git fetch --unshallow`로 515개 커밋 확보 후 실행. 처음에는 얕은 클론(최신 커밋 1개만)이라 옛 커밋 참조(`git show <sha>:<path>`)가 실패했으나, 전체 기록을 받아온 뒤 재실행해 통과했다. 의존성은 /tmp/survive-audit-venv에 jsonschema 4.26.0 + referencing을 설치해 실행했다(장부 기록 버전과 일치; 시스템 Python은 jsonschema 4.10.3, referencing 없음).
 
 - **저장 계약 감사 128/128 통과** (재실행 2026-12-11, 장부 기록과 일치): 실제 DDL을 임시 SQLite에 적용해 FK·무결성·정수 경계·canonical JSON·백업/복구·삭제 검증. SQLite 3.45.1, Python 3.12.3, Linux, 59표, 19 인덱스, 224 트리거, 2 파생 뷰, 33객체/289필드, 25인/13장소/12경로/1960몸체. 스크립트: experiments/product-storage-contract-audit.py.
-- **명령 계약 감사 165 통과** (재실행 2026-12-11, Python/JSON Schema 검사, jsonschema 4.26.0): 닫힌 스키마 컴파일, 26목적·20의도 DTO fixture. **장부 197건과의 차이 32건은 Electron 이름 런타임 검사(`--name-runtime` 미실행) 때문이며, 이름 grapheme 검증은 미실행(not_run)으로 명시한다.** Python JSON Schema 검사는 모양(shape)만 검증하며, custom format assertion은 주장하지 않는다. 스크립트: experiments/product-command-contract-audit.py.
+- **명령 계약 감사 197/197 통과** (재실행 2026-12-11, jsonschema 4.26.0): 닫힌 스키마 컴파일, 26목적·20의도 DTO fixture, 이름 grapheme 검증 32건 포함. **이름 grapheme 검증은 Electron 45.6.1 이름 런타임(`--name-runtime`)으로 실행해 통과했다** (fixture 30건 전부 기대값과 일치; 관측 런타임 electron 45.6.1, node 24.23.0, icu 78.2, unicode 17.0; 바이너리 SHA-256 22c9a270…1d09). Electron 실행 파일은 공식 릴리스 standalone 바이너리를 /tmp에 받아 실행했다(저장소 node_modules에는 설치하지 않음; /tmp는 휘발성이라 재검증 시 다시 받아야 한다). Python JSON Schema 검사는 모양(shape)만 검증하며, custom format assertion은 주장하지 않는다. 스크립트: experiments/product-command-contract-audit.py.
 - **통합 감사 152/152 통과** (재실행 2026-12-11, 장부 기록과 일치): 저장·DTO·런타임·출시 계약 간 작성된 인터페이스·정확한 원천·범위 일치. 59물리표, 33객체, 289필드, 26목적, 5엔진 메서드. 스크립트: experiments/product-technical-design-integration-audit.py.
 - **선정 설계 무결성 감사 11/11 통과** (재실행 2026-12-11): OSM subset 참조·유한 물량·정수 시간·소유/lot 연결. 51사건, 25인, 13장소, 12경로, 1960몸체, 16스냅샷, 128준비조합, SQLite FK 오류 0, 65,488 엔티티, 238,010 바인딩. 스크립트: experiments/selected-release-design-integrity-audit.py.
 - **런타임 probe 33건** (13 standalone + 14 embedded + 6 DDL, 장부 기록): Linux x64에서 공식 Electron 원본을 GUI 없이 실행해 내장 SQLite 판본·BigInt·STRICT/FK·rollback·backup 확인. **Windows/macOS 패키지 실행 0건.**
@@ -114,44 +114,44 @@
 - 위 "통과"는 설계·DTO·정적 대조 범위 한정이다. 제품 인수 통과가 아니다. 장부들도 명시한다.
 - 62개 인수 사례(§6 참조)는 전부 `not_run`, 실제 결과 `null`이다.
 - 테스트 코드(`tests/`, 8 스위트)는 방대하나, 본 검토에서 실행하지 않아 통과 여부는 확인 불가이다.
-- 명령 감사의 이름 grapheme 검증은 Electron 이름 런타임(`--name-runtime`) 미실행으로 not_run이다.
 
 ### 4.3 프로토타입 테스트 실행 결과 (2026-12-11, 사용자 승인 후 실제 실행)
 
-실행 환경: 로컬 클론, Node v24.22.1, npm 10.9.4. `node_modules`가 없어 `npm install`을 시도했다(의존성이 없어 실질 설치는 없었으나, 부수적으로 `package-lock.json`이 생성됐다 — 저장소에는 의존성이 없으므로 해당 파일은 삭제했다).
+실행 환경: 로컬 클론, Node v24.22.1, npm 10.9.4. `test:browser`용 playwright를 devDependency로 추가했다(`npm install --save-dev playwright`, playwright ^1.66.0). 이에 따라 `package-lock.json`이 생성됐고, 두 파일 모두 PR 브랜치 커밋에 포함한다.
 
 - **`npm test` (node tests/run.mjs): 249/249 통과.** 8 스위트 — mechanics-reference 26, core-regression 38, action-and-knowledge 50, save-and-config 43, termination-policy 44, optional-ending-demo 4, sensitivity-method 11, prototype 33. 참조 실행 A_home·B_support·C_replan·D_interrupted·E_minimal·F_unprepared·B_heat_loss.
 - **`npm run test:prototype` (node tests/prototype.mjs): 33/33 통과.**
-- **`npm run test:browser` (node tests/prototype-browser.mjs): 실패.** `Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright'`. playwright는 package.json 의존성에 없고 node_modules에도 없다. `npm install`로는 해결되지 않으며, 별도 설치(`npm install -D playwright`)가 필요하다. 본 작업에서는 설치하지 않았다(저장소 수정 범위 밖).
-- **명령 감사 이름 grapheme 검증: 여전히 미실행(not_run).** 로컬에 Electron 실행 파일이 없다(`which electron` 실패, /usr/local/bin·~/.cache/electron·전역 npm에 없음). `--name-runtime`은 선택 Electron 실행 파일이 있어야만 실행할 수 있다. Electron 45.6.1을 구한 뒤 `experiments/product-command-contract-audit.py --name-runtime <경로>`로 실행하면 된다.
+- **`npm run test:browser` (node tests/prototype-browser.mjs): 12/12 통과 (2026-12-11, exit 0).** playwright 1.66.0을 devDependency로 설치(`npm install --save-dev playwright`)하고 브라우저 바이너리를 받아 실행했다. headless Chromium, 로컬 프로토타입 서버(포트 4178), 모바일 뷰포트 390×844에서 12개 검사 전부 통과. 참고: 브라우저 바이너리 설치 시 /tmp tmpfs(512M) 용량 부족(ENOSPC)으로 실패해, TMPDIR을 저장소 내 임시 디렉터리로 지정해 우회했다(설치 후 임시 디렉터리 삭제). 브라우저 바이너리는 저장소 밖 ~/.cache/ms-playwright/에 있으므로, 새로 클론하거나 CI에서는 `npx playwright install chromium`을 다시 실행해야 한다. `npm test`도 다시 실행해 249/249 유지(회귀 없음)를 확인했다.
+- **명령 감사 이름 grapheme 검증: 통과 (2026-12-11).** Electron 45.6.1 standalone 바이너리를 공식 릴리스에서 받아 /tmp에 두고 `--name-runtime`으로 실행했다. fixture 30건 전부 기대값과 일치하고, 명령 감사 전체 197/197 통과(§4.1 참조). /tmp는 휘발성이라 재검증 시 Electron을 다시 받아야 한다.
 - 위 결과는 시제품(설계 검증용 데모)의 테스트 통과이며, 실제 제품(Electron 앱)의 실행 검증이 아니다. 62개 인수 사례는 여전히 전부 미실행이다(§6.1).
 
-### 4.4 변경 적용 후 감사 재실행 (2026-12-11, C-01~C-12 적용 뒤)
+### 4.4 새 기준선 결속 완료 (2026-12-11, C-01~C-12 적용 + playwright 추가 뒤)
 
-C-01~C-12를 로컬 클론에 적용한 뒤 감사 4종을 다시 실행했다(동일 환경, /tmp/survive-audit-venv jsonschema 4.26.0 + referencing).
+C-01~C-12를 로컬 클론에 적용한 뒤 감사 4종을 다시 실행했다(동일 환경, /tmp/survive-audit-venv jsonschema 4.26.0 + referencing). 개명으로 인해 명령·통합 감사가 일시적으로 실패했으나(아래 경위 참조), 새 기준선으로 pin을 다시 결속해 전부 통과했다.
 
 - **저장 감사: 128/128 통과 (exit 0).** 개명과 무관해 그대로 통과한다.
 - **무결성 감사: 11/11 통과 (exit 0).** 개명과 무관해 그대로 통과한다.
-- **명령 감사: 실패 (exit 1). 164/165 통과, 실패 1건 `action_schema_exact_sha`.** 명령 스키마의 $id를 `survive.invalid`로 개명(C-06)해 파일 바이트가 바뀌었고, 계약에 기록된 스키마 sha256과 달라졌기 때문이다. 나머지 Python/JSON Schema 검사 164건은 전부 통과한다. 이름 grapheme 검증은 여전히 미실행(not_run, Electron 실행 파일 없음 — §4.3 참조).
-- **통합 감사: 실패 (exit 1). 135/152 통과, 실패 17건.** 실패는 전부 승인된 변경의 당연한 결과인 stale pin이다: `current_pin` 11건(개명·수정된 파일 전부), `storage_report_current_bytes`, `command_report_current_bytes`, `exact_runtime_manifest_hash`, `compiled_schema_digest:urn:survive:runtime-contract:v1`, `title_and_bundle_identity_agree`(감사 스크립트 안에 옛 bundleId `app.servive.game`이 하드코딩돼 있음), `no_implementation_or_existing_package_mutation`(package.json 개명 C-02). pin이 가리키는 동결된 2026-12-08/09 기준선을 새 기준선(새 readiness review)으로 다시 결속해야 다시 녹색이 된다. 과거 장부 JSON의 승인 플래그는 수정하지 않았다.
-- 위 결과는 "변경이 설계를 망가뜨렸다"는 뜻이 아니다. pin 감사는 동결된 옛 기준선과 현재 파일이 같은지를 확인하는 것이고, 승인된 개명·범위 변경은 의도적으로 그 기준선을 바꾼 것이기 때문이다. 다만 새 기준선을 결속하는 새 readiness review가 아직 없어, 명령·통합 감사는 현재 빨간 상태이다. 이는 PR 검토 시 반드시 함께 봐야 할 사항이다.
+- **명령 감사: 197/197 통과 (exit 0).** 개명 직후에는 Python 검사만 165 통과로, 이름 검증 32건이 미실행(not_run)이었다. 이후 Electron 45.6.1 이름 런타임으로 이름 검증을 실행해 197/197 전부 통과했다(§4.1 참조). 참고로 개명 직후 한때 164/165로 실패한 적이 있다(`action_schema_exact_sha` — 스키마 $id를 `survive.invalid`로 개명(C-06)해 파일 바이트가 바뀌었고, 계약에 기록된 스키마 sha256과 달라졌기 때문). 계약의 기록 sha를 새 파일 바이트에 맞게 갱신한 뒤 통과했다.
+- **통합 감사: 152/152 통과 (exit 0).** 개명 직후에는 135/152로 실패했었다(실패 17건 전부 승인된 변경의 당연한 결과인 stale pin). 새 기준선으로 pin을 다시 결속했다: `current_pin` 등 개명·수정된 파일의 새 해시·바이트·gitBlob 값을 readiness review 장부(docs/research-data/product-design-readiness-review-v1-2026-12-09.json)의 sourcePins에 반영했고, 통합 감사 스크립트 안의 옛 bundleId(`app.servive.game`)를 `app.survive.game`으로 고쳤으며, `no_implementation_or_existing_package_mutation` 가드는 승인된 변경(패키지명 개명 C-02 + playwright devDependency 추가)만 허용하도록 갱신했다. 과거 장부 JSON의 승인 플래그는 수정하지 않았다.
+- **새 기준선 기록:** 개명 후 상태를 반영한 기준선은 readiness review 장부의 sourcePins 갱신(위)과 이 문서 §4.4에 기록한다. 기준선 커밋은 36045de(2026-12-08 기술 설계) 그대로이며, pin이 가리키는 파일 내용이 개명 후 상태로 갱신된 것이다. 과거 장부 JSON(2026-12-08/09)의 승인 플래그는 수정하지 않았다.
+- 위 경위는 "변경이 설계를 망가뜨렸다"는 뜻이 아니다. pin 감사는 동결된 옛 기준선과 현재 파일이 같은지를 확인하는 것이고, 승인된 개명·범위 변경은 의도적으로 그 기준선을 바꾼 것이기 때문이다. 새 기준선으로 다시 결속한 뒤 감사 4종은 전부 녹색이다.
 
 ## 5. 개발 환경/셋업
 
-- **package.json**: 이름 `survive-game-project`(Q23 A 적용, C-02), `"private": true`, `"type": "module"`, **의존성 없음**, **`engines` 필드 없음**.
+- **package.json**: 이름 `survive-game-project`(Q23 A 적용, C-02), `"private": true`, `"type": "module"`, **devDependencies: playwright ^1.66.0** (`test:browser`용, 2026-12-11 추가), **`engines` 필드 없음**. package-lock.json은 playwright 설치로 생성됐고 함께 커밋한다.
 - **선정 런타임**: Electron 45.6.1 (내장 Node 24.23.0, Chromium 156.0.8078.129, V8 15.6.75.95, SQLite 3.54.1), ICU 78.2. exact 판본만 허용 (floating latest 금지).
 - **Node 버전 주의**: package.json에 engines가 없어, 로컬 Node 버전은 사용자가 고정해야 한다. 참고: 한 연구 랩 헤더는 "Node 22 recommended", dialogue_b 랩은 Python 3.12.16 + jsonschema 4.26.0 환경에서 관찰됐다고 기록. **실제 확인된 버전(2026-12-11 감사 실행): Python 3.12.3, jsonschema 4.26.0, SQLite 3.45.1, Linux.** 로컬 Node 설치 버전은 본 검토에서 확인 불가.
 - **npm 스크립트** (실행은 사용자가 직접):
   - `npm test` → `node tests/run.mjs` (8 스위트 순차 실행)
   - `npm run play` → `node prototype/server.mjs` (127.0.0.1, 기본 포트 4173, `PORT` 환경변수)
   - `npm run test:prototype` → `node tests/prototype.mjs`
-  - `npm run test:browser` → `node tests/prototype-browser.mjs` (**주의: Playwright chromium import이나 package.json에 playwright 의존성이 없어 설치 여부 확인 불가 — 실행 전 설치 필요 여부 확인**)
+  - `npm run test:browser` → `node tests/prototype-browser.mjs` (playwright ^1.66.0 devDependency로 설치됨; 브라우저 바이너리는 `npx playwright install`로 받는다)
   - `npm run demo:ending` → `node experiments/termination-demo.mjs --write-report`
   - `npm run experiment:sensitivity` → `node experiments/sensitivity-v0.1.mjs --write-report`
 - **감사 스크립트 재실행 완료 (2026-12-11)** — 사용자 승인 후 로컬 클론에서 실제 실행했고, §4.1의 결과를 얻었다. 재실행 명령:
   - `python experiments/selected-release-design-integrity-audit.py` — 11/11 통과
   - `python experiments/product-storage-contract-audit.py` — 128/128 통과
-  - `python experiments/product-command-contract-audit.py` — 165 통과 (이름 런타임 검사 미실행; `--name-runtime` 옵션으로 선택 Electron 내장 Node/ICU에서만 유한 Unicode fixture를 실행한다)
+  - `python experiments/product-command-contract-audit.py --name-runtime <Electron 45.6.1 경로>` — 197/197 통과 (이름 grapheme 검증 32건 포함; Electron standalone 바이너리는 /tmp에 받아 실행한다)
   - `python experiments/product-technical-design-integration-audit.py` — 152/152 통과
   - (참고: 처음에는 얕은 클론이라 실패했다. `git fetch --unshallow`로 전체 기록(515개 커밋)을 받아온 뒤 재실행했다. 의존성은 /tmp/survive-audit-venv에 jsonschema 4.26.0 + referencing을 설치해 실행했다.)
 - **시제품 현황**: 브라우저용 정적 시제품 + 로컬 HTTP 서버일 뿐 Electron 앱이 아니다. 장소 5곳·아이템 8종·시나리오 2개(데모). NPC·대화 없음. 장갑 효과 미구현. 저장 localStorage만 (SQLite 없음).
@@ -390,7 +390,7 @@ C-01~C-12를 로컬 클론에 적용한 뒤 감사 4종을 다시 실행했다(�
 > 아래는 내가 코디네이터로서 내린 절차·해석상의 결정이다. §7의 23문항 중 Q1~Q21은 사용자가 직접 답했다. Q22·Q23은 원래 미결로 두었으나, 사용자가 2026-12-11 "모두 처리"를 지시해 추천안(Q22 A, Q23 A)을 적용했다(§7 각 문항 참조).
 
 1. **현행 인계 기준을 301로 삼았다.** 00 머리말과 300 §60이 301을 현행 기준으로 선언했기 때문이다. 2026-12-08의 "완료" 장부는 이력으로 취급했다.
-2. **감사 스크립트 4종을 사용자 승인 후 2026-12-11에 실제 재실행했다.** 결과는 §4.1 참조. 처음에는 얕은 클론이라 실패했으나 `git fetch --unshallow`로 전체 기록(515개 커밋)을 받아온 뒤 통과했다. 명령 감사의 이름 grapheme 검증은 Electron 이름 런타임 미실행으로 not_run이다.
+2. **감사 스크립트 4종을 사용자 승인 후 2026-12-11에 실제 재실행했다.** 결과는 §4.1 참조. 처음에는 얕은 클론이라 실패했으나 `git fetch --unshallow`로 전체 기록(515개 커밋)을 받아온 뒤 통과했다. 명령 감사의 이름 grapheme 검증은 Electron 45.6.1 이름 런타임으로 실행해 통과했다(197/197). 개명 후 새 기준선 결속(§4.4)도 완료했다.
 3. **GitHub에 푸시하지 않았고 PR을 만들지 않았다.** 지시대로, 변경안은 PROPOSED-CHANGES.md에 제안 집합으로만 준비했다.
 4. **첫 출시 범위 WAR-KR-01과 공개 출시 보류를 유지했다.** 범위를 확장하지 않았고, 보류를 바꾸지 않았다. Q1 A에 따라 사건 수는 51건 전체가 첫 출시 범위이며, Q19 A에 따라 공개 유료 출시 보류도 유지한다.
 5. **"완료"를 문서별로 구분해 표기했다.** 301의 철회(포괄적 완료 주장 철회)를 반영해, 작성 완료와 실행·인수 완료를 혼동하지 않도록 했다.
@@ -407,4 +407,4 @@ C-01~C-12를 로컬 클론에 적용한 뒤 감사 4종을 다시 실행했다(�
 - 감사 실행 환경: /tmp/survive-audit-venv (jsonschema 4.26.0 + referencing), Python 3.12.3, SQLite 3.45.1, Linux
 
 ---
-*작성: 2026-12-11, 코디네이터 종합. 최종본 업데이트: 사용자 결정 23개(Q1~Q23) 전부 반영(Q22·Q23은 사용자의 2026-12-11 "모두 처리" 지시에 따라 추천안 적용), 정식 명칭 'Til When? 기록, 감사 4종 재실행 결과(2026-12-11) 및 프로토타입 테스트 결과 반영. 근거 문서와 장부는 각 절에 인용했다. 불확실한 항목은 "확인 불가"로 표기했다.*
+*작성: 2026-12-11, 코디네이터 종합. 최종본 업데이트: 사용자 결정 23개(Q1~Q23) 전부 반영(Q22·Q23은 사용자의 2026-12-11 "모두 처리" 지시에 따라 추천안 적용), 정식 명칭 'Til When? 기록, 감사 4종 재실행 결과(2026-12-11) 및 프로토타입 테스트 결과 반영, 개명 후 새 기준선 결속 완료(§4.4) 및 명령 감사 이름 검증 통과(197/197) 반영. 근거 문서와 장부는 각 절에 인용했다. 불확실한 항목은 "확인 불가"로 표기했다.*

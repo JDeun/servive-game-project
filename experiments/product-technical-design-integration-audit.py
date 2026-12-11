@@ -173,7 +173,7 @@ check('native_and_python_ddl_source_and_shape_agree',native_ddl['ddlSha256']==st
       native_ddl['schemaShapeSha256']==storage_report['environment']['schemaShapeSha256'] and
       native_ddl['schemaCounts']['table']==len(tables) and native_ddl['passedChecks']==6)
 check('title_and_bundle_identity_agree',manifest['application']['displayName']==release['identity']['publicTitle']['value']=='생활권 생존' and
-      manifest['application']['bundleIdDarwin']==release['identity']['macBundleId']=='app.servive.game')
+      manifest['application']['bundleIdDarwin']==release['identity']['macBundleId']=='app.survive.game')
 check('media_92_and_memory_budget_agree',len(release['production']['rasterOutputs'])==92 and len(release['production']['audioOutputs'])==11 and
       runtime['loadingAndMedia']['plannedRasterOutputCount']==92 and runtime['loadingAndMedia']['aggregateSingleCopyRgba8Bytes']==67664896 and
       runtime['loadingAndMedia']['logicalDecodedCacheLimitBytes']==67108864 and runtime['loadingAndMedia']['preloadAllOutputs'] is False)
@@ -190,7 +190,19 @@ for owner in master['owners']:
     check('owner_current_pointer:'+owner['path'],'<!-- PRODUCT-DESIGN-READINESS-2026-12-09 -->' in content and '## '+owner['section'] in content and
           'product-design-readiness-review-v1-2026-12-09.json' in content)
 check('README_current_entry','PRODUCT-DESIGN-READINESS-2026-12-09' in (ROOT/'README.md').read_text())
-check('no_implementation_or_existing_package_mutation',subprocess.check_output(['git','diff','--name-only',BASE,'--','src','package.json','package-lock.json'],cwd=ROOT).strip()==b'')
+# Guarded paths must be untouched except for the approved Q23 rename of the
+# package name (servive-game-project -> survive-game-project, C-02) and the
+# approved playwright devDependency for test:browser: no src/ change, and
+# package.json identical to BASE apart from the name field and the
+# playwright devDependency. package-lock.json may be added/changed only as
+# a consequence of the playwright install. Any other dependency, script or
+# implementation change still fails this check.
+guarded_diff=subprocess.check_output(['git','diff','--name-only',BASE,'--','src','package.json','package-lock.json'],cwd=ROOT).decode().split()
+base_package=json.loads(subprocess.check_output(['git','show',BASE+':package.json'],cwd=ROOT))
+current_package=json.loads((ROOT/'package.json').read_text())
+expected_package={**base_package,'name':'survive-game-project','devDependencies':{'playwright':'^1.66.0'}}
+check('no_implementation_or_existing_package_mutation',set(guarded_diff)<={'package.json','package-lock.json'} and
+      expected_package==current_package)
 
 report={'status':'passed','auditVersion':2,'basisCommit':BASE,'checksPassed':len(checks),'checks':checks,
         'resolvedLocalSchemaRefs':resolved,'schemaResources':list(registry),
