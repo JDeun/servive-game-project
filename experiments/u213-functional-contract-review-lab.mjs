@@ -5,7 +5,7 @@ const pins = [
   {
     "key": "items",
     "path": "docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json",
-    "gitBlob": "6530101f34de8ab30331973b45d5e727a4dd714f"
+    "gitBlob": "ac255eb7ac0005f9a109aa96d31abcd28aea0b86"
   },
   {
     "key": "p0effects",
