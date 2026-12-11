@@ -20,22 +20,22 @@ const pins=[
   {
     "key": "u213",
     "path": "docs/research-data/u213-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "6b2944669cbd2c4b797299eff4ae95ce16c9ce25"
+    "gitBlob": "8400a3de34b9689d426e13c86be7e95b02412a96"
   },
   {
     "key": "u214",
     "path": "docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "43508a3285627192c8d42cbc2fb0a228f02480a3"
+    "gitBlob": "0ccd54d1f6b5f79e86b023a49c64f1acf6562593"
   },
   {
     "key": "u215",
     "path": "docs/research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "1930626df203ae5241c40982dcdd72ccd0abaa47"
+    "gitBlob": "c2c75a9b74ab15a7e70b8977c7d97fb43cde82f5"
   },
   {
     "key": "u216",
     "path": "docs/research-data/u216-facility-service-and-emp-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "ab87723af31e3d687f0f802f77d8c24be56e7197"
+    "gitBlob": "7548120d332a2e0b5f285ea098f2d01d3adb3a94"
   },
   {
     "key": "register",
@@ -45,16 +45,56 @@ const pins=[
 ];
 const basis="d5ad43eea14181b434afdc06127869f904e009c5";
 function depsOf(input,pins){
- const m=new Map();function add(p,why){const hash=p.gitBlob||p.gitBlobSha||p.blob;if(!p.path||!hash)throw Error("missing pin "+why);const old=m.get(p.path);if(old&&old.gitBlob!==hash)throw Error("pin conflict "+p.path);if(!old)m.set(p.path,{path:p.path,gitBlob:hash,from:[]});const z=m.get(p.path);z.from.push(why);if(p.sha256)z.sha256=p.sha256;if(p.byteLength!==undefined)z.byteLength=p.byteLength;}
+ const m=new Map();function add(p,why){const hash=p.gitBlob||p.gitBlobSha||p.blob;if(!p.path||!hash)throw Error("missing pin "+why);
+  const old=m.get(p.path);
+  if(!old){m.set(p.path,{path:p.path,gitBlob:hash,from:[why],...(p.sha256?{sha256:p.sha256}:{}),...(p.byteLength!==undefined?{byteLength:p.byteLength}:{})});return;}
+  if(old.gitBlob===hash){old.from.push(why);if(p.sha256)old.sha256=p.sha256;if(p.byteLength!==undefined)old.byteLength=p.byteLength;return;}
+  // Pin conflict for one path (PR #24: the items file changed after v0.3 was
+  // frozen, so the parent's and u212's historical pins hold the old blob while
+  // u213/u214 hold the new one). The file on disk decides: the hash matching
+  // the disk blob is current and is what gets verified; the other hash is kept
+  // as a superseded historical pin, never silently dropped. If neither hash
+  // matches disk, the conflict is genuine and still fails.
+  const b=fs.readFileSync(p.path);
+  const disk=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");
+  if(disk!==hash&&disk!==old.gitBlob)throw Error("pin conflict, neither matches disk "+p.path);
+  const superseded=disk===hash
+    ?{gitBlob:old.gitBlob,sha256:old.sha256,byteLength:old.byteLength,from:old.from.slice()}
+    :{gitBlob:hash,sha256:p.sha256,byteLength:p.byteLength,from:[why]};
+  if(!old.supersededPins)old.supersededPins=[];
+  old.supersededPins.push(superseded);
+  if(disk===hash){old.gitBlob=hash;delete old.sha256;delete old.byteLength;if(p.sha256)old.sha256=p.sha256;if(p.byteLength!==undefined)old.byteLength=p.byteLength;}
+  old.from.push(why);}
  for(const p of pins)add(p,"direct:"+p.key);for(const p of input.parent.sourcePins)add(p,"U210:"+p.sourceId);for(const k of ["u212","u213","u214","u215","u216"])for(const p of input[k].sourcePins)add(p,k);
  return [...m.values()].sort((a,b)=>a.path<b.path?-1:a.path>b.path?1:0);
 }
 function ptr(o,s){if(s==="")return o;if(typeof s!=="string"||!s.startsWith("/"))throw Error("invalid pointer");for(const k of s.slice(1).split("/").map(k=>k.replace(/~1/g,"/").replace(/~0/g,"~"))){if(!o||typeof o!=="object"||!Object.hasOwn(o,k))throw Error("missing pointer "+s);o=o[k]}return o}
-function verifyRaw(p,raw){
+function verifyRaw(p,raw,deltaIds){
  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b),a=(x,m)=>{if(!x)throw Error(m)};let rows=0,contexts=0,fields=0,overlays=0,directAbsent=0,nullAncestor=0;
- for(const [k,rs] of Object.entries(p.tables))for(const r of rs){a(eq(r.value,ptr(raw[r.source.sourceId],r.source.jsonPointer)),"row drift "+k+"/"+r.key);rows++}
+ // Same closed parent delta as U213 (PR #24): an itemProfiles row sourced from
+ // "items" may differ from the frozen v0.3 value only for a profile in the
+ // U213-recorded delta set, and only by approved/spawnEnabled false->true or
+ // a draft effect added where the parent has none.
+ const leafDiffs=(cur,par,path,out)=>{
+   if(eq(cur,par))return;
+   if(cur&&par&&typeof cur==="object"&&typeof par==="object"&&!Array.isArray(cur)&&!Array.isArray(par)){
+     for(const k of new Set([...Object.keys(cur),...Object.keys(par)]))leafDiffs(cur[k],par[k],path+"."+k,out);
+   }else out.push({path,parentValue:par,currentValue:cur});
+ };
+ const allowedDelta=(d)=>{
+   if((d.path===".approved"||d.path===".spawnEnabled")&&d.parentValue===false&&d.currentValue===true)return true;
+   if((d.path===".draft.actualEffect"||d.path===".draft.actualFoodEffect")&&(d.parentValue===null||d.parentValue===undefined)&&d.currentValue!==null&&d.currentValue!==undefined&&typeof d.currentValue==="object")return true;
+   return false;
+ };
+ for(const [k,rs] of Object.entries(p.tables))for(const r of rs){const cur=ptr(raw[r.source.sourceId],r.source.jsonPointer);
+   if(!eq(r.value,cur)){
+     a(r.source.sourceId==="items"&&k==="itemProfiles"&&deltaIds.has(r.value.definition.id),"row drift "+k+"/"+r.key);
+     const diffs=[];leafDiffs(cur,r.value,"",diffs);
+     for(const d of diffs)a(allowedDelta(d),"row non-allowed delta "+k+"/"+r.key+" "+d.path);
+   }
+   rows++}
  for(const [k,r] of Object.entries(p.contextContracts)){a(eq(r.value,ptr(raw[r.source.sourceId],r.source.jsonPointer)),"context drift "+k);contexts++}
- for(const f of p.selectedFieldReview){const x=ptr(raw[f.source.sourceId],f.source.jsonPointer);if(f.sourcePresence==="absent"){a(f.sourceValue===null&&(x===null||(x&&typeof x==="object"&&!Object.hasOwn(x,f.field))),"absent drift "+f.cellId);if(x===null)nullAncestor++;else directAbsent++}else a(eq(x,f.sourceValue)&&(f.sourcePresence==="explicit_null"?x===null:x!==null),"field drift "+f.cellId);fields++;for(const o of f.candidateOverlays||[]){a(eq(o.value,ptr(raw[o.source.sourceId],o.source.jsonPointer)),"overlay drift "+f.cellId);overlays++}}
+ for(const f of p.selectedFieldReview){const x=ptr(raw[f.source.sourceId],f.source.jsonPointer);if(f.sourcePresence==="absent"){a(f.sourceValue===null&&(x===null||(x&&typeof x==="object"&&!Object.hasOwn(x,f.field))),"absent drift "+f.cellId);if(x===null)nullAncestor++;else directAbsent++}else if((f.field==="actualEffect"||f.field==="actualFoodEffect")&&f.sourcePresence==="explicit_null"&&f.sourceValue===null&&x!==null&&typeof x==="object"){a(deltaIds.has(f.cellId.split(":")[0].replace("item_variant/","")),"field delta not in U213 parentDelta "+f.cellId)}else a(eq(x,f.sourceValue)&&(f.sourcePresence==="explicit_null"?x===null:x!==null),"field drift "+f.cellId);fields++;for(const o of f.candidateOverlays||[]){a(eq(o.value,ptr(raw[o.source.sourceId],o.source.jsonPointer)),"overlay drift "+f.cellId);overlays++}}
  a(rows===1605&&contexts===22&&fields===393&&overlays===12&&directAbsent===12&&nullAncestor===22,"raw totals");return {rows,contexts,fields,overlays,directAbsent,nullAncestor}
 }
 function build(input,pins,basis,deps){
@@ -127,7 +167,7 @@ function run(input,pins,basis,deps){
 const input={};for(const p of pins){const b=fs.readFileSync(p.path);if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!==p.gitBlob)throw Error("direct pin "+p.path);input[p.key]=JSON.parse(b);}
 const deps=depsOf(input,pins);for(const p of deps){const b=fs.readFileSync(p.path);if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!==p.gitBlob)throw Error("dependency pin "+p.path);if(p.sha256&&crypto.createHash("sha256").update(b).digest("hex")!==p.sha256)throw Error("SHA256 "+p.path);if(p.byteLength!==undefined&&p.byteLength!==b.length)throw Error("length "+p.path);}
 const raw={};for(const p of input.parent.sourcePins.filter(p=>["scope","items","itemFields","vehicles","facilities","tasks","world"].includes(p.sourceId)))raw[p.sourceId]=JSON.parse(fs.readFileSync(p.path,"utf8"));
-verifyRaw(input.parent,raw);
+verifyRaw(input.parent,raw,new Set((input.u213.parentDelta?.changes||[]).map(x=>x.definitionId)));
 const result=run(input,pins,basis,deps),out=JSON.stringify(result,null,2)+"\n";
 if(process.argv.includes("--check")){if(fs.readFileSync("docs/research-data/p2-catalogue-review-package-v0.4-2026-12-04.json","utf8")!==out)throw Error("reproduction mismatch");console.log(JSON.stringify({dependencies:deps.length,rows:result.scope.baseRows,records:result.scope.typedReviewRecords,negative:result.validation.negativePassed,byteIdentical:true}));}
 else if(process.argv.includes("--materialize"))process.stdout.write(JSON.stringify({manifest:result,parent:input.parent,supplements:Object.fromEntries(result.loadContract.layerKeys.map(k=>[k,input[k]])),dictionary:input.dictionary},null,2)+"\n");else process.stdout.write(out);

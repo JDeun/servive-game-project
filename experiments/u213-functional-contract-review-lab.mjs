@@ -5,7 +5,12 @@ const pins = [
   {
     "key": "items",
     "path": "docs/research-data/p2-item-functional-profile-draft-v0.1-2026-12-03.json",
-    "gitBlob": "b2025658f58b519b277145a89f60c0e3670bc894"
+    "gitBlob": "f5a459bf7f11f8f9f9c3af00f2ebd6ef3eb302cc"
+  },
+  {
+    "key": "p0effects",
+    "path": "docs/research-data/p0-item-effect-definitions-v0.1-2026-12-11.json",
+    "gitBlob": "27fb6c9cb63d8bcc913e6facf8e3282dc612b14b"
   },
   {
     "key": "config",
@@ -35,9 +40,27 @@ const pins = [
 ];
 const basis = "38a5bc27b45058dcdcab84e7f0b1d8398b7b82e3";
 function build(input,pins,basis){
- const {items,config,tasks,parent,dictionary,u212}=input;
+ const {items,config,tasks,parent,dictionary,u212,p0effects}=input;
  const assert=(v,msg)=>{if(!v)throw Error(msg);};
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ // Leaf-level diff between a current profile and its parent v0.3 value.
+ // Arrays compare as one leaf: any array difference is a non-allowed delta.
+ const leafDiffs=(cur,par,path,out)=>{
+   if(same(cur,par))return;
+   if(cur&&par&&typeof cur==="object"&&typeof par==="object"&&!Array.isArray(cur)&&!Array.isArray(par)){
+     for(const k of new Set([...Object.keys(cur),...Object.keys(par)]))leafDiffs(cur[k],par[k],path+"."+k,out);
+   }else out.push({path,parentValue:par,currentValue:cur});
+ };
+ // Closed parent delta (PR #24, commit 2fd9a29): the only permitted differences
+ // from the 2026-12-04 parent package are an approval/spawn flip false->true,
+ // and a draft effect value added where the parent has none (absent key or null).
+ // Any other field difference fails. The 36 profile ids are NOT hardcoded here;
+ // they are derived from the diff and must equal the D2-A approved RC2 set.
+ const allowedDelta=(d)=>{
+   if((d.path===".approved"||d.path===".spawnEnabled")&&d.parentValue===false&&d.currentValue===true)return true;
+   if((d.path===".draft.actualEffect"||d.path===".draft.actualFoodEffect")&&(d.parentValue===null||d.parentValue===undefined)&&d.currentValue!==null&&d.currentValue!==undefined&&typeof d.currentValue==="object")return true;
+   return false;
+ };
  const selected=["food-pack","water-pack","food-bundle","cooking-resource","wearable","carry","rest","container","passive-storage","cold-storage"];
  const axes={"food-pack":["content_g","package_identity","preparation","quality_history","food_effect_deferred"],"water-pack":["container_identity","content_ml","closure","quality_provenance","partial_transfer"],"food-bundle":["selected_component_manifest","no_default_contents","conditional"],"cooking-resource":["typed_fuel","explicit_heat_source","finite_debit","configuration_pending"],wearable:["body_slot","layer","fit","wetness","condition","functional_limits"],carry:["internal_grid","contents_mass","actual_total_load","dynamic_capacity","access"],rest:["packed_vs_deployed","space_claim","occupancy","interrupt","recovery_deferred"],container:["capacity_kind","body_vs_contents","access","placement","actual_content"],"passive-storage":["passive_only","actual_contents","quality_history","effect_deferred"],"cold-storage":["active_power_mode","actual_contents","capacity","effect_deferred"]};
  const map=new Map(items.profiles.map((p,i)=>[p.definition.id,{p,i}]));
@@ -54,10 +77,21 @@ function build(input,pins,basis){
    sourceDraftPreserved:true,approved:false,enabled:false
  }]:[]);
  assert(review.length===75&&review.filter(x=>x.tier==="core_candidate").length===50&&review.filter(x=>x.tier==="conditional_candidate").length===25,"focus counts");
+ const parentDelta=[];
  for(const {p,i} of map.values()){
-   assert(same(p,pr.get(p.definition.id)?.x.value),"parent profile mismatch "+p.definition.id);
+   const parentProfile=pr.get(p.definition.id)?.x.value;
+   const diffs=[];leafDiffs(p,parentProfile,"",diffs);
+   for(const d of diffs)assert(allowedDelta(d),"parent profile non-allowed delta "+p.definition.id+" "+d.path+" "+JSON.stringify(d.parentValue)+" -> "+JSON.stringify(d.currentValue));
+   if(diffs.length)parentDelta.push({definitionId:p.definition.id,sourcePointer:"/profiles/"+i,parentPointer:"/tables/itemProfiles/"+pr.get(p.definition.id).i+"/value",changes:diffs.map(d=>({field:d.path.replace(/^\./,""),parentPresent:d.parentValue!==undefined,parentValue:d.parentValue===undefined?null:d.parentValue,currentValue:d.currentValue}))});
    assert(routes.get(p.definition.id)?.tier===p.tier&&routes.get(p.definition.id)?.originalStatus===p.status,"U212 lineage mismatch");
  }
+ assert(parentDelta.length===36,"parent delta profile count");
+ const p0Ids=p0effects.effects.map(x=>x.item_variant);
+ assert(p0Ids.length===36&&new Set(p0Ids).size===36,"P0 effect set size");
+ assert(same([...parentDelta.map(x=>x.definitionId)].sort(),[...p0Ids].sort()),"parent delta set must equal P0 D2-A RC2 set");
+ const parentDeltaFieldCounts={};
+ for(const e of parentDelta)for(const c of e.changes)parentDeltaFieldCounts[c.field]=(parentDeltaFieldCounts[c.field]||0)+1;
+ const parentDeltaRecord={basis:{commit:"2fd9a290604bc2d06b47204213cab5b987b23a22",pullRequest:24,approval:{decision:"D2-A",decisionDateKst:"2026-12-11",record:{key:"p0effects",path:"docs/research-data/p0-item-effect-definitions-v0.1-2026-12-11.json",id:"P0-ITEM-EFFECT-DEFINITIONS-2026-12-11"}}},changedProfiles:parentDelta.length,unchangedProfiles:items.profiles.length-parentDelta.length,fieldCounts:parentDeltaFieldCounts,allowedDeltaKinds:["approved false->true","spawnEnabled false->true","draft.actualEffect/draft.actualFoodEffect absent-or-null->value"],note:"Parent package v0.3 (2026-12-04 history document) is byte-unchanged; its approved flags were not rewritten. The 36 profiles differ from it only by the closed delta above. The P0 overlay approves the same 36 item_variant ids (D2-A); its 12 consume entries are not asserted byte-equal to the profile draft effects, because 6 of them differ by exactly one extra display field present in the profile draft.",changes:parentDelta};
  assert(tasks.taskCards.length===12&&tasks.taskCards.every(t=>Object.values(t.durationParameters.values).every(x=>x===null)),"original task times");
  assert(parent.selectedTaskStageReview&&parent.readiness.freeze==="blocked","parent status");
  assert(u212.comparison.passCount===12&&u212.energy.modes.lamp.capacityUnits===4&&u212.energy.modes.phone.capacityUnits===12,"U212 supplement");
@@ -145,8 +179,8 @@ function build(input,pins,basis){
  assert(dictNames.length===33,"dictionary object count");
  const byTemplate=Object.fromEntries(selected.map(t=>[t,{total:review.filter(x=>x.template===t).length,core:review.filter(x=>x.template===t&&x.tier==="core_candidate").length,conditional:review.filter(x=>x.template===t&&x.tier==="conditional_candidate").length}]));
  return {schemaVersion:"0.1",researchId:"U213",basisCommit:basis,sourcePins:pins,epistemic:"H",approved:false,enabled:false,
- scope:{originalProfiles:185,selectedProfiles:75,core:50,conditional:25,templates:10,untouchedProfiles:110,canonicalDefinitions:443,legacyRulesUnresolved:31,legacyCellsUnresolved:1119,originalTaskCards:12,originalNullDurationFields:36,selectedNewTaskVariants:["U207-T02","U207-T05"],selectionIsNotAdoption:true,byTemplate},review,contracts,
- packageOverlay:{parent:{key:"parent",packageId:parent.packageId},dictionary:{key:"dictionary",logicalObjectNames:dictNames},priorSupplement:{key:"u212",path:"docs/research-data/u212-power-mode-and-catalogue-coverage-v0.1-2026-12-04.json",energyModeCaseCount:12,coverage:185,approved:false},newReviewIndex:review.map(x=>({definitionId:x.id,sourcePointer:x.source.pointer,parentPointer:x.parent.pointer,contractFamily:x.template})),newTaskIndex:[{id:"U207-T02",pointer:"/contracts/food"},{id:"U207-T05",pointer:"/contracts/closureRepair"}],status:"layered review supplement; not replacement full package, no DDL or runtime activation",parentOriginalValuesPreserved:true},
+ scope:{originalProfiles:185,selectedProfiles:75,core:50,conditional:25,templates:10,untouchedProfiles:110,canonicalDefinitions:443,legacyRulesUnresolved:31,legacyCellsUnresolved:1119,originalTaskCards:12,originalNullDurationFields:36,selectedNewTaskVariants:["U207-T02","U207-T05"],selectionIsNotAdoption:true,byTemplate},review,contracts,parentDelta:parentDeltaRecord,
+ packageOverlay:{parent:{key:"parent",packageId:parent.packageId},dictionary:{key:"dictionary",logicalObjectNames:dictNames},priorSupplement:{key:"u212",path:"docs/research-data/u212-power-mode-and-catalogue-coverage-v0.1-2026-12-04.json",energyModeCaseCount:12,coverage:185,approved:false},newReviewIndex:review.map(x=>({definitionId:x.id,sourcePointer:x.source.pointer,parentPointer:x.parent.pointer,contractFamily:x.template})),newTaskIndex:[{id:"U207-T02",pointer:"/contracts/food"},{id:"U207-T05",pointer:"/contracts/closureRepair"}],status:"layered review supplement; not replacement full package, no DDL or runtime activation; parent v0.3 byte-unchanged, 36-profile closed delta recorded at /parentDelta",parentFileByteUnchanged:true,parentDeltaRecordedAt:"/parentDelta"},
  validation:{environment:"isolated JS; exact source values from pinned connector reads, native blob rehash pending",namedCases:cases.length,passed:cases.filter(c=>c.pass).length,conservationSweep:sweep,results:cases,limits:"selected arithmetic and small state transitions, not game simulation, clock/scheduler, physical measurement, clinical effect, save/replay, full capacity geometry, or human testing"}};
 }
 const inputs={};
