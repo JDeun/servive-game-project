@@ -30,12 +30,12 @@ const pins=[
   {
     "key": "u215",
     "path": "docs/research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "c2c75a9b74ab15a7e70b8977c7d97fb43cde82f5"
+    "gitBlob": "00aca541a40663d976e147463370d00895b6e6ec"
   },
   {
     "key": "u216",
     "path": "docs/research-data/u216-facility-service-and-emp-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "7548120d332a2e0b5f285ea098f2d01d3adb3a94"
+    "gitBlob": "1b1c22a1cf5dda0476dbac8225757c53d30ac059"
   },
   {
     "key": "register",

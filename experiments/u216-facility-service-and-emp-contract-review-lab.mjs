@@ -30,7 +30,7 @@ const pins=[
   {
     "key": "v",
     "path": "docs/research-data/u215-vehicle-configuration-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "c2c75a9b74ab15a7e70b8977c7d97fb43cde82f5"
+    "gitBlob": "00aca541a40663d976e147463370d00895b6e6ec"
   }
 ];
 const basis="3f4dbb7bf430faefe20f5b8429055cc59353442b";
