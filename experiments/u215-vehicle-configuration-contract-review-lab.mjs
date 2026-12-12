@@ -25,7 +25,7 @@ const pins=[
   {
     "key": "items",
     "path": "docs/research-data/u214-remaining-item-functional-contract-review-v0.1-2026-12-04.json",
-    "gitBlob": "0ccd54d1f6b5f79e86b023a49c64f1acf6562593"
+    "gitBlob": "0314beb65890dc0a0af3029e7110ec2768c8811f"
   }
 ];
 const basis="95382e5851f753b272f2cc0658c352775fe40191";

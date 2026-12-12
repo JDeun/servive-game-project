@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CONTRACT_PATH = "docs/research-data/u228-geographic-quality-and-region-scope-v0.1-2026-12-04.json"
-CONTRACT_BLOB = "34e2415a5e9f26f80ec7bace40aed61b35a4d028"
+CONTRACT_BLOB = "6be2b43bc82f0e1a5efee54397e23887904928f8"
 EXPECTED = {
     "url": "https://download.geofabrik.de/asia/south-korea/south-korea-261201.osm.pbf",
     "bytes": 293269819,
